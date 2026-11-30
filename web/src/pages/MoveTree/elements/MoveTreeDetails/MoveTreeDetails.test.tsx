@@ -12,11 +12,8 @@ const cornerSquares = async () => {
 };
 
 it('heads the panel with the move tree name', async () => {
-  // Given a move tree called Main line
-  // When its details render
   renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
-  // Then the heading is its name
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Main line' }),
   ).toBeInTheDocument();
@@ -28,21 +25,15 @@ it.each([
 ] as const)(
   'shows the start position from the %s side',
   async (side, corners) => {
-    // Given a move tree for that side
-    // When its details render
     renderMoveTreeDetails({ name: 'Main line', side });
 
-    // Then the board shows the start position with that side at the bottom
     expect(await cornerSquares()).toEqual(corners);
   },
 );
 
 it('takes no moves on the board', async () => {
-  // Given a move tree
-  // When its details render
   renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
-  // Then the board isn't interactive
   expect((await board()).closest('.board')).not.toHaveClass(
     'board-interactive',
   );
