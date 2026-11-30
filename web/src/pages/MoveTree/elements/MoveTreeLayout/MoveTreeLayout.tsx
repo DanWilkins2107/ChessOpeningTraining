@@ -3,7 +3,6 @@ import { BoardLoading } from '../../../../shared/BoardLoading/BoardLoading';
 import './MoveTreeLayout.css';
 
 type MoveTreeLayoutProps = {
-  // A placeholder board until there's a move tree to show.
   board?: ReactNode;
   children?: ReactNode;
 };

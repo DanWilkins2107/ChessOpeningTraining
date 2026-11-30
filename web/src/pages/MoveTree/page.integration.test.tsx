@@ -45,7 +45,6 @@ async function expectAlertBesideBoard(message: string) {
   expect(placeholderBoard()).toBeInTheDocument();
 }
 
-// Effects only flush once act is awaited.
 async function renderPageAt(path: string) {
   let memoryRouter!: ReturnType<typeof renderAt>;
   await act(async () => {
@@ -108,14 +107,10 @@ it('shows the layout with a placeholder board while the move tree loads', async 
 });
 
 it('shows the move tree name and its start position, from its side, once it loads', async () => {
-  // Given a signed-in owner of a move tree for black
   await moveTreeOwner.signIn();
 
-  // When their move tree page renders and the move tree loads
   await renderPageAt(`/tree/${mainLineId}`);
 
-  // Then it heads the panel with the name, and shows the start position with
-  // black at the bottom, and no error
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Main line' }),
   ).toBeInTheDocument();
