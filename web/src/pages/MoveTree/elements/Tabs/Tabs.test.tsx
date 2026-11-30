@@ -12,10 +12,6 @@ const renderTabs = () => render(<Tabs label="Panel" tabs={TABS} />);
 
 const tab = (name: string) => screen.getByRole('tab', { name });
 
-const pressOn = (name: string, key: string) => {
-  fireEvent.keyDown(tab(name), { key });
-};
-
 it('names its tablist', () => {
   // Given tabs labelled "Panel"
   renderTabs();
@@ -78,7 +74,7 @@ it.each([
   fireEvent.click(tab(from));
 
   // When the key is pressed
-  pressOn(from, key);
+  fireEvent.keyDown(tab(from), { key });
 
   // Then the target tab is selected and focused
   expect(tab(to)).toHaveAttribute('aria-selected', 'true');
