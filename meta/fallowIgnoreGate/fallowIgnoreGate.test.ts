@@ -44,7 +44,7 @@ describe('fallow ignore gate reason rules', () => {
   const cases: [string | null, boolean][] = [
     ['30a01fbc 2026-01-15 waiting on its first consumer', true],
     ['30a01fbc 2026-01-01 expiring today is still valid', true],
-    ['30a01fbc 2026-01-31 exactly 30 days out', true],
+    ['30a01fbc 2026-03-02 exactly 60 days out', true],
     [null, false],
     ['', false],
     ['landed ahead of its first consumer', false],
@@ -54,7 +54,7 @@ describe('fallow ignore gate reason rules', () => {
     ['30a01fb 2026-01-15 node id must be 8 hex chars', false],
     ['30a01fbc 2026-01-15', false],
     ['30a01fbc 2025-12-31 expired yesterday', false],
-    ['30a01fbc 2026-02-01 more than 30 days out', false],
+    ['30a01fbc 2026-03-03 more than 60 days out', false],
     ['30a01fbc 2026-02-30 not a real date', false],
   ];
 

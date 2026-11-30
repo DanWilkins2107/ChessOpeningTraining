@@ -6,7 +6,7 @@ describe('todo gate line rules', () => {
   const cases: [string, boolean][] = [
     ['// TODO 30a01fbc 2026-01-15: tidy this up', true],
     ['// TODO 30a01fbc 2026-01-01: expiring today is still valid', true],
-    ['// TODO 30a01fbc 2026-01-31: exactly 30 days out', true],
+    ['// TODO 30a01fbc 2026-03-02: exactly 60 days out', true],
     ['const label = todos.length;', true],
     ['// TODO: no node id or expiry', false],
     ['// TODO 30a01fbc: no expiry', false],
@@ -17,7 +17,7 @@ describe('todo gate line rules', () => {
     ['// TODO 30a01fbc 2026-01-15 missing the colon', false],
     ['// TODO 30a01fbc 2026-01-15:', false],
     ['// TODO 30a01fbc 2025-12-31: expired yesterday', false],
-    ['// TODO 30a01fbc 2026-02-01: more than 30 days out', false],
+    ['// TODO 30a01fbc 2026-03-03: more than 60 days out', false],
     [
       '// TODO 30a01fbc 2026-02-30: a day that rolls into the next month',
       false,
