@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- d2b97713 2026-11-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
+// fallow-ignore-file unused-file -- d2b97713 2026-12-14 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
@@ -25,11 +25,13 @@ export const lineStatus = (
 
 const confidences = (tree: MoveNode[], path: string[]): number[] => {
   const found: number[] = [];
-  let nodes = tree;
+  let nodes: MoveNode[] | undefined = tree;
   for (const san of path) {
-    const node = nodes.find((candidate) => candidate.san === san);
+    const node: MoveNode | undefined = nodes?.find(
+      (candidate) => candidate.san === san,
+    );
     found.push(node?.confidence ?? 0);
-    nodes = node?.children ?? [];
+    nodes = node?.children;
   }
   return found;
 };
