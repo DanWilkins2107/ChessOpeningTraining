@@ -8,8 +8,8 @@ describe('expiryProblem', () => {
   const cases: [string, string | null][] = [
     ['2026-01-15', null],
     ['2026-01-01', null],
-    ['2026-01-31', null],
-    ['2026-02-01', 'expiry 2026-02-01 is more than 30 days out'],
+    ['2026-03-02', null],
+    ['2026-03-03', 'expiry 2026-03-03 is more than 60 days out'],
     ['2025-12-31', 'expiry 2025-12-31 has passed'],
     ['2026-02-30', 'expiry 2026-02-30 is not a real date'],
     ['2026-1-15', 'expiry 2026-1-15 is not a real date'],
