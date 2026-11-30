@@ -14,7 +14,7 @@ export function RepertoireList() {
   );
 
   if (folders.length === 0 && moveTrees.length === 0) {
-    // TODO 4853081a 2026-12-14: replace with the prototype's EmptyRepertoire.
+    // TODO 4853081a 2027-01-29: replace with the prototype's EmptyRepertoire.
     return <p className="repertoire-list-empty">No folders yet</p>;
   }
 

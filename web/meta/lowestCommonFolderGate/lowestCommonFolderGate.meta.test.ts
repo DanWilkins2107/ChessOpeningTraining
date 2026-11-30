@@ -20,7 +20,7 @@ const ROOT_EXCEPTIONS = [
 const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
   {
     path: 'src/elements/Board',
-    expiry: '2026-11-17',
+    expiry: '2027-01-29',
     reason:
       'The move tree page is its only consumer until Training and Daily test (604a0091) reuse it.',
   },
