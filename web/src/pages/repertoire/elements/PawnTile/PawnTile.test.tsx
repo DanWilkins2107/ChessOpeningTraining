@@ -28,7 +28,8 @@ it('is the regular size by default', () => {
 
   // When the tile renders
 
-  // Then it isn't the large tile
+  // Then it is the regular tile, not the large one
+  expect(container.querySelector('.pawn-tile')).toBeInTheDocument();
   expect(container.querySelector('.pawn-tile-large')).not.toBeInTheDocument();
 });
 
