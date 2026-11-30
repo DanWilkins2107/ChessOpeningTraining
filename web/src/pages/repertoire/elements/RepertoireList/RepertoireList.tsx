@@ -34,13 +34,18 @@ export function RepertoireList() {
           type="button"
           ref={opener}
           className="repertoire-list-new-folder"
+          aria-label="New folder"
+          title="New folder"
           aria-expanded={naming}
           onClick={toggle}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
+            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
+            <path
+              className="repertoire-list-new-folder-plus"
+              d="M12 10v6M9 13h6"
+            />
           </svg>
-          New folder
         </button>
       )}
       <RepertoireCard>
