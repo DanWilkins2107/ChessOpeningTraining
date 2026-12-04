@@ -362,15 +362,15 @@ describe('excludeProblems', () => {
     ).toEqual(['src/elements/Foo: expiry 2026-08-31 has passed']);
   });
 
-  it('rejects an exclude parked more than 30 days out', () => {
+  it('rejects an exclude parked more than 60 days out', () => {
     expect(
       excludeProblems(
         MISPLACED,
         [],
-        exclude('src/elements/Foo', '2026-10-02'),
+        exclude('src/elements/Foo', '2026-11-01'),
         TODAY,
       ),
-    ).toEqual(['src/elements/Foo: expiry 2026-10-02 is more than 30 days out']);
+    ).toEqual(['src/elements/Foo: expiry 2026-11-01 is more than 60 days out']);
   });
 
   it.each(['2026-09-31', 'soon'])('rejects the expiry %s', (expiry) => {
