@@ -122,3 +122,36 @@ it('treats a missing lone reply as 0', () => {
   // Then the missing reply keeps it active
   expect(status).toBe('active');
 });
+
+it('treats a lone reply as 0 when the moves before it are missing', () => {
+  // Given a white tree that doesn't have the path's first move
+  const trees = { white: [move('d4')], black: seenAsBlack };
+
+  // When its other-colour status is derived
+  const status = otherColourStatus('white', trees, path);
+
+  // Then the missing reply keeps it active
+  expect(status).toBe('active');
+});
+
+it('follows the path through a reply that is not the first sibling', () => {
+  // Given a white line through 1...c5, the second reply to 1.e4, whose lone
+  // reply 2...d6 is at 1
+  const sicilianPath = ['e4', 'c5', 'Nf3', 'd6'];
+  const trees = {
+    white: [
+      move(
+        'e4',
+        move('e5', move('Nf3', rated(2, 'Nc6'))),
+        move('c5', move('Nf3', rated(1, 'd6'))),
+      ),
+    ],
+    black: [move('e4', move('c5', move('Nf3', rated(1, 'd6'))))],
+  };
+
+  // When its other-colour status is derived
+  const status = otherColourStatus('white', trees, sicilianPath);
+
+  // Then 2...d6 is read, not 2...Nc6, so it is active
+  expect(status).toBe('active');
+});
