@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- 93363d1c 2026-12-14 landed ahead of deriveExercises (74a47fb0), its first consumer.
+// fallow-ignore-file unused-file -- 93363d1c 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../lineStatus/lineStatus';
@@ -23,7 +23,6 @@ export const splitStatus = (
   if (lines.every((line) => lineStatus(side, tree, line) === 'unseen')) {
     return 'unseen';
   }
-  // Stryker disable next-line ArithmeticOperator: maxConfidence reads only the ply's parity, so path.length - 1 gives the same max.
   const replyMax = maxConfidence(path.length + 1, side);
   return node.children.every((reply) => (reply.confidence ?? 0) === replyMax)
     ? 'finished'

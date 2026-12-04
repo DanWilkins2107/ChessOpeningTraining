@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- c5bbb354 2026-12-14 landed ahead of the exercise enumerations (c42b3cac), its first consumers.
+// fallow-ignore-file unused-file -- c5bbb354 2027-01-29 landed ahead of the exercise enumerations (c42b3cac), its first consumers.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 
 // side: the combined tree it comes from (otherColour plays the opposite colour).
