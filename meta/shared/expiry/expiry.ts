@@ -1,4 +1,4 @@
-const MAX_DAYS_AHEAD = 30;
+const MAX_DAYS_AHEAD = 60;
 const MS_PER_DAY = 86_400_000;
 
 export function startOfTodayUtc(): Date {

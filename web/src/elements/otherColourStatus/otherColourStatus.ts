@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- 54cd9fe5 2026-11-30 landed ahead of deriveExercises (74a47fb0), its first consumer.
+// fallow-ignore-file unused-file -- 54cd9fe5 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../lineStatus/lineStatus';

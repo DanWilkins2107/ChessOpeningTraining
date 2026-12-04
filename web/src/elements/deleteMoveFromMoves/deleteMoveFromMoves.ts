@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- ef93ff81 2026-12-14 landed ahead of delete move in the editor (47843510), its first consumer.
+// fallow-ignore-file unused-file -- ef93ff81 2027-01-29 landed ahead of delete move in the editor (47843510), its first consumer.
 import type { MoveNode } from '../MoveNode/MoveNode';
 
 export function deleteMoveFromMoves(
