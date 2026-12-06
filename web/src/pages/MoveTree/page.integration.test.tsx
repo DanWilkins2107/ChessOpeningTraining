@@ -37,6 +37,9 @@ const moveTreeLayout = () =>
 const placeholderBoard = () =>
   screen.queryByRole('status', { name: 'Loading board' });
 
+const panelTabs = () =>
+  screen.queryByRole('tablist', { name: 'Move tree panel' });
+
 async function expectAlertBesideBoard(message: string) {
   await vi.waitFor(() =>
     expect(screen.getByRole('alert')).toHaveTextContent(message),
@@ -94,7 +97,7 @@ function failRequests(isFailing: (input: RequestInfo | URL) => boolean) {
   );
 }
 
-it('shows the layout with a placeholder board while the move tree loads', async () => {
+it('shows the layout with a placeholder board and the panel tabs while the move tree loads', async () => {
   // Given a signed-in owner, and move tree requests left unanswered
   await moveTreeOwner.signIn();
   stallMoveTreeRequests();
@@ -102,12 +105,14 @@ it('shows the layout with a placeholder board while the move tree loads', async 
   // When their move tree page renders
   await renderPageAt(`/tree/${mainLineId}`);
 
-  // Then it shows the layout straight away, with a placeholder board
+  // Then it shows the layout straight away, with a placeholder board and the
+  // panel tabs
   expect(moveTreeLayout()).toBeInTheDocument();
   expect(placeholderBoard()).toBeInTheDocument();
+  expect(panelTabs()).toBeInTheDocument();
 });
 
-it('keeps the layout and placeholder board, with no error, once the move tree loads', async () => {
+it('keeps the layout, placeholder board and panel tabs, with no error, once the move tree loads', async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
   const moveTreeRequests = spyOnMoveTreeRequests();
@@ -116,9 +121,11 @@ it('keeps the layout and placeholder board, with no error, once the move tree lo
   await renderPageAt(`/tree/${mainLineId}`);
   await moveTreeRequests.answered();
 
-  // Then the layout stays, with the placeholder board and no error
+  // Then the layout stays, with the placeholder board, the panel tabs and no
+  // error
   expect(moveTreeLayout()).toBeInTheDocument();
   expect(placeholderBoard()).toBeInTheDocument();
+  expect(panelTabs()).toBeInTheDocument();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
