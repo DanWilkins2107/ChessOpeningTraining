@@ -1,0 +1,139 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveTreeLoading > matches snapshot 1`] = `
+<div>
+  <section
+    aria-label="Move tree"
+    class="move-tree-layout"
+  >
+    <div
+      class="move-tree-layout-board"
+    >
+      <div
+        class="board-loading"
+      >
+        <div
+          aria-label="Loading board"
+          class="spinner"
+          role="status"
+        />
+      </div>
+    </div>
+    <div
+      class="move-tree-layout-panel"
+    >
+      <div
+        class="tabs"
+      >
+        <div
+          aria-label="Move tree panel"
+          class="tabs-list"
+          role="tablist"
+        >
+          <button
+            aria-controls="_r_0_-panel-0"
+            aria-selected="true"
+            class="tabs-tab"
+            id="_r_0_-tab-0"
+            role="tab"
+            tabindex="0"
+            type="button"
+          >
+            Moves
+          </button>
+          <button
+            aria-controls="_r_0_-panel-1"
+            aria-selected="false"
+            class="tabs-tab"
+            id="_r_0_-tab-1"
+            role="tab"
+            tabindex="-1"
+            type="button"
+          >
+            Engine
+          </button>
+          <button
+            aria-controls="_r_0_-panel-2"
+            aria-selected="false"
+            class="tabs-tab"
+            id="_r_0_-tab-2"
+            role="tab"
+            tabindex="-1"
+            type="button"
+          >
+            Book
+          </button>
+        </div>
+        <div
+          aria-labelledby="_r_0_-tab-0"
+          class="tabs-panel"
+          id="_r_0_-panel-0"
+          role="tabpanel"
+          tabindex="0"
+        >
+          <div
+            class="panel-empty-state"
+          >
+            <p
+              class="panel-empty-state-title"
+            >
+              No moves yet
+            </p>
+            <p
+              class="panel-empty-state-hint"
+            >
+              Play a move on the board to start this tree.
+            </p>
+          </div>
+        </div>
+        <div
+          aria-labelledby="_r_0_-tab-1"
+          class="tabs-panel"
+          hidden=""
+          id="_r_0_-panel-1"
+          role="tabpanel"
+          tabindex="0"
+        >
+          <div
+            class="panel-empty-state"
+          >
+            <p
+              class="panel-empty-state-title"
+            >
+              No engine lines
+            </p>
+            <p
+              class="panel-empty-state-hint"
+            >
+              Engine analysis for this position will show here.
+            </p>
+          </div>
+        </div>
+        <div
+          aria-labelledby="_r_0_-tab-2"
+          class="tabs-panel"
+          hidden=""
+          id="_r_0_-panel-2"
+          role="tabpanel"
+          tabindex="0"
+        >
+          <div
+            class="panel-empty-state"
+          >
+            <p
+              class="panel-empty-state-title"
+            >
+              No book moves
+            </p>
+            <p
+              class="panel-empty-state-hint"
+            >
+              Opening book moves for this position will show here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+`;
