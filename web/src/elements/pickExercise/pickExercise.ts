@@ -1,0 +1,16 @@
+// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
+import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
+import type { Exercise } from '../Exercise/Exercise';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import { weighExercises } from '../weighExercises/weighExercises';
+
+export const pickExercise = (
+  trees: Record<ChosenMoveTree['side'], MoveNode[]>,
+  recent: Exercise[],
+  random: () => number = Math.random,
+): Exercise | undefined => {
+  const candidates = weighExercises(trees, recent, random);
+  let roll =
+    random() * candidates.reduce((total, { weight }) => total + weight, 0);
+  return candidates.find(({ weight }) => (roll -= weight) < 0)?.exercise;
+};
