@@ -21,9 +21,10 @@
 
 .empty-repertoire-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--gap-sm);
+  width: min(100%, 16rem);
 }
 
 .empty-repertoire-secondary {

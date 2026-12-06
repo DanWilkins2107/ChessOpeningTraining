@@ -51,14 +51,16 @@ export function RepertoireList() {
             className="repertoire-list-new-move-tree"
             aria-expanded={namingTree}
             aria-label="New move tree"
+            title="New move tree"
             onClick={() => {
               setNamingTree(!namingTree);
               close();
             }}
           >
             <img src={PIECES.P.image} alt="" />
-            <span className="repertoire-list-new-move-tree-long">New move tree</span>
-            <span className="repertoire-list-new-move-tree-short">New</span>
+            <span className="repertoire-list-new-move-tree-plus" aria-hidden="true">
+              +
+            </span>
           </button>
           <button
             type="button"
