@@ -1,0 +1,58 @@
+.repertoire-actions {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.repertoire-action {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent-surface);
+  cursor: pointer;
+}
+
+.repertoire-action:hover,
+.repertoire-action[aria-expanded='true'] {
+  background: var(--accent);
+}
+
+.repertoire-action svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--accent);
+}
+
+.repertoire-action:hover svg,
+.repertoire-action[aria-expanded='true'] svg {
+  fill: var(--accent-surface);
+}
+
+.repertoire-action-plus {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.repertoire-action:hover .repertoire-action-plus,
+.repertoire-action[aria-expanded='true'] .repertoire-action-plus {
+  stroke: var(--accent-surface);
+}
+
+/* The folder's plus is cut out of the filled folder, so its colours invert. */
+.repertoire-action-folder-plus {
+  stroke: var(--accent-surface);
+  stroke-width: 2.2;
+}
+
+.repertoire-action:hover .repertoire-action-folder-plus,
+.repertoire-action[aria-expanded='true'] .repertoire-action-folder-plus {
+  stroke: var(--accent);
+}
