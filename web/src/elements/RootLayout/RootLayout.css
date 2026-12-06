@@ -2,6 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: var(--header-height);
   padding: var(--gap-md);
   background: var(--surface-raised);
   border-bottom: 1px solid var(--border);

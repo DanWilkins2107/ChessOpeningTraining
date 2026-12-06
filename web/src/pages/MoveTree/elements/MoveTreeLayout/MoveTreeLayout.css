@@ -12,6 +12,9 @@
 
 .move-tree-layout-panel {
   grid-area: panel;
+  /* The screen below the header, less main's top and bottom padding. */
+  height: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  min-height: 24rem;
 }
 
 @media (max-width: 40rem) {
