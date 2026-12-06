@@ -37,12 +37,22 @@ exports[`EmptyRepertoire > matches snapshot 1`] = `
     >
       Nothing here yet
     </h2>
-    <button
-      class="button"
-      type="button"
+    <div
+      class="empty-repertoire-actions"
     >
-      Create folder
-    </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Create move tree
+      </button>
+      <button
+        class="empty-repertoire-secondary"
+        type="button"
+      >
+        Create folder
+      </button>
+    </div>
   </div>
 </div>
 `;

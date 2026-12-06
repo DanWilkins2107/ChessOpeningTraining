@@ -4,7 +4,9 @@ import { EmptyRepertoire } from './EmptyRepertoire';
 
 describe('EmptyRepertoire', () => {
   it('matches snapshot', () => {
-    const { container } = render(<EmptyRepertoire onCreateFolder={() => {}} />);
+    const { container } = render(
+      <EmptyRepertoire onCreateMoveTree={() => {}} onCreateFolder={() => {}} />,
+    );
     expect(container).toMatchSnapshot();
   });
 });
