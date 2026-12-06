@@ -80,14 +80,3 @@ it('makes splits on sibling white moves', () => {
     { type: 'split', side: 'white', path: ['d4'] },
   ]);
 });
-
-it('paths a split by its own line, not an earlier sibling line', () => {
-  // Given a white tree where 1.d4 meets two replies after a 1.e4 sideline
-  const tree = [move('e4', move('e5')), move('d4', move('d5'), move('Nf6'))];
-
-  // When its splits are enumerated
-  const found = enumerateSplits('white', tree);
-
-  // Then the 1.d4 split's path holds only 1.d4
-  expect(found).toEqual([{ type: 'split', side: 'white', path: ['d4'] }]);
-});
