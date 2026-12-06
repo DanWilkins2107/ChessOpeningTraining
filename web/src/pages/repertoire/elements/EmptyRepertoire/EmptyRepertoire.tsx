@@ -5,9 +5,11 @@ import './EmptyRepertoire.css';
 
 export function EmptyRepertoire({
   onCreateFolder,
+  onCreateMoveTree,
   focusCreate = false,
 }: {
   onCreateFolder: () => void;
+  onCreateMoveTree: () => void;
   focusCreate?: boolean;
 }) {
   return (
@@ -17,9 +19,22 @@ export function EmptyRepertoire({
         <PawnTile side="white" large />
       </div>
       <h2 className="empty-repertoire-title">Nothing here yet</h2>
-      <Button disabled={false} onClick={onCreateFolder} autoFocus={focusCreate}>
-        Create folder
-      </Button>
+      <div className="empty-repertoire-actions">
+        <Button
+          disabled={false}
+          onClick={onCreateMoveTree}
+          autoFocus={focusCreate}
+        >
+          Create move tree
+        </Button>
+        <button
+          type="button"
+          className="empty-repertoire-secondary"
+          onClick={onCreateFolder}
+        >
+          Create folder
+        </button>
+      </div>
     </div>
   );
 }

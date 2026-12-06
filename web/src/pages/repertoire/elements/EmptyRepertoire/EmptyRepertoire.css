@@ -18,3 +18,25 @@
 .empty-repertoire-title {
   font-size: var(--text-lg);
 }
+
+.empty-repertoire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-sm);
+}
+
+.empty-repertoire-secondary {
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-repertoire-secondary:hover {
+  background: var(--accent-surface);
+}

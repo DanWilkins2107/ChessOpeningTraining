@@ -1,0 +1,58 @@
+.create-move-tree-fields {
+  flex-wrap: wrap;
+}
+
+.create-move-tree-fields .create-folder-name {
+  flex: 1 1 8rem;
+}
+
+.create-move-tree-side {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.create-move-tree-side-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.create-move-tree-side-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.create-move-tree-side-option img {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.create-move-tree-side-option:has(input:checked) {
+  background: var(--accent);
+  color: var(--surface-raised);
+}
+
+.create-move-tree-side-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .create-move-tree-side {
+    order: 3;
+  }
+  .create-move-tree-fields .button {
+    order: 4;
+    margin-left: auto;
+  }
+}
