@@ -205,6 +205,28 @@ it('lists top-level folders, then top-level move trees with a pawn for their sid
   expect(loadingRepertoire()).not.toBeInTheDocument();
 });
 
+it('expands a folder in place to show its move trees', async () => {
+  // Given a user with a move tree filed in their London folder
+  const expanding = await createTestUser();
+  const client = await expanding.signedInClient();
+  await seedRepertoire(client);
+  await expanding.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they click the London folder
+  fireEvent.click(await screen.findByRole('button', { name: 'London' }));
+
+  // Then its move tree is listed beneath it, before the top-level move trees
+  expect(await listedRows()).toEqual([
+    'Caro-Kann',
+    'LondonFiled',
+    'Filed',
+    'Scotch',
+    'Sicilian',
+  ]);
+  expect(screen.getByRole('link', { name: /Filed/ })).toBeInTheDocument();
+});
+
 it('lists move trees when there are no folders', async () => {
   // Given a user with a top-level move tree and no folders
   const treesOnly = await createTestUser();
