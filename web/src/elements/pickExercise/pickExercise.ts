@@ -4,8 +4,6 @@ import type { Exercise } from '../Exercise/Exercise';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { weighExercises } from '../weighExercises/weighExercises';
 
-// The old app's weighted pick. recent: the last two picks, oldest first.
-// Undefined when there's nothing to train. random is injectable for tests.
 export const pickExercise = (
   trees: Record<ChosenMoveTree['side'], MoveNode[]>,
   recent: Exercise[],

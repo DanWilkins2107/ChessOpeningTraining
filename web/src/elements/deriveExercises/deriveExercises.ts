@@ -8,6 +8,7 @@ import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../lineStatus/lineStatus';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { otherColourStatus } from '../otherColourStatus/otherColourStatus';
+import { sides } from '../sides/sides';
 import { splitStatus } from '../splitStatus/splitStatus';
 
 type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
@@ -17,7 +18,7 @@ type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
 export const deriveExercises = (
   trees: Trees,
 ): (Exercise & { status: ExerciseStatus })[] =>
-  (['white', 'black'] as const).flatMap((side) => [
+  sides.flatMap((side) => [
     ...enumerateLines(side, trees[side]).map((exercise) => ({
       ...exercise,
       status: lineStatus(side, trees[side], exercise.path),
