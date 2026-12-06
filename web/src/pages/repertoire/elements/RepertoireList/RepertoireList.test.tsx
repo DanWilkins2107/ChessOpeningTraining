@@ -8,7 +8,7 @@ import { createQueryClient } from '../../../../elements/createQueryClient/create
 import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
 
-const folder = { id: 'a4f1', name: 'London', parent_id: null };
+const london = { id: 'a4f1', name: 'London', parent_id: null };
 const moveTree = {
   id: 'c3d4',
   name: 'Scotch',
@@ -17,7 +17,7 @@ const moveTree = {
 } as const;
 
 const renderWith = (repertoire: {
-  folders: (typeof folder)[];
+  folders: (typeof london)[];
   move_trees: (typeof moveTree)[];
 }) => {
   const client = createQueryClient();
@@ -40,19 +40,21 @@ it('says so when there are no top-level folders or move trees', () => {
   // When the list renders
   renderWith({ folders: [], move_trees: [] });
 
-  // Then it shows the empty message
-  expect(screen.getByText('No folders yet')).toBeInTheDocument();
+  // Then it shows the empty state
+  expect(
+    screen.getByRole('heading', { name: 'Nothing here yet' }),
+  ).toBeInTheDocument();
 });
 
 it('lists a folder when there are no move trees', () => {
   // Given a repertoire with only a folder
 
   // When the list renders
-  renderWith({ folders: [folder], move_trees: [] });
+  renderWith({ folders: [london], move_trees: [] });
 
-  // Then it lists the folder, not the empty message
+  // Then it lists the folder, not the empty state
   expect(screen.getByRole('listitem')).toHaveTextContent('London');
-  expect(screen.queryByText('No folders yet')).not.toBeInTheDocument();
+  expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
 });
 
 it('lists a move tree when there are no folders', () => {
@@ -61,7 +63,7 @@ it('lists a move tree when there are no folders', () => {
   // When the list renders
   renderWith({ folders: [], move_trees: [moveTree] });
 
-  // Then it lists the move tree, not the empty message
+  // Then it lists the move tree, not the empty state
   expect(screen.getByRole('listitem')).toHaveTextContent('Scotch');
-  expect(screen.queryByText('No folders yet')).not.toBeInTheDocument();
+  expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
 });
