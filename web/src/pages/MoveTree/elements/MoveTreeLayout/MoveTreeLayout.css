@@ -1,4 +1,6 @@
+/* Header (~3.5rem) plus main's top and bottom padding (2 x --gap-lg). */
 .move-tree-layout {
+  --move-tree-chrome: calc(3.5rem + 2 * var(--gap-lg));
   display: grid;
   grid-template-areas: 'board panel';
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -10,12 +12,16 @@
   grid-area: board;
 }
 
+/* The panel runs the full height of the screen; the board sits at the top of its column. */
 .move-tree-layout-panel {
   grid-area: panel;
+  height: calc(100dvh - var(--move-tree-chrome));
+  min-height: 24rem;
 }
 
 @media (max-width: 40rem) {
   .move-tree-layout {
+    --move-tree-chrome: calc(3.5rem + 2 * var(--gap-md));
     grid-template-areas: 'board' 'panel';
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gap-md);

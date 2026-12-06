@@ -1,0 +1,22 @@
+.move-tree-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  height: 100%;
+  text-align: center;
+}
+
+.move-tree-panel-empty p {
+  margin: 0;
+}
+
+.move-tree-panel-empty-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.move-tree-panel-empty-hint {
+  color: var(--ink-muted);
+}
