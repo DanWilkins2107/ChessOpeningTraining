@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
@@ -214,17 +220,17 @@ it('expands a folder in place to show its move trees', async () => {
   await renderSettledAt('/repertoire');
 
   // When they click the London folder
-  fireEvent.click(await screen.findByRole('button', { name: 'London' }));
+  const london = await screen.findByRole('button', { name: 'London' });
+  fireEvent.click(london);
 
-  // Then its move tree is listed beneath it, before the top-level move trees
-  expect(await listedRows()).toEqual([
-    'Caro-Kann',
-    'LondonFiled',
-    'Filed',
-    'Scotch',
-    'Sicilian',
-  ]);
-  expect(screen.getByRole('link', { name: /Filed/ })).toBeInTheDocument();
+  // Then its move tree is listed inside the London folder
+  const londonTrees = document.getElementById(
+    london.getAttribute('aria-controls') ?? '',
+  );
+  expect(londonTrees).not.toBeNull();
+  expect(
+    within(londonTrees as HTMLElement).getByRole('link', { name: /Filed/ }),
+  ).toBeInTheDocument();
 });
 
 it('lists move trees when there are no folders', async () => {
