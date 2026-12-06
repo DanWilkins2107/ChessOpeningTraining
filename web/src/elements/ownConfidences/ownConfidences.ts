@@ -2,8 +2,6 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// Your moves' confidences along the path. Moves missing from the tree count
-// as 0.
 export const ownConfidences = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],

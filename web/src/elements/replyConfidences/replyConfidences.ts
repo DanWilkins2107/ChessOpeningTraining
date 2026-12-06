@@ -2,8 +2,6 @@
 import { findMoveNode } from '../findMoveNode/findMoveNode';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// The confidences of every reply to the move the path ends on. None when the
-// path is missing from the tree.
 export const replyConfidences = (tree: MoveNode[], path: string[]): number[] =>
   (findMoveNode(tree, path)?.children ?? []).map(
     (reply) => reply.confidence ?? 0,

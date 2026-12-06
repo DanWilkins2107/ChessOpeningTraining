@@ -2,8 +2,6 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// Playing the other colour, only the side's moves with no alternative are
-// quizzed. Moves missing from the tree count as 0.
 export const quizzedConfidences = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],
