@@ -25,7 +25,8 @@ export const splitStatus = (
   if (lines.every((line) => lineStatus(side, tree, line) === 'unseen')) {
     return 'unseen';
   }
-  const replyMax = maxConfidence(path.length + 1, side);
+  // The replies are the opponent's: ply 2 for white, ply 1 for black.
+  const replyMax = maxConfidence(side === 'white' ? 2 : 1, side);
   return replyConfidences(tree, path).every(
     (confidence) => confidence === replyMax,
   )

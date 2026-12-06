@@ -17,12 +17,10 @@ export const ownConfidences = (
 };
 
 const confidences = (tree: MoveNode[], path: string[]): number[] => {
-  const found: number[] = [];
-  let nodes = tree;
-  for (const san of path) {
-    const node = nodes.find((candidate) => candidate.san === san);
-    found.push(node?.confidence ?? 0);
-    nodes = node?.children ?? [];
-  }
-  return found;
+  let nodes: MoveNode[] | undefined = tree;
+  return path.map((san) => {
+    const node = nodes?.find((candidate) => candidate.san === san);
+    nodes = node?.children;
+    return node?.confidence ?? 0;
+  });
 };
