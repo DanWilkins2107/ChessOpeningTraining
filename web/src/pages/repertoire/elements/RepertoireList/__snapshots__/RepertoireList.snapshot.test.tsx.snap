@@ -63,6 +63,39 @@ exports[`RepertoireList > matches snapshot 1`] = `
             London
           </span>
         </button>
+        <div
+          aria-hidden="true"
+          class="folder-item-reveal"
+          inert=""
+        >
+          <ul
+            class="folder-item-children"
+            id="_r_0_"
+          >
+            <li>
+              <a
+                class="move-tree-item"
+                data-discover="true"
+                href="/tree/f7a8"
+              >
+                <span
+                  class="pawn-tile"
+                >
+                  <img
+                    alt="white pawn"
+                    class="pawn-tile-icon"
+                    src="/src/shared/pieces/wP.svg"
+                  />
+                </span>
+                <span
+                  class="move-tree-item-name"
+                >
+                  Filed
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </li>
       <li>
         <a

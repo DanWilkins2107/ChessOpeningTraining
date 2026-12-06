@@ -33,7 +33,11 @@ export function FolderItem({
         <FolderTile />
         <span className="folder-item-name">{name}</span>
       </button>
-      {expanded && (
+      <div
+        className="folder-item-reveal"
+        inert={!expanded}
+        aria-hidden={!expanded}
+      >
         <ul id={childrenId} className="folder-item-children">
           {moveTrees.length === 0 ? (
             <li className="folder-item-empty">No move trees yet</li>
@@ -43,7 +47,7 @@ export function FolderItem({
             ))
           )}
         </ul>
-      )}
+      </div>
     </li>
   );
 }

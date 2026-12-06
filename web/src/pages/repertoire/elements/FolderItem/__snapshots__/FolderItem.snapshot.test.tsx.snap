@@ -38,6 +38,22 @@ exports[`FolderItem > matches snapshot 1`] = `
           London
         </span>
       </button>
+      <div
+        aria-hidden="true"
+        class="folder-item-reveal"
+        inert=""
+      >
+        <ul
+          class="folder-item-children"
+          id="_r_0_"
+        >
+          <li
+            class="folder-item-empty"
+          >
+            No move trees yet
+          </li>
+        </ul>
+      </div>
     </li>
   </ul>
 </div>
@@ -81,33 +97,38 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
           London
         </span>
       </button>
-      <ul
-        class="folder-item-children"
-        id="_r_1_"
+      <div
+        aria-hidden="false"
+        class="folder-item-reveal"
       >
-        <li>
-          <a
-            class="move-tree-item"
-            data-discover="true"
-            href="/tree/e5f6"
-          >
-            <span
-              class="pawn-tile"
+        <ul
+          class="folder-item-children"
+          id="_r_1_"
+        >
+          <li>
+            <a
+              class="move-tree-item"
+              data-discover="true"
+              href="/tree/e5f6"
             >
-              <img
-                alt="white pawn"
-                class="pawn-tile-icon"
-                src="/src/shared/pieces/wP.svg"
-              />
-            </span>
-            <span
-              class="move-tree-item-name"
-            >
-              Jobava
-            </span>
-          </a>
-        </li>
-      </ul>
+              <span
+                class="pawn-tile"
+              >
+                <img
+                  alt="white pawn"
+                  class="pawn-tile-icon"
+                  src="/src/shared/pieces/wP.svg"
+                />
+              </span>
+              <span
+                class="move-tree-item-name"
+              >
+                Jobava
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </li>
   </ul>
 </div>

@@ -44,8 +44,24 @@
   white-space: nowrap;
 }
 
+.folder-item-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.folder-item[aria-expanded='true'] + .folder-item-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
 .folder-item-children {
   display: flex;
+  min-height: 0;
+  overflow: hidden;
   flex-direction: column;
   gap: 0.125rem;
   margin: 0 0 0 1.75rem;
@@ -59,4 +75,11 @@
   font-size: 0.9rem;
   font-style: italic;
   opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-item-chevron,
+  .folder-item-reveal {
+    transition: none;
+  }
 }
