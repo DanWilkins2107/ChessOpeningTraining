@@ -58,7 +58,7 @@ it('leaves sign in out of history when sending a signed-in user on', async () =>
 
 it('signs in and returns to the return path', async () => {
   // Given a signed-out visitor on sign in with a return path
-  const memoryRouter = renderAt('/sign-in?next=%2F%3Ffolder%3Dab12');
+  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire%3Ffolder%3Dab12');
   await authSettled();
 
   // When they submit correct credentials
@@ -66,9 +66,9 @@ it('signs in and returns to the return path', async () => {
 
   // Then they are signed in at the return path
   expect(
-    await screen.findByRole('heading', { name: 'Chess Opening Training' }),
+    await screen.findByRole('heading', { name: 'Repertoire' }),
   ).toBeInTheDocument();
-  expect(pathOf(memoryRouter)).toBe('/?folder=ab12');
+  expect(pathOf(memoryRouter)).toBe('/repertoire?folder=ab12');
 });
 
 it('signs in without the browser submitting the form', async () => {
