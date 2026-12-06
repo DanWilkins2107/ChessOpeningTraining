@@ -19,6 +19,14 @@ it('heads the panel with the move tree name', async () => {
   ).toBeInTheDocument();
 });
 
+it('shows the Moves, Engine and Book tabs under the name', async () => {
+  renderMoveTreeDetails({ name: 'Main line', side: 'white' });
+
+  expect(
+    await screen.findByRole('tablist', { name: 'Move tree panel' }),
+  ).toBeInTheDocument();
+});
+
 it.each([
   ['white', ['a8, black rook', 'a1, white rook']],
   ['black', ['h1, white rook', 'h8, black rook']],
