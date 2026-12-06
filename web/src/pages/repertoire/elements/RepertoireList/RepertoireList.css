@@ -23,25 +23,13 @@
   cursor: pointer;
 }
 
-.repertoire-list-new-move-tree img {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.repertoire-list-new-move-tree-plus {
-  position: absolute;
-  right: 0.1rem;
-  bottom: 0.1rem;
-  display: grid;
-  place-items: center;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 50%;
-  background: var(--surface-raised);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 800;
-  line-height: 1;
+.repertoire-list-new-move-tree svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
 .repertoire-list-new-move-tree:hover,

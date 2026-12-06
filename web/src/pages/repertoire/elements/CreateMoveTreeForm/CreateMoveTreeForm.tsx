@@ -61,16 +61,20 @@ export function CreateMoveTreeForm({
           aria-label="Side"
         >
           {(['white', 'black'] as const).map((option) => (
-            <label key={option} className="create-move-tree-side-option">
+            <label
+              key={option}
+              className="create-move-tree-side-option"
+              title={option === 'white' ? 'White' : 'Black'}
+            >
               <input
                 type="radio"
                 name="side"
                 value={option}
                 checked={side === option}
+                aria-label={option === 'white' ? 'White' : 'Black'}
                 onChange={() => setSide(option)}
               />
               <img src={PIECES[option === 'white' ? 'P' : 'p'].image} alt="" />
-              <span>{option === 'white' ? 'White' : 'Black'}</span>
             </label>
           ))}
         </div>

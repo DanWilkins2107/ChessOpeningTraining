@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
 import { CreateMoveTreeForm } from '../CreateMoveTreeForm/CreateMoveTreeForm';
-import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
@@ -57,10 +56,9 @@ export function RepertoireList() {
               close();
             }}
           >
-            <img src={PIECES.P.image} alt="" />
-            <span className="repertoire-list-new-move-tree-plus" aria-hidden="true">
-              +
-            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
           <button
             type="button"
