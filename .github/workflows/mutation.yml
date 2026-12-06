@@ -4,16 +4,27 @@ on:
   schedule:
     - cron: '0 4 * * *'
   workflow_dispatch:
+  # Only PRs titled "mutation-fix ..." run the job; see the `if` below.
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
 
-concurrency:
-  group: mutation
-  cancel-in-progress: false
-
 jobs:
   mutation:
+    # PRs run only when titled "mutation-fix ..." (startsWith is
+    # case-insensitive). Edits count only when they change the title.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (startsWith(github.event.pull_request.title, 'mutation-fix') &&
+       (github.event.action != 'edited' || github.event.changes.title))
+    # On the job, not the workflow, so skipped runs never cancel a live one.
+    # Nightly and manual runs share one group and never cancel each other.
+    # Each PR gets its own group, so a new push cancels that PR's old run.
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('mutation-pr-{0}', github.event.pull_request.number) || 'mutation' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
