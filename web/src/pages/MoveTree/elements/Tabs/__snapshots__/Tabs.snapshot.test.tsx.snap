@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tabs > matches snapshot 1`] = `
+<div>
+  <div
+    class="tabs"
+  >
+    <div
+      aria-label="Panel"
+      class="tabs-list"
+      role="tablist"
+    >
+      <button
+        aria-controls="_r_0_-panel-0"
+        aria-selected="true"
+        class="tabs-tab"
+        id="_r_0_-tab-0"
+        role="tab"
+        tabindex="0"
+        type="button"
+      >
+        Moves
+      </button>
+      <button
+        aria-controls="_r_0_-panel-1"
+        aria-selected="false"
+        class="tabs-tab"
+        id="_r_0_-tab-1"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Engine
+      </button>
+    </div>
+    <div
+      aria-labelledby="_r_0_-tab-0"
+      class="tabs-panel"
+      id="_r_0_-panel-0"
+      role="tabpanel"
+      tabindex="0"
+    >
+      No moves yet.
+    </div>
+    <div
+      aria-labelledby="_r_0_-tab-1"
+      class="tabs-panel"
+      hidden=""
+      id="_r_0_-panel-1"
+      role="tabpanel"
+      tabindex="0"
+    >
+      Engine is off.
+    </div>
+  </div>
+</div>
+`;
