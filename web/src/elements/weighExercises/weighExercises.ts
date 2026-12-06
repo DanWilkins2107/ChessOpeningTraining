@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- cbef563b 2026-12-21 landed ahead of the training session (aaf71c83), its first consumer.
+// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { confidencePercent } from '../confidencePercent/confidencePercent';
 import { deriveExercises } from '../deriveExercises/deriveExercises';
