@@ -18,3 +18,11 @@
 .empty-repertoire-title {
   font-size: var(--text-lg);
 }
+
+.empty-repertoire-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-sm);
+  width: min(100%, 16rem);
+}

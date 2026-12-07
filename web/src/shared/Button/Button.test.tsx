@@ -31,6 +31,23 @@ it('styles a danger button in red', () => {
   );
 });
 
+it('styles a secondary button as an outline', () => {
+  // Given a secondary button
+  render(
+    <Button disabled={false} secondary>
+      Create folder
+    </Button>,
+  );
+
+  // When it renders
+
+  // Then it has the base and secondary styles
+  expect(screen.getByRole('button', { name: 'Create folder' })).toHaveClass(
+    'button button-secondary',
+    { exact: true },
+  );
+});
+
 it('submits its form by default', () => {
   // Given a button with no click handler
   render(<Button disabled={false}>Save</Button>);

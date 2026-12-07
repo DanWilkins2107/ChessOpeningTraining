@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RepertoireActions > matches snapshot 1`] = `
+<div>
+  <div
+    class="repertoire-actions"
+  >
+    <button
+      aria-expanded="true"
+      aria-label="New move tree"
+      class="repertoire-action"
+      title="New move tree"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+      >
+        <path
+          class="repertoire-action-plus"
+          d="M12 5v14M5 12h14"
+        />
+      </svg>
+    </button>
+    <button
+      aria-expanded="false"
+      aria-label="New folder"
+      class="repertoire-action"
+      title="New folder"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"
+        />
+        <path
+          class="repertoire-action-plus repertoire-action-folder-plus"
+          d="M12 10v6M9 13h6"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;

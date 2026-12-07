@@ -1,7 +1,9 @@
 import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
+import { CreateMoveTreeForm } from '../CreateMoveTreeForm/CreateMoveTreeForm';
 import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
+import { RepertoireActions } from '../RepertoireActions/RepertoireActions';
 import { RepertoireCard } from '../RepertoireCard/RepertoireCard';
 import { useNamingRow } from '../useNamingRow/useNamingRow';
 import { useRepertoire } from '../useRepertoire/useRepertoire';
@@ -9,7 +11,22 @@ import './RepertoireList.css';
 
 export function RepertoireList() {
   const repertoire = useRepertoire();
-  const { naming, closed, opener, open, toggle, close } = useNamingRow();
+  const {
+    naming: namingFolder,
+    closed: folderClosed,
+    opener: folderOpener,
+    toggle: toggleFolder,
+    close: closeFolder,
+    dismiss: dismissFolder,
+  } = useNamingRow();
+  const {
+    naming: namingMoveTree,
+    closed: moveTreeClosed,
+    opener: moveTreeOpener,
+    toggle: toggleMoveTree,
+    close: closeMoveTree,
+    dismiss: dismissMoveTree,
+  } = useNamingRow();
   const folders = repertoire.folders.filter(
     (folder) => folder.parent_id === null,
   );
@@ -18,41 +35,67 @@ export function RepertoireList() {
   );
   const empty = folders.length === 0 && moveTrees.length === 0;
 
-  async function folderCreated() {
-    await repertoire.refetch();
-    close();
+  // Only one naming row is open at a time.
+  function pressMoveTree() {
+    dismissFolder();
+    toggleMoveTree();
   }
 
-  if (empty && !naming) {
-    return <EmptyRepertoire onCreateFolder={open} focusCreate={closed} />;
+  function pressFolder() {
+    dismissMoveTree();
+    toggleFolder();
+  }
+
+  async function folderCreated() {
+    await repertoire.refetch();
+    closeFolder();
+  }
+
+  async function moveTreeCreated() {
+    await repertoire.refetch();
+    closeMoveTree();
+  }
+
+  if (empty && !namingFolder && !namingMoveTree) {
+    return (
+      <EmptyRepertoire
+        onCreateMoveTree={pressMoveTree}
+        onCreateFolder={pressFolder}
+        focusCreateMoveTree={moveTreeClosed}
+        focusCreateFolder={folderClosed}
+      />
+    );
   }
 
   return (
     <>
       {!empty && (
-        <button
-          type="button"
-          ref={opener}
-          className="repertoire-list-new-folder"
-          aria-label="New folder"
-          title="New folder"
-          aria-expanded={naming}
-          onClick={toggle}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
-            <path
-              className="repertoire-list-new-folder-plus"
-              d="M12 10v6M9 13h6"
-            />
-          </svg>
-        </button>
+        <RepertoireActions
+          namingMoveTree={namingMoveTree}
+          namingFolder={namingFolder}
+          moveTreeOpener={moveTreeOpener}
+          folderOpener={folderOpener}
+          onMoveTree={pressMoveTree}
+          onFolder={pressFolder}
+        />
       )}
       <RepertoireCard>
         <ul className="repertoire-list">
-          {naming && (
+          {namingMoveTree && (
             <li>
-              <CreateFolderForm onCreated={folderCreated} onCancel={close} />
+              <CreateMoveTreeForm
+                folderId={null}
+                onCreated={moveTreeCreated}
+                onCancel={closeMoveTree}
+              />
+            </li>
+          )}
+          {namingFolder && (
+            <li>
+              <CreateFolderForm
+                onCreated={folderCreated}
+                onCancel={closeFolder}
+              />
             </li>
           )}
           {folders.map((folder) => (

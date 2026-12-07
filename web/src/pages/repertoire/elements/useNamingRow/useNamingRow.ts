@@ -15,11 +15,15 @@ export function useNamingRow() {
     naming,
     closed,
     opener,
-    open: () => setNaming(true),
     toggle: () => setNaming(!naming),
     close: () => {
       setNaming(false);
       setClosed(true);
+    },
+    // Closes without taking focus back, for when another row is opening.
+    dismiss: () => {
+      setNaming(false);
+      setClosed(false);
     },
   };
 }
