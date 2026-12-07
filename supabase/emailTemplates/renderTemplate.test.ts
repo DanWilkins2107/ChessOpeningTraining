@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { LAYOUT, SLOT } from './tests-shared/layout';
 import { renderTemplate } from './renderTemplate';
 
-const SLOT = '<!-- insert content here -->';
-const LAYOUT = `<html><body>\n${SLOT}\n</body></html>\n`;
 const SLOT_ERROR = `The layout must contain ${SLOT} exactly once`;
 
 describe('renderTemplate', () => {

@@ -9,10 +9,8 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LAYOUT } from './tests-shared/layout';
 import { writeTemplates } from './emailTemplates';
-
-const SLOT = '<!-- insert content here -->';
-const LAYOUT = `<html><body>\n${SLOT}\n</body></html>\n`;
 
 describe('writeTemplates', () => {
   let dir: string;
