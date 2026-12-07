@@ -55,6 +55,7 @@ export default defineConfig({
         'web/meta/**/*.ts',
         'supabase/meta/**/*.ts',
         'supabase/emailTemplates/emailTemplates.ts',
+        'supabase/emailTemplates/renderTemplate.ts',
         'web/src/**/*.{ts,tsx}',
       ],
       exclude: ['**/*.test.{ts,tsx}', '**/tests-shared/**'],
