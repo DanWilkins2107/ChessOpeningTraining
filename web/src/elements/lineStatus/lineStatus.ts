@@ -4,14 +4,11 @@ import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// Derived fresh from the confidences, so a wrong answer can drop a finished
-// line back to active. Moves missing from the tree count as 0.
 export const lineStatus = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],
   path: string[],
 ): ExerciseStatus => {
-  // White plays the even path indexes, black the odd ones.
   const firstOwnIndex = side === 'white' ? 0 : 1;
   const own = confidences(tree, path).filter(
     (_, index) => index % 2 === firstOwnIndex,

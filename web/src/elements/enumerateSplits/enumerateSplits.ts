@@ -3,8 +3,6 @@ import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// White plays the even depths, black the odd ones. A split is one of your
-// moves that the opponent has 2+ replies to, so its path ends on that move.
 export const enumerateSplits = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],

@@ -2,7 +2,5 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { CHECK_VIOLATION } from '../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 
-// The database refuses moves over the ply, line or size cap with a
-// check_violation, and its message says which cap.
 export const isMovesCapError = ({ code }: PostgrestError) =>
   code === CHECK_VIOLATION;

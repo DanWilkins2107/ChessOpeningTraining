@@ -9,8 +9,6 @@ import {
 
 export type UseProfileSettings = Record<ProfileSetting, boolean>;
 
-// A user without a profiles row has never saved a setting, so they get the
-// columns' defaults.
 const DEFAULTS: UseProfileSettings = {
   animate_pieces: true,
   show_move_hints: true,

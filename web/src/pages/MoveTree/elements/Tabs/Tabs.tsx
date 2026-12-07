@@ -62,7 +62,6 @@ export function Tabs({ label, tabs }: TabsProps) {
   );
 }
 
-// Arrow keys wrap round; Home and End jump to the ends.
 function keyTarget(key: string, selected: number, count: number) {
   switch (key) {
     case 'ArrowLeft':

@@ -18,7 +18,6 @@ const app: InlineConfig = {
 
 type Violation = { directive: string; blocked: string };
 
-// openProductionBuild exposes this to the page to report violations.
 declare function reportViolation(violation: Violation): void;
 
 let browser: Browser;

@@ -3,7 +3,6 @@ import type { ComponentType, ReactNode } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 type LoadBoundaryProps = {
-  // null when the content handles its own loading.
   Loading: ComponentType | null;
   LoadError: ComponentType;
   children: ReactNode;

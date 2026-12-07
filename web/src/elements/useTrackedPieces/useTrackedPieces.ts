@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { trackPieces } from '../trackPieces/trackPieces';
 import type { PlacedPiece } from '../placedPiece/placedPiece';
 
-// Ids come from the previous placement, so the Board has to remember where the
-// pieces were rather than only the position it was last handed.
 export function useTrackedPieces(position: string): PlacedPiece[] {
   const [shown, setShown] = useState(() => ({
     position,

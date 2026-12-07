@@ -27,7 +27,6 @@ async function createUser(credentials: Credentials, emailConfirmed: boolean) {
   return data.user.id;
 }
 
-// A test may have deleted the account itself.
 async function removeUser(id: string) {
   const { error } = await adminClient.auth.admin.deleteUser(id);
   if (error && error.code !== 'user_not_found') throw error;
@@ -43,8 +42,6 @@ async function signInWith(client: SupabaseClient, credentials: Credentials) {
 const signInAs = (credentials: Credentials) => () =>
   signInWith(supabase, credentials);
 
-// A separate client signed in as the user, for seeding data or acting as
-// another device without touching the app's session.
 const signedInClientAs = (credentials: Credentials) =>
   async function signedInClient() {
     const client = createClient(
@@ -81,7 +78,6 @@ export function registerTestUser({
   };
 }
 
-// A user for one test only, created in that test's given.
 export async function createTestUser({
   emailConfirmed = true,
   password,
@@ -102,8 +98,6 @@ export async function createTestUser({
   };
 }
 
-// An email for the app to sign up itself. Generating a link returns the
-// account's id for deletion, creating the account if no test did.
 export function registerSignUpEmail() {
   const email = `test-${crypto.randomUUID()}@example.test`;
 

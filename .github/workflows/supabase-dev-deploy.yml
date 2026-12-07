@@ -1,8 +1,5 @@
 name: supabase-dev-deploy
 
-# Deploys supabase/ to the hosted dev project: migrations, config.toml (auth
-# settings and email templates), the edge function secrets, then the edge
-# functions. `config push` prints the diff before applying it.
 on:
   push:
     branches: [main]

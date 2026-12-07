@@ -3,7 +3,6 @@ import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// Returns only the trees whose moves changed, ready to save.
 export function setMoveConfidence(
   trees: ChosenMoveTree[],
   side: ChosenMoveTree['side'],
@@ -22,7 +21,6 @@ export function setMoveConfidence(
     });
 }
 
-// Hands back the same array when nothing changed.
 function withConfidence(
   moves: MoveNode[],
   [san, ...rest]: string[],

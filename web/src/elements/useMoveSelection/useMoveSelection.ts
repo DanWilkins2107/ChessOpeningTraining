@@ -19,7 +19,6 @@ const selectionAt = (position: string, square: string) => {
     : null;
 };
 
-// The pawn waits on the promotion square while the piece is picked.
 const pawnMoved = (
   position: string,
   from: string,
@@ -69,7 +68,6 @@ export function useMoveSelection(
     return picked !== null;
   };
 
-  // The board only shows the picker while a promotion is pending.
   const promote = (piece: PieceSymbol) => {
     setPromotion(null);
     onMove!({ from: promoting!.from, to: promoting!.to, promotion: piece });
