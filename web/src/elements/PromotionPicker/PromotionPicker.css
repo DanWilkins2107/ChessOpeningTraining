@@ -1,4 +1,3 @@
-/* Washes out the board, so it reads as paused until a piece is picked. */
 .promotion-picker {
   position: absolute;
   z-index: 3;
@@ -9,13 +8,11 @@
   background: var(--scrim);
 }
 
-/* Covers the whole page, so a click anywhere off the choices cancels. */
 .promotion-picker-backdrop {
   position: fixed;
   inset: 0;
 }
 
-/* A strip across the middle of the board holding the choices. */
 .promotion-picker-bar {
   position: relative;
   display: flex;
