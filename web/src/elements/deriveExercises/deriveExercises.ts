@@ -12,8 +12,6 @@ import { splitStatus } from '../splitStatus/splitStatus';
 
 type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
 
-// Statuses come fresh from the confidences on every call, so nothing is stored
-// and a scoring update just means deriving again.
 export const deriveExercises = (
   trees: Trees,
 ): (Exercise & { status: ExerciseStatus })[] =>

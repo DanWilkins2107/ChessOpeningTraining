@@ -9,7 +9,6 @@ export type TrainedMove = {
 const USER_MAX_CONFIDENCE = 5;
 const OPPONENT_MAX_CONFIDENCE = 2;
 
-// Plies count from 0, so white plays the even ones.
 const isUserPly = (ply: number, side: Side) =>
   (ply % 2 === 0) === (side === 'white');
 
@@ -24,7 +23,6 @@ function trainedConfidence(
   return Math.min(maxConfidence, Math.max(0, (move.confidence ?? 0) + change));
 }
 
-// Undefined when the path is not in the moves.
 export function applyConfidenceChanges(
   moves: TrainedMove[],
   side: Side,

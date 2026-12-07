@@ -1,7 +1,3 @@
-// Signing out clears this device's session, so the account page is gone before
-// it could report anything. It hands the outcome to the sign-in page as a query
-// parameter instead, and that page looks the wording up here.
-//
 // There is no failure wording: `scope: 'local'` drops this device's session
 // whether or not the server confirms it, and never touches other devices, so
 // every sign out ends the same way for the person pressing the button.

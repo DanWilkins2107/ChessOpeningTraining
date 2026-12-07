@@ -25,7 +25,6 @@ export function PromotionPicker({
       role="dialog"
       aria-label="Promote pawn"
       className="promotion-picker"
-      // A press on the picker is not a press on the square beneath it.
       onPointerDown={(event) => event.stopPropagation()}
       onKeyDown={(event) => {
         if (event.key === 'Escape') onCancel();

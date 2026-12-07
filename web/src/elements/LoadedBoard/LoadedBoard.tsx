@@ -41,7 +41,6 @@ export function LoadedBoard({
   const { selected, choose, pickUp, promoting, promote, cancelPromotion } =
     useMoveSelection(fen, onMove);
   const pieces = useTrackedPieces(promoting?.shown ?? fen);
-  // A drop is a click on the square it lands on.
   const { dragged, pointerProps } = usePieceDrag({
     files,
     ranks,

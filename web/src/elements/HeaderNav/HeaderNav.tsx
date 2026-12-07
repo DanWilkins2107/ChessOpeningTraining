@@ -9,14 +9,6 @@ export function HeaderNav() {
     ({ handle }) => handle === PROTECTED_ROUTE_HANDLE,
   );
 
-  // The route's own handle decides which signed-in links show, not the user, so
-  // they are there from the first paint of a protected page. A visitor who
-  // turns out to be nobody is redirected to sign in, which is public, and those
-  // links go with them.
-  //
-  // Account is offered everywhere, signed in or not: following it from a public
-  // page redirects to sign in carrying `next=/account`, which lands them on the
-  // account page once they are in.
   return (
     <nav className="header-nav">
       {onProtectedPage && (

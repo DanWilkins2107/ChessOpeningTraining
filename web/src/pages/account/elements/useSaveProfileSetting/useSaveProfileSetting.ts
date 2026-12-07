@@ -24,8 +24,6 @@ export function useSaveProfileSetting(setting: ProfileSetting) {
     timer.current = setTimeout(saveLatest, SAVE_DELAY_MS);
   }
 
-  // One save at a time, so they land in order. A choice made while one is in
-  // flight is picked up when it returns.
   async function saveLatest() {
     if (sending.current) return;
     sending.current = true;

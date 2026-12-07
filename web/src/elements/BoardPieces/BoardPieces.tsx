@@ -9,8 +9,6 @@ type BoardPiecesProps = {
   dragged?: string;
 };
 
-// One layer over the whole board rather than a child per square: a piece that
-// changes square keeps its element, so the transform animates it there.
 export function BoardPieces({
   files,
   ranks,

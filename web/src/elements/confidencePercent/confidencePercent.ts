@@ -5,7 +5,6 @@ import type { MoveNode } from '../MoveNode/MoveNode';
 
 type Score = { confidence: number; max: number };
 
-// Weighted by move count across the trees; pass one tree for its own percent.
 export function confidencePercent(
   trees: Pick<ChosenMoveTree, 'side' | 'moves'>[],
 ): number {

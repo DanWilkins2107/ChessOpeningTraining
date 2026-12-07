@@ -15,16 +15,11 @@ import { signOutNotice } from './elements/signOutNotice/signOutNotice';
 import { withoutSignOutNotice } from './elements/withoutSignOutNotice/withoutSignOutNotice';
 import './page.css';
 
-// A signed-in visitor has no business on the form and is sent on, unless they
-// have just signed out here: signing out lands them on this page before the
-// session has finished clearing, and bouncing them would lose the notice.
 const sendsUserOn = (
   user: ReturnType<typeof useUser>,
   notice: string | undefined,
 ) => Boolean(user) && notice === undefined;
 
-// Both inputs are required, so the browser's validity means a well-formed
-// email and a non-empty password. Sign in stays disabled until then.
 const cannotSubmit = (pending: boolean, fieldsValid: boolean | undefined) =>
   pending || !fieldsValid;
 
