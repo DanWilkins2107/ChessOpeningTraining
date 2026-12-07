@@ -72,9 +72,9 @@ it('shows the account page to a signed-in user', async () => {
 });
 
 it('opens the repertoire from the header link for a signed-in user', async () => {
-  // Given a signed-in user on the home page
+  // Given a signed-in user on the account page
   await signIn();
-  const memoryRouter = renderAt('/');
+  const memoryRouter = renderAt('/account');
   await authSettled();
 
   // When they follow the Repertoire link
