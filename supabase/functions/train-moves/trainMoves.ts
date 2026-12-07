@@ -2,24 +2,16 @@ import type {
   Sql,
   TransactionSql,
 } from 'https://deno.land/x/postgresjs@v3.4.7/mod.js';
+import { RejectedTraining } from './RejectedTraining.ts';
 import type { TrainingRequest } from './trainingRequest.ts';
 import {
   applyConfidenceChanges,
-  userMoveCount,
-  type Side,
   type TrainedMove,
 } from './applyConfidenceChanges.ts';
+import type { Side } from './isUserPly.ts';
+import { userMoveCount } from './userMoveCount.ts';
 
 type MoveTree = { id: string; side: Side; moves: TrainedMove[] };
-
-export class RejectedTraining extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-  ) {
-    super(message);
-  }
-}
 
 async function lockedMoveTrees(
   tx: TransactionSql,

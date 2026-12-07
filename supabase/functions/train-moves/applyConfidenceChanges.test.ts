@@ -1,9 +1,6 @@
 import { expect, it } from 'vitest';
 import { move } from '../../../web/src/tests-shared/moveNode';
-import {
-  applyConfidenceChanges,
-  userMoveCount,
-} from './applyConfidenceChanges';
+import { applyConfidenceChanges } from './applyConfidenceChanges';
 
 const BRANCHING_MOVES = [
   move('e4', move('c6', move('d4'), move('Nc3'))),
@@ -51,11 +48,4 @@ it('returns undefined when the path is not in the moves', () => {
   expect(
     applyConfidenceChanges(BRANCHING_MOVES, 'white', ['e4', 'e5'], [1, 1]),
   ).toBeUndefined();
-});
-
-it.each([
-  ['white', 2],
-  ['black', 1],
-] as const)('counts the %s moves on a three-ply path', (side, count) => {
-  expect(userMoveCount(['e4', 'c6', 'd4'], side)).toBe(count);
 });
