@@ -6,7 +6,7 @@ import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import { PawnTile } from '../PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import { useCreateMoveTree } from '../useCreateMoveTree/useCreateMoveTree';
-import '../CreateFolderForm/CreateFolderForm.css';
+import '../NamingRow/NamingRow.css';
 import './CreateMoveTreeForm.css';
 
 const NAME_MAX_LENGTH = 100;
@@ -47,11 +47,11 @@ export function CreateMoveTreeForm({
   }
 
   return (
-    <form className="create-folder-form" onSubmit={submit}>
-      <div className="create-folder-fields create-move-tree-fields">
+    <form className="naming-row" onSubmit={submit}>
+      <div className="naming-row-fields create-move-tree-fields">
         <PawnTile side={side} />
         <input
-          className="create-folder-name"
+          className="naming-row-name"
           aria-label="Move tree name"
           type="text"
           autoComplete="off"

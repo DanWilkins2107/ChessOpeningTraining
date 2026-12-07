@@ -3,10 +3,10 @@
 exports[`CreateMoveTreeForm > matches snapshot 1`] = `
 <div>
   <form
-    class="create-folder-form"
+    class="naming-row"
   >
     <div
-      class="create-folder-fields create-move-tree-fields"
+      class="naming-row-fields create-move-tree-fields"
     >
       <span
         class="pawn-tile"
@@ -20,7 +20,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
       <input
         aria-label="Move tree name"
         autocomplete="off"
-        class="create-folder-name"
+        class="naming-row-name"
         maxlength="100"
         required=""
         type="text"
