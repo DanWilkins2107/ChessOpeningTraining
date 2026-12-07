@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { Navigate, createBrowserRouter } from 'react-router-dom';
 import { ProtectedLayout } from '../ProtectedLayout/ProtectedLayout';
 import { PROTECTED_ROUTE_HANDLE } from '../routes/routes.constants';
 import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
@@ -25,7 +25,6 @@ import {
 import { DeleteAccount } from '../../pages/account/delete/page';
 import { DELETE_ACCOUNT_ROUTE_PATH } from '../../pages/account/delete/router.constants';
 import { ForgotPassword } from '../../pages/(auth)/forgot-password/page';
-import { Home } from '../../pages/page';
 import { NotFound } from '../../pages/(not-found)/page';
 import { SetNewPassword } from '../../pages/(auth)/set-new-password/page';
 import { SignIn } from '../../pages/(auth)/sign-in/page';
@@ -43,7 +42,10 @@ export const router = createBrowserRouter([
         element: <ProtectedLayout />,
         handle: PROTECTED_ROUTE_HANDLE,
         children: [
-          { index: true, element: <Home /> },
+          {
+            index: true,
+            element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
+          },
           { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
           { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
           {

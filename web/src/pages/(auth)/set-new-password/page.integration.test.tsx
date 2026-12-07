@@ -24,7 +24,7 @@ const ruleList = () =>
   screen.findByRole('list', { name: 'Password needs' }, SERVER);
 
 const atHome = () =>
-  screen.findByRole('heading', { name: 'Chess Opening Training' }, SERVER);
+  screen.findByRole('heading', { name: 'Repertoire' }, SERVER);
 
 const rejection = () => screen.findByRole('alert', {}, SERVER);
 
@@ -200,7 +200,7 @@ it('sends them home once the password is saved', async () => {
   await atHome();
 
   // Then they are home
-  expect(pathOf(memoryRouter)).toBe('/');
+  expect(pathOf(memoryRouter)).toBe('/repertoire');
 });
 
 it('leaves the spent reset link out of history', async () => {
