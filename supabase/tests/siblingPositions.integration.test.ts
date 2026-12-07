@@ -62,7 +62,6 @@ it.each(TABLES)(
 
     // Then each goes after its own siblings
     expect(created.map(({ position }) => position)).toEqual(
-      // A folder is itself a root sibling of the other folders.
       config.table === 'folders' ? [2, 0, 3, 1] : [1, 0, 2, 1],
     );
   },
@@ -136,7 +135,6 @@ const moveRow = (
   position: number,
 ) => client.rpc(move, { id, [parentColumn]: parentId, position });
 
-// The ids of a parent's rows in position order, checking the positions run 0..n-1.
 async function childIds(
   { table, parentColumn }: (typeof TABLES)[number],
   parentId: string,

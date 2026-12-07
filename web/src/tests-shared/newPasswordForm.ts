@@ -1,7 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react';
 
-// Every wait here is on the test stack, and saving makes it hash the password,
-// which outlasts Testing Library's default one-second wait.
 export const SERVER = { timeout: 3000 };
 
 export const saveButton = () =>

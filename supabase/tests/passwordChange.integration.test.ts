@@ -3,8 +3,6 @@ import { latestMailTo } from './tests-shared/mailpit';
 import { signedToken } from './tests-shared/signedToken';
 import { anonClient, signedInUser } from './tests-shared/testUsers';
 
-// The auth server asks for a code only from a session over a day old, which a
-// test cannot wait for. A token with no session at all is treated the same way.
 async function staleSessionUser() {
   const { id, email } = await signedInUser();
   const now = Math.floor(Date.now() / 1000);

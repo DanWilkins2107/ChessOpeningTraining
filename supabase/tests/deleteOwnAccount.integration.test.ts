@@ -39,8 +39,6 @@ async function signedInByMagicLink() {
   return { id, client };
 }
 
-// The auth server only stamps the time a password was entered, so a stale
-// entry has to be signed here.
 function clientWithPasswordEnteredSecondsAgo(id: string, seconds: number) {
   const now = Math.floor(Date.now() / 1000);
   const token = signedToken({

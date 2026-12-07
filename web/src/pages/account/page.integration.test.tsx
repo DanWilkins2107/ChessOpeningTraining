@@ -19,8 +19,6 @@ async function accountPage() {
 const pressSignOut = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
 
-// Sign out reports twice: in progress, then success once the server has
-// answered. Waiting for the wording pins the test to the settled one.
 const signOutSettles = () =>
   vi.waitFor(() =>
     expect(screen.getByRole('status')).toHaveTextContent('Sign out successful'),

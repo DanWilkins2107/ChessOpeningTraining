@@ -4,7 +4,6 @@ import { ROOK_ON_H5, ROOKS_HOME } from '../../tests-shared/rookPositions';
 import { LoadedBoard } from './LoadedBoard';
 import { PIECES } from '../../shared/pieces/pieces.constants';
 
-// A promise use() reads straight away, so the board draws without suspending.
 const settled = (fen: string) =>
   Object.assign(Promise.resolve(fen), { status: 'fulfilled', value: fen });
 
@@ -1092,7 +1091,6 @@ it('keeps pieces still when animation is off', () => {
   expect(pieceImages()[0]).toHaveClass('board-piece-still');
 });
 
-// The board sits 100px in and 50px down, each square 100px across.
 const BOARD_LEFT = 100;
 const BOARD_TOP = 50;
 
