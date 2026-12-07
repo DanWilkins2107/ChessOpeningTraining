@@ -2,7 +2,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--gap-md);
+  /* A fixed height, so the header must never wrap onto a second line. */
   height: var(--header-height);
+  white-space: nowrap;
   padding: var(--gap-md);
   background: var(--surface-raised);
   border-bottom: 1px solid var(--border);
@@ -12,6 +15,10 @@
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  /* On narrow screens the wordmark gives way to the nav, cut short with an ellipsis. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .root-layout-main {
