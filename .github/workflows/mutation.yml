@@ -4,7 +4,6 @@ on:
   schedule:
     - cron: '0 4 * * *'
   workflow_dispatch:
-  # Only PRs titled "mutation-fix ..." run the job; see the `if` below.
   pull_request:
     types: [opened, edited, synchronize, reopened]
 
