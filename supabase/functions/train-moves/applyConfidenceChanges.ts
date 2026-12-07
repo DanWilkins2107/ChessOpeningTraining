@@ -1,4 +1,4 @@
-export type Side = 'white' | 'black';
+import { isUserPly, type Side } from './isUserPly.ts';
 
 export type TrainedMove = {
   san: string;
@@ -8,13 +8,6 @@ export type TrainedMove = {
 
 const USER_MAX_CONFIDENCE = 5;
 const OPPONENT_MAX_CONFIDENCE = 2;
-
-// Plies count from 0, so white plays the even ones.
-const isUserPly = (ply: number, side: Side) =>
-  (ply % 2 === 0) === (side === 'white');
-
-export const userMoveCount = (path: string[], side: Side) =>
-  path.filter((_, ply) => isUserPly(ply, side)).length;
 
 function trainedConfidence(
   move: TrainedMove,

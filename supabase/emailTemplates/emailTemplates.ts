@@ -6,20 +6,12 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
+import { renderTemplate } from './renderTemplate.ts';
 
-const CONTENT_SLOT = '<!-- insert content here -->';
 const LAYOUT = 'layout.html';
 const BODIES = 'bodies';
 const BUILT = 'built';
 const HTML = /\.html$/;
-
-export function renderTemplate(layout: string, body: string): string {
-  const [before, after, ...extra] = layout.split(CONTENT_SLOT);
-  if (after === undefined || extra.length > 0) {
-    throw new Error(`${LAYOUT} must contain ${CONTENT_SLOT} exactly once`);
-  }
-  return before + body.trimEnd() + after;
-}
 
 export function writeTemplates(templatesDir: string): void {
   const bodiesDir = path.join(templatesDir, BODIES);
