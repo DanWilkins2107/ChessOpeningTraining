@@ -1,37 +1,34 @@
 import postgres from 'postgres';
 import { env } from 'node:process';
 import { afterAll, expect, it } from 'vitest';
-import { move } from '../../web/src/tests-shared/moveNode';
-import {
-  RejectedTraining,
-  trainMoves,
-} from '../functions/train-moves/trainMoves';
-import { admin, signedInUser } from './tests-shared/testUsers';
+import { trainMove } from '../functions/train-moves/trainMove';
+import type { TrainingEvent } from '../functions/train-moves/trainingEvent';
+import { admin, deleteUser, signedInUser } from './tests-shared/testUsers';
+import { utcDay } from './tests-shared/utcDay';
 
 const sql = postgres(env.SUPABASE_DB_URL!);
 afterAll(() => sql.end());
 
-const CARO_KANN = [move('e4', move('c6', move('d4'), move('Nc3'))), move('d4')];
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
+const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 
-const todayUtc = () => new Date().toISOString().slice(0, 10);
+const event = (change: Partial<TrainingEvent> = {}): TrainingEvent => ({
+  position: START,
+  san: 'e4',
+  correct: true,
+  side: 'white',
+  day: utcDay(),
+  ...change,
+});
 
-async function ownedMoveTree(
-  ownerId: string,
-  side: 'white' | 'black' = 'white',
-  moves: object[] = CARO_KANN,
-) {
-  const { data, error } = await admin
-    .from('move_trees')
-    .insert({ owner_id: ownerId, name: 'Caro-Kann', side, moves })
-    .select()
-    .single();
-  if (error) throw error;
-  return data.id;
-}
-
-const storedMoves = async (id: string) =>
-  (await admin.from('move_trees').select('moves').eq('id', id).single()).data
-    ?.moves;
+const storedEvents = async (ownerId: string) =>
+  (
+    await admin
+      .from('training_events')
+      .select('side, position, san, correct, day')
+      .eq('owner_id', ownerId)
+      .order('id')
+  ).data;
 
 const movesTrained = async (ownerId: string) =>
   (
@@ -41,59 +38,69 @@ const movesTrained = async (ownerId: string) =>
       .eq('owner_id', ownerId)
   ).data;
 
-async function trainedOwner() {
+it('stores each move trained as an event, in order', async () => {
+  // Given a signed-in user
   const { id } = await signedInUser();
-  return { id, treeId: await ownedMoveTree(id) };
-}
 
-const training = (treeIds: string[], path = ['e4', 'c6']) => ({
-  treeIds,
-  path,
-  confidenceChanges: path.map(() => 1),
-  day: todayUtc(),
-});
+  // When they train e4 right, then c6 wrong
+  await trainMove(sql, id, event());
+  await trainMove(
+    sql,
+    id,
+    event({ position: AFTER_E4, san: 'c6', correct: false }),
+  );
 
-it('trains the trees that have the path and skips the rest, untouched', async () => {
-  const { id, treeId } = await trainedOwner();
-  const withoutLine = await ownedMoveTree(id, 'white', [move('e4')]);
-
-  const skipped = await trainMoves(sql, id, training([treeId, withoutLine]));
-
-  expect(skipped).toEqual([withoutLine]);
-  expect(await storedMoves(withoutLine)).toEqual([move('e4')]);
-  expect((await storedMoves(treeId))[0].confidence).toBe(1);
-});
-
-it('adds the user moves on the path to the day, once however many trees', async () => {
-  const { id, treeId } = await trainedOwner();
-  const secondTree = await ownedMoveTree(id);
-  const line = training([treeId, secondTree], ['e4', 'c6', 'd4']);
-
-  await trainMoves(sql, id, line);
-  await trainMoves(sql, id, line);
-
-  expect(await movesTrained(id)).toEqual([
-    { day: todayUtc(), moves_trained: 4 },
+  // Then both events are stored, in that order
+  expect(await storedEvents(id)).toEqual([
+    { side: 'white', position: START, san: 'e4', correct: true, day: utcDay() },
+    {
+      side: 'white',
+      position: AFTER_E4,
+      san: 'c6',
+      correct: false,
+      day: utcDay(),
+    },
   ]);
 });
 
-it('rejects move trees the user does not own with 403, writing nothing', async () => {
-  const { id, treeId } = await trainedOwner();
-  const other = await trainedOwner();
+it("counts the user's own moves on the day, right or wrong, and not the opponent's", async () => {
+  // Given a white user
+  const { id } = await signedInUser();
 
-  const rejection = trainMoves(sql, id, training([treeId, other.treeId]));
+  // When they train two of their moves and one of the opponent's
+  await trainMove(sql, id, event());
+  await trainMove(sql, id, event({ correct: false }));
+  await trainMove(sql, id, event({ position: AFTER_E4, san: 'c6' }));
 
-  await expect(rejection).rejects.toThrow(RejectedTraining);
-  await expect(rejection).rejects.toMatchObject({ status: 403 });
-  expect(await storedMoves(treeId)).toEqual(CARO_KANN);
-  expect(await movesTrained(id)).toEqual([]);
+  // Then the day counts two moves
+  expect(await movesTrained(id)).toEqual([{ day: utcDay(), moves_trained: 2 }]);
 });
 
-it('rejects move trees for different sides with 400', async () => {
-  const { id, treeId } = await trainedOwner();
-  const blackTree = await ownedMoveTree(id, 'black');
+it('counts days separately', async () => {
+  // Given a signed-in user
+  const { id } = await signedInUser();
 
-  await expect(
-    trainMoves(sql, id, training([treeId, blackTree])),
-  ).rejects.toMatchObject({ status: 400 });
+  // When they train a move yesterday and one today
+  await trainMove(sql, id, event({ day: utcDay(-1) }));
+  await trainMove(sql, id, event());
+
+  // Then each day counts one move
+  expect(await movesTrained(id)).toEqual(
+    expect.arrayContaining([
+      { day: utcDay(-1), moves_trained: 1 },
+      { day: utcDay(), moves_trained: 1 },
+    ]),
+  );
+});
+
+it("deletes a user's training events with their account", async () => {
+  // Given a user who trained a move
+  const { id } = await signedInUser();
+  await trainMove(sql, id, event());
+
+  // When their account is deleted
+  await deleteUser(id);
+
+  // Then their events are gone
+  expect(await storedEvents(id)).toEqual([]);
 });
