@@ -12,6 +12,7 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
 
   return (
     <MoveTreeLayout
+      fullHeightPanel
       board={
         <Board
           position={START_POSITION}

@@ -20,7 +20,7 @@ exports[`MoveTree > matches snapshot 1`] = `
       </div>
     </div>
     <div
-      class="move-tree-layout-panel"
+      class="move-tree-layout-panel move-tree-layout-panel--full-height"
     >
       <div
         class="tabs"
