@@ -29,14 +29,14 @@ export function EmptyRepertoire({
         >
           Create move tree
         </Button>
-        <button
-          type="button"
-          className="empty-repertoire-secondary"
+        <Button
+          disabled={false}
+          secondary
           onClick={onCreateFolder}
           autoFocus={focusCreateFolder}
         >
           Create folder
-        </button>
+        </Button>
       </div>
     </div>
   );

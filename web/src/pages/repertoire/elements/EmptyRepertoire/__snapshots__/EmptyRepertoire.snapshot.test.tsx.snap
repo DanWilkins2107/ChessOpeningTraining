@@ -47,7 +47,7 @@ exports[`EmptyRepertoire > matches snapshot 1`] = `
         Create move tree
       </button>
       <button
-        class="empty-repertoire-secondary"
+        class="button button-secondary"
         type="button"
       >
         Create folder
