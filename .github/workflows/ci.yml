@@ -29,6 +29,6 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - run: npm run check
+      - run: npm run check:full
 
       - run: npm run build
