@@ -1,8 +1,7 @@
 import { expect, it } from 'vitest';
+import { START_KEY } from '../../tests-shared/startPosition';
 import { move } from '../../tests-shared/moveNode';
 import { keyMoveTree } from './keyMoveTree';
-
-const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
 
 it('keys each move by the position it is played from', () => {
   // Given 1. e4 e5 with a 1. d4 sideline
@@ -15,7 +14,7 @@ it('keys each move by the position it is played from', () => {
   expect(keyed).toEqual([
     {
       san: 'e4',
-      position: START,
+      position: START_KEY,
       children: [
         {
           san: 'e5',
@@ -24,7 +23,7 @@ it('keys each move by the position it is played from', () => {
         },
       ],
     },
-    { san: 'd4', position: START, children: [] },
+    { san: 'd4', position: START_KEY, children: [] },
   ]);
 });
 
