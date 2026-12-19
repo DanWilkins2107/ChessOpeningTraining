@@ -9,8 +9,6 @@ import { supabase } from '../../../../../supabase';
 
 const keeping = registerTestUser();
 
-// Confirming re-hashes the password on the test stack, which outlasts Testing
-// Library's default one-second wait.
 const HASHING_WAIT = { timeout: 3000 };
 
 afterEach(() => {
@@ -36,8 +34,6 @@ const deletedNotice = () =>
     HASHING_WAIT,
   );
 
-// The notice shows as soon as the page is left, before this device's session
-// has finished clearing.
 const signedOut = () =>
   vi.waitFor(async () => {
     const { data } = await supabase.auth.getSession();

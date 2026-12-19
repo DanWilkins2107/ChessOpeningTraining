@@ -25,8 +25,6 @@ const loadedToggle = () =>
 const loadedHintsToggle = () =>
   screen.findByRole<HTMLInputElement>('switch', { name: 'Show move hints' });
 
-// Suspense queries count as fresh for at least this long, so coming back any
-// sooner would not reload the setting at all.
 const SUSPENSE_MIN_STALE_MS = 1000;
 
 function expectBothLabels() {
@@ -58,8 +56,6 @@ function failProfilesRequests(method: 'GET' | 'POST') {
   );
 }
 
-// Lists the value each save sends. With holdFirst, the first save waits for
-// release() before it goes out.
 function recordSaves({ holdFirst = false } = {}) {
   const realFetch = window.fetch;
   const saves: boolean[] = [];

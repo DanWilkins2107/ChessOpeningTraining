@@ -6,7 +6,6 @@ import {
 } from './lowestCommonFolderGate';
 import type { TemporaryExclude } from './lowestCommonFolderGate';
 
-// App-wide singletons owned by no page or element, so they sit at the src root.
 const ROOT_EXCEPTIONS = [
   'src/env.ts',
   'src/main.tsx',
@@ -15,8 +14,6 @@ const ROOT_EXCEPTIONS = [
   'src/z.ts',
 ];
 
-// Modules knowingly left above or below their lowest common folder, each only
-// until its expiry.
 const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
   {
     path: 'src/elements/Board',
