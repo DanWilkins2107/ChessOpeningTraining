@@ -1,8 +1,6 @@
 import { act } from '@testing-library/react';
 import { expect, vi } from 'vitest';
 
-// Holds the first request that matches, then sends it for real on answer(); the
-// rest go straight through. For letting a later response overtake it.
 export function holdFirstRequest(
   matches: (input: RequestInfo | URL) => boolean,
 ) {

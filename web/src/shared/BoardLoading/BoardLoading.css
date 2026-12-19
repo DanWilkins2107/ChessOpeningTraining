@@ -1,5 +1,3 @@
-/* The squares of an empty board in greys, drawn as one gradient: each 2x2 tile
-   is a light square top-left, as a8 is from white. */
 .board-loading {
   display: grid;
   place-items: center;
@@ -11,6 +9,5 @@
       var(--surface-page) 0 50%
     )
     0 0 / 25% 25%;
-  /* Raised white so the track shows over both square colours. */
   --spinner-track: var(--surface-raised);
 }

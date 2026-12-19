@@ -3,10 +3,6 @@ import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// You play the opponent of the tree's side, so the opponent's moves are yours:
-// odd path indexes in a white tree, even ones in a black tree. Only a move that
-// is its position's sole child can be quizzed, since with siblings any of them
-// would be right. A path with no quizzable move is not worth testing.
 export const enumerateOtherColour = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],
