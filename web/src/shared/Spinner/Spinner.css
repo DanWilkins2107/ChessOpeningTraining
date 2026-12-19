@@ -1,7 +1,7 @@
 /* Set --spinner-track where the default track would vanish into the background. */
 .spinner {
-  width: 2rem;
-  height: 2rem;
+  width: var(--size-lg);
+  height: var(--size-lg);
   margin: var(--gap-lg) auto;
   border: 3px solid var(--spinner-track, var(--border));
   border-top-color: var(--accent);
