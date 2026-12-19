@@ -41,6 +41,10 @@ function statementValueExports(
   }
   if (ts.isExportAssignment(statement)) return ['default'];
   if (!hasModifier(statement, ts.SyntaxKind.ExportKeyword)) return [];
+  return declaredValueExports(statement);
+}
+
+function declaredValueExports(statement: ts.Statement): string[] {
   if (isTypeDeclaration(statement)) return [];
   if (hasModifier(statement, ts.SyntaxKind.DeclareKeyword)) return [];
   if (ts.isVariableStatement(statement)) {
