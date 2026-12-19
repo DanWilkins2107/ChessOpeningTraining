@@ -55,6 +55,8 @@
   --content-width: 64rem;
   /* A single card of form fields, e.g. sign-in. */
   --form-width: 24rem;
+  /* Fixed, so a page can size itself to the screen below it. */
+  --header-height: 3.5rem;
 }
 
 *,
