@@ -25,8 +25,8 @@
 }
 
 .side-picker-option img {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--size-sm);
+  height: var(--size-sm);
 }
 
 .side-picker-option:has(input:checked) {
