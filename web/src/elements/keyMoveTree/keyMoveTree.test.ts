@@ -27,6 +27,20 @@ it('keys each move by the position it is played from', () => {
   ]);
 });
 
+it('takes each move back before trying its sibling', () => {
+  // Given two first moves with no replies
+  const tree = [move('e4'), move('d4')];
+
+  // When the tree is keyed
+  const keyed = keyMoveTree(tree);
+
+  // Then both are played from the start
+  expect(keyed).toEqual([
+    { san: 'e4', position: START_KEY, children: [] },
+    { san: 'd4', position: START_KEY, children: [] },
+  ]);
+});
+
 it('keys an empty tree as empty', () => {
   // Given no moves
   // When the tree is keyed
