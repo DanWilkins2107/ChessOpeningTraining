@@ -5,7 +5,7 @@ exports[`NameInput > matches snapshot 1`] = `
   <input
     aria-label="Folder name"
     autocomplete="off"
-    class="naming-row-name"
+    class="name-input"
     maxlength="100"
     required=""
     type="text"

@@ -1,4 +1,4 @@
-import '../NamingRow/NamingRow.css';
+import './NameInput.css';
 
 const NAME_MAX_LENGTH = 100;
 
@@ -18,7 +18,7 @@ export function NameInput({
 }: NameInputProps) {
   return (
     <input
-      className="naming-row-name"
+      className="name-input"
       aria-label={label}
       type="text"
       autoComplete="off"

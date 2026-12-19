@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../shared/Button/Button';
-import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
 import { supabase } from '../../../../supabase';
 import { createFolderErrorMessage } from '../createFolderErrorMessage/createFolderErrorMessage';
 import { FolderTile } from '../FolderTile/FolderTile';
 import { NameInput } from '../NameInput/NameInput';
-import '../NamingRow/NamingRow.css';
+import { NamingRow } from '../NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
   onCreated: () => void | Promise<void>;
@@ -38,18 +37,15 @@ export function CreateFolderForm({
   }
 
   return (
-    <form className="naming-row" onSubmit={createFolder}>
-      <div className="naming-row-fields">
-        <FolderTile />
-        <NameInput
-          label="Folder name"
-          value={name}
-          onChange={setName}
-          onCancel={onCancel}
-        />
-        <Button disabled={pending || name.trim() === ''}>Create</Button>
-      </div>
-      {error && <ErrorMessage>{error}</ErrorMessage>}
-    </form>
+    <NamingRow onSubmit={createFolder} error={error}>
+      <FolderTile />
+      <NameInput
+        label="Folder name"
+        value={name}
+        onChange={setName}
+        onCancel={onCancel}
+      />
+      <Button disabled={pending || name.trim() === ''}>Create</Button>
+    </NamingRow>
   );
 }
