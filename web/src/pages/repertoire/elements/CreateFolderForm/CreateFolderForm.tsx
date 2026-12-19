@@ -5,7 +5,7 @@ import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
 import { supabase } from '../../../../supabase';
 import { createFolderErrorMessage } from '../createFolderErrorMessage/createFolderErrorMessage';
 import { FolderTile } from '../FolderTile/FolderTile';
-import './CreateFolderForm.css';
+import '../NamingRow/NamingRow.css';
 
 const NAME_MAX_LENGTH = 100;
 
@@ -41,11 +41,11 @@ export function CreateFolderForm({
   }
 
   return (
-    <form className="create-folder-form" onSubmit={createFolder}>
-      <div className="create-folder-fields">
+    <form className="naming-row" onSubmit={createFolder}>
+      <div className="naming-row-fields">
         <FolderTile />
         <input
-          className="create-folder-name"
+          className="naming-row-name"
           aria-label="Folder name"
           name="name"
           type="text"

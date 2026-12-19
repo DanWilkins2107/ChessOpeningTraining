@@ -3,10 +3,10 @@
 exports[`CreateFolderForm > matches snapshot 1`] = `
 <div>
   <form
-    class="create-folder-form"
+    class="naming-row"
   >
     <div
-      class="create-folder-fields"
+      class="naming-row-fields"
     >
       <span
         class="folder-tile"
@@ -24,7 +24,7 @@ exports[`CreateFolderForm > matches snapshot 1`] = `
       <input
         aria-label="Folder name"
         autocomplete="off"
-        class="create-folder-name"
+        class="naming-row-name"
         maxlength="100"
         name="name"
         required=""
