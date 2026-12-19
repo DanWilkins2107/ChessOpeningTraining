@@ -10,7 +10,7 @@ describe('Button', () => {
 
   it('matches snapshot as a secondary button', () => {
     const { container } = render(
-      <Button disabled={false} secondary>
+      <Button disabled={false} variant="secondary">
         Create folder
       </Button>,
     );
