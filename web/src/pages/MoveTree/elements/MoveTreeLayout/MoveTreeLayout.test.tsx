@@ -19,3 +19,15 @@ it('shows the board it is given', () => {
     screen.queryByRole('status', { name: 'Loading board' }),
   ).not.toBeInTheDocument();
 });
+
+it('keeps the panel its natural height unless asked to fill the screen', () => {
+  const { rerender } = render(<MoveTreeLayout>Panel</MoveTreeLayout>);
+  expect(screen.getByText('Panel')).not.toHaveClass(
+    'move-tree-layout-panel--full-height',
+  );
+
+  rerender(<MoveTreeLayout fullHeightPanel>Panel</MoveTreeLayout>);
+  expect(screen.getByText('Panel')).toHaveClass(
+    'move-tree-layout-panel--full-height',
+  );
+});
