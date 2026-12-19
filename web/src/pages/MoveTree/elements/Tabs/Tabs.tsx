@@ -1,4 +1,4 @@
-// fallow-ignore-file unused-file -- de5945db 2026-12-14 landed ahead of the move tree panel tabs (5a79385a), its first consumer.
+// fallow-ignore-file unused-file -- de5945db 2027-01-29 landed ahead of the move tree panel tabs (5a79385a), its first consumer.
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import './Tabs.css';
