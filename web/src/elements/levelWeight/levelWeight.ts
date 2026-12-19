@@ -1,26 +1,30 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
-import type { Exercise } from '../Exercise/Exercise';
+import { levelWeights } from '../levelWeights/levelWeights';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { ownConfidences } from '../ownConfidences/ownConfidences';
+import type { PickedExercise } from '../PickedExercise/PickedExercise';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
-import { levelWeights } from '../levelWeights/levelWeights';
 
-export const levelWeight = (
-  trees: Record<ChosenMoveTree['side'], MoveNode[]>,
-  exercise: Exercise,
-): number =>
-  // as-reason: deriveExercises never yields ownSplit, but Exercise allows it.
-  levelWeights[exercise.type as keyof typeof levelWeights][
-    Math.min(...quizzed(trees[exercise.side], exercise))
-  ];
+type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
 
-const quizzed = (
+export const levelWeight = (trees: Trees, exercise: PickedExercise): number => {
+  const level = lowestConfidence(trees[exercise.side], exercise);
+  return weightAt(levelWeights[exercise.type], level);
+};
+
+const lowestConfidence = (tree: MoveNode[], exercise: PickedExercise) =>
+  Math.min(...confidencesQuizzedBy(tree, exercise));
+
+const confidencesQuizzedBy = (
   tree: MoveNode[],
-  { type, side, path }: Exercise,
+  { type, side, path }: PickedExercise,
 ): number[] => {
   if (type === 'line') return ownConfidences(side, tree, path);
   if (type === 'split') return replyConfidences(tree, path);
   return quizzedConfidences(side, tree, path);
 };
+
+const weightAt = (weights: number[], level: number): number =>
+  weights[Math.min(level, weights.length - 1)];

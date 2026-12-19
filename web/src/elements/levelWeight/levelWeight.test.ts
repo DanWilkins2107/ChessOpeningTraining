@@ -1,9 +1,12 @@
 import { expect, it } from 'vitest';
 import { levelWeight } from './levelWeight';
-import type { Exercise } from '../Exercise/Exercise';
+import type { PickedExercise } from '../PickedExercise/PickedExercise';
 import { move, rated } from '../../tests-shared/moveNode';
 
-const exercise = (type: Exercise['type'], ...path: string[]): Exercise => ({
+const exercise = (
+  type: PickedExercise['type'],
+  ...path: string[]
+): PickedExercise => ({
   type,
   side: 'white',
   path,
@@ -15,6 +18,7 @@ it.each([
   [2, 1],
   [3, 0.5],
   [4, 0.5],
+  [5, 0.5],
 ])('weighs a line at level %i by %f', (level, weight) => {
   // Given a white line whose own moves are both at that level
   const trees = {
@@ -46,6 +50,7 @@ it('weighs a line by its lowest own move', () => {
 it.each([
   [0, 2],
   [1, 1],
+  [2, 1],
 ])('weighs a split by its lowest reply at %i as %f', (lowest, weight) => {
   // Given 1.e4 met by 1...e5 at 1 and 1...c5 at that level
   const trees = {
@@ -63,6 +68,7 @@ it.each([
 it.each([
   [0, 2],
   [1, 1],
+  [2, 1],
 ])(
   "weighs an other-colour line by the opponent's forced move at %i as %f",
   (level, weight) => {
