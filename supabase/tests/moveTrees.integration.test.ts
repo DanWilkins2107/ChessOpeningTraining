@@ -72,8 +72,6 @@ const moveTrees = (count: number) =>
     side: 'white',
   }));
 
-// Node's JSON.stringify recurses per nesting level and overflows its default stack at about 670 plies
-// (578 through supabase-js), so deep lines are sent as a prebuilt body. Chromium stringifies 100,000.
 async function createMoveTreeWithLine(
   client: SupabaseClient,
   folderId: string,
