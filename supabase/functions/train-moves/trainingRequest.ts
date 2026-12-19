@@ -2,7 +2,6 @@ import { z } from 'npm:zod@4.5.4';
 
 const DAY_MS = 86_400_000;
 
-// The client sends its local date, and every timezone's date is within a day of UTC's.
 const isWithinADayOfToday = (day: string) =>
   Math.abs(
     Date.parse(day) - Date.parse(new Date().toISOString().slice(0, 10)),

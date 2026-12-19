@@ -8,9 +8,6 @@ import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
 
-// The path ends on your move; the split quizzes the opponent's replies to it.
-// Unseen until a line through it is seen, so a split isn't tested before its
-// lines. Moves missing from the tree count as 0.
 export const splitStatus = (
   side: ChosenMoveTree['side'],
   tree: MoveNode[],
@@ -25,7 +22,6 @@ export const splitStatus = (
   if (lines.every((line) => lineStatus(side, tree, line) === 'unseen')) {
     return 'unseen';
   }
-  // The replies are the opponent's: ply 2 for white, ply 1 for black.
   const replyMax = maxConfidence(side === 'white' ? 2 : 1, side);
   return replyConfidences(tree, path).every(
     (confidence) => confidence === replyMax,
