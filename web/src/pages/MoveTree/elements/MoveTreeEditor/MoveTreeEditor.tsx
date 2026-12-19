@@ -7,7 +7,6 @@ import { playMove } from '../../../../elements/playMove/playMove';
 import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { MoveList } from './MoveList';
-import type { MoveListVariant } from './MoveList';
 import './MoveTreeEditor.css';
 
 // A resolved thenable React reads straight away, so moving doesn't flash the board's spinner.
@@ -40,7 +39,6 @@ type Props = {
   side: 'white' | 'black';
   initialTree?: MoveNode[];
   initialLine?: string[];
-  variant?: MoveListVariant;
 };
 
 export function MoveTreeEditor({
@@ -48,7 +46,6 @@ export function MoveTreeEditor({
   side,
   initialTree = [],
   initialLine = [],
-  variant = 'blocks',
 }: Props) {
   const [tree, setTree] = useState<MoveNode[]>(initialTree);
   // The line last walked, and how far along it the board is. Forward retraces it.
@@ -157,7 +154,6 @@ export function MoveTreeEditor({
               tree={tree}
               current={line}
               onJump={jump}
-              variant={variant}
             />
           )
         }

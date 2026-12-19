@@ -3,13 +3,10 @@ import type { ReactNode } from 'react';
 import type { MoveNode } from '../../../../elements/MoveNode/MoveNode';
 import './MoveList.css';
 
-export type MoveListVariant = 'blocks' | 'text';
-
 type Props = {
   tree: MoveNode[];
   current: string[];
   onJump: (line: string[]) => void;
-  variant: MoveListVariant;
 };
 
 const sameLine = (a: string[], b: string[]) =>
@@ -17,23 +14,22 @@ const sameLine = (a: string[], b: string[]) =>
 
 const numberFor = (ply: number) => Math.floor(ply / 2) + 1;
 
-// Main line as two-column rows. Where it branches, the row breaks and the sidelines
-// go underneath: as small blocks ("blocks") or as PGN text ("text").
-export function MoveList({ tree, current, onJump, variant }: Props) {
+// Every line, main or side, as two-column rows: number, white, black. Where a line
+// branches the row breaks and each sideline goes underneath, indented one level.
+export function MoveList({ tree, current, onJump }: Props) {
   const currentRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    currentRef.current?.scrollIntoView({ block: 'center' });
+    currentRef.current?.scrollIntoView({ block: 'nearest' });
   }, [current]);
 
   let key = 0;
-  const moveButton = (san: string, line: string[], className: string) => {
+  const moveButton = (san: string, line: string[]) => {
     const isCurrent = sameLine(line, current);
     return (
       <button
-        key={key++}
         type="button"
         ref={isCurrent ? currentRef : undefined}
-        className={className}
+        className="move-list-move"
         aria-current={isCurrent ? 'true' : undefined}
         onClick={() => onJump(line)}
       >
@@ -42,139 +38,58 @@ export function MoveList({ tree, current, onJump, variant }: Props) {
     );
   };
 
-  // A sideline as small blocks. Nested sidelines break onto their own indented rows.
-  const blocks = (nodes: MoveNode[], before: string[]): ReactNode[] => {
+  const rows = (nodes: MoveNode[], before: string[], depth: number) => {
     const out: ReactNode[] = [];
-    let row: ReactNode[] = [];
-    const flush = () => {
-      if (row.length > 0)
-        out.push(
-          <div key={key++} className="move-blocks-row">
-            {row}
-          </div>,
-        );
-      row = [];
+    let open: { number: number; white?: ReactNode; black?: ReactNode } | null =
+      null;
+    const closeRow = () => {
+      if (!open) return;
+      const row = open;
+      out.push(
+        <div key={key++} className="move-list-row">
+          <span className="move-list-number">{row.number}.</span>
+          {row.white ?? <span className="move-list-gap">…</span>}
+          {row.black ?? <span className="move-list-gap" />}
+        </div>,
+      );
+      open = null;
     };
-    let showNumber = true;
+
     let siblings = nodes;
     let line = before;
     while (siblings.length > 0) {
       const [main, ...sides] = siblings;
       const ply = line.length;
-      const white = ply % 2 === 0;
-      if (white || showNumber)
-        row.push(
-          <span key={key++} className="move-blocks-number">
-            {white ? `${numberFor(ply)}.` : `${numberFor(ply)}…`}
-          </span>,
-        );
-      row.push(moveButton(main.san, [...line, main.san], 'move-block'));
-      showNumber = false;
+      const button = moveButton(main.san, [...line, main.san]);
+      if (ply % 2 === 0) {
+        closeRow();
+        open = { number: numberFor(ply), white: button };
+      } else {
+        if (!open) open = { number: numberFor(ply) };
+        open.black = button;
+      }
       if (sides.length > 0) {
-        flush();
+        closeRow();
         for (const side of sides)
           out.push(
-            <div key={key++} className="move-blocks-nested">
-              {blocks([side], line)}
+            <div
+              key={key++}
+              className={`move-list-variation move-list-depth-${Math.min(depth + 1, 3)}`}
+            >
+              {rows([side], line, depth + 1)}
             </div>,
           );
-        showNumber = true;
-      }
+      } else if (ply % 2 === 1) closeRow();
       line = [...line, main.san];
       siblings = main.children;
     }
-    flush();
+    closeRow();
     return out;
   };
-
-  // A sideline as PGN text, nested sidelines in brackets.
-  const text = (nodes: MoveNode[], before: string[]): ReactNode[] => {
-    const out: ReactNode[] = [];
-    let showNumber = true;
-    let siblings = nodes;
-    let line = before;
-    while (siblings.length > 0) {
-      const [main, ...sides] = siblings;
-      const ply = line.length;
-      const white = ply % 2 === 0;
-      out.push(
-        <span key={key++} className="move-text-item">
-          {(white || showNumber) && (
-            <span className="move-text-number">
-              {white ? `${numberFor(ply)}.` : `${numberFor(ply)}…`}
-            </span>
-          )}
-          {moveButton(main.san, [...line, main.san], 'move-text-move')}
-        </span>,
-      );
-      showNumber = false;
-      for (const side of sides)
-        out.push(
-          <span key={key++} className="move-text-inline">
-            ({text([side], line)})
-          </span>,
-        );
-      if (sides.length > 0) showNumber = true;
-      line = [...line, main.san];
-      siblings = main.children;
-    }
-    return out;
-  };
-
-  const sideline = (side: MoveNode, line: string[]) =>
-    variant === 'blocks' ? (
-      <div key={key++} className="move-list-variation move-blocks">
-        {blocks([side], line)}
-      </div>
-    ) : (
-      <p key={key++} className="move-list-variation move-text">
-        {text([side], line)}
-      </p>
-    );
-
-  const out: ReactNode[] = [];
-  let open: { number: number; white?: ReactNode; black?: ReactNode } | null =
-    null;
-  const closeRow = () => {
-    if (!open) return;
-    const row = open;
-    out.push(
-      <div key={key++} className="move-list-row">
-        <span className="move-list-number">{row.number}.</span>
-        {row.white ?? <span className="move-list-gap">…</span>}
-        {row.black ?? (
-          <span className="move-list-gap">{row.white ? '…' : ''}</span>
-        )}
-      </div>,
-    );
-    open = null;
-  };
-
-  let siblings = tree;
-  let line: string[] = [];
-  while (siblings.length > 0) {
-    const [main, ...sides] = siblings;
-    const ply = line.length;
-    const button = moveButton(main.san, [...line, main.san], 'move-list-move');
-    if (ply % 2 === 0) {
-      closeRow();
-      open = { number: numberFor(ply), white: button };
-    } else {
-      if (!open) open = { number: numberFor(ply) };
-      open.black = button;
-    }
-    if (sides.length > 0) {
-      closeRow();
-      for (const side of sides) out.push(sideline(side, line));
-    } else if (ply % 2 === 1) closeRow();
-    line = [...line, main.san];
-    siblings = main.children;
-  }
-  closeRow();
 
   return (
     <div className="move-list" aria-label="Moves">
-      {out}
+      {rows(tree, [], 0)}
     </div>
   );
 }

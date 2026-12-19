@@ -35,6 +35,8 @@ import { Folder } from '../../pages/repertoire/[folderId]/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { MoveTreeEditor } from '../../pages/MoveTree/elements/MoveTreeEditor/MoveTreeEditor';
 import {
+  BUSY_LINE,
+  BUSY_TREE,
   DEMO_LINE,
   DEMO_TREE,
 } from '../../pages/MoveTree/elements/MoveTreeEditor/demoTree';
@@ -68,28 +70,26 @@ export const router = createBrowserRouter([
         ],
       },
       {
-        path: 'tree-demo/blocks',
+        path: 'tree-demo/rows',
         element: (
           <MoveTreeEditor
-            key="blocks"
+            key="rows"
             name="Italian Game"
             side="white"
             initialTree={DEMO_TREE}
             initialLine={DEMO_LINE}
-            variant="blocks"
           />
         ),
       },
       {
-        path: 'tree-demo/text',
+        path: 'tree-demo/busy',
         element: (
           <MoveTreeEditor
-            key="text"
+            key="busy"
             name="Italian Game"
             side="white"
-            initialTree={DEMO_TREE}
-            initialLine={DEMO_LINE}
-            variant="text"
+            initialTree={BUSY_TREE}
+            initialLine={BUSY_LINE}
           />
         ),
       },
