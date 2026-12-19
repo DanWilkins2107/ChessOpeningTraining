@@ -9,7 +9,6 @@ type NameInputProps = {
   onCancel: () => void;
 };
 
-// The name field of an inline naming row. Escape cancels the row.
 export function NameInput({
   label,
   value,
