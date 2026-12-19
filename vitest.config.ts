@@ -50,14 +50,26 @@ export default defineConfig({
     coverage: {
       provider: 'istanbul',
       reporter: ['text', 'json'],
-      include: [
-        'meta/**/*.ts',
-        'web/meta/**/*.ts',
-        'supabase/meta/**/*.ts',
-        'supabase/emailTemplates/emailTemplates.ts',
-        'web/src/**/*.{ts,tsx}',
+      // Everything counts unless listed below. Without an include, Vitest only reports files a test happened to load.
+      include: ['**/*.{ts,tsx}'],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        '**/tests-shared/**',
+        // Not ours, or copies of the repo: the include glob matches dot folders too.
+        '**/node_modules/**',
+        '**/dist/**',
+        '.stryker-tmp/**',
+        '.claude/**',
+        // Tooling config and test setup.
+        '**/*.config.ts',
+        'web/tests/**',
+        // CLI script, run by npm run email:build.
+        'supabase/emailTemplates/buildEmailTemplates.ts',
+        // Edge function wiring: index.ts and env.ts need Deno, and signedInUserId is only called from index.ts.
+        'supabase/functions/train-moves/index.ts',
+        'supabase/functions/train-moves/env.ts',
+        'supabase/functions/train-moves/signedInUserId.ts',
       ],
-      exclude: ['**/*.test.{ts,tsx}', '**/tests-shared/**'],
       thresholds: {
         statements: 100,
         branches: 100,
