@@ -1,9 +1,9 @@
 import { useId, useState } from 'react';
-import { FolderTile } from '../FolderTile/FolderTile';
-import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
+import { FolderChildren } from '../FolderChildren/FolderChildren';
+import { FolderReveal } from '../FolderReveal/FolderReveal';
+import { FolderToggle } from '../FolderToggle/FolderToggle';
 import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
-import './FolderItem.css';
 
 export function FolderItem({
   folder: { name },
@@ -16,38 +16,15 @@ export function FolderItem({
   const childrenId = useId();
   return (
     <li>
-      <button
-        type="button"
-        className="folder-item"
-        aria-expanded={expanded}
-        aria-controls={childrenId}
-        onClick={() => setExpanded(!expanded)}
-      >
-        <svg
-          className="folder-item-chevron"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path d="M9 6l6 6-6 6" />
-        </svg>
-        <FolderTile />
-        <span className="folder-item-name">{name}</span>
-      </button>
-      <div
-        className="folder-item-reveal"
-        inert={!expanded}
-        aria-hidden={!expanded}
-      >
-        <ul id={childrenId} className="folder-item-children">
-          {moveTrees.length === 0 ? (
-            <li className="folder-item-empty">No move trees yet</li>
-          ) : (
-            moveTrees.map((moveTree) => (
-              <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
-            ))
-          )}
-        </ul>
-      </div>
+      <FolderToggle
+        name={name}
+        expanded={expanded}
+        controls={childrenId}
+        onToggle={() => setExpanded(!expanded)}
+      />
+      <FolderReveal open={expanded}>
+        <FolderChildren id={childrenId} moveTrees={moveTrees} />
+      </FolderReveal>
     </li>
   );
 }

@@ -1,0 +1,24 @@
+.folder-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.folder-reveal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.folder-reveal-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-reveal {
+    transition: none;
+  }
+}

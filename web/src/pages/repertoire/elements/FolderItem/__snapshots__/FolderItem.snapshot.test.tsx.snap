@@ -7,12 +7,12 @@ exports[`FolderItem > matches snapshot 1`] = `
       <button
         aria-controls="_r_0_"
         aria-expanded="false"
-        class="folder-item"
+        class="folder-toggle"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="folder-item-chevron"
+          class="folder-chevron"
           viewBox="0 0 24 24"
         >
           <path
@@ -33,22 +33,22 @@ exports[`FolderItem > matches snapshot 1`] = `
           </svg>
         </span>
         <span
-          class="folder-item-name"
+          class="folder-toggle-name"
         >
           London
         </span>
       </button>
       <div
         aria-hidden="true"
-        class="folder-item-reveal"
+        class="folder-reveal"
         inert=""
       >
         <ul
-          class="folder-item-children"
+          class="folder-children"
           id="_r_0_"
         >
           <li
-            class="folder-item-empty"
+            class="empty-folder"
           >
             No move trees yet
           </li>
@@ -66,12 +66,12 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
       <button
         aria-controls="_r_1_"
         aria-expanded="true"
-        class="folder-item"
+        class="folder-toggle"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="folder-item-chevron"
+          class="folder-chevron folder-chevron-open"
           viewBox="0 0 24 24"
         >
           <path
@@ -92,17 +92,17 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
           </svg>
         </span>
         <span
-          class="folder-item-name"
+          class="folder-toggle-name"
         >
           London
         </span>
       </button>
       <div
         aria-hidden="false"
-        class="folder-item-reveal"
+        class="folder-reveal folder-reveal-open"
       >
         <ul
-          class="folder-item-children"
+          class="folder-children"
           id="_r_1_"
         >
           <li>

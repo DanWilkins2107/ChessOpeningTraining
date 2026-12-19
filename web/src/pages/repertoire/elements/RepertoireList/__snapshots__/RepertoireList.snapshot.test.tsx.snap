@@ -32,12 +32,12 @@ exports[`RepertoireList > matches snapshot 1`] = `
         <button
           aria-controls="_r_0_"
           aria-expanded="false"
-          class="folder-item"
+          class="folder-toggle"
           type="button"
         >
           <svg
             aria-hidden="true"
-            class="folder-item-chevron"
+            class="folder-chevron"
             viewBox="0 0 24 24"
           >
             <path
@@ -58,18 +58,18 @@ exports[`RepertoireList > matches snapshot 1`] = `
             </svg>
           </span>
           <span
-            class="folder-item-name"
+            class="folder-toggle-name"
           >
             London
           </span>
         </button>
         <div
           aria-hidden="true"
-          class="folder-item-reveal"
+          class="folder-reveal"
           inert=""
         >
           <ul
-            class="folder-item-children"
+            class="folder-children"
             id="_r_0_"
           >
             <li>
