@@ -1,7 +1,7 @@
 .setting-placeholder {
   flex-shrink: 0;
-  width: 2.75rem;
-  height: 1.5rem;
+  width: var(--size-xl);
+  height: var(--size-sm);
   border-radius: var(--radius-pill);
   background: var(--border);
   animation: setting-pulse 1.2s ease-in-out infinite alternate;
