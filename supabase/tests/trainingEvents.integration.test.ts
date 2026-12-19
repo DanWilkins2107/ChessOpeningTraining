@@ -5,21 +5,20 @@ import {
   CHECK_VIOLATION,
   PERMISSION_DENIED,
 } from './tests-shared/pgErrorCodes';
+import { KEY_AFTER_E4 } from './tests-shared/positionKeys';
 import { utcDay } from './tests-shared/utcDay';
-
-const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 
 const eventRow = (ownerId: string, change: object = {}) => ({
   owner_id: ownerId,
   side: 'black',
-  position: AFTER_E4,
+  position: KEY_AFTER_E4,
   san: 'c6',
   correct: true,
   day: utcDay(),
   ...change,
 });
 
-async function userWhoTrained() {
+async function userWithAnEvent() {
   const user = await signedInUser();
   const { error } = await admin
     .from('training_events')
@@ -34,7 +33,7 @@ const storedSans = async (ownerId: string) =>
   ).data?.map((row) => row.san);
 
 it.each([
-  ['a full FEN', { position: `${AFTER_E4} 0 1` }],
+  ['a full FEN', { position: `${KEY_AFTER_E4} 0 1` }],
   ['empty castling', { position: '8/8/8/8/8/8/8/8 w  -' }],
   ['a move that is not SAN', { san: 'Pe5' }],
   ['a side that is not white or black', { side: 'both' }],
@@ -54,7 +53,7 @@ it.each([
 
 it('lets the owner read their training events', async () => {
   // Given a user who trained c6
-  const { id, client } = await userWhoTrained();
+  const { id, client } = await userWithAnEvent();
 
   // When they read training events
   const { data } = await client.from('training_events').select('owner_id, san');
@@ -65,7 +64,7 @@ it('lets the owner read their training events', async () => {
 
 it('hides training events from other users', async () => {
   // Given a user who trained, and a different signed-in user
-  await userWhoTrained();
+  await userWithAnEvent();
   const { client } = await signedInUser();
 
   // When the other user reads training events
@@ -93,7 +92,7 @@ it.each([
   ],
 ])('refuses the owner a direct %s', async (_, request) => {
   // Given a user who trained c6
-  const { id, client } = await userWhoTrained();
+  const { id, client } = await userWithAnEvent();
 
   // When they write the table directly
   const { error } = await request(client, id);

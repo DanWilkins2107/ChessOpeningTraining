@@ -4,16 +4,14 @@ import { afterAll, expect, it } from 'vitest';
 import { trainMove } from '../functions/train-moves/trainMove';
 import type { TrainingEvent } from '../functions/train-moves/trainingEvent';
 import { admin, deleteUser, signedInUser } from './tests-shared/testUsers';
+import { KEY_AFTER_E4, KEY_AT_START } from './tests-shared/positionKeys';
 import { utcDay } from './tests-shared/utcDay';
 
 const sql = postgres(env.SUPABASE_DB_URL!);
 afterAll(() => sql.end());
 
-const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
-const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
-
 const event = (change: Partial<TrainingEvent> = {}): TrainingEvent => ({
-  position: START,
+  position: KEY_AT_START,
   san: 'e4',
   correct: true,
   side: 'white',
@@ -47,15 +45,21 @@ it('stores each move trained as an event, in order', async () => {
   await trainMove(
     sql,
     id,
-    event({ position: AFTER_E4, san: 'c6', correct: false }),
+    event({ position: KEY_AFTER_E4, san: 'c6', correct: false }),
   );
 
   // Then both events are stored, in that order
   expect(await storedEvents(id)).toEqual([
-    { side: 'white', position: START, san: 'e4', correct: true, day: utcDay() },
     {
       side: 'white',
-      position: AFTER_E4,
+      position: KEY_AT_START,
+      san: 'e4',
+      correct: true,
+      day: utcDay(),
+    },
+    {
+      side: 'white',
+      position: KEY_AFTER_E4,
       san: 'c6',
       correct: false,
       day: utcDay(),
@@ -70,7 +74,7 @@ it("counts the user's own moves on the day, right or wrong, and not the opponent
   // When they train two of their moves and one of the opponent's
   await trainMove(sql, id, event());
   await trainMove(sql, id, event({ correct: false }));
-  await trainMove(sql, id, event({ position: AFTER_E4, san: 'c6' }));
+  await trainMove(sql, id, event({ position: KEY_AFTER_E4, san: 'c6' }));
 
   // Then the day counts two moves
   expect(await movesTrained(id)).toEqual([{ day: utcDay(), moves_trained: 2 }]);
