@@ -1,15 +1,16 @@
+import type { ReactNode } from 'react';
 import { Tabs } from '../Tabs/Tabs';
 import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
 
 // The same panel shows while the move tree loads, so it must not depend on it.
-export function MoveTreePanel() {
+export function MoveTreePanel({ moves }: { moves?: ReactNode }) {
   return (
     <Tabs
       label="Move tree panel"
       tabs={[
         {
           label: 'Moves',
-          content: (
+          content: moves ?? (
             <PanelEmptyState
               title="No moves yet"
               hint="Play a move on the board to start this tree."

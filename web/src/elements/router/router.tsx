@@ -33,6 +33,7 @@ import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { Folder } from '../../pages/repertoire/[folderId]/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+import { MoveTreeEditor } from '../../pages/MoveTree/elements/MoveTreeEditor/MoveTreeEditor';
 
 export const router = createBrowserRouter([
   {
@@ -61,6 +62,10 @@ export const router = createBrowserRouter([
           { path: FOLDER_ROUTE_PATH, element: <Folder /> },
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
         ],
+      },
+      {
+        path: 'tree-demo',
+        element: <MoveTreeEditor name="Italian Game" side="white" />,
       },
       { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
       { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },

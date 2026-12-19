@@ -1,0 +1,113 @@
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.move-list-controls {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.move-list-control {
+  flex: 1;
+  padding: var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.move-list-control:hover:not(:disabled) {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.move-list-control:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.move-list-start {
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.move-list-line {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.move-list-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  align-items: center;
+}
+
+.move-list-row:nth-child(odd) {
+  background: var(--surface-muted);
+}
+
+.move-list-number {
+  padding-left: var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.move-list-move {
+  padding: 0.25rem var(--gap-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.move-list-move:hover {
+  background: var(--accent-surface);
+}
+
+.move-list-move[aria-current='true'] {
+  background: var(--accent);
+  color: var(--surface-raised);
+}
+
+.move-list-next {
+  border-top: 1px solid var(--border);
+  padding-top: var(--gap-md);
+}
+
+.move-list-next-title {
+  margin-bottom: var(--gap-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.move-list-next-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+.move-list-chip {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.move-list-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
