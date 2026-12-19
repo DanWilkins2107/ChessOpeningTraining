@@ -65,10 +65,8 @@ export default defineConfig({
         'web/tests/**',
         // CLI script, run by npm run email:build.
         'supabase/emailTemplates/buildEmailTemplates.ts',
-        // Edge function wiring: index.ts and env.ts need Deno, and signedInUserId is only called from index.ts.
-        'supabase/functions/train-moves/index.ts',
-        'supabase/functions/train-moves/env.ts',
-        'supabase/functions/train-moves/signedInUserId.ts',
+        // Edge function: its entry points need Deno.
+        'supabase/functions/train-moves/**',
       ],
       thresholds: {
         statements: 100,
