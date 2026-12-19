@@ -29,8 +29,6 @@
   --radius-md: 10px;
   --radius-pill: 999px;
 
-  /* Widths and heights of fixed-size things: icons, tiles, icon buttons,
-     controls. */
   --size-xs: 1.25rem;
   --size-sm: 1.5rem;
   --size-md: 1.75rem;
