@@ -44,6 +44,8 @@
   --shadow-raised: 0 10px 24px rgb(31 41 55 / 14%);
 
   --content-width: 64rem;
+  /* Fixed, so a page can size itself to the screen below it. */
+  --header-height: 3.5rem;
 }
 
 *,
