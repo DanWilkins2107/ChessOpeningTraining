@@ -3,7 +3,8 @@ import { afterAll, afterEach, beforeAll, onTestFinished } from 'vitest';
 import { env } from '../env';
 import { supabase } from '../supabase';
 
-const adminClient = createClient(
+// Service role, for setup the app's own users cannot do.
+export const adminClient = createClient(
   env.VITE_SUPABASE_URL,
   import.meta.env.SUPABASE_SERVICE_ROLE_KEY,
   { auth: { persistSession: false, autoRefreshToken: false } },

@@ -2,7 +2,12 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { createTestUser, registerTestUser } from '../../tests-shared/testUser';
+import { localDay } from '../../elements/localDay/localDay';
+import {
+  adminClient,
+  createTestUser,
+  registerTestUser,
+} from '../../tests-shared/testUser';
 
 const pageUser = registerTestUser();
 
@@ -49,6 +54,24 @@ async function seedRepertoire(client: Client) {
     side: 'white',
     folder_id: london,
   });
+}
+
+// The local day this many days from today, negative for the past.
+function dayFromToday(offset: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return localDay(date);
+}
+
+// Training days are written only by the server, so tests seed them directly.
+async function seedTrainingDays(
+  ownerId: string,
+  days: { day: string; moves_trained: number }[],
+) {
+  const { error } = await adminClient
+    .from('training_days')
+    .insert(days.map((day) => ({ owner_id: ownerId, ...day })));
+  if (error) throw error;
 }
 
 async function submitFolderNamed(name: string) {
@@ -285,5 +308,84 @@ it('shows a generic message when the repertoire fails to load', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     "Couldn't load your repertoire",
   );
+  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+});
+
+it('shows a train card for a user who has never trained', async () => {
+  // Given a signed-in user with no training days
+  await pageUser.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the train card says they have not trained, with no moves today
+  expect(await screen.findByText('Not trained yet')).toBeInTheDocument();
+  expect(screen.getByText('0 moves trained today')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start training' })).toHaveAttribute(
+    'href',
+    '/train',
+  );
+});
+
+it("counts today's moves on the train card", async () => {
+  // Given a user who trained yesterday and 12 moves today
+  const trained = await createTestUser();
+  await seedTrainingDays(trained.user.id, [
+    { day: dayFromToday(-1), moves_trained: 30 },
+    { day: dayFromToday(0), moves_trained: 12 },
+  ]);
+  await trained.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card shows they trained today, and today's moves only
+  expect(await screen.findByText('Last trained today')).toBeInTheDocument();
+  expect(screen.getByText('12 moves trained today')).toBeInTheDocument();
+});
+
+it('counts the days since the last training day, ignoring a day ahead of local time', async () => {
+  // Given a user who last trained 3 days ago here, plus a day already
+  // tomorrow here, recorded from a timezone ahead
+  const lapsed = await createTestUser();
+  await seedTrainingDays(lapsed.user.id, [
+    { day: dayFromToday(-3), moves_trained: 8 },
+    { day: dayFromToday(1), moves_trained: 5 },
+  ]);
+  await lapsed.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card counts from 3 days ago, with no moves today
+  expect(
+    await screen.findByText('Last trained 3 days ago'),
+  ).toBeInTheDocument();
+  expect(screen.getByText('0 moves trained today')).toBeInTheDocument();
+});
+
+it('shows a generic message on the train card when training progress fails to load', async () => {
+  // Given a user whose training progress request fails
+  const failing = await createTestUser();
+  await failing.signIn();
+  const realFetch = window.fetch;
+  // mock-reason: owners can only read their own training days, so the local
+  // server cannot be made to fail the read on demand.
+  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
+    String(input).includes('/rest/v1/training_days')
+      ? Promise.resolve(
+          Response.json({ message: 'permission denied' }, { status: 403 }),
+        )
+      : realFetch(input, init),
+  );
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card's place shows a generic message, and the repertoire still loads
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load your training progress",
+  );
+  expect(await emptyHeading()).toBeInTheDocument();
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
 });

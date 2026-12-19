@@ -1,3 +1,16 @@
+.repertoire-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+/* The home page's cards, two across above the repertoire. */
+.repertoire-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-md);
+}
+
 /* RepertoireList.css places its New folder button in row 1, column 2. */
 .repertoire {
   display: grid;
@@ -12,4 +25,14 @@
 
 .repertoire-title {
   grid-column: 1;
+}
+
+@media (max-width: 760px) {
+  .repertoire-page {
+    gap: var(--gap-md);
+  }
+
+  .repertoire-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
