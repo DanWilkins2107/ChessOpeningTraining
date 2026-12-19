@@ -1,8 +1,14 @@
 import './Button.css';
 
+const VARIANT_CLASS = {
+  primary: 'button',
+  danger: 'button button-danger',
+  secondary: 'button button-secondary',
+} as const;
+
 type ButtonProps = {
   disabled: boolean;
-  danger?: boolean;
+  variant?: keyof typeof VARIANT_CLASS;
   onClick?: () => void;
   autoFocus?: boolean;
   children: string;
@@ -10,14 +16,14 @@ type ButtonProps = {
 
 export function Button({
   disabled,
-  danger = false,
+  variant = 'primary',
   onClick,
   autoFocus = false,
   children,
 }: ButtonProps) {
   return (
     <button
-      className={danger ? 'button button-danger' : 'button'}
+      className={VARIANT_CLASS[variant]}
       type={onClick ? 'button' : 'submit'}
       disabled={disabled}
       onClick={onClick}
