@@ -14,6 +14,19 @@
   grid-area: panel;
 }
 
+.move-tree-layout-panel--full-height {
+  /* The screen below the header, less main's top and bottom padding. */
+  height: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  min-height: 24rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.move-tree-layout-panel--full-height > :last-child {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 @media (max-width: 40rem) {
   .move-tree-layout {
     grid-template-areas: 'board' 'panel';

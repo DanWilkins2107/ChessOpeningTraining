@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PanelEmptyState > matches snapshot 1`] = `
+<div>
+  <div
+    class="panel-empty-state"
+  >
+    <p
+      class="panel-empty-state-title"
+    >
+      No moves yet
+    </p>
+    <p
+      class="panel-empty-state-hint"
+    >
+      Play a move.
+    </p>
+  </div>
+</div>
+`;
