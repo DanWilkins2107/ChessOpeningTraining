@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { ROOK_ON_H5, ROOKS_HOME } from '../../tests-shared/rookPositions';
+import { START_FEN } from '../../tests-shared/startPosition';
 import { LoadedBoard } from './LoadedBoard';
 import { PIECES } from '../../shared/pieces/pieces.constants';
 
@@ -9,7 +10,6 @@ const settled = (fen: string) =>
   Object.assign(Promise.resolve(fen), { status: 'fulfilled', value: fen });
 
 const EMPTY = '8/8/8/8/8/8/8/8';
-const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
 const squareNames = () =>
   within(screen.getByRole('grid', { name: 'Chess board' }))
@@ -203,7 +203,7 @@ it('announces the piece standing on a square', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -220,7 +220,7 @@ it('announces an empty square by name alone', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -257,7 +257,7 @@ it('shows one image per piece and no more', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -274,7 +274,7 @@ it('keeps piece images out of the accessibility tree', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -435,7 +435,7 @@ it('keeps pieces on their own squares from black', () => {
   // When it renders facing black
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="black"
       animatePieces
       showMoveHints
@@ -451,7 +451,7 @@ it('plays a clicked piece to a clicked legal square', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -491,7 +491,7 @@ it('plays nothing when a target is clicked with no piece selected', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -511,7 +511,7 @@ it('does not select a piece of the side not to move', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -531,7 +531,7 @@ it('switches the selection to another clicked piece', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -552,7 +552,7 @@ it('deselects on a click that is not a legal target', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -573,7 +573,7 @@ it('clears the selection once a move is played', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -594,7 +594,7 @@ it('clears the selection when the position changes', () => {
   const onMove = vi.fn();
   const { rerender } = render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -625,7 +625,7 @@ it('ignores clicks without a move handler', () => {
   // Given a board with no move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -643,7 +643,7 @@ it('tints the square of a selected piece', () => {
   // Given the starting position with a move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -662,7 +662,7 @@ it('tints a selected piece that has no legal moves', () => {
   // Given the starting position with a move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -682,7 +682,7 @@ it.each(['e4', 'e7'])('shows no hints after clicking %s', (name) => {
   // Given white to move
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -702,7 +702,7 @@ it('dots the empty squares a selected piece can move to', () => {
   // Given the starting position with a move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -761,7 +761,7 @@ it('clears hints once a move is played', () => {
   // Given the e2 pawn is selected
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -782,7 +782,7 @@ it('clears hints on a deselecting click', () => {
   // Given the e2 pawn is selected
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -805,7 +805,7 @@ it('gives a square without hints only its colour classes', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -998,7 +998,7 @@ it.each(['Enter', ' '])('plays a move with %j', (key) => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -1019,7 +1019,7 @@ it('shows hints for a piece picked with the keyboard', () => {
   // Given the starting position with a move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -1039,7 +1039,7 @@ it('marks the selected square selected and no other', () => {
   // Given the starting position with a move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -1147,7 +1147,7 @@ const draggedPieces = () =>
 const renderPlayable = (onMove = vi.fn()) =>
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
@@ -1393,7 +1393,7 @@ it('ignores dragging without a move handler', () => {
   // Given a board with no move handler
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -1425,7 +1425,7 @@ it('lets touches scroll past a board that takes no moves', () => {
   // When it renders
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints
       orientation="white"
@@ -1479,7 +1479,7 @@ it('still selects and plays moves when hints are off', () => {
   const onMove = vi.fn();
   render(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       animatePieces
       showMoveHints={false}
       orientation="white"
@@ -1672,7 +1672,7 @@ it('cancels the promotion when the position changes', () => {
   // When a new position arrives
   rerender(
     <LoadedBoard
-      position={settled(START)}
+      position={settled(START_FEN)}
       orientation="white"
       animatePieces
       showMoveHints
