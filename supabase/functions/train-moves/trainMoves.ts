@@ -39,7 +39,6 @@ async function lockedMoveTrees(
   return trees;
 }
 
-// Which plies are the user's depends on the side, so one path cannot train both.
 function sharedSide(trees: MoveTree[]) {
   if (new Set(trees.map((tree) => tree.side)).size !== 1) {
     throw new RejectedTraining('Move trees must all be for the same side', 400);
@@ -47,7 +46,6 @@ function sharedSide(trees: MoveTree[]) {
   return trees[0].side;
 }
 
-// Returns the ids of the trees skipped because the path is no longer in them.
 export function trainMoves(
   sql: Sql,
   userId: string,
