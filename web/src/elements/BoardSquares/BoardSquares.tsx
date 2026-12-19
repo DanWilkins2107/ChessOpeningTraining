@@ -24,8 +24,6 @@ function hintClass(
   return occupied ? 'board-square-capture' : 'board-square-target';
 }
 
-// The squares carry the position for a screen reader; the images over them are
-// decoration, so this is the layer that has to name what stands where.
 export function BoardSquares({
   files,
   ranks,

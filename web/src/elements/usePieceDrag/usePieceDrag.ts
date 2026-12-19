@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 
-// Far enough that a click which wobbles is still a click.
 const DRAG_THRESHOLD_PX = 4;
 
 type Point = { x: number; y: number };
@@ -31,8 +30,6 @@ export function usePieceDrag({ files, ranks, pickUp, drop }: PieceDragOptions) {
     };
   };
 
-  // Off the board this names no real square, so it holds nothing to move to
-  // or select.
   const squareAt = (event: PointerEvent<HTMLElement>) => {
     const { column, row } = onBoard(event);
     return `${files[column]}${ranks[row]}`;
@@ -74,7 +71,6 @@ export function usePieceDrag({ files, ranks, pickUp, drop }: PieceDragOptions) {
       letGo();
       if (lifted) drop(squareAt(event));
     },
-    // The piece goes home still selected, since the user never let go.
     onPointerCancel: letGo,
   };
 

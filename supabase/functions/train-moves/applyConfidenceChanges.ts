@@ -17,7 +17,6 @@ function trainedConfidence(
   return Math.min(maxConfidence, Math.max(0, (move.confidence ?? 0) + change));
 }
 
-// Undefined when the path is not in the moves.
 export function applyConfidenceChanges(
   moves: TrainedMove[],
   side: Side,

@@ -5,7 +5,6 @@ import './MoveTreeLayout.css';
 type MoveTreeLayoutProps = {
   board?: ReactNode;
   children?: ReactNode;
-  // Stretch the panel to the screen's height, its last child taking what's left.
   fullHeightPanel?: boolean;
 };
 
