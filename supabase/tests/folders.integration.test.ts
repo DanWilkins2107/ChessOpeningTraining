@@ -32,7 +32,6 @@ async function existingFolder(
   return data;
 }
 
-// Returns the folders from the root down, each inside the one before.
 async function nestedFolders(client: SupabaseClient, depth: number) {
   const chain = [await existingFolder(client)];
   while (chain.length < depth) {

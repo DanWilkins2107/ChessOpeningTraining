@@ -6,7 +6,6 @@ type Export = { name: string; isType: boolean };
 
 type Rule = { allowed: (entry: Export) => boolean; hint: string };
 
-// A named bag of constants is the point of a *.constants.ts file.
 const CONSTANTS = /\.constants\.ts$/;
 const EXTENSION = /\.tsx?$/;
 const PAGE = /\/page\.tsx$/;
