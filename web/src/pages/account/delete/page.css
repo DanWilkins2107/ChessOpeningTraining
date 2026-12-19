@@ -1,5 +1,5 @@
 .delete-account-card {
-  max-width: var(--form-width);
+  max-width: 24rem;
   margin-inline: auto;
   padding: var(--gap-lg);
   background: var(--surface-raised);
