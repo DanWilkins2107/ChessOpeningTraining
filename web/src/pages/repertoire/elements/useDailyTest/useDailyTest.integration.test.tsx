@@ -8,7 +8,7 @@ import { LoadBoundary } from '../../../../shared/LoadBoundary/LoadBoundary';
 import { authSettled } from '../../../../tests-shared/authSettled';
 import { LoadError, Loading } from '../../../../tests-shared/loadStates';
 import { createTestUser } from '../../../../tests-shared/testUser';
-import { localDay } from '../localDay/localDay';
+import { localDay } from '../../../../elements/localDay/localDay';
 import { useDailyTest } from './useDailyTest';
 
 afterEach(() => {
