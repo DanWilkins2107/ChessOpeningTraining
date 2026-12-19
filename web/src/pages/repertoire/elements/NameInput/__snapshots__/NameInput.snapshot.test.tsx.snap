@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NameInput > matches snapshot 1`] = `
+<div>
+  <input
+    aria-label="Folder name"
+    autocomplete="off"
+    class="name-input"
+    maxlength="100"
+    required=""
+    type="text"
+    value=""
+  />
+</div>
+`;
