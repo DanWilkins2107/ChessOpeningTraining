@@ -68,13 +68,28 @@ export const router = createBrowserRouter([
         ],
       },
       {
-        path: 'tree-demo',
+        path: 'tree-demo/blocks',
         element: (
           <MoveTreeEditor
+            key="blocks"
             name="Italian Game"
             side="white"
             initialTree={DEMO_TREE}
             initialLine={DEMO_LINE}
+            variant="blocks"
+          />
+        ),
+      },
+      {
+        path: 'tree-demo/text',
+        element: (
+          <MoveTreeEditor
+            key="text"
+            name="Italian Game"
+            side="white"
+            initialTree={DEMO_TREE}
+            initialLine={DEMO_LINE}
+            variant="text"
           />
         ),
       },
