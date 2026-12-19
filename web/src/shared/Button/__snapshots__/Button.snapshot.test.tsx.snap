@@ -10,3 +10,14 @@ exports[`Button > matches snapshot 1`] = `
   </button>
 </div>
 `;
+
+exports[`Button > matches snapshot as a secondary button 1`] = `
+<div>
+  <button
+    class="button button-secondary"
+    type="submit"
+  >
+    Create folder
+  </button>
+</div>
+`;
