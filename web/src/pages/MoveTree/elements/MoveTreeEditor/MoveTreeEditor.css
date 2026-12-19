@@ -1,0 +1,36 @@
+.move-tree-editor-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.move-tree-editor-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.move-nav {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.move-nav-button {
+  flex: 1;
+  padding: var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.move-nav-button:hover:not(:disabled) {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.move-nav-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

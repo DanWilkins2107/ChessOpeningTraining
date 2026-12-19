@@ -1,102 +1,112 @@
+import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import type { MoveNode } from '../../../../elements/MoveNode/MoveNode';
 import './MoveList.css';
 
 type Props = {
-  line: string[];
-  next: string[];
-  onBack: () => void;
-  onToStart: () => void;
-  onJump: (ply: number) => void;
-  onPlay: (san: string) => void;
+  tree: MoveNode[];
+  current: string[];
+  onJump: (line: string[]) => void;
 };
 
-const label = (ply: number, san: string) =>
-  ply % 2 === 0 ? `${ply / 2 + 1}. ${san}` : `${(ply + 1) / 2}… ${san}`;
+const sameLine = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((san, i) => san === b[i]);
 
-export function MoveList({
-  line,
-  next,
-  onBack,
-  onToStart,
-  onJump,
-  onPlay,
-}: Props) {
-  const rows: { number: number; white?: string; black?: string }[] = [];
-  line.forEach((san, ply) => {
-    if (ply % 2 === 0) rows.push({ number: ply / 2 + 1, white: san });
-    else rows[rows.length - 1].black = san;
-  });
+// Standard PGN notation: the main line runs on, each sideline in brackets after the move it replaces.
+export function MoveList({ tree, current, onJump }: Props) {
+  const currentRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    currentRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [current]);
 
-  const atStart = line.length === 0;
-  const moveButton = (san: string | undefined, ply: number) =>
-    san === undefined ? (
-      <span />
-    ) : (
-      <button
-        type="button"
-        className="move-list-move"
-        aria-current={ply === line.length - 1 ? 'true' : undefined}
-        onClick={() => onJump(ply + 1)}
-      >
-        {san}
-      </button>
+  let key = 0;
+  const move = (
+    san: string,
+    line: string[],
+    showNumber: boolean,
+  ): ReactNode => {
+    const ply = line.length - 1;
+    const white = ply % 2 === 0;
+    const number = Math.floor(ply / 2) + 1;
+    const isCurrent = sameLine(line, current);
+    return (
+      <span key={key++} className="move-list-item">
+        {(white || showNumber) && (
+          <span className="move-list-number">
+            {white ? `${number}.` : `${number}…`}
+          </span>
+        )}
+        <button
+          type="button"
+          ref={isCurrent ? currentRef : undefined}
+          className="move-list-move"
+          aria-current={isCurrent ? 'true' : undefined}
+          onClick={() => onJump(line)}
+        >
+          {san}
+        </button>
+      </span>
     );
+  };
+
+  // Writes a line from `nodes`, a position's moves, the first being the main move.
+  // Top level sidelines go on their own indented rows; nested ones stay inline in brackets.
+  const write = (
+    nodes: MoveNode[],
+    before: string[],
+    topLevel: boolean,
+  ): ReactNode[] => {
+    const out: ReactNode[] = [];
+    let row: ReactNode[] = [];
+    const flush = () => {
+      if (row.length > 0)
+        out.push(
+          <p key={key++} className="move-list-main">
+            {row}
+          </p>,
+        );
+      row = [];
+    };
+
+    let showNumber = !topLevel;
+    let siblings = nodes;
+    let line = before;
+    while (siblings.length > 0) {
+      const [main, ...sides] = siblings;
+      row.push(move(main.san, [...line, main.san], showNumber));
+      showNumber = false;
+      if (sides.length > 0) {
+        if (topLevel) flush();
+        for (const side of sides) {
+          const variation = write([side], line, false);
+          if (topLevel)
+            out.push(
+              <p key={key++} className="move-list-variation">
+                {variation}
+              </p>,
+            );
+          else
+            row.push(
+              <span key={key++} className="move-list-inline">
+                ({variation})
+              </span>,
+            );
+        }
+        showNumber = true;
+      }
+      line = [...line, main.san];
+      siblings = main.children;
+    }
+    if (topLevel) {
+      flush();
+      return out;
+    }
+    return row;
+  };
 
   return (
-    <div className="move-list">
-      <div className="move-list-controls">
-        <button
-          type="button"
-          className="move-list-control"
-          onClick={onToStart}
-          disabled={atStart}
-          aria-label="To start"
-          title="To start (Home)"
-        >
-          ⏮
-        </button>
-        <button
-          type="button"
-          className="move-list-control"
-          onClick={onBack}
-          disabled={atStart}
-          aria-label="Back"
-          title="Back (←)"
-        >
-          ◀
-        </button>
-      </div>
-
-      {atStart ? (
-        <p className="move-list-start">Starting position</p>
-      ) : (
-        <ol className="move-list-line" aria-label="Current line">
-          {rows.map((row, index) => (
-            <li key={row.number} className="move-list-row">
-              <span className="move-list-number">{row.number}.</span>
-              {moveButton(row.white, index * 2)}
-              {moveButton(row.black, index * 2 + 1)}
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {next.length > 0 && (
-        <div className="move-list-next">
-          <h2 className="move-list-next-title">In the tree from here</h2>
-          <div className="move-list-next-moves">
-            {next.map((san) => (
-              <button
-                key={san}
-                type="button"
-                className="move-list-chip"
-                onClick={() => onPlay(san)}
-              >
-                {label(line.length, san)}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+    <div className="move-list" aria-label="Moves">
+      {write(tree, [], true)}
     </div>
   );
 }
