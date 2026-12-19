@@ -17,8 +17,6 @@ export function SignUpForm({ onSignedUp }: SignUpFormProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
   const [password, setPassword] = useState('');
-  // The browser's own validity covers a well-formed email; the rules cover the
-  // password. Sign up stays disabled until both hold.
   const [fieldsValid, setFieldsValid] = useState<boolean>();
 
   async function signUp(event: FormEvent<HTMLFormElement>) {
