@@ -58,7 +58,7 @@ export function DeleteAccountForm() {
         onChange={setPassword}
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
-      <Button danger disabled={pending || !password}>
+      <Button variant="danger" disabled={pending || !password}>
         Delete account
       </Button>
     </form>

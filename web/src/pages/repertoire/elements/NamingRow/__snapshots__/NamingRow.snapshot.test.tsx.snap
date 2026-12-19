@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NamingRow > matches snapshot 1`] = `
+<div>
+  <form
+    class="naming-row"
+  >
+    <div
+      class="naming-row-fields"
+    >
+      <input
+        aria-label="Name"
+      />
+    </div>
+    <p
+      class="error-message"
+      role="alert"
+    >
+      Name taken
+    </p>
+  </form>
+</div>
+`;
