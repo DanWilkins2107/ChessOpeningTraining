@@ -1,8 +1,7 @@
 import { Chess } from 'chess.ts';
 import { expect, it } from 'vitest';
+import { START_KEY } from '../../tests-shared/startPosition';
 import { positionKey } from './positionKey';
-
-const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
 
 const played = (...sans: string[]) => {
   const chess = new Chess();
@@ -17,7 +16,7 @@ it('drops the move counters from the FEN', () => {
   const key = positionKey(new Chess());
 
   // Then it holds board, side to move, castling and en passant only
-  expect(key).toBe(START);
+  expect(key).toBe(START_KEY);
 });
 
 it('keeps castling rights and the side to move', () => {
@@ -58,5 +57,5 @@ it('ignores move numbers when the same position is reached later', () => {
 
   // When its key is taken
   // Then it matches the start
-  expect(positionKey(chess)).toBe(START);
+  expect(positionKey(chess)).toBe(START_KEY);
 });
