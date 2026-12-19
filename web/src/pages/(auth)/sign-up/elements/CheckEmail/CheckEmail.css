@@ -1,5 +1,5 @@
 .check-email-card {
-  max-width: 24rem;
+  max-width: var(--form-width);
   margin-inline: auto;
   padding: var(--gap-lg);
   background: var(--surface-raised);
