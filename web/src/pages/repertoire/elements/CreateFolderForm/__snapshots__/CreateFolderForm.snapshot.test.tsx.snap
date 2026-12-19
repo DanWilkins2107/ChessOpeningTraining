@@ -26,9 +26,9 @@ exports[`CreateFolderForm > matches snapshot 1`] = `
         autocomplete="off"
         class="naming-row-name"
         maxlength="100"
-        name="name"
         required=""
         type="text"
+        value=""
       />
       <button
         class="button"
