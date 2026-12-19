@@ -4,8 +4,8 @@
   grid-row: 1;
   grid-column: 2;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--size-lg);
+  height: var(--size-lg);
   padding: 0;
   border: none;
   border-radius: var(--radius-md);
@@ -19,8 +19,8 @@
 }
 
 .repertoire-list-new-folder svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: var(--size-xs);
+  height: var(--size-xs);
   fill: var(--accent);
 }
 
