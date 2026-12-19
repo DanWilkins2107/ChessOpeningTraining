@@ -7,7 +7,6 @@ import './page.css';
 export function Repertoire() {
   return (
     <section className="repertoire">
-      <h1 className="repertoire-title">Repertoire</h1>
       <LoadBoundary Loading={RepertoireLoading} LoadError={RepertoireLoadError}>
         <RepertoireList />
       </LoadBoundary>

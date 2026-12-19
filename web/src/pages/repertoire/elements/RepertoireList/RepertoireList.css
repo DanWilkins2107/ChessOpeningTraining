@@ -1,8 +1,7 @@
-/* Sits beside the page's heading: page.css lays the heading out in row 1. */
 .repertoire-list-new-folder {
+  --new-folder-icon-cutout: var(--accent-surface);
+
   display: grid;
-  grid-row: 1;
-  grid-column: 2;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
@@ -10,36 +9,16 @@
   border: none;
   border-radius: var(--radius-md);
   background: var(--accent-surface);
+  color: var(--accent);
   cursor: pointer;
 }
 
 .repertoire-list-new-folder:hover,
 .repertoire-list-new-folder[aria-expanded='true'] {
+  --new-folder-icon-cutout: var(--accent);
+
   background: var(--accent);
-}
-
-.repertoire-list-new-folder svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: var(--accent);
-}
-
-.repertoire-list-new-folder-plus {
-  fill: none;
-  stroke: var(--accent-surface);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.repertoire-list-new-folder:hover svg,
-.repertoire-list-new-folder[aria-expanded='true'] svg {
-  fill: var(--accent-surface);
-}
-
-.repertoire-list-new-folder:hover .repertoire-list-new-folder-plus,
-.repertoire-list-new-folder[aria-expanded='true']
-  .repertoire-list-new-folder-plus {
-  stroke: var(--accent);
+  color: var(--accent-surface);
 }
 
 .repertoire-list {
