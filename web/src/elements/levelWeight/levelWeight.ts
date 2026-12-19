@@ -5,21 +5,14 @@ import type { MoveNode } from '../MoveNode/MoveNode';
 import { ownConfidences } from '../ownConfidences/ownConfidences';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
-
-type PickedType = Exclude<Exercise['type'], 'ownSplit'>;
-
-export const levelWeights: Record<PickedType, number[]> = {
-  line: [4, 2, 1, 0.5, 0.5],
-  split: [2, 1],
-  otherColour: [2, 1],
-};
+import { levelWeights } from '../levelWeights/levelWeights';
 
 export const levelWeight = (
   trees: Record<ChosenMoveTree['side'], MoveNode[]>,
   exercise: Exercise,
 ): number =>
   // as-reason: deriveExercises never yields ownSplit, but Exercise allows it.
-  levelWeights[exercise.type as PickedType][
+  levelWeights[exercise.type as keyof typeof levelWeights][
     Math.min(...quizzed(trees[exercise.side], exercise))
   ];
 
