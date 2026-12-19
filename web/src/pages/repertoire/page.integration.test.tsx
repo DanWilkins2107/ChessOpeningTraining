@@ -26,7 +26,9 @@ const emptyHeading = () =>
   screen.findByRole('heading', { name: 'Nothing here yet' });
 
 const listedRows = async () =>
-  (await screen.findAllByRole('listitem')).map((row) => row.textContent);
+  (await screen.findAllByRole('listitem')).map(
+    (row) => row.firstElementChild?.textContent,
+  );
 
 type Client = Awaited<ReturnType<typeof pageUser.signedInClient>>;
 
@@ -227,9 +229,9 @@ it('expands a folder in place to show its move trees', async () => {
   const londonTrees = document.getElementById(
     london.getAttribute('aria-controls') ?? '',
   );
-  expect(londonTrees).not.toBeNull();
+  if (londonTrees === null) throw new Error('London controls no list');
   expect(
-    within(londonTrees as HTMLElement).getByRole('link', { name: /Filed/ }),
+    within(londonTrees).getByRole('link', { name: /Filed/ }),
   ).toBeInTheDocument();
 });
 

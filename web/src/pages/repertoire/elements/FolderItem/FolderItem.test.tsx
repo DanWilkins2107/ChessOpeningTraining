@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { FolderItem } from './FolderItem';
 
-const london = { id: 'a4f1', name: 'London', parent_id: null };
+const londonFolder = { id: 'a4f1', name: 'London', parent_id: null };
 const jobava = {
   id: 'e5f6',
   name: 'Jobava',
@@ -14,7 +14,7 @@ const jobava = {
 function renderFolder(moveTrees: (typeof jobava)[]) {
   render(
     <ul>
-      <FolderItem folder={london} moveTrees={moveTrees} />
+      <FolderItem folder={londonFolder} moveTrees={moveTrees} />
     </ul>,
     { wrapper: MemoryRouter },
   );
