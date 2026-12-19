@@ -25,3 +25,13 @@
 .button-danger:hover:not(:disabled) {
   background: var(--danger-hover);
 }
+
+.button-secondary {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--accent-surface);
+}

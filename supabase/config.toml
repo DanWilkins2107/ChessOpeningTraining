@@ -59,10 +59,13 @@ content_path = "./supabase/templates/built/magic_link.html"
 enable_confirmations = true
 
 # Overrides for the hosted dev project, applied by `supabase config push`.
-# site_url stays on localhost: dev has no hosted frontend, so it is used from
-# a local one and email links must land there.
+# Email links land on the hosted dev site; the app redirects to paths under it.
 [remotes.dev]
 project_id = "cffjsoojxjloybaahain"
+
+[remotes.dev.auth]
+site_url = "https://chess-opening-training.danwilkins2003.workers.dev"
+additional_redirect_urls = ["https://chess-opening-training.danwilkins2003.workers.dev/**"]
 
 # Production sets these with `supabase secrets set`.
 [edge_runtime.secrets]
