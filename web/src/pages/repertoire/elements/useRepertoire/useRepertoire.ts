@@ -5,8 +5,7 @@ import { movesSchema } from '../../../../elements/movesSchema/movesSchema';
 import { Side } from '../../../../shared/Side/Side';
 import { supabase } from '../../../../supabase';
 import { z } from '../../../../z';
-import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
+import type { Repertoire } from '../Repertoire/Repertoire';
 import { REPERTOIRE_QUERY_KEY } from './useRepertoire.constants';
 
 // Each row schema matches its table's generated row type exactly, so a new,
@@ -50,11 +49,6 @@ const repertoireSchema = z.object({
   folders: z.array(folderSchema),
   move_trees: z.array(moveTreeSchema),
 });
-
-type Repertoire = {
-  folders: RepertoireFolder[];
-  move_trees: RepertoireMoveTree[];
-};
 
 async function fetchRepertoire(): Promise<Repertoire> {
   const { data, error } = await supabase.rpc('get_repertoire');
