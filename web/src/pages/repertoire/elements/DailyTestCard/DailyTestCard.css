@@ -68,7 +68,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   overflow: hidden;
-  background: rgb(255 255 255 / 18%);
+  background: color-mix(in srgb, var(--surface-raised) 18%, transparent);
 }
 
 .daily-test-card-progress::-webkit-progress-bar {
