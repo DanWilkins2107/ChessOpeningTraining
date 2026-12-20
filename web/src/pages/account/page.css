@@ -1,5 +1,5 @@
 .account-card {
-  max-width: 24rem;
+  max-width: 28rem;
   margin-inline: auto;
   padding: var(--gap-lg);
   background: var(--surface-raised);
@@ -13,29 +13,75 @@
   font-size: var(--text-lg);
 }
 
-.account-action {
-  display: block;
-  width: 100%;
-  padding: var(--gap-sm) var(--gap-md);
+.account-section-heading {
+  margin: var(--gap-lg) 0 var(--gap-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.account-heading + .account-section-heading {
+  margin-top: 0;
+}
+
+.account-group {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-page);
+  overflow: hidden;
+}
+
+.account-group-end {
+  margin-top: var(--gap-lg);
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  width: 100%;
+  min-height: var(--size-2xl);
+  padding: 0 var(--gap-md);
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font: inherit;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 120ms ease;
+  transition: background-color 120ms ease;
 }
 
-.account-action + .account-action {
-  margin-top: var(--gap-sm);
+.account-row + .account-row {
+  border-top: 1px solid var(--border);
 }
 
-.account-action:hover {
-  border-color: var(--accent);
+.account-row:hover {
+  background: var(--accent-surface);
 }
 
-.account-action-danger {
+.account-row-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-row-chevron {
+  color: var(--ink-muted);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.account-row-danger {
   color: var(--danger);
+}
+
+.account-row-danger:hover {
+  background: var(--danger-surface);
 }

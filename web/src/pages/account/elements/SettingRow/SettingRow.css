@@ -3,5 +3,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-md);
-  min-height: var(--size-sm);
+  min-height: var(--size-2xl);
+  padding: 0 var(--gap-md);
 }
