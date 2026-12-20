@@ -2,10 +2,8 @@ import postgres from 'postgres';
 import { env } from 'node:process';
 import { afterAll, expect, it } from 'vitest';
 import { move } from '../../web/src/tests-shared/moveNode';
-import {
-  RejectedTraining,
-  trainMoves,
-} from '../functions/train-moves/trainMoves';
+import { RejectedTraining } from '../functions/train-moves/RejectedTraining';
+import { trainMoves } from '../functions/train-moves/trainMoves';
 import { admin, signedInUser } from './tests-shared/testUsers';
 
 const sql = postgres(env.SUPABASE_DB_URL!);
