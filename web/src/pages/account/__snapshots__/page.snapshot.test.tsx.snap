@@ -10,58 +10,107 @@ exports[`Account > matches snapshot 1`] = `
     >
       Account
     </h1>
-    <a
-      class="account-action"
-      data-discover="true"
-      href="/account/email"
+    <h2
+      class="account-section-heading"
     >
-      Change email
-    </a>
+      Preferences
+    </h2>
     <div
-      class="profile-settings"
+      class="account-group"
     >
-      <label
-        class="setting-row"
+      <div
+        class="profile-settings"
       >
-        Animate pieces
-        <input
-          checked=""
-          class="setting-switch"
-          role="switch"
-          type="checkbox"
-        />
-      </label>
-      <label
-        class="setting-row"
-      >
-        Show move hints
-        <input
-          class="setting-switch"
-          role="switch"
-          type="checkbox"
-        />
-      </label>
+        <label
+          class="setting-row"
+        >
+          Animate pieces
+          <input
+            checked=""
+            class="setting-switch"
+            role="switch"
+            type="checkbox"
+          />
+        </label>
+        <label
+          class="setting-row"
+        >
+          Show move hints
+          <input
+            class="setting-switch"
+            role="switch"
+            type="checkbox"
+          />
+        </label>
+      </div>
     </div>
-    <a
-      class="account-action"
-      data-discover="true"
-      href="/account/password"
+    <h2
+      class="account-section-heading"
     >
-      Change password
-    </a>
-    <button
-      class="account-action"
-      type="button"
+      Account details
+    </h2>
+    <div
+      class="account-group"
     >
-      Sign out
-    </button>
-    <a
-      class="account-action account-action-danger"
-      data-discover="true"
-      href="/account/delete"
+      <a
+        aria-label="Change email"
+        class="account-row"
+        data-discover="true"
+        href="/account/email"
+      >
+        <span>
+          Email
+        </span>
+        <span
+          class="account-row-value"
+        />
+        <span
+          aria-hidden="true"
+          class="account-row-chevron"
+        >
+          ›
+        </span>
+      </a>
+      <a
+        aria-label="Change password"
+        class="account-row"
+        data-discover="true"
+        href="/account/password"
+      >
+        <span>
+          Password
+        </span>
+        <span
+          aria-hidden="true"
+          class="account-row-value"
+        >
+          ••••••••
+        </span>
+        <span
+          aria-hidden="true"
+          class="account-row-chevron"
+        >
+          ›
+        </span>
+      </a>
+    </div>
+    <div
+      class="account-group account-group-end"
     >
-      Delete account
-    </a>
+      <button
+        class="account-row"
+        type="button"
+      >
+        Sign out
+      </button>
+      <a
+        class="account-row account-row-danger"
+        data-discover="true"
+        href="/account/delete"
+      >
+        Delete account
+      </a>
+    </div>
   </section>
 </div>
 `;

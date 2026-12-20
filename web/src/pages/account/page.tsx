@@ -5,6 +5,7 @@ import {
   SIGNED_OUT_PARAM,
   SIGNED_OUT_PENDING,
 } from '../../shared/signOut/signOut.constants';
+import { useUser } from '../../shared/useUser/useUser';
 import { supabase } from '../../supabase';
 import { DELETE_ACCOUNT_ROUTE_PATH } from './delete/router.constants';
 import { ACCOUNT_EMAIL_ROUTE_PATH } from './email/router.constants';
@@ -14,6 +15,7 @@ import './page.css';
 
 export function Account() {
   const navigate = useNavigate();
+  const user = useUser();
 
   async function signOut() {
     const leaveWith = (outcome: string) =>
@@ -31,22 +33,51 @@ export function Account() {
   return (
     <section className="account-card">
       <h1 className="account-heading">Account</h1>
-      <Link to={ACCOUNT_EMAIL_ROUTE_PATH} className="account-action">
-        Change email
-      </Link>
-      <ProfileSettings />
-      <Link to={CHANGE_PASSWORD_ROUTE_PATH} className="account-action">
-        Change password
-      </Link>
-      <button type="button" className="account-action" onClick={signOut}>
-        Sign out
-      </button>
-      <Link
-        to={DELETE_ACCOUNT_ROUTE_PATH}
-        className="account-action account-action-danger"
-      >
-        Delete account
-      </Link>
+
+      <h2 className="account-section-heading">Preferences</h2>
+      <div className="account-group">
+        <ProfileSettings />
+      </div>
+
+      <h2 className="account-section-heading">Account details</h2>
+      <div className="account-group">
+        <Link
+          to={ACCOUNT_EMAIL_ROUTE_PATH}
+          className="account-row"
+          aria-label="Change email"
+        >
+          <span>Email</span>
+          <span className="account-row-value">{user?.email}</span>
+          <span className="account-row-chevron" aria-hidden>
+            ›
+          </span>
+        </Link>
+        <Link
+          to={CHANGE_PASSWORD_ROUTE_PATH}
+          className="account-row"
+          aria-label="Change password"
+        >
+          <span>Password</span>
+          <span className="account-row-value" aria-hidden>
+            ••••••••
+          </span>
+          <span className="account-row-chevron" aria-hidden>
+            ›
+          </span>
+        </Link>
+      </div>
+
+      <div className="account-group account-group-end">
+        <button type="button" className="account-row" onClick={signOut}>
+          Sign out
+        </button>
+        <Link
+          to={DELETE_ACCOUNT_ROUTE_PATH}
+          className="account-row account-row-danger"
+        >
+          Delete account
+        </Link>
+      </div>
     </section>
   );
 }
