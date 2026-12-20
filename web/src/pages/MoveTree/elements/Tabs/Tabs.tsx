@@ -4,11 +4,11 @@ import './Tabs.css';
 
 type Tab = { label: string; content: ReactNode };
 
-type TabsProps = { label: string; tabs: Tab[] };
+type TabsProps = { label: string; tabs: Tab[]; initialTab?: number };
 
-export function Tabs({ label, tabs }: TabsProps) {
+export function Tabs({ label, tabs, initialTab = 0 }: TabsProps) {
   const id = useId();
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(initialTab);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target = keyTarget(event.key, selected, tabs.length);

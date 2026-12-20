@@ -2,10 +2,19 @@ import type { ReactNode } from 'react';
 import { Tabs } from '../Tabs/Tabs';
 import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
 
-export function MoveTreePanel({ moves }: { moves?: ReactNode }) {
+export function MoveTreePanel({
+  moves,
+  engine,
+  initialTab,
+}: {
+  moves?: ReactNode;
+  engine?: ReactNode;
+  initialTab?: number;
+}) {
   return (
     <Tabs
       label="Move tree panel"
+      initialTab={initialTab}
       tabs={[
         {
           label: 'Moves',
@@ -18,7 +27,7 @@ export function MoveTreePanel({ moves }: { moves?: ReactNode }) {
         },
         {
           label: 'Engine',
-          content: (
+          content: engine ?? (
             <PanelEmptyState
               title="No engine lines"
               hint="Engine analysis for this position will show here."

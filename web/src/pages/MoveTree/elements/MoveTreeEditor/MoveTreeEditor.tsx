@@ -6,16 +6,30 @@ import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { EngineTab } from '../EngineTab/EngineTab';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: 'white' | 'black' };
+type MoveTreeEditorProps = {
+  name: string;
+  side: 'white' | 'black';
+  initialLine?: string[];
+  initialTab?: number;
+};
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
-  const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
-    path: [],
-    ply: 0,
-  });
+export function MoveTreeEditor({
+  name,
+  side,
+  initialLine = [],
+  initialTab,
+}: MoveTreeEditorProps) {
+  const [state, dispatch] = useReducer(editorReducer, initialLine, (line) =>
+    line.reduce((s, move) => editorReducer(s, { type: 'play', move }), {
+      tree: [] as MoveNode[],
+      path: [] as string[],
+      ply: 0,
+    }),
+  );
   const line = useMemo(
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
@@ -47,6 +61,10 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       }
     >
       <MoveTreePanel
+        initialTab={initialTab}
+        engine={
+          <EngineTab fen={(position as unknown as { value: string }).value} />
+        }
         moves={
           state.tree.length > 0 ? (
             <MoveList

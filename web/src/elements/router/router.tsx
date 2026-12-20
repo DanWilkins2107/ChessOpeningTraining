@@ -29,6 +29,7 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+import { EngineDemo } from '../../pages/engine-demo/page';
 
 export const router = createBrowserRouter([
   {
@@ -57,6 +58,7 @@ export const router = createBrowserRouter([
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
         ],
       },
+      { path: 'engine-demo', element: <EngineDemo /> },
       { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
       { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },
       { path: FORGOT_PASSWORD_ROUTE_PATH, element: <ForgotPassword /> },
