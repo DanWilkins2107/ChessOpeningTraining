@@ -1,6 +1,7 @@
 import type { PartialMove } from 'chess.ts';
 import { findMoveNode } from '../../../../shared/findMoveNode/findMoveNode';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { deleteMoveFromMoves } from '../../../../elements/deleteMoveFromMoves/deleteMoveFromMoves';
 import { playMove } from '../playMove/playMove';
 
 // `path` is the line last walked and `ply` how far along it the board is, so
@@ -13,7 +14,8 @@ type EditorAction =
   | { type: 'forward' }
   | { type: 'toStart' }
   | { type: 'toEnd' }
-  | { type: 'jump'; line: string[] };
+  | { type: 'jump'; line: string[] }
+  | { type: 'delete' };
 
 const childrenAt = (tree: MoveNode[], line: string[]) =>
   line.length === 0 ? tree : (findMoveNode(tree, line)?.children ?? []);
@@ -58,7 +60,18 @@ function toEnd(state: EditorState): EditorState {
 const jump = (state: EditorState, line: string[]) =>
   walkTo(state, startsWith(state.path, line) ? state.path : line, line.length);
 
-type Step = Exclude<EditorAction['type'], 'play' | 'jump'>;
+function remove(state: EditorState): EditorState {
+  if (state.ply === 0) return state;
+  const line = state.path.slice(0, state.ply);
+  const parent = line.slice(0, -1);
+  return {
+    tree: deleteMoveFromMoves(state.tree, line),
+    path: parent,
+    ply: parent.length,
+  };
+}
+
+type Step = Exclude<EditorAction['type'], 'play' | 'jump' | 'delete'>;
 
 const STEPS: Record<Step, (state: EditorState) => EditorState> = {
   back: (state) => walkTo(state, state.path, Math.max(0, state.ply - 1)),
@@ -73,5 +86,6 @@ export function editorReducer(
 ): EditorState {
   if (action.type === 'play') return play(state, action.move);
   if (action.type === 'jump') return jump(state, action.line);
+  if (action.type === 'delete') return remove(state);
   return STEPS[action.type](state);
 }

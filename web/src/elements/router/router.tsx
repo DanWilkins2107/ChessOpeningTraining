@@ -29,6 +29,8 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+// Prototype only: the editor without sign-in or a saved tree.
+import { MoveTreeEditor } from '../../pages/MoveTree/elements/MoveTreeEditor/MoveTreeEditor';
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +58,10 @@ export const router = createBrowserRouter([
           { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
         ],
+      },
+      {
+        path: '/proto-editor',
+        element: <MoveTreeEditor name="Italian Game" side="white" />,
       },
       { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
       { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },
