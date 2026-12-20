@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AccountSection > matches snapshot 1`] = `
+<div>
+  <section
+    class="account-section"
+  >
+    <h2
+      class="account-section-heading"
+    >
+      Preferences
+    </h2>
+    <div
+      class="account-group"
+    >
+      <p>
+        Row
+      </p>
+    </div>
+  </section>
+</div>
+`;
