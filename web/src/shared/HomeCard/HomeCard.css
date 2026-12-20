@@ -61,6 +61,7 @@
 }
 
 .home-card-heading {
+  margin-bottom: 6px;
   font-size: var(--text-xl);
   line-height: 1.1;
 }
