@@ -1,4 +1,9 @@
-export type Side = 'white' | 'black';
+export const Side = {
+  White: 'white',
+  Black: 'black',
+} as const;
+
+export type Side = (typeof Side)[keyof typeof Side];
 
 export type TrainedMove = {
   san: string;
@@ -10,7 +15,7 @@ const USER_MAX_CONFIDENCE = 5;
 const OPPONENT_MAX_CONFIDENCE = 2;
 
 const isUserPly = (ply: number, side: Side) =>
-  (ply % 2 === 0) === (side === 'white');
+  (ply % 2 === 0) === (side === Side.White);
 
 export const userMoveCount = (path: string[], side: Side) =>
   path.filter((_, ply) => isUserPly(ply, side)).length;

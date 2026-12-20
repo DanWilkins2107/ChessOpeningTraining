@@ -2,6 +2,7 @@ import postgres from 'postgres';
 import { env } from 'node:process';
 import { afterAll, expect, it } from 'vitest';
 import { move } from '../../web/src/tests-shared/moveNode';
+import { Side } from '../functions/train-moves/applyConfidenceChanges';
 import {
   RejectedTraining,
   trainMoves,
@@ -17,7 +18,7 @@ const todayUtc = () => new Date().toISOString().slice(0, 10);
 
 async function ownedMoveTree(
   ownerId: string,
-  side: 'white' | 'black' = 'white',
+  side: Side = Side.White,
   moves: object[] = CARO_KANN,
 ) {
   const { data, error } = await admin
