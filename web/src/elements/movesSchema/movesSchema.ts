@@ -1,7 +1,7 @@
 // fallow-ignore-file unused-file -- ef93ff81 2027-01-29 landed ahead of the move tree board + title (e62ad75f), its first consumer.
 import { z } from '../../z';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
 // move_trees.moves is checked against this shape by validate_move_tree_moves (supabase/migrations/0003_move_trees.sql).
 // Once 0003 has run in production, changing the shape needs a new migration that replaces that check, not an edit to 0003.

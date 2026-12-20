@@ -2,7 +2,7 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
 export const enumerateLines = (
   side: ChosenMoveTree['side'],

@@ -1,0 +1,10 @@
+.repertoire-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+
+.repertoire-header-title {
+  font-size: var(--text-xl);
+}

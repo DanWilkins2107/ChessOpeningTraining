@@ -16,11 +16,15 @@ exports[`Repertoire > matches snapshot 1`] = `
     <section
       class="repertoire"
     >
-      <h2
-        class="repertoire-title"
+      <header
+        class="repertoire-header"
       >
-        Repertoire
-      </h2>
+        <h2
+          class="repertoire-header-title"
+        >
+          Repertoire
+        </h2>
+      </header>
       <div
         aria-label="Loading repertoire"
         role="status"

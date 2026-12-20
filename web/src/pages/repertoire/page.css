@@ -31,19 +31,8 @@
   }
 }
 
-/* RepertoireList.css places its New folder button in row 1, column 2. */
 .repertoire {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   gap: var(--gap-md);
-}
-
-:where(.repertoire > *) {
-  grid-column: 1 / -1;
-}
-
-.repertoire-title {
-  grid-column: 1;
-  font-size: var(--text-xl);
 }

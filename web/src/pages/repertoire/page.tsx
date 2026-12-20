@@ -16,7 +16,6 @@ export function Repertoire() {
         </LoadBoundary>
       </div>
       <section className="repertoire">
-        <h2 className="repertoire-title">Repertoire</h2>
         <LoadBoundary
           Loading={RepertoireLoading}
           LoadError={RepertoireLoadError}
