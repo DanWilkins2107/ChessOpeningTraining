@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { HomeCard } from '../../../../shared/HomeCard/HomeCard';
 import rook from '../../../../shared/pieces/bR.svg';
 import {
   DAILY_TEST_LINES,
@@ -26,10 +26,13 @@ function statusText(props: DailyTestCardProps) {
 
 export function DailyTestCard(props: DailyTestCardProps) {
   return (
-    <section className="daily-test-card">
-      <img src={rook} alt="" className="daily-test-card-piece" />
-      <h2 className="daily-test-card-heading">Daily test</h2>
-      <p className="daily-test-card-status">{statusText(props)}</p>
+    <HomeCard
+      tone="ink"
+      piece={rook}
+      heading="Daily test"
+      stats={[statusText(props)]}
+      action={{ to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[props.status] }}
+    >
       {props.status === 'in-progress' && (
         <progress
           className="daily-test-card-progress"
@@ -38,9 +41,6 @@ export function DailyTestCard(props: DailyTestCardProps) {
           aria-label="Lines done"
         />
       )}
-      <Link to={DAILY_TEST_ROUTE_PATH} className="daily-test-card-action">
-        {ACTION_TEXT[props.status]}
-      </Link>
-    </section>
+    </HomeCard>
   );
 }
