@@ -99,3 +99,8 @@
 .move-list-paren {
   color: var(--ink-muted);
 }
+
+/* "(7... Bd6", not "( 7... Bd6" */
+.move-list-inline .move-list-paren + .move-list-number {
+  padding-left: 0;
+}
