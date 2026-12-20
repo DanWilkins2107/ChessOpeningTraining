@@ -5,17 +5,22 @@ exports[`Repertoire > matches snapshot 1`] = `
   <div
     class="repertoire-page"
   >
+    <h1
+      class="repertoire-page-heading"
+    >
+      Home
+    </h1>
     <div
       class="repertoire-cards"
     />
     <section
       class="repertoire"
     >
-      <h1
+      <h2
         class="repertoire-title"
       >
         Repertoire
-      </h1>
+      </h2>
       <div
         aria-label="Loading repertoire"
         role="status"

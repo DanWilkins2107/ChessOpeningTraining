@@ -4,6 +4,16 @@
   gap: var(--gap-lg);
 }
 
+/* Heads the page for screen readers, ahead of the cards' own headings. */
+.repertoire-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* The home cards sit two across above the repertoire, stacked on phones. */
 .repertoire-cards {
   display: grid;
@@ -35,4 +45,5 @@
 
 .repertoire-title {
   grid-column: 1;
+  font-size: var(--text-xl);
 }

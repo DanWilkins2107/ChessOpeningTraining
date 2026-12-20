@@ -287,3 +287,47 @@ it('shows a generic message when the repertoire fails to load', async () => {
   );
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
 });
+
+it("shows today's daily test above the repertoire", async () => {
+  // Given a signed-in user who has not started today's test
+  await pageUser.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the daily test card offers to start it, ahead of the repertoire
+  const card = await screen.findByRole('heading', { name: 'Daily test' });
+  expect(await screen.findByText('Not started')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
+  const repertoire = screen.getByRole('heading', { name: 'Repertoire' });
+  expect(card.compareDocumentPosition(repertoire)).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+});
+
+it("shows a generic message when today's test fails to load, and the repertoire still loads", async () => {
+  // Given a user whose daily test request fails
+  const failing = await createTestUser();
+  await failing.signIn();
+  const realFetch = window.fetch;
+  // mock-reason: daily_tests reads only the caller's own rows, so the local
+  // server cannot be made to fail the read on demand.
+  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
+    String(input).includes('/rest/v1/daily_tests')
+      ? Promise.resolve(
+          Response.json({ message: 'permission denied' }, { status: 403 }),
+        )
+      : realFetch(input, init),
+  );
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then they see a generic message in place of the card, not the server's,
+  // and the repertoire still shows
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load today's test",
+  );
+  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+  expect(await emptyHeading()).toBeInTheDocument();
+});
