@@ -27,14 +27,6 @@ exports[`HeaderNav > matches snapshot on a public page 1`] = `
 <div>
   <nav
     class="header-nav"
-  >
-    <a
-      class="header-nav-link"
-      data-discover="true"
-      href="/account"
-    >
-      Account
-    </a>
-  </nav>
+  />
 </div>
 `;
