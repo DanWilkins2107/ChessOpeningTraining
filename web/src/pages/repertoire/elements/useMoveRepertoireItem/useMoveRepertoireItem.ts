@@ -1,0 +1,73 @@
+import type { PostgrestError } from '@supabase/supabase-js';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { supabase } from '../../../../supabase';
+import type { Repertoire } from '../Repertoire/Repertoire';
+import type { TreeDrag } from '../TreeDrag/TreeDrag';
+import type { TreeDrop } from '../TreeDrop/TreeDrop';
+import { movedRepertoire } from '../movedRepertoire/movedRepertoire';
+import { useRepertoire } from '../useRepertoire/useRepertoire';
+import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
+
+type SavedMove = {
+  drag: TreeDrag;
+  parentId: string | null;
+  position: number;
+  previous: Repertoire;
+};
+
+const mutationKey = ['move-repertoire-item'];
+
+async function saveMove({ drag, parentId, position }: SavedMove) {
+  const { error } =
+    drag.kind === 'folder'
+      ? await supabase.rpc('move_folder', {
+          id: drag.id,
+          parent_id: parentId,
+          position,
+        })
+      : await supabase.rpc('move_move_tree', {
+          id: drag.id,
+          folder_id: parentId,
+          position,
+        });
+  if (error) throw error;
+}
+
+// Drops a dragged folder or move tree: the cached repertoire takes the new
+// order at once, so rows land without waiting, and goes back if the save fails.
+// beforeMove runs just before the order changes on screen.
+export function useMoveRepertoireItem(beforeMove: () => void) {
+  const queryClient = useQueryClient();
+  const queryKey = [REPERTOIRE_QUERY_KEY, useAuthenticatedUser().id];
+  const { folders, move_trees } = useRepertoire();
+  const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
+    mutationKey,
+    mutationFn: saveMove,
+    onError: (_error, { previous }) =>
+      queryClient.setQueryData(queryKey, previous),
+    // Refetching while a later move is still saving would undo it on screen.
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey }) === 1 &&
+      queryClient.invalidateQueries({ queryKey }),
+  });
+
+  function move(drag: TreeDrag, drop: TreeDrop) {
+    const previous = { folders, move_trees };
+    const moved = movedRepertoire(previous, drag, drop);
+    if (moved === null) return;
+    beforeMove();
+    queryClient.setQueryData(queryKey, moved.repertoire);
+    mutate({
+      drag,
+      parentId: moved.parentId,
+      position: moved.position,
+      previous,
+    });
+  }
+
+  return {
+    move,
+    error: isError ? "Couldn't save the new order. Try again." : undefined,
+  };
+}
