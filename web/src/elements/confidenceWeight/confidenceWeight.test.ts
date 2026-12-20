@@ -15,12 +15,15 @@ it.each([
   ['split', 100, 1.2],
   ['ownSplit', 50, 1.1],
   ['otherColour', 25, 1.05],
-] as const)('weighs a %s at %i%% confidence by %f', (type, percent, weight) => {
-  // Given an exercise of that type
+] as const)(
+  'weighs a %s when the repertoire is %i%% confident by %f',
+  (type, repertoirePercent, weight) => {
+    // Given an exercise of that type
 
-  // When it is weighed at that confidence
-  const result = confidenceWeight(exercise(type), percent);
+    // When it is weighed with the repertoire at that confidence
+    const result = confidenceWeight(exercise(type), repertoirePercent);
 
-  // Then lines get up to 20% more while confidence is low, the rest as it grows
-  expect(result).toBeCloseTo(weight);
-});
+    // Then lines get up to 20% more while the repertoire is new, the rest as it is learnt
+    expect(result).toBeCloseTo(weight);
+  },
+);

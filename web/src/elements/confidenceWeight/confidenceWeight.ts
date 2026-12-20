@@ -5,16 +5,18 @@ const MAX_BOOST = 0.2;
 
 export const confidenceWeight = (
   { type }: Exercise,
-  percent: number,
+  repertoirePercent: number,
 ): number => {
-  const confidence = percent / 100;
+  const repertoireConfidence = repertoirePercent / 100;
   const boost =
     type === 'line'
-      ? boostWhileLearning(confidence)
-      : boostOnceLearnt(confidence);
+      ? boostWhileRepertoireIsNew(repertoireConfidence)
+      : boostAsRepertoireIsLearnt(repertoireConfidence);
   return 1 + boost;
 };
 
-const boostWhileLearning = (confidence: number) => MAX_BOOST * (1 - confidence);
+const boostWhileRepertoireIsNew = (repertoireConfidence: number) =>
+  MAX_BOOST * (1 - repertoireConfidence);
 
-const boostOnceLearnt = (confidence: number) => MAX_BOOST * confidence;
+const boostAsRepertoireIsLearnt = (repertoireConfidence: number) =>
+  MAX_BOOST * repertoireConfidence;
