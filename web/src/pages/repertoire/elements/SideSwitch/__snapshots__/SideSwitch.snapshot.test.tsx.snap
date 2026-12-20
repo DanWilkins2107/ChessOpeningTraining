@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SideSwitch > matches snapshot 1`] = `
+<div>
+  <button
+    aria-label="Playing White, switch to Black"
+    class="side-switch"
+    title="Playing White, switch to Black"
+    type="button"
+  >
+    <img
+      alt=""
+      class="side-switch-pawn"
+      src="/src/shared/pieces/wP.svg"
+    />
+    <svg
+      aria-hidden="true"
+      class="side-switch-rotate"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M20 12a8 8 0 1 1-2.34-5.66"
+      />
+      <path
+        d="M20 4v4.5h-4.5"
+      />
+    </svg>
+  </button>
+</div>
+`;
