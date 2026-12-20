@@ -4,11 +4,9 @@ import type { FormEvent } from 'react';
 import { Button } from '../../../../shared/Button/Button';
 import { NameInput } from '../NameInput/NameInput';
 import { NamingRow } from '../NamingRow/NamingRow';
-import { PawnTile } from '../PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
-import { SidePicker } from '../SidePicker/SidePicker';
+import { SideSwitch } from '../SideSwitch/SideSwitch';
 import { useCreateMoveTree } from '../useCreateMoveTree/useCreateMoveTree';
-import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
@@ -40,17 +38,14 @@ export function CreateMoveTreeForm({
 
   return (
     <NamingRow onSubmit={submit} error={error}>
-      <PawnTile side={side} />
       <NameInput
         label="Move tree name"
         value={name}
         onChange={setName}
         onCancel={onCancel}
       />
-      <div className="create-move-tree-actions">
-        <SidePicker side={side} onChange={setSide} />
-        <Button disabled={pending || name.trim() === ''}>Create</Button>
-      </div>
+      <SideSwitch side={side} onChange={setSide} />
+      <Button disabled={pending || name.trim() === ''}>Create</Button>
     </NamingRow>
   );
 }

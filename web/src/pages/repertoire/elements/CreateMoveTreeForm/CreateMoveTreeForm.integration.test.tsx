@@ -56,12 +56,12 @@ it('creates a white move tree by default', async () => {
   });
 });
 
-it('creates a black move tree once black is picked', async () => {
+it('creates a black move tree once switched to black', async () => {
   // Given a signed-in user on the form
   const events = await signedInMoveTreeForm();
 
-  // When they pick black and create a move tree
-  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+  // When they switch to black and create a move tree
+  fireEvent.click(sideSwitch('Playing White, switch to Black'));
   submitMoveTree('Caro-Kann');
   await waitFor(() => expect(events).toEqual(['created']));
 
@@ -96,28 +96,26 @@ it('shows a generic message when the move tree cannot be created', async () => {
   expect(events).toEqual([]);
 });
 
-it('starts on white, with the tile showing a white pawn', () => {
+it('starts on white', () => {
   // Given the form
 
   // When it renders
   renderMoveTreeForm();
 
-  // Then white is picked and the tile shows the white pawn
-  expect(screen.getByRole('radio', { name: 'White' })).toBeChecked();
-  expect(screen.getByRole('radio', { name: 'Black' })).not.toBeChecked();
-  expect(screen.getByRole('img', { name: 'white pawn' })).toBeInTheDocument();
+  // Then the switch says white is played
+  expect(sideSwitch('Playing White, switch to Black')).toBeInTheDocument();
 });
 
-it('shows a black pawn on the tile once black is picked', () => {
-  // Given the form
+it('switches back to white after black', () => {
+  // Given the form switched to black
   renderMoveTreeForm();
+  fireEvent.click(sideSwitch('Playing White, switch to Black'));
 
-  // When black is picked
-  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+  // When it is switched again
+  fireEvent.click(sideSwitch('Playing Black, switch to White'));
 
-  // Then the tile shows the black pawn
-  expect(screen.getByRole('radio', { name: 'Black' })).toBeChecked();
-  expect(screen.getByRole('img', { name: 'black pawn' })).toBeInTheDocument();
+  // Then white is played again
+  expect(sideSwitch('Playing White, switch to Black')).toBeInTheDocument();
 });
 
 it('keeps create disabled until a name other than spaces is typed', () => {
@@ -144,3 +142,7 @@ it('cancels on Escape', () => {
   // Then it asks to cancel
   expect(events).toEqual(['cancelled']);
 });
+
+function sideSwitch(name: string) {
+  return screen.getByRole('button', { name });
+}

@@ -8,15 +8,6 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
     <div
       class="naming-row-fields"
     >
-      <span
-        class="pawn-tile"
-      >
-        <img
-          alt="white pawn"
-          class="pawn-tile-icon"
-          src="/src/shared/pieces/wP.svg"
-        />
-      </span>
       <input
         aria-label="Move tree name"
         autocomplete="off"
@@ -26,54 +17,37 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         type="text"
         value=""
       />
-      <div
-        class="create-move-tree-actions"
+      <button
+        aria-label="Playing White, switch to Black"
+        class="side-switch"
+        title="Playing White, switch to Black"
+        type="button"
       >
-        <div
-          aria-label="Side"
-          class="side-picker"
-          role="radiogroup"
+        <img
+          alt=""
+          class="side-switch-pawn"
+          src="/src/shared/pieces/wP.svg"
+        />
+        <svg
+          aria-hidden="true"
+          class="side-switch-rotate"
+          viewBox="0 0 24 24"
         >
-          <label
-            class="side-picker-option"
-            title="White"
-          >
-            <input
-              aria-label="White"
-              checked=""
-              name="_r_0_"
-              type="radio"
-              value="white"
-            />
-            <img
-              alt=""
-              src="/src/shared/pieces/wP.svg"
-            />
-          </label>
-          <label
-            class="side-picker-option"
-            title="Black"
-          >
-            <input
-              aria-label="Black"
-              name="_r_0_"
-              type="radio"
-              value="black"
-            />
-            <img
-              alt=""
-              src="/src/shared/pieces/bP.svg"
-            />
-          </label>
-        </div>
-        <button
-          class="button"
-          disabled=""
-          type="submit"
-        >
-          Create
-        </button>
-      </div>
+          <path
+            d="M20 12a8 8 0 1 1-2.34-5.66"
+          />
+          <path
+            d="M20 4v4.5h-4.5"
+          />
+        </svg>
+      </button>
+      <button
+        class="button"
+        disabled=""
+        type="submit"
+      >
+        Create
+      </button>
     </div>
   </form>
 </div>
