@@ -100,7 +100,11 @@
   color: var(--ink-muted);
 }
 
-/* "(7... Bd6", not "( 7... Bd6" */
+/* "Be7 (7... Bd6", not "Be7(7... Bd6" or "( 7... Bd6" */
+.move-list-paren-open {
+  margin-left: 0.4rem;
+}
+
 .move-list-inline .move-list-paren + .move-list-number {
   padding-left: 0;
 }
