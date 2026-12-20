@@ -6,7 +6,7 @@ import { createQueryClient } from '../../../../elements/createQueryClient/create
 import { authSettled } from '../../../../tests-shared/authSettled';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { useRepertoire } from './useRepertoire';
-import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 
 afterEach(() => {
   vi.restoreAllMocks();

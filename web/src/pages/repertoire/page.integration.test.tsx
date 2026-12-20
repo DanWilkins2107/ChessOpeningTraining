@@ -9,7 +9,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { createTestUser, registerTestUser } from '../../tests-shared/testUser';
-import { failRequestsTo } from '../../tests-shared/failRequestsTo';
+import { failRequestsTo } from './tests-shared/failRequestsTo';
 
 const pageUser = registerTestUser();
 
