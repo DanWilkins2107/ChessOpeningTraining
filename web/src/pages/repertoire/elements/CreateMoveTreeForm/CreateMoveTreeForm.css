@@ -9,6 +9,11 @@
 
 /* On phones the side picker and Create drop to a second row, leaving the name the full width. */
 @media (max-width: 480px) {
+  /* Fills the first row beside the pawn tile, so the picker and Create always wrap. */
+  .create-move-tree-form .name-input {
+    flex-basis: calc(100% - var(--size-lg) - 0.75rem);
+  }
+
   .create-move-tree-form .side-picker {
     order: 3;
   }
