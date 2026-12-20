@@ -1,4 +1,5 @@
-import { useMemo, useReducer } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { SaveStatus, type SaveState } from '../SaveStatus/SaveStatus';
 import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
@@ -21,6 +22,28 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+
+  // PROTOTYPE: fake autosave. 1s debounce, then a 700ms fake save.
+  // ?saveFail fails every save; ?saveStatus=saving|saved|error pins a state.
+  const params = new URLSearchParams(window.location.search);
+  const pinned = params.get('saveStatus') as SaveState | null;
+  const [saveState, setSaveState] = useState<SaveState>('idle');
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const debounce = setTimeout(() => {
+      setSaveState('saving');
+      setTimeout(
+        () => setSaveState(params.has('saveFail') ? 'error' : 'saved'),
+        700,
+      );
+    }, 1000);
+    return () => clearTimeout(debounce);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.tree]);
 
   return (
     <MoveTreeLayout
@@ -49,11 +72,14 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       <MoveTreePanel
         moves={
           state.tree.length > 0 ? (
-            <MoveList
-              tree={state.tree}
-              current={line}
-              onJump={(to) => dispatch({ type: 'jump', line: to })}
-            />
+            <>
+              <SaveStatus state={pinned ?? saveState} />
+              <MoveList
+                tree={state.tree}
+                current={line}
+                onJump={(to) => dispatch({ type: 'jump', line: to })}
+              />
+            </>
           ) : undefined
         }
       />

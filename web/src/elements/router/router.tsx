@@ -29,12 +29,18 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+import { MoveTreeEditor } from '../../pages/MoveTree/elements/MoveTreeEditor/MoveTreeEditor';
 
 export const router = createBrowserRouter([
   {
     path: ROOT_ROUTE_PATH,
     element: <RootLayout />,
     children: [
+      // PROTOTYPE: auth-free editor for screenshots
+      {
+        path: 'autosave-demo',
+        element: <MoveTreeEditor name="Italian Game" side="white" />,
+      },
       {
         element: <ProtectedLayout />,
         handle: PROTECTED_ROUTE_HANDLE,
