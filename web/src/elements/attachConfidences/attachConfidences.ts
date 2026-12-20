@@ -1,13 +1,11 @@
 // fallow-ignore-file unused-file -- b91f8908 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Confidence } from '../Confidence/Confidence';
 import { keyMoveTree, type KeyMoveTree } from '../keyMoveTree/keyMoveTree';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { Side } from '../Side/Side';
 
-type Side = ChosenMoveTree['side'];
 type Trees = Record<Side, MoveNode[]>;
 
-// A move's confidence is shared by every line reaching its position; an untrained move has 0.
 export function attachConfidences(
   trees: Trees,
   confidences: Confidence[],
@@ -26,8 +24,8 @@ export function attachConfidences(
       children: node.children.map(attach(side)),
     });
   return {
-    white: keyMoveTree(trees.white).map(attach('white')),
-    black: keyMoveTree(trees.black).map(attach('black')),
+    white: keyMoveTree(trees.white).map(attach(Side.White)),
+    black: keyMoveTree(trees.black).map(attach(Side.Black)),
   };
 }
 

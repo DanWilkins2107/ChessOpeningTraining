@@ -4,11 +4,12 @@ import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthe
 import { supabase } from '../../supabase';
 import { z } from '../../z';
 import type { Confidence } from '../Confidence/Confidence';
+import { Side } from '../Side/Side';
 import { CONFIDENCES_QUERY_KEY } from './useConfidences.constants';
 
 const confidencesSchema = z.array(
   z.object({
-    side: z.enum(['white', 'black']),
+    side: z.enum(Side),
     position: z.string(),
     san: z.string(),
     confidence: z.int(),
