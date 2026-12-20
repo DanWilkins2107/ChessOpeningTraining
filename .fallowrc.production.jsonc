@@ -11,7 +11,7 @@
     "meta/**",
     "web/meta/**",
     "supabase/meta/**",
-    "web/src/**/tests-shared/**",
+    "**/tests-shared/**",
   ],
   "rules": {
     "stale-suppressions": "error",
