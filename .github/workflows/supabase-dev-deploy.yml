@@ -76,7 +76,10 @@ jobs:
         if: always()
         env:
           DB_ALLOWED_IP: ${{ secrets.SUPABASE_DEV_ALLOWED_IP }}
+        # Without the secret the open step failed before changing anything,
+        # so leave the list alone rather than write an empty entry.
         run: |
+          : "${DB_ALLOWED_IP:?SUPABASE_DEV_ALLOWED_IP is not set}"
           npx supabase network-restrictions update --experimental \
             --project-ref "$PROJECT_REF" \
             --db-allow-cidr "$DB_ALLOWED_IP"
