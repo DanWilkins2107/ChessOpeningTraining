@@ -14,6 +14,9 @@ const sameLine = (a: string[], b: string[]) =>
 
 const numberFor = (ply: number) => Math.floor(ply / 2) + 1;
 
+// Sidelines nested deeper than this switch from rows to inline PGN text.
+const MAX_ROW_DEPTH = 3;
+
 // Every line, main or side, as two-column rows: number, white, black. Where a line
 // branches the row breaks and each sideline goes underneath, indented one level.
 export function MoveList({ tree, current, onJump }: Props) {
@@ -36,6 +39,44 @@ export function MoveList({ tree, current, onJump }: Props) {
         {san}
       </button>
     );
+  };
+
+  // Standard PGN text: "12. Nf3 Nc6 (12... a6 13. a4) 13. d4". Used once rows get too deep.
+  const inline = (nodes: MoveNode[], before: string[]) => {
+    const out: ReactNode[] = [];
+    let siblings = nodes;
+    let line = before;
+    let needNumber = true;
+    while (siblings.length > 0) {
+      const [main, ...sides] = siblings;
+      const ply = line.length;
+      if (ply % 2 === 0 || needNumber)
+        out.push(
+          <span key={key++} className="move-list-number">
+            {numberFor(ply)}
+            {ply % 2 === 0 ? '.' : '...'}
+          </span>,
+        );
+      needNumber = false;
+      out.push(
+        <span key={key++}>{moveButton(main.san, [...line, main.san])}</span>,
+      );
+      for (const side of sides) {
+        out.push(
+          <span key={key++} className="move-list-paren move-list-paren-open">
+            (
+          </span>,
+          ...inline([side], line),
+          <span key={key++} className="move-list-paren">
+            )
+          </span>,
+        );
+        needNumber = true;
+      }
+      line = [...line, main.san];
+      siblings = main.children;
+    }
+    return out;
   };
 
   const rows = (nodes: MoveNode[], before: string[], depth: number) => {
@@ -72,12 +113,15 @@ export function MoveList({ tree, current, onJump }: Props) {
         closeRow();
         for (const side of sides)
           out.push(
-            <div
-              key={key++}
-              className={`move-list-variation move-list-depth-${Math.min(depth + 1, 3)}`}
-            >
-              {rows([side], line, depth + 1)}
-            </div>,
+            depth + 1 > MAX_ROW_DEPTH ? (
+              <div key={key++} className="move-list-variation move-list-inline">
+                {inline([side], line)}
+              </div>
+            ) : (
+              <div key={key++} className="move-list-variation">
+                {rows([side], line, depth + 1)}
+              </div>
+            ),
           );
       } else if (ply % 2 === 1) closeRow();
       line = [...line, main.san];

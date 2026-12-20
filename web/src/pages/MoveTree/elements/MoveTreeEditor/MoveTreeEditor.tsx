@@ -150,11 +150,7 @@ export function MoveTreeEditor({
       <MoveTreePanel
         moves={
           tree.length === 0 ? undefined : (
-            <MoveList
-              tree={tree}
-              current={line}
-              onJump={jump}
-            />
+            <MoveList tree={tree} current={line} onJump={jump} />
           )
         }
       />

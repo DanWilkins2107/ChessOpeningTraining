@@ -46,11 +46,12 @@
   color: var(--surface-raised);
 }
 
-/* Sidelines: same rows, no blocks, lighter text, indented with a rule per level */
+/* Sidelines: same rows, no blocks, lighter text. Each level indents further.
+   First-level sidelines have no rule; deeper ones get one per level. */
 .move-list-variation {
   display: flex;
   flex-direction: column;
-  margin-left: var(--gap-sm);
+  margin-left: 1.5rem;
   border-left: 2px solid var(--border);
   background: var(--surface-raised);
   font-size: var(--text-sm);
@@ -58,7 +59,8 @@
 
 .move-list > .move-list-variation {
   margin: 0;
-  padding: 0.15rem 0;
+  padding: 0.15rem 0 0.15rem 1.5rem;
+  border-left: none;
 }
 
 .move-list-variation .move-list-row {
@@ -72,4 +74,31 @@
 
 .move-list-variation .move-list-move {
   font-weight: 400;
+}
+
+/* Past the deepest row level: plain PGN text, nested lines in brackets */
+.move-list-inline {
+  display: block;
+  padding: 0.15rem var(--gap-sm);
+  line-height: 1.7;
+}
+
+.move-list-inline .move-list-number {
+  padding: 0 0.1rem 0 0.4rem;
+}
+
+.move-list-inline .move-list-move {
+  padding: 0 0.2rem;
+}
+
+.move-list-paren {
+  color: var(--ink-muted);
+}
+
+.move-list-paren-open {
+  padding-left: 0.4rem;
+}
+
+.move-list-paren-open + .move-list-number {
+  padding-left: 0;
 }

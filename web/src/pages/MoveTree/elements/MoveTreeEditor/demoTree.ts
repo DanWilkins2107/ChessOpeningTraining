@@ -93,3 +93,23 @@ export const BUSY_LINE =
   'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3 Na5'.split(
     ' ',
   );
+
+// Prototype only: sidelines nested 10 deep, to show where rows give way to inline text.
+// The moves past the main line are filler, picked by script.
+const DEEP_LINES = [
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5 Re1 h6 h3 Be6 Bxe6 fxe6 Nbd2 Qe8 Nf1 Qg6 Ng3 Kh7',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Nh4 h5 b4 g5 Rg1 Nxc4 Ba3',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 a6 a3 c5 Bxf7+ Kf8 dxe3 h5 Be8 Ne7',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 cxd4 d6 Rb1 a6 f3 Ne7 d5',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 c5 Nb5 g5 a4 h5 f3 fxe4 Nd6+ Kf8',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 f4 Nd6 Nb5 Nxe4 Na3 dxc6 b3',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 Rb1 dxc6 exf5 Nxb2 g4 c5 Rxb2 h6 Rb1 Rb8',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 Rb1 Nxb2 cxd4 Nxd1 Bb2 Ra7 Bc3 a5 Ra1 Nb2 Bxa5',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 Rb1 Nxb2 cxd4 Nxd1 Nb5 bxc6 f3 Ne3 f4 d6 a3 Ng2+ Ke2 Rb8',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 Rb1 Nxb2 cxd4 Nxd1 Nb5 Ne7 Ba3 Ng6 Bxb7 Nf4 Rc1 c5 Bxa8 Ne6 f3',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Na5 g3 Be3 Ng1 f5 Na3 Bd4 Bd5 Nc4 Bc6 a6 Rb1 Nxb2 cxd4 Nxd1 Nb5 Ne7 Ba3 Ng6 Bb2 Nh4 Nf3 Rb8 dxe5 a5 g4 a4 Bxb7 Ra8',
+];
+
+export const DEEP_TREE = build(DEEP_LINES);
+
+export const DEEP_LINE = DEEP_LINES[8].split(' ');

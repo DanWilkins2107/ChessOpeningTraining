@@ -37,6 +37,8 @@ import { MoveTreeEditor } from '../../pages/MoveTree/elements/MoveTreeEditor/Mov
 import {
   BUSY_LINE,
   BUSY_TREE,
+  DEEP_LINE,
+  DEEP_TREE,
   DEMO_LINE,
   DEMO_TREE,
 } from '../../pages/MoveTree/elements/MoveTreeEditor/demoTree';
@@ -78,6 +80,18 @@ export const router = createBrowserRouter([
             side="white"
             initialTree={DEMO_TREE}
             initialLine={DEMO_LINE}
+          />
+        ),
+      },
+      {
+        path: 'tree-demo/deep',
+        element: (
+          <MoveTreeEditor
+            key="deep"
+            name="Italian Game"
+            side="white"
+            initialTree={DEEP_TREE}
+            initialLine={DEEP_LINE}
           />
         ),
       },
