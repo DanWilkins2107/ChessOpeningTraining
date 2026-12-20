@@ -20,7 +20,8 @@ async function fetchDailyTest(day: string): Promise<DailyTestCardProps> {
     .maybeSingle();
   if (error) throw error;
   if (data === null) return { status: 'not-started' };
-  if (data.score === null) return { status: 'in-progress', linesDone: data.line_index };
+  if (data.score === null)
+    return { status: 'in-progress', linesDone: data.line_index };
   return { status: 'done', score: data.score };
 }
 
