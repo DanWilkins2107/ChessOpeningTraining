@@ -1,6 +1,6 @@
 import type { ChosenMoveTree } from '../elements/ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../shared/MoveNode/MoveNode';
-import { Side } from '../elements/Side/Side';
+import { Side } from '../shared/Side/Side';
 
 export const move = (san: string, ...children: MoveNode[]): MoveNode => ({
   san,

@@ -3,7 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../supabase';
 import { MOVE_TREE_QUERY_KEY } from './useMoveTree.constants';
-import type { Side } from '../../../../elements/Side/Side';
+import type { Side } from '../../../../shared/Side/Side';
 
 type MoveTreeResponse = PostgrestMaybeSingleResponse<{
   name: string;

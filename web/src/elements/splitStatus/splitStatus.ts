@@ -6,7 +6,7 @@ import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray'
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 export const splitStatus = (
   side: Side,
