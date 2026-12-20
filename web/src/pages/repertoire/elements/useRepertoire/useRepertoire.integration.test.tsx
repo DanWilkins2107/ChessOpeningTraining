@@ -4,7 +4,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { authSettled } from '../../../../tests-shared/authSettled';
-import { refuseRequestsTo } from '../../../../tests-shared/refusedRequests';
+import { refuseRequestsTo } from '../../tests-shared/refusedRequests';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { useRepertoire } from './useRepertoire';
 

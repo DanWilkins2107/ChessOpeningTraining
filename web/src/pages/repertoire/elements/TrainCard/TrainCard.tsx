@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import knight from '../../shared/pieces/bN.svg';
+import knight from '../../../../shared/pieces/bN.svg';
 import { TRAIN_ROUTE_PATH } from './TrainCard.constants';
 import './TrainCard.css';
 

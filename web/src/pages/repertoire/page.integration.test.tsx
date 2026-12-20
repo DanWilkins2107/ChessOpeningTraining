@@ -7,9 +7,9 @@ import {
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
-import { refuseRequestsTo } from '../../tests-shared/refusedRequests';
+import { refuseRequestsTo } from './tests-shared/refusedRequests';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { localDay } from '../../elements/localDay/localDay';
+import { localDay } from './elements/localDay/localDay';
 import {
   adminClient,
   createTestUser,

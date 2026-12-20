@@ -1,6 +1,6 @@
 const DAY_MS = 86_400_000;
 
-export type TrainingDay = { day: string; moves_trained: number };
+type TrainingDay = { day: string; moves_trained: number };
 
 // lastDay is the user's latest training day on or before today.
 export function trainingProgress(lastDay: TrainingDay | null, today: string) {

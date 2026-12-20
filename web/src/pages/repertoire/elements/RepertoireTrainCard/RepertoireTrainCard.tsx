@@ -1,4 +1,4 @@
-import { TrainCard } from '../../../../elements/TrainCard/TrainCard';
+import { TrainCard } from '../TrainCard/TrainCard';
 import { useTrainingProgress } from '../useTrainingProgress/useTrainingProgress';
 
 export function RepertoireTrainCard() {

@@ -1,13 +1,12 @@
 import type { PostgrestMaybeSingleResponse } from '@supabase/supabase-js';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { localDay } from '../../../../elements/localDay/localDay';
+import { localDay } from '../localDay/localDay';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../supabase';
-import {
-  trainingProgress,
-  type TrainingDay,
-} from '../trainingProgress/trainingProgress';
+import { trainingProgress } from '../trainingProgress/trainingProgress';
 import { TRAINING_PROGRESS_QUERY_KEY } from './useTrainingProgress.constants';
+
+type TrainingDay = { day: string; moves_trained: number };
 
 // A day after today can exist when the user trained in a timezone ahead of
 // this one, so it is left out rather than counted as today.
