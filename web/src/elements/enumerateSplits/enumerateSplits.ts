@@ -1,6 +1,6 @@
 // fallow-ignore-file unused-file -- d57ac799 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { Exercise } from '../Exercise/Exercise';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../Side/Side';
 
 export const enumerateSplits = (side: Side, tree: MoveNode[]): Exercise[] => {

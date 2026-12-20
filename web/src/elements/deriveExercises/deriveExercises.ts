@@ -5,7 +5,7 @@ import { enumerateSplits } from '../enumerateSplits/enumerateSplits';
 import type { Exercise } from '../Exercise/Exercise';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../lineStatus/lineStatus';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { otherColourStatus } from '../otherColourStatus/otherColourStatus';
 import { splitStatus } from '../splitStatus/splitStatus';
 import { Side } from '../Side/Side';

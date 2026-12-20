@@ -1,0 +1,23 @@
+.folder-chevron {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-right: -0.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.folder-chevron-open {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-chevron {
+    transition: none;
+  }
+}

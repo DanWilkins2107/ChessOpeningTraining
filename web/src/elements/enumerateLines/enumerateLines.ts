@@ -1,7 +1,7 @@
 // fallow-ignore-file unused-file -- 1c3bb1b3 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { Exercise } from '../Exercise/Exercise';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../Side/Side';
 
 export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] => {

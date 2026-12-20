@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { MOVES_QUERY_KEY } from '../useMoves/useMoves.constants';
 import { isMovesCapError } from '../isMovesCapError/isMovesCapError';
 import { leaves, move } from '../../tests-shared/moveNode';

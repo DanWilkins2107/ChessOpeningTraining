@@ -1,10 +1,10 @@
 // fallow-ignore-file unused-file -- 93363d1c 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
-import { findMoveNode } from '../findMoveNode/findMoveNode';
+import { findMoveNode } from '../../shared/findMoveNode/findMoveNode';
 import { lineStatus } from '../lineStatus/lineStatus';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
 import { Side } from '../Side/Side';
 
