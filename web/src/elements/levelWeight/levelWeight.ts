@@ -2,7 +2,7 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
 import { levelWeights } from '../levelWeights/levelWeights';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../ownConfidences/ownConfidences';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
