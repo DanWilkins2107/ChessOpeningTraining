@@ -1,6 +1,3 @@
--- Confidence is never stored: it is folded from training_events on read.
--- Each event moves it 1 up (correct) or 1 down (wrong), kept between 0 and the move's max:
--- 5 for the user's own moves, 2 for the opponent's. The max matches web/src/elements/maxConfidence.
 create function public.add_training_result(confidence integer, correct boolean, max_confidence integer)
 returns integer
 language sql
@@ -16,9 +13,8 @@ create aggregate public.fold_confidence(correct boolean, max_confidence integer)
   initcond = '0'
 );
 
--- Only the user's own moves reach 5; the position says whose turn it is (as isOwnMove in train-moves).
 create function public.get_confidences()
-returns table (side text, position text, san text, confidence integer)
+returns table (side text, "position" text, san text, confidence integer)
 language sql
 stable
 security invoker
