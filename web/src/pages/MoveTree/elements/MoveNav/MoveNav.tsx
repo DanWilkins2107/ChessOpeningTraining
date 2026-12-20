@@ -13,6 +13,13 @@ type MoveNavProps = {
 const hasModifier = (event: KeyboardEvent) =>
   event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 
+// The keys move the caret in a text field, so they're left to it there.
+const isTextField = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.closest('[contenteditable]:not([contenteditable="false"])') !==
+    null ||
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+
 export function MoveNav({
   canBack,
   canForward,
@@ -38,7 +45,12 @@ export function MoveNav({
     // The keys work whichever tab is open, unless something on the page, such
     // as the tab list, has already used the key.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || hasModifier(event)) return;
+      if (
+        event.defaultPrevented ||
+        hasModifier(event) ||
+        isTextField(event.target)
+      )
+        return;
       const control = controls.find(({ key }) => key === event.key);
       if (!control) return;
       event.preventDefault();

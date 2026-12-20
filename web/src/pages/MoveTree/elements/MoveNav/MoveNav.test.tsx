@@ -53,6 +53,27 @@ it('leaves keys alone that something else has used', () => {
   expect(handlers.onBack).not.toHaveBeenCalled();
 });
 
+it.each(['input', 'textarea', 'select'])('leaves keys alone in a %s', (tag) => {
+  const handlers = renderMoveNav();
+  const field = document.body.appendChild(document.createElement(tag));
+
+  fireEvent.keyDown(field, { key: 'ArrowLeft' });
+
+  expect(handlers.onBack).not.toHaveBeenCalled();
+  field.remove();
+});
+
+it('leaves keys alone in editable text', () => {
+  const handlers = renderMoveNav();
+  const field = document.body.appendChild(document.createElement('div'));
+  field.setAttribute('contenteditable', 'true');
+
+  fireEvent.keyDown(field, { key: 'End' });
+
+  expect(handlers.onToEnd).not.toHaveBeenCalled();
+  field.remove();
+});
+
 it('leaves keys alone with a modifier held', () => {
   const handlers = renderMoveNav();
 
