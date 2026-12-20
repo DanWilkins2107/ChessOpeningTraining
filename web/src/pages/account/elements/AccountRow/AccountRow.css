@@ -30,3 +30,7 @@
 .account-row-danger:hover {
   background: var(--danger-surface);
 }
+
+.account-row:focus-visible {
+  outline-offset: -2px;
+}
