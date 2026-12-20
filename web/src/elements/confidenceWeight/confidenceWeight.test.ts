@@ -1,12 +1,6 @@
 import { expect, it } from 'vitest';
 import { confidenceWeight } from './confidenceWeight';
-import type { Exercise } from '../Exercise/Exercise';
-
-const exercise = (type: Exercise['type']): Exercise => ({
-  type,
-  side: 'white',
-  path: ['e4'],
-});
+import { exercise } from '../../tests-shared/exercise';
 
 it.each([
   ['line', 0, 1.2],

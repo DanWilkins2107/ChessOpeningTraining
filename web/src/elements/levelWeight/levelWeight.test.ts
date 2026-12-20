@@ -1,13 +1,7 @@
 import { expect, it } from 'vitest';
 import { levelWeight } from './levelWeight';
-import type { Exercise } from '../Exercise/Exercise';
+import { exercise } from '../../tests-shared/exercise';
 import { move, rated } from '../../tests-shared/moveNode';
-
-const exercise = (type: Exercise['type'], ...path: string[]): Exercise => ({
-  type,
-  side: 'white',
-  path,
-});
 
 it.each([
   [0, 4],
