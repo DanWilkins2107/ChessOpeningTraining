@@ -1,0 +1,54 @@
+.folder-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.folder-item-row .folder-toggle {
+  flex: 1;
+  min-width: 0;
+}
+
+.folder-item-new-subfolder {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.folder-item-row:hover .folder-item-new-subfolder,
+.folder-item-new-subfolder:focus-visible,
+.folder-item-new-subfolder[aria-expanded='true'] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .folder-item-new-subfolder {
+    opacity: 0.7;
+  }
+}
+
+.folder-item-new-subfolder:hover,
+.folder-item-new-subfolder[aria-expanded='true'] {
+  background: var(--accent-surface);
+}
+
+.folder-item-new-subfolder svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--accent);
+}
+
+.folder-item-new-subfolder-plus {
+  fill: none;
+  stroke: var(--surface-raised);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
