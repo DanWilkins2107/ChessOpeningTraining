@@ -1,0 +1,30 @@
+.move-nav {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.move-nav-button {
+  flex: 1;
+  padding: var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.move-nav-button:hover:not(:disabled) {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.move-nav-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.move-nav-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -1,0 +1,106 @@
+import { useEffect, useRef } from 'react';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { moveListItems } from '../moveListItems/moveListItems';
+import './MoveList.css';
+
+type MoveListProps = {
+  tree: MoveNode[];
+  current: string[];
+  onJump: (line: string[]) => void;
+};
+
+type MoveListItem = ReturnType<typeof moveListItems>[number];
+type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
+type InlineToken = Extract<MoveListItem, { kind: 'inline' }>['tokens'][number];
+type ListedMove = NonNullable<MoveRow['white']>;
+
+const lineKey = (line: string[]) => line.join(' ');
+
+const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
+  if (item.kind === 'row') return item.white ?? item.black;
+  if (item.kind === 'rows') return firstMoveOf(item.items[0]);
+  return item.tokens.flatMap((token) =>
+    token.kind === 'move' ? [token.move] : [],
+  )[0];
+};
+
+const itemKey = (item: MoveListItem) =>
+  `${item.kind}:${lineKey(firstMoveOf(item)?.line ?? [])}`;
+
+const PUNCTUATION = { open: '(', close: ')' };
+
+export function MoveList({ tree, current, onJump }: MoveListProps) {
+  const currentMove = useRef<HTMLButtonElement>(null);
+  const currentKey = lineKey(current);
+
+  useEffect(() => {
+    currentMove.current?.scrollIntoView({ block: 'nearest' });
+  }, [currentKey]);
+
+  const moveButton = ({ san, line, label }: ListedMove) => {
+    const isCurrent = lineKey(line) === currentKey;
+    return (
+      <button
+        type="button"
+        ref={isCurrent ? currentMove : undefined}
+        className="move-list-move"
+        aria-label={label}
+        aria-current={isCurrent ? 'true' : undefined}
+        onClick={() => onJump(line)}
+      >
+        {san}
+      </button>
+    );
+  };
+
+  const row = (entry: MoveRow) => (
+    <div key={itemKey(entry)} className="move-list-row">
+      <span className="move-list-number">{entry.number}.</span>
+      {entry.white ? (
+        moveButton(entry.white)
+      ) : (
+        <span className="move-list-gap">…</span>
+      )}
+      {entry.black && moveButton(entry.black)}
+    </div>
+  );
+
+  const token = (part: InlineToken, index: number) => {
+    if (part.kind === 'move')
+      return <span key={index}>{moveButton(part.move)}</span>;
+    if (part.kind === 'number')
+      return (
+        <span key={index} className="move-list-number">
+          {part.text}
+        </span>
+      );
+    return (
+      <span
+        key={index}
+        className={`move-list-paren move-list-paren-${part.kind}`}
+      >
+        {PUNCTUATION[part.kind]}
+      </span>
+    );
+  };
+
+  const item = (entry: MoveListItem) => {
+    if (entry.kind === 'row') return row(entry);
+    return (
+      <div
+        key={itemKey(entry)}
+        className={
+          entry.kind === 'rows'
+            ? 'move-list-variation'
+            : 'move-list-variation move-list-inline'
+        }
+      >
+        {entry.kind === 'rows'
+          ? entry.items.map(item)
+          : entry.tokens.map(token)}
+      </div>
+    );
+  };
+
+  return <div className="move-list">{moveListItems(tree).map(item)}</div>;
+}

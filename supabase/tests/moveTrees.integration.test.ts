@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { env } from 'node:process';
 import { expect, it } from 'vitest';
-import type { MoveNode } from '../../web/src/elements/MoveNode/MoveNode';
+import type { MoveNode } from '../../web/src/shared/MoveNode/MoveNode';
 import { leaves, move } from '../../web/src/tests-shared/moveNode';
 import { existingFolderId } from './tests-shared/existingFolderId';
 import {

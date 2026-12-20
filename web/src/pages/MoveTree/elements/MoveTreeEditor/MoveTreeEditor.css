@@ -1,0 +1,9 @@
+.move-tree-editor-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.move-tree-editor-title {
+  font-size: var(--text-lg);
+}
