@@ -3,6 +3,7 @@ import { findMoveNode } from '../findMoveNode/findMoveNode';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
 export const replyConfidences = (tree: MoveNode[], path: string[]): number[] =>
-  (findMoveNode(tree, path)?.children ?? []).map(
-    (reply) => reply.confidence ?? 0,
-  );
+  movesAfter(tree, path).map((reply) => reply.confidence ?? 0);
+
+const movesAfter = (tree: MoveNode[], path: string[]): MoveNode[] =>
+  path.length === 0 ? tree : (findMoveNode(tree, path)?.children ?? []);
