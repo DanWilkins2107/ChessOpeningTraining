@@ -1,4 +1,5 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer, useState } from 'react';
+import { MoveToolbar, moveName } from '../MoveToolbar/MoveToolbar';
 import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
@@ -6,18 +7,7 @@ import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
-import { findMoveNode } from '../../../../shared/findMoveNode/findMoveNode';
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import './MoveTreeEditor.css';
-
-const countMoves = (nodes: MoveNode[]): number =>
-  nodes.reduce((sum, node) => sum + 1 + countMoves(node.children), 0);
-
-const moveName = (line: string[]) => {
-  const ply = line.length;
-  const number = Math.ceil(ply / 2);
-  return `${number}${ply % 2 === 1 ? '.' : '...'} ${line[ply - 1]}`;
-};
 
 type MoveTreeEditorProps = { name: string; side: 'white' | 'black' };
 
@@ -32,6 +22,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+  const [notice, setNotice] = useState<string | null>(null);
 
   return (
     <MoveTreeLayout
@@ -61,42 +52,27 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         moves={
           state.tree.length > 0 ? (
             <div className="move-tree-editor-moves">
+              <MoveToolbar
+                line={line}
+                tree={state.tree}
+                notice={notice}
+                onMainLine={() => dispatch({ type: 'mainLine' })}
+                onPromote={() => dispatch({ type: 'promote' })}
+                onNewTree={() =>
+                  setNotice(
+                    `New move tree from ${moveName(line)} (not built yet)`,
+                  )
+                }
+                onDelete={() => dispatch({ type: 'delete' })}
+              />
               <MoveList
                 tree={state.tree}
                 current={line}
-                onJump={(to) => dispatch({ type: 'jump', line: to })}
+                onJump={(to) => {
+                  setNotice(null);
+                  dispatch({ type: 'jump', line: to });
+                }}
               />
-              <div className="move-tree-editor-actions">
-                {line.length > 0 ? (
-                  <>
-                    <span className="move-tree-editor-selected">
-                      {moveName(line)}
-                      {(() => {
-                        const after = countMoves(
-                          findMoveNode(state.tree, line)?.children ?? [],
-                        );
-                        return after > 0 ? (
-                          <span className="move-tree-editor-after">
-                            {' '}
-                            and {after} move{after === 1 ? '' : 's'} after it
-                          </span>
-                        ) : null;
-                      })()}
-                    </span>
-                    <button
-                      type="button"
-                      className="move-tree-editor-delete"
-                      onClick={() => dispatch({ type: 'delete' })}
-                    >
-                      Delete
-                    </button>
-                  </>
-                ) : (
-                  <span className="move-tree-editor-after">
-                    Pick a move to delete it
-                  </span>
-                )}
-              </div>
             </div>
           ) : undefined
         }

@@ -11,43 +11,4 @@
 .move-tree-editor-moves {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
-}
-
-.move-tree-editor-actions {
-  position: sticky;
-  bottom: 0;
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-sm);
-  padding: var(--gap-sm);
-  border-top: 1px solid var(--border);
-  background: var(--surface-raised);
-  font-size: var(--text-sm);
-}
-
-.move-tree-editor-selected {
-  font-weight: 600;
-}
-
-.move-tree-editor-after {
-  color: var(--ink-muted);
-  font-weight: 400;
-}
-
-.move-tree-editor-delete {
-  padding: 0.25rem var(--gap-sm);
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--danger);
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.move-tree-editor-delete:hover {
-  background: var(--danger-surface);
 }

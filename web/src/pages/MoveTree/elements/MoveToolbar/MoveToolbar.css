@@ -1,0 +1,61 @@
+.move-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: var(--gap-sm);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+  font-size: var(--text-sm);
+}
+
+.move-toolbar-status {
+  min-height: 1.25rem;
+}
+
+.move-toolbar-muted {
+  color: var(--ink-muted);
+}
+
+.move-toolbar-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+
+.move-toolbar-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-xs, 0.75rem);
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.move-toolbar-button:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--surface-muted);
+}
+
+.move-toolbar-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.move-toolbar-delete {
+  color: var(--danger);
+}
+
+.move-toolbar-delete:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger-surface);
+}

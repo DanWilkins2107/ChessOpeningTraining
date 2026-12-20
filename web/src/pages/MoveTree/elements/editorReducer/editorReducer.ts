@@ -15,7 +15,9 @@ type EditorAction =
   | { type: 'toStart' }
   | { type: 'toEnd' }
   | { type: 'jump'; line: string[] }
-  | { type: 'delete' };
+  | { type: 'delete' }
+  | { type: 'promote' }
+  | { type: 'mainLine' };
 
 const childrenAt = (tree: MoveNode[], line: string[]) =>
   line.length === 0 ? tree : (findMoveNode(tree, line)?.children ?? []);
@@ -71,7 +73,53 @@ function remove(state: EditorState): EditorState {
   };
 }
 
-type Step = Exclude<EditorAction['type'], 'play' | 'jump' | 'delete'>;
+// Prototype: reorder siblings along the current line.
+const reorder = (
+  nodes: MoveNode[],
+  line: string[],
+  pick: (nodes: MoveNode[], index: number, last: boolean) => MoveNode[],
+): MoveNode[] => {
+  const [san, ...rest] = line;
+  const index = nodes.findIndex((node) => node.san === san);
+  if (index < 0) return nodes;
+  const withChildren = nodes.map((node, i) =>
+    i === index && rest.length > 0
+      ? { ...node, children: reorder(node.children, rest, pick) }
+      : node,
+  );
+  return pick(withChildren, index, rest.length === 0);
+};
+
+const toFront = (nodes: MoveNode[], index: number) =>
+  index === 0 ? nodes : [nodes[index], ...nodes.filter((_, i) => i !== index)];
+
+function promote(state: EditorState): EditorState {
+  if (state.ply === 0) return state;
+  const line = state.path.slice(0, state.ply);
+  return {
+    ...state,
+    tree: reorder(state.tree, line, (nodes, index, last) => {
+      if (!last || index === 0) return nodes;
+      const next = [...nodes];
+      [next[index - 1], next[index]] = [next[index], next[index - 1]];
+      return next;
+    }),
+  };
+}
+
+function mainLine(state: EditorState): EditorState {
+  if (state.ply === 0) return state;
+  const line = state.path.slice(0, state.ply);
+  return {
+    ...state,
+    tree: reorder(state.tree, line, (nodes, index) => toFront(nodes, index)),
+  };
+}
+
+type Step = Exclude<
+  EditorAction['type'],
+  'play' | 'jump' | 'delete' | 'promote' | 'mainLine'
+>;
 
 const STEPS: Record<Step, (state: EditorState) => EditorState> = {
   back: (state) => walkTo(state, state.path, Math.max(0, state.ply - 1)),
@@ -87,5 +135,7 @@ export function editorReducer(
   if (action.type === 'play') return play(state, action.move);
   if (action.type === 'jump') return jump(state, action.line);
   if (action.type === 'delete') return remove(state);
+  if (action.type === 'promote') return promote(state);
+  if (action.type === 'mainLine') return mainLine(state);
   return STEPS[action.type](state);
 }
