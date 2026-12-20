@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SIGN_IN_ROUTE_PATH } from '../(auth)/sign-in/router.constants';
 import {
@@ -16,6 +17,7 @@ import './page.css';
 export function Account() {
   const navigate = useNavigate();
   const user = useUser();
+  const emailId = useId();
 
   async function signOut() {
     const leaveWith = (outcome: string) =>
@@ -45,9 +47,12 @@ export function Account() {
           to={ACCOUNT_EMAIL_ROUTE_PATH}
           className="account-row"
           aria-label="Change email"
+          aria-describedby={emailId}
         >
           <span>Email</span>
-          <span className="account-row-value">{user?.email}</span>
+          <span id={emailId} className="account-row-value">
+            {user?.email}
+          </span>
           <span className="account-row-chevron" aria-hidden>
             ›
           </span>

@@ -53,6 +53,7 @@ exports[`Account > matches snapshot 1`] = `
       class="account-group"
     >
       <a
+        aria-describedby="_r_0_"
         aria-label="Change email"
         class="account-row"
         data-discover="true"
@@ -63,6 +64,7 @@ exports[`Account > matches snapshot 1`] = `
         </span>
         <span
           class="account-row-value"
+          id="_r_0_"
         />
         <span
           aria-hidden="true"
