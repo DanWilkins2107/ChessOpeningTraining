@@ -20,3 +20,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.move-tree-item .tree-drag-handle {
+  margin-right: -0.25rem;
+}

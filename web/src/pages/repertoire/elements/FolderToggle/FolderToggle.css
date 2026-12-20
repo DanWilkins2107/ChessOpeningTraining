@@ -25,3 +25,26 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.folder-item-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.folder-item-row:hover {
+  background: var(--surface-page);
+}
+
+.folder-item-row .folder-toggle {
+  flex: 1;
+  min-width: 0;
+}
+
+.folder-item-row .folder-toggle:hover {
+  background: none;
+}
+
+.folder-item-row .tree-drag-handle {
+  margin-right: 0.5rem;
+}
