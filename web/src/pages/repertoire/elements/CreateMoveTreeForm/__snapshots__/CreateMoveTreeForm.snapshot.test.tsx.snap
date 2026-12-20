@@ -3,7 +3,7 @@
 exports[`CreateMoveTreeForm > matches snapshot 1`] = `
 <div>
   <form
-    class="naming-row create-move-tree-form"
+    class="naming-row"
   >
     <div
       class="naming-row-fields"
@@ -27,49 +27,53 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         value=""
       />
       <div
-        aria-label="Side"
-        class="side-picker"
-        role="radiogroup"
+        class="create-move-tree-actions"
       >
-        <label
-          class="side-picker-option"
-          title="White"
+        <div
+          aria-label="Side"
+          class="side-picker"
+          role="radiogroup"
         >
-          <input
-            aria-label="White"
-            checked=""
-            name="_r_0_"
-            type="radio"
-            value="white"
-          />
-          <img
-            alt=""
-            src="/src/shared/pieces/wP.svg"
-          />
-        </label>
-        <label
-          class="side-picker-option"
-          title="Black"
+          <label
+            class="side-picker-option"
+            title="White"
+          >
+            <input
+              aria-label="White"
+              checked=""
+              name="_r_0_"
+              type="radio"
+              value="white"
+            />
+            <img
+              alt=""
+              src="/src/shared/pieces/wP.svg"
+            />
+          </label>
+          <label
+            class="side-picker-option"
+            title="Black"
+          >
+            <input
+              aria-label="Black"
+              name="_r_0_"
+              type="radio"
+              value="black"
+            />
+            <img
+              alt=""
+              src="/src/shared/pieces/bP.svg"
+            />
+          </label>
+        </div>
+        <button
+          class="button"
+          disabled=""
+          type="submit"
         >
-          <input
-            aria-label="Black"
-            name="_r_0_"
-            type="radio"
-            value="black"
-          />
-          <img
-            alt=""
-            src="/src/shared/pieces/bP.svg"
-          />
-        </label>
+          Create
+        </button>
       </div>
-      <button
-        class="button"
-        disabled=""
-        type="submit"
-      >
-        Create
-      </button>
     </div>
   </form>
 </div>

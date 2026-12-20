@@ -39,11 +39,7 @@ export function CreateMoveTreeForm({
   }
 
   return (
-    <NamingRow
-      className="create-move-tree-form"
-      onSubmit={submit}
-      error={error}
-    >
+    <NamingRow onSubmit={submit} error={error}>
       <PawnTile side={side} />
       <NameInput
         label="Move tree name"
@@ -51,8 +47,10 @@ export function CreateMoveTreeForm({
         onChange={setName}
         onCancel={onCancel}
       />
-      <SidePicker side={side} onChange={setSide} />
-      <Button disabled={pending || name.trim() === ''}>Create</Button>
+      <div className="create-move-tree-actions">
+        <SidePicker side={side} onChange={setSide} />
+        <Button disabled={pending || name.trim() === ''}>Create</Button>
+      </div>
     </NamingRow>
   );
 }
