@@ -1,4 +1,5 @@
 import { z } from 'npm:zod@4.5.4';
+import { Side } from './Side.ts';
 
 const DAY_MS = 86_400_000;
 
@@ -18,7 +19,7 @@ export const trainingEventSchema = z.object({
   position: z.string().regex(POSITION),
   san: z.string().regex(SAN),
   correct: z.boolean(),
-  side: z.enum(['white', 'black']),
+  side: z.enum(Side),
   day: z.iso
     .date()
     .refine(isWithinADayOfToday, 'Day must be within a day of today'),

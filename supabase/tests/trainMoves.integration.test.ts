@@ -1,6 +1,7 @@
 import postgres from 'postgres';
 import { env } from 'node:process';
 import { afterAll, expect, it } from 'vitest';
+import { Side } from '../functions/train-moves/Side';
 import { trainMove } from '../functions/train-moves/trainMove';
 import type { TrainingEvent } from '../functions/train-moves/trainingEvent';
 import { admin, deleteUser, signedInUser } from './tests-shared/testUsers';
@@ -14,7 +15,7 @@ const event = (change: Partial<TrainingEvent> = {}): TrainingEvent => ({
   position: KEY_AT_START,
   san: 'e4',
   correct: true,
-  side: 'white',
+  side: Side.White,
   day: utcDay(),
   ...change,
 });
@@ -51,14 +52,14 @@ it('stores each move trained as an event, in order', async () => {
   // Then both events are stored, in that order
   expect(await storedEvents(id)).toEqual([
     {
-      side: 'white',
+      side: Side.White,
       position: KEY_AT_START,
       san: 'e4',
       correct: true,
       day: utcDay(),
     },
     {
-      side: 'white',
+      side: Side.White,
       position: KEY_AFTER_E4,
       san: 'c6',
       correct: false,

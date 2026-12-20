@@ -1,18 +1,16 @@
 // fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { Side } from '../Side/Side';
 
 export const combineMoveTrees = (
   trees: ChosenMoveTree[],
-): Record<ChosenMoveTree['side'], MoveNode[]> => ({
-  white: combineSide(trees, 'white'),
-  black: combineSide(trees, 'black'),
+): Record<Side, MoveNode[]> => ({
+  [Side.White]: combineSide(trees, Side.White),
+  [Side.Black]: combineSide(trees, Side.Black),
 });
 
-const combineSide = (
-  trees: ChosenMoveTree[],
-  side: ChosenMoveTree['side'],
-): MoveNode[] =>
+const combineSide = (trees: ChosenMoveTree[], side: Side): MoveNode[] =>
   combineMoves(
     trees.filter((tree) => tree.side === side).map((tree) => tree.moves),
   );
