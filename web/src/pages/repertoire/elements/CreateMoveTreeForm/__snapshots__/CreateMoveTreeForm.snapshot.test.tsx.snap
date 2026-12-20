@@ -3,7 +3,7 @@
 exports[`CreateMoveTreeForm > matches snapshot 1`] = `
 <div>
   <form
-    class="naming-row"
+    class="naming-row create-move-tree-form"
   >
     <div
       class="naming-row-fields"
@@ -38,7 +38,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
           <input
             aria-label="White"
             checked=""
-            name="side"
+            name="_r_0_"
             type="radio"
             value="white"
           />
@@ -53,7 +53,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         >
           <input
             aria-label="Black"
-            name="side"
+            name="_r_0_"
             type="radio"
             value="black"
           />

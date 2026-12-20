@@ -1,0 +1,20 @@
+/* fallow-ignore-file unused-file -- 29e35967 2027-01-29 landed ahead of showing create move tree in the repertoire (dda98ea4), its first consumer. */
+.create-move-tree-form .naming-row-fields {
+  flex-wrap: wrap;
+}
+
+.create-move-tree-form .name-input {
+  flex: 1 1 8rem;
+}
+
+/* On phones the side picker and Create drop to a second row, leaving the name the full width. */
+@media (max-width: 480px) {
+  .create-move-tree-form .side-picker {
+    order: 3;
+  }
+
+  .create-move-tree-form .button {
+    order: 4;
+    margin-left: auto;
+  }
+}

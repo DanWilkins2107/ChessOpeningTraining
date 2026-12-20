@@ -8,6 +8,7 @@ import { PawnTile } from '../PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import { SidePicker } from '../SidePicker/SidePicker';
 import { useCreateMoveTree } from '../useCreateMoveTree/useCreateMoveTree';
+import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
@@ -38,7 +39,11 @@ export function CreateMoveTreeForm({
   }
 
   return (
-    <NamingRow onSubmit={submit} error={error}>
+    <NamingRow
+      className="create-move-tree-form"
+      onSubmit={submit}
+      error={error}
+    >
       <PawnTile side={side} />
       <NameInput
         label="Move tree name"
