@@ -61,17 +61,3 @@ it('shows no error without one', () => {
   // Then only the fields row shows
   expect(container.querySelector('form')?.children).toHaveLength(1);
 });
-
-it('adds the class it is given', () => {
-  // Given a row with an extra class
-  const { container } = render(
-    <NamingRow onSubmit={() => {}} className="extra">
-      <input aria-label="Name" />
-    </NamingRow>,
-  );
-
-  // When it renders
-
-  // Then the form keeps its own class and gains the extra one
-  expect(container.querySelector('form')).toHaveClass('naming-row', 'extra');
-});

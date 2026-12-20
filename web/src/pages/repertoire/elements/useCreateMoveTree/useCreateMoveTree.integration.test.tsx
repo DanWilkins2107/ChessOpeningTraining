@@ -3,8 +3,8 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { expect, it } from 'vitest';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
-import { supabase } from '../../../../supabase';
 import { createTestUser } from '../../../../tests-shared/testUser';
+import { newestMoveTree } from '../tests-shared/newestMoveTree';
 import { useCreateMoveTree } from './useCreateMoveTree';
 
 function renderCreateMoveTreeTestingHarness() {
@@ -33,16 +33,6 @@ async function create(
   );
   return succeeded;
 }
-
-const newestMoveTree = async () =>
-  (
-    await supabase
-      .from('move_trees')
-      .select('folder_id, name, side')
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .single()
-  ).data;
 
 it('creates a move tree in the folder on the given side', async () => {
   // Given a signed-in user with a folder
