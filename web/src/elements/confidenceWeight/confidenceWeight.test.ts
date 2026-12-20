@@ -13,6 +13,7 @@ it.each([
   ['line', 100, 1],
   ['split', 0, 1],
   ['split', 100, 1.2],
+  ['ownSplit', 50, 1.1],
   ['otherColour', 25, 1.05],
 ] as const)('weighs a %s at %i%% confidence by %f', (type, percent, weight) => {
   // Given an exercise of that type
