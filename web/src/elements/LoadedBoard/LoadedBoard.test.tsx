@@ -4,7 +4,7 @@ import { ROOK_ON_H5, ROOKS_HOME } from '../../tests-shared/rookPositions';
 import { START_FEN } from '../../tests-shared/startPosition';
 import { LoadedBoard } from './LoadedBoard';
 import { PIECES } from '../../shared/pieces/pieces.constants';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 const settled = (fen: string) =>
   Object.assign(Promise.resolve(fen), { status: 'fulfilled', value: fen });

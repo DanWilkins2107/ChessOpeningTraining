@@ -6,7 +6,7 @@ import { authUserQuery } from '../../../elements/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
 import { MoveTreeDetails } from '../elements/MoveTreeDetails/MoveTreeDetails';
 import { MOVE_TREE_QUERY_KEY } from '../elements/useMoveTree/useMoveTree.constants';
-import type { Side } from '../../../elements/Side/Side';
+import type { Side } from '../../../shared/Side/Side';
 
 const MOVE_TREE_ID = '7c3e1d2a-5b4f-4e6a-9c8d-1f2e3a4b5c6d';
 

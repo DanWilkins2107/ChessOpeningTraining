@@ -3,7 +3,7 @@ import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../ownConfidences/ownConfidences';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 export const lineStatus = (
   side: Side,
