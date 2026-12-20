@@ -3,8 +3,8 @@
 
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--size-lg);
+  height: var(--size-lg);
   padding: 0;
   border: none;
   border-radius: var(--radius-md);
