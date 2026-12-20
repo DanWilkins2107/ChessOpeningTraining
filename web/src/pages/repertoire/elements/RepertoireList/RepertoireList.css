@@ -50,3 +50,10 @@
   padding: 0;
   list-style: none;
 }
+
+.repertoire-list-actions {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  gap: var(--gap-sm);
+}

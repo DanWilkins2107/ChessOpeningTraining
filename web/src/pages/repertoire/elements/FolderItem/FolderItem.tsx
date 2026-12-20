@@ -1,11 +1,16 @@
 import { useId, useState } from 'react';
+import { FolderPlusIcon, PlusIcon } from '../AddIcons/AddIcons';
+import '../AddIcons/AddIcons.css';
 import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
+import { CreateMoveTreeForm } from '../CreateMoveTreeForm/CreateMoveTreeForm';
 import { FolderChildren } from '../FolderChildren/FolderChildren';
 import { FolderReveal } from '../FolderReveal/FolderReveal';
 import { FolderToggle } from '../FolderToggle/FolderToggle';
 import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import './FolderItem.css';
+
+type Naming = 'tree' | 'folder' | null;
 
 export function FolderItem({
   folder: { id, name },
@@ -17,8 +22,13 @@ export function FolderItem({
   moveTrees: RepertoireMoveTree[];
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [naming, setNaming] = useState(false);
+  const [naming, setNaming] = useState<Naming>(null);
   const childrenId = useId();
+  const start = (kind: Naming) => {
+    setNaming(naming === kind ? null : kind);
+    setExpanded(true);
+  };
+  const close = () => setNaming(null);
   return (
     <li>
       <div className="folder-item-row">
@@ -28,22 +38,28 @@ export function FolderItem({
           controls={childrenId}
           onToggle={() => setExpanded(!expanded)}
         />
-        <button
-          type="button"
-          className="folder-item-new-subfolder"
-          aria-label={`New folder in ${name}`}
-          title="New folder"
-          aria-expanded={naming}
-          onClick={() => {
-            setNaming(!naming);
-            setExpanded(true);
-          }}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z" />
-            <path className="folder-item-new-subfolder-plus" d="M12 10v6M9 13h6" />
-          </svg>
-        </button>
+        <div className="folder-item-actions">
+          <button
+            type="button"
+            className="add-button add-button-row"
+            aria-label={`New move tree in ${name}`}
+            title="New move tree"
+            aria-expanded={naming === 'tree'}
+            onClick={() => start('tree')}
+          >
+            <PlusIcon />
+          </button>
+          <button
+            type="button"
+            className="add-button add-button-row"
+            aria-label={`New folder in ${name}`}
+            title="New folder"
+            aria-expanded={naming === 'folder'}
+            onClick={() => start('folder')}
+          >
+            <FolderPlusIcon />
+          </button>
+        </div>
       </div>
       <FolderReveal open={expanded}>
         <FolderChildren
@@ -54,11 +70,19 @@ export function FolderItem({
           naming={
             naming && (
               <li>
-                <CreateFolderForm
-                  parentId={id}
-                  onCreated={() => setNaming(false)}
-                  onCancel={() => setNaming(false)}
-                />
+                {naming === 'tree' ? (
+                  <CreateMoveTreeForm
+                    folderId={id}
+                    onCreated={close}
+                    onCancel={close}
+                  />
+                ) : (
+                  <CreateFolderForm
+                    parentId={id}
+                    onCreated={close}
+                    onCancel={close}
+                  />
+                )}
               </li>
             )
           }

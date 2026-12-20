@@ -1,0 +1,49 @@
+/* PROTOTYPE: neutral add buttons, shared by the heading and folder rows. */
+.add-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.add-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.add-button:hover,
+.add-button[aria-expanded='true'] {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.add-button-heading {
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.add-button-heading svg {
+  width: var(--size-xs);
+  height: var(--size-xs);
+}
+
+.add-button-row {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+}
+
+.add-button-row svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
