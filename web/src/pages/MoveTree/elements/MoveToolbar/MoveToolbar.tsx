@@ -11,7 +11,7 @@ const countMoves = (nodes: MoveNode[]): number =>
   nodes.reduce((sum, node) => sum + 1 + countMoves(node.children), 0);
 
 // Index of each move of `line` among its siblings.
-function indexes(tree: MoveNode[], line: string[]) {
+export function indexes(tree: MoveNode[], line: string[]) {
   const out: number[] = [];
   let nodes = tree;
   for (const san of line) {

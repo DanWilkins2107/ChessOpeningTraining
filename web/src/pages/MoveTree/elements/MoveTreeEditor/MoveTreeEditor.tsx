@@ -1,5 +1,6 @@
 import { useMemo, useReducer, useState } from 'react';
-import { MoveToolbar, moveName } from '../MoveToolbar/MoveToolbar';
+import { MoveToolbar, indexes, moveName } from '../MoveToolbar/MoveToolbar';
+import { NewTreeDialog } from '../NewTreeDialog/NewTreeDialog';
 import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
@@ -23,6 +24,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   );
   const position = useMemo(() => linePosition(line), [line]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [newTree, setNewTree] = useState(false);
 
   return (
     <MoveTreeLayout
@@ -58,13 +60,23 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 notice={notice}
                 onMainLine={() => dispatch({ type: 'mainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
-                onNewTree={() =>
-                  setNotice(
-                    `New move tree from ${moveName(line)} (not built yet)`,
-                  )
-                }
+                onNewTree={() => setNewTree(true)}
                 onDelete={() => dispatch({ type: 'delete' })}
               />
+              {newTree && (
+                <NewTreeDialog
+                  treeName={name}
+                  side={side}
+                  line={line}
+                  movesAfter={indexes(state.tree, line).after}
+                  moveLabel={moveName(line)}
+                  onCancel={() => setNewTree(false)}
+                  onCreate={(summary) => {
+                    setNewTree(false);
+                    setNotice(summary);
+                  }}
+                />
+              )}
               <MoveList
                 tree={state.tree}
                 current={line}
