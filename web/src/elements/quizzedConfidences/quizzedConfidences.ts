@@ -1,6 +1,6 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 split out of the exercise statuses, unused until the training session (aaf71c83).
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
 export const quizzedConfidences = (
   side: ChosenMoveTree['side'],

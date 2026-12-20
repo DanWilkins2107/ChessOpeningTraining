@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderChildren > matches snapshot 1`] = `
+<div>
+  <ul
+    class="folder-children"
+    id="kids"
+  >
+    <li>
+      <a
+        class="move-tree-item"
+        data-discover="true"
+        href="/tree/e5f6"
+      >
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="white pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/wP.svg"
+          />
+        </span>
+        <span
+          class="move-tree-item-name"
+        >
+          Jobava
+        </span>
+      </a>
+    </li>
+  </ul>
+</div>
+`;

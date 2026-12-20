@@ -2,7 +2,7 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../ownConfidences/ownConfidences';
 
 export const lineStatus = (

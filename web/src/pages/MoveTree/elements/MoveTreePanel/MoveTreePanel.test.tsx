@@ -33,3 +33,13 @@ it.each([
   // Then its own empty state shows
   expect(screen.getByRole('tabpanel')).toHaveTextContent(emptyTitle);
 });
+
+it('shows the moves it is given on the Moves tab', () => {
+  // Given moves to show
+  // When the panel renders with them
+  render(<MoveTreePanel moves={<p>1. e4</p>} />);
+
+  // Then the Moves tab shows them, not its empty state
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('1. e4');
+  expect(screen.getByRole('tabpanel')).not.toHaveTextContent('No moves yet');
+});

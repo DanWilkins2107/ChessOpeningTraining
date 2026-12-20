@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { refuseRequestsTo } from '../../tests-shared/refusedRequests';
@@ -26,7 +32,9 @@ const emptyHeading = () =>
   screen.findByRole('heading', { name: 'Nothing here yet' });
 
 const listedRows = async () =>
-  (await screen.findAllByRole('listitem')).map((row) => row.textContent);
+  (await screen.findAllByRole('listitem')).map(
+    (row) => row.firstElementChild?.textContent,
+  );
 
 type Client = Awaited<ReturnType<typeof pageUser.signedInClient>>;
 
@@ -227,6 +235,28 @@ it('lists top-level folders, then top-level move trees with a pawn for their sid
     screen.queryByRole('heading', { name: 'Nothing here yet' }),
   ).not.toBeInTheDocument();
   expect(loadingRepertoire()).not.toBeInTheDocument();
+});
+
+it('expands a folder in place to show its move trees', async () => {
+  // Given a user with a move tree filed in their London folder
+  const expanding = await createTestUser();
+  const client = await expanding.signedInClient();
+  await seedRepertoire(client);
+  await expanding.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they click the London folder
+  const london = await screen.findByRole('button', { name: 'London' });
+  fireEvent.click(london);
+
+  // Then its move tree is listed inside the London folder
+  const londonTrees = document.getElementById(
+    london.getAttribute('aria-controls') ?? '',
+  );
+  if (londonTrees === null) throw new Error('London controls no list');
+  expect(
+    within(londonTrees).getByRole('link', { name: /Filed/ }),
+  ).toBeInTheDocument();
 });
 
 it('lists move trees when there are no folders', async () => {

@@ -3,7 +3,7 @@ import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../lineStatus/lineStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
 
 export const otherColourStatus = (

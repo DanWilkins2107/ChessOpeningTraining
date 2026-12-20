@@ -2,6 +2,13 @@
 
 exports[`RepertoireLoadError > matches snapshot 1`] = `
 <div>
+  <header
+    class="repertoire-header"
+  >
+    <h1>
+      Repertoire
+    </h1>
+  </header>
   <p
     class="error-message"
     role="alert"
