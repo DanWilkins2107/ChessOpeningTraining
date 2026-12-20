@@ -1,4 +1,5 @@
 // fallow-ignore-file unused-file -- 29e35967 2027-01-29 landed ahead of showing create move tree in the repertoire (dda98ea4), its first consumer.
+import { useId } from 'react';
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import './SidePicker.css';
@@ -16,6 +17,8 @@ type SidePickerProps = {
 };
 
 export function SidePicker({ side, onChange }: SidePickerProps) {
+  const name = useId();
+
   return (
     <div className="side-picker" role="radiogroup" aria-label="Side">
       {SIDES.map((option) => (
@@ -26,7 +29,7 @@ export function SidePicker({ side, onChange }: SidePickerProps) {
         >
           <input
             type="radio"
-            name="side"
+            name={name}
             value={option.side}
             checked={side === option.side}
             aria-label={option.label}

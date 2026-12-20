@@ -14,7 +14,7 @@ exports[`SidePicker > matches snapshot 1`] = `
       <input
         aria-label="White"
         checked=""
-        name="side"
+        name="_r_0_"
         type="radio"
         value="white"
       />
@@ -29,7 +29,7 @@ exports[`SidePicker > matches snapshot 1`] = `
     >
       <input
         aria-label="Black"
-        name="side"
+        name="_r_0_"
         type="radio"
         value="black"
       />

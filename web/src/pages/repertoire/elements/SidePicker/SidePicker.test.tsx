@@ -39,3 +39,27 @@ it('names each side in a tooltip', () => {
     screen.getByRole('radio', { name: 'Black' }),
   );
 });
+
+it('keeps each picker to its own side', () => {
+  // Given two pickers, one on white and one on black
+  render(
+    <>
+      <SidePicker side="white" onChange={() => {}} />
+      <SidePicker side="black" onChange={() => {}} />
+    </>,
+  );
+
+  // When they render
+
+  // Then each keeps its own side checked
+  const [firstWhite, secondWhite] = screen.getAllByRole('radio', {
+    name: 'White',
+  });
+  const [firstBlack, secondBlack] = screen.getAllByRole('radio', {
+    name: 'Black',
+  });
+  expect(firstWhite).toBeChecked();
+  expect(firstBlack).not.toBeChecked();
+  expect(secondBlack).toBeChecked();
+  expect(secondWhite).not.toBeChecked();
+});
