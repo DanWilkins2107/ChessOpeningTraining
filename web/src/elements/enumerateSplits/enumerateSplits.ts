@@ -1,13 +1,10 @@
 // fallow-ignore-file unused-file -- d57ac799 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { Side } from '../Side/Side';
 
-export const enumerateSplits = (
-  side: ChosenMoveTree['side'],
-  tree: MoveNode[],
-): Exercise[] => {
-  const ownParity = side === 'white' ? 0 : 1;
+export const enumerateSplits = (side: Side, tree: MoveNode[]): Exercise[] => {
+  const ownParity = side === Side.White ? 0 : 1;
   const found: Exercise[] = [];
   const path: string[] = [];
 

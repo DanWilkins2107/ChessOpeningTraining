@@ -4,6 +4,7 @@ import { ROOK_ON_H5, ROOKS_HOME } from '../../tests-shared/rookPositions';
 import { START_FEN } from '../../tests-shared/startPosition';
 import { LoadedBoard } from './LoadedBoard';
 import { PIECES } from '../../shared/pieces/pieces.constants';
+import { Side } from '../Side/Side';
 
 const settled = (fen: string) =>
   Object.assign(Promise.resolve(fen), { status: 'fulfilled', value: fen });
@@ -1108,14 +1109,11 @@ beforeEach(() => {
 
 type Point = { clientX: number; clientY: number };
 
-const centreOf = (
-  name: string,
-  orientation: 'white' | 'black' = 'white',
-): Point => {
+const centreOf = (name: string, orientation: Side = Side.White): Point => {
   const column = 'abcdefgh'.indexOf(name[0]);
   const row = 8 - Number(name[1]);
   const [x, y] =
-    orientation === 'white' ? [column, row] : [7 - column, 7 - row];
+    orientation === Side.White ? [column, row] : [7 - column, 7 - row];
   return {
     clientX: BOARD_LEFT + x * 100 + 50,
     clientY: BOARD_TOP + y * 100 + 50,
@@ -1502,10 +1500,7 @@ const choiceButtons = () =>
     'button',
   );
 
-const renderPromotion = (
-  onMove = vi.fn(),
-  orientation: 'white' | 'black' = 'white',
-) =>
+const renderPromotion = (onMove = vi.fn(), orientation: Side = Side.White) =>
   render(
     <LoadedBoard
       position={settled(PAWN_ABOUT_TO_PROMOTE)}

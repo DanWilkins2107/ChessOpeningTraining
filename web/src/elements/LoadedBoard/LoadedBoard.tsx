@@ -8,6 +8,7 @@ import { FILES } from '../files/files.constants';
 import { useMoveSelection } from '../useMoveSelection/useMoveSelection';
 import { usePieceDrag } from '../usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from '../useTrackedPieces/useTrackedPieces';
+import { Side } from '../Side/Side';
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
 
@@ -16,14 +17,14 @@ const hintsFor = (selection?: { square: string; moves: Move[] }) => ({
   targets: selection?.moves.map((move) => move.to),
 });
 
-const axesFor = (orientation: 'white' | 'black') =>
-  orientation === 'white'
+const axesFor = (orientation: Side) =>
+  orientation === Side.White
     ? { files: FILES, ranks: RANKS }
     : { files: [...FILES].reverse(), ranks: [...RANKS].reverse() };
 
 type LoadedBoardProps = {
   position: Promise<string>;
-  orientation: 'white' | 'black';
+  orientation: Side;
   animatePieces: boolean;
   showMoveHints: boolean;
   onMove?: (move: PartialMove) => void;
