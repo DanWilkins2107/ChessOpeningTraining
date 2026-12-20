@@ -4,7 +4,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2.116.0';
 import postgres from 'https://deno.land/x/postgresjs@v3.4.7/mod.js';
 import { env } from './env.ts';
 import { signedInUserId } from './signedInUserId.ts';
-import { RejectedTraining, trainMoves } from './trainMoves.ts';
+import { RejectedTraining } from './RejectedTraining.ts';
+import { trainMoves } from './trainMoves.ts';
 import {
   trainingRequestSchema,
   type TrainingRequest,
