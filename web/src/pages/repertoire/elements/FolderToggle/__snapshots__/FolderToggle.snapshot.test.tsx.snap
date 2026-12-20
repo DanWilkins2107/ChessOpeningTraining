@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderToggle > matches snapshot 1`] = `
+<div>
+  <button
+    aria-controls="kids"
+    aria-expanded="false"
+    class="folder-toggle"
+    type="button"
+  >
+    <svg
+      aria-hidden="true"
+      class="folder-chevron"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M9 6l6 6-6 6"
+      />
+    </svg>
+    <span
+      class="folder-tile"
+    >
+      <svg
+        aria-hidden="true"
+        class="folder-tile-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"
+        />
+      </svg>
+    </span>
+    <span
+      class="folder-toggle-name"
+    >
+      London
+    </span>
+  </button>
+</div>
+`;
