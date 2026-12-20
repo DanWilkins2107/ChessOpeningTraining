@@ -8,15 +8,13 @@ type TrainCardProps = {
   movesTrainedToday: number;
 };
 
-function lastTrainedText(days: number | null) {
+// One line: today's move count if trained today, else when they last trained.
+function progressText(days: number | null, movesToday: number) {
   if (days === null) return 'Not trained yet';
-  if (days === 0) return 'Last trained today';
+  if (days === 0)
+    return `${movesToday} ${movesToday === 1 ? 'move' : 'moves'} trained today`;
   if (days === 1) return 'Last trained yesterday';
   return `Last trained ${days} days ago`;
-}
-
-function movesTrainedText(moves: number) {
-  return `${moves} ${moves === 1 ? 'move' : 'moves'} trained today`;
 }
 
 export function TrainCard({
@@ -27,8 +25,9 @@ export function TrainCard({
     <section className="train-card">
       <img src={knight} alt="" className="train-card-piece" />
       <h2 className="train-card-heading">Train</h2>
-      <p className="train-card-stat">{lastTrainedText(daysSinceLastTrained)}</p>
-      <p className="train-card-stat">{movesTrainedText(movesTrainedToday)}</p>
+      <p className="train-card-stat">
+        {progressText(daysSinceLastTrained, movesTrainedToday)}
+      </p>
       <Link to={TRAIN_ROUTE_PATH} className="train-card-action">
         Start training
       </Link>

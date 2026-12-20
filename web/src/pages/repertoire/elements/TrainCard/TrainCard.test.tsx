@@ -4,37 +4,28 @@ import { expect, it } from 'vitest';
 import { TrainCard } from './TrainCard';
 
 it.each([
-  [null, 'Not trained yet'],
-  [0, 'Last trained today'],
-  [1, 'Last trained yesterday'],
-  [5, 'Last trained 5 days ago'],
-])('describes %s days since training as "%s"', (days, text) => {
-  // Given a card for a user last trained that many days ago
-  render(<TrainCard daysSinceLastTrained={days} movesTrainedToday={0} />, {
-    wrapper: MemoryRouter,
-  });
+  [null, 0, 'Not trained yet'],
+  [0, 0, '0 moves trained today'],
+  [0, 1, '1 move trained today'],
+  [0, 7, '7 moves trained today'],
+  [1, 0, 'Last trained yesterday'],
+  [5, 0, 'Last trained 5 days ago'],
+])(
+  'with %s days since training and %s moves today, says only "%s"',
+  (days, moves, text) => {
+    // Given a card for a user with that training progress
+    render(
+      <TrainCard daysSinceLastTrained={days} movesTrainedToday={moves} />,
+      { wrapper: MemoryRouter },
+    );
 
-  // When the card renders
+    // When the card renders
 
-  // Then it says when they last trained in words
-  expect(screen.getByText(text)).toBeInTheDocument();
-});
-
-it.each([
-  [0, '0 moves trained today'],
-  [1, '1 move trained today'],
-  [7, '7 moves trained today'],
-])('counts %s moves trained today as "%s"', (moves, text) => {
-  // Given a card with that many moves trained today
-  render(<TrainCard daysSinceLastTrained={0} movesTrainedToday={moves} />, {
-    wrapper: MemoryRouter,
-  });
-
-  // When the card renders
-
-  // Then the count reads naturally, singular for one
-  expect(screen.getByText(text)).toBeInTheDocument();
-});
+    // Then it shows that one line of progress and no other
+    expect(screen.getByText(text)).toBeInTheDocument();
+    expect(screen.getAllByText(/trained/i)).toHaveLength(1);
+  },
+);
 
 it('links its button to the train page', () => {
   // Given a card

@@ -20,11 +20,6 @@ exports[`TrainCard > matches snapshot 1`] = `
     >
       Last trained 2 days ago
     </p>
-    <p
-      class="train-card-stat"
-    >
-      7 moves trained today
-    </p>
     <a
       class="train-card-action"
       data-discover="true"

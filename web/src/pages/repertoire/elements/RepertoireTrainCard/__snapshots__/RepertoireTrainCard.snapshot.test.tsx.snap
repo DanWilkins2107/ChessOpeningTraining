@@ -18,11 +18,6 @@ exports[`RepertoireTrainCard > matches snapshot 1`] = `
     <p
       class="train-card-stat"
     >
-      Last trained today
-    </p>
-    <p
-      class="train-card-stat"
-    >
       12 moves trained today
     </p>
     <a

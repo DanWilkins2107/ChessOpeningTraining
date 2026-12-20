@@ -340,9 +340,8 @@ it('shows a train card for a user who has never trained', async () => {
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then the train card says they have not trained, with no moves today
+  // Then the train card says they have not trained
   expect(await screen.findByText('Not trained yet')).toBeInTheDocument();
-  expect(screen.getByText('0 moves trained today')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Start training' })).toHaveAttribute(
     'href',
     '/train',
@@ -361,9 +360,9 @@ it("counts today's moves on the train card", async () => {
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then the card shows they trained today, and today's moves only
-  expect(await screen.findByText('Last trained today')).toBeInTheDocument();
-  expect(screen.getByText('12 moves trained today')).toBeInTheDocument();
+  // Then the card shows today's moves only, not when they last trained
+  expect(await screen.findByText('12 moves trained today')).toBeInTheDocument();
+  expect(screen.queryByText(/Last trained/)).not.toBeInTheDocument();
 });
 
 it('counts the days since the last training day, ignoring a day ahead of local time', async () => {
@@ -379,11 +378,11 @@ it('counts the days since the last training day, ignoring a day ahead of local t
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then the card counts from 3 days ago, with no moves today
+  // Then the card counts from 3 days ago, with no count of today's moves
   expect(
     await screen.findByText('Last trained 3 days ago'),
   ).toBeInTheDocument();
-  expect(screen.getByText('0 moves trained today')).toBeInTheDocument();
+  expect(screen.queryByText(/trained today/)).not.toBeInTheDocument();
 });
 
 it('shows a generic message on the train card when training progress fails to load', async () => {
