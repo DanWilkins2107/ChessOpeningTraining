@@ -2,10 +2,11 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../MoveNode/MoveNode';
+import type { Side } from '../Side/Side';
 
 export function setMoveConfidence(
   trees: ChosenMoveTree[],
-  side: ChosenMoveTree['side'],
+  side: Side,
   path: string[],
   confidence: number,
 ): ChosenMoveTree[] {

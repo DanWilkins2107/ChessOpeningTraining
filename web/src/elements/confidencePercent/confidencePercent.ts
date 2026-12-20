@@ -2,6 +2,7 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../MoveNode/MoveNode';
+import type { Side } from '../Side/Side';
 
 type Score = { confidence: number; max: number };
 
@@ -15,11 +16,7 @@ export function confidencePercent(
   return Math.floor((100 * total.confidence) / total.max);
 }
 
-const scores = (
-  moves: MoveNode[],
-  side: ChosenMoveTree['side'],
-  ply: number,
-): Score[] =>
+const scores = (moves: MoveNode[], side: Side, ply: number): Score[] =>
   moves.flatMap((move) => [
     { confidence: move.confidence ?? 0, max: maxConfidence(ply, side) },
     ...scores(move.children, side, ply + 1),

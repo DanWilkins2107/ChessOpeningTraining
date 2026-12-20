@@ -1,13 +1,13 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 split out of the exercise statuses, unused until the training session (aaf71c83).
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../MoveNode/MoveNode';
+import { Side } from '../Side/Side';
 
 export const quizzedConfidences = (
-  side: ChosenMoveTree['side'],
+  side: Side,
   tree: MoveNode[],
   path: string[],
 ): number[] => {
-  const opponentParity = side === 'white' ? 1 : 0;
+  const opponentParity = side === Side.White ? 1 : 0;
   return positionsAlong(tree, path).flatMap((nodes, index) =>
     index % 2 === opponentParity && isOnlyChild(nodes, path[index])
       ? [find(nodes, path[index])?.confidence ?? 0]

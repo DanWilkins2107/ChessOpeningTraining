@@ -1,5 +1,4 @@
 // fallow-ignore-file unused-file -- 74a47fb0 2027-01-29 landed ahead of the line picker (cbef563b), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { enumerateLines } from '../enumerateLines/enumerateLines';
 import { enumerateOtherColour } from '../enumerateOtherColour/enumerateOtherColour';
 import { enumerateSplits } from '../enumerateSplits/enumerateSplits';
@@ -9,13 +8,14 @@ import { lineStatus } from '../lineStatus/lineStatus';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { otherColourStatus } from '../otherColourStatus/otherColourStatus';
 import { splitStatus } from '../splitStatus/splitStatus';
+import { Side } from '../Side/Side';
 
-type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
+type Trees = Record<Side, MoveNode[]>;
 
 export const deriveExercises = (
   trees: Trees,
 ): (Exercise & { status: ExerciseStatus })[] =>
-  (['white', 'black'] as const).flatMap((side) => [
+  Object.values(Side).flatMap((side) => [
     ...enumerateLines(side, trees[side]).map((exercise) => ({
       ...exercise,
       status: lineStatus(side, trees[side], exercise.path),
