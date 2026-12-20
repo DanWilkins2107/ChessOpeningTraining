@@ -3,20 +3,22 @@
 exports[`DailyTest > matches snapshot 1`] = `
 <div>
   <section
-    class="daily-test-card"
+    aria-labelledby="_r_0_"
+    class="home-card home-card-ink"
   >
     <img
       alt=""
-      class="daily-test-card-piece"
+      class="home-card-piece"
       src="/src/shared/pieces/bR.svg"
     />
     <h2
-      class="daily-test-card-heading"
+      class="home-card-heading"
+      id="_r_0_"
     >
       Daily test
     </h2>
     <p
-      class="daily-test-card-status"
+      class="home-card-stat"
     >
       3 of 10 done
     </p>
@@ -27,7 +29,7 @@ exports[`DailyTest > matches snapshot 1`] = `
       value="3"
     />
     <a
-      class="daily-test-card-action"
+      class="home-card-action"
       data-discover="true"
       href="/daily-test"
     >
