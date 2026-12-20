@@ -37,7 +37,7 @@ export function Account() {
         <ProfileSettings />
       </div>
 
-      <h2 className="account-section-heading">Sign-in</h2>
+      <h2 className="account-section-heading">Account details</h2>
       <div className="account-group">
         <Link to={ACCOUNT_EMAIL_ROUTE_PATH} className="account-row">
           <span>Email</span>
