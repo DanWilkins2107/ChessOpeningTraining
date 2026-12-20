@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveNav > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Move navigation"
+    class="move-nav"
+    role="group"
+  >
+    <button
+      aria-label="To start"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      ⏮
+    </button>
+    <button
+      aria-label="Back"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      ◀
+    </button>
+    <button
+      aria-label="Forward"
+      class="move-nav-button"
+      type="button"
+    >
+      ▶
+    </button>
+    <button
+      aria-label="To end"
+      class="move-nav-button"
+      type="button"
+    >
+      ⏭
+    </button>
+  </div>
+</div>
+`;

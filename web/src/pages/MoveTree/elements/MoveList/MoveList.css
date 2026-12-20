@@ -1,0 +1,101 @@
+.move-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Every line is a row per move number, the number then both sides' moves */
+.move-list-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  align-items: center;
+}
+
+/* The main line sits in blocks */
+.move-list > .move-list-row {
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--surface-raised);
+}
+
+.move-list-number {
+  padding-left: var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.move-list-gap {
+  padding: 0.25rem var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.move-list-move {
+  padding: 0.25rem var(--gap-sm);
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.move-list-move:hover {
+  background: var(--accent-surface);
+}
+
+.move-list-move[aria-current='true'] {
+  background: var(--accent);
+  color: var(--surface-raised);
+}
+
+.move-list-move:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Sidelines: the same rows as plain, lighter text, a level further in each
+   time. Only the nested levels get a rule down the side. */
+.move-list-variation {
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--size-sm);
+  border-left: 2px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.move-list > .move-list-variation {
+  margin: 0;
+  padding: 0.15rem 0 0.15rem var(--size-sm);
+  border-left: none;
+}
+
+.move-list-variation .move-list-row {
+  grid-template-columns: 2.25rem 1fr 1fr;
+}
+
+.move-list-variation .move-list-move,
+.move-list-variation .move-list-gap {
+  padding-block: 0.1rem;
+}
+
+.move-list-variation .move-list-move {
+  font-weight: 400;
+}
+
+/* Past the deepest row level: PGN text, nested lines in brackets */
+.move-list-inline {
+  display: block;
+  padding: 0.15rem var(--gap-sm);
+  line-height: 1.7;
+}
+
+.move-list-inline .move-list-number {
+  padding: 0 0.1rem 0 0.4rem;
+}
+
+.move-list-inline .move-list-move {
+  padding: 0 0.2rem;
+}
+
+.move-list-paren {
+  color: var(--ink-muted);
+}
