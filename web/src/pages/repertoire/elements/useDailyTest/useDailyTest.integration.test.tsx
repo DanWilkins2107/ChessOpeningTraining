@@ -10,6 +10,7 @@ import { LoadError, Loading } from '../../../../tests-shared/loadStates';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { localDay } from '../localDay/localDay';
 import { useDailyTest } from './useDailyTest';
+import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -110,16 +111,7 @@ it("throws the server's error when today's test fails to load", async () => {
   // Given a signed-in user whose daily test request fails
   const failing = await createTestUser();
   await failing.signIn();
-  const realFetch = window.fetch;
-  // mock-reason: daily_tests reads only the caller's own rows, so the local
-  // server cannot be made to fail the read on demand.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/rest/v1/daily_tests')
-      ? Promise.resolve(
-          Response.json({ message: 'permission denied' }, { status: 403 }),
-        )
-      : realFetch(input, init),
-  );
+  failRequestsTo('/rest/v1/daily_tests');
 
   // When the hook renders inside an error boundary
   render(

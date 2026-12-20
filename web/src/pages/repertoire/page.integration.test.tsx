@@ -9,6 +9,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { createTestUser, registerTestUser } from '../../tests-shared/testUser';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 
 const pageUser = registerTestUser();
 
@@ -297,16 +298,7 @@ it('shows a generic message when the repertoire fails to load', async () => {
   // Given a user whose repertoire request fails
   const failing = await createTestUser();
   await failing.signIn();
-  const realFetch = window.fetch;
-  // mock-reason: get_repertoire reads only the caller's own rows, so the local
-  // server cannot be made to fail it on demand.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isRepertoireRequest(input)
-      ? Promise.resolve(
-          Response.json({ message: 'permission denied' }, { status: 403 }),
-        )
-      : realFetch(input, init),
-  );
+  failRequestsTo('/rest/v1/rpc/get_repertoire');
 
   // When they open the repertoire
   await renderSettledAt('/repertoire');
@@ -339,16 +331,7 @@ it("shows a generic message when today's test fails to load, and the repertoire 
   // Given a user whose daily test request fails
   const failing = await createTestUser();
   await failing.signIn();
-  const realFetch = window.fetch;
-  // mock-reason: daily_tests reads only the caller's own rows, so the local
-  // server cannot be made to fail the read on demand.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/rest/v1/daily_tests')
-      ? Promise.resolve(
-          Response.json({ message: 'permission denied' }, { status: 403 }),
-        )
-      : realFetch(input, init),
-  );
+  failRequestsTo('/rest/v1/daily_tests');
 
   // When they open the repertoire
   await renderSettledAt('/repertoire');
