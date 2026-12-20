@@ -20,10 +20,12 @@ export function createQueryClient() {
       { id: 'f4', name: 'Italian Game', parent_id: 'f3' },
       { id: 'f5', name: 'Sicilian Defence', parent_id: 'f2' },
       { id: 'f6', name: 'Side lines', parent_id: 'f2' },
+      { id: 'f7', name: 'Two Knights Defence, Fried Liver and Traxler', parent_id: 'f4' },
     ],
     move_trees: [
       { id: 'm1', name: 'Giuoco Piano', side: 'white', folder_id: 'f4' },
       { id: 'm2', name: 'Evans Gambit', side: 'white', folder_id: 'f4' },
+      { id: 'm8', name: 'Fried Liver Attack with 6.Nxf7 Kxf7', side: 'white', folder_id: 'f7' },
       { id: 'm3', name: 'Ruy Lopez', side: 'white', folder_id: 'f3' },
       { id: 'm4', name: 'Najdorf', side: 'black', folder_id: 'f5' },
       { id: 'm5', name: 'Dragon', side: 'black', folder_id: 'f5' },

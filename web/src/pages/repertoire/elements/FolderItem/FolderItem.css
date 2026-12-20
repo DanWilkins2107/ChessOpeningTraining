@@ -1,28 +1,75 @@
+/* PROTOTYPE: the hover highlight covers the whole row, add buttons included. */
 .folder-item-row {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  min-width: 0;
+  padding-right: 0.375rem;
+  border-radius: var(--radius-sm);
+}
+
+.folder-item-row:hover,
+.folder-item-row:has(:focus-visible) {
+  background: var(--surface-page);
 }
 
 .folder-item-row .folder-toggle {
   flex: 1;
   min-width: 0;
+  padding-right: 0.25rem;
+}
+
+.folder-item-row .folder-toggle:hover,
+.folder-item-row .folder-toggle:focus-visible {
+  background: none;
 }
 
 .folder-item-actions {
   display: flex;
+  flex: none;
   gap: 0.125rem;
   opacity: 0;
 }
 
 .folder-item-row:hover .folder-item-actions,
-.folder-item-actions:focus-within,
+.folder-item-row:has(:focus-visible) .folder-item-actions,
 .folder-item-actions:has([aria-expanded='true']) {
   opacity: 1;
 }
 
+.folder-item-row .add-button-row:hover,
+.folder-item-row .add-button-row[aria-expanded='true'] {
+  background: var(--surface-muted);
+}
+
+/* Touch: no hover, so the buttons show on open folders only, keeping
+   collapsed rows free for their names. */
 @media (hover: none) {
-  .folder-item-actions {
+  .folder-item-row[data-open='true'] .folder-item-actions {
     opacity: 1;
+  }
+
+  .folder-item-row[data-open='false'] .folder-item-actions {
+    display: none;
+  }
+
+  .folder-item-row:hover {
+    background: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .folder-children {
+    margin-left: 1.1rem;
+    padding-left: 0.25rem;
+  }
+
+  .folder-item-actions {
+    gap: 0;
+  }
+
+  .add-button-row {
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }

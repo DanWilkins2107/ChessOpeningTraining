@@ -31,7 +31,7 @@ export function FolderItem({
   const close = () => setNaming(null);
   return (
     <li>
-      <div className="folder-item-row">
+      <div className="folder-item-row" data-open={expanded}>
         <FolderToggle
           name={name}
           expanded={expanded}

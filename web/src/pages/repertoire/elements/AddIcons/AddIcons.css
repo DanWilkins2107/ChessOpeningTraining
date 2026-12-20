@@ -47,3 +47,20 @@
   width: 1.15rem;
   height: 1.15rem;
 }
+
+/* PROTOTYPE: heading buttons keep the folder green; row buttons stay neutral. */
+.add-button.add-button-heading {
+  border-color: transparent;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.add-button.add-button-heading:hover,
+.add-button.add-button-heading[aria-expanded='true'] {
+  background: var(--accent);
+  color: var(--accent-surface);
+}
+
+.add-button-heading .add-icon {
+  stroke-width: 2.2;
+}
