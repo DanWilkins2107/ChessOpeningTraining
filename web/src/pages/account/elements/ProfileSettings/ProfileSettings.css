@@ -1,6 +1,13 @@
 .profile-settings {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-sm);
-  margin-bottom: var(--gap-md);
+}
+
+.profile-settings > * + * {
+  border-top: 1px solid var(--border);
+}
+
+.profile-settings > p {
+  margin: 0;
+  padding: var(--gap-sm) var(--gap-md);
 }
