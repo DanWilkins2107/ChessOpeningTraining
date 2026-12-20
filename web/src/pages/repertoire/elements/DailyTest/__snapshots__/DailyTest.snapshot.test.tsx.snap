@@ -5,6 +5,11 @@ exports[`DailyTest > matches snapshot 1`] = `
   <section
     class="daily-test-card"
   >
+    <img
+      alt=""
+      class="daily-test-card-piece"
+      src="/src/shared/pieces/bR.svg"
+    />
     <h2
       class="daily-test-card-heading"
     >
@@ -13,8 +18,14 @@ exports[`DailyTest > matches snapshot 1`] = `
     <p
       class="daily-test-card-status"
     >
-      In progress
+      3 of 10 done
     </p>
+    <progress
+      aria-label="Lines done"
+      class="daily-test-card-progress"
+      max="10"
+      value="3"
+    />
     <a
       class="daily-test-card-action"
       data-discover="true"

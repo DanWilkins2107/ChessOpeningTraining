@@ -15,12 +15,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const tenLines = Array.from({ length: 10 }, (_, line) => ({ line }));
+const dailyTestLines = Array.from({ length: 10 }, (_, line) => ({ line }));
 
 async function startTest(client: SupabaseClient, day = localDay(new Date())) {
   const { error } = await client
     .from('daily_tests')
-    .insert({ day, lines: tenLines });
+    .insert({ day, lines: dailyTestLines });
+  if (error) throw error;
+}
+
+async function answerLines(client: SupabaseClient, lineIndex: number) {
+  const { error } = await client
+    .from('daily_tests')
+    .update({ line_index: lineIndex })
+    .eq('day', localDay(new Date()));
   if (error) throw error;
 }
 
@@ -65,17 +73,19 @@ it('reads a day with no test as not started', async () => {
 });
 
 it('reads a started test with no score as in progress', async () => {
-  // Given a signed-in user who has started today's test
+  // Given a signed-in user who has answered 3 lines of today's test
   const user = await createTestUser();
-  await startTest(await user.signedInClient());
+  const client = await user.signedInClient();
+  await startTest(client);
+  await answerLines(client, 3);
   await user.signIn();
 
   // When the hook loads today's test
   await renderDailyTest();
 
-  // Then it is in progress
+  // Then it is in progress with 3 lines done
   expect(
-    await screen.findByText('{"status":"in-progress"}'),
+    await screen.findByText('{"status":"in-progress","linesDone":3}'),
   ).toBeInTheDocument();
 });
 

@@ -18,13 +18,18 @@ it('offers to start a test not yet started', () => {
 });
 
 it('offers to resume a test in progress', () => {
-  // Given today's test is part done
-  render(<DailyTestCard status="in-progress" />, { wrapper: MemoryRouter });
+  // Given 3 lines of today's test are done
+  render(<DailyTestCard status="in-progress" linesDone={3} />, {
+    wrapper: MemoryRouter,
+  });
 
   // When the card renders
 
-  // Then it says so and links to the daily test
-  expect(screen.getByText('In progress')).toBeInTheDocument();
+  // Then it shows the progress and links to the daily test
+  expect(screen.getByText('3 of 10 done')).toBeInTheDocument();
+  expect(screen.getByRole('progressbar', { name: 'Lines done' })).toHaveValue(
+    3,
+  );
   expect(screen.getByRole('link', { name: 'Resume test' })).toHaveAttribute(
     'href',
     '/daily-test',
