@@ -6,9 +6,10 @@ import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
+import type { Side } from '../../../../elements/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: 'white' | 'black' };
+type MoveTreeEditorProps = { name: string; side: Side };
 
 export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {

@@ -1,5 +1,5 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
+import type { Side } from '../Side/Side';
 import type { Exercise } from '../Exercise/Exercise';
 import { levelWeights } from '../levelWeights/levelWeights';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
@@ -7,7 +7,7 @@ import { ownConfidences } from '../ownConfidences/ownConfidences';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
 import { replyConfidences } from '../replyConfidences/replyConfidences';
 
-type Trees = Record<ChosenMoveTree['side'], MoveNode[]>;
+type Trees = Record<Side, MoveNode[]>;
 
 export const levelWeight = (trees: Trees, exercise: Exercise): number => {
   const level = lowestConfidence(trees[exercise.side], exercise);
