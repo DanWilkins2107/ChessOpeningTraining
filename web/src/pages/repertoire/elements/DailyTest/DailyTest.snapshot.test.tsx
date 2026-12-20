@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
-import { localDay } from '../../../../elements/localDay/localDay';
+import { localDay } from '../localDay/localDay';
 import { DAILY_TEST_QUERY_KEY } from '../useDailyTest/useDailyTest.constants';
 import { DailyTest } from './DailyTest';
 

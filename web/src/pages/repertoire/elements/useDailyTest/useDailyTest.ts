@@ -3,7 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../supabase';
 import type { DailyTestCardProps } from '../DailyTestCard/DailyTestCard';
-import { localDay } from '../../../../elements/localDay/localDay';
+import { localDay } from '../localDay/localDay';
 import { DAILY_TEST_QUERY_KEY } from './useDailyTest.constants';
 
 type DailyTestResponse = PostgrestMaybeSingleResponse<{ score: number | null }>;
