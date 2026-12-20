@@ -15,6 +15,7 @@ exports[`MoveList > matches snapshot 1`] = `
         .
       </span>
       <button
+        aria-label="1. e4"
         class="move-list-move"
         type="button"
       >
@@ -22,6 +23,7 @@ exports[`MoveList > matches snapshot 1`] = `
       </button>
       <button
         aria-current="true"
+        aria-label="1... e5"
         class="move-list-move"
         type="button"
       >
@@ -46,6 +48,7 @@ exports[`MoveList > matches snapshot 1`] = `
           …
         </span>
         <button
+          aria-label="1... c5"
           class="move-list-move"
           type="button"
         >
@@ -62,6 +65,7 @@ exports[`MoveList > matches snapshot 1`] = `
           .
         </span>
         <button
+          aria-label="2. Nf3"
           class="move-list-move"
           type="button"
         >
@@ -81,12 +85,14 @@ exports[`MoveList > matches snapshot 1`] = `
             .
           </span>
           <button
+            aria-label="2. c3"
             class="move-list-move"
             type="button"
           >
             c3
           </button>
           <button
+            aria-label="2... d5"
             class="move-list-move"
             type="button"
           >
@@ -111,6 +117,7 @@ exports[`MoveList > matches snapshot 1`] = `
               …
             </span>
             <button
+              aria-label="2... Nf6"
               class="move-list-move"
               type="button"
             >
@@ -127,6 +134,7 @@ exports[`MoveList > matches snapshot 1`] = `
               .
             </span>
             <button
+              aria-label="3. e5"
               class="move-list-move"
               type="button"
             >
@@ -143,6 +151,7 @@ exports[`MoveList > matches snapshot 1`] = `
             </span>
             <span>
               <button
+                aria-label="3. Nc3"
                 class="move-list-move"
                 type="button"
               >
@@ -151,6 +160,7 @@ exports[`MoveList > matches snapshot 1`] = `
             </span>
             <span>
               <button
+                aria-label="3... d5"
                 class="move-list-move"
                 type="button"
               >
@@ -158,7 +168,7 @@ exports[`MoveList > matches snapshot 1`] = `
               </button>
             </span>
             <span
-              class="move-list-paren"
+              class="move-list-paren move-list-paren-open"
             >
               (
             </span>
@@ -169,6 +179,7 @@ exports[`MoveList > matches snapshot 1`] = `
             </span>
             <span>
               <button
+                aria-label="3... e6"
                 class="move-list-move"
                 type="button"
               >
@@ -182,6 +193,7 @@ exports[`MoveList > matches snapshot 1`] = `
             </span>
             <span>
               <button
+                aria-label="4. Nf3"
                 class="move-list-move"
                 type="button"
               >
@@ -189,7 +201,7 @@ exports[`MoveList > matches snapshot 1`] = `
               </button>
             </span>
             <span
-              class="move-list-paren"
+              class="move-list-paren move-list-paren-close"
             >
               )
             </span>
@@ -207,6 +219,7 @@ exports[`MoveList > matches snapshot 1`] = `
         .
       </span>
       <button
+        aria-label="2. Nf3"
         class="move-list-move"
         type="button"
       >

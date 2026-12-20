@@ -90,14 +90,14 @@ it('writes sidelines past three levels deep inline', () => {
   ]);
 });
 
-it('carries the line to each move', () => {
+it('carries the line and a numbered label to each move', () => {
   const [row] = moveListItems(chain('e4', 'e5'));
 
   expect(row).toEqual({
     kind: 'row',
     number: 1,
-    white: { san: 'e4', line: ['e4'] },
-    black: { san: 'e5', line: ['e4', 'e5'] },
+    white: { san: 'e4', line: ['e4'], label: '1. e4' },
+    black: { san: 'e5', line: ['e4', 'e5'], label: '1... e5' },
   });
 });
 

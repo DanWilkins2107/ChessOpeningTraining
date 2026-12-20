@@ -37,13 +37,14 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
     currentMove.current?.scrollIntoView({ block: 'nearest' });
   }, [currentKey]);
 
-  const moveButton = ({ san, line }: ListedMove) => {
+  const moveButton = ({ san, line, label }: ListedMove) => {
     const isCurrent = lineKey(line) === currentKey;
     return (
       <button
         type="button"
         ref={isCurrent ? currentMove : undefined}
         className="move-list-move"
+        aria-label={label}
         aria-current={isCurrent ? 'true' : undefined}
         onClick={() => onJump(line)}
       >
@@ -74,7 +75,10 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
         </span>
       );
     return (
-      <span key={index} className="move-list-paren">
+      <span
+        key={index}
+        className={`move-list-paren move-list-paren-${part.kind}`}
+      >
         {PUNCTUATION[part.kind]}
       </span>
     );

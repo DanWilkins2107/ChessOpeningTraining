@@ -33,16 +33,26 @@ it('jumps to a move when it is clicked', () => {
   const onJump = vi.fn();
   render(<MoveList tree={TREE} current={[]} onJump={onJump} />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'c5' }));
+  fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
   expect(onJump).toHaveBeenCalledWith(['e4', 'c5']);
+});
+
+it('names each move with its number and side', () => {
+  render(<MoveList tree={TREE} current={[]} onJump={() => {}} />);
+
+  expect(
+    screen
+      .getAllByRole('button')
+      .map((button) => button.getAttribute('aria-label')),
+  ).toEqual(['1. e4', '1... e5', '1... c5', '2. Nf3', '2. Nf3']);
 });
 
 it('marks a missing white move with an ellipsis', () => {
   render(<MoveList tree={TREE} current={[]} onJump={() => {}} />);
 
   const sideline = screen
-    .getByRole('button', { name: 'c5' })
+    .getByRole('button', { name: '1... c5' })
     .closest('.move-list-row');
   expect(sideline).toHaveTextContent('1.…c5');
 });
@@ -52,6 +62,9 @@ it('writes deep sidelines inline, in brackets', () => {
 
   const inline = document.querySelector('.move-list-inline');
   expect(inline).toHaveTextContent('3.Nc3d5(3...e64.Nf3)');
+  expect(inline!.querySelector('.move-list-paren')).toHaveClass(
+    'move-list-paren-open',
+  );
 });
 
 it('scrolls the current move into view when it changes', () => {

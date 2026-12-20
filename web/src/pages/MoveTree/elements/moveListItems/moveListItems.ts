@@ -1,6 +1,8 @@
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 
-type ListedMove = { san: string; line: string[] };
+// label names the move with its number, "2. Nf3" or "1... c5", for screen
+// readers.
+type ListedMove = { san: string; line: string[]; label: string };
 
 type MoveRow = {
   kind: 'row';
@@ -28,6 +30,11 @@ const isWhite = (ply: number) => ply % 2 === 0;
 const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
 const numberText = (ply: number) =>
   `${moveNumber(ply)}${isWhite(ply) ? '.' : '...'}`;
+const listedMove = (san: string, line: string[]): ListedMove => ({
+  san,
+  line: [...line, san],
+  label: `${numberText(line.length)} ${san}`,
+});
 
 // "12. Nf3 Nc6 (12... a6 13. a4) 13. d4"
 function inlineTokens(
@@ -43,7 +50,7 @@ function inlineTokens(
     ...(numbered || isWhite(ply)
       ? [{ kind: 'number' as const, text: numberText(ply) }]
       : []),
-    { kind: 'move', move: { san: main.san, line: next } },
+    { kind: 'move', move: listedMove(main.san, line) },
     ...sides.flatMap((side): InlineToken[] => [
       { kind: 'open' },
       ...inlineTokens([side], line),
@@ -75,7 +82,7 @@ function lineRows(
   if (!main) return open ? [open] : [];
   const ply = line.length;
   const next = [...line, main.san];
-  const move = { san: main.san, line: next };
+  const move = listedMove(main.san, line);
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
     : { kind: 'row', number: moveNumber(ply), ...open, black: move };

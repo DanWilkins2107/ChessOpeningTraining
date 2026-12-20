@@ -111,7 +111,7 @@ it('jumps to a move clicked in the list', async () => {
   await play('e7', 'e5');
 
   fireEvent.click(
-    within(screen.getByRole('tabpanel')).getByRole('button', { name: 'e4' }),
+    within(screen.getByRole('tabpanel')).getByRole('button', { name: '1. e4' }),
   );
 
   expect(currentMove()).toBe('e4');
