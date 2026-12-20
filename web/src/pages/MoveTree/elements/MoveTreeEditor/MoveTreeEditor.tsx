@@ -6,7 +6,7 @@ import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
-import type { Side } from '../../../../elements/Side/Side';
+import type { Side } from '../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = { name: string; side: Side };

@@ -4,7 +4,7 @@ import { lineStatus } from '../lineStatus/lineStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { quizzedConfidences } from '../quizzedConfidences/quizzedConfidences';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 export const otherColourStatus = (
   side: Side,

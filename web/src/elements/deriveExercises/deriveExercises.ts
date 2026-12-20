@@ -8,7 +8,7 @@ import { lineStatus } from '../lineStatus/lineStatus';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { otherColourStatus } from '../otherColourStatus/otherColourStatus';
 import { splitStatus } from '../splitStatus/splitStatus';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 type Trees = Record<Side, MoveNode[]>;
 

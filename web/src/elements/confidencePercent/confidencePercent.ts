@@ -2,7 +2,7 @@
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import type { Side } from '../Side/Side';
+import type { Side } from '../../shared/Side/Side';
 
 type Score = { confidence: number; max: number };
 
