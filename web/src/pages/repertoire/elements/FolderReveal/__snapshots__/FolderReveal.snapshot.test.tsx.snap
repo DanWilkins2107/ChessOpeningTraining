@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderReveal > matches snapshot 1`] = `
+<div>
+  <div
+    aria-hidden="false"
+    class="folder-reveal folder-reveal-open"
+  >
+    <p>
+      Inside
+    </p>
+  </div>
+</div>
+`;

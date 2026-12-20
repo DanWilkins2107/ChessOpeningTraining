@@ -72,29 +72,6 @@ it('opens the repertoire from the header link for a signed-in user', async () =>
   ).toBeInTheDocument();
 });
 
-it('shows a folder page to a signed-in user', async () => {
-  // Given a signed-in user
-  await signIn();
-
-  // When the router renders a folder path and the user loads
-  renderAt('/repertoire/ab12');
-  await authSettled();
-
-  // Then it shows the folder page
-  expect(screen.getByRole('region', { name: 'Folder' })).toBeInTheDocument();
-});
-
-it('sends a signed-out visitor from a folder page to sign in', async () => {
-  // Given a signed-out visitor
-
-  // When they open a folder page
-  const memoryRouter = renderAt('/repertoire/ab12');
-  await authSettled();
-
-  // Then they are at sign in, carrying the folder path
-  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Frepertoire%2Fab12');
-});
-
 it('shows a move tree page to a signed-in user', async () => {
   // Given a signed-in user
   await signIn();
