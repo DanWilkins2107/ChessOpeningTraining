@@ -15,7 +15,12 @@ export function AccountRow({
   const className = danger ? 'account-row account-row-danger' : 'account-row';
   if ('to' in action) {
     return (
-      <Link className={className} {...action}>
+      <Link
+        className={className}
+        to={action.to}
+        aria-label={action['aria-label']}
+        aria-describedby={action['aria-describedby']}
+      >
         {children}
       </Link>
     );

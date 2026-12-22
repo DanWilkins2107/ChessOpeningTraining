@@ -9,7 +9,16 @@ function renderMoveNav(canBack = true, canForward = true) {
     onForward: vi.fn(),
     onToEnd: vi.fn(),
   };
-  render(<MoveNav canBack={canBack} canForward={canForward} {...handlers} />);
+  render(
+    <MoveNav
+      canBack={canBack}
+      canForward={canForward}
+      onToStart={handlers.onToStart}
+      onBack={handlers.onBack}
+      onForward={handlers.onForward}
+      onToEnd={handlers.onToEnd}
+    />,
+  );
   return handlers;
 }
 
