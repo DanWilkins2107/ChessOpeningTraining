@@ -8,7 +8,12 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { createTestUser, registerTestUser } from '../../tests-shared/testUser';
+import { localDay } from './elements/localDay/localDay';
+import {
+  adminClient,
+  createTestUser,
+  registerTestUser,
+} from '../../tests-shared/testUser';
 import { failRequestsTo } from './tests-shared/failRequestsTo';
 
 const pageUser = registerTestUser();
@@ -58,6 +63,24 @@ async function seedRepertoire(client: Client) {
     side: 'white',
     folder_id: london,
   });
+}
+
+// The local day this many days from today, negative for the past.
+function dayFromToday(offset: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return localDay(date);
+}
+
+// Training days are written only by the server, so tests seed them directly.
+async function seedTrainingDays(
+  ownerId: string,
+  days: { day: string; moves_trained: number }[],
+) {
+  const { error } = await adminClient
+    .from('training_days')
+    .insert(days.map((day) => ({ owner_id: ownerId, ...day })));
+  if (error) throw error;
 }
 
 async function submitFolderNamed(name: string) {
@@ -343,4 +366,120 @@ it("shows a generic message when today's test fails to load, and the repertoire 
   );
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
   expect(await emptyHeading()).toBeInTheDocument();
+});
+
+it('shows a train card for a user who has never trained', async () => {
+  // Given a signed-in user with no training days
+  await pageUser.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the train card invites them to start
+  expect(
+    await screen.findByText('Get started by training your moves'),
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start training' })).toHaveAttribute(
+    'href',
+    '/train',
+  );
+});
+
+it("counts today's moves on the train card", async () => {
+  // Given a user who trained yesterday and 12 moves today
+  const trained = await createTestUser();
+  await seedTrainingDays(trained.user.id, [
+    { day: dayFromToday(-1), moves_trained: 30 },
+    { day: dayFromToday(0), moves_trained: 12 },
+  ]);
+  await trained.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card shows today's moves only, not when they last trained
+  expect(await screen.findByText('12 moves trained today')).toBeInTheDocument();
+  expect(screen.queryByText(/Last trained/)).not.toBeInTheDocument();
+});
+
+it('counts the days since the last training day, ignoring a day ahead of local time', async () => {
+  // Given a user who last trained 3 days ago here, plus a day already
+  // tomorrow here, recorded from a timezone ahead
+  const lapsed = await createTestUser();
+  await seedTrainingDays(lapsed.user.id, [
+    { day: dayFromToday(-3), moves_trained: 8 },
+    { day: dayFromToday(1), moves_trained: 5 },
+  ]);
+  await lapsed.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card counts from 3 days ago, with no count of today's moves
+  expect(
+    await screen.findByText('Last trained 3 days ago'),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/trained today/)).not.toBeInTheDocument();
+});
+
+it('shows a generic message on the train card when training progress fails to load', async () => {
+  // Given a user whose training progress request fails
+  const failing = await createTestUser();
+  await failing.signIn();
+  failRequestsTo('/rest/v1/training_days');
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the card's place shows a generic message, and the repertoire still loads
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load your training progress",
+  );
+  expect(await emptyHeading()).toBeInTheDocument();
+  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+});
+
+it('shows the train and daily test cards together, once both have loaded', async () => {
+  // Given a user whose training progress is held back until today's test
+  // has been answered
+  const waiting = await createTestUser();
+  await waiting.signIn();
+  const realFetch = window.fetch;
+  let releaseTraining = () => {};
+  const trainingHeld = new Promise<void>((resolve) => {
+    releaseTraining = resolve;
+  });
+  let markTestAnswered = () => {};
+  const testAnswered = new Promise<void>((resolve) => {
+    markTestAnswered = resolve;
+  });
+  // mock-reason: the local server answers too fast to hold one card back.
+  // Other requests are sent for real.
+  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.includes('/rest/v1/training_days')) await trainingHeld;
+    const response = await realFetch(input, init);
+    if (url.includes('/rest/v1/daily_tests')) markTestAnswered();
+    return response;
+  });
+
+  // When they open the repertoire and today's test arrives first
+  await renderSettledAt('/repertoire');
+  await act(() => testAnswered);
+  await emptyHeading();
+
+  // Then neither card shows until training progress arrives too
+  expect(
+    screen.getByRole('status', { name: 'Loading your cards' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole('heading', { name: 'Daily test' }),
+  ).not.toBeInTheDocument();
+  act(() => releaseTraining());
+  expect(
+    await screen.findByRole('heading', { name: 'Daily test' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText('Get started by training your moves'),
+  ).toBeInTheDocument();
 });
