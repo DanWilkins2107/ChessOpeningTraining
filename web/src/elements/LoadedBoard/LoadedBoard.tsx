@@ -1,5 +1,5 @@
 import './LoadedBoard.css';
-import type { Move, PartialMove } from 'chess.ts';
+import type { PartialMove } from 'chess.ts';
 import { use } from 'react';
 import { BoardPieces } from '../BoardPieces/BoardPieces';
 import { BoardSquares } from '../BoardSquares/BoardSquares';
@@ -11,11 +11,6 @@ import { useTrackedPieces } from '../useTrackedPieces/useTrackedPieces';
 import { Side } from '../../shared/Side/Side';
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
-
-const hintsFor = (selection?: { square: string; moves: Move[] }) => ({
-  selected: selection?.square,
-  targets: selection?.moves.map((move) => move.to),
-});
 
 const axesFor = (orientation: Side) =>
   orientation === Side.White
@@ -51,17 +46,18 @@ export function LoadedBoard({
 
   return (
     <div
-      className="board"
-      {...(onMove && {
-        className: 'board board-interactive',
-        ...pointerProps,
-      })}
+      className={onMove ? 'board board-interactive' : 'board'}
+      onPointerDown={onMove && pointerProps.onPointerDown}
+      onPointerMove={onMove && pointerProps.onPointerMove}
+      onPointerUp={onMove && pointerProps.onPointerUp}
+      onPointerCancel={onMove && pointerProps.onPointerCancel}
     >
       <BoardSquares
         files={files}
         ranks={ranks}
         pieces={pieces}
-        {...hintsFor(selected)}
+        selected={selected?.square}
+        targets={selected?.moves.map((move) => move.to)}
         showHints={showMoveHints}
         onSquareClick={onMove && choose}
       />
