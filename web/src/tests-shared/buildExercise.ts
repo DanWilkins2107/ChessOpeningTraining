@@ -1,10 +1,9 @@
 import type { Exercise } from '../elements/Exercise/Exercise';
+import { Side } from '../shared/Side/Side';
 
-export const exercise = (
-  type: Exercise['type'],
-  ...path: string[]
-): Exercise => ({
-  type,
-  side: 'white',
-  path,
+export const buildExercise = (overrides: Partial<Exercise> = {}): Exercise => ({
+  type: 'line',
+  side: Side.White,
+  path: [],
+  ...overrides,
 });
