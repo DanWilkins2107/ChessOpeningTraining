@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
-import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildRepertoireFolder } from '../RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
 
 describe('FolderItem', () => {
