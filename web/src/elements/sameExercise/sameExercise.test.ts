@@ -18,7 +18,7 @@ it('matches an exercise with the same type, side and path', () => {
 
 it.each([
   ['type', buildExercise({ type: 'split', path: ['e4', 'e5'] })],
-  ['side', { ...buildExercise({ path: ['e4', 'e5'] }), side: Side.Black }],
+  ['side', buildExercise({ side: Side.Black, path: ['e4', 'e5'] })],
   ['path', buildExercise({ path: ['e4', 'c5'] })],
 ])('tells exercises apart by %s', (_, other) => {
   // Given the 1.e4 e5 line and an exercise differing from it
