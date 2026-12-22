@@ -7,20 +7,20 @@ const ENOUGH_WORK = 15;
 const NEW_LINE_WEIGHT = levelWeights.line[0];
 
 export const newLines = <T extends Exercise>(
-  unseen: T[],
-  workInTraining: number,
+  unlearntLines: T[],
+  activeWork: number,
   history: Exercise[],
-  random: () => number,
+  random: () => number = Math.random,
 ): { exercise: T; weight: number }[] => {
-  const tried = unseen.filter((line) => wasPicked(line, history));
-  const fresh = unseen.filter((line) => !wasPicked(line, history));
+  const started = unlearntLines.filter((line) => wasPicked(line, history));
+  const untouched = unlearntLines.filter((line) => !wasPicked(line, history));
   const drawn: T[] = [];
-  let work = workInTraining + tried.length * NEW_LINE_WEIGHT;
-  while (work < ENOUGH_WORK && fresh.length > 0) {
-    drawn.push(...fresh.splice(Math.floor(random() * fresh.length), 1));
+  let work = activeWork + started.length * NEW_LINE_WEIGHT;
+  while (work < ENOUGH_WORK && untouched.length > 0) {
+    drawn.push(...untouched.splice(Math.floor(random() * untouched.length), 1));
     work += NEW_LINE_WEIGHT;
   }
-  return [...tried, ...drawn].map((exercise) => ({
+  return [...started, ...drawn].map((exercise) => ({
     exercise,
     weight: NEW_LINE_WEIGHT,
   }));
