@@ -2,7 +2,7 @@
 import type { Confidence } from '../Confidence/Confidence';
 import { keyMoveTree, type KeyMoveTree } from '../keyMoveTree/keyMoveTree';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 type Trees = Record<Side, MoveNode[]>;
 
