@@ -1,12 +1,12 @@
-/* fallow-ignore-file unused-file -- 54cc6649 2027-01-29 landed ahead of the repertoire page, its first consumer. */
-.train-card {
+.home-card {
+  --home-card-sway-duration: 7s;
+
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   min-height: 160px;
   padding: 24px;
-  background: var(--accent);
   color: var(--surface-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
@@ -15,16 +15,24 @@
     box-shadow 0.2s;
 }
 
-.train-card:hover {
+.home-card-accent {
+  background: var(--accent);
+}
+
+.home-card-ink {
+  background: var(--ink);
+}
+
+.home-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-raised);
 }
 
-.train-card > :not(.train-card-piece) {
+.home-card > :not(.home-card-piece) {
   position: relative;
 }
 
-.train-card-piece {
+.home-card-piece {
   position: absolute;
   top: -10px;
   right: 4px;
@@ -35,31 +43,37 @@
   transition:
     opacity 0.3s,
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: train-card-sway 7s ease-in-out infinite;
+  animation: home-card-sway var(--home-card-sway-duration) ease-in-out infinite;
 }
 
-.train-card:hover .train-card-piece {
+/* Half a cycle behind the accent card beside it, so the two don't sway in step. */
+.home-card-ink .home-card-piece {
+  animation-delay: calc(var(--home-card-sway-duration) / -2);
+}
+
+.home-card:hover .home-card-piece {
   opacity: 0.24;
   transform: rotate(-8deg) scale(1.04);
 }
 
-@keyframes train-card-sway {
+@keyframes home-card-sway {
   50% {
     transform: rotate(-5deg);
   }
 }
 
-.train-card-heading {
+.home-card-heading {
+  margin-bottom: 6px;
   font-size: var(--text-xl);
   line-height: 1.1;
 }
 
-.train-card-stat {
+.home-card-stat {
   margin-top: 4px;
   opacity: 0.85;
 }
 
-.train-card-action {
+.home-card-action {
   align-self: flex-start;
   margin-top: 20px;
   padding: 9px 18px;
@@ -71,22 +85,22 @@
   transition: transform 0.15s;
 }
 
-.train-card-action:hover {
+.home-card-action:hover {
   color: var(--ink);
   transform: translateY(-1px);
 }
 
 @media (max-width: 760px) {
-  .train-card {
+  .home-card {
     min-height: 0;
     padding: 20px;
   }
 
-  .train-card-heading {
+  .home-card-heading {
     font-size: var(--text-lg);
   }
 
-  .train-card-piece {
+  .home-card-piece {
     top: -8px;
     right: 0;
     width: 112px;
@@ -95,9 +109,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .train-card,
-  .train-card-piece,
-  .train-card-action {
+  .home-card,
+  .home-card-piece,
+  .home-card-action {
     transition: none;
     animation: none;
   }

@@ -2,55 +2,69 @@
 
 exports[`Repertoire > matches snapshot 1`] = `
 <div>
-  <section
-    class="repertoire"
+  <div
+    class="repertoire-page"
   >
-    <header
-      class="repertoire-header"
+    <h1
+      class="repertoire-page-heading"
     >
-      <h1>
-        Repertoire
-      </h1>
-    </header>
+      Home
+    </h1>
     <div
-      aria-label="Loading repertoire"
-      role="status"
+      class="repertoire-cards"
+    />
+    <section
+      class="repertoire"
     >
+      <header
+        class="repertoire-header"
+      >
+        <h2
+          class="repertoire-header-title"
+        >
+          Repertoire
+        </h2>
+      </header>
       <div
-        class="repertoire-card"
+        aria-label="Loading repertoire"
+        role="status"
       >
         <div
-          class="repertoire-loading-row"
+          class="repertoire-card"
         >
           <div
-            class="repertoire-loading-tile"
-          />
+            class="repertoire-loading-row"
+          >
+            <div
+              class="repertoire-loading-tile"
+            />
+            <div
+              class="repertoire-loading-name"
+            />
+          </div>
           <div
-            class="repertoire-loading-name"
-          />
-        </div>
-        <div
-          class="repertoire-loading-row"
-        >
+            class="repertoire-loading-row"
+          >
+            <div
+              class="repertoire-loading-tile"
+            />
+            <div
+              class="repertoire-loading-name"
+            />
+          </div>
           <div
-            class="repertoire-loading-tile"
-          />
-          <div
-            class="repertoire-loading-name"
-          />
-        </div>
-        <div
-          class="repertoire-loading-row"
-        >
-          <div
-            class="repertoire-loading-tile"
-          />
-          <div
-            class="repertoire-loading-name"
-          />
+            class="repertoire-loading-row"
+          >
+            <div
+              class="repertoire-loading-tile"
+            />
+            <div
+              class="repertoire-loading-name"
+            />
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 `;
