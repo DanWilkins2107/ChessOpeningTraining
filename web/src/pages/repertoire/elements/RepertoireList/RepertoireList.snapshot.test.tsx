@@ -6,7 +6,7 @@ import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery'
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
 import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
-import { buildUser } from '../../tests-shared/buildUser';
+import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
 

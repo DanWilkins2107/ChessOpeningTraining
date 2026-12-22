@@ -7,7 +7,7 @@ import { Side } from '../../../../shared/Side/Side';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
 import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
-import { buildUser } from '../../tests-shared/buildUser';
+import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
 import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
