@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { enumerateOtherColour } from './enumerateOtherColour';
 import { move } from '../../tests-shared/moveNode';
+import { buildExercise } from '../../tests-shared/buildExercise';
 
 it('has no exercises for an empty tree', () => {
   // Given an empty tree
@@ -21,7 +22,7 @@ it('keeps a white line with a lone black reply', () => {
 
   // Then the line is an other-colour exercise of the white tree
   expect(found).toEqual([
-    { type: 'otherColour', side: 'white', path: ['e4', 'e5', 'Nf3'] },
+    buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3'] }),
   ]);
 });
 
@@ -47,7 +48,7 @@ it('keeps a line once any reply on it has no alternative', () => {
 
   // Then only the line with the lone later reply is kept
   expect(found).toEqual([
-    { type: 'otherColour', side: 'white', path: ['e4', 'e5', 'Nf3', 'Nc6'] },
+    buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3', 'Nc6'] }),
   ]);
 });
 
@@ -71,8 +72,8 @@ it('counts a lone first move in a black tree', () => {
 
   // Then both lines quiz that first white move
   expect(found).toEqual([
-    { type: 'otherColour', side: 'black', path: ['e4', 'c5'] },
-    { type: 'otherColour', side: 'black', path: ['e4', 'e5'] },
+    buildExercise({ type: 'otherColour', side: 'black', path: ['e4', 'c5'] }),
+    buildExercise({ type: 'otherColour', side: 'black', path: ['e4', 'e5'] }),
   ]);
 });
 
@@ -88,7 +89,11 @@ it('does not count a branching root in a black tree', () => {
 
   // Then only the line with a lone white move is kept
   expect(found).toEqual([
-    { type: 'otherColour', side: 'black', path: ['d4', 'Nf6', 'c4'] },
+    buildExercise({
+      type: 'otherColour',
+      side: 'black',
+      path: ['d4', 'Nf6', 'c4'],
+    }),
   ]);
 });
 
@@ -101,7 +106,7 @@ it('keeps every branch below a lone reply', () => {
 
   // Then both branches quiz the lone first reply
   expect(found).toEqual([
-    { type: 'otherColour', side: 'white', path: ['e4', 'e5', 'Nf3', 'Nc6'] },
-    { type: 'otherColour', side: 'white', path: ['e4', 'e5', 'Nf3', 'd6'] },
+    buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3', 'Nc6'] }),
+    buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3', 'd6'] }),
   ]);
 });
