@@ -5,9 +5,12 @@ import { DailyTestCard } from './DailyTestCard';
 
 describe('DailyTestCard', () => {
   it('matches snapshot', () => {
-    const { container } = render(<DailyTestCard status="done" score={80} />, {
-      wrapper: MemoryRouter,
-    });
+    const { container } = render(
+      <DailyTestCard test={{ status: 'done', score: 80 }} />,
+      {
+        wrapper: MemoryRouter,
+      },
+    );
     expect(container).toMatchSnapshot();
   });
 });

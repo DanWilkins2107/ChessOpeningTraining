@@ -1,0 +1,24 @@
+.daily-test-card-progress {
+  appearance: none;
+  width: 60%;
+  height: 6px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-raised) 18%, transparent);
+}
+
+.daily-test-card-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.daily-test-card-progress::-webkit-progress-value {
+  background: var(--highlight);
+  border-radius: var(--radius-pill);
+}
+
+.daily-test-card-progress::-moz-progress-bar {
+  background: var(--highlight);
+  border-radius: var(--radius-pill);
+}
