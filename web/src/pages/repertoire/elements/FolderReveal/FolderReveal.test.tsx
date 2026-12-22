@@ -5,14 +5,18 @@ import { FolderReveal } from './FolderReveal';
 it('shows its content while open', () => {
   // Given an open reveal
   // When it renders
-  render(
+  const { container } = render(
     <FolderReveal open>
       <button type="button">Inside</button>
     </FolderReveal>,
   );
 
-  // Then the content can be reached
+  // Then the content can be reached, and the reveal is shown open
   expect(screen.getByRole('button', { name: 'Inside' })).toBeInTheDocument();
+  expect(container.firstChild).toHaveClass(
+    'folder-reveal',
+    'folder-reveal-open',
+  );
 });
 
 it('hides its content from focus and screen readers while closed', () => {
