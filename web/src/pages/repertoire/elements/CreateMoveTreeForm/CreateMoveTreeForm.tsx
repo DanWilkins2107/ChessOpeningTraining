@@ -7,6 +7,7 @@ import { NamingRow } from '../NamingRow/NamingRow';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import { SideSwitch } from '../SideSwitch/SideSwitch';
 import { useCreateMoveTree } from '../useCreateMoveTree/useCreateMoveTree';
+import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
@@ -45,7 +46,9 @@ export function CreateMoveTreeForm({
         onCancel={onCancel}
       />
       <SideSwitch side={side} onChange={setSide} />
-      <Button disabled={pending || name.trim() === ''}>Create</Button>
+      <div className="create-move-tree-submit">
+        <Button disabled={pending || name.trim() === ''}>Create</Button>
+      </div>
     </NamingRow>
   );
 }
