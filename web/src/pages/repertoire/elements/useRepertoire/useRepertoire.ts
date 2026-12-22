@@ -10,13 +10,15 @@ import { REPERTOIRE_QUERY_KEY } from './useRepertoire.constants';
 
 // get_repertoire returns jsonb, so the generated types only say `Json`, and
 // zod can't build a runtime schema from a TypeScript type. `satisfies` ties
-// each schema to its table's generated row instead, so a renamed or retyped
-// column fails typecheck.
+// each schema to its table's generated row instead, so a new, renamed or
+// retyped column fails typecheck until it's added here or omitted.
 const folderSchema = z.object({
   id: z.string(),
   name: z.string(),
   parent_id: z.string().nullable(),
-}) satisfies z.ZodType<Pick<Tables<'folders'>, 'id' | 'name' | 'parent_id'>>;
+}) satisfies z.ZodType<
+  Omit<Tables<'folders'>, 'created_at' | 'owner_id' | 'position'>
+>;
 
 const moveTreeSchema = z.object({
   id: z.string(),
@@ -24,7 +26,7 @@ const moveTreeSchema = z.object({
   side: z.enum(Side),
   folder_id: z.string().nullable(),
 }) satisfies z.ZodType<
-  Pick<Tables<'move_trees'>, 'id' | 'name' | 'side' | 'folder_id'>
+  Omit<Tables<'move_trees'>, 'created_at' | 'moves' | 'owner_id' | 'position'>
 >;
 
 const repertoireSchema = z.object({
