@@ -116,3 +116,82 @@
     animation: none;
   }
 }
+
+/* Prototype: compact phone tiles. The whole tile is the link. */
+@media (max-width: 760px) {
+  .home-card {
+    padding: 14px 14px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .home-card-heading {
+    margin-bottom: 2px;
+    font-size: var(--text-base);
+  }
+
+  .home-card-stat {
+    margin-top: 0;
+    font-size: var(--text-sm);
+  }
+
+  .home-card-stat ~ .home-card-stat {
+    display: none;
+  }
+
+  .home-card-piece {
+    top: -4px;
+    right: -6px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-card-action {
+    position: static !important;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+  }
+
+  .home-card-action:hover {
+    color: transparent;
+    transform: none;
+  }
+
+  .home-card-action::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .home-card-action::after {
+    content: '\2192';
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: var(--highlight);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .home-card:active {
+    transform: scale(0.98);
+  }
+
+  .daily-test-card-progress {
+    width: 100%;
+    height: 4px;
+    margin-top: 8px;
+  }
+}

@@ -26,8 +26,9 @@
     gap: var(--gap-md);
   }
 
+  /* Compact tiles stay two across on phones. */
   .repertoire-cards {
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-sm);
   }
 }
 
