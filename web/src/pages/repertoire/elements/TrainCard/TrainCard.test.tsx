@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { TrainCard } from './TrainCard';
 
 it.each([
-  [null, 0, 'Not trained yet'],
+  [null, 0, 'Get started by training your moves'],
   [0, 0, '0 moves trained today'],
   [0, 1, '1 move trained today'],
   [0, 7, '7 moves trained today'],
@@ -23,7 +23,7 @@ it.each([
 
     // Then it shows that one line of progress and no other
     expect(screen.getByText(text)).toBeInTheDocument();
-    expect(screen.getAllByText(/trained/i)).toHaveLength(1);
+    expect(screen.getAllByText(/trained|get started/i)).toHaveLength(1);
   },
 );
 

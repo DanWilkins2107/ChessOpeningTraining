@@ -9,7 +9,7 @@ type TrainCardProps = {
 
 // One line: today's move count if trained today, else when they last trained.
 function progressText(days: number | null, movesToday: number) {
-  if (days === null) return 'Not trained yet';
+  if (days === null) return 'Get started by training your moves';
   if (days === 0)
     return `${movesToday} ${movesToday === 1 ? 'move' : 'moves'} trained today`;
   if (days === 1) return 'Last trained yesterday';

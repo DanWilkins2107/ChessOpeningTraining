@@ -375,8 +375,10 @@ it('shows a train card for a user who has never trained', async () => {
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then the train card says they have not trained
-  expect(await screen.findByText('Not trained yet')).toBeInTheDocument();
+  // Then the train card invites them to start
+  expect(
+    await screen.findByText('Get started by training your moves'),
+  ).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Start training' })).toHaveAttribute(
     'href',
     '/train',
@@ -477,5 +479,7 @@ it('shows the train and daily test cards together, once both have loaded', async
   expect(
     await screen.findByRole('heading', { name: 'Daily test' }),
   ).toBeInTheDocument();
-  expect(screen.getByText('Not trained yet')).toBeInTheDocument();
+  expect(
+    screen.getByText('Get started by training your moves'),
+  ).toBeInTheDocument();
 });
