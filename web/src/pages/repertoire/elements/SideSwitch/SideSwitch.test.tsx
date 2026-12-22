@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
+import { Side } from '../../../../shared/Side/Side';
 import { SideSwitch } from './SideSwitch';
 
 it('shows the side it is given', () => {
   // Given a switch on black
-  render(<SideSwitch side="black" onChange={() => {}} />);
+  render(<SideSwitch side={Side.Black} onChange={() => {}} />);
 
   // When it renders
 
@@ -17,30 +18,30 @@ it('shows the side it is given', () => {
 it('switches white to black', () => {
   // Given a switch on white
   const onChange = vi.fn();
-  render(<SideSwitch side="white" onChange={onChange} />);
+  render(<SideSwitch side={Side.White} onChange={onChange} />);
 
   // When it is clicked
   fireEvent.click(screen.getByRole('button'));
 
   // Then it reports black
-  expect(onChange).toHaveBeenCalledExactlyOnceWith('black');
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(Side.Black);
 });
 
 it('switches black to white', () => {
   // Given a switch on black
   const onChange = vi.fn();
-  render(<SideSwitch side="black" onChange={onChange} />);
+  render(<SideSwitch side={Side.Black} onChange={onChange} />);
 
   // When it is clicked
   fireEvent.click(screen.getByRole('button'));
 
   // Then it reports white
-  expect(onChange).toHaveBeenCalledExactlyOnceWith('white');
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(Side.White);
 });
 
 it('names the switch in a tooltip', () => {
   // Given a switch on white
-  render(<SideSwitch side="white" onChange={() => {}} />);
+  render(<SideSwitch side={Side.White} onChange={() => {}} />);
 
   // When it renders
 
@@ -58,7 +59,7 @@ it('does not submit its form', () => {
   );
   render(
     <form onSubmit={onSubmit}>
-      <SideSwitch side="white" onChange={() => {}} />
+      <SideSwitch side={Side.White} onChange={() => {}} />
     </form>,
   );
 
@@ -67,4 +68,14 @@ it('does not submit its form', () => {
 
   // Then the form isn't submitted
   expect(onSubmit).not.toHaveBeenCalled();
+});
+
+it('shows the pawn of the side played', () => {
+  // Given a switch on black
+  render(<SideSwitch side={Side.Black} onChange={() => {}} />);
+
+  // When it renders
+
+  // Then the black pawn is shown
+  expect(screen.getByRole('img', { name: 'black pawn' })).toBeInTheDocument();
 });

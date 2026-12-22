@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../shared/Button/Button';
+import { Side } from '../../../../shared/Side/Side';
 import { NameInput } from '../NameInput/NameInput';
 import { NamingRow } from '../NamingRow/NamingRow';
-import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import { SideSwitch } from '../SideSwitch/SideSwitch';
 import { useCreateMoveTree } from '../useCreateMoveTree/useCreateMoveTree';
 import './CreateMoveTreeForm.css';
@@ -21,7 +21,7 @@ export function CreateMoveTreeForm({
   onCancel,
 }: CreateMoveTreeFormProps) {
   const [name, setName] = useState('');
-  const [side, setSide] = useState<RepertoireMoveTree['side']>('white');
+  const [side, setSide] = useState<Side>(Side.White);
   const { createMoveTree, pending, error } = useCreateMoveTree();
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -39,13 +39,13 @@ export function CreateMoveTreeForm({
 
   return (
     <NamingRow onSubmit={submit} error={error}>
+      <SideSwitch side={side} onChange={setSide} />
       <NameInput
         label="Move tree name"
         value={name}
         onChange={setName}
         onCancel={onCancel}
       />
-      <SideSwitch side={side} onChange={setSide} />
       <div className="create-move-tree-submit">
         <Button disabled={pending || name.trim() === ''}>Create</Button>
       </div>
