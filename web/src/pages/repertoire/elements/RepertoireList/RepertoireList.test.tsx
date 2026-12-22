@@ -1,34 +1,27 @@
-import type { User } from '@supabase/supabase-js';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { Side } from '../../../../shared/Side/Side';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
+import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
+import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
+import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 
-const london = { id: 'a4f1', name: 'London', parent_id: null };
-const moveTree = {
-  id: 'c3d4',
-  name: 'Scotch',
-  side: 'white',
-  folder_id: null,
-} as const;
+const london = buildRepertoireFolder({ name: 'London' });
+const moveTree = buildRepertoireMoveTree({ name: 'Scotch' });
 
 const renderWith = (repertoire: {
-  folders: { id: string; name: string; parent_id: null }[];
-  move_trees: {
-    id: string;
-    name: string;
-    side: 'white' | 'black';
-    folder_id: string | null;
-  }[];
+  folders: RepertoireFolder[];
+  move_trees: RepertoireMoveTree[];
 }) => {
   const client = createQueryClient();
-  // as-reason: the list reads only the user's id, and a full supabase User
-  // has a dozen required fields that would mean nothing here.
-  client.setQueryData(authUserQuery.queryKey, { id: 'user' } as User);
+  client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
   client.setQueryData([REPERTOIRE_QUERY_KEY, 'user'], repertoire);
   render(
     <QueryClientProvider client={client}>
@@ -76,10 +69,19 @@ it('lists a move tree when there are no folders', () => {
 it('lists only the move trees filed in a folder inside it', () => {
   // Given two folders, each with its own move tree, and a top-level move tree
   renderWith({
-    folders: [london, { id: 'b5e2', name: 'Slav', parent_id: null }],
+    folders: [london, buildRepertoireFolder({ id: 'b5e2', name: 'Slav' })],
     move_trees: [
-      { id: 'd1', name: 'Jobava', side: 'white', folder_id: 'a4f1' },
-      { id: 'd2', name: 'Exchange', side: 'black', folder_id: 'b5e2' },
+      buildRepertoireMoveTree({
+        id: 'd1',
+        name: 'Jobava',
+        folder_id: london.id,
+      }),
+      buildRepertoireMoveTree({
+        id: 'd2',
+        name: 'Exchange',
+        side: Side.Black,
+        folder_id: 'b5e2',
+      }),
       moveTree,
     ],
   });

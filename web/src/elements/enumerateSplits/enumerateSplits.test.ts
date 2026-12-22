@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { enumerateSplits } from './enumerateSplits';
 import { move } from '../../tests-shared/moveNode';
+import { buildExercise } from '../../tests-shared/buildExercise';
 
 it('has no splits for an empty tree', () => {
   // Given an empty tree
@@ -34,8 +35,8 @@ it('makes a split ending on each white move with 2+ replies, in tree order', () 
 
   // Then 1.e4 comes before 2.Nf3
   expect(found).toEqual([
-    { type: 'split', side: 'white', path: ['e4'] },
-    { type: 'split', side: 'white', path: ['e4', 'e5', 'Nf3'] },
+    buildExercise({ type: 'split', path: ['e4'] }),
+    buildExercise({ type: 'split', path: ['e4', 'e5', 'Nf3'] }),
   ]);
 });
 
@@ -60,7 +61,7 @@ it('makes splits on black moves in a black tree', () => {
 
   // Then 1...Nf6 is the only split
   expect(found).toEqual([
-    { type: 'split', side: 'black', path: ['d4', 'Nf6'] },
+    buildExercise({ type: 'split', side: 'black', path: ['d4', 'Nf6'] }),
   ]);
 });
 
@@ -76,7 +77,7 @@ it('makes splits on sibling white moves', () => {
 
   // Then each first move is a split
   expect(found).toEqual([
-    { type: 'split', side: 'white', path: ['e4'] },
-    { type: 'split', side: 'white', path: ['d4'] },
+    buildExercise({ type: 'split', path: ['e4'] }),
+    buildExercise({ type: 'split', path: ['d4'] }),
   ]);
 });
