@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
-import { TRAINING_PROGRESS_QUERY_KEY } from '../useTrainingProgress/useTrainingProgress.constants';
+import { TRAINING_PROGRESS_QUERY_KEY } from '../trainingProgressQuery/trainingProgressQuery.constants';
 import { RepertoireTrainCard } from './RepertoireTrainCard';
 
 afterEach(() => {
