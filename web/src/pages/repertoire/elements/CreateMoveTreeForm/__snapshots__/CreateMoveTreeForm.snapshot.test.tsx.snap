@@ -28,7 +28,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="side-switch-icon"
+            class="switch-side-icon"
             viewBox="0 0 24 24"
           >
             <path
