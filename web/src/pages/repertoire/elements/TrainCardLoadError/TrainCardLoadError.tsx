@@ -1,5 +1,11 @@
-import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
+import { HomeCardError } from '../HomeCardError/HomeCardError';
 
 export function TrainCardLoadError() {
-  return <ErrorMessage>Couldn't load your training progress</ErrorMessage>;
+  return (
+    <HomeCardError
+      tone="accent"
+      heading="Train"
+      message="Couldn't load your training progress"
+    />
+  );
 }

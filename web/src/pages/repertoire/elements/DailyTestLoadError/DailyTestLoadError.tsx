@@ -1,5 +1,11 @@
-import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
+import { HomeCardError } from '../HomeCardError/HomeCardError';
 
 export function DailyTestLoadError() {
-  return <ErrorMessage>Couldn't load today's test</ErrorMessage>;
+  return (
+    <HomeCardError
+      tone="ink"
+      heading="Daily test"
+      message="Couldn't load today's test"
+    />
+  );
 }
