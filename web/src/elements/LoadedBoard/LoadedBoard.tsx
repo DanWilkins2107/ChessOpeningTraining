@@ -1,5 +1,5 @@
 import './LoadedBoard.css';
-import type { Move, PartialMove } from 'chess.ts';
+import type { PartialMove } from 'chess.ts';
 import { use } from 'react';
 import { BoardPieces } from '../BoardPieces/BoardPieces';
 import { BoardSquares } from '../BoardSquares/BoardSquares';
@@ -8,22 +8,18 @@ import { FILES } from '../files/files.constants';
 import { useMoveSelection } from '../useMoveSelection/useMoveSelection';
 import { usePieceDrag } from '../usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from '../useTrackedPieces/useTrackedPieces';
+import { Side } from '../../shared/Side/Side';
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
 
-const hintsFor = (selection?: { square: string; moves: Move[] }) => ({
-  selected: selection?.square,
-  targets: selection?.moves.map((move) => move.to),
-});
-
-const axesFor = (orientation: 'white' | 'black') =>
-  orientation === 'white'
+const axesFor = (orientation: Side) =>
+  orientation === Side.White
     ? { files: FILES, ranks: RANKS }
     : { files: [...FILES].reverse(), ranks: [...RANKS].reverse() };
 
 type LoadedBoardProps = {
   position: Promise<string>;
-  orientation: 'white' | 'black';
+  orientation: Side;
   animatePieces: boolean;
   showMoveHints: boolean;
   onMove?: (move: PartialMove) => void;
@@ -41,7 +37,6 @@ export function LoadedBoard({
   const { selected, choose, pickUp, promoting, promote, cancelPromotion } =
     useMoveSelection(fen, onMove);
   const pieces = useTrackedPieces(promoting?.shown ?? fen);
-  // A drop is a click on the square it lands on.
   const { dragged, pointerProps } = usePieceDrag({
     files,
     ranks,
@@ -51,17 +46,18 @@ export function LoadedBoard({
 
   return (
     <div
-      className="board"
-      {...(onMove && {
-        className: 'board board-interactive',
-        ...pointerProps,
-      })}
+      className={onMove ? 'board board-interactive' : 'board'}
+      onPointerDown={onMove && pointerProps.onPointerDown}
+      onPointerMove={onMove && pointerProps.onPointerMove}
+      onPointerUp={onMove && pointerProps.onPointerUp}
+      onPointerCancel={onMove && pointerProps.onPointerCancel}
     >
       <BoardSquares
         files={files}
         ranks={ranks}
         pieces={pieces}
-        {...hintsFor(selected)}
+        selected={selected?.square}
+        targets={selected?.moves.map((move) => move.to)}
         showHints={showMoveHints}
         onSquareClick={onMove && choose}
       />

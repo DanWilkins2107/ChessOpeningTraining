@@ -4,11 +4,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2.116.0';
 import postgres from 'https://deno.land/x/postgresjs@v3.4.7/mod.js';
 import { env } from './env.ts';
 import { signedInUserId } from './signedInUserId.ts';
-import { RejectedTraining, trainMoves } from './trainMoves.ts';
-import {
-  trainingRequestSchema,
-  type TrainingRequest,
-} from './trainingRequest.ts';
+import { trainMove } from './trainMove.ts';
+import { trainingEventSchema } from './trainingEvent.ts';
 
 const admin = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -22,28 +19,20 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST',
 };
 
-const respond = (body: object, status = 200) =>
+const respond = (body: object, status: number) =>
   Response.json(body, { status, headers: corsHeaders });
-
-async function trainingResponse(userId: string, training: TrainingRequest) {
-  try {
-    return respond({ skippedTreeIds: await trainMoves(sql, userId, training) });
-  } catch (error) {
-    if (!(error instanceof RejectedTraining)) throw error;
-    return respond({ error: error.message }, error.status);
-  }
-}
 
 async function handleTraining(request: Request) {
   const userId = await signedInUserId(admin, request);
   if (!userId) return respond({ error: 'Not signed in' }, 401);
 
-  const training = trainingRequestSchema.safeParse(
+  const event = trainingEventSchema.safeParse(
     await request.json().catch(() => null),
   );
-  if (!training.success) return respond({ error: training.error.message }, 400);
+  if (!event.success) return respond({ error: event.error.message }, 400);
 
-  return trainingResponse(userId, training.data);
+  await trainMove(sql, userId, event.data);
+  return new Response(null, { status: 204, headers: corsHeaders });
 }
 
 Deno.serve((request) => {

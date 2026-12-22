@@ -6,7 +6,6 @@ export type ComponentSources = Record<string, string>;
 
 const MODULE = /\.tsx?$/;
 const TEST = /\.test\.tsx?$/;
-// Test stubs legitimately declare throwaway components next to each other.
 const TEST_HELPER_FOLDER = 'tests-shared';
 
 const DECLARATION =

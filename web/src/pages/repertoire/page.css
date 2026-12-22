@@ -1,15 +1,38 @@
-/* RepertoireList.css places its New folder button in row 1, column 2. */
-.repertoire {
+.repertoire-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+/* Heads the page for screen readers, ahead of the cards' own headings. */
+.repertoire-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The home cards sit two across above the repertoire, stacked on phones. */
+.repertoire-cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap-md);
 }
 
-:where(.repertoire > *) {
-  grid-column: 1 / -1;
+@media (max-width: 760px) {
+  .repertoire-page {
+    gap: var(--gap-md);
+  }
+
+  .repertoire-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.repertoire-title {
-  grid-column: 1;
+.repertoire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
 }

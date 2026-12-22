@@ -80,12 +80,9 @@ begin
       ? ((@.san.type() == "string" && @.children.type() == "array") is unknown
         || !(@.san.type() == "string" && @.children.type() == "array"))')
     or jsonb_path_exists(new.moves, 'strict $.** ? (@.type() == "object").keyvalue()
-      ? (@.key != "san" && @.key != "children" && @.key != "confidence")')
-    or jsonb_path_exists(new.moves, 'strict $.** ? (@.type() == "object" && exists(@.confidence)).confidence
-      ? ((@.type() == "number" && @.floor() == @ && @ >= 0 && @ <= 5) is unknown
-        || !(@.type() == "number" && @.floor() == @ && @ >= 0 && @ <= 5))')
+      ? (@.key != "san" && @.key != "children")')
   then
-    raise exception 'Every move must be a string san, a children array and an optional whole-number confidence from 0 to 5'
+    raise exception 'Every move must be a string san and a children array'
       using errcode = 'check_violation';
   end if;
 

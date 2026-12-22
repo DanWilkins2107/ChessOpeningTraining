@@ -1,11 +1,11 @@
 // fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import type { Side } from '../../shared/Side/Side';
 
 type Score = { confidence: number; max: number };
 
-// Weighted by move count across the trees; pass one tree for its own percent.
 export function confidencePercent(
   trees: Pick<ChosenMoveTree, 'side' | 'moves'>[],
 ): number {
@@ -16,11 +16,7 @@ export function confidencePercent(
   return Math.floor((100 * total.confidence) / total.max);
 }
 
-const scores = (
-  moves: MoveNode[],
-  side: ChosenMoveTree['side'],
-  ply: number,
-): Score[] =>
+const scores = (moves: MoveNode[], side: Side, ply: number): Score[] =>
   moves.flatMap((move) => [
     { confidence: move.confidence ?? 0, max: maxConfidence(ply, side) },
     ...scores(move.children, side, ply + 1),

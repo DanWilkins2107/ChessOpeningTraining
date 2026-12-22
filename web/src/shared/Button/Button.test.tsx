@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { Button } from './Button';
 
 it('styles a plain button by default', () => {
-  // Given a button with no danger flag
+  // Given a button with no variant
   render(<Button disabled={false}>Save</Button>);
 
   // When it renders
@@ -17,7 +17,7 @@ it('styles a plain button by default', () => {
 it('styles a danger button in red', () => {
   // Given a danger button
   render(
-    <Button disabled={false} danger>
+    <Button disabled={false} variant="danger">
       Delete
     </Button>,
   );
@@ -27,6 +27,23 @@ it('styles a danger button in red', () => {
   // Then it has the base and danger styles
   expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
     'button button-danger',
+    { exact: true },
+  );
+});
+
+it('styles a secondary button as an outline', () => {
+  // Given a secondary button
+  render(
+    <Button disabled={false} variant="secondary">
+      Create folder
+    </Button>,
+  );
+
+  // When it renders
+
+  // Then it has the base and secondary styles
+  expect(screen.getByRole('button', { name: 'Create folder' })).toHaveClass(
+    'button button-secondary',
     { exact: true },
   );
 });

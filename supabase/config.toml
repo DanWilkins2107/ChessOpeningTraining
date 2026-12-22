@@ -33,25 +33,29 @@ enable_confirmations = true
 double_confirm_changes = true
 secure_password_change = true
 
-[auth.email.template.confirmation]
-subject = "Confirm your Chess Opening Training email"
-content_path = "./supabase/templates/built/confirmation.html"
-
-[auth.email.template.recovery]
-subject = "Reset your Chess Opening Training password"
-content_path = "./supabase/templates/built/recovery.html"
-
-[auth.email.template.email_change]
-subject = "Confirm your new Chess Opening Training email"
-content_path = "./supabase/templates/built/email_change.html"
-
-[auth.email.template.reauthentication]
-subject = "Your Chess Opening Training verification code"
-content_path = "./supabase/templates/built/reauthentication.html"
-
-[auth.email.template.magic_link]
-subject = "Sign in to Chess Opening Training"
-content_path = "./supabase/templates/built/magic_link.html"
+# Custom email templates are off: free-tier projects on Supabase's built-in
+# email refuse them, which fails the whole `supabase config push`. Uncomment
+# these once the project is on Pro or has custom SMTP. Until then local and
+# hosted auth send Supabase's default emails.
+# [auth.email.template.confirmation]
+# subject = "Confirm your Chess Opening Training email"
+# content_path = "./supabase/templates/built/confirmation.html"
+#
+# [auth.email.template.recovery]
+# subject = "Reset your Chess Opening Training password"
+# content_path = "./supabase/templates/built/recovery.html"
+#
+# [auth.email.template.email_change]
+# subject = "Confirm your new Chess Opening Training email"
+# content_path = "./supabase/templates/built/email_change.html"
+#
+# [auth.email.template.reauthentication]
+# subject = "Your Chess Opening Training verification code"
+# content_path = "./supabase/templates/built/reauthentication.html"
+#
+# [auth.email.template.magic_link]
+# subject = "Sign in to Chess Opening Training"
+# content_path = "./supabase/templates/built/magic_link.html"
 
 # Sign-up only hides that an email is already registered when neither email nor
 # SMS autoconfirms, so SMS confirmations are on even though SMS sign-up is not.
@@ -59,10 +63,13 @@ content_path = "./supabase/templates/built/magic_link.html"
 enable_confirmations = true
 
 # Overrides for the hosted dev project, applied by `supabase config push`.
-# site_url stays on localhost: dev has no hosted frontend, so it is used from
-# a local one and email links must land there.
+# Email links land on the hosted dev site; the app redirects to paths under it.
 [remotes.dev]
 project_id = "cffjsoojxjloybaahain"
+
+[remotes.dev.auth]
+site_url = "https://chess-opening-training.danwilkins2003.workers.dev"
+additional_redirect_urls = ["https://chess-opening-training.danwilkins2003.workers.dev/**"]
 
 # Production sets these with `supabase secrets set`.
 [edge_runtime.secrets]

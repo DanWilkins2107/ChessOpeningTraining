@@ -11,11 +11,19 @@ const cornerSquares = async () => {
   return [firstCell(rows[0]!), firstCell(rows.at(-1)!)];
 };
 
-it('heads the panel with the move tree name', async () => {
+it('titles the board with the move tree name', async () => {
   renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Main line' }),
+  ).toBeInTheDocument();
+});
+
+it('shows the Moves, Engine and Book tabs under the name', async () => {
+  renderMoveTreeDetails({ name: 'Main line', side: 'white' });
+
+  expect(
+    await screen.findByRole('tablist', { name: 'Move tree panel' }),
   ).toBeInTheDocument();
 });
 
@@ -31,10 +39,8 @@ it.each([
   },
 );
 
-it('takes no moves on the board', async () => {
+it('takes moves on the board', async () => {
   renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
-  expect((await board()).closest('.board')).not.toHaveClass(
-    'board-interactive',
-  );
+  expect((await board()).closest('.board')).toHaveClass('board-interactive');
 });

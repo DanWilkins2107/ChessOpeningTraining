@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- de5945db 2026-12-14 landed ahead of the move tree panel tabs (5a79385a), its first consumer.
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import './Tabs.css';
@@ -62,7 +61,6 @@ export function Tabs({ label, tabs }: TabsProps) {
   );
 }
 
-// Arrow keys wrap round; Home and End jump to the ends.
 function keyTarget(key: string, selected: number, count: number) {
   switch (key) {
     case 'ArrowLeft':

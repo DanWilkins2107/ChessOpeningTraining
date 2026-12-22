@@ -1,5 +1,6 @@
 import type { ChosenMoveTree } from '../elements/ChosenMoveTree/ChosenMoveTree';
-import type { MoveNode } from '../elements/MoveNode/MoveNode';
+import type { MoveNode } from '../shared/MoveNode/MoveNode';
+import { Side } from '../shared/Side/Side';
 
 export const move = (san: string, ...children: MoveNode[]): MoveNode => ({
   san,
@@ -15,7 +16,7 @@ export const rated = (
 export const chosenTree = (
   id: string,
   moves: MoveNode[],
-  side: ChosenMoveTree['side'] = 'white',
+  side: Side = Side.White,
 ): ChosenMoveTree => ({ id, side, moves });
 
 export const leaves = (count: number) =>

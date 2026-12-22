@@ -1,17 +1,13 @@
 // fallow-ignore-file unused-file -- c9d6c32f 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Exercise } from '../Exercise/Exercise';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { Side } from '../../shared/Side/Side';
 
-// You play the opponent of the tree's side, so the opponent's moves are yours:
-// odd path indexes in a white tree, even ones in a black tree. Only a move that
-// is its position's sole child can be quizzed, since with siblings any of them
-// would be right. A path with no quizzable move is not worth testing.
 export const enumerateOtherColour = (
-  side: ChosenMoveTree['side'],
+  side: Side,
   tree: MoveNode[],
 ): Exercise[] => {
-  const opponentParity = side === 'white' ? 1 : 0;
+  const opponentParity = side === Side.White ? 1 : 0;
   const found: Exercise[] = [];
   const path: string[] = [];
 

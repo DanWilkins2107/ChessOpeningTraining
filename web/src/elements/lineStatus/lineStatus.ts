@@ -1,33 +1,20 @@
 // fallow-ignore-file unused-file -- d2b97713 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { ExerciseStatus } from '../ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../maxConfidence/maxConfidence';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { ownConfidences } from '../ownConfidences/ownConfidences';
+import { Side } from '../../shared/Side/Side';
 
-// Derived fresh from the confidences, so a wrong answer can drop a finished
-// line back to active. Moves missing from the tree count as 0.
 export const lineStatus = (
-  side: ChosenMoveTree['side'],
+  side: Side,
   tree: MoveNode[],
   path: string[],
 ): ExerciseStatus => {
-  // White plays the even path indexes, black the odd ones.
-  const firstOwnIndex = side === 'white' ? 0 : 1;
-  const own = confidences(tree, path).filter(
-    (_, index) => index % 2 === firstOwnIndex,
-  );
+  const own = ownConfidences(side, tree, path);
   if ((own.at(-1) ?? 0) === 0) return 'unseen';
-  const ownMax = maxConfidence(firstOwnIndex + 1, side);
+  // White's moves are the odd plies, black's the even ones.
+  const ownMax = maxConfidence(side === Side.White ? 1 : 2, side);
   return own.every((confidence) => confidence === ownMax)
     ? 'finished'
     : 'active';
-};
-
-const confidences = (tree: MoveNode[], path: string[]): number[] => {
-  let nodes: MoveNode[] | undefined = tree;
-  return path.map((san) => {
-    const node = nodes?.find((candidate) => candidate.san === san);
-    nodes = node?.children;
-    return node?.confidence ?? 0;
-  });
 };

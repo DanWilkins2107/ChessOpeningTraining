@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RepertoireHeader > matches snapshot 1`] = `
+<div>
+  <header
+    class="repertoire-header"
+  >
+    <h2
+      class="repertoire-header-title"
+    >
+      Repertoire
+    </h2>
+    <button
+      type="button"
+    >
+      Action
+    </button>
+  </header>
+</div>
+`;

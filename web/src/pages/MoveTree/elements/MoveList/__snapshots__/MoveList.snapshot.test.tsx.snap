@@ -1,0 +1,231 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveList > matches snapshot 1`] = `
+<div>
+  <div
+    class="move-list"
+  >
+    <div
+      class="move-list-row"
+    >
+      <span
+        class="move-list-number"
+      >
+        1
+        .
+      </span>
+      <button
+        aria-label="1. e4"
+        class="move-list-move"
+        type="button"
+      >
+        e4
+      </button>
+      <button
+        aria-current="true"
+        aria-label="1... e5"
+        class="move-list-move"
+        type="button"
+      >
+        e5
+      </button>
+    </div>
+    <div
+      class="move-list-variation"
+    >
+      <div
+        class="move-list-row"
+      >
+        <span
+          class="move-list-number"
+        >
+          1
+          .
+        </span>
+        <span
+          class="move-list-gap"
+        >
+          …
+        </span>
+        <button
+          aria-label="1... c5"
+          class="move-list-move"
+          type="button"
+        >
+          c5
+        </button>
+      </div>
+      <div
+        class="move-list-row"
+      >
+        <span
+          class="move-list-number"
+        >
+          2
+          .
+        </span>
+        <button
+          aria-label="2. Nf3"
+          class="move-list-move"
+          type="button"
+        >
+          Nf3
+        </button>
+      </div>
+      <div
+        class="move-list-variation"
+      >
+        <div
+          class="move-list-row"
+        >
+          <span
+            class="move-list-number"
+          >
+            2
+            .
+          </span>
+          <button
+            aria-label="2. c3"
+            class="move-list-move"
+            type="button"
+          >
+            c3
+          </button>
+          <button
+            aria-label="2... d5"
+            class="move-list-move"
+            type="button"
+          >
+            d5
+          </button>
+        </div>
+        <div
+          class="move-list-variation"
+        >
+          <div
+            class="move-list-row"
+          >
+            <span
+              class="move-list-number"
+            >
+              2
+              .
+            </span>
+            <span
+              class="move-list-gap"
+            >
+              …
+            </span>
+            <button
+              aria-label="2... Nf6"
+              class="move-list-move"
+              type="button"
+            >
+              Nf6
+            </button>
+          </div>
+          <div
+            class="move-list-row"
+          >
+            <span
+              class="move-list-number"
+            >
+              3
+              .
+            </span>
+            <button
+              aria-label="3. e5"
+              class="move-list-move"
+              type="button"
+            >
+              e5
+            </button>
+          </div>
+          <div
+            class="move-list-variation move-list-inline"
+          >
+            <span
+              class="move-list-number"
+            >
+              3.
+            </span>
+            <span>
+              <button
+                aria-label="3. Nc3"
+                class="move-list-move"
+                type="button"
+              >
+                Nc3
+              </button>
+            </span>
+            <span>
+              <button
+                aria-label="3... d5"
+                class="move-list-move"
+                type="button"
+              >
+                d5
+              </button>
+            </span>
+            <span
+              class="move-list-paren move-list-paren-open"
+            >
+              (
+            </span>
+            <span
+              class="move-list-number"
+            >
+              3...
+            </span>
+            <span>
+              <button
+                aria-label="3... e6"
+                class="move-list-move"
+                type="button"
+              >
+                e6
+              </button>
+            </span>
+            <span
+              class="move-list-number"
+            >
+              4.
+            </span>
+            <span>
+              <button
+                aria-label="4. Nf3"
+                class="move-list-move"
+                type="button"
+              >
+                Nf3
+              </button>
+            </span>
+            <span
+              class="move-list-paren move-list-paren-close"
+            >
+              )
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="move-list-row"
+    >
+      <span
+        class="move-list-number"
+      >
+        2
+        .
+      </span>
+      <button
+        aria-label="2. Nf3"
+        class="move-list-move"
+        type="button"
+      >
+        Nf3
+      </button>
+    </div>
+  </div>
+</div>
+`;

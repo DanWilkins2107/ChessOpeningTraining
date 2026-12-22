@@ -2,8 +2,8 @@
   appearance: none;
   position: relative;
   flex-shrink: 0;
-  width: 2.75rem;
-  height: 1.5rem;
+  width: var(--size-xl);
+  height: var(--size-sm);
   margin: 0;
   border-radius: var(--radius-pill);
   background: var(--border);
@@ -14,10 +14,10 @@
 .setting-switch::before {
   content: '';
   position: absolute;
-  top: 0.1875rem;
-  left: 0.1875rem;
-  width: 1.125rem;
-  height: 1.125rem;
+  top: calc((var(--size-sm) - var(--size-xs)) / 2);
+  left: calc((var(--size-sm) - var(--size-xs)) / 2);
+  width: var(--size-xs);
+  height: var(--size-xs);
   border-radius: var(--radius-pill);
   background: var(--surface-raised);
   box-shadow: var(--shadow);
@@ -29,7 +29,7 @@
 }
 
 .setting-switch:checked::before {
-  transform: translateX(1.25rem);
+  transform: translateX(calc(var(--size-xl) - var(--size-sm)));
 }
 
 @media (prefers-reduced-motion: reduce) {

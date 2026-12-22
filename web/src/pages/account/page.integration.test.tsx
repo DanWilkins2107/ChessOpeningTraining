@@ -19,8 +19,6 @@ async function accountPage() {
 const pressSignOut = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
 
-// Sign out reports twice: in progress, then success once the server has
-// answered. Waiting for the wording pins the test to the settled one.
 const signOutSettles = () =>
   vi.waitFor(() =>
     expect(screen.getByRole('status')).toHaveTextContent('Sign out successful'),
@@ -133,6 +131,17 @@ it('leaves no way back to the sign-out notice once they sign back in', async () 
 
   // Then the stale notice is not in their history
   expect(pathOf(memoryRouter)).toBe('/repertoire');
+});
+
+it('shows their email on the change email link', async () => {
+  // Given a signed-in user
+  // When they open their account page
+  await accountPage();
+
+  // Then the change email link reads out their address
+  expect(
+    screen.getByRole('link', { name: 'Change email' }),
+  ).toHaveAccessibleDescription(credentials.email);
 });
 
 it('takes them to change their email', async () => {

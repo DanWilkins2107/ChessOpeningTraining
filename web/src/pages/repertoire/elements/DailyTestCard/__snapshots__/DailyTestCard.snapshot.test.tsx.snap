@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DailyTestCard > matches snapshot 1`] = `
+<div>
+  <section
+    aria-labelledby="_r_0_"
+    class="home-card home-card-ink"
+  >
+    <img
+      alt=""
+      class="home-card-piece"
+      src="/src/shared/pieces/bR.svg"
+    />
+    <h2
+      class="home-card-heading"
+      id="_r_0_"
+    >
+      Daily test
+    </h2>
+    <p
+      class="home-card-stat"
+    >
+      Done · 80%
+    </p>
+    <a
+      class="home-card-action"
+      data-discover="true"
+      href="/daily-test"
+    >
+      View result
+    </a>
+  </section>
+</div>
+`;

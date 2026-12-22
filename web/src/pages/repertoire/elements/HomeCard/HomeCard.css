@@ -1,0 +1,118 @@
+.home-card {
+  --home-card-sway-duration: 7s;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  padding: 24px;
+  color: var(--surface-raised);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.home-card-accent {
+  background: var(--accent);
+}
+
+.home-card-ink {
+  background: var(--ink);
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised);
+}
+
+.home-card > :not(.home-card-piece) {
+  position: relative;
+}
+
+.home-card-piece {
+  position: absolute;
+  top: -10px;
+  right: 4px;
+  width: 150px;
+  height: 150px;
+  filter: brightness(0) invert(1);
+  opacity: 0.15;
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: home-card-sway var(--home-card-sway-duration) ease-in-out infinite;
+}
+
+/* Half a cycle behind the accent card beside it, so the two don't sway in step. */
+.home-card-ink .home-card-piece {
+  animation-delay: calc(var(--home-card-sway-duration) / -2);
+}
+
+.home-card:hover .home-card-piece {
+  opacity: 0.24;
+  transform: rotate(-8deg) scale(1.04);
+}
+
+@keyframes home-card-sway {
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+.home-card-heading {
+  margin-bottom: 6px;
+  font-size: var(--text-xl);
+  line-height: 1.1;
+}
+
+.home-card-stat {
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.home-card-action {
+  align-self: flex-start;
+  margin-top: 20px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--highlight);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.home-card-action:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .home-card {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .home-card-heading {
+    font-size: var(--text-lg);
+  }
+
+  .home-card-piece {
+    top: -8px;
+    right: 0;
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .home-card-piece,
+  .home-card-action {
+    transition: none;
+    animation: none;
+  }
+}

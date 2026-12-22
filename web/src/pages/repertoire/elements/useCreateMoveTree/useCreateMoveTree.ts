@@ -3,11 +3,12 @@ import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '../../../../supabase';
 import { createMoveTreeErrorMessage } from '../createMoveTreeErrorMessage/createMoveTreeErrorMessage';
+import type { Side } from '../../../../shared/Side/Side';
 
 type NewMoveTree = {
   folderId: string | null;
   name: string;
-  side: 'white' | 'black';
+  side: Side;
 };
 
 async function insertMoveTree({ folderId, name, side }: NewMoveTree) {

@@ -68,7 +68,6 @@ export function excludeProblems(
   return problems;
 }
 
-// A unit is a module folder with everything in it, or a lone file outside one.
 function misplacements(sources: ModuleSources): Record<string, string> {
   const consumers = consumersByUnit(sources);
   const placeable = new Set(
@@ -142,8 +141,6 @@ const isPlaceable = (modulePath: string) =>
 const isTestHelper = (modulePath: string) =>
   declaredFolder(modulePath)?.split('/').at(-1) === TEST_HELPER_FOLDER;
 
-// App code places what it imports into elements or shared; tests and their
-// helpers place what they import into tests-shared.
 const isTestCode = (consumer: string) =>
   TEST.test(consumer) || isTestHelper(consumer);
 

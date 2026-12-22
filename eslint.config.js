@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '.stryker-tmp'] },
+  { ignores: ['**/dist', '.stryker-tmp', 'supabase/database.types.ts'] },
   {
     files: ['**/*.{js,ts,tsx}'],
     extends: [
@@ -27,6 +27,11 @@ export default tseslint.config(
           selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
           message:
             'dangerouslySetInnerHTML is an XSS path to the localStorage session.',
+        },
+        {
+          selector: 'JSXSpreadAttribute',
+          message:
+            'Pass props by name, not {...spread}, so each one a component gets is visible.',
         },
       ],
       'no-restricted-imports': [

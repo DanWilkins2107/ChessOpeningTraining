@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AccountLinkRow > matches snapshot 1`] = `
+<div>
+  <a
+    aria-describedby="_r_0_"
+    aria-label="Change email"
+    class="account-row"
+    data-discover="true"
+    href="/account/email"
+  >
+    <span>
+      Email
+    </span>
+    <span
+      class="account-link-row-value"
+      id="_r_0_"
+    >
+      someone@example.com
+    </span>
+    <span
+      aria-hidden="true"
+      class="account-link-row-chevron"
+    >
+      ›
+    </span>
+  </a>
+</div>
+`;

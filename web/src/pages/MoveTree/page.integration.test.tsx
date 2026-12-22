@@ -37,6 +37,9 @@ const moveTreeLayout = () =>
 const placeholderBoard = () =>
   screen.queryByRole('status', { name: 'Loading board' });
 
+const panelTabs = () =>
+  screen.queryByRole('tablist', { name: 'Move tree panel' });
+
 async function expectAlertBesideBoard(message: string) {
   await vi.waitFor(() =>
     expect(screen.getByRole('alert')).toHaveTextContent(message),
@@ -93,7 +96,7 @@ function failRequests(isFailing: (input: RequestInfo | URL) => boolean) {
   );
 }
 
-it('shows the layout with a placeholder board while the move tree loads', async () => {
+it('shows the layout with a placeholder board and the panel tabs while the move tree loads', async () => {
   // Given a signed-in owner, and move tree requests left unanswered
   await moveTreeOwner.signIn();
   stallMoveTreeRequests();
@@ -101,12 +104,14 @@ it('shows the layout with a placeholder board while the move tree loads', async 
   // When their move tree page renders
   await renderPageAt(`/tree/${mainLineId}`);
 
-  // Then it shows the layout straight away, with a placeholder board
+  // Then it shows the layout straight away, with a placeholder board and the
+  // panel tabs
   expect(moveTreeLayout()).toBeInTheDocument();
   expect(placeholderBoard()).toBeInTheDocument();
+  expect(panelTabs()).toBeInTheDocument();
 });
 
-it('shows the move tree name and its start position, from its side, once it loads', async () => {
+it('shows the move tree name, its start position from its side, and the panel tabs once it loads', async () => {
   await moveTreeOwner.signIn();
 
   await renderPageAt(`/tree/${mainLineId}`);
@@ -120,6 +125,7 @@ it('shows the move tree name and its start position, from its side, once it load
   ).toBe('h1, white rook');
   expect(moveTreeLayout()).toBeInTheDocument();
   expect(placeholderBoard()).not.toBeInTheDocument();
+  expect(panelTabs()).toBeInTheDocument();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 

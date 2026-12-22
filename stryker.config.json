@@ -14,6 +14,7 @@
     "!web/src/**/*.constants.ts"
   ],
   "coverageAnalysis": "perTest",
+  "dryRunTimeoutMinutes": 20,
   "thresholds": {
     "break": 100
   }
