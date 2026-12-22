@@ -8,7 +8,7 @@ import { FILES } from '../files/files.constants';
 import { useMoveSelection } from '../useMoveSelection/useMoveSelection';
 import { usePieceDrag } from '../usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from '../useTrackedPieces/useTrackedPieces';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
 

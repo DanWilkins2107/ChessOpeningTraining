@@ -1,7 +1,7 @@
 // fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
 import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 export const combineMoveTrees = (
   trees: ChosenMoveTree[],
@@ -23,7 +23,6 @@ function combineMoves(movesList: MoveNode[][]): MoveNode[] {
     );
     return {
       san,
-      confidence: Math.min(...holding.map((move) => move.confidence ?? 0)),
       children: combineMoves(holding.map((move) => move.children)),
     };
   });

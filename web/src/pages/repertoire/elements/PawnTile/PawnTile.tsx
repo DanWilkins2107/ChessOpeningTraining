@@ -1,5 +1,5 @@
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
-import { Side } from '../../../../elements/Side/Side';
+import { Side } from '../../../../shared/Side/Side';
 import './PawnTile.css';
 
 export function PawnTile({

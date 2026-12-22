@@ -2,7 +2,7 @@
 import type { Exercise } from '../Exercise/Exercise';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { Side } from '../Side/Side';
+import { Side } from '../../shared/Side/Side';
 
 export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] => {
   const firstOwnIndex = side === Side.White ? 0 : 1;
