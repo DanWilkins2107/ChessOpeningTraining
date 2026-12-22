@@ -1,0 +1,72 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CreateMoveTreeForm > matches snapshot 1`] = `
+<div>
+  <form
+    class="naming-row"
+  >
+    <div
+      class="naming-row-fields"
+    >
+      <div
+        class="side-switch"
+      >
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="white pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/wP.svg"
+          />
+        </span>
+        <button
+          aria-label="Playing White, switch to Black"
+          class="side-switch-button"
+          title="Playing White, switch to Black"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="switch-side-icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+            />
+            <path
+              d="M21 3v5h-5"
+            />
+            <path
+              d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+            />
+            <path
+              d="M8 16H3v5"
+            />
+          </svg>
+        </button>
+      </div>
+      <input
+        aria-label="Move tree name"
+        autocomplete="off"
+        class="name-input"
+        maxlength="100"
+        required=""
+        type="text"
+        value=""
+      />
+      <div
+        class="create-move-tree-submit"
+      >
+        <button
+          class="button"
+          disabled=""
+          type="submit"
+        >
+          Create
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+`;
