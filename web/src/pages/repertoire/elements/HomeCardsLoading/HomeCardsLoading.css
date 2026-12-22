@@ -1,6 +1,7 @@
-/* Holds each home card's place, so the repertoire below does not jump when they load. */
+/* Holds each home card's place at its loaded height (one stat line), so the
+   repertoire below does not jump when they load. */
 .home-cards-loading {
-  min-height: 160px;
+  min-height: 179px;
   border-radius: var(--radius-md);
   background: var(--border);
   animation: home-cards-loading-pulse 1.2s ease-in-out infinite alternate;
@@ -14,7 +15,7 @@
 
 @media (max-width: 760px) {
   .home-cards-loading {
-    min-height: 140px;
+    min-height: 160px;
   }
 }
 
