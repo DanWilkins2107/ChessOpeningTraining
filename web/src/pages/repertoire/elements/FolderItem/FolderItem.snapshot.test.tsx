@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
+import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
 import { FolderItem } from './FolderItem';
 
 describe('FolderItem', () => {
@@ -8,7 +10,7 @@ describe('FolderItem', () => {
     const { container } = render(
       <ul>
         <FolderItem
-          folder={{ id: 'a4f1', name: 'London', parent_id: null }}
+          folder={buildRepertoireFolder({ id: 'a4f1', name: 'London' })}
           moveTrees={[]}
         />
       </ul>,
@@ -20,9 +22,13 @@ describe('FolderItem', () => {
     const { container } = render(
       <ul>
         <FolderItem
-          folder={{ id: 'a4f1', name: 'London', parent_id: null }}
+          folder={buildRepertoireFolder({ id: 'a4f1', name: 'London' })}
           moveTrees={[
-            { id: 'e5f6', name: 'Jobava', side: 'white', folder_id: 'a4f1' },
+            buildRepertoireMoveTree({
+              id: 'e5f6',
+              name: 'Jobava',
+              folder_id: 'a4f1',
+            }),
           ]}
         />
       </ul>,

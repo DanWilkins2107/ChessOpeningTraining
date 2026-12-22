@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Confidence } from '../Confidence/Confidence';
+import { buildConfidence } from '../../tests-shared/buildConfidence';
 import { move, rated } from '../../tests-shared/moveNode';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { attachConfidences } from './attachConfidences';
@@ -8,20 +8,13 @@ const E4_PLAYED_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 const E5_PLAYED_KEY =
   'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -';
 
-const known = (
-  side: Confidence['side'],
-  position: string,
-  san: string,
-  confidence: number,
-): Confidence => ({ side, position, san, confidence });
-
 it('gives each move the confidence of its side, position and SAN', () => {
   // Given 1. e4 e5 2. Nf3 with each move trained as white
   const trees = { white: [move('e4', move('e5', move('Nf3')))], black: [] };
   const confidences = [
-    known('white', START_KEY, 'e4', 5),
-    known('white', E4_PLAYED_KEY, 'e5', 2),
-    known('white', E5_PLAYED_KEY, 'Nf3', 3),
+    buildConfidence({ position: START_KEY, san: 'e4', confidence: 5 }),
+    buildConfidence({ position: E4_PLAYED_KEY, san: 'e5', confidence: 2 }),
+    buildConfidence({ position: E5_PLAYED_KEY, san: 'Nf3', confidence: 3 }),
   ];
 
   // When the confidences are attached
@@ -39,7 +32,9 @@ it('gives an untrained move 0', () => {
   const trees = { white: [move('e4', move('d5'))], black: [] };
 
   // When the confidences are attached
-  const found = attachConfidences(trees, [known('white', START_KEY, 'e4', 4)]);
+  const found = attachConfidences(trees, [
+    buildConfidence({ position: START_KEY, san: 'e4', confidence: 4 }),
+  ]);
 
   // Then 1... d5 has 0
   expect(found.white).toEqual([rated(4, 'e4', rated(0, 'd5'))]);
@@ -50,7 +45,14 @@ it("keeps one side's confidence off the other side's moves", () => {
   const trees = { white: [move('e4')], black: [move('e4')] };
 
   // When the confidences are attached
-  const found = attachConfidences(trees, [known('black', START_KEY, 'e4', 2)]);
+  const found = attachConfidences(trees, [
+    buildConfidence({
+      side: 'black',
+      position: START_KEY,
+      san: 'e4',
+      confidence: 2,
+    }),
+  ]);
 
   // Then only black's 1. e4 carries it
   expect(found).toEqual({ white: [rated(0, 'e4')], black: [rated(2, 'e4')] });
@@ -69,7 +71,9 @@ it('shares a confidence between lines reaching the same position', () => {
     'rnbqkb1r/pppppppp/5n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq -';
 
   // When 2... d5 is known from that position
-  const found = attachConfidences(trees, [known('white', transposed, 'd5', 1)]);
+  const found = attachConfidences(trees, [
+    buildConfidence({ position: transposed, san: 'd5', confidence: 1 }),
+  ]);
 
   // Then both lines' 2... d5 carry it
   const d5s = found.white.map(

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { confidenceWeight } from './confidenceWeight';
-import { exercise } from '../../tests-shared/exercise';
+import { buildExercise } from '../../tests-shared/buildExercise';
 
 it.each([
   ['line', 0, 1.2],
@@ -15,7 +15,7 @@ it.each([
     // Given an exercise of that type
 
     // When it is weighed with the repertoire at that confidence
-    const result = confidenceWeight(exercise(type), repertoirePercent);
+    const result = confidenceWeight(buildExercise({ type }), repertoirePercent);
 
     // Then lines get up to 20% more while the repertoire is new, the rest as it is learnt
     expect(result).toBeCloseTo(weight);

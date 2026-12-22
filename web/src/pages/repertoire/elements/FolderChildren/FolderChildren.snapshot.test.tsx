@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
 import { FolderChildren } from './FolderChildren';
 
 describe('FolderChildren', () => {
@@ -9,7 +10,11 @@ describe('FolderChildren', () => {
       <FolderChildren
         id="kids"
         moveTrees={[
-          { id: 'e5f6', name: 'Jobava', side: 'white', folder_id: 'a4f1' },
+          buildRepertoireMoveTree({
+            id: 'e5f6',
+            name: 'Jobava',
+            folder_id: 'a4f1',
+          }),
         ]}
       />,
       { wrapper: MemoryRouter },

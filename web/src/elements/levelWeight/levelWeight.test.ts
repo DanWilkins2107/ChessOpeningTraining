@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { levelWeight } from './levelWeight';
-import { exercise } from '../../tests-shared/exercise';
+import { buildExercise } from '../../tests-shared/buildExercise';
 import { move, rated } from '../../tests-shared/moveNode';
 
 it.each([
@@ -18,7 +18,10 @@ it.each([
   };
 
   // When the line is weighed
-  const result = levelWeight(trees, exercise('line', 'e4', 'e5', 'Nf3'));
+  const result = levelWeight(
+    trees,
+    buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] }),
+  );
 
   // Then it gets that level's weight
   expect(result).toBe(weight);
@@ -32,7 +35,10 @@ it('weighs a line by its lowest own move', () => {
   };
 
   // When the line is weighed
-  const result = levelWeight(trees, exercise('line', 'e4', 'e5', 'Nf3'));
+  const result = levelWeight(
+    trees,
+    buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] }),
+  );
 
   // Then 2.Nf3 sets it, not the opponent's 1...e5
   expect(result).toBe(2);
@@ -50,7 +56,10 @@ it.each([
   };
 
   // When the split after 1.e4 is weighed
-  const result = levelWeight(trees, exercise('split', 'e4'));
+  const result = levelWeight(
+    trees,
+    buildExercise({ type: 'split', path: ['e4'] }),
+  );
 
   // Then it gets that level's split weight
   expect(result).toBe(weight);
@@ -72,7 +81,10 @@ it.each([
     };
 
     // When the own split after 1...e5 is weighed
-    const result = levelWeight(trees, exercise('ownSplit', 'e4', 'e5'));
+    const result = levelWeight(
+      trees,
+      buildExercise({ type: 'ownSplit', path: ['e4', 'e5'] }),
+    );
 
     // Then it gets that level's own-split weight
     expect(result).toBe(weight);
@@ -84,7 +96,7 @@ it('weighs an own split on the first move by those first moves', () => {
   const trees = { white: [rated(3, 'e4'), rated(0, 'd4')], black: [] };
 
   // When the own split before white's first move is weighed
-  const result = levelWeight(trees, exercise('ownSplit'));
+  const result = levelWeight(trees, buildExercise({ type: 'ownSplit' }));
 
   // Then 1.d4 sets it
   expect(result).toBe(2);
@@ -106,7 +118,7 @@ it.each([
     // When the other-colour line is weighed
     const result = levelWeight(
       trees,
-      exercise('otherColour', 'e4', 'e5', 'Nf3'),
+      buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3'] }),
     );
 
     // Then it gets that level's other-colour weight
