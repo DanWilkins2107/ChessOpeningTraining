@@ -9,7 +9,7 @@ const isWithinADayOfToday = (day: string) =>
     Date.parse(day) - Date.parse(new Date().toISOString().slice(0, 10)),
   ) <= DAY_MS;
 
-// The same patterns as the training_events checks (supabase/schemas/training_events.sql).
+// The same patterns as the training_events checks (supabase/schemas/tables/training_events.sql).
 // A FEN without the move counters: board, side to move, castling, en passant.
 const POSITION =
   /^[1-8pnbrqkPNBRQK]{1,8}(\/[1-8pnbrqkPNBRQK]{1,8}){7} [wb] (-|KQ?k?q?|Qk?q?|kq?|q) (-|[a-h][36])$/;
