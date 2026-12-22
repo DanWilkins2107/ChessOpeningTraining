@@ -28,6 +28,11 @@ export default tseslint.config(
           message:
             'dangerouslySetInnerHTML is an XSS path to the localStorage session.',
         },
+        {
+          selector: 'JSXSpreadAttribute',
+          message:
+            'Pass props by name, not {...spread}, so each one a component gets is visible.',
+        },
       ],
       'no-restricted-imports': [
         'error',
