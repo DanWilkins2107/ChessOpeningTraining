@@ -1,8 +1,9 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { Side } from '../../../../shared/Side/Side';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
 import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
@@ -63,4 +64,40 @@ it('lists a move tree when there are no folders', () => {
   // Then it lists the move tree, not the empty state
   expect(screen.getByRole('listitem')).toHaveTextContent('Scotch');
   expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
+});
+
+it('lists only the move trees filed in a folder inside it', () => {
+  // Given two folders, each with its own move tree, and a top-level move tree
+  renderWith({
+    folders: [london, buildRepertoireFolder({ id: 'b5e2', name: 'Slav' })],
+    move_trees: [
+      buildRepertoireMoveTree({
+        id: 'd1',
+        name: 'Jobava',
+        folder_id: london.id,
+      }),
+      buildRepertoireMoveTree({
+        id: 'd2',
+        name: 'Exchange',
+        side: Side.Black,
+        folder_id: 'b5e2',
+      }),
+      moveTree,
+    ],
+  });
+
+  // When the London folder is expanded
+  const folder = screen.getByRole('button', { name: 'London' });
+  fireEvent.click(folder);
+
+  // Then it lists its own move tree, and no other
+  const children = document.getElementById(
+    folder.getAttribute('aria-controls') ?? '',
+  );
+  if (children === null) throw new Error('London controls no list');
+  expect(
+    within(children)
+      .getAllByRole('link')
+      .map((link) => link.textContent),
+  ).toEqual([expect.stringContaining('Jobava')]);
 });

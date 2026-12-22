@@ -44,6 +44,7 @@ export function BoardSquares({
           {files.map((file, column) => {
             const square = `${file}${rank}`;
             const piece = placement.get(square);
+            const focus = onSquareClick && focusProps(square, row, column);
             return (
               <div
                 role="gridcell"
@@ -65,11 +66,11 @@ export function BoardSquares({
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                {...(onSquareClick && {
-                  'aria-selected': square === selected,
-                  onClick: () => onSquareClick(square),
-                  ...focusProps(square, row, column),
-                })}
+                aria-selected={onSquareClick && square === selected}
+                onClick={onSquareClick && (() => onSquareClick(square))}
+                tabIndex={focus?.tabIndex}
+                onFocus={focus?.onFocus}
+                onKeyDown={focus?.onKeyDown}
               >
                 {column === 0 && (
                   <span aria-hidden className="board-rank">
