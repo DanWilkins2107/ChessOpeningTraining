@@ -436,3 +436,46 @@ it('shows a generic message on the train card when training progress fails to lo
   expect(await emptyHeading()).toBeInTheDocument();
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
 });
+
+it('shows the train and daily test cards together, once both have loaded', async () => {
+  // Given a user whose training progress is held back until today's test
+  // has been answered
+  const waiting = await createTestUser();
+  await waiting.signIn();
+  const realFetch = window.fetch;
+  let releaseTraining = () => {};
+  const trainingHeld = new Promise<void>((resolve) => {
+    releaseTraining = resolve;
+  });
+  let markTestAnswered = () => {};
+  const testAnswered = new Promise<void>((resolve) => {
+    markTestAnswered = resolve;
+  });
+  // mock-reason: the local server answers too fast to hold one card back.
+  // Other requests are sent for real.
+  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.includes('/rest/v1/training_days')) await trainingHeld;
+    const response = await realFetch(input, init);
+    if (url.includes('/rest/v1/daily_tests')) markTestAnswered();
+    return response;
+  });
+
+  // When they open the repertoire and today's test arrives first
+  await renderSettledAt('/repertoire');
+  await act(() => testAnswered);
+  await emptyHeading();
+
+  // Then neither card shows until training progress arrives too
+  expect(
+    screen.getByRole('status', { name: 'Loading your cards' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole('heading', { name: 'Daily test' }),
+  ).not.toBeInTheDocument();
+  act(() => releaseTraining());
+  expect(
+    await screen.findByRole('heading', { name: 'Daily test' }),
+  ).toBeInTheDocument();
+  expect(screen.getByText('Not trained yet')).toBeInTheDocument();
+});

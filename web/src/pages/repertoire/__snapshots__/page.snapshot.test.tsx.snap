@@ -14,9 +14,13 @@ exports[`Repertoire > matches snapshot 1`] = `
       class="repertoire-cards"
     >
       <div
-        aria-label="Loading training progress"
-        class="train-card-loading"
+        aria-label="Loading your cards"
+        class="home-cards-loading"
         role="status"
+      />
+      <div
+        aria-hidden="true"
+        class="home-cards-loading"
       />
     </div>
     <section

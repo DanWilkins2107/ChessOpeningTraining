@@ -1,10 +1,10 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { TrainCardLoading } from './TrainCardLoading';
+import { HomeCardsLoading } from './HomeCardsLoading';
 
-describe('TrainCardLoading', () => {
+describe('HomeCardsLoading', () => {
   it('matches snapshot', () => {
-    const { container } = render(<TrainCardLoading />);
+    const { container } = render(<HomeCardsLoading />);
     expect(container).toMatchSnapshot();
   });
 });
