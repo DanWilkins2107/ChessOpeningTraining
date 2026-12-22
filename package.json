@@ -23,8 +23,9 @@
     "db:test:start": "npm run email:build && npm run db:test -- start -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
     "db:test:stop": "npm run db:test -- stop",
     "db:types": "npm run -s db:test -- gen types typescript --local > supabase/database.types.ts",
+    "db:types:check": "npm run db:types && git diff --exit-code supabase/database.types.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check",
-    "check:full": "npm run check && npm run db:test:start && npm run test:coverage && npm run fallow"
+    "check:full": "npm run check && npm run db:test:start && npm run db:types:check && npm run test:coverage && npm run fallow"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
