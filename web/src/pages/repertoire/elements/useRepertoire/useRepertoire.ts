@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type { Tables } from '../../../../../../supabase/database.types';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { movesSchema } from '../../../../elements/movesSchema/movesSchema';
 import { Side } from '../../../../shared/Side/Side';
 import { supabase } from '../../../../supabase';
 import { z } from '../../../../z';
@@ -8,26 +9,42 @@ import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import { REPERTOIRE_QUERY_KEY } from './useRepertoire.constants';
 
-// get_repertoire returns jsonb, so the generated types only say `Json`, and
-// zod can't build a runtime schema from a TypeScript type. `satisfies` ties
-// each schema to its table's generated row instead, so a new, renamed or
-// retyped column fails typecheck until it's added here or omitted.
-const folderSchema = z.object({
+// Each row schema matches its table's generated row type exactly, so a new,
+// renamed or retyped column fails typecheck until it's added here. The query
+// schemas then drop the columns get_repertoire doesn't return. Zod can't
+// build a schema from a TypeScript type, and the RPC only returns `Json`.
+const folderRowSchema = z.object({
   id: z.string(),
   name: z.string(),
   parent_id: z.string().nullable(),
-}) satisfies z.ZodType<
-  Omit<Tables<'folders'>, 'created_at' | 'owner_id' | 'position'>
->;
+  owner_id: z.string(),
+  position: z.number(),
+  created_at: z.string(),
+}) satisfies z.ZodType<Tables<'folders'>>;
 
-const moveTreeSchema = z.object({
+const moveTreeRowSchema = z.object({
   id: z.string(),
   name: z.string(),
   side: z.enum(Side),
   folder_id: z.string().nullable(),
-}) satisfies z.ZodType<
-  Omit<Tables<'move_trees'>, 'created_at' | 'moves' | 'owner_id' | 'position'>
->;
+  moves: movesSchema,
+  owner_id: z.string(),
+  position: z.number(),
+  created_at: z.string(),
+}) satisfies z.ZodType<Tables<'move_trees'>>;
+
+const folderSchema = folderRowSchema.omit({
+  created_at: true,
+  owner_id: true,
+  position: true,
+});
+
+const moveTreeSchema = moveTreeRowSchema.omit({
+  created_at: true,
+  moves: true,
+  owner_id: true,
+  position: true,
+});
 
 const repertoireSchema = z.object({
   folders: z.array(folderSchema),
