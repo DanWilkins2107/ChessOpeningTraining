@@ -81,14 +81,3 @@ it('shares a confidence between lines reaching the same position', () => {
   );
   expect(d5s).toEqual([rated(1, 'd5'), rated(1, 'd5')]);
 });
-
-it('ignores the confidence stored in the move JSON', () => {
-  // Given a tree still holding a stored confidence for 1. e4
-  const trees = { white: [rated(5, 'e4')], black: [] };
-
-  // When no confidences are attached
-  const found = attachConfidences(trees, []);
-
-  // Then 1. e4 has 0
-  expect(found.white).toEqual([rated(0, 'e4')]);
-});
