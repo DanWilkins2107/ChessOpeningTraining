@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { nextPool } from './nextPool';
 import { buildExercise } from '../../tests-shared/buildExercise';
+import { deriveExercises } from '../deriveExercises/deriveExercises';
+import type { Exercise } from '../Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
@@ -9,7 +11,10 @@ const whiteTree = (...moves: MoveNode[]) => ({
   white: moves,
   black: [],
 });
-const fresh = { pool: [], history: [] };
+const sessionOn = (
+  trees: ReturnType<typeof whiteTree>,
+  pool: Exercise[] = [],
+) => ({ exercises: deriveExercises(trees), pool, history: [] });
 const always = (value: number) => () => value;
 
 it('tops active work up to 15 with new lines at 4 each', () => {
@@ -22,7 +27,7 @@ it('tops active work up to 15 with new lines at 4 each', () => {
   );
 
   // When the pool is drawn, always from the start of what's left
-  const pool = nextPool(trees, fresh, always(0));
+  const pool = nextPool(trees, sessionOn(trees), always(0));
 
   // Then the active lines are joined by three new ones, taking the work to 18
   expect(pool).toEqual(['a3', 'b3', 'c3', 'd3', 'e3', 'f3'].map(lineAt));
@@ -32,11 +37,8 @@ it('draws new lines at random', () => {
   // Given three new lines and nothing in training
 
   // When the pool is drawn, always from the end of what's left
-  const pool = nextPool(
-    whiteTree(move('a3'), move('b3'), move('c3')),
-    fresh,
-    always(0.99),
-  );
+  const trees = whiteTree(move('a3'), move('b3'), move('c3'));
+  const pool = nextPool(trees, sessionOn(trees), always(0.99));
 
   // Then they join last first
   expect(pool).toEqual(['c3', 'b3', 'a3'].map(lineAt));
@@ -46,11 +48,8 @@ it('leaves finished lines out', () => {
   // Given one finished line and one new line
 
   // When the pool is drawn
-  const pool = nextPool(
-    whiteTree(rated(5, 'a3'), move('b3')),
-    fresh,
-    always(0),
-  );
+  const trees = whiteTree(rated(5, 'a3'), move('b3'));
+  const pool = nextPool(trees, sessionOn(trees), always(0));
 
   // Then only the new line is in training
   expect(pool).toEqual([lineAt('b3')]);
@@ -64,7 +63,7 @@ it('keeps unlearnt lines from the previous pool before drawing others', () => {
     rated(1, 'c3'),
     ...['d3', 'e3', 'f3', 'g3'].map((san) => move(san)),
   );
-  const session = { pool: [lineAt('d3'), lineAt('e3')], history: [] };
+  const session = sessionOn(trees, [lineAt('d3'), lineAt('e3')]);
 
   // When the pool is drawn
   const pool = nextPool(trees, session, always(0));
@@ -82,7 +81,7 @@ it('keeps the previous pool even with enough active work', () => {
     move('c3'),
     move('d3'),
   );
-  const session = { pool: [lineAt('c3')], history: [] };
+  const session = sessionOn(trees, [lineAt('c3')]);
 
   // When the pool is drawn
   const pool = nextPool(trees, session, always(0));
