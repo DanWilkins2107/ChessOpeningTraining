@@ -2,7 +2,7 @@ import type { PostgrestMaybeSingleResponse } from '@supabase/supabase-js';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../supabase';
-import type { DailyTestCardProps } from '../DailyTestCard/DailyTestCard';
+import type { DailyTestState } from '../DailyTestCard/DailyTestCard';
 import { localDay } from '../localDay/localDay';
 import { DAILY_TEST_QUERY_KEY } from './useDailyTest.constants';
 
@@ -12,7 +12,7 @@ type DailyTestResponse = PostgrestMaybeSingleResponse<{
 }>;
 
 // No row means not started, a null score in progress, a score done.
-async function fetchDailyTest(day: string): Promise<DailyTestCardProps> {
+async function fetchDailyTest(day: string): Promise<DailyTestState> {
   const { data, error }: DailyTestResponse = await supabase
     .from('daily_tests')
     .select('line_index, score')

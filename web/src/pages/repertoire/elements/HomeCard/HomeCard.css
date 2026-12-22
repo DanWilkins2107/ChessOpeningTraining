@@ -1,4 +1,6 @@
 .home-card {
+  --home-card-sway-duration: 7s;
+
   position: relative;
   overflow: hidden;
   display: flex;
@@ -41,12 +43,12 @@
   transition:
     opacity 0.3s,
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: home-card-sway 7s ease-in-out infinite;
+  animation: home-card-sway var(--home-card-sway-duration) ease-in-out infinite;
 }
 
 /* Half a cycle behind the accent card beside it, so the two don't sway in step. */
 .home-card-ink .home-card-piece {
-  animation-delay: -3.5s;
+  animation-delay: calc(var(--home-card-sway-duration) / -2);
 }
 
 .home-card:hover .home-card-piece {

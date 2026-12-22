@@ -1,6 +1,6 @@
 // fallow-ignore-file unused-file -- 54cc6649 2027-01-29 landed ahead of the repertoire page, its first consumer.
-import { HomeCard } from '../../shared/HomeCard/HomeCard';
-import knight from '../../shared/pieces/bN.svg';
+import { HomeCard } from '../HomeCard/HomeCard';
+import knight from '../../../../shared/pieces/bN.svg';
 import { TRAIN_ROUTE_PATH } from './TrainCard.constants';
 
 type TrainCardProps = {

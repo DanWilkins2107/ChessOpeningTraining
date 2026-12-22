@@ -1,4 +1,4 @@
-import { HomeCard } from '../../../../shared/HomeCard/HomeCard';
+import { HomeCard } from '../HomeCard/HomeCard';
 import rook from '../../../../shared/pieces/bR.svg';
 import {
   DAILY_TEST_LINES,
@@ -6,7 +6,7 @@ import {
 } from './DailyTestCard.constants';
 import './DailyTestCard.css';
 
-export type DailyTestCardProps =
+export type DailyTestState =
   | { status: 'not-started' }
   | { status: 'in-progress'; linesDone: number }
   | { status: 'done'; score: number };
@@ -17,26 +17,26 @@ const ACTION_TEXT = {
   done: 'View result',
 };
 
-function statusText(props: DailyTestCardProps) {
-  if (props.status === 'not-started') return 'Not started';
-  if (props.status === 'in-progress')
-    return `${props.linesDone} of ${DAILY_TEST_LINES} done`;
-  return `Done · ${props.score}%`;
+function statusText(test: DailyTestState) {
+  if (test.status === 'not-started') return 'Not started';
+  if (test.status === 'in-progress')
+    return `${test.linesDone} of ${DAILY_TEST_LINES} done`;
+  return `Done · ${test.score}%`;
 }
 
-export function DailyTestCard(props: DailyTestCardProps) {
+export function DailyTestCard({ test }: { test: DailyTestState }) {
   return (
     <HomeCard
       tone="ink"
       piece={rook}
       heading="Daily test"
-      stats={[statusText(props)]}
-      action={{ to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[props.status] }}
+      stats={[statusText(test)]}
+      action={{ to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[test.status] }}
     >
-      {props.status === 'in-progress' && (
+      {test.status === 'in-progress' && (
         <progress
           className="daily-test-card-progress"
-          value={props.linesDone}
+          value={test.linesDone}
           max={DAILY_TEST_LINES}
           aria-label="Lines done"
         />
