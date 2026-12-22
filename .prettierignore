@@ -5,5 +5,3 @@ coverage
 reports
 # Built by npm run email:build
 supabase/templates/built
-# Built by npm run db:types
-supabase/database.types.ts
