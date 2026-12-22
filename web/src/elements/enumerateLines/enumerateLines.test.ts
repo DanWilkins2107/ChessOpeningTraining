@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { enumerateLines } from './enumerateLines';
 import { move } from '../../tests-shared/moveNode';
+import { buildExercise } from '../../tests-shared/buildExercise';
 
 it('has no lines for an empty tree', () => {
   // Given an empty tree
@@ -21,8 +22,8 @@ it('makes a line exercise for every root-to-leaf path, in tree order', () => {
 
   // Then each path is a white line, main line first
   expect(found).toEqual([
-    { type: 'line', side: 'white', path: ['e4', 'e5', 'Nf3'] },
-    { type: 'line', side: 'white', path: ['e4', 'c5', 'Nf3'] },
+    buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] }),
+    buildExercise({ type: 'line', path: ['e4', 'c5', 'Nf3'] }),
   ]);
 });
 
@@ -34,7 +35,7 @@ it('keeps a white line that is only the first move', () => {
   const found = enumerateLines('white', tree);
 
   // Then 1.e4 is a line, since white played it
-  expect(found).toEqual([{ type: 'line', side: 'white', path: ['e4'] }]);
+  expect(found).toEqual([buildExercise({ type: 'line', path: ['e4'] })]);
 });
 
 it('drops black paths with no black move', () => {
@@ -45,5 +46,7 @@ it('drops black paths with no black move', () => {
   const found = enumerateLines('black', tree);
 
   // Then only the path black played in is a line
-  expect(found).toEqual([{ type: 'line', side: 'black', path: ['d4', 'Nf6'] }]);
+  expect(found).toEqual([
+    buildExercise({ type: 'line', side: 'black', path: ['d4', 'Nf6'] }),
+  ]);
 });

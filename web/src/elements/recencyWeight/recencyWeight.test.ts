@@ -1,14 +1,10 @@
 import { expect, it } from 'vitest';
 import { recencyWeight } from './recencyWeight';
-import type { Exercise } from '../Exercise/Exercise';
+import { buildExercise } from '../../tests-shared/buildExercise';
 
-const e5Line: Exercise = {
-  type: 'line',
-  side: 'white',
-  path: ['e4', 'e5', 'Nf3'],
-};
-const c5Line: Exercise = { ...e5Line, path: ['e4', 'c5', 'Nf3'] };
-const split: Exercise = { type: 'split', side: 'white', path: ['e4'] };
+const e5Line = buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] });
+const c5Line = buildExercise({ type: 'line', path: ['e4', 'c5', 'Nf3'] });
+const split = buildExercise({ type: 'split', path: ['e4'] });
 
 it('leaves exercises alone with nothing picked yet', () => {
   // Given no recent picks

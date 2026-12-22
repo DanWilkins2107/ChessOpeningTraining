@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
+import { buildConfidence } from '../../tests-shared/buildConfidence';
 import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
@@ -42,7 +43,7 @@ it("loads the user's confidences folded from their training", async () => {
 
   // Then 1. e4 has 1
   const expected = [
-    { side: 'white', position: START_KEY, san: 'e4', confidence: 1 },
+    buildConfidence({ position: START_KEY, san: 'e4', confidence: 1 }),
   ];
   expect(await screen.findByText(JSON.stringify(expected))).toBeInTheDocument();
 });
