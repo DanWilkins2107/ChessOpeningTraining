@@ -12,6 +12,27 @@ port = 54521
 port = 54522
 shadow_port = 54520
 
+# Tables and their functions are declared in supabase/schemas. Change those, then run
+# `supabase db schema declarative sync --no-apply --name <name>` and rename the generated
+# migration to the next 4-digit number. Listed in load order.
+[db.migrations]
+schema_paths = [
+  "./schemas/secure_defaults.sql",
+  "./schemas/folders.sql",
+  "./schemas/move_trees.sql",
+  "./schemas/profiles.sql",
+  "./schemas/training_days.sql",
+  "./schemas/daily_tests.sql",
+  "./schemas/training_events.sql",
+  "./schemas/delete_own_account.sql",
+  "./schemas/get_repertoire.sql",
+]
+
+# pg-delta, unlike the default migra, diffs column grants and starts from the
+# secure defaults in 0001, so tables are never granted to anon.
+[experimental.pgdelta]
+enabled = true
+
 [studio]
 port = 54523
 
