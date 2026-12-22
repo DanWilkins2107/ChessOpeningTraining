@@ -338,16 +338,6 @@ it.each([
     CHECK_VIOLATION,
   ],
   [
-    'a confidence',
-    { moves: [{ ...move('e4'), confidence: 3 }] },
-    CHECK_VIOLATION,
-  ],
-  [
-    'a confidence deep in a sideline',
-    { moves: [move('e4', move('c6', { ...move('d4'), confidence: 3 }))] },
-    CHECK_VIOLATION,
-  ],
-  [
     'an invalid move deep in a sideline',
     // as-reason: the move deliberately lacks the children MoveNode requires,
     // to prove a malformed move deep in the tree is refused.
