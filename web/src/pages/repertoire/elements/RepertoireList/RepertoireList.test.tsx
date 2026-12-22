@@ -1,29 +1,26 @@
-import type { User } from '@supabase/supabase-js';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
+import { buildRepertoireFolder } from '../../tests-shared/buildRepertoireFolder';
+import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildUser } from '../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
+import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 
-const london = { id: 'a4f1', name: 'London', parent_id: null };
-const moveTree = {
-  id: 'c3d4',
-  name: 'Scotch',
-  side: 'white',
-  folder_id: null,
-} as const;
+const london = buildRepertoireFolder({ name: 'London' });
+const moveTree = buildRepertoireMoveTree({ name: 'Scotch' });
 
 const renderWith = (repertoire: {
-  folders: (typeof london)[];
-  move_trees: (typeof moveTree)[];
+  folders: RepertoireFolder[];
+  move_trees: RepertoireMoveTree[];
 }) => {
   const client = createQueryClient();
-  // as-reason: the list reads only the user's id, and a full supabase User
-  // has a dozen required fields that would mean nothing here.
-  client.setQueryData(authUserQuery.queryKey, { id: 'user' } as User);
+  client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
   client.setQueryData([REPERTOIRE_QUERY_KEY, 'user'], repertoire);
   render(
     <QueryClientProvider client={client}>
