@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { nextPool } from './nextPool';
-import { exercise } from '../../tests-shared/exercise';
+import { buildExercise } from '../../tests-shared/buildExercise';
 import { move, rated } from '../../tests-shared/moveNode';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
-const lineAt = (san: string) => exercise('line', san);
+const lineAt = (san: string) => buildExercise({ path: [san] });
 const whiteTree = (...moves: MoveNode[]) => ({
   white: moves,
   black: [],
