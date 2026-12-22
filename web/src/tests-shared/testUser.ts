@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, onTestFinished } from 'vitest';
 import { env } from '../env';
 import { supabase } from '../supabase';
 
-const adminClient = createClient(
+export const adminClient = createClient(
   env.VITE_SUPABASE_URL,
   import.meta.env.SUPABASE_SERVICE_ROLE_KEY,
   { auth: { persistSession: false, autoRefreshToken: false } },

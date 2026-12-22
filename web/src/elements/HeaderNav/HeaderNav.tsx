@@ -12,13 +12,15 @@ export function HeaderNav() {
   return (
     <nav className="header-nav">
       {onProtectedPage && (
-        <Link to={REPERTOIRE_ROUTE_PATH} className="header-nav-link">
-          Repertoire
-        </Link>
+        <>
+          <Link to={REPERTOIRE_ROUTE_PATH} className="header-nav-link">
+            Repertoire
+          </Link>
+          <Link to={ACCOUNT_ROUTE_PATH} className="header-nav-link">
+            Account
+          </Link>
+        </>
       )}
-      <Link to={ACCOUNT_ROUTE_PATH} className="header-nav-link">
-        Account
-      </Link>
     </nav>
   );
 }

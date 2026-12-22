@@ -1,15 +1,15 @@
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
-import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
+import { Side } from '../../../../shared/Side/Side';
 import './PawnTile.css';
 
 export function PawnTile({
   side,
   large = false,
 }: {
-  side: RepertoireMoveTree['side'];
+  side: Side;
   large?: boolean;
 }) {
-  const pawn = PIECES[side === 'white' ? 'P' : 'p'];
+  const pawn = PIECES[side === Side.White ? 'P' : 'p'];
   return (
     <span className={large ? 'pawn-tile pawn-tile-large' : 'pawn-tile'}>
       <img className="pawn-tile-icon" src={pawn.image} alt={pawn.name} />

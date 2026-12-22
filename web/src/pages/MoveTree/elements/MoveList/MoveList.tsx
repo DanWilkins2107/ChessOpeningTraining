@@ -28,6 +28,10 @@ const itemKey = (item: MoveListItem) =>
   `${item.kind}:${lineKey(firstMoveOf(item)?.line ?? [])}`;
 
 const PUNCTUATION = { open: '(', close: ')' };
+const PAREN_CLASS = {
+  open: 'move-list-paren move-list-paren-open',
+  close: 'move-list-paren move-list-paren-close',
+};
 
 export function MoveList({ tree, current, onJump }: MoveListProps) {
   const currentMove = useRef<HTMLButtonElement>(null);
@@ -75,10 +79,7 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
         </span>
       );
     return (
-      <span
-        key={index}
-        className={`move-list-paren move-list-paren-${part.kind}`}
-      >
+      <span key={index} className={PAREN_CLASS[part.kind]}>
         {PUNCTUATION[part.kind]}
       </span>
     );

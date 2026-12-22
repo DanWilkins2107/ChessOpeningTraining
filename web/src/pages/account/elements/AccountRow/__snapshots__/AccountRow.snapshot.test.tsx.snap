@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AccountRow > matches snapshot as a button 1`] = `
+<div>
+  <button
+    class="account-row"
+    type="button"
+  >
+    Sign out
+  </button>
+</div>
+`;
+
+exports[`AccountRow > matches snapshot as a link 1`] = `
+<div>
+  <a
+    class="account-row account-row-danger"
+    data-discover="true"
+    href="/somewhere"
+  >
+    Delete account
+  </a>
+</div>
+`;
