@@ -7,7 +7,6 @@ import {
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
-import { refuseRequestsTo } from './tests-shared/refusedRequests';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { localDay } from './elements/localDay/localDay';
 import {
@@ -15,6 +14,7 @@ import {
   createTestUser,
   registerTestUser,
 } from '../../tests-shared/testUser';
+import { failRequestsTo } from './tests-shared/failRequestsTo';
 
 const pageUser = registerTestUser();
 
@@ -321,7 +321,7 @@ it('shows a generic message when the repertoire fails to load', async () => {
   // Given a user whose repertoire request fails
   const failing = await createTestUser();
   await failing.signIn();
-  refuseRequestsTo('/rest/v1/rpc/get_repertoire');
+  failRequestsTo('/rest/v1/rpc/get_repertoire');
 
   // When they open the repertoire
   await renderSettledAt('/repertoire');
@@ -331,6 +331,41 @@ it('shows a generic message when the repertoire fails to load', async () => {
     "Couldn't load your repertoire",
   );
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+});
+
+it("shows today's daily test above the repertoire", async () => {
+  // Given a signed-in user who has not started today's test
+  await pageUser.signIn();
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then the daily test card offers to start it, ahead of the repertoire
+  const card = await screen.findByRole('heading', { name: 'Daily test' });
+  expect(await screen.findByText('Not started')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
+  const repertoire = screen.getByRole('heading', { name: 'Repertoire' });
+  expect(card.compareDocumentPosition(repertoire)).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+});
+
+it("shows a generic message when today's test fails to load, and the repertoire still loads", async () => {
+  // Given a user whose daily test request fails
+  const failing = await createTestUser();
+  await failing.signIn();
+  failRequestsTo('/rest/v1/daily_tests');
+
+  // When they open the repertoire
+  await renderSettledAt('/repertoire');
+
+  // Then they see a generic message in place of the card, not the server's,
+  // and the repertoire still shows
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load today's test",
+  );
+  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+  expect(await emptyHeading()).toBeInTheDocument();
 });
 
 it('shows a train card for a user who has never trained', async () => {
@@ -389,7 +424,7 @@ it('shows a generic message on the train card when training progress fails to lo
   // Given a user whose training progress request fails
   const failing = await createTestUser();
   await failing.signIn();
-  refuseRequestsTo('/rest/v1/training_days');
+  failRequestsTo('/rest/v1/training_days');
 
   // When they open the repertoire
   await renderSettledAt('/repertoire');

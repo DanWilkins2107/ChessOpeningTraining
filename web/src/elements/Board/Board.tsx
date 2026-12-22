@@ -3,10 +3,22 @@ import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
 import { BoardLoading } from '../../shared/BoardLoading/BoardLoading';
 import { LoadedBoard } from '../LoadedBoard/LoadedBoard';
 
-export function Board(props: ComponentProps<typeof LoadedBoard>) {
+export function Board({
+  position,
+  orientation,
+  animatePieces,
+  showMoveHints,
+  onMove,
+}: ComponentProps<typeof LoadedBoard>) {
   return (
     <LoadBoundary Loading={BoardLoading} LoadError={BoardLoading}>
-      <LoadedBoard {...props} />
+      <LoadedBoard
+        position={position}
+        orientation={orientation}
+        animatePieces={animatePieces}
+        showMoveHints={showMoveHints}
+        onMove={onMove}
+      />
     </LoadBoundary>
   );
 }

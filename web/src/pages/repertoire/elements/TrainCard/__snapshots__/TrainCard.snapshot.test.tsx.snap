@@ -3,25 +3,27 @@
 exports[`TrainCard > matches snapshot 1`] = `
 <div>
   <section
-    class="train-card"
+    aria-labelledby="_r_0_"
+    class="home-card home-card-accent"
   >
     <img
       alt=""
-      class="train-card-piece"
+      class="home-card-piece"
       src="/src/shared/pieces/bN.svg"
     />
     <h2
-      class="train-card-heading"
+      class="home-card-heading"
+      id="_r_0_"
     >
       Train
     </h2>
     <p
-      class="train-card-stat"
+      class="home-card-stat"
     >
       Last trained 2 days ago
     </p>
     <a
-      class="train-card-action"
+      class="home-card-action"
       data-discover="true"
       href="/train"
     >

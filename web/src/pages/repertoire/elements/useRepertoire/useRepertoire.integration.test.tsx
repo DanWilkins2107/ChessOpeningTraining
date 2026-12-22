@@ -4,9 +4,9 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { authSettled } from '../../../../tests-shared/authSettled';
-import { refuseRequestsTo } from '../../tests-shared/refusedRequests';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { useRepertoire } from './useRepertoire';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -21,7 +21,7 @@ it("throws the server's error when the repertoire fails to load", async () => {
   // Given a signed-in user whose repertoire request fails
   const failing = await createTestUser();
   await failing.signIn();
-  refuseRequestsTo('/rest/v1/rpc/get_repertoire');
+  failRequestsTo('/rest/v1/rpc/get_repertoire');
 
   // When the hook renders inside an error boundary
   render(

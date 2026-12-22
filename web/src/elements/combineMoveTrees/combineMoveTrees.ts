@@ -23,7 +23,6 @@ function combineMoves(movesList: MoveNode[][]): MoveNode[] {
     );
     return {
       san,
-      confidence: Math.min(...holding.map((move) => move.confidence ?? 0)),
       children: combineMoves(holding.map((move) => move.children)),
     };
   });
