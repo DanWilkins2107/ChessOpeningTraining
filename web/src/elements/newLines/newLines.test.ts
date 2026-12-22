@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
 import { newLines } from './newLines';
 import { exercise } from '../../tests-shared/exercise';
-import { always } from '../../tests-shared/roll';
 
 const unseenLines = ['a', 'b', 'c', 'd', 'e'].map((move) =>
   exercise('line', move),
 );
 const [a, b, c, d, e] = unseenLines;
+const always = (value: number) => () => value;
 
 it('draws lines at 4 each until the work reaches 15', () => {
   // Given five unseen lines and 6 of work in training
