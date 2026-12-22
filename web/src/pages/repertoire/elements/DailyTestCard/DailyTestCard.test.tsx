@@ -5,7 +5,9 @@ import { DailyTestCard } from './DailyTestCard';
 
 it('offers to start a test not yet started', () => {
   // Given today's test is not started
-  render(<DailyTestCard status="not-started" />, { wrapper: MemoryRouter });
+  render(<DailyTestCard test={{ status: 'not-started' }} />, {
+    wrapper: MemoryRouter,
+  });
 
   // When the card renders
 
@@ -18,13 +20,18 @@ it('offers to start a test not yet started', () => {
 });
 
 it('offers to resume a test in progress', () => {
-  // Given today's test is part done
-  render(<DailyTestCard status="in-progress" />, { wrapper: MemoryRouter });
+  // Given 3 lines of today's test are done
+  render(<DailyTestCard test={{ status: 'in-progress', linesDone: 3 }} />, {
+    wrapper: MemoryRouter,
+  });
 
   // When the card renders
 
-  // Then it says so and links to the daily test
-  expect(screen.getByText('In progress')).toBeInTheDocument();
+  // Then it shows the progress and links to the daily test
+  expect(screen.getByText('3 of 10 done')).toBeInTheDocument();
+  expect(screen.getByRole('progressbar', { name: 'Lines done' })).toHaveValue(
+    3,
+  );
   expect(screen.getByRole('link', { name: 'Resume test' })).toHaveAttribute(
     'href',
     '/daily-test',
@@ -33,7 +40,9 @@ it('offers to resume a test in progress', () => {
 
 it('shows the score of a finished test', () => {
   // Given today's test is done with a score of 80
-  render(<DailyTestCard status="done" score={80} />, { wrapper: MemoryRouter });
+  render(<DailyTestCard test={{ status: 'done', score: 80 }} />, {
+    wrapper: MemoryRouter,
+  });
 
   // When the card renders
 
