@@ -1,10 +1,10 @@
-/* Holds the card at its loaded height (one stat line and the action), so the
-   repertoire below does not jump when it loads. */
-.home-card:has(> .home-card-loading-line) {
-  min-height: 179px;
+/* As tall as one stat line and the action, so the repertoire below does not
+   jump when the card loads. */
+.home-card-loading {
+  min-height: 90px;
 }
 
-.home-card > .home-card-loading-line {
+.home-card-loading-line {
   width: 55%;
   max-width: 220px;
   height: 0.9em;
@@ -20,14 +20,8 @@
   }
 }
 
-@media (max-width: 760px) {
-  .home-card:has(> .home-card-loading-line) {
-    min-height: 160px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .home-card > .home-card-loading-line {
+  .home-card-loading-line {
     animation: none;
   }
 }

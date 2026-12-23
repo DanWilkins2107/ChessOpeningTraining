@@ -12,11 +12,15 @@ exports[`HomeCardLoading > matches snapshot 1`] = `
     >
       Train
     </h2>
-    <span
+    <div
       aria-label="Loading"
-      class="home-card-loading-line"
+      class="home-card-loading"
       role="status"
-    />
+    >
+      <div
+        class="home-card-loading-line"
+      />
+    </div>
   </section>
 </div>
 `;

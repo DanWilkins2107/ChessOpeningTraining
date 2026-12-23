@@ -341,8 +341,8 @@ it("shows today's daily test above the repertoire", async () => {
   await renderSettledAt('/repertoire');
 
   // Then the daily test card offers to start it, ahead of the repertoire
-  const card = await screen.findByRole('heading', { name: 'Daily test' });
   expect(await screen.findByText('Not started')).toBeInTheDocument();
+  const card = screen.getByRole('heading', { name: 'Daily test' });
   expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
   const repertoire = screen.getByRole('heading', { name: 'Repertoire' });
   expect(card.compareDocumentPosition(repertoire)).toBe(

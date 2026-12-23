@@ -23,11 +23,15 @@ exports[`Repertoire > matches snapshot 1`] = `
         >
           Train
         </h2>
-        <span
+        <div
           aria-label="Loading"
-          class="home-card-loading-line"
+          class="home-card-loading"
           role="status"
-        />
+        >
+          <div
+            class="home-card-loading-line"
+          />
+        </div>
       </section>
       <section
         aria-labelledby="_r_1_"
@@ -39,11 +43,15 @@ exports[`Repertoire > matches snapshot 1`] = `
         >
           Daily test
         </h2>
-        <span
+        <div
           aria-label="Loading"
-          class="home-card-loading-line"
+          class="home-card-loading"
           role="status"
-        />
+        >
+          <div
+            class="home-card-loading-line"
+          />
+        </div>
       </section>
     </div>
     <section

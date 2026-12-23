@@ -1,11 +1,11 @@
 import {
   HomeCardFrame,
-  type HomeCardTone,
+  type HomeCardFrameProps,
 } from '../HomeCardFrame/HomeCardFrame';
 import './HomeCardLoading.css';
 
 type HomeCardLoadingProps = {
-  tone: HomeCardTone;
+  tone: HomeCardFrameProps['tone'];
   heading: string;
 };
 
@@ -13,11 +13,9 @@ type HomeCardLoadingProps = {
 export function HomeCardLoading({ tone, heading }: HomeCardLoadingProps) {
   return (
     <HomeCardFrame tone={tone} heading={heading} isStatic>
-      <span
-        role="status"
-        aria-label="Loading"
-        className="home-card-loading-line"
-      />
+      <div role="status" aria-label="Loading" className="home-card-loading">
+        <div className="home-card-loading-line" />
+      </div>
     </HomeCardFrame>
   );
 }

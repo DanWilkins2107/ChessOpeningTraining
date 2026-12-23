@@ -1,12 +1,12 @@
 import {
   HomeCardFrame,
-  type HomeCardTone,
+  type HomeCardFrameProps,
 } from '../HomeCardFrame/HomeCardFrame';
 import { WarningIcon } from '../WarningIcon/WarningIcon';
 import './HomeCardError.css';
 
 type HomeCardErrorProps = {
-  tone: HomeCardTone;
+  tone: HomeCardFrameProps['tone'];
   heading: string;
   message: string;
 };
@@ -18,7 +18,7 @@ export function HomeCardError({ tone, heading, message }: HomeCardErrorProps) {
       tone={tone}
       heading={heading}
       isStatic
-      watermark={<WarningIcon className="home-card-watermark" />}
+      watermark={<WarningIcon className="home-card-error-watermark" />}
     >
       <p className="home-card-error-message" role="alert">
         <WarningIcon className="home-card-error-icon" />
