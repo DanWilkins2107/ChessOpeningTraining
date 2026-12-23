@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderChildren } from './FolderChildren';
 
 it("lists the folder's move trees", () => {

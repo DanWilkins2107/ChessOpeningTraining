@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { recencyWeight } from './recencyWeight';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 
 const e5Line = buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] });
 const c5Line = buildExercise({ type: 'line', path: ['e4', 'c5', 'Nf3'] });

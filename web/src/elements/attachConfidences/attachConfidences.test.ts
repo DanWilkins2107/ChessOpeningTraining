@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { buildConfidence } from '../../tests-shared/buildConfidence';
+import { buildConfidence } from '../Confidence/Confidence.builder.test';
 import { move, rated } from '../../tests-shared/moveNode';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { attachConfidences } from './attachConfidences';
