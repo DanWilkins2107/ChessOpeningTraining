@@ -1,3 +1,4 @@
+import './meta/testLog/testLog.js';
 import { defineConfig } from 'vitest/config';
 
 // Its own file so npm run test:meta can run the gates alone. vitest.config.ts includes it as a project.

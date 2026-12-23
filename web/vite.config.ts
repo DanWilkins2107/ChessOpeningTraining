@@ -1,3 +1,4 @@
+import '../meta/testLog/testLog.js';
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { csp } from './src/elements/csp/csp.ts';
