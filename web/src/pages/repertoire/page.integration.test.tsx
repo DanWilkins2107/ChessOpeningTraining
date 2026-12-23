@@ -15,6 +15,7 @@ import {
   registerTestUser,
 } from '../../tests-shared/testUser';
 import { failRequestsTo } from './tests-shared/failRequestsTo';
+import { newestMoveTree } from './tests-shared/newestMoveTree';
 
 const pageUser = registerTestUser();
 
@@ -89,6 +90,79 @@ async function submitFolderNamed(name: string) {
   });
   fireEvent.click(screen.getByRole('button', { name: 'Create' }));
 }
+
+async function submitMoveTreeNamed(name: string) {
+  fireEvent.change(await screen.findByLabelText('Move tree name'), {
+    target: { value: name },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+}
+
+it('creates a first move tree from the empty state and lists it', async () => {
+  // Given a signed-in user with nothing yet
+  const starting = await createTestUser();
+  await starting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they create a move tree from the empty state
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Create move tree' }),
+  );
+  await submitMoveTreeNamed('Najdorf');
+
+  // Then the naming row closes, the move tree is listed and saved outside any
+  // folder, and focus is on New move tree
+  await waitFor(() =>
+    expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument(),
+  );
+  expect(await listedRows()).toEqual(['Najdorf']);
+  expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus();
+  expect(await newestMoveTree()).toEqual({
+    folder_id: null,
+    name: 'Najdorf',
+    side: 'white',
+  });
+});
+
+it('creates a move tree with New move tree, after the existing ones', async () => {
+  // Given a signed-in user who already has a folder and a move tree
+  const creating = await createTestUser();
+  const client = await creating.signedInClient();
+  await insert(client, 'folders', { name: 'Slav' });
+  await insert(client, 'move_trees', { name: 'Scotch', side: 'white' });
+  await creating.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they open New move tree and name one
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // Then it is listed last, and focus is back on New move tree
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(await listedRows()).toEqual(['Slav', 'Scotch', 'Dutch']);
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus(),
+  );
+});
+
+it('lists a move tree still being saved when New folder is opened', async () => {
+  // Given a user with a folder who has just submitted a move tree
+  const switching = await createTestUser();
+  const client = await switching.signedInClient();
+  await insert(client, 'folders', { name: 'Slav' });
+  await switching.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // When they open New folder before it has saved
+  fireEvent.click(screen.getByRole('button', { name: 'New folder' }));
+
+  // Then the move tree is still listed, and the folder row stays open and
+  // focused
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
 
 it('creates a first folder from the empty state and lists it', async () => {
   // Given a signed-in user with nothing yet

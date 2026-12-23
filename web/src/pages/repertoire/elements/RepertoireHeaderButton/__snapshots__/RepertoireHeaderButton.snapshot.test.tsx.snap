@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RepertoireHeaderButton > matches snapshot 1`] = `
+<div>
+  <button
+    aria-expanded="false"
+    aria-label="New folder"
+    class="repertoire-header-button"
+    title="New folder"
+    type="button"
+  >
+    Icon
+  </button>
+</div>
+`;
