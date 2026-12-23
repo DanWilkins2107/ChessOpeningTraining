@@ -18,9 +18,10 @@ export default defineConfig({
     setupFiles: ['./tests/setup.ts'],
     // The integration project in vitest.config.ts runs the integration tests
     // against the test stack. Test data builders hold no tests, so Vitest
-    // would fail them.
+    // would fail them. vitest.meta.config.ts runs the meta gates.
     exclude: [
       ...configDefaults.exclude,
+      'meta/**',
       '**/*.integration.test.{ts,tsx}',
       '**/*.builder.test.ts',
     ],
