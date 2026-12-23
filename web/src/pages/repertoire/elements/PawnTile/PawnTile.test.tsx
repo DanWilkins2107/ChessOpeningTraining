@@ -44,3 +44,25 @@ it('can be large', () => {
     container.querySelector('.pawn-tile.pawn-tile-large'),
   ).toBeInTheDocument();
 });
+
+it('has its background by default', () => {
+  // Given a move tree row
+  const { container } = render(<PawnTile side="white" />);
+
+  // When the tile renders
+
+  // Then it is not the bare tile
+  expect(container.querySelector('.pawn-tile-bare')).not.toBeInTheDocument();
+});
+
+it('can be bare', () => {
+  // Given a bare pawn tile
+  const { container } = render(<PawnTile side="white" bare />);
+
+  // When the tile renders
+
+  // Then it is the bare tile
+  expect(
+    container.querySelector('.pawn-tile.pawn-tile-bare'),
+  ).toBeInTheDocument();
+});
