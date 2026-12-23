@@ -28,8 +28,8 @@ exports[`Repertoire > matches snapshot 1`] = `
           class="home-card-loading"
           role="status"
         >
-          <div
-            class="home-card-loading-line"
+          <span
+            class="skeleton skeleton-on-colour home-card-loading-line"
           />
         </div>
       </section>
@@ -48,8 +48,8 @@ exports[`Repertoire > matches snapshot 1`] = `
           class="home-card-loading"
           role="status"
         >
-          <div
-            class="home-card-loading-line"
+          <span
+            class="skeleton skeleton-on-colour home-card-loading-line"
           />
         </div>
       </section>
@@ -76,31 +76,31 @@ exports[`Repertoire > matches snapshot 1`] = `
           <div
             class="repertoire-loading-row"
           >
-            <div
-              class="repertoire-loading-tile"
+            <span
+              class="skeleton repertoire-loading-tile"
             />
-            <div
-              class="repertoire-loading-name"
-            />
-          </div>
-          <div
-            class="repertoire-loading-row"
-          >
-            <div
-              class="repertoire-loading-tile"
-            />
-            <div
-              class="repertoire-loading-name"
+            <span
+              class="skeleton repertoire-loading-name"
             />
           </div>
           <div
             class="repertoire-loading-row"
           >
-            <div
-              class="repertoire-loading-tile"
+            <span
+              class="skeleton repertoire-loading-tile"
             />
-            <div
-              class="repertoire-loading-name"
+            <span
+              class="skeleton repertoire-loading-name"
+            />
+          </div>
+          <div
+            class="repertoire-loading-row"
+          >
+            <span
+              class="skeleton repertoire-loading-tile"
+            />
+            <span
+              class="skeleton repertoire-loading-name"
             />
           </div>
         </div>

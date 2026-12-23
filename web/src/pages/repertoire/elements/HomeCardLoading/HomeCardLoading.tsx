@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
 import {
   HomeCardFrame,
   type HomeCardFrameProps,
@@ -18,7 +19,7 @@ export function HomeCardLoading({ tone, heading }: HomeCardLoadingProps) {
         aria-label={`Loading ${heading}`}
         className="home-card-loading"
       >
-        <div className="home-card-loading-line" />
+        <Skeleton tone="onColour" className="home-card-loading-line" />
       </div>
     </HomeCardFrame>
   );
