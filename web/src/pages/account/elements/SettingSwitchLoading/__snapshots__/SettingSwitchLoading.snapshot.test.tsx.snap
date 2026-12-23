@@ -4,8 +4,11 @@ exports[`SettingSwitchLoading > matches snapshot 1`] = `
 <div>
   <span
     aria-label="Loading your setting"
-    class="setting-placeholder"
     role="status"
-  />
+  >
+    <span
+      class="skeleton setting-placeholder"
+    />
+  </span>
 </div>
 `;
