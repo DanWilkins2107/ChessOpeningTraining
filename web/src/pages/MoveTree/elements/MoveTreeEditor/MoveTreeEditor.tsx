@@ -1,11 +1,13 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../elements/Board/Board';
+import { EnginePanel } from '../EnginePanel/EnginePanel';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
 import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
+import { useStubEngine } from '../useStubEngine/useStubEngine';
 import type { Side } from '../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -22,6 +24,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+  const engine = useStubEngine(position.value);
 
   return (
     <MoveTreeLayout
@@ -57,6 +60,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
             />
           ) : undefined
         }
+        engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>
   );

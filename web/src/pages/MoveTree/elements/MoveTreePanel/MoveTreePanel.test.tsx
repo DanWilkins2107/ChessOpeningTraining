@@ -34,6 +34,18 @@ it.each([
   expect(screen.getByRole('tabpanel')).toHaveTextContent(emptyTitle);
 });
 
+it('shows the engine it is given on the Engine tab', () => {
+  // Given an engine to show
+  render(<MoveTreePanel engine={<p>Stockfish</p>} />);
+
+  // When the Engine tab is chosen
+  fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
+
+  // Then it shows the engine, not its empty state
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('Stockfish');
+  expect(screen.getByRole('tabpanel')).not.toHaveTextContent('No engine lines');
+});
+
 it('shows the moves it is given on the Moves tab', () => {
   // Given moves to show
   // When the panel renders with them
