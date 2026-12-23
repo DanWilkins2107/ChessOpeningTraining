@@ -472,7 +472,12 @@ it('shows the train and daily test cards together, once both have loaded', async
   await emptyHeading();
 
   // Then both cards are still loading until training progress arrives too
-  expect(screen.getAllByRole('status', { name: 'Loading' })).toHaveLength(2);
+  expect(
+    screen.getByRole('status', { name: 'Loading Train' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('status', { name: 'Loading Daily test' }),
+  ).toBeInTheDocument();
   expect(screen.queryByText('Not started')).not.toBeInTheDocument();
   act(() => releaseTraining());
   expect(await screen.findByText('Not started')).toBeInTheDocument();
@@ -480,6 +485,6 @@ it('shows the train and daily test cards together, once both have loaded', async
     screen.getByText('Get started by training your moves'),
   ).toBeInTheDocument();
   expect(
-    screen.queryByRole('status', { name: 'Loading' }),
+    screen.queryByRole('status', { name: /^Loading/ }),
   ).not.toBeInTheDocument();
 });

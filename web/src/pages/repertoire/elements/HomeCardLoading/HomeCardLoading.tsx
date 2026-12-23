@@ -13,7 +13,11 @@ type HomeCardLoadingProps = {
 export function HomeCardLoading({ tone, heading }: HomeCardLoadingProps) {
   return (
     <HomeCardFrame tone={tone} heading={heading} isStatic>
-      <div role="status" aria-label="Loading" className="home-card-loading">
+      <div
+        role="status"
+        aria-label={`Loading ${heading}`}
+        className="home-card-loading"
+      >
         <div className="home-card-loading-line" />
       </div>
     </HomeCardFrame>
