@@ -85,37 +85,34 @@ export function MoveToolbar({
   ] as const;
 
   return (
-    <div
-      className={`move-toolbar${open ? '' : ' move-toolbar-collapsed'}`}
-      role="toolbar"
-      aria-label="Move actions"
-    >
-      <div className="move-toolbar-tools">
-        {tools.map((tool) => (
-          <button
-            key={tool.key}
-            type="button"
-            className={`move-toolbar-button${tool.danger ? ' move-toolbar-delete' : ''}`}
-            disabled={!tool.on}
-            title={tool.label}
-            aria-label={tool.label}
-            onClick={tool.run}
-          >
-            <Icon d={ICONS[tool.key]} />
-            {open && <span className="move-toolbar-label">{tool.label}</span>}
-          </button>
-        ))}
-      </div>
+    <section className="editing-tools" aria-labelledby="editing-tools-heading">
       <button
         type="button"
-        className="move-toolbar-toggle"
+        className="editing-tools-header"
         aria-expanded={open}
-        aria-label={open ? 'Collapse tools' : 'Expand tools'}
-        title={open ? 'Collapse tools' : 'Expand tools'}
         onClick={() => setOpen(!open)}
       >
+        <span id="editing-tools-heading" className="editing-tools-title">
+          Editing tools
+        </span>
         <Icon d={open ? ICONS.collapse : ICONS.expand} />
       </button>
-    </div>
+      {open && (
+        <div className="editing-tools-buttons">
+          {tools.map((tool) => (
+            <button
+              key={tool.key}
+              type="button"
+              className={`editing-tools-button${tool.danger ? ' editing-tools-delete' : ''}`}
+              disabled={!tool.on}
+              onClick={tool.run}
+            >
+              <Icon d={ICONS[tool.key]} />
+              <span>{tool.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,80 +1,69 @@
-.move-toolbar {
+.editing-tools {
   position: sticky;
   top: 0;
   z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.25rem;
-  padding: 0.25rem var(--gap-sm);
   border-bottom: 1px solid var(--border);
   background: var(--surface-raised);
   font-size: var(--text-sm);
 }
 
-.move-toolbar-tools {
-  flex: 1;
+.editing-tools-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem var(--gap-sm);
+  border: none;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.editing-tools-header:hover {
+  color: var(--ink);
+}
+
+.editing-tools-buttons {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.25rem;
+  gap: 0.5rem;
+  padding: 0 var(--gap-sm) 0.6rem;
 }
 
-.move-toolbar-collapsed .move-toolbar-tools {
-  display: flex;
-}
-
-.move-toolbar-collapsed .move-toolbar-button {
-  padding: 0.25rem 0.5rem;
-}
-
-.move-toolbar-toggle {
+.editing-tools-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: stretch;
-  padding: 0 0.25rem;
-  border: none;
+  gap: 0.35rem;
+  padding: 0.4rem 0.4rem;
+  white-space: nowrap;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: none;
-  color: var(--ink-muted);
-  cursor: pointer;
-}
-
-.move-toolbar-toggle:hover {
-  background: var(--surface-muted);
-  color: var(--ink);
-}
-
-.move-toolbar-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0.35rem 0.25rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  background: none;
+  background: var(--surface-raised);
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-xs, 0.75rem);
-  line-height: 1.1;
   cursor: pointer;
 }
 
-.move-toolbar-button:hover:not(:disabled) {
-  border-color: var(--border);
+.editing-tools-button:hover:not(:disabled) {
   background: var(--surface-muted);
 }
 
-.move-toolbar-button:disabled {
-  opacity: 0.35;
+.editing-tools-button:disabled {
+  opacity: 0.4;
   cursor: default;
 }
 
-.move-toolbar-delete {
+.editing-tools-delete {
+  border-color: var(--danger);
   color: var(--danger);
 }
 
-.move-toolbar-delete:hover:not(:disabled) {
-  border-color: var(--danger);
+.editing-tools-delete:hover:not(:disabled) {
   background: var(--danger-surface);
 }
