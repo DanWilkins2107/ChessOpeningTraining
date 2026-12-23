@@ -6,11 +6,15 @@ exports[`HomeCard > matches snapshot 1`] = `
     aria-labelledby="_r_0_"
     class="home-card home-card-accent"
   >
-    <img
-      alt=""
-      class="home-card-piece"
-      src="/src/shared/pieces/bN.svg"
-    />
+    <div
+      class="home-card-watermark"
+    >
+      <img
+        alt=""
+        class="home-card-piece"
+        src="/src/shared/pieces/bN.svg"
+      />
+    </div>
     <h2
       class="home-card-heading"
       id="_r_0_"
