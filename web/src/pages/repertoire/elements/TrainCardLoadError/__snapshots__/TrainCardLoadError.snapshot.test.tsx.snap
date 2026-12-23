@@ -4,7 +4,7 @@ exports[`TrainCardLoadError > matches snapshot 1`] = `
 <div>
   <section
     aria-labelledby="_r_0_"
-    class="home-card home-card-accent home-card-static"
+    class="home-card home-card-accent"
   >
     <div
       class="home-card-watermark"

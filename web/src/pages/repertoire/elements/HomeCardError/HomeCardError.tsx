@@ -17,7 +17,6 @@ export function HomeCardError({ tone, heading, message }: HomeCardErrorProps) {
     <HomeCardFrame
       tone={tone}
       heading={heading}
-      isStatic
       watermark={<WarningIcon className="home-card-error-watermark" />}
     >
       <p className="home-card-error-message" role="alert">

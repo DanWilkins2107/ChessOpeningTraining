@@ -12,7 +12,7 @@ type HomeCardLoadingProps = {
 // The card with its heading and a bar where its progress line will be.
 export function HomeCardLoading({ tone, heading }: HomeCardLoadingProps) {
   return (
-    <HomeCardFrame tone={tone} heading={heading} isStatic>
+    <HomeCardFrame tone={tone} heading={heading}>
       <div
         role="status"
         aria-label={`Loading ${heading}`}
