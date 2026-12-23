@@ -6,11 +6,15 @@ exports[`HomeCards > matches snapshot 1`] = `
     aria-labelledby="_r_0_"
     class="home-card home-card-accent"
   >
-    <img
-      alt=""
-      class="home-card-piece"
-      src="/src/shared/pieces/bN.svg"
-    />
+    <div
+      class="home-card-watermark"
+    >
+      <img
+        alt=""
+        class="home-card-piece"
+        src="/src/shared/pieces/bN.svg"
+      />
+    </div>
     <h2
       class="home-card-heading"
       id="_r_0_"
@@ -34,11 +38,15 @@ exports[`HomeCards > matches snapshot 1`] = `
     aria-labelledby="_r_1_"
     class="home-card home-card-ink"
   >
-    <img
-      alt=""
-      class="home-card-piece"
-      src="/src/shared/pieces/bR.svg"
-    />
+    <div
+      class="home-card-watermark"
+    >
+      <img
+        alt=""
+        class="home-card-piece"
+        src="/src/shared/pieces/bR.svg"
+      />
+    </div>
     <h2
       class="home-card-heading"
       id="_r_1_"
