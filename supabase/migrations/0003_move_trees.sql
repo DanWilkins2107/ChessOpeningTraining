@@ -17,7 +17,6 @@ create table public.move_trees (
   foreign key (folder_id, owner_id) references public.folders (id, owner_id) on delete cascade
 );
 
-alter table public.move_trees enable row level security;
 revoke all on table public.move_trees from anon, authenticated;
 
 grant select on table public.move_trees to authenticated;

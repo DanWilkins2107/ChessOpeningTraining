@@ -15,7 +15,6 @@ create table public.folders (
   foreign key (parent_id, owner_id) references public.folders (id, owner_id) on delete cascade
 );
 
-alter table public.folders enable row level security;
 revoke all on table public.folders from anon, authenticated;
 
 grant select on table public.folders to authenticated;

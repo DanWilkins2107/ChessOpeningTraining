@@ -17,7 +17,6 @@ create table public.daily_tests (
   check (score is null or line_index = 10)
 );
 
-alter table public.daily_tests enable row level security;
 revoke all on table public.daily_tests from anon, authenticated;
 
 grant select on table public.daily_tests to authenticated;

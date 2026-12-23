@@ -6,7 +6,6 @@ create table public.training_days (
   primary key (owner_id, day)
 );
 
-alter table public.training_days enable row level security;
 revoke all on table public.training_days from anon, authenticated;
 
 grant select on table public.training_days to authenticated;

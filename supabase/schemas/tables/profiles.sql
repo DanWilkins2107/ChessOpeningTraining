@@ -4,7 +4,6 @@ create table public.profiles (
   show_move_hints boolean not null default true
 );
 
-alter table public.profiles enable row level security;
 revoke all on table public.profiles from anon, authenticated;
 
 grant select on table public.profiles to authenticated;

@@ -18,7 +18,6 @@ create table public.training_events (
 
 create index training_events_owner_id_side_id_idx on public.training_events (owner_id, side, id);
 
-alter table public.training_events enable row level security;
 revoke all on table public.training_events from anon, authenticated;
 
 grant select on table public.training_events to authenticated;
