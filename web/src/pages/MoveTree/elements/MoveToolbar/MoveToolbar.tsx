@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import './MoveToolbar.css';
 
@@ -26,10 +27,8 @@ function indexes(tree: MoveNode[], line: string[]) {
 type MoveToolbarProps = {
   line: string[];
   tree: MoveNode[];
-  notice: string | null;
   onMainLine: () => void;
   onPromote: () => void;
-  onNewTree: () => void;
   onDelete: () => void;
 };
 
@@ -49,22 +48,21 @@ const Icon = ({ d }: { d: string }) => (
 const ICONS = {
   mainLine: 'M4 12h16M14 6l6 6-6 6',
   promote: 'M12 19V5M5 12l7-7 7 7',
-  newTree:
-    'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',
   delete: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+  collapse: 'M6 15l6-6 6 6',
+  expand: 'M6 9l6 6 6-6',
 };
 
 export function MoveToolbar({
   line,
   tree,
-  notice,
   onMainLine,
   onPromote,
-  onNewTree,
   onDelete,
 }: MoveToolbarProps) {
+  const [open, setOpen] = useState(true);
   const picked = line.length > 0;
-  const { out, after } = indexes(tree, line);
+  const { out } = indexes(tree, line);
   const onMain = out.every((i) => i === 0);
   const first = out[out.length - 1] === 0;
 
@@ -74,66 +72,50 @@ export function MoveToolbar({
       label: 'Make main line',
       on: picked && !onMain,
       run: onMainLine,
+      danger: false,
     },
     {
       key: 'promote',
       label: 'Promote',
       on: picked && !first,
       run: onPromote,
+      danger: false,
     },
-    {
-      key: 'newTree',
-      label: 'New tree',
-      on: picked,
-      run: onNewTree,
-    },
+    { key: 'delete', label: 'Delete', on: picked, run: onDelete, danger: true },
   ] as const;
 
   return (
-    <div className="move-toolbar" role="toolbar" aria-label="Move actions">
-      <div className="move-toolbar-status" aria-live="polite">
-        {notice ??
-          (picked ? (
-            <>
-              <strong>{moveName(line)}</strong>
-              <span className="move-toolbar-muted">
-                {onMain ? ' main line' : ' sideline'}
-                {after > 0
-                  ? ` · ${after} move${after === 1 ? '' : 's'} after`
-                  : ''}
-              </span>
-            </>
-          ) : (
-            <span className="move-toolbar-muted">Pick a move to edit it</span>
-          ))}
-      </div>
+    <div
+      className={`move-toolbar${open ? '' : ' move-toolbar-collapsed'}`}
+      role="toolbar"
+      aria-label="Move actions"
+    >
       <div className="move-toolbar-tools">
         {tools.map((tool) => (
           <button
             key={tool.key}
             type="button"
-            className="move-toolbar-button"
+            className={`move-toolbar-button${tool.danger ? ' move-toolbar-delete' : ''}`}
             disabled={!tool.on}
             title={tool.label}
             aria-label={tool.label}
             onClick={tool.run}
           >
             <Icon d={ICONS[tool.key]} />
-            <span className="move-toolbar-label">{tool.label}</span>
+            {open && <span className="move-toolbar-label">{tool.label}</span>}
           </button>
         ))}
-        <button
-          type="button"
-          className="move-toolbar-button move-toolbar-delete"
-          disabled={!picked}
-          title="Delete move and what follows"
-          aria-label="Delete"
-          onClick={onDelete}
-        >
-          <Icon d={ICONS.delete} />
-          <span className="move-toolbar-label">Delete</span>
-        </button>
       </div>
+      <button
+        type="button"
+        className="move-toolbar-toggle"
+        aria-expanded={open}
+        aria-label={open ? 'Collapse tools' : 'Expand tools'}
+        title={open ? 'Collapse tools' : 'Expand tools'}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon d={open ? ICONS.collapse : ICONS.expand} />
+      </button>
     </div>
   );
 }

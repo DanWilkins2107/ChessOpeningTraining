@@ -1,5 +1,5 @@
-import { useMemo, useReducer, useState } from 'react';
-import { MoveToolbar, moveName } from '../MoveToolbar/MoveToolbar';
+import { useMemo, useReducer } from 'react';
+import { MoveToolbar } from '../MoveToolbar/MoveToolbar';
 import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
@@ -22,7 +22,6 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const [notice, setNotice] = useState<string | null>(null);
 
   return (
     <MoveTreeLayout
@@ -55,23 +54,14 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
               <MoveToolbar
                 line={line}
                 tree={state.tree}
-                notice={notice}
                 onMainLine={() => dispatch({ type: 'mainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
-                onNewTree={() =>
-                  setNotice(
-                    `New move tree from ${moveName(line)} (not built yet)`,
-                  )
-                }
                 onDelete={() => dispatch({ type: 'delete' })}
               />
               <MoveList
                 tree={state.tree}
                 current={line}
-                onJump={(to) => {
-                  setNotice(null);
-                  dispatch({ type: 'jump', line: to });
-                }}
+                onJump={(to) => dispatch({ type: 'jump', line: to })}
               />
             </div>
           ) : undefined
