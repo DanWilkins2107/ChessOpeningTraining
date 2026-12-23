@@ -8,18 +8,8 @@
   background: var(--accent-surface);
 }
 
-.folder-tile-icon {
-  width: var(--size-xs);
-  height: var(--size-xs);
-  fill: var(--accent);
-}
-
 .folder-tile-large {
+  --folder-icon-size: var(--size-md);
   width: var(--size-2xl);
   height: var(--size-2xl);
-}
-
-.folder-tile-large .folder-tile-icon {
-  width: var(--size-md);
-  height: var(--size-md);
 }
