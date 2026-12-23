@@ -1,0 +1,41 @@
+// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
+import { confidencePercent } from '../confidencePercent/confidencePercent';
+import { confidenceWeight } from '../confidenceWeight/confidenceWeight';
+import type { Exercise } from '../Exercise/Exercise';
+import { levelWeight } from '../levelWeight/levelWeight';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { recencyWeight } from '../recencyWeight/recencyWeight';
+import { Side } from '../../shared/Side/Side';
+import type { TrainingSession } from '../TrainingSession/TrainingSession';
+
+type Trees = Record<Side, MoveNode[]>;
+type Candidate = { exercise: Exercise; weight: number };
+
+export const weighExercises = (
+  trees: Trees,
+  { exercises, history }: TrainingSession,
+  pool: Exercise[],
+): Candidate[] => {
+  const percent = repertoirePercent(trees);
+  return pool.map((exercise) => ({
+    exercise,
+    weight:
+      levelWeight(trees, exercise) *
+      recencyWeight(exercise, history) *
+      confidenceWeight(exercise, percent) *
+      Math.sqrt(unfinished(exercises, exercise.type)),
+  }));
+};
+
+const repertoirePercent = (trees: Trees) =>
+  confidencePercent(
+    Object.values(Side).map((side) => ({ side, moves: trees[side] })),
+  );
+
+const unfinished = (
+  exercises: TrainingSession['exercises'],
+  type: Exercise['type'],
+) =>
+  exercises.filter(
+    (exercise) => exercise.type === type && exercise.status !== 'finished',
+  ).length;
