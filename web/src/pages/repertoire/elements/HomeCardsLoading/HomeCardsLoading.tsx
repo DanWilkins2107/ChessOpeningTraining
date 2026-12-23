@@ -1,12 +1,13 @@
-import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
-import './HomeCardsLoading.css';
+import { DAILY_TEST_CARD_HEADING } from '../DailyTestCard/DailyTestCard.constants';
+import { HomeCardLoading } from '../HomeCardLoading/HomeCardLoading';
+import { TRAIN_CARD_HEADING } from '../TrainCard/TrainCard.constants';
 
-// One placeholder per home card, so the cards come in together.
+// Both cards show their headings while they load, so they come in together.
 export function HomeCardsLoading() {
   return (
     <>
-      <Skeleton label="Loading your cards" className="home-cards-loading" />
-      <Skeleton className="home-cards-loading" />
+      <HomeCardLoading tone="accent" heading={TRAIN_CARD_HEADING} />
+      <HomeCardLoading tone="ink" heading={DAILY_TEST_CARD_HEADING} />
     </>
   );
 }
