@@ -1,3 +1,4 @@
+import './meta/testLog/testLog.js';
 import { execSync } from 'node:child_process';
 import { inspect } from 'node:util';
 import { configDefaults, defineConfig } from 'vitest/config';

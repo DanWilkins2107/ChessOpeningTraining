@@ -1,3 +1,4 @@
+import './meta/testLog/testLog.js';
 import { defineConfig } from 'vitest/config';
 
 // Separate from vitest.config.ts, which reads the test stack's status as it
