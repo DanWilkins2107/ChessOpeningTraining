@@ -17,7 +17,7 @@ import {
   Loading,
 } from '../../../../tests-shared/loadStates';
 import { move } from '../../../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../../../tests-shared/moveTreesRequests';
+import { isMoveTreesRequest } from '../../tests-shared/moveTreesRequests';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { useSaveMoves } from '../useSaveMoves/useSaveMoves';
 import { useMoves } from './useMoves';

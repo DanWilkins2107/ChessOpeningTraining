@@ -9,7 +9,7 @@ import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { MOVES_QUERY_KEY } from '../useMoves/useMoves.constants';
 import { isMovesCapError } from '../../../../elements/isMovesCapError/isMovesCapError';
 import { leaves, move } from '../../../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../../../tests-shared/moveTreesRequests';
+import { isMoveTreesRequest } from '../../tests-shared/moveTreesRequests';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { useSaveMoves } from './useSaveMoves';
 
