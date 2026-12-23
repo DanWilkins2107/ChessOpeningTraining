@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
+import { move } from '../../tests-shared/moveNode';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
@@ -162,6 +163,37 @@ it('requests the name and side, then the moves, once each', async () => {
     { select: 'name,side', id: `eq.${mainLineId}` },
     { select: 'moves', id: `eq.${mainLineId}` },
   ]);
+});
+
+it('reopens with moves saved elsewhere since it was last open', async () => {
+  // Given a move tree opened, then left
+  await moveTreeOwner.signIn();
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({ name: 'Two tabs', side: 'white', moves: [move('e4')] })
+    .select('id')
+    .single();
+  if (error) throw error;
+  const memoryRouter = await renderPageAt(`/tree/${data.id}`);
+  await screen.findByRole('button', { name: '1. e4' });
+  await act(() => memoryRouter.navigate('/tree/ab12'));
+
+  // When newer moves are saved in another tab, and it is opened again
+  const saved = await client
+    .from('move_trees')
+    .update({ moves: [move('d4')] })
+    .eq('id', data.id);
+  if (saved.error) throw saved.error;
+  await act(() => memoryRouter.navigate(`/tree/${data.id}`));
+
+  // Then the editor starts from the newer moves
+  expect(
+    await screen.findByRole('button', { name: '1. d4' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: '1. e4' }),
+  ).not.toBeInTheDocument();
 });
 
 it('shows the saved moves, and saves a move played on the board', async () => {
