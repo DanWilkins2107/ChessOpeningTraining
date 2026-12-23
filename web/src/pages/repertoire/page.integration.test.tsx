@@ -165,6 +165,31 @@ it('lists a move tree that saves after its row was swapped for the folder one', 
   expect(screen.getByLabelText('Folder name')).toHaveFocus();
 });
 
+it('leaves focus on a name being typed in one folder when a save in another finishes', async () => {
+  // Given a user who has just submitted a new move tree in one folder
+  const moving = await createTestUser();
+  const client = await moving.signedInClient();
+  await insert(client, 'folders', { name: 'Slav' });
+  await insert(client, 'folders', { name: 'Benoni' });
+  await moving.signIn();
+  await renderSettledAt('/repertoire');
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Slav',
+  });
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Exchange');
+
+  // When they start naming a folder in the other before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Benoni' }));
+
+  // Then the first folder's row closes without taking focus
+  await waitFor(() =>
+    expect(newTree).toHaveAttribute('aria-expanded', 'false'),
+  );
+  expect(screen.getByRole('link', { name: /Exchange/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
 it('closes the naming row on Escape, back to the empty state', async () => {
   // Given a user with nothing yet, naming a first folder
   const escaping = await createTestUser();
