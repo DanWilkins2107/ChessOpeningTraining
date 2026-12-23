@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- 54cc6649 2027-01-29 landed ahead of the repertoire page, its first consumer.
 import { HomeCard } from '../HomeCard/HomeCard';
 import knight from '../../../../shared/pieces/bN.svg';
 import { TRAIN_ROUTE_PATH } from './TrainCard.constants';
@@ -8,15 +7,13 @@ type TrainCardProps = {
   movesTrainedToday: number;
 };
 
-function lastTrainedText(days: number | null) {
-  if (days === null) return 'Not trained yet';
-  if (days === 0) return 'Last trained today';
+// One line: today's move count if trained today, else when they last trained.
+function progressText(days: number | null, movesToday: number) {
+  if (days === null) return 'Get started by training your moves';
+  if (days === 0)
+    return `${movesToday} ${movesToday === 1 ? 'move' : 'moves'} trained today`;
   if (days === 1) return 'Last trained yesterday';
   return `Last trained ${days} days ago`;
-}
-
-function movesTrainedText(moves: number) {
-  return `${moves} ${moves === 1 ? 'move' : 'moves'} trained today`;
 }
 
 export function TrainCard({
@@ -28,10 +25,7 @@ export function TrainCard({
       tone="accent"
       piece={knight}
       heading="Train"
-      stats={[
-        lastTrainedText(daysSinceLastTrained),
-        movesTrainedText(movesTrainedToday),
-      ]}
+      stats={[progressText(daysSinceLastTrained, movesTrainedToday)]}
       action={{ to: TRAIN_ROUTE_PATH, label: 'Start training' }}
     />
   );

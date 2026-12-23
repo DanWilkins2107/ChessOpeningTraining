@@ -8,8 +8,9 @@ create table public.move_trees (
   side text not null check (side in ('white', 'black')),
   moves jsonb not null default '[]',
   created_at timestamptz not null default now(),
-  -- Set by append_move_tree_position on insert, then by move_move_tree.
-  position int not null check (position >= 0),
+  -- Set by append_move_tree_position on insert, then by move_move_tree. The default only lets inserts, and the
+  -- generated types, leave it out.
+  position int not null default 0 check (position >= 0),
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
   unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
   -- Keeps a move tree out of another user's folder. A null folder_id puts it at the top level.

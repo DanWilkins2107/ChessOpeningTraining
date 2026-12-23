@@ -4,8 +4,9 @@ create table public.folders (
   parent_id uuid check (parent_id <> id),
   name text not null check (name = trim(name) and char_length(name) between 1 and 100),
   created_at timestamptz not null default now(),
-  -- Set by append_folder_position on insert, then by move_folder.
-  position int not null check (position >= 0),
+  -- Set by append_folder_position on insert, then by move_folder. The default only lets inserts, and the generated
+  -- types, leave it out.
+  position int not null default 0 check (position >= 0),
   -- Target of move_trees' (folder_id, owner_id) and folders' (parent_id, owner_id) foreign keys.
   unique (id, owner_id),
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, parent_id) index.
