@@ -1,0 +1,128 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BookPanel > matches snapshot 1`] = `
+<div>
+  <table
+    class="book-panel"
+  >
+    <thead>
+      <tr>
+        <th
+          scope="col"
+        >
+          Move
+        </th>
+        <th
+          scope="col"
+        >
+          Games
+        </th>
+        <th
+          class="book-panel-share"
+          scope="col"
+        >
+          Share
+        </th>
+        <th
+          class="book-panel-results"
+          scope="col"
+        >
+          White / Draw / Black
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <button
+            aria-label="Play e4"
+            class="book-panel-move"
+            type="button"
+          >
+            e4
+          </button>
+        </td>
+        <td>
+          100
+        </td>
+        <td
+          class="book-panel-share"
+        >
+          50
+          %
+        </td>
+        <td>
+          <div
+            aria-label="White 50%, draw 5%, black 45%"
+            class="result-bar"
+            role="img"
+          >
+            <span
+              class="result-bar-white"
+              style="flex-grow: 50;"
+            >
+              50%
+            </span>
+            <span
+              class="result-bar-draw"
+              style="flex-grow: 5;"
+            />
+            <span
+              class="result-bar-black"
+              style="flex-grow: 45;"
+            >
+              45%
+            </span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <button
+            aria-label="Play d4"
+            class="book-panel-move"
+            type="button"
+          >
+            d4
+          </button>
+        </td>
+        <td>
+          100
+        </td>
+        <td
+          class="book-panel-share"
+        >
+          50
+          %
+        </td>
+        <td>
+          <div
+            aria-label="White 40%, draw 20%, black 40%"
+            class="result-bar"
+            role="img"
+          >
+            <span
+              class="result-bar-white"
+              style="flex-grow: 40;"
+            >
+              40%
+            </span>
+            <span
+              class="result-bar-draw"
+              style="flex-grow: 20;"
+            >
+              20%
+            </span>
+            <span
+              class="result-bar-black"
+              style="flex-grow: 40;"
+            >
+              40%
+            </span>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+`;
