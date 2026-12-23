@@ -10,13 +10,13 @@ import type { Side } from '../../shared/Side/Side';
 
 type Trees = Record<Side, MoveNode[]>;
 
-const sessionOn = (trees: Trees, history: Exercise[] = []) => ({
+const startingSession = (trees: Trees, history: Exercise[] = []) => ({
   exercises: deriveExercises(trees),
   pool: [],
   history,
 });
 const pickFrom = (trees: Trees, roll: number, history?: Exercise[]) =>
-  pickExercise(trees, sessionOn(trees, history), always(roll));
+  pickExercise(trees, startingSession(trees, history), always(roll));
 
 const finishedLines = {
   white: [
@@ -25,8 +25,8 @@ const finishedLines = {
   ],
   black: [],
 };
-const e4Line = buildExercise({ path: ['e4', 'e5', 'Nf3'] });
-const d4Line = buildExercise({ path: ['d4', 'd5', 'c4'] });
+const kingPawnLine = buildExercise({ path: ['e4', 'e5', 'Nf3'] });
+const queenPawnLine = buildExercise({ path: ['d4', 'd5', 'c4'] });
 
 it('has nothing to pick from empty trees', () => {
   // Given empty white and black trees
@@ -45,7 +45,7 @@ it('draws the first exercise for a roll inside its weight', () => {
   const picked = pickFrom(finishedLines, 0.25);
 
   // Then the first line is picked
-  expect(picked?.exercise).toEqual(e4Line);
+  expect(picked?.exercise).toEqual(kingPawnLine);
 });
 
 it('draws the next exercise for a roll on the boundary', () => {
@@ -55,7 +55,7 @@ it('draws the next exercise for a roll on the boundary', () => {
   const picked = pickFrom(finishedLines, 0.5);
 
   // Then the second line is picked
-  expect(picked?.exercise).toEqual(d4Line);
+  expect(picked?.exercise).toEqual(queenPawnLine);
 });
 
 it('draws the last exercise for a roll at the very top', () => {
@@ -65,17 +65,17 @@ it('draws the last exercise for a roll at the very top', () => {
   const picked = pickFrom(finishedLines, 1);
 
   // Then the second line is picked
-  expect(picked?.exercise).toEqual(d4Line);
+  expect(picked?.exercise).toEqual(queenPawnLine);
 });
 
 it('revises finished exercises evenly but holds back recent ones', () => {
   // Given two finished lines, the e4 line last picked
 
   // When an exercise is picked with a roll of a tenth
-  const picked = pickFrom(finishedLines, 0.1, [e4Line]);
+  const picked = pickFrom(finishedLines, 0.1, [kingPawnLine]);
 
   // Then the e4 line, held back to 0.006 against 0.6, loses to the d4 line
-  expect(picked?.exercise).toEqual(d4Line);
+  expect(picked?.exercise).toEqual(queenPawnLine);
 });
 
 it('picks only from the pool while there is something to learn', () => {
@@ -106,7 +106,7 @@ it('weighs the pool by level', () => {
   const picked = pickFrom(trees, 0.75);
 
   // Then the line at level 1, with four fifths of the weight, is picked
-  expect(picked?.exercise).toEqual(e4Line);
+  expect(picked?.exercise).toEqual(kingPawnLine);
 });
 
 it('records the pick and the pool in the session', () => {
@@ -115,12 +115,12 @@ it('records the pick and the pool in the session', () => {
   const newLine = buildExercise({ path: ['d4'] });
 
   // When an exercise is picked
-  const picked = pickFrom(trees, 0, [e4Line]);
+  const picked = pickFrom(trees, 0, [kingPawnLine]);
 
   // Then the session's pool holds the new line and its history ends with it
   expect(picked?.session).toEqual({
     exercises: deriveExercises(trees),
     pool: [newLine],
-    history: [e4Line, newLine],
+    history: [kingPawnLine, newLine],
   });
 });
