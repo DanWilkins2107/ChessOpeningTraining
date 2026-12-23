@@ -13,15 +13,38 @@ exports[`Repertoire > matches snapshot 1`] = `
     <div
       class="repertoire-cards"
     >
-      <div
-        aria-label="Loading your cards"
-        class="home-cards-loading"
-        role="status"
-      />
-      <div
-        aria-hidden="true"
-        class="home-cards-loading"
-      />
+      <section
+        aria-labelledby="_r_0_"
+        class="home-card home-card-accent home-card-static"
+      >
+        <h2
+          class="home-card-heading"
+          id="_r_0_"
+        >
+          Train
+        </h2>
+        <span
+          aria-label="Loading"
+          class="home-card-loading-line"
+          role="status"
+        />
+      </section>
+      <section
+        aria-labelledby="_r_1_"
+        class="home-card home-card-ink home-card-static"
+      >
+        <h2
+          class="home-card-heading"
+          id="_r_1_"
+        >
+          Daily test
+        </h2>
+        <span
+          aria-label="Loading"
+          class="home-card-loading-line"
+          role="status"
+        />
+      </section>
     </div>
     <section
       class="repertoire"
