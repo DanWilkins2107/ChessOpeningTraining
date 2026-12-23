@@ -47,7 +47,6 @@
   --text-xl: 2rem;
 
   --shadow: 0 1px 3px rgb(31 41 55 / 8%), 0 4px 12px rgb(31 41 55 / 6%);
-  --shadow-raised: 0 10px 24px rgb(31 41 55 / 14%);
 
   --content-width: 64rem;
   /* Fixed, so a page can size itself to the screen below it. */
