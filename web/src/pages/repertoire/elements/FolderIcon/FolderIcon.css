@@ -1,0 +1,6 @@
+/* Set --folder-icon-size to draw it larger. */
+.folder-icon {
+  width: var(--folder-icon-size, var(--size-xs));
+  height: var(--folder-icon-size, var(--size-xs));
+  fill: var(--accent);
+}
