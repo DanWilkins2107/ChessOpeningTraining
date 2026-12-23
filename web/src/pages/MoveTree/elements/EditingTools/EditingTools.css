@@ -1,0 +1,97 @@
+/* Runs edge to edge under the tabs, cancelling the panel's padding, and stays
+   there while the moves scroll. */
+.editing-tools {
+  position: sticky;
+  top: calc(-1 * var(--gap-md));
+  z-index: 1;
+  margin: calc(-1 * var(--gap-md)) calc(-1 * var(--gap-md)) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.editing-tools-heading {
+  font-size: var(--text-sm);
+}
+
+.editing-tools-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--gap-sm) var(--gap-md);
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editing-tools-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.editing-tools-toggle[aria-expanded='true'] .editing-tools-chevron {
+  transform: rotate(180deg);
+}
+
+/* "Make main line" needs more room than the others */
+.editing-tools-buttons {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+
+.editing-tools-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.25rem;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.editing-tools-button + .editing-tools-button {
+  border-left: 1px solid var(--border);
+}
+
+.editing-tools-delete {
+  color: var(--danger);
+}
+
+.editing-tools-button:hover:not(:disabled) {
+  background: var(--accent-surface);
+}
+
+.editing-tools-delete:hover:not(:disabled) {
+  background: var(--danger-surface);
+}
+
+/* Fades the text and icon but not the lines between the tools */
+.editing-tools-button:disabled {
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+  cursor: default;
+}
+
+.editing-tools-delete:disabled {
+  color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.editing-tools-toggle:focus-visible,
+.editing-tools-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
