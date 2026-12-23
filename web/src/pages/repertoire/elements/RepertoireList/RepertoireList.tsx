@@ -1,27 +1,19 @@
 import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
 import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
-import { FolderItem } from '../FolderItem/FolderItem';
-import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from '../NewFolderIcon/NewFolderIcon';
-import { RepertoireCard } from '../RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
+import { RepertoireTree } from '../RepertoireTree/RepertoireTree';
 import { useNamingRow } from '../useNamingRow/useNamingRow';
 import { useRepertoire } from '../useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
 export function RepertoireList() {
-  const repertoire = useRepertoire();
+  const { folders, move_trees, refetch } = useRepertoire();
   const { naming, closed, opener, open, toggle, close } = useNamingRow();
-  const folders = repertoire.folders.filter(
-    (folder) => folder.parent_id === null,
-  );
-  const moveTrees = repertoire.move_trees.filter(
-    (moveTree) => moveTree.folder_id === null,
-  );
-  const empty = folders.length === 0 && moveTrees.length === 0;
+  const empty = folders.length === 0 && move_trees.length === 0;
 
   async function folderCreated() {
-    await repertoire.refetch();
+    await refetch();
     close();
   }
 
@@ -51,27 +43,13 @@ export function RepertoireList() {
           </button>
         )}
       </RepertoireHeader>
-      <RepertoireCard>
-        <ul className="repertoire-list">
-          {naming && (
-            <li>
-              <CreateFolderForm onCreated={folderCreated} onCancel={close} />
-            </li>
-          )}
-          {folders.map((folder) => (
-            <FolderItem
-              key={folder.id}
-              folder={folder}
-              moveTrees={repertoire.move_trees.filter(
-                (moveTree) => moveTree.folder_id === folder.id,
-              )}
-            />
-          ))}
-          {moveTrees.map((moveTree) => (
-            <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
-          ))}
-        </ul>
-      </RepertoireCard>
+      <RepertoireTree>
+        {naming && (
+          <li>
+            <CreateFolderForm onCreated={folderCreated} onCancel={close} />
+          </li>
+        )}
+      </RepertoireTree>
     </>
   );
 }
