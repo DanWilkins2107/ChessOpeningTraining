@@ -5,7 +5,9 @@ exports[`BookPanel > matches snapshot 1`] = `
   <table
     class="book-panel"
   >
-    <thead>
+    <thead
+      class="book-table-head"
+    >
       <tr>
         <th
           scope="col"
@@ -18,13 +20,13 @@ exports[`BookPanel > matches snapshot 1`] = `
           Games
         </th>
         <th
-          class="book-panel-share"
+          class="book-table-head-share"
           scope="col"
         >
           Share
         </th>
         <th
-          class="book-panel-results"
+          class="book-table-head-results"
           scope="col"
         >
           White / Draw / Black
@@ -32,11 +34,13 @@ exports[`BookPanel > matches snapshot 1`] = `
       </tr>
     </thead>
     <tbody>
-      <tr>
+      <tr
+        class="book-row"
+      >
         <td>
           <button
             aria-label="Play e4"
-            class="book-panel-move"
+            class="book-row-move"
             type="button"
           >
             e4
@@ -46,7 +50,7 @@ exports[`BookPanel > matches snapshot 1`] = `
           100
         </td>
         <td
-          class="book-panel-share"
+          class="book-row-share"
         >
           50
           %
@@ -76,11 +80,13 @@ exports[`BookPanel > matches snapshot 1`] = `
           </div>
         </td>
       </tr>
-      <tr>
+      <tr
+        class="book-row"
+      >
         <td>
           <button
             aria-label="Play d4"
-            class="book-panel-move"
+            class="book-row-move"
             type="button"
           >
             d4
@@ -90,7 +96,7 @@ exports[`BookPanel > matches snapshot 1`] = `
           100
         </td>
         <td
-          class="book-panel-share"
+          class="book-row-share"
         >
           50
           %

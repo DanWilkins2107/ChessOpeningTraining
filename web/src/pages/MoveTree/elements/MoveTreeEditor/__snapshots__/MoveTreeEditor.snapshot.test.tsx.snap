@@ -959,7 +959,9 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           <table
             class="book-panel"
           >
-            <thead>
+            <thead
+              class="book-table-head"
+            >
               <tr>
                 <th
                   scope="col"
@@ -972,13 +974,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   Games
                 </th>
                 <th
-                  class="book-panel-share"
+                  class="book-table-head-share"
                   scope="col"
                 >
                   Share
                 </th>
                 <th
-                  class="book-panel-results"
+                  class="book-table-head-results"
                   scope="col"
                 >
                   White / Draw / Black
@@ -986,11 +988,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play e4"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     e4
@@ -1000,7 +1004,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   4.8m
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   49
                   %
@@ -1030,11 +1034,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play d4"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     d4
@@ -1044,7 +1050,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   3.4m
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   35
                   %
@@ -1074,11 +1080,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play Nf3"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     Nf3
@@ -1088,7 +1096,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   812k
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   8
                   %
@@ -1118,11 +1126,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play c4"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     c4
@@ -1132,7 +1142,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   540.1k
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   6
                   %
@@ -1162,11 +1172,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play e3"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     e3
@@ -1176,7 +1188,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   98.3k
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   1
                   %
@@ -1206,11 +1218,13 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   </div>
                 </td>
               </tr>
-              <tr>
+              <tr
+                class="book-row"
+              >
                 <td>
                   <button
                     aria-label="Play g3"
-                    class="book-panel-move"
+                    class="book-row-move"
                     type="button"
                   >
                     g3
@@ -1220,7 +1234,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
                   61.9k
                 </td>
                 <td
-                  class="book-panel-share"
+                  class="book-row-share"
                 >
                   1
                   %

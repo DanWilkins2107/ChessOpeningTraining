@@ -1,0 +1,16 @@
+.book-table-head th {
+  padding: 0.25rem var(--gap-sm);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+}
+
+.book-table-head .book-table-head-share {
+  text-align: right;
+}
+
+.book-table-head-results {
+  width: 50%;
+}
