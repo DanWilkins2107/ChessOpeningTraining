@@ -1,12 +1,11 @@
+/* Runs edge to edge under the tabs, cancelling the panel's padding. */
 .editing-tools {
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--gap-md));
   z-index: 1;
-  margin-bottom: var(--gap-md);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--accent-surface);
-  box-shadow: var(--shadow);
+  margin: calc(-1 * var(--gap-md)) calc(-1 * var(--gap-md)) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
   font-size: var(--text-sm);
 }
 
@@ -15,24 +14,19 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem var(--gap-sm);
+  padding: 0.5rem var(--gap-md);
   border: none;
-  background: none;
+  background: var(--surface-muted);
   color: var(--ink);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.editing-tools-header:hover {
-  color: var(--ink);
-}
-
 .editing-tools-buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  padding: 0 var(--gap-sm) 0.6rem;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  border-top: 1px solid var(--border);
 }
 
 .editing-tools-button {
@@ -40,27 +34,38 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.4rem 0.4rem;
+  padding: 0.65rem 0.25rem;
   white-space: nowrap;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
+  border: none;
+  background: none;
   color: var(--ink);
   font: inherit;
   cursor: pointer;
+}
+
+.editing-tools-button + .editing-tools-button {
+  border-left: 1px solid var(--border);
 }
 
 .editing-tools-button:hover:not(:disabled) {
   background: var(--surface-muted);
 }
 
-.editing-tools-button:disabled {
+.editing-tools-button:disabled > * {
   opacity: 0.4;
+}
+
+.editing-tools-button:disabled {
   cursor: default;
 }
 
+.editing-tools-header:focus-visible,
+.editing-tools-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .editing-tools-delete {
-  border-color: var(--danger);
   color: var(--danger);
 }
 
