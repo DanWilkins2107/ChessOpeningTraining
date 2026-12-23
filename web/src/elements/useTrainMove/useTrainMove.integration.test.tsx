@@ -1,12 +1,10 @@
-import { QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { Suspense } from 'react';
-import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { localDay } from '../../shared/localDay/localDay';
 import { Side } from '../../shared/Side/Side';
 import { buildConfidence } from '../Confidence/Confidence.builder.test';
 import { chosenTree, move } from '../../tests-shared/moveNode';
+import { queryWrapper } from '../../tests-shared/queryWrapper';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
@@ -54,15 +52,9 @@ async function renderTrainMoveTestingHarness() {
   await answerE4OnServer(trainer.user.id, true);
   await answerE4OnServer(trainer.user.id, true);
   await trainer.signIn();
-  const client = createQueryClient();
-  const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={client}>
-      <Suspense>{children}</Suspense>
-    </QueryClientProvider>
-  );
   const { result } = renderHook(
-    () => ({ ...useTrainMove(TREES), confidences: useConfidences() }),
-    { wrapper },
+    () => ({ ...useTrainMove(CHOSEN_TREES), confidences: useConfidences() }),
+    { wrapper: queryWrapper(createQueryClient()) },
   );
   await waitFor(() =>
     expect(result.current?.confidences).toEqual([
@@ -72,7 +64,7 @@ async function renderTrainMoveTestingHarness() {
   return { result, trainerId: trainer.user.id };
 }
 
-const TREES = [chosenTree('e4-tree', [move('e4')])];
+const CHOSEN_TREES = [chosenTree('e4-tree', [move('e4')])];
 const E4_RIGHT = { side: Side.White, path: ['e4'], correct: true };
 
 it('updates the confidence without waiting for the send', async () => {
