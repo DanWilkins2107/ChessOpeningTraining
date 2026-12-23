@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { sameExercise } from './sameExercise';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 import { Side } from '../../shared/Side/Side';
 
 it('matches an exercise with the same type, side and path', () => {
