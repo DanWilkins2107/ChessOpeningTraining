@@ -4,6 +4,11 @@
   padding-right: 0.75rem;
 }
 
+/* Mid-drag, only where the drop lands is marked. */
+body:not(.tree-dragging) .folder-item-row:hover {
+  background: var(--surface-page);
+}
+
 .folder-item-row > :first-child {
   flex: 1;
   min-width: 0;
