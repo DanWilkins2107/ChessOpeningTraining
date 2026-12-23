@@ -1,0 +1,42 @@
+-- moves holds a MoveNode[] that movesSchema (web/src/elements/movesSchema/movesSchema.ts) loads. A change to the
+-- shape validate_move_tree_moves checks must change that schema too.
+create table public.move_trees (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references auth.users on delete cascade,
+  folder_id uuid,
+  name text not null check (name = trim(name) and char_length(name) between 1 and 100),
+  side text not null check (side in ('white', 'black')),
+  moves jsonb not null default '[]',
+  created_at timestamptz not null default now(),
+  -- Set by append_move_tree_position on insert, then by move_move_tree. The default only lets inserts, and the
+  -- generated types, leave it out.
+  position int not null default 0 check (position >= 0),
+  -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
+  unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
+  -- Keeps a move tree out of another user's folder. A null folder_id puts it at the top level.
+  foreign key (folder_id, owner_id) references public.folders (id, owner_id) on delete cascade
+);
+
+revoke all on table public.move_trees from anon, authenticated;
+
+grant select on table public.move_trees to authenticated;
+create policy "Owners read their move trees" on public.move_trees
+  for select to authenticated
+  using (owner_id = (select auth.uid()));
+
+grant insert (folder_id, name, side, moves) on table public.move_trees to authenticated;
+create policy "Owners create their move trees" on public.move_trees
+  for insert to authenticated
+  with check (owner_id = (select auth.uid()));
+
+-- Moves go through move_move_tree, which renumbers both the old and new siblings.
+grant update (name, side, moves) on table public.move_trees to authenticated;
+create policy "Owners update their move trees" on public.move_trees
+  for update to authenticated
+  using (owner_id = (select auth.uid()))
+  with check (owner_id = (select auth.uid()));
+
+grant delete on table public.move_trees to authenticated;
+create policy "Owners delete their move trees" on public.move_trees
+  for delete to authenticated
+  using (owner_id = (select auth.uid()));

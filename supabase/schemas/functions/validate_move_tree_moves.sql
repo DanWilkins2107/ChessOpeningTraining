@@ -1,6 +1,4 @@
--- Lets each move carry an optional comment of 1 to 1000 characters. movesSchema
--- (web/src/elements/movesSchema/movesSchema.ts) mirrors this check, so must change with it.
-create or replace function public.validate_move_tree_moves()
+create function public.validate_move_tree_moves()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -49,3 +47,8 @@ begin
   return new;
 end;
 $$;
+revoke all on function public.validate_move_tree_moves() from public, anon, authenticated;
+
+create trigger validate_move_tree_moves
+  before insert or update of moves on public.move_trees
+  for each row execute function public.validate_move_tree_moves();
