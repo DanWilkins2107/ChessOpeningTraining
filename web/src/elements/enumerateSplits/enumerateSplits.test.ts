@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { enumerateSplits } from './enumerateSplits';
 import { move } from '../../tests-shared/moveNode';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 
 it('has no splits for an empty tree', () => {
   // Given an empty tree

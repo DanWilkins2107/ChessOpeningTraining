@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { MoveTreeItem } from './MoveTreeItem';
 
 it("links to the move tree's page, with a pawn for its side", () => {

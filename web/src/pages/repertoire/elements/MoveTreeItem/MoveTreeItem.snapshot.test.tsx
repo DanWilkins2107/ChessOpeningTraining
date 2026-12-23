@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../tests-shared/buildRepertoireMoveTree';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { MoveTreeItem } from './MoveTreeItem';
 
 describe('MoveTreeItem', () => {
