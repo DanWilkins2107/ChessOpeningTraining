@@ -1,3 +1,4 @@
+import './meta/testLog/testLog.js';
 import { inspect } from 'node:util';
 import { configDefaults, defineConfig } from 'vitest/config';
 import web from './web/vite.config.ts';
