@@ -1,5 +1,6 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../elements/Board/Board';
+import { EditingTools } from '../EditingTools/EditingTools';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
 import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
@@ -50,11 +51,14 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       <MoveTreePanel
         moves={
           state.tree.length > 0 ? (
-            <MoveList
-              tree={state.tree}
-              current={line}
-              onJump={(to) => dispatch({ type: 'jump', line: to })}
-            />
+            <>
+              <EditingTools />
+              <MoveList
+                tree={state.tree}
+                current={line}
+                onJump={(to) => dispatch({ type: 'jump', line: to })}
+              />
+            </>
           ) : undefined
         }
       />
