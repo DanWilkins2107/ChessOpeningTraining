@@ -29,11 +29,12 @@ export default defineConfig({
           },
         },
       },
-      { test: { root: './meta' } },
+      './vitest.meta.config.ts',
       {
         test: {
           name: 'supabase',
           root: './supabase',
+          exclude: [...configDefaults.exclude, 'meta/**'],
           // Edge functions import npm packages as npm:<name>@<version>, which Deno resolves.
           alias: [{ find: /^npm:(@?[^@]+)@.+$/, replacement: '$1' }],
           env: {
