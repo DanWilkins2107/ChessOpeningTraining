@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { deriveExercises } from './deriveExercises';
 import { move, rated } from '../../tests-shared/moveNode';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 
 it('has no exercises for empty trees', () => {
   // Given empty white and black trees
@@ -28,28 +29,24 @@ it('lists lines, splits and other-colour lines with their statuses', () => {
   // Then each is listed once, white before black, with its own status
   expect(exercises).toEqual([
     {
-      type: 'line',
-      side: 'white',
-      path: ['e4', 'e5', 'Nf3'],
+      ...buildExercise({ type: 'line', path: ['e4', 'e5', 'Nf3'] }),
       status: 'finished',
     },
     {
-      type: 'line',
-      side: 'white',
-      path: ['e4', 'c5', 'Nf3'],
+      ...buildExercise({ type: 'line', path: ['e4', 'c5', 'Nf3'] }),
       status: 'unseen',
     },
-    { type: 'split', side: 'white', path: ['e4'], status: 'active' },
+    { ...buildExercise({ type: 'split', path: ['e4'] }), status: 'active' },
     {
-      type: 'line',
-      side: 'black',
-      path: ['d4', 'd5'],
+      ...buildExercise({ type: 'line', side: 'black', path: ['d4', 'd5'] }),
       status: 'unseen',
     },
     {
-      type: 'otherColour',
-      side: 'black',
-      path: ['d4', 'd5'],
+      ...buildExercise({
+        type: 'otherColour',
+        side: 'black',
+        path: ['d4', 'd5'],
+      }),
       status: 'unseen',
     },
   ]);
@@ -67,9 +64,7 @@ it('derives an other-colour status from the other side tree', () => {
 
   // Then the white tree's other-colour line is finished
   expect(exercises).toContainEqual({
-    type: 'otherColour',
-    side: 'white',
-    path: ['e4', 'e5', 'Nf3'],
+    ...buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3'] }),
     status: 'finished',
   });
 });

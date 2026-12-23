@@ -16,3 +16,6 @@ supabase/templates/built
 
 .DS_Store
 npm-debug.log*
+
+# Built by npm run db:types
+supabase/database.types.ts

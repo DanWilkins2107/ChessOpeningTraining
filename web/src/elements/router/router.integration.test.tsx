@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { authSettled } from '../../tests-shared/authSettled';
 import { pathOf, renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
@@ -21,12 +21,12 @@ it('wraps pages in the root layout', () => {
 it('shows a protected page while the user is still loading', () => {
   // Given the user not yet loaded
 
-  // When the router renders the home page
-  renderAt('/');
+  // When the router renders the repertoire
+  renderAt('/repertoire');
 
   // Then it shows the page
   expect(
-    screen.getByRole('heading', { name: 'Chess Opening Training' }),
+    screen.getByRole('heading', { name: 'Repertoire' }),
   ).toBeInTheDocument();
 });
 
@@ -34,13 +34,28 @@ it('shows a protected page to a signed-in user', async () => {
   // Given a signed-in user
   await signIn();
 
-  // When the router renders the home page and the user loads
-  renderAt('/');
+  // When the router renders the repertoire and the user loads
+  renderAt('/repertoire');
   await authSettled();
 
   // Then it shows the page
   expect(
-    screen.getByRole('heading', { name: 'Chess Opening Training' }),
+    screen.getByRole('heading', { name: 'Repertoire' }),
+  ).toBeInTheDocument();
+});
+
+it('lands a signed-in user on the repertoire from the home path', async () => {
+  // Given a signed-in user
+  await signIn();
+
+  // When the router renders the home path and the user loads
+  const memoryRouter = renderAt('/');
+  await authSettled();
+
+  // Then they are on the repertoire
+  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(
+    screen.getByRole('heading', { name: 'Repertoire' }),
   ).toBeInTheDocument();
 });
 
@@ -57,9 +72,9 @@ it('shows the account page to a signed-in user', async () => {
 });
 
 it('opens the repertoire from the header link for a signed-in user', async () => {
-  // Given a signed-in user on the home page
+  // Given a signed-in user on the account page
   await signIn();
-  const memoryRouter = renderAt('/');
+  const memoryRouter = renderAt('/account');
   await authSettled();
 
   // When they follow the Repertoire link
@@ -110,7 +125,7 @@ it('shows the header links on a protected page while the user is loading', () =>
   expect(accountLink()).toBeInTheDocument();
 });
 
-it('leaves the signed-in links off a public page, signed in or not', async () => {
+it('leaves the header links off a public page, even when signed in', async () => {
   // Given a signed-in user
   await signIn();
 
@@ -118,11 +133,13 @@ it('leaves the signed-in links off a public page, signed in or not', async () =>
   renderAt('/no-such-page');
   await authSettled();
 
-  // Then only the account link is on offer
+  // Then neither header link is on offer
   expect(
     screen.queryByRole('link', { name: 'Repertoire' }),
   ).not.toBeInTheDocument();
-  expect(accountLink()).toBeInTheDocument();
+  expect(
+    screen.queryByRole('link', { name: 'Account' }),
+  ).not.toBeInTheDocument();
 });
 
 it('opens the account page from the header link for a signed-in user', async () => {
@@ -139,19 +156,21 @@ it('opens the account page from the header link for a signed-in user', async () 
   expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
 });
 
-it('asks a signed-out visitor pressing Account to sign in first', async () => {
-  // Given a signed-out visitor on a public page
-  const memoryRouter = renderAt('/sign-in');
-  await authSettled();
+it.each(['/sign-in', '/sign-in?signedOut=done'])(
+  'leaves the Account link off %s for a signed-out visitor',
+  async (path) => {
+    // Given a signed-out visitor
 
-  // When they press Account in the header
-  fireEvent.click(accountLink());
+    // When they open the sign-in page
+    renderAt(path);
+    await authSettled();
 
-  // Then they are asked to sign in, carrying the account path back
-  await vi.waitFor(() =>
-    expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Faccount'),
-  );
-});
+    // Then the header offers no Account link
+    expect(
+      screen.queryByRole('link', { name: 'Account' }),
+    ).not.toBeInTheDocument();
+  },
+);
 
 it('sends a signed-out visitor from the account page to sign in', async () => {
   // Given a signed-out visitor
@@ -168,11 +187,13 @@ it('sends a signed-out visitor to sign in with their path and query', async () =
   // Given a signed-out visitor
 
   // When they open a protected page with a query
-  const memoryRouter = renderAt('/?folder=ab12');
+  const memoryRouter = renderAt('/repertoire?folder=ab12');
   await authSettled();
 
   // Then they are at sign in, carrying the path and query
-  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2F%3Ffolder%3Dab12');
+  expect(pathOf(memoryRouter)).toBe(
+    '/sign-in?next=%2Frepertoire%3Ffolder%3Dab12',
+  );
 });
 
 it('leaves the protected page out of history when redirecting', async () => {

@@ -1,0 +1,21 @@
+.account-section {
+  margin-top: var(--gap-lg);
+}
+
+.account-section:first-of-type {
+  margin-top: 0;
+}
+
+.account-section-heading {
+  margin-bottom: var(--gap-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.account-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+  overflow: hidden;
+}

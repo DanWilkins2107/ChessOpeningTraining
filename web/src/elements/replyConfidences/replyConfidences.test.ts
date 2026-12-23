@@ -27,3 +27,13 @@ it('has none when the move is missing from the tree', () => {
   // Then there are none
   expect(confidences).toEqual([]);
 });
+
+it('reads the first moves when the path is empty', () => {
+  // Given first moves 1.e4 at 3 and an unrated 1.d4
+
+  // When the moves before anything is played are read
+  const confidences = replyConfidences([rated(3, 'e4'), move('d4')], []);
+
+  // Then both are read
+  expect(confidences).toEqual([3, 0]);
+});

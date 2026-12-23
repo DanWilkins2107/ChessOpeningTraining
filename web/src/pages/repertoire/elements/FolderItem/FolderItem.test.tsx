@@ -1,17 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { buildRepertoireFolder } from '../RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
+import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 
-const londonFolder = { id: 'a4f1', name: 'London', parent_id: null };
-const jobava = {
+const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
+const jobava = buildRepertoireMoveTree({
   id: 'e5f6',
   name: 'Jobava',
-  side: 'white',
   folder_id: 'a4f1',
-} as const;
+});
 
-function renderFolder(moveTrees: (typeof jobava)[]) {
+function renderFolder(moveTrees: RepertoireMoveTree[]) {
   render(
     <ul>
       <FolderItem folder={londonFolder} moveTrees={moveTrees} />

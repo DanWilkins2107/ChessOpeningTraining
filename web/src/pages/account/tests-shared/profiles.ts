@@ -1,8 +1,8 @@
-import type { User } from '@supabase/supabase-js';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { authUserQuery } from '../../../elements/authUserQuery/authUserQuery';
+import { buildUser } from '../../../tests-shared/buildUser';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
 import type { UseProfileSettings } from '../elements/useProfileSettings/useProfileSettings';
 import {
@@ -29,9 +29,7 @@ export function withLoadedSettings(
   settings: UseProfileSettings,
 ) {
   const client = createQueryClient();
-  // as-reason: the settings read only the user's id, and a full supabase User
-  // has a dozen required fields that would mean nothing here.
-  client.setQueryData(authUserQuery.queryKey, { id: 'user' } as User);
+  client.setQueryData(authUserQuery.queryKey, buildUser());
   client.setQueryData([PROFILE_SETTINGS_QUERY_KEY, 'user'], settings);
   return createElement(QueryClientProvider, { client }, ui);
 }

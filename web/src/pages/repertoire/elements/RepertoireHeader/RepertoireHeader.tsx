@@ -4,7 +4,7 @@ import './RepertoireHeader.css';
 export function RepertoireHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="repertoire-header">
-      <h1>Repertoire</h1>
+      <h2 className="repertoire-header-title">Repertoire</h2>
       {children}
     </header>
   );

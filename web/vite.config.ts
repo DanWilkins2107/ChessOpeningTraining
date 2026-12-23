@@ -16,8 +16,13 @@ export default defineConfig({
     // callbacks land after jsdom teardown.
     globals: true,
     setupFiles: ['./tests/setup.ts'],
-    // The integration project in vitest.config.ts runs these against the test
-    // stack.
-    exclude: [...configDefaults.exclude, '**/*.integration.test.{ts,tsx}'],
+    // The integration project in vitest.config.ts runs the integration tests
+    // against the test stack. Test data builders hold no tests, so Vitest
+    // would fail them.
+    exclude: [
+      ...configDefaults.exclude,
+      '**/*.integration.test.{ts,tsx}',
+      '**/*.builder.test.ts',
+    ],
   },
 });

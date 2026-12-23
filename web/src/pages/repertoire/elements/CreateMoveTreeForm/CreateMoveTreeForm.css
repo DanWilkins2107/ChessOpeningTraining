@@ -1,0 +1,11 @@
+/* fallow-ignore-file unused-file -- 29e35967 2027-01-29 landed ahead of showing create move tree in the repertoire (dda98ea4), its first consumer. */
+.create-move-tree-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .create-move-tree-submit {
+    flex-basis: 100%;
+  }
+}

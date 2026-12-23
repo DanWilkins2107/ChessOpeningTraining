@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { MoveTreeItem } from './MoveTreeItem';
 
 it("links to the move tree's page, with a pawn for its side", () => {
   // Given a black move tree
-  const moveTree = {
+  const moveTree = buildRepertoireMoveTree({
     id: 'e5f6',
     name: 'Sicilian',
     side: 'black',
-    folder_id: null,
-  } as const;
+  });
 
   // When its row renders
   render(

@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderChildren } from './FolderChildren';
 
 it("lists the folder's move trees", () => {
   // Given a folder holding one move tree
-  const jobava = {
+  const jobava = buildRepertoireMoveTree({
     id: 'e5f6',
     name: 'Jobava',
-    side: 'white',
     folder_id: 'a4f1',
-  } as const;
+  });
 
   // When its children render
   render(<FolderChildren id="kids" moveTrees={[jobava]} />, {
