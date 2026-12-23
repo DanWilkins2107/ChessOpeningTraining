@@ -1,5 +1,6 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRef } from 'react';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../supabase';
 import type { Repertoire } from '../Repertoire/Repertoire';
@@ -14,6 +15,7 @@ type SavedMove = {
   parentId: string | null;
   position: number;
   previous: Repertoire;
+  failureBefore: PostgrestError | null;
 };
 
 const mutationKey = ['move-repertoire-item'];
@@ -38,19 +40,31 @@ async function saveMove({ drag, parentId, position }: SavedMove) {
 }
 
 // Drops a dragged folder or move tree: the cached repertoire takes the new
-// order at once, so rows land without waiting, and goes back if the save fails.
+// order at once, so rows land without waiting, and goes back if the save fails,
+// dropping any moves queued behind it.
 // beforeMove runs just before the order changes on screen.
 export function useMoveRepertoireItem(beforeMove: () => void) {
   const queryClient = useQueryClient();
   const queryKey = [REPERTOIRE_QUERY_KEY, useAuthenticatedUser().id];
   const { folders, move_trees } = useRepertoire();
+  const lastFailure = useRef<PostgrestError | null>(null);
   const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
     mutationKey,
     // One at a time: each position counts on the moves before it being saved.
     scope: { id: 'move-repertoire-item' },
-    mutationFn: saveMove,
-    onError: (_error, { previous }) =>
-      queryClient.setQueryData(queryKey, previous),
+    mutationFn: async (move) => {
+      // A move queued behind one that failed was placed in an order that never
+      // saved, so it fails too.
+      const failure = lastFailure.current;
+      if (failure !== null && failure !== move.failureBefore) throw failure;
+      await saveMove(move);
+    },
+    onError: (error, { previous }) => {
+      // The first failure already put the order back for those behind it.
+      if (error === lastFailure.current) return;
+      lastFailure.current = error;
+      queryClient.setQueryData(queryKey, previous);
+    },
     // Refetching while a later move is still saving would undo it on screen.
     onSettled: () =>
       queryClient.isMutating({ mutationKey }) === 1 &&
@@ -61,6 +75,7 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
     const previous = { folders, move_trees };
     const moved = movedRepertoire(previous, drag, drop);
     if (moved === null) return;
+    const failureBefore = lastFailure.current;
     // A refetch already under way would put the old order back.
     await queryClient.cancelQueries({ queryKey });
     beforeMove();
@@ -70,6 +85,7 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
       parentId: moved.parentId,
       position: moved.position,
       previous,
+      failureBefore,
     });
   }
 

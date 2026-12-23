@@ -149,6 +149,60 @@ it('puts the order back and says so when the save fails', async () => {
   ]);
 });
 
+it('drops the moves queued behind one that fails, and says so', async () => {
+  // Given a repertoire whose folder moves fail, but not its move tree moves
+  const { client, london, caroKann, scotch } = await signedInWithRepertoire();
+  const hook = await renderMoveHarness(vi.fn());
+  failRequestsTo('/rest/v1/rpc/move_folder');
+  const dropScotchIntoLondon = () =>
+    hook.current.move(
+      { id: scotch, kind: 'move_tree' },
+      { mode: 'into', targetId: london, parentId: london },
+    );
+
+  // When Caro-Kann is dropped before London, and Scotch into London before
+  // that has saved
+  await act(() =>
+    Promise.all([
+      hook.current.move(
+        { id: caroKann, kind: 'folder' },
+        { mode: 'before', targetId: london, parentId: null },
+      ),
+      dropScotchIntoLondon(),
+    ]),
+  );
+
+  // Then the error shows, both are back where they were, and Scotch's move
+  // was never saved
+  await waitFor(() =>
+    expect(hook.current.error).toBe("Couldn't save the new order, try again"),
+  );
+  expect(hook.current.repertoire.folders.map(({ name }) => name)).toEqual([
+    'London',
+    'Caro-Kann',
+  ]);
+  expect(
+    hook.current.repertoire.move_trees.find(({ id }) => id === scotch),
+  ).toMatchObject({ folder_id: null });
+  expect(
+    await savedNames(client, 'move_trees', { column: 'folder_id', id: london }),
+  ).toEqual(['Jobava']);
+
+  // When Scotch is dropped into London again
+  await act(dropScotchIntoLondon);
+
+  // Then it saves, and the error goes
+  await waitFor(async () =>
+    expect(
+      await savedNames(client, 'move_trees', {
+        column: 'folder_id',
+        id: london,
+      }),
+    ).toEqual(['Jobava', 'Scotch']),
+  );
+  await waitFor(() => expect(hook.current.error).toBeUndefined());
+});
+
 it('does nothing when the drop changes nothing', async () => {
   // Given Jobava alone in London
   const { london } = await signedInWithRepertoire();
