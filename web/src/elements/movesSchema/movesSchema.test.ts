@@ -20,6 +20,17 @@ it.each([
     '1000 lines ending at different plies',
     [...leaves(600), move('d4', ...leaves(400))],
   ],
+  ['a comment', [{ ...move('e4'), comment: 'Best by test' }]],
+  [
+    'a comment deep in a sideline',
+    [move('e4', move('c6', { ...move('d4'), comment: 'Advance' }))],
+  ],
+  ['a 1000-character comment', [{ ...move('e4'), comment: 'a'.repeat(1000) }]],
+  [
+    // Each emoji is one character but two UTF-16 units, as the database counts.
+    'a 1000-character comment of emoji',
+    [{ ...move('e4'), comment: '\u{1F600}'.repeat(1000) }],
+  ],
   ['an empty tree', []],
 ])('loads stored moves with %s', (_, stored) => {
   // Given a stored tree the database accepts
@@ -39,7 +50,18 @@ it.each([
   ['a move whose san is not a string', [{ san: 4, children: [] }]],
   ['a move without children', [{ san: 'e4' }]],
   ['a move whose children are not an array', [{ san: 'e4', children: {} }]],
-  ['a move with an extra key', [{ ...move('e4'), comment: 'Best by test' }]],
+  ['a move with an extra key', [{ ...move('e4'), note: 'Best by test' }]],
+  ['an empty comment', [{ ...move('e4'), comment: '' }]],
+  ['a 1001-character comment', [{ ...move('e4'), comment: 'a'.repeat(1001) }]],
+  [
+    'a 1001-character comment of emoji',
+    [{ ...move('e4'), comment: '\u{1F600}'.repeat(1001) }],
+  ],
+  ['a comment that is not a string', [{ ...move('e4'), comment: 4 }]],
+  [
+    'an invalid comment deep in a sideline',
+    [move('e4', move('c6', { ...move('d4'), comment: '' }))],
+  ],
   ['a confidence', [{ ...move('e4'), confidence: 3 }]],
   [
     'a confidence deep in a sideline',
