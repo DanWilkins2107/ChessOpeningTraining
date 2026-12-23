@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { localDay } from '../localDay/localDay';
+import { localDay } from '../../../../shared/localDay/localDay';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { trainingProgress } from '../trainingProgress/trainingProgress';
 import { trainingProgressQuery } from '../trainingProgressQuery/trainingProgressQuery';

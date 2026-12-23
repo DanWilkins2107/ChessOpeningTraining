@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { dailyTestQuery } from '../dailyTestQuery/dailyTestQuery';
-import { localDay } from '../localDay/localDay';
+import { localDay } from '../../../../shared/localDay/localDay';
 
 export function useDailyTest() {
   const userId = useAuthenticatedUser().id;

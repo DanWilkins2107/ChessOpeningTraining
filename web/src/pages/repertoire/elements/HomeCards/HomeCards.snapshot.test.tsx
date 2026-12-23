@@ -6,7 +6,7 @@ import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery'
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { dailyTestQuery } from '../dailyTestQuery/dailyTestQuery';
-import { localDay } from '../localDay/localDay';
+import { localDay } from '../../../../shared/localDay/localDay';
 import { trainingProgressQuery } from '../trainingProgressQuery/trainingProgressQuery';
 import { HomeCards } from './HomeCards';
 

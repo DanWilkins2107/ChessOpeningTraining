@@ -6,7 +6,7 @@ import { DailyTest } from '../DailyTest/DailyTest';
 import { dailyTestQuery } from '../dailyTestQuery/dailyTestQuery';
 import { DailyTestLoadError } from '../DailyTestLoadError/DailyTestLoadError';
 import { HomeCardsLoading } from '../HomeCardsLoading/HomeCardsLoading';
-import { localDay } from '../localDay/localDay';
+import { localDay } from '../../../../shared/localDay/localDay';
 import { RepertoireTrainCard } from '../RepertoireTrainCard/RepertoireTrainCard';
 import { TrainCardLoadError } from '../TrainCardLoadError/TrainCardLoadError';
 import { trainingProgressQuery } from '../trainingProgressQuery/trainingProgressQuery';
