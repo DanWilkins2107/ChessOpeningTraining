@@ -12,6 +12,22 @@ port = 54521
 port = 54522
 shadow_port = 54520
 
+# Tables and functions are declared in supabase/schemas, one file each; a trigger lives with
+# its function. Change those, then run `supabase db schema declarative sync --no-apply --name <name>`
+# and rename the generated migration to the next 4-digit number. Globs load alphabetically, so a
+# table's foreign keys and a function's dependencies must sort before it.
+[db.migrations]
+schema_paths = [
+  "./schemas/secure_defaults.sql",
+  "./schemas/tables/*.sql",
+  "./schemas/functions/*.sql",
+]
+
+# pg-delta, unlike the default migra, diffs column grants and starts from the
+# secure defaults in 0001, so tables are never granted to anon.
+[experimental.pgdelta]
+enabled = true
+
 [studio]
 port = 54523
 
