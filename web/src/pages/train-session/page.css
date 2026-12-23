@@ -1,0 +1,23 @@
+.train-session-kind {
+  color: var(--ink-muted);
+}
+
+.train-session-title {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.train-session-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.train-session-bar {
+  flex: 1;
+  min-width: 0;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}

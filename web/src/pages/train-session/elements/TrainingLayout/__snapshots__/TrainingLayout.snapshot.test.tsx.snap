@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingLayout > matches snapshot 1`] = `
+<div>
+  <section
+    aria-label="Training"
+    class="training-layout"
+  >
+    <div
+      class="training-layout-board"
+    >
+      Board
+    </div>
+    <div
+      class="training-layout-panel"
+    >
+      <div
+        class="training-layout-summary"
+      >
+        <div>
+          Prompt
+        </div>
+        <div
+          class="training-layout-feedback"
+          role="status"
+        >
+          Feedback
+        </div>
+        <div>
+          Progress
+        </div>
+      </div>
+      <div
+        class="training-layout-moves"
+      >
+        Moves
+      </div>
+      <div
+        class="training-layout-actions"
+      >
+        Actions
+      </div>
+    </div>
+  </section>
+</div>
+`;

@@ -1,0 +1,66 @@
+.training-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap-lg);
+}
+
+.training-layout-board {
+  width: 100%;
+  /* Never taller than the screen below the header. */
+  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  justify-self: end;
+}
+
+.training-layout-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+}
+
+.training-layout-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+}
+
+.training-layout-feedback {
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+/* Takes the height left beside the board, and scrolls past it. */
+.training-layout-moves {
+  flex: 1 1 0;
+  min-height: 6rem;
+  padding: var(--gap-sm) var(--gap-md);
+  overflow-y: auto;
+  border-block: 1px solid var(--border);
+}
+
+.training-layout-actions {
+  display: flex;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+}
+
+.training-layout-actions > * {
+  flex: 1;
+}
+
+@media (max-width: 40rem) {
+  .training-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-md);
+  }
+
+  .training-layout-moves {
+    flex: none;
+    min-height: 0;
+  }
+}

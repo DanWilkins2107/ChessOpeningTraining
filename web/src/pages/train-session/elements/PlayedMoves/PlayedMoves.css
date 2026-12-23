@@ -1,0 +1,35 @@
+.played-moves {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.played-moves-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1fr;
+  gap: var(--gap-sm);
+  padding-block: 0.25rem;
+}
+
+.played-moves-row:last-child {
+  font-weight: 600;
+}
+
+.played-moves-number {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* Under the board there's little height, so the moves run along the line. */
+@media (max-width: 40rem) {
+  .played-moves {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--gap-md);
+  }
+
+  .played-moves-row {
+    display: flex;
+    gap: 0.35rem;
+  }
+}

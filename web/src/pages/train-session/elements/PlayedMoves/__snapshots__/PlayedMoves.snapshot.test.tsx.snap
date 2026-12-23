@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PlayedMoves > matches snapshot 1`] = `
+<div>
+  <ol
+    aria-label="Moves so far"
+    class="played-moves"
+  >
+    <li
+      class="played-moves-row"
+    >
+      <span
+        class="played-moves-number"
+      >
+        1
+        .
+      </span>
+      <span>
+        e4
+      </span>
+      <span>
+        e5
+      </span>
+    </li>
+    <li
+      class="played-moves-row"
+    >
+      <span
+        class="played-moves-number"
+      >
+        2
+        .
+      </span>
+      <span>
+        Nf3
+      </span>
+      <span />
+    </li>
+  </ol>
+</div>
+`;

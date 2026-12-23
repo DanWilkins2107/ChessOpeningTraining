@@ -99,6 +99,18 @@ it('shows a move tree page to a signed-in user', async () => {
   expect(screen.getByRole('region', { name: 'Move tree' })).toBeInTheDocument();
 });
 
+it('shows the training session to a signed-in user', async () => {
+  // Given a signed-in user
+  await signIn();
+
+  // When the router renders the training session and the user loads
+  renderAt('/train/session');
+  await authSettled();
+
+  // Then it shows the training board
+  expect(screen.getByRole('region', { name: 'Training' })).toBeInTheDocument();
+});
+
 it('sends a signed-out visitor from a move tree page to sign in', async () => {
   // Given a signed-out visitor
 
