@@ -10,7 +10,7 @@ it('shows a folder icon', () => {
 
   // Then it holds the folder icon
   expect(
-    container.querySelector('.folder-tile .folder-tile-icon'),
+    container.querySelector('.folder-tile .folder-icon'),
   ).toBeInTheDocument();
 });
 
