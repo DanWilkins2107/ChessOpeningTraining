@@ -13,7 +13,7 @@ exports[`CreateFolderForm > matches snapshot 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="folder-tile-icon"
+          class="folder-icon"
           viewBox="0 0 24 24"
         >
           <path
