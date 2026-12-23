@@ -1,18 +1,3 @@
-create function public.add_training_result(confidence integer, correct boolean, max_confidence integer)
-returns integer
-language sql
-immutable
-set search_path = ''
-as $$
-  select least(max_confidence, greatest(0, confidence + case when correct then 1 else -1 end));
-$$;
-
-create aggregate public.fold_confidence(correct boolean, max_confidence integer) (
-  sfunc = public.add_training_result,
-  stype = integer,
-  initcond = '0'
-);
-
 create function public.get_confidences()
 returns table (side text, "position" text, san text, confidence integer)
 language sql
@@ -33,7 +18,6 @@ as $$
   where events.owner_id = (select auth.uid())
   group by events.side, events.position, events.san;
 $$;
+revoke all on function public.get_confidences() from public, anon, authenticated;
 
-grant execute on function public.add_training_result(integer, boolean, integer) to authenticated;
-grant execute on function public.fold_confidence(boolean, integer) to authenticated;
 grant execute on function public.get_confidences() to authenticated;
