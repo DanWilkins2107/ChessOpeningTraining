@@ -18,7 +18,9 @@ export const pickExercise = (
 ): Pick | undefined => {
   const pool = nextPool(trees, session, random);
   const candidates =
-    pool.length > 0 ? weighExercises(trees, session, pool) : revision(session);
+    pool.length > 0
+      ? weighExercises(trees, session, pool)
+      : weighFinished(session);
   const exercise = drawWeighted(candidates, random());
   if (exercise === undefined) return undefined;
   return {
@@ -27,7 +29,7 @@ export const pickExercise = (
   };
 };
 
-const revision = ({ exercises, history }: TrainingSession): Candidate[] =>
+const weighFinished = ({ exercises, history }: TrainingSession): Candidate[] =>
   exercises
     .filter((exercise) => exercise.status === 'finished')
     .map(({ type, side, path }) => ({ type, side, path }))
