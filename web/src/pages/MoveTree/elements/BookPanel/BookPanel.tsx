@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import type { BookMove } from '../BookMove/BookMove';
 import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
 import { ResultBar } from '../ResultBar/ResultBar';
@@ -22,6 +23,14 @@ export function BookPanel({ moves, onPlay }: BookPanelProps) {
     );
   }
 
+  const play = (event: MouseEvent<HTMLElement>, san: string) => {
+    // Playing a move replaces the rows, so a focused button would drop focus
+    event.currentTarget
+      .closest<HTMLElement>('[role="tabpanel"]')
+      ?.focus({ preventScroll: true });
+    onPlay(san);
+  };
+
   const total = moves.reduce((sum, move) => sum + gamesOf(move), 0);
 
   return (
@@ -41,7 +50,7 @@ export function BookPanel({ moves, onPlay }: BookPanelProps) {
       <tbody>
         {moves.map((move) => (
           // The button's clicks bubble up to the row, which plays the move
-          <tr key={move.san} onClick={() => onPlay(move.san)}>
+          <tr key={move.san} onClick={(event) => play(event, move.san)}>
             <td>
               <button
                 type="button"

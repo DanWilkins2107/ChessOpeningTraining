@@ -166,3 +166,18 @@ it('plays a book move onto the board and into the tree', async () => {
   fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
   expect(listedMoves()).toEqual(['e4', 'e5']);
 });
+
+it('keeps focus in the Book tab after a book move is played', async () => {
+  // Given the Book tab, with the e4 button focused
+  await renderEditor();
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+  const button = screen.getByRole('button', { name: 'Play e4' });
+  button.focus();
+
+  // When it is pressed
+  fireEvent.click(button);
+
+  // Then the button is gone, and the tab's panel has the focus
+  expect(button).not.toBeInTheDocument();
+  expect(screen.getByRole('tabpanel', { name: 'Book' })).toHaveFocus();
+});
