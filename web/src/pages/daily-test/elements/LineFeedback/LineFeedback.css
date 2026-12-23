@@ -1,0 +1,17 @@
+.line-feedback {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.line-feedback[data-tone='right'] {
+  background: var(--accent-surface);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.line-feedback[data-tone='wrong'] {
+  background: var(--danger-surface);
+  color: var(--danger);
+}

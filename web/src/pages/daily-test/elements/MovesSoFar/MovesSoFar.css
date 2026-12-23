@@ -1,0 +1,26 @@
+.moves-so-far {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moves-so-far-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.moves-so-far-number {
+  color: var(--ink-muted);
+}
+
+.moves-so-far-move {
+  padding: 0.25rem var(--gap-sm);
+  font-weight: 600;
+}
+
+.moves-so-far-move[data-asked='true'] {
+  background: var(--highlight);
+}

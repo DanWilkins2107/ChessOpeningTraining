@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LinePrompt > matches snapshot 1`] = `
+<div>
+  <div
+    class="line-prompt-title"
+  >
+    <span
+      class="line-prompt-side"
+      data-side="black"
+    />
+    <div>
+      <h2
+        class="line-prompt-heading"
+      >
+        Black
+         to move
+      </h2>
+      <p
+        class="line-prompt-name"
+      >
+        Caro-Kann
+      </p>
+    </div>
+  </div>
+  <p
+    class="line-feedback"
+    data-tone="idle"
+    role="status"
+  >
+    Play the move from your repertoire.
+  </p>
+  <ol
+    aria-label="Moves so far"
+    class="moves-so-far"
+  >
+    <li
+      class="moves-so-far-row"
+    >
+      <span
+        class="moves-so-far-number"
+      >
+        1
+        .
+      </span>
+      <span
+        class="moves-so-far-move"
+        data-asked="false"
+      >
+        e4
+      </span>
+      <span
+        class="moves-so-far-move"
+        data-asked="true"
+      >
+        ?
+      </span>
+    </li>
+  </ol>
+  <button
+    class="button button-secondary"
+    type="button"
+  >
+    Skip move
+  </button>
+</div>
+`;

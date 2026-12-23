@@ -1,0 +1,26 @@
+.line-prompt-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.line-prompt-side {
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.line-prompt-side[data-side='black'] {
+  background: var(--ink);
+}
+
+.line-prompt-heading {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.line-prompt-name {
+  color: var(--ink-muted);
+}

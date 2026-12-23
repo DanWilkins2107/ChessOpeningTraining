@@ -1,0 +1,8 @@
+.test-done-heading {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.test-done-text {
+  color: var(--ink-muted);
+}
