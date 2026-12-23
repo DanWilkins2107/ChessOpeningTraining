@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, Ref } from 'react';
 import { Button } from '../../../../shared/Button/Button';
 import { supabase } from '../../../../supabase';
 import { createFolderErrorMessage } from '../createFolderErrorMessage/createFolderErrorMessage';
@@ -9,12 +9,14 @@ import { NamingRow } from '../NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
   parentId: string | null;
+  nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateFolderForm({
   parentId,
+  nameRef,
   onCreated,
   onCancel,
 }: CreateFolderFormProps) {
@@ -42,6 +44,7 @@ export function CreateFolderForm({
     <NamingRow onSubmit={createFolder} error={error}>
       <FolderTile />
       <NameInput
+        ref={nameRef}
         label="Folder name"
         value={name}
         onChange={setName}

@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CreateItemForm } from '../CreateItemForm/CreateItemForm';
 import { FolderActions } from '../FolderActions/FolderActions';
 import { FolderChildren } from '../FolderChildren/FolderChildren';
@@ -27,11 +28,16 @@ export function FolderItem({
   const [expanded, setExpanded] = useState(false);
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
+  const nameInput = useRef<HTMLInputElement>(null);
 
   function toggleNaming(item: NamedItem) {
     // A naming row left open in a closed folder is shown again, not closed.
-    if (expanded || naming !== item) toggle(item);
-    setExpanded(true);
+    // Its input can only take focus once the folder has opened.
+    flushSync(() => {
+      if (expanded || naming !== item) toggle(item);
+      setExpanded(true);
+    });
+    nameInput.current?.focus();
   }
 
   async function itemCreated(item: NamedItem) {
@@ -68,6 +74,7 @@ export function FolderItem({
               <CreateItemForm
                 item={naming}
                 folderId={id}
+                nameRef={nameInput}
                 onCreated={() => itemCreated(naming)}
                 onCancel={() => close(naming)}
               />

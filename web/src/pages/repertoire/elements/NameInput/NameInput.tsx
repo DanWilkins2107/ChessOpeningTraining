@@ -1,8 +1,10 @@
+import type { Ref } from 'react';
 import './NameInput.css';
 
 const NAME_MAX_LENGTH = 100;
 
 type NameInputProps = {
+  ref?: Ref<HTMLInputElement>;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -10,6 +12,7 @@ type NameInputProps = {
 };
 
 export function NameInput({
+  ref,
   label,
   value,
   onChange,
@@ -17,6 +20,7 @@ export function NameInput({
 }: NameInputProps) {
   return (
     <input
+      ref={ref}
       className="name-input"
       aria-label={label}
       type="text"

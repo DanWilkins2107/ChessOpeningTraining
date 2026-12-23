@@ -156,12 +156,14 @@ it('shows a half-typed name again after its folder was closed', () => {
     target: { value: 'Side' },
   });
   fireEvent.click(row);
+  row.focus();
   expect(opener).toHaveAttribute('aria-expanded', 'false');
 
   // When the button is pressed
   fireEvent.click(opener);
 
-  // Then the folder opens with the name still there
+  // Then the folder opens with the name still there, ready to type
   expect(row).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
 });

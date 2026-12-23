@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, Ref } from 'react';
 import { Button } from '../../../../shared/Button/Button';
 import { Side } from '../../../../shared/Side/Side';
 import { NameInput } from '../NameInput/NameInput';
@@ -10,12 +10,14 @@ import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
+  nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateMoveTreeForm({
   folderId,
+  nameRef,
   onCreated,
   onCancel,
 }: CreateMoveTreeFormProps) {
@@ -35,6 +37,7 @@ export function CreateMoveTreeForm({
     <NamingRow onSubmit={submit} error={error}>
       <SideSwitch side={side} onChange={setSide} />
       <NameInput
+        ref={nameRef}
         label="Move tree name"
         value={name}
         onChange={setName}
