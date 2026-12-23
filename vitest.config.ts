@@ -30,7 +30,7 @@ export default defineConfig({
           globalSetup: TEST_STACK_SETUP,
         },
       },
-      { test: { root: './meta' } },
+      './vitest.meta.config.ts',
       {
         test: {
           ...supabase,
@@ -43,7 +43,7 @@ export default defineConfig({
         test: {
           ...supabase,
           name: 'supabase-unit',
-          exclude: [...configDefaults.exclude, INTEGRATION_TESTS],
+          exclude: [...configDefaults.exclude, 'meta/**', INTEGRATION_TESTS],
         },
       },
     ],

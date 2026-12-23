@@ -8,7 +8,6 @@ describe('HomeCardFrame', () => {
       <HomeCardFrame
         tone="ink"
         heading="Daily test"
-        isStatic
         watermark={<span>mark</span>}
       >
         <p>Body</p>
