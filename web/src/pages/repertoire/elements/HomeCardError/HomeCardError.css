@@ -1,0 +1,12 @@
+.home-card-error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.home-card-error-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
