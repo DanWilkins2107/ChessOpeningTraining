@@ -8,17 +8,17 @@ import {
 } from '@testing-library/react';
 import { Suspense } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createQueryClient } from '../createQueryClient/createQueryClient';
-import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
+import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
+import { LoadBoundary } from '../../../../shared/LoadBoundary/LoadBoundary';
 import {
   ERROR,
   LOADING,
   LoadError,
   Loading,
-} from '../../tests-shared/loadStates';
-import { move } from '../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../tests-shared/moveTreesRequests';
-import { createTestUser } from '../../tests-shared/testUser';
+} from '../../../../tests-shared/loadStates';
+import { move } from '../../../../tests-shared/moveNode';
+import { isMoveTreesRequest } from '../../../../tests-shared/moveTreesRequests';
+import { createTestUser } from '../../../../tests-shared/testUser';
 import { useSaveMoves } from '../useSaveMoves/useSaveMoves';
 import { useMoves } from './useMoves';
 import { MOVES_QUERY_KEY } from './useMoves.constants';

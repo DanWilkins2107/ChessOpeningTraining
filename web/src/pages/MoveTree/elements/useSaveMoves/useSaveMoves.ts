@@ -1,8 +1,8 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../supabase';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { supabase } from '../../../../supabase';
 import { MOVES_QUERY_KEY } from '../useMoves/useMoves.constants';
 
 async function saveMoves(moveTreeId: string, moves: MoveNode[]) {

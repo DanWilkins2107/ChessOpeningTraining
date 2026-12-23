@@ -1,5 +1,5 @@
-import { useMoves } from '../../../../elements/useMoves/useMoves';
-import { useSaveMoves } from '../../../../elements/useSaveMoves/useSaveMoves';
+import { useMoves } from '../useMoves/useMoves';
+import { useSaveMoves } from '../useSaveMoves/useSaveMoves';
 import { MoveTreeEditor } from '../MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeLoading } from '../MoveTreeLoading/MoveTreeLoading';
 import type { Side } from '../../../../shared/Side/Side';

@@ -4,13 +4,13 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createQueryClient } from '../createQueryClient/createQueryClient';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { MOVES_QUERY_KEY } from '../useMoves/useMoves.constants';
-import { isMovesCapError } from '../isMovesCapError/isMovesCapError';
-import { leaves, move } from '../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../tests-shared/moveTreesRequests';
-import { createTestUser } from '../../tests-shared/testUser';
+import { isMovesCapError } from '../../../../elements/isMovesCapError/isMovesCapError';
+import { leaves, move } from '../../../../tests-shared/moveNode';
+import { isMoveTreesRequest } from '../../../../tests-shared/moveTreesRequests';
+import { createTestUser } from '../../../../tests-shared/testUser';
 import { useSaveMoves } from './useSaveMoves';
 
 async function saverWithTree() {

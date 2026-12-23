@@ -4,9 +4,9 @@ import {
   useQueryClient,
   type QueryClient,
 } from '@tanstack/react-query';
-import { movesSchema } from '../movesSchema/movesSchema';
-import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../supabase';
+import { movesSchema } from '../../../../elements/movesSchema/movesSchema';
+import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { supabase } from '../../../../supabase';
 import { MOVES_QUERY_KEY } from './useMoves.constants';
 
 // batchCalls checks after a tick, by when a save queued behind the one that
