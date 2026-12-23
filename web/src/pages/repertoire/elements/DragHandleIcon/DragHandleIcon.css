@@ -1,0 +1,5 @@
+.drag-handle-icon {
+  width: var(--size-xs);
+  height: var(--size-xs);
+  fill: currentColor;
+}

@@ -6,7 +6,7 @@ describe('EmptyFolder', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <ul>
-        <EmptyFolder />
+        <EmptyFolder folderId="a4f1" />
       </ul>,
     );
     expect(container).toMatchSnapshot();

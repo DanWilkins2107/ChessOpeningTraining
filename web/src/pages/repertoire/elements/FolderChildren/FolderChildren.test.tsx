@@ -13,7 +13,7 @@ it("lists the folder's move trees", () => {
   });
 
   // When its children render
-  render(<FolderChildren id="kids" moveTrees={[jobava]} />, {
+  render(<FolderChildren id="kids" folderId="a4f1" moveTrees={[jobava]} />, {
     wrapper: MemoryRouter,
   });
 
@@ -26,7 +26,7 @@ it("lists the folder's move trees", () => {
 it('says so when there are no move trees', () => {
   // Given an empty folder
   // When its children render
-  render(<FolderChildren id="kids" moveTrees={[]} />);
+  render(<FolderChildren id="kids" folderId="a4f1" moveTrees={[]} />);
 
   // Then it says there are none yet
   expect(screen.getByRole('listitem')).toHaveTextContent('No move trees yet');

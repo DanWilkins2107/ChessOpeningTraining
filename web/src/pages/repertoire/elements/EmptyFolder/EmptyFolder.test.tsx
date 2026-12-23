@@ -7,7 +7,7 @@ it('says the folder has no move trees yet', () => {
   // When its placeholder renders
   render(
     <ul>
-      <EmptyFolder />
+      <EmptyFolder folderId="a4f1" />
     </ul>,
   );
 

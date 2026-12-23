@@ -1,0 +1,39 @@
+.tree-row {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+/* The lifted row stays put, faded, until it lands. A folder fades with its
+   move trees. */
+li.tree-row-lifted,
+li:has(> .tree-row-lifted) {
+  opacity: 0.35;
+}
+
+/* A line between rows where the drag would land. */
+.tree-drop-before::before,
+.tree-drop-after::after {
+  position: absolute;
+  right: 0.25rem;
+  left: 0.25rem;
+  z-index: 1;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  content: '';
+  pointer-events: none;
+}
+
+.tree-drop-before::before {
+  top: -2px;
+}
+
+.tree-drop-after::after {
+  bottom: -2px;
+}
+
+/* A folder the drag would land in is outlined. */
+.tree-drop-into {
+  background: var(--accent-surface);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}

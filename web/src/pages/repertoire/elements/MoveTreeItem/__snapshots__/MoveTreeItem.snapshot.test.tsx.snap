@@ -3,10 +3,15 @@
 exports[`MoveTreeItem > matches snapshot 1`] = `
 <div>
   <ul>
-    <li>
+    <li
+      class="tree-row"
+      data-tree-id="e5f6"
+      data-tree-row="move_tree"
+    >
       <a
         class="move-tree-item"
         data-discover="true"
+        draggable="false"
         href="/tree/e5f6"
       >
         <span
@@ -22,6 +27,48 @@ exports[`MoveTreeItem > matches snapshot 1`] = `
           class="move-tree-item-name"
         >
           Sicilian
+        </span>
+        <span
+          aria-hidden="true"
+          class="drag-handle"
+          title="Drag to move"
+        >
+          <svg
+            aria-hidden="true"
+            class="drag-handle-icon"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="9"
+              cy="6"
+              r="1.6"
+            />
+            <circle
+              cx="15"
+              cy="6"
+              r="1.6"
+            />
+            <circle
+              cx="9"
+              cy="12"
+              r="1.6"
+            />
+            <circle
+              cx="15"
+              cy="12"
+              r="1.6"
+            />
+            <circle
+              cx="9"
+              cy="18"
+              r="1.6"
+            />
+            <circle
+              cx="15"
+              cy="18"
+              r="1.6"
+            />
+          </svg>
         </span>
       </a>
     </li>

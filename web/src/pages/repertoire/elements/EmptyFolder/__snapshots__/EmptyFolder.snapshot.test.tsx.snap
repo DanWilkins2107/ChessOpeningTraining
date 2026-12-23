@@ -5,6 +5,8 @@ exports[`EmptyFolder > matches snapshot 1`] = `
   <ul>
     <li
       class="empty-folder"
+      data-tree-id="a4f1"
+      data-tree-row="empty_folder"
     >
       No move trees yet
     </li>

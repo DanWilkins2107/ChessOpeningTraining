@@ -1,0 +1,138 @@
+import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent, ReactNode } from 'react';
+import type { TreeDrag } from '../TreeDrag/TreeDrag';
+import type { HandleProps } from '../TreeDragContext/TreeDragContext';
+import { TreeDragContext } from '../TreeDragContext/TreeDragContext';
+import type { TreeDrop } from '../TreeDrop/TreeDrop';
+import type { TreeRow } from '../TreeRow/TreeRow';
+import { dropAt } from '../dropAt/dropAt';
+import './TreeDragProvider.css';
+
+const DRAGGING = 'tree-dragging';
+const GHOST = 'tree-drag-ghost';
+const GHOST_FADE_MS = 150;
+
+type Lift = {
+  drag: TreeDrag;
+  drop: TreeDrop | null;
+  ghost: HTMLElement;
+  left: number;
+  grabY: number;
+};
+
+// Drags rows of the repertoire tree by their handles. The row lifts into a
+// ghost that follows the pointer up and down, while the row under it shows
+// where it would land. Dropping hands the drag and drop to onDrop.
+export function TreeDragProvider({
+  onDrop,
+  children,
+}: {
+  onDrop: (drag: TreeDrag, drop: TreeDrop) => void;
+  children: ReactNode;
+}) {
+  const [drag, setDrag] = useState<TreeDrag | null>(null);
+  const [drop, setDrop] = useState<TreeDrop | null>(null);
+  const lift = useRef<Lift | null>(null);
+
+  // Unmounting mid-drag leaves no ghost or grabbing cursor behind.
+  useEffect(
+    () => () => {
+      document.body.classList.remove(DRAGGING);
+      document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
+    },
+    [],
+  );
+
+  function letGo() {
+    const held = lift.current;
+    lift.current = null;
+    document.body.classList.remove(DRAGGING);
+    setDrag(null);
+    setDrop(null);
+    return held;
+  }
+
+  const handleProps = (item: TreeDrag): HandleProps => ({
+    onPointerDown: (event) => {
+      // One row at a time: a second finger lifts nothing.
+      if (event.button !== 0 || lift.current !== null) return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      lift.current = { drag: item, drop: null, ...pickUp(event) };
+      document.body.classList.add(DRAGGING);
+      setDrag(item);
+    },
+    onPointerMove: (event) => {
+      const held = lift.current;
+      if (held === null) return;
+      held.ghost.style.transform = `translate(${held.left}px, ${event.clientY - held.grabY}px)`;
+      const over = rowAt(event.clientX, event.clientY);
+      if (over === null) return;
+      held.drop = dropAt(held.drag, over.row, over.upperHalf);
+      setDrop(held.drop);
+    },
+    onPointerUp: () => {
+      const held = letGo();
+      if (held === null) return;
+      if (held.drop === null) {
+        held.ghost.remove();
+        return;
+      }
+      onDrop(held.drag, held.drop);
+      fadeOut(held.ghost);
+    },
+    onPointerCancel: () => letGo()?.ghost.remove(),
+    // The handle sits inside a link or beside a toggle; using it does neither.
+    onClick: (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    },
+  });
+
+  return (
+    <TreeDragContext.Provider value={{ drag, drop, handleProps }}>
+      {children}
+    </TreeDragContext.Provider>
+  );
+}
+
+function pickUp(event: PointerEvent<HTMLElement>) {
+  const handle = event.currentTarget;
+  const row = handle.closest<HTMLElement>('[data-tree-row]') ?? handle;
+  const rect = row.getBoundingClientRect();
+  // as-reason: cloneNode is typed as Node, but a clone of an element is one.
+  const ghost = row.cloneNode(true) as HTMLElement;
+  // The ghost is no row, so it is never a drop target or slid into place.
+  delete ghost.dataset.treeRow;
+  ghost.classList.add(GHOST);
+  ghost.style.width = `${rect.width}px`;
+  ghost.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
+  document.body.append(ghost);
+  return { ghost, left: rect.left, grabY: event.clientY - rect.top };
+}
+
+function rowAt(x: number, y: number) {
+  const element = document
+    .elementFromPoint(x, y)
+    ?.closest<HTMLElement>('[data-tree-row]');
+  if (!element) return null;
+  const rect = element.getBoundingClientRect();
+  return {
+    row: readRow(element),
+    upperHalf: y < rect.top + rect.height / 2,
+  };
+}
+
+const readRow = ({ dataset }: HTMLElement): TreeRow => ({
+  // as-reason: rows only ever write a TreeRow kind into data-tree-row.
+  kind: dataset.treeRow as TreeRow['kind'],
+  id: String(dataset.treeId),
+  parentId: dataset.treeParent ?? null,
+});
+
+function fadeOut(ghost: HTMLElement) {
+  ghost
+    .animate([{ opacity: 0 }], { duration: GHOST_FADE_MS })
+    .finished.then(() => ghost.remove());
+}

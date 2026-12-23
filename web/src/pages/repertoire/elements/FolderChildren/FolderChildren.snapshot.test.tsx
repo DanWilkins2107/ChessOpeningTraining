@@ -9,6 +9,7 @@ describe('FolderChildren', () => {
     const { container } = render(
       <FolderChildren
         id="kids"
+        folderId="a4f1"
         moveTrees={[
           buildRepertoireMoveTree({
             id: 'e5f6',
