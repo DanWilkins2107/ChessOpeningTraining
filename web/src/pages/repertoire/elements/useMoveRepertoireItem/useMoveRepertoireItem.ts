@@ -19,16 +19,19 @@ type SavedMove = {
 const mutationKey = ['move-repertoire-item'];
 
 async function saveMove({ drag, parentId, position }: SavedMove) {
+  // as-reason: null means the top level, but the generated types never mark a
+  // function's arguments nullable.
+  const parent = parentId as string;
   const { error } =
     drag.kind === 'folder'
       ? await supabase.rpc('move_folder', {
           id: drag.id,
-          parent_id: parentId,
+          parent_id: parent,
           position,
         })
       : await supabase.rpc('move_move_tree', {
           id: drag.id,
-          folder_id: parentId,
+          folder_id: parent,
           position,
         });
   if (error) throw error;
@@ -43,6 +46,8 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
   const { folders, move_trees } = useRepertoire();
   const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
     mutationKey,
+    // One at a time: each position counts on the moves before it being saved.
+    scope: { id: 'move-repertoire-item' },
     mutationFn: saveMove,
     onError: (_error, { previous }) =>
       queryClient.setQueryData(queryKey, previous),
@@ -52,10 +57,12 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
       queryClient.invalidateQueries({ queryKey }),
   });
 
-  function move(drag: TreeDrag, drop: TreeDrop) {
+  async function move(drag: TreeDrag, drop: TreeDrop) {
     const previous = { folders, move_trees };
     const moved = movedRepertoire(previous, drag, drop);
     if (moved === null) return;
+    // A refetch already under way would put the old order back.
+    await queryClient.cancelQueries({ queryKey });
     beforeMove();
     queryClient.setQueryData(queryKey, moved.repertoire);
     mutate({
@@ -68,6 +75,6 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
 
   return {
     move,
-    error: isError ? "Couldn't save the new order. Try again." : undefined,
+    error: isError ? "Couldn't save the new order, try again" : undefined,
   };
 }
