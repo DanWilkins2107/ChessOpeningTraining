@@ -1,9 +1,7 @@
 import ts from 'typescript';
 import { isScannedModule } from '../componentPerFileGate/componentPerFileGate';
 import type { ModuleSources } from '../lowestCommonFolderGate/lowestCommonFolderGate';
-
-const HINT =
-  'renders an <svg> inside other markup — move it into its own icon component whose root is the <svg>';
+import { SVG_COMPONENT_HINT } from './svgComponentGate.constants';
 
 export function svgComponentProblems(sources: ModuleSources): string[] {
   return Object.entries(sources)
@@ -16,7 +14,7 @@ export function svgComponentProblems(sources: ModuleSources): string[] {
         true,
       );
       return nestedSvgs(source).map(
-        (svg) => `${file}:${lineOf(svg, source)}: ${HINT}`,
+        (svg) => `${file}:${lineOf(svg, source)}: ${SVG_COMPONENT_HINT}`,
       );
     });
 }

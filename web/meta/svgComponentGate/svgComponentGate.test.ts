@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { svgComponentProblems } from './svgComponentGate';
+import { SVG_COMPONENT_HINT as HINT } from './svgComponentGate.constants';
 
 const FILE = 'src/elements/Tile/Tile.tsx';
-const HINT =
-  'renders an <svg> inside other markup — move it into its own icon component whose root is the <svg>';
 
 const problemsIn = (text: string, file = FILE) =>
   svgComponentProblems({ [file]: text });
