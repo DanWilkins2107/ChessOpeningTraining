@@ -37,7 +37,7 @@
   text-align: left;
   cursor: pointer;
   /* Keeps the current move clear of the editing tools when it scrolls in */
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 7rem;
 }
 
 .move-list-move:hover {

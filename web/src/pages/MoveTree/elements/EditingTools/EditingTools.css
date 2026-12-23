@@ -60,7 +60,6 @@
   color: var(--ink);
   font: inherit;
   font-size: var(--text-sm);
-  white-space: nowrap;
   cursor: pointer;
 }
 
