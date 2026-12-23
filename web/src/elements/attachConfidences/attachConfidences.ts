@@ -1,6 +1,9 @@
 // fallow-ignore-file unused-file -- b91f8908 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import type { Confidence } from '../Confidence/Confidence';
-import { keyMoveTree, type KeyMoveTree } from '../keyMoveTree/keyMoveTree';
+import type { Confidence } from '../../shared/Confidence/Confidence';
+import {
+  keyMoveTree,
+  type KeyMoveTree,
+} from './elements/keyMoveTree/keyMoveTree';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../../shared/Side/Side';
 
