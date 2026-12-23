@@ -1,0 +1,130 @@
+.trainer {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap-lg);
+}
+
+/* Never taller than the screen below the header. */
+.trainer-board {
+  width: 100%;
+  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  justify-self: end;
+}
+
+.trainer-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+}
+
+.trainer-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+}
+
+.trainer-kind {
+  color: var(--ink-muted);
+}
+
+.trainer-title {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.trainer-feedback {
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.trainer-feedback--good {
+  background: var(--accent-surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.trainer-feedback--bad {
+  background: var(--danger-surface);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.trainer-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.trainer-bar {
+  flex: 1;
+  min-width: 0;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.trainer-moves {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: var(--gap-sm) 0;
+  overflow-y: auto;
+  border-block: 1px solid var(--border);
+  list-style: none;
+}
+
+.trainer-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1fr;
+  gap: var(--gap-sm);
+  padding: 0.25rem var(--gap-md);
+}
+
+.trainer-row:last-child {
+  font-weight: 600;
+}
+
+.trainer-number {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.trainer-actions {
+  display: flex;
+  gap: var(--gap-sm);
+  padding: var(--gap-md);
+}
+
+.trainer-actions > * {
+  flex: 1;
+}
+
+@media (max-width: 40rem) {
+  .trainer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-md);
+  }
+
+  .trainer-moves {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0 var(--gap-md);
+    min-height: 3.25rem;
+    padding: var(--gap-sm) var(--gap-md);
+  }
+
+  .trainer-row {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.25rem 0;
+  }
+}
