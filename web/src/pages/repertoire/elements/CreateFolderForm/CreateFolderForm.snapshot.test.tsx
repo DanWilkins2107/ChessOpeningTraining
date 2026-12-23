@@ -5,7 +5,11 @@ import { CreateFolderForm } from './CreateFolderForm';
 describe('CreateFolderForm', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <CreateFolderForm onCreated={() => {}} onCancel={() => {}} />,
+      <CreateFolderForm
+        parentId={null}
+        onCreated={() => {}}
+        onCancel={() => {}}
+      />,
     );
     expect(container).toMatchSnapshot();
   });

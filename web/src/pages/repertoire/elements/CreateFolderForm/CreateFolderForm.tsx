@@ -8,11 +8,13 @@ import { NameInput } from '../NameInput/NameInput';
 import { NamingRow } from '../NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
+  parentId: string | null;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateFolderForm({
+  parentId,
   onCreated,
   onCancel,
 }: CreateFolderFormProps) {
@@ -25,7 +27,7 @@ export function CreateFolderForm({
     setPending(true);
     const { error } = await supabase
       .from('folders')
-      .insert({ name: name.trim() });
+      .insert({ parent_id: parentId, name: name.trim() });
     setPending(false);
     if (error) {
       setError(createFolderErrorMessage(error));

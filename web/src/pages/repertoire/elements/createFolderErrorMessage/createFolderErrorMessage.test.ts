@@ -12,6 +12,11 @@ it.each([
     'You can have at most 100 folders',
   ],
   [
+    'the nesting limit',
+    postgrestError('23514', 'Folders can be nested at most 10 deep'),
+    'Folders can be nested at most 10 deep',
+  ],
+  [
     'a refused insert',
     postgrestError('42501', 'permission denied for table folders'),
     "Couldn't create your folder, try again",
