@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NewMoveTreeIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="new-move-tree-icon"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M12 5v14M5 12h14"
+    />
+  </svg>
+</div>
+`;
