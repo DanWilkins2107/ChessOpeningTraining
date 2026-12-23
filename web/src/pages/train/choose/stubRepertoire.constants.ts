@@ -1,4 +1,4 @@
-import { Side } from '../../shared/Side/Side';
+import { Side } from '../../../shared/Side/Side';
 
 export type TrainableTree = {
   id: string;

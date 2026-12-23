@@ -29,7 +29,11 @@ import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { Train } from '../../pages/train/page';
-import { TRAIN_ROUTE_PATH } from '../../pages/train/router.constants';
+import { ChooseTraining } from '../../pages/train/choose/page';
+import {
+  TRAIN_CHOOSE_ROUTE_PATH,
+  TRAIN_ROUTE_PATH,
+} from '../../pages/train/router.constants';
 
 export const router = createBrowserRouter([
   {
@@ -60,6 +64,7 @@ export const router = createBrowserRouter([
           { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
           { path: TRAIN_ROUTE_PATH, element: <Train /> },
+          { path: TRAIN_CHOOSE_ROUTE_PATH, element: <ChooseTraining /> },
         ],
       },
       { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
