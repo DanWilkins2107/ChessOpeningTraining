@@ -1,6 +1,6 @@
 import { HomeCard } from '../HomeCard/HomeCard';
 import knight from '../../../../shared/pieces/bN.svg';
-import { TRAIN_ROUTE_PATH } from './TrainCard.constants';
+import { TRAIN_CARD_HEADING, TRAIN_ROUTE_PATH } from './TrainCard.constants';
 
 type TrainCardProps = {
   daysSinceLastTrained: number | null;
@@ -24,7 +24,7 @@ export function TrainCard({
     <HomeCard
       tone="accent"
       piece={knight}
-      heading="Train"
+      heading={TRAIN_CARD_HEADING}
       stats={[progressText(daysSinceLastTrained, movesTrainedToday)]}
       action={{ to: TRAIN_ROUTE_PATH, label: 'Start training' }}
     />
