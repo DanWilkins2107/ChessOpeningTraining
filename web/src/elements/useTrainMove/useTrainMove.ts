@@ -8,10 +8,8 @@ import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Confidence } from '../Confidence/Confidence';
 import { holdingMoveTreeId } from '../holdingMoveTreeId/holdingMoveTreeId';
 import { sendTrainingEvent } from '../sendTrainingEvent/sendTrainingEvent';
-import {
-  trainingEvent,
-  type TrainedMove,
-} from '../trainingEvent/trainingEvent';
+import type { TrainedMove } from '../TrainedMove/TrainedMove';
+import { trainingEvent } from '../trainingEvent/trainingEvent';
 import { CONFIDENCES_QUERY_KEY } from '../useConfidences/useConfidences.constants';
 
 // Scores each move as it is played. The local confidences change at once and the event is sent in the background,
