@@ -3,6 +3,7 @@ import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
 import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
+import { BookPanel } from '../BookPanel/BookPanel';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
@@ -48,6 +49,12 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       }
     >
       <MoveTreePanel
+        book={
+          <BookPanel
+            line={line}
+            onPlay={(san) => dispatch({ type: 'play', move: san })}
+          />
+        }
         moves={
           state.tree.length > 0 ? (
             <MoveList
