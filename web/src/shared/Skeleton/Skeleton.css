@@ -5,7 +5,7 @@
   background: linear-gradient(
       100deg,
       var(--border) 42%,
-      var(--surface-page) 50%,
+      var(--surface-muted) 50%,
       var(--border) 58%
     )
     fixed 120% 0 / 200% 100%;
