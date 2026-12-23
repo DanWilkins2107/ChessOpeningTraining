@@ -19,6 +19,8 @@ create table public.training_events (
 create index training_events_owner_id_side_id_idx on public.training_events (owner_id, side, id);
 
 revoke all on table public.training_events from anon, authenticated;
+-- Accessed by functions:
+--   get_confidences (invoker)
 
 grant select on table public.training_events to authenticated;
 create policy "Owners read their training events" on public.training_events
