@@ -9,9 +9,9 @@ const IDLE: LineFeedbackProps = {
   text: 'Play the move from your repertoire.',
 };
 
-const REPLY_DELAY_MS = 600;
-// Longer, to leave time to read which move was skipped.
-const SKIPPED_REPLY_DELAY_MS = 1500;
+// Longer after a skip, to leave time to read which move was skipped.
+const replyDelayMs = (tone: LineFeedbackProps['tone']) =>
+  tone === 'skipped' ? 1500 : 600;
 
 export function useTestLines(lines: TestLine[]) {
   const [linesDone, setLinesDone] = useState(0);
@@ -23,8 +23,6 @@ export function useTestLines(lines: TestLine[]) {
   const [feedback, setFeedback] = useState(IDLE);
   const moves = useMemo(() => line.moves.slice(0, ply), [line, ply]);
   const asking = !finished && ply % 2 === (line.side === 'white' ? 0 : 1);
-  const replyDelay =
-    feedback.tone === 'skipped' ? SKIPPED_REPLY_DELAY_MS : REPLY_DELAY_MS;
 
   // After the user's move, play the reply, or go on to the next line.
   useEffect(() => {
@@ -37,9 +35,9 @@ export function useTestLines(lines: TestLine[]) {
         setPly(lines[linesDone + 1]?.startPly ?? ply);
       }
       setFeedback(IDLE);
-    }, replyDelay);
+    }, replyDelayMs(feedback.tone));
     return () => clearTimeout(timer);
-  }, [finished, asking, ply, line, lines, linesDone, replyDelay]);
+  }, [finished, asking, ply, line, lines, linesDone, feedback.tone]);
 
   const play = (move: PartialMove) => {
     const chess = new Chess();
