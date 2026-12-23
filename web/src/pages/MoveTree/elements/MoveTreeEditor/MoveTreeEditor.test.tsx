@@ -187,6 +187,23 @@ it('points the arrow at the best line, or the line hovered', async () => {
   expect(arrowPlacement()).toBe(best);
 });
 
+it('forgets the line hovered when the engine is switched off', async () => {
+  // Given the second line hovered
+  await renderEditor();
+  switchOnEngine();
+  const best = arrowPlacement();
+  const lines = screen.getByRole('list', { name: 'Best lines' });
+  fireEvent.mouseEnter(within(lines).getAllByRole('listitem')[1]);
+
+  // When the engine is switched off and on without moving the mouse
+  const engineSwitch = screen.getByRole('switch', { name: 'Engine' });
+  fireEvent.click(engineSwitch);
+  fireEvent.click(engineSwitch);
+
+  // Then the arrow is back on the best line
+  expect(arrowPlacement()).toBe(best);
+});
+
 it('still steps through the moves after an engine setting is chosen', async () => {
   // Given 1. e4, with a setting just chosen and still focused
   await renderEditor();

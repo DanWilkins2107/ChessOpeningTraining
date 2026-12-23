@@ -29,8 +29,8 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   const position = useMemo(() => linePosition(line), [line]);
   const fen = position.value;
   const engine = useStubEngine(fen);
-  const [hoveredLine, setHoveredLine] = useState(0);
-  const arrowLine = engine.lines[hoveredLine] ?? engine.lines[0];
+  const [hoveredLine, setHoveredLine] = useState<number>();
+  const arrowLine = engine.lines[hoveredLine ?? 0] ?? engine.lines[0];
   const arrow = arrowLine && moveSquares(fen, arrowLine.moves[0]);
 
   return (
@@ -78,11 +78,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
           ) : undefined
         }
         engine={
-          <EnginePanel
-            fen={fen}
-            engine={engine}
-            onHoverLine={(index = 0) => setHoveredLine(index)}
-          />
+          <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
         }
       />
     </MoveTreeLayout>

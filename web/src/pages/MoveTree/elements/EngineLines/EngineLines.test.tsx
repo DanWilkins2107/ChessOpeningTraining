@@ -5,14 +5,14 @@ import { EngineLines } from './EngineLines';
 
 const renderLines = () => {
   const onHoverLine = vi.fn();
-  render(
+  const { unmount } = render(
     <EngineLines
       fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
       lines={buildEngine().lines}
       onHoverLine={onHoverLine}
     />,
   );
-  return onHoverLine;
+  return { onHoverLine, unmount };
 };
 
 it('lists each line with its score and numbered moves', () => {
@@ -24,11 +24,20 @@ it('lists each line with its score and numbered moves', () => {
 });
 
 it('reports the line hovered, and when none is', () => {
-  const onHoverLine = renderLines();
+  const { onHoverLine } = renderLines();
 
   fireEvent.mouseEnter(screen.getAllByRole('listitem')[1]);
   expect(onHoverLine).toHaveBeenLastCalledWith(1);
 
   fireEvent.mouseLeave(screen.getByRole('list', { name: 'Best lines' }));
+  expect(onHoverLine).toHaveBeenLastCalledWith(undefined);
+});
+
+it('reports no line hovered once the list is gone', () => {
+  const { onHoverLine, unmount } = renderLines();
+  fireEvent.mouseEnter(screen.getAllByRole('listitem')[1]);
+
+  unmount();
+
   expect(onHoverLine).toHaveBeenLastCalledWith(undefined);
 });

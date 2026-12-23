@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import type { EngineLine } from '../EngineLine/EngineLine';
 import { formatScore } from '../formatScore/formatScore';
 import { numberedMoves } from '../numberedMoves/numberedMoves';
@@ -11,6 +11,9 @@ type EngineLinesProps = {
 };
 
 export function EngineLines({ fen, lines, onHoverLine }: EngineLinesProps) {
+  // The mouse never leaves a list that is removed from under it.
+  useEffect(() => () => onHoverLine(undefined), [onHoverLine]);
+
   return (
     <ol
       className="engine-lines"
