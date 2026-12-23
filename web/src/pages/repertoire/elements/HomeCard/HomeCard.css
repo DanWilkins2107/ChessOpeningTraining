@@ -1,6 +1,4 @@
 .home-card {
-  --home-card-sway-duration: 7s;
-
   position: relative;
   overflow: hidden;
   display: flex;
@@ -32,18 +30,6 @@
   height: 150px;
   filter: brightness(0) invert(1);
   opacity: 0.15;
-  animation: home-card-sway var(--home-card-sway-duration) ease-in-out infinite;
-}
-
-/* Half a cycle behind the accent card beside it, so the two don't sway in step. */
-.home-card-ink .home-card-piece {
-  animation-delay: calc(var(--home-card-sway-duration) / -2);
-}
-
-@keyframes home-card-sway {
-  50% {
-    transform: rotate(-5deg);
-  }
 }
 
 .home-card-heading {
@@ -93,10 +79,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-card-piece {
-    animation: none;
-  }
-
   .home-card-action {
     transition: none;
   }
