@@ -1,6 +1,8 @@
+/* On top of the frame's own fade, so it sits a little fainter than a piece. */
 .home-card-error-watermark {
   width: 100%;
   height: 100%;
+  opacity: 0.8;
 }
 
 .home-card-error-message {
