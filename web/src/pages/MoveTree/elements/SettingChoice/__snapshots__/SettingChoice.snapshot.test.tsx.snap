@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SettingChoice > matches snapshot 1`] = `
+<div>
+  <div
+    aria-labelledby="_r_0_"
+    class="setting-choice"
+    role="radiogroup"
+  >
+    <span
+      class="setting-choice-label"
+      id="_r_0_"
+    >
+      Lines
+    </span>
+    <div
+      class="setting-choice-options"
+    >
+      <label
+        class="setting-choice-option"
+      >
+        <input
+          class="setting-choice-input"
+          name="_r_0_"
+          type="radio"
+        />
+        1
+      </label>
+      <label
+        class="setting-choice-option"
+      >
+        <input
+          checked=""
+          class="setting-choice-input"
+          name="_r_0_"
+          type="radio"
+        />
+        2
+      </label>
+    </div>
+  </div>
+</div>
+`;

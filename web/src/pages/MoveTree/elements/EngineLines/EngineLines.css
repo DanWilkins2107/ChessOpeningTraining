@@ -1,0 +1,35 @@
+.engine-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engine-lines-line {
+  display: flex;
+  gap: var(--gap-sm);
+  padding: 0.4rem var(--gap-md);
+  border-bottom: 1px solid var(--surface-muted);
+}
+
+.engine-lines-line:hover {
+  background: var(--accent-surface);
+}
+
+.engine-lines-score {
+  flex: none;
+  min-width: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-lines-moves {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engine-lines-number {
+  color: var(--ink-muted);
+}

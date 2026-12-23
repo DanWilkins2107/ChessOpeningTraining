@@ -1,0 +1,34 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
+import { buildEngine } from '../Engine/Engine.builder.test';
+import { EngineLines } from './EngineLines';
+
+const renderLines = () => {
+  const onHoverLine = vi.fn();
+  render(
+    <EngineLines
+      fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      lines={buildEngine().lines}
+      onHoverLine={onHoverLine}
+    />,
+  );
+  return onHoverLine;
+};
+
+it('lists each line with its score and numbered moves', () => {
+  renderLines();
+
+  const [first, second] = screen.getAllByRole('listitem');
+  expect(first).toHaveTextContent('+0.341. e4 e5 2. Nf3');
+  expect(second).toHaveTextContent('-0.081. d4 d5');
+});
+
+it('reports the line hovered, and when none is', () => {
+  const onHoverLine = renderLines();
+
+  fireEvent.mouseEnter(screen.getAllByRole('listitem')[1]);
+  expect(onHoverLine).toHaveBeenLastCalledWith(1);
+
+  fireEvent.mouseLeave(screen.getByRole('list', { name: 'Best lines' }));
+  expect(onHoverLine).toHaveBeenLastCalledWith(undefined);
+});
