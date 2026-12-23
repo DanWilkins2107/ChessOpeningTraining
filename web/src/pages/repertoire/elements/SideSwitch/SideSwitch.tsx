@@ -20,7 +20,7 @@ export function SideSwitch({ side, onChange }: SideSwitchProps) {
 
   return (
     <div className="side-switch">
-      <PawnTile side={side} />
+      <PawnTile side={side} bare />
       <button
         type="button"
         className="side-switch-button"
