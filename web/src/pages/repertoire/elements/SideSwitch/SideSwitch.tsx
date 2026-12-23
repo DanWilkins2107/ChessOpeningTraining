@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- 29e35967 2027-01-29 landed ahead of showing create move tree in the repertoire (dda98ea4), its first consumer.
 import { Side } from '../../../../shared/Side/Side';
 import { PawnTile } from '../PawnTile/PawnTile';
 import { SwitchSideIcon } from '../SwitchSideIcon/SwitchSideIcon';

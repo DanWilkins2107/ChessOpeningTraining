@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- 29e35967 2027-01-29 landed ahead of showing create move tree in the repertoire (dda98ea4), its first consumer.
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../shared/Button/Button';
@@ -22,19 +21,14 @@ export function CreateMoveTreeForm({
 }: CreateMoveTreeFormProps) {
   const [name, setName] = useState('');
   const [side, setSide] = useState<Side>(Side.White);
-  const { createMoveTree, pending, error } = useCreateMoveTree();
+  const { createMoveTree, pending, error } = useCreateMoveTree(async () => {
+    setName('');
+    await onCreated();
+  });
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree(
-      { folderId, name, side },
-      {
-        onSuccess: async () => {
-          setName('');
-          await onCreated();
-        },
-      },
-    );
+    createMoveTree({ folderId, name, side });
   }
 
   return (

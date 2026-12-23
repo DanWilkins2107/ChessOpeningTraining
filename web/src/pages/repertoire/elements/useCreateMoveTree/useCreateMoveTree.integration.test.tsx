@@ -12,7 +12,7 @@ function renderCreateMoveTreeTestingHarness() {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
-  return renderHook(useCreateMoveTree, { wrapper }).result;
+  return renderHook(() => useCreateMoveTree(() => {}), { wrapper }).result;
 }
 
 type Created = ReturnType<typeof renderCreateMoveTreeTestingHarness>;

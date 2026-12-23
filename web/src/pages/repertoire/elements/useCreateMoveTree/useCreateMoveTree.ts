@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- 488521b4 2027-01-29 landed ahead of the create move tree form (ab21e123), its first consumer.
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '../../../../supabase';
@@ -18,12 +17,16 @@ async function insertMoveTree({ folderId, name, side }: NewMoveTree) {
   if (error) throw error;
 }
 
-export function useCreateMoveTree() {
+export function useCreateMoveTree(onCreated: () => void | Promise<void>) {
   const { mutate, isPending, error } = useMutation<
     void,
     PostgrestError,
     NewMoveTree
-  >({ mutationFn: insertMoveTree });
+  >({
+    mutationFn: insertMoveTree,
+    // Set here, not on mutate, so it still runs if the form closes first.
+    onSuccess: onCreated,
+  });
 
   return {
     createMoveTree: mutate,
