@@ -52,6 +52,23 @@ it('lists lines, splits and other-colour lines with their statuses', () => {
   ]);
 });
 
+it('lists own splits with their statuses', () => {
+  // Given a white tree playing 1.e4 at 5 and 1.d4 at 3
+  const trees = {
+    white: [rated(5, 'e4'), rated(3, 'd4')],
+    black: [],
+  };
+
+  // When the exercises are derived
+  const exercises = deriveExercises(trees);
+
+  // Then the root own split is active
+  expect(exercises).toContainEqual({
+    ...buildExercise({ type: 'ownSplit', path: [] }),
+    status: 'active',
+  });
+});
+
 it('derives an other-colour status from the other side tree', () => {
   // Given a white line with a lone black reply at 2, seen as black
   const trees = {

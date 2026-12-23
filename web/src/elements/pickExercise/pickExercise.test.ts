@@ -11,7 +11,7 @@ import type { Side } from '../../shared/Side/Side';
 type Trees = Record<Side, MoveNode[]>;
 
 const startingSession = (trees: Trees, history: Exercise[] = []) => ({
-  exercises: deriveExercises(trees),
+  exercises: deriveExercises(trees).filter(({ type }) => type === 'line'),
   pool: [],
   history,
 });
