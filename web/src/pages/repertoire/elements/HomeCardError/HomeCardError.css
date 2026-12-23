@@ -3,10 +3,6 @@
   box-shadow: var(--shadow);
 }
 
-.home-card-error {
-  border-left: 4px solid var(--danger);
-}
-
 .home-card > .home-card-error-watermark {
   position: absolute;
   top: -10px;
@@ -29,7 +25,7 @@
   flex: none;
   width: 18px;
   height: 18px;
-  color: var(--danger);
+  color: #fff;
 }
 
 @media (max-width: 760px) {
