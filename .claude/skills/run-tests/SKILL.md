@@ -10,7 +10,7 @@ Test the minimum needed, with the smallest command that covers your change. Seve
 - Run only the tests that cover your change, in one command:
 
   ```bash
-  npx vitest run --maxWorkers=2 web/src/path/to/a.test.ts web/src/path/to/b.test.tsx
+  npx vitest run web/src/path/to/a.test.ts web/src/path/to/b.test.tsx
   ```
 
 - Don't rerun without changing something first. The one exception is a timeout: rerun that test once on its own, and if it times out again, leave it to CI.
