@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
+    "test:meta": "vitest run --config vitest.meta.config.ts",
     "test:coverage": "vitest run --coverage",
     "mutation": "npm run db:test:start && stryker run",
     "fallow": "fallow && fallow dead-code -c .fallowrc.production.jsonc --unused-files --stale-suppressions",
