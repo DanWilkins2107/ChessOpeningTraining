@@ -870,10 +870,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           role="tablist"
         >
           <button
-            aria-controls="_r_1_-panel-0"
+            aria-controls="_r_0_-panel-0"
             aria-selected="true"
             class="tabs-tab"
-            id="_r_1_-tab-0"
+            id="_r_0_-tab-0"
             role="tab"
             tabindex="0"
             type="button"
@@ -881,10 +881,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
             Moves
           </button>
           <button
-            aria-controls="_r_1_-panel-1"
+            aria-controls="_r_0_-panel-1"
             aria-selected="false"
             class="tabs-tab"
-            id="_r_1_-tab-1"
+            id="_r_0_-tab-1"
             role="tab"
             tabindex="-1"
             type="button"
@@ -892,10 +892,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
             Engine
           </button>
           <button
-            aria-controls="_r_1_-panel-2"
+            aria-controls="_r_0_-panel-2"
             aria-selected="false"
             class="tabs-tab"
-            id="_r_1_-tab-2"
+            id="_r_0_-tab-2"
             role="tab"
             tabindex="-1"
             type="button"
@@ -904,9 +904,9 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           </button>
         </div>
         <div
-          aria-labelledby="_r_1_-tab-0"
+          aria-labelledby="_r_0_-tab-0"
           class="tabs-panel"
-          id="_r_1_-panel-0"
+          id="_r_0_-panel-0"
           role="tabpanel"
           tabindex="0"
         >
@@ -926,10 +926,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           </div>
         </div>
         <div
-          aria-labelledby="_r_1_-tab-1"
+          aria-labelledby="_r_0_-tab-1"
           class="tabs-panel"
           hidden=""
-          id="_r_1_-panel-1"
+          id="_r_0_-panel-1"
           role="tabpanel"
           tabindex="0"
         >
@@ -955,10 +955,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           </div>
         </div>
         <div
-          aria-labelledby="_r_1_-tab-2"
+          aria-labelledby="_r_0_-tab-2"
           class="tabs-panel"
           hidden=""
-          id="_r_1_-panel-2"
+          id="_r_0_-panel-2"
           role="tabpanel"
           tabindex="0"
         >
