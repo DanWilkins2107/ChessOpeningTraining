@@ -17,16 +17,16 @@
 }
 
 .result-bar-white {
-  background: #fff;
-  color: #333;
+  background: var(--result-white);
+  color: var(--result-white-ink);
 }
 
 .result-bar-draw {
-  background: #a8a8a8;
-  color: #222;
+  background: var(--result-draw);
+  color: var(--result-draw-ink);
 }
 
 .result-bar-black {
-  background: #3a3a3a;
-  color: #fff;
+  background: var(--result-black);
+  color: var(--result-black-ink);
 }
