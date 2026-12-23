@@ -1,4 +1,4 @@
-import type { TreeDragState } from '../TreeDragContext/TreeDragContext';
+import type { TreeDragState } from '../TreeDragState/TreeDragState';
 import './treeRowClass.css';
 
 const DROP_CLASSES = {

@@ -13,6 +13,7 @@
 }
 
 [data-tree-row]:hover .drag-handle,
+[data-tree-ghost] .drag-handle,
 .drag-handle:hover {
   opacity: 1;
 }

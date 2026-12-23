@@ -1,11 +1,11 @@
-.tree-dragging,
-.tree-dragging * {
+[data-tree-dragging],
+[data-tree-dragging] * {
   cursor: grabbing !important;
   user-select: none;
 }
 
 /* Rows the pointer passes over mid-drag only show where the drop lands. */
-.tree-dragging [data-tree-row] :hover {
+[data-tree-dragging] [data-tree-row] :hover {
   background: none;
 }
 
@@ -20,8 +20,4 @@
   list-style: none;
   opacity: 0.7;
   pointer-events: none;
-}
-
-.tree-drag-ghost .drag-handle {
-  opacity: 1;
 }

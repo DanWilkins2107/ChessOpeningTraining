@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { DragHandle } from '../DragHandle/DragHandle';
@@ -97,7 +98,7 @@ it('lifts a row into a ghost that follows the pointer', () => {
 
   // Then the row fades in place, and its ghost sits under the pointer
   expect(rowOf('Scotch')).toHaveClass('tree-row-lifted');
-  expect(document.body).toHaveClass('tree-dragging');
+  expect(document.body).toHaveAttribute('data-tree-dragging');
   expect(ghost()).toHaveTextContent('Scotch');
   expect(ghost()).not.toHaveAttribute('data-tree-row');
   expect(ghost()).toHaveStyle({
@@ -128,7 +129,7 @@ it('drops a move tree before or after another where the pointer is', () => {
   );
   expect(rowOf('Sicilian')).not.toHaveClass('tree-drop-after');
   expect(rowOf('Scotch')).not.toHaveClass('tree-row-lifted');
-  expect(document.body).not.toHaveClass('tree-dragging');
+  expect(document.body).not.toHaveAttribute('data-tree-dragging');
 });
 
 it('fades the ghost out where it was dropped', async () => {
@@ -276,6 +277,51 @@ it('puts the row back when the pointer is cancelled', () => {
   expect(rowOf('Sicilian')).not.toHaveClass('tree-drop-before');
 });
 
+it('still drops a row that moved in the list mid-drag', () => {
+  // Given Scotch is lifted, below London
+  const onDrop = vi.fn();
+  const london = (
+    <FolderItem
+      key="f1"
+      folder={buildRepertoireFolder({ id: 'f1' })}
+      moveTrees={[]}
+    />
+  );
+  const scotch = (
+    <MoveTreeItem key="t2" moveTree={buildRepertoireMoveTree({ id: 't2' })} />
+  );
+  const tree = (rows: ReactNode[]) => (
+    <TreeDragProvider onDrop={onDrop}>
+      <ul>{rows}</ul>
+    </TreeDragProvider>
+  );
+  const { rerender } = render(tree([london, scotch]), {
+    wrapper: MemoryRouter,
+  });
+  pick('Scotch');
+
+  // When a failed save swaps the rows, and Scotch is let go over London with
+  // the pointer away from its handle
+  rerender(tree([scotch, london]));
+  pointedAt = rowOf('London');
+  const list = screen.getByRole('list');
+  fireEvent.pointerMove(list, { pointerId: 1, clientY: UPPER });
+  fireEvent.pointerUp(list, { pointerId: 1 });
+
+  // Then it drops into London, and nothing stays lifted
+  expect(onDrop).toHaveBeenCalledExactlyOnceWith(
+    { id: 't2', kind: 'move_tree' },
+    { mode: 'into', targetId: 'f1', parentId: 'f1' },
+  );
+  expect(document.body).not.toHaveAttribute('data-tree-dragging');
+  expect(rowOf('Scotch')).not.toHaveClass('tree-row-lifted');
+
+  // And the pointer was held by something that outlives the row's move
+  const [holder] = vi.mocked(HTMLElement.prototype.setPointerCapture).mock
+    .contexts;
+  expect(holder).toContainElement(list);
+});
+
 it('ignores other buttons, and pointer moves with nothing lifted', () => {
   // Given the tree
   const { onDrop } = renderTree();
@@ -372,5 +418,5 @@ it('leaves no ghost or grabbing cursor when unmounted mid-drag', () => {
 
   // Then the ghost and the grabbing cursor go too
   expect(ghost()).toBeNull();
-  expect(document.body).not.toHaveClass('tree-dragging');
+  expect(document.body).not.toHaveAttribute('data-tree-dragging');
 });

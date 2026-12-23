@@ -5,7 +5,7 @@
 }
 
 /* Mid-drag, only where the drop lands is marked. */
-body:not(.tree-dragging) .folder-item-row:hover {
+body:not([data-tree-dragging]) .folder-item-row:hover {
   background: var(--surface-page);
 }
 

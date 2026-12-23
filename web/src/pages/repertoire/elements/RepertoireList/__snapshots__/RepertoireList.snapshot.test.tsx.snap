@@ -35,313 +35,315 @@ exports[`RepertoireList > matches snapshot 1`] = `
   <div
     class="repertoire-card"
   >
-    <ul
-      class="repertoire-tree"
-    >
-      <li>
-        <div
-          class="folder-item-row tree-row"
-          data-tree-id="a4f1"
-          data-tree-row="folder"
-        >
-          <button
-            aria-controls="_r_0_"
-            aria-expanded="false"
-            class="folder-toggle"
-            type="button"
+    <div>
+      <ul
+        class="repertoire-tree"
+      >
+        <li>
+          <div
+            class="folder-item-row tree-row"
+            data-tree-id="a4f1"
+            data-tree-row="folder"
           >
-            <svg
-              aria-hidden="true"
-              class="folder-chevron"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M9 6l6 6-6 6"
-              />
-            </svg>
-            <span
-              class="folder-tile"
+            <button
+              aria-controls="_r_0_"
+              aria-expanded="false"
+              class="folder-toggle"
+              type="button"
             >
               <svg
                 aria-hidden="true"
-                class="folder-icon"
+                class="folder-chevron"
                 viewBox="0 0 24 24"
               >
                 <path
-                  d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"
+                  d="M9 6l6 6-6 6"
+                />
+              </svg>
+              <span
+                class="folder-tile"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="folder-icon"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="folder-toggle-name"
+              >
+                London
+              </span>
+            </button>
+            <span
+              aria-hidden="true"
+              class="drag-handle"
+              title="Drag to move"
+            >
+              <svg
+                aria-hidden="true"
+                class="drag-handle-icon"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="9"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="18"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="18"
+                  r="1.6"
                 />
               </svg>
             </span>
-            <span
-              class="folder-toggle-name"
-            >
-              London
-            </span>
-          </button>
-          <span
+          </div>
+          <div
             aria-hidden="true"
-            class="drag-handle"
-            title="Drag to move"
+            class="folder-reveal"
+            inert=""
           >
-            <svg
-              aria-hidden="true"
-              class="drag-handle-icon"
-              viewBox="0 0 24 24"
+            <ul
+              class="folder-children"
+              id="_r_0_"
             >
-              <circle
-                cx="9"
-                cy="6"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="6"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="18"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="18"
-                r="1.6"
-              />
-            </svg>
-          </span>
-        </div>
-        <div
-          aria-hidden="true"
-          class="folder-reveal"
-          inert=""
-        >
-          <ul
-            class="folder-children"
-            id="_r_0_"
-          >
-            <li
-              class="tree-row"
-              data-tree-id="f7a8"
-              data-tree-parent="a4f1"
-              data-tree-row="move_tree"
-            >
-              <a
-                class="move-tree-item"
-                data-discover="true"
-                draggable="false"
-                href="/tree/f7a8"
+              <li
+                class="tree-row"
+                data-tree-id="f7a8"
+                data-tree-parent="a4f1"
+                data-tree-row="move_tree"
               >
-                <span
-                  class="pawn-tile"
+                <a
+                  class="move-tree-item"
+                  data-discover="true"
+                  draggable="false"
+                  href="/tree/f7a8"
                 >
-                  <img
-                    alt="white pawn"
-                    class="pawn-tile-icon"
-                    src="/src/shared/pieces/wP.svg"
-                  />
-                </span>
-                <span
-                  class="move-tree-item-name"
-                >
-                  Filed
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="drag-handle"
-                  title="Drag to move"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="drag-handle-icon"
-                    viewBox="0 0 24 24"
+                  <span
+                    class="pawn-tile"
                   >
-                    <circle
-                      cx="9"
-                      cy="6"
-                      r="1.6"
+                    <img
+                      alt="white pawn"
+                      class="pawn-tile-icon"
+                      src="/src/shared/pieces/wP.svg"
                     />
-                    <circle
-                      cx="15"
-                      cy="6"
-                      r="1.6"
-                    />
-                    <circle
-                      cx="9"
-                      cy="12"
-                      r="1.6"
-                    />
-                    <circle
-                      cx="15"
-                      cy="12"
-                      r="1.6"
-                    />
-                    <circle
-                      cx="9"
-                      cy="18"
-                      r="1.6"
-                    />
-                    <circle
-                      cx="15"
-                      cy="18"
-                      r="1.6"
-                    />
-                  </svg>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </li>
-      <li
-        class="tree-row"
-        data-tree-id="c3d4"
-        data-tree-row="move_tree"
-      >
-        <a
-          class="move-tree-item"
-          data-discover="true"
-          draggable="false"
-          href="/tree/c3d4"
+                  </span>
+                  <span
+                    class="move-tree-item-name"
+                  >
+                    Filed
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="drag-handle"
+                    title="Drag to move"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="drag-handle-icon"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        cx="9"
+                        cy="6"
+                        r="1.6"
+                      />
+                      <circle
+                        cx="15"
+                        cy="6"
+                        r="1.6"
+                      />
+                      <circle
+                        cx="9"
+                        cy="12"
+                        r="1.6"
+                      />
+                      <circle
+                        cx="15"
+                        cy="12"
+                        r="1.6"
+                      />
+                      <circle
+                        cx="9"
+                        cy="18"
+                        r="1.6"
+                      />
+                      <circle
+                        cx="15"
+                        cy="18"
+                        r="1.6"
+                      />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li
+          class="tree-row"
+          data-tree-id="c3d4"
+          data-tree-row="move_tree"
         >
-          <span
-            class="pawn-tile"
+          <a
+            class="move-tree-item"
+            data-discover="true"
+            draggable="false"
+            href="/tree/c3d4"
           >
-            <img
-              alt="white pawn"
-              class="pawn-tile-icon"
-              src="/src/shared/pieces/wP.svg"
-            />
-          </span>
-          <span
-            class="move-tree-item-name"
-          >
-            Scotch
-          </span>
-          <span
-            aria-hidden="true"
-            class="drag-handle"
-            title="Drag to move"
-          >
-            <svg
-              aria-hidden="true"
-              class="drag-handle-icon"
-              viewBox="0 0 24 24"
+            <span
+              class="pawn-tile"
             >
-              <circle
-                cx="9"
-                cy="6"
-                r="1.6"
+              <img
+                alt="white pawn"
+                class="pawn-tile-icon"
+                src="/src/shared/pieces/wP.svg"
               />
-              <circle
-                cx="15"
-                cy="6"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="18"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="18"
-                r="1.6"
-              />
-            </svg>
-          </span>
-        </a>
-      </li>
-      <li
-        class="tree-row"
-        data-tree-id="e5f6"
-        data-tree-row="move_tree"
-      >
-        <a
-          class="move-tree-item"
-          data-discover="true"
-          draggable="false"
-          href="/tree/e5f6"
+            </span>
+            <span
+              class="move-tree-item-name"
+            >
+              Scotch
+            </span>
+            <span
+              aria-hidden="true"
+              class="drag-handle"
+              title="Drag to move"
+            >
+              <svg
+                aria-hidden="true"
+                class="drag-handle-icon"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="9"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="18"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="18"
+                  r="1.6"
+                />
+              </svg>
+            </span>
+          </a>
+        </li>
+        <li
+          class="tree-row"
+          data-tree-id="e5f6"
+          data-tree-row="move_tree"
         >
-          <span
-            class="pawn-tile"
+          <a
+            class="move-tree-item"
+            data-discover="true"
+            draggable="false"
+            href="/tree/e5f6"
           >
-            <img
-              alt="black pawn"
-              class="pawn-tile-icon"
-              src="/src/shared/pieces/bP.svg"
-            />
-          </span>
-          <span
-            class="move-tree-item-name"
-          >
-            Sicilian
-          </span>
-          <span
-            aria-hidden="true"
-            class="drag-handle"
-            title="Drag to move"
-          >
-            <svg
-              aria-hidden="true"
-              class="drag-handle-icon"
-              viewBox="0 0 24 24"
+            <span
+              class="pawn-tile"
             >
-              <circle
-                cx="9"
-                cy="6"
-                r="1.6"
+              <img
+                alt="black pawn"
+                class="pawn-tile-icon"
+                src="/src/shared/pieces/bP.svg"
               />
-              <circle
-                cx="15"
-                cy="6"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="12"
-                r="1.6"
-              />
-              <circle
-                cx="9"
-                cy="18"
-                r="1.6"
-              />
-              <circle
-                cx="15"
-                cy="18"
-                r="1.6"
-              />
-            </svg>
-          </span>
-        </a>
-      </li>
-    </ul>
+            </span>
+            <span
+              class="move-tree-item-name"
+            >
+              Sicilian
+            </span>
+            <span
+              aria-hidden="true"
+              class="drag-handle"
+              title="Drag to move"
+            >
+              <svg
+                aria-hidden="true"
+                class="drag-handle-icon"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="9"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="6"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="12"
+                  r="1.6"
+                />
+                <circle
+                  cx="9"
+                  cy="18"
+                  r="1.6"
+                />
+                <circle
+                  cx="15"
+                  cy="18"
+                  r="1.6"
+                />
+              </svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </div>
 `;

@@ -2,8 +2,10 @@
 
 exports[`TreeDragProvider > matches snapshot 1`] = `
 <div>
-  <p>
-    Rows
-  </p>
+  <div>
+    <p>
+      Rows
+    </p>
+  </div>
 </div>
 `;

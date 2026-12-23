@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import type { TreeDrag } from '../TreeDrag/TreeDrag';
-import type { HandleProps } from '../TreeDragContext/TreeDragContext';
 import { TreeDragContext } from '../TreeDragContext/TreeDragContext';
+import type { TreeDragState } from '../TreeDragState/TreeDragState';
 import type { TreeDrop } from '../TreeDrop/TreeDrop';
 import type { TreeRow } from '../TreeRow/TreeRow';
 import { dropAt } from '../dropAt/dropAt';
 import './TreeDragProvider.css';
 
-const DRAGGING = 'tree-dragging';
 const GHOST = 'tree-drag-ghost';
 const GHOST_FADE_MS = 150;
 
@@ -34,11 +33,12 @@ export function TreeDragProvider({
   const [drag, setDrag] = useState<TreeDrag | null>(null);
   const [drop, setDrop] = useState<TreeDrop | null>(null);
   const lift = useRef<Lift | null>(null);
+  const area = useRef<HTMLDivElement>(null);
 
   // Unmounting mid-drag leaves no ghost or grabbing cursor behind.
   useEffect(
     () => () => {
-      document.body.classList.remove(DRAGGING);
+      delete document.body.dataset.treeDragging;
       document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
     },
     [],
@@ -50,52 +50,56 @@ export function TreeDragProvider({
 
   function letGo() {
     lift.current = null;
-    document.body.classList.remove(DRAGGING);
+    delete document.body.dataset.treeDragging;
     setDrag(null);
     setDrop(null);
   }
 
-  const handleProps = (item: TreeDrag): HandleProps => ({
+  function follow(event: PointerEvent) {
+    const held = heldBy(event);
+    if (held === null) return;
+    held.ghost.style.transform = `translate(${held.left}px, ${event.clientY - held.grabY}px)`;
+    const over = rowAt(event.clientX, event.clientY);
+    if (over === null) return;
+    held.drop = dropAt(held.drag, over.row, over.upperHalf);
+    setDrop(held.drop);
+  }
+
+  function release(event: PointerEvent) {
+    const held = heldBy(event);
+    if (held === null) return;
+    letGo();
+    if (held.drop === null) {
+      held.ghost.remove();
+      return;
+    }
+    onDrop(held.drag, held.drop);
+    fadeOut(held.ghost);
+  }
+
+  function cancel(event: PointerEvent) {
+    const held = heldBy(event);
+    if (held === null) return;
+    letGo();
+    held.ghost.remove();
+  }
+
+  const handleProps: TreeDragState['handleProps'] = (item) => ({
     onPointerDown: (event) => {
       // One row at a time: a second finger lifts nothing.
       if (event.button !== 0 || lift.current !== null) return;
       event.preventDefault();
       event.stopPropagation();
-      event.currentTarget.setPointerCapture(event.pointerId);
+      // Not the handle: its row can move mid-drag, which would end the capture.
+      area.current?.setPointerCapture(event.pointerId);
       lift.current = {
         pointerId: event.pointerId,
         drag: item,
         drop: null,
         ...pickUp(event),
       };
-      document.body.classList.add(DRAGGING);
+      document.body.dataset.treeDragging = '';
       setDrag(item);
-    },
-    onPointerMove: (event) => {
-      const held = heldBy(event);
-      if (held === null) return;
-      held.ghost.style.transform = `translate(${held.left}px, ${event.clientY - held.grabY}px)`;
-      const over = rowAt(event.clientX, event.clientY);
-      if (over === null) return;
-      held.drop = dropAt(held.drag, over.row, over.upperHalf);
-      setDrop(held.drop);
-    },
-    onPointerUp: (event) => {
-      const held = heldBy(event);
-      if (held === null) return;
-      letGo();
-      if (held.drop === null) {
-        held.ghost.remove();
-        return;
-      }
-      onDrop(held.drag, held.drop);
-      fadeOut(held.ghost);
-    },
-    onPointerCancel: (event) => {
-      const held = heldBy(event);
-      if (held === null) return;
-      letGo();
-      held.ghost.remove();
     },
     // The handle sits inside a link or beside a toggle; using it does neither.
     onClick: (event) => {
@@ -106,7 +110,14 @@ export function TreeDragProvider({
 
   return (
     <TreeDragContext.Provider value={{ drag, drop, handleProps }}>
-      {children}
+      <div
+        ref={area}
+        onPointerMove={follow}
+        onPointerUp={release}
+        onPointerCancel={cancel}
+      >
+        {children}
+      </div>
     </TreeDragContext.Provider>
   );
 }
@@ -119,6 +130,7 @@ function pickUp(event: PointerEvent<HTMLElement>) {
   const ghost = row.cloneNode(true) as HTMLElement;
   // The ghost is no row, so it is never a drop target or slid into place.
   delete ghost.dataset.treeRow;
+  ghost.dataset.treeGhost = '';
   ghost.classList.add(GHOST);
   ghost.style.width = `${rect.width}px`;
   ghost.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
