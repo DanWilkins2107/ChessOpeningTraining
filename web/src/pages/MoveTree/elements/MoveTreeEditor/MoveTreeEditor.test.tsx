@@ -1,10 +1,23 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { move } from '../../../../tests-shared/moveNode';
+import { AUTOSAVE_DELAY_MS } from '../useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
-const renderEditor = async () => {
-  render(<MoveTreeEditor name="Italian" side="white" />);
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const renderEditor = async (
+  moves: MoveNode[] = [],
+  save = vi.fn<(moves: MoveNode[]) => Promise<void>>(() => Promise.resolve()),
+) => {
+  render(
+    <MoveTreeEditor name="Italian" side="white" moves={moves} save={save} />,
+  );
   await screen.findByRole('grid', { name: 'Chess board' });
+  return save;
 };
 
 const editorSquare = (name: string) =>
@@ -46,6 +59,40 @@ it('shows the empty state until a move is played', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
   expect(nav('Back')).toBeDisabled();
   expect(nav('Forward')).toBeDisabled();
+});
+
+it('starts from the saved moves, at the start position', async () => {
+  await renderEditor([move('e4', move('e5'), move('c5'))]);
+
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c5']);
+  expect(currentMove()).toBeUndefined();
+  expect(editorSquare('e2')).toHaveAccessibleName('e2, white pawn');
+});
+
+it('saves the moves a second after a move is played', async () => {
+  // Given the saved 1. e4
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([move('e4')]);
+  fireEvent.click(nav('Forward'));
+
+  // When e5 is played
+  await play('e7', 'e5');
+
+  // Then the moves are saved, with e5, once a second has passed
+  expect(save).not.toHaveBeenCalled();
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save.mock.calls).toEqual([[[move('e4', move('e5'))]]]);
+});
+
+it("doesn't save when only stepping through the moves", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([move('e4', move('e5'))]);
+
+  fireEvent.click(nav('To end'));
+  fireEvent.click(nav('Back'));
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
+
+  expect(save).not.toHaveBeenCalled();
 });
 
 it('plays moves into the tree and lists them', async () => {

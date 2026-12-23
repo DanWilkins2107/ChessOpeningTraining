@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
@@ -46,6 +46,18 @@ async function expectAlertBesideBoard(message: string) {
   );
   expect(moveTreeLayout()).toBeInTheDocument();
   expect(placeholderBoard()).toBeInTheDocument();
+}
+
+const boardSquare = (name: string) =>
+  screen.getByRole('gridcell', { name: new RegExp(`^${name}`) });
+
+async function playOnBoard(from: string, to: string) {
+  await act(async () => {
+    fireEvent.click(boardSquare(from));
+  });
+  await act(async () => {
+    fireEvent.click(boardSquare(to));
+  });
 }
 
 async function renderPageAt(path: string) {
@@ -129,22 +141,64 @@ it('shows the move tree name, its start position from its side, and the panel ta
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
-it('requests the name and side once, never the moves', async () => {
+it('requests the name and side, then the moves, once each', async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
   const moveTreeRequests = spyOnMoveTreeRequests();
 
   // When their move tree page renders and loads
   await renderPageAt(`/tree/${mainLineId}`);
+  await screen.findByRole('grid', { name: 'Chess board' });
   await moveTreeRequests.answered();
 
-  // Then it requested the move tree once, for its name and side alone
-  const [{ input }, ...later] = moveTreeRequests.requests();
-  expect(later).toEqual([]);
-  expect(Object.fromEntries(new URL(String(input)).searchParams)).toEqual({
-    select: 'name,side',
-    id: `eq.${mainLineId}`,
-  });
+  // Then it requested the name and side, and then the moves, apart
+  expect(
+    moveTreeRequests
+      .requests()
+      .map(({ input }) =>
+        Object.fromEntries(new URL(String(input)).searchParams),
+      ),
+  ).toEqual([
+    { select: 'name,side', id: `eq.${mainLineId}` },
+    { select: 'moves', id: `eq.${mainLineId}` },
+  ]);
+});
+
+it('shows the saved moves, and saves a move played on the board', async () => {
+  // Given a signed-in owner with 1. e4 saved
+  await moveTreeOwner.signIn();
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({
+      name: 'Open game',
+      side: 'white',
+      moves: [{ san: 'e4', children: [] }],
+    })
+    .select('id')
+    .single();
+  if (error) throw error;
+  await renderPageAt(`/tree/${data.id}`);
+  const savedMove = await screen.findByRole('button', { name: '1. e4' });
+
+  // When e5 is played after it
+  fireEvent.click(savedMove);
+  await playOnBoard('e7', 'e5');
+
+  // Then the move tree is saved with e5
+  await vi.waitFor(
+    async () => {
+      const saved = await client
+        .from('move_trees')
+        .select('moves')
+        .eq('id', data.id)
+        .single();
+      expect(saved.data?.moves).toEqual([
+        { san: 'e4', children: [{ san: 'e5', children: [] }] },
+      ]);
+    },
+    { timeout: 5000 },
+  );
 });
 
 it.each([

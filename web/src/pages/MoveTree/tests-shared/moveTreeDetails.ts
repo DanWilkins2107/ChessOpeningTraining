@@ -4,6 +4,7 @@ import { render } from '@testing-library/react';
 import { createElement } from 'react';
 import { authUserQuery } from '../../../elements/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
+import { MOVES_QUERY_KEY } from '../../../elements/useMoves/useMoves.constants';
 import { MoveTreeDetails } from '../elements/MoveTreeDetails/MoveTreeDetails';
 import { MOVE_TREE_QUERY_KEY } from '../elements/useMoveTree/useMoveTree.constants';
 import type { Side } from '../../../shared/Side/Side';
@@ -23,6 +24,7 @@ export function renderMoveTreeDetails(
   };
   client.setQueryData(authUserQuery.queryKey, user);
   client.setQueryData([MOVE_TREE_QUERY_KEY, 'user', MOVE_TREE_ID], moveTree);
+  client.setQueryData([MOVES_QUERY_KEY, 'user', MOVE_TREE_ID], []);
   return render(
     createElement(
       QueryClientProvider,

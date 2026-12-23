@@ -6,17 +6,30 @@ import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
+import { useAutosave } from '../useAutosave/useAutosave';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side };
+type MoveTreeEditorProps = {
+  name: string;
+  side: Side;
+  moves: MoveNode[];
+  save: (moves: MoveNode[]) => Promise<void>;
+};
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  name,
+  side,
+  moves,
+  save,
+}: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
+    tree: moves,
     path: [],
     ply: 0,
   });
+  useAutosave(state.tree, save);
   const line = useMemo(
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
