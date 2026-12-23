@@ -5,7 +5,7 @@ import { START_KEY } from '../../tests-shared/startPosition';
 import type { TrainingEvent } from '../trainingEvent/trainingEvent';
 import { addTrainingResult } from './addTrainingResult';
 
-const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
+const AFTER_E4_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 
 const e4 = (correct: boolean): TrainingEvent => ({
   moveTreeId: 'tree',
@@ -20,7 +20,7 @@ const e4 = (correct: boolean): TrainingEvent => ({
 const c6 = (correct: boolean): TrainingEvent => ({
   ...e4(correct),
   path: ['e4', 'c6'],
-  position: AFTER_E4,
+  position: AFTER_E4_KEY,
   san: 'c6',
 });
 
@@ -78,7 +78,7 @@ it('leaves the other moves alone', () => {
   // Given black's 1. e4 and white's 1. e4 c6
   const others = [
     buildConfidence({ side: Side.Black, confidence: 1 }),
-    buildConfidence({ position: AFTER_E4, san: 'c6', confidence: 2 }),
+    buildConfidence({ position: AFTER_E4_KEY, san: 'c6', confidence: 2 }),
   ];
 
   // When white's 1. e4 is answered right

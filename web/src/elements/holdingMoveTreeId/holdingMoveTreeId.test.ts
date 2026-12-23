@@ -3,7 +3,7 @@ import { Side } from '../../shared/Side/Side';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 import { holdingMoveTreeId } from './holdingMoveTreeId';
 
-const TREES = [
+const SIDED_TREES = [
   chosenTree('black', [move('e4', move('c5'))], Side.Black),
   chosenTree('caro', [move('e4', move('c6'))]),
   chosenTree('sicilian', [move('d4'), move('e4', move('c5'))]),
@@ -17,7 +17,7 @@ it.each([
   // Given the trees above
 
   // When the path's tree is looked up
-  const found = holdingMoveTreeId(TREES, side, path);
+  const found = holdingMoveTreeId(SIDED_TREES, side, path);
 
   // Then it is the expected one
   expect(found).toBe(id);
@@ -30,7 +30,7 @@ it.each([
   // Given no tree of the side holds the whole path
 
   // When its tree is looked up
-  const lookUp = () => holdingMoveTreeId(TREES, side, path);
+  const lookUp = () => holdingMoveTreeId(SIDED_TREES, side, path);
 
   // Then it throws
   expect(lookUp).toThrow(`No ${side} move tree holds ${path.join(' ')}`);
