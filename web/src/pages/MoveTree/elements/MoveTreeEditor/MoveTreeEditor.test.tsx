@@ -150,3 +150,56 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   );
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
+
+const switchOnEngine = () => {
+  fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Engine' }));
+};
+
+const evalMeter = () => screen.queryByRole('meter', { name: 'Evaluation' });
+
+const arrowPlacement = () =>
+  document.querySelector('.move-arrow path')?.getAttribute('transform');
+
+it('keeps the board clear until the engine is switched on', async () => {
+  await renderEditor();
+  expect(evalMeter()).not.toBeInTheDocument();
+  expect(arrowPlacement()).toBeUndefined();
+
+  switchOnEngine();
+  expect(evalMeter()).toBeInTheDocument();
+  expect(arrowPlacement()).toBeDefined();
+});
+
+it('points the arrow at the best line, or the line hovered', async () => {
+  // Given the engine on, with the arrow on its best line
+  await renderEditor();
+  switchOnEngine();
+  const best = arrowPlacement();
+  const lines = screen.getByRole('list', { name: 'Best lines' });
+
+  // When the second line is hovered
+  fireEvent.mouseEnter(within(lines).getAllByRole('listitem')[1]);
+
+  // Then the arrow moves to it, and back once the mouse leaves
+  expect(arrowPlacement()).not.toBe(best);
+  fireEvent.mouseLeave(lines);
+  expect(arrowPlacement()).toBe(best);
+});
+
+it('drops the arrow but keeps the bar when the game is over', async () => {
+  // Given the engine on
+  await renderEditor();
+  switchOnEngine();
+
+  // When fool's mate is played
+  await play('f2', 'f3');
+  await play('e7', 'e5');
+  await play('g2', 'g4');
+  await play('d8', 'h4');
+
+  // Then there is no move to point at
+  expect(arrowPlacement()).toBeUndefined();
+  expect(evalMeter()).toBeInTheDocument();
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
+});
