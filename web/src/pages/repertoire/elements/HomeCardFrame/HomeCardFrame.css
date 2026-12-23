@@ -64,6 +64,12 @@
   transform: rotate(-8deg) scale(1.04);
 }
 
+/* A static card's watermark stays still too, and sits a little fainter. */
+.home-card-static .home-card-watermark {
+  opacity: 0.12;
+  animation: var(--home-card-fade-in);
+}
+
 /* From transparent to each element's own opacity. */
 @keyframes home-card-fade-in {
   from {
