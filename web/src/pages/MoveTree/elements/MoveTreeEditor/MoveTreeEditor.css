@@ -7,3 +7,14 @@
 .move-tree-editor-title {
   font-size: var(--text-lg);
 }
+
+.move-tree-editor-board-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.move-tree-editor-board-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
