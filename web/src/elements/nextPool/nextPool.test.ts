@@ -15,7 +15,11 @@ const whiteTree = (...moves: MoveNode[]) => ({
 const sessionOn = (
   trees: ReturnType<typeof whiteTree>,
   pool: Exercise[] = [],
-) => ({ exercises: deriveExercises(trees), pool, history: [] });
+) => ({
+  exercises: deriveExercises(trees).filter(({ type }) => type === 'line'),
+  pool,
+  history: [],
+});
 
 it('tops active work up to 15 with new lines at 4 each', () => {
   // Given three active lines worth 2 each and five new lines

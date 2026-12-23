@@ -1,24 +1,12 @@
 // fallow-ignore-file unused-file -- d57ac799 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
+import { branchingPaths } from '../branchingPaths/branchingPaths';
 import type { Exercise } from '../Exercise/Exercise';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../../shared/Side/Side';
 
 export const enumerateSplits = (side: Side, tree: MoveNode[]): Exercise[] => {
-  const ownParity = side === Side.White ? 0 : 1;
-  const found: Exercise[] = [];
-  const path: string[] = [];
-
-  const walk = (nodes: MoveNode[]) => {
-    for (const node of nodes) {
-      path.push(node.san);
-      if (path.length % 2 === 1 - ownParity && node.children.length >= 2) {
-        found.push({ type: 'split', side, path: [...path] });
-      }
-      walk(node.children);
-      path.pop();
-    }
-  };
-
-  walk(tree);
-  return found;
+  const opponentParity = side === Side.White ? 1 : 0;
+  return branchingPaths(tree)
+    .filter((path) => path.length > 0 && path.length % 2 === opponentParity)
+    .map((path) => ({ type: 'split', side, path }));
 };
