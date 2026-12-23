@@ -20,5 +20,6 @@ begin
   delete from auth.users where id = (select auth.uid());
 end;
 $$;
+revoke all on function public.delete_own_account() from public, anon, authenticated;
 
 grant execute on function public.delete_own_account() to authenticated;
