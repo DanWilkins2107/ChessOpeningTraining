@@ -1,0 +1,68 @@
+/* Stacked upwards from white's side of the board. */
+.eval-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  flex: none;
+  width: var(--size-sm);
+  border-radius: 3px;
+  background: var(--eval-black);
+  overflow: hidden;
+}
+
+.eval-bar-flipped {
+  flex-direction: column;
+}
+
+.eval-bar-white {
+  background: var(--eval-white);
+  transition: height 0.4s ease;
+}
+
+/* The halfway mark. */
+.eval-bar::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  width: 100%;
+  height: 2px;
+  background: var(--highlight);
+  opacity: 0.8;
+}
+
+/* At the end of the bar belonging to whoever is ahead. */
+.eval-bar-score {
+  position: absolute;
+  width: 100%;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-bar-score-white,
+.eval-bar-flipped .eval-bar-score-black {
+  top: auto;
+  bottom: 3px;
+}
+
+.eval-bar-score-black,
+.eval-bar-flipped .eval-bar-score-white {
+  top: 3px;
+  bottom: auto;
+}
+
+.eval-bar-score-white {
+  color: var(--eval-black);
+}
+
+.eval-bar-score-black {
+  color: var(--eval-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eval-bar-white {
+    transition: none;
+  }
+}
