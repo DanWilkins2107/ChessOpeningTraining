@@ -1,11 +1,8 @@
+import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
 import './SettingSwitchLoading.css';
 
 export function SettingSwitchLoading() {
   return (
-    <span
-      role="status"
-      aria-label="Loading your setting"
-      className="setting-placeholder"
-    />
+    <Skeleton label="Loading your setting" className="setting-placeholder" />
   );
 }
