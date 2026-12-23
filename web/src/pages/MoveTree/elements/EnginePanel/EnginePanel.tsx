@@ -43,7 +43,7 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
       {showOptions && (
         <EngineOptions settings={settings} onChange={changeSettings} />
       )}
-      {settings.on && lines.length === 0 && (
+      {settings.on && !searching && lines.length === 0 && (
         <p className="engine-panel-empty">No legal moves: the game is over.</p>
       )}
       {settings.on && lines.length > 0 && (

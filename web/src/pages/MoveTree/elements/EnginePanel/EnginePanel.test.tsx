@@ -63,8 +63,14 @@ it('opens and closes the settings with the gear', () => {
 });
 
 it('says so when the game is over', () => {
-  renderPanel({ lines: [] });
+  renderPanel({ searching: false, lines: [] });
 
   expect(gameOver()).toBeInTheDocument();
   expect(bestLines()).not.toBeInTheDocument();
+});
+
+it('does not call the game over while searching for the first line', () => {
+  renderPanel({ searching: true, lines: [] });
+
+  expect(gameOver()).not.toBeInTheDocument();
 });
