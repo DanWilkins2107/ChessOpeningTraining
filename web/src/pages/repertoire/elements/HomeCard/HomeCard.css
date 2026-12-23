@@ -10,9 +10,6 @@
   color: var(--surface-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
 }
 
 .home-card-accent {
@@ -21,11 +18,6 @@
 
 .home-card-ink {
   background: var(--ink);
-}
-
-.home-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-raised);
 }
 
 .home-card > :not(.home-card-piece) {
@@ -40,20 +32,12 @@
   height: 150px;
   filter: brightness(0) invert(1);
   opacity: 0.15;
-  transition:
-    opacity 0.3s,
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   animation: home-card-sway var(--home-card-sway-duration) ease-in-out infinite;
 }
 
 /* Half a cycle behind the accent card beside it, so the two don't sway in step. */
 .home-card-ink .home-card-piece {
   animation-delay: calc(var(--home-card-sway-duration) / -2);
-}
-
-.home-card:hover .home-card-piece {
-  opacity: 0.24;
-  transform: rotate(-8deg) scale(1.04);
 }
 
 @keyframes home-card-sway {
@@ -109,10 +93,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-card,
-  .home-card-piece,
+  .home-card-piece {
+    animation: none;
+  }
+
   .home-card-action {
     transition: none;
-    animation: none;
   }
 }
