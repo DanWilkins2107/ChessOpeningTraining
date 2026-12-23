@@ -12,6 +12,7 @@
     "web/meta/**",
     "supabase/meta/**",
     "**/tests-shared/**",
+    "vitest.testStack.setup.ts",
   ],
   "rules": {
     "stale-suppressions": "error",
