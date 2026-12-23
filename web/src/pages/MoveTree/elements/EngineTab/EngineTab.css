@@ -6,6 +6,7 @@
 
 /* Header: switch, engine name and build, settings */
 .engine-head {
+  background: var(--surface-muted);
   display: flex;
   align-items: center;
   gap: var(--gap-sm);
@@ -47,7 +48,7 @@
 
 .engine-gear:hover,
 .engine-gear[aria-expanded='true'] {
-  background: var(--surface-muted);
+  background: var(--border);
   color: var(--ink);
 }
 
@@ -158,6 +159,7 @@
 
 /* Score and search progress */
 .engine-status {
+  background: var(--surface-muted);
   display: flex;
   align-items: center;
   gap: var(--gap-md);
@@ -268,16 +270,16 @@
 }
 
 .engine-line-score--white {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .engine-line-moves {
   padding-right: var(--gap-md) !important;
   line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  max-width: 0;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .engine-move {
@@ -376,6 +378,6 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  color: rgb(21 120 27 / 70%);
+  color: rgb(37 99 200 / 75%);
   z-index: 5;
 }

@@ -38,9 +38,8 @@ export function EngineTab({ fen, engine, onHoverLine }: EngineTabProps) {
           />
           <span className="engine-switch-track" aria-hidden />
         </label>
-        <div className="engine-id">
+        <div className="engine-id" title={ENGINE_BUILD}>
           <span className="engine-name">{ENGINE_NAME}</span>
-          <span className="engine-build">{ENGINE_BUILD}</span>
         </div>
         <button
           type="button"
@@ -72,11 +71,6 @@ export function EngineTab({ fen, engine, onHoverLine }: EngineTabProps) {
                 Depth <strong>{engine.depth}</strong>
                 {settings.maxDepth !== null && `/${settings.maxDepth}`}
               </span>
-              <span>
-                {engine.searching
-                  ? `${(engine.nps / 1e6).toFixed(1)}M nodes/s`
-                  : 'Done'}
-              </span>
             </div>
             <div className="engine-progress-track">
               <div
@@ -94,11 +88,7 @@ export function EngineTab({ fen, engine, onHoverLine }: EngineTabProps) {
         </div>
       )}
 
-      {!settings.on ? (
-        <p className="engine-empty">
-          Engine off. Switch it on to analyse this position.
-        </p>
-      ) : best === undefined ? (
+      {!settings.on ? null : best === undefined ? (
         <p className="engine-empty">No legal moves: the game is over.</p>
       ) : (
         <table
