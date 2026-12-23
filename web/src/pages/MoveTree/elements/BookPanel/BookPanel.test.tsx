@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import type { BookMove } from '../BookMove/BookMove';
 import { BookPanel } from './BookPanel';
 
-const moves: BookMove[] = [
+const bookMoves: BookMove[] = [
   { san: 'e4', white: 1_500_000, draws: 300_000, black: 1_200_000 },
   { san: 'd4', white: 500_000, draws: 100_000, black: 400_000 },
 ];
@@ -14,7 +14,7 @@ const cellsOf = (name: string) =>
     .map((cell) => cell.textContent);
 
 it('lists each move with its games and share of the position', () => {
-  render(<BookPanel moves={moves} onPlay={() => {}} />);
+  render(<BookPanel moves={bookMoves} onPlay={() => {}} />);
 
   expect(cellsOf('e4').slice(0, 3)).toEqual(['e4', '3m', '75%']);
   expect(cellsOf('d4').slice(0, 3)).toEqual(['d4', '1m', '25%']);
@@ -22,7 +22,7 @@ it('lists each move with its games and share of the position', () => {
 
 it('plays a move once when its button is clicked', () => {
   const onPlay = vi.fn();
-  render(<BookPanel moves={moves} onPlay={onPlay} />);
+  render(<BookPanel moves={bookMoves} onPlay={onPlay} />);
 
   fireEvent.click(screen.getByRole('button', { name: 'Play d4' }));
 
