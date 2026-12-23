@@ -22,11 +22,15 @@
 }
 
 .setting-choice-option {
-  position: relative;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   min-width: 2.5rem;
   padding: 0.25rem 0.6rem;
   font-size: 0.875rem;
   text-align: center;
+  cursor: pointer;
 }
 
 .setting-choice-option + .setting-choice-option {
@@ -37,24 +41,13 @@
   background: var(--accent-surface);
 }
 
-.setting-choice-option:has(:checked) {
+.setting-choice-option[aria-pressed='true'] {
   background: var(--accent);
   color: var(--surface-raised);
   font-weight: 600;
 }
 
-.setting-choice-option:has(:focus-visible) {
+.setting-choice-option:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -4px;
-}
-
-/* Covers the option, unseen, so the option itself is the radio button. */
-.setting-choice-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
 }

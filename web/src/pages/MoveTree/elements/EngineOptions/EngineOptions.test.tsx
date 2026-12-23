@@ -14,7 +14,7 @@ it.each([
     <EngineOptions settings={buildEngine().settings} onChange={onChange} />,
   );
 
-  fireEvent.click(screen.getByRole('radio', { name }));
+  fireEvent.click(screen.getByRole('button', { name }));
 
   expect(onChange.mock.calls).toEqual([[changes]]);
 });

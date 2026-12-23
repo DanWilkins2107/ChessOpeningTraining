@@ -5,7 +5,7 @@ exports[`SettingChoice > matches snapshot 1`] = `
   <div
     aria-labelledby="_r_0_"
     class="setting-choice"
-    role="radiogroup"
+    role="group"
   >
     <span
       class="setting-choice-label"
@@ -16,27 +16,20 @@ exports[`SettingChoice > matches snapshot 1`] = `
     <div
       class="setting-choice-options"
     >
-      <label
+      <button
+        aria-pressed="false"
         class="setting-choice-option"
+        type="button"
       >
-        <input
-          class="setting-choice-input"
-          name="_r_0_"
-          type="radio"
-        />
         1
-      </label>
-      <label
+      </button>
+      <button
+        aria-pressed="true"
         class="setting-choice-option"
+        type="button"
       >
-        <input
-          checked=""
-          class="setting-choice-input"
-          name="_r_0_"
-          type="radio"
-        />
         2
-      </label>
+      </button>
     </div>
   </div>
 </div>

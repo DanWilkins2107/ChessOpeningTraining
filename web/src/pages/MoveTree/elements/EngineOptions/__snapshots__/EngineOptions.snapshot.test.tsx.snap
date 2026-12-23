@@ -8,7 +8,7 @@ exports[`EngineOptions > matches snapshot 1`] = `
     <div
       aria-labelledby="_r_0_"
       class="setting-choice"
-      role="radiogroup"
+      role="group"
     >
       <span
         class="setting-choice-label"
@@ -19,63 +19,47 @@ exports[`EngineOptions > matches snapshot 1`] = `
       <div
         class="setting-choice-options"
       >
-        <label
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_0_"
-            type="radio"
-          />
           1
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="true"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            checked=""
-            class="setting-choice-input"
-            name="_r_0_"
-            type="radio"
-          />
           2
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_0_"
-            type="radio"
-          />
           3
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_0_"
-            type="radio"
-          />
           4
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_0_"
-            type="radio"
-          />
           5
-        </label>
+        </button>
       </div>
     </div>
     <div
       aria-labelledby="_r_1_"
       class="setting-choice"
-      role="radiogroup"
+      role="group"
     >
       <span
         class="setting-choice-label"
@@ -86,53 +70,40 @@ exports[`EngineOptions > matches snapshot 1`] = `
       <div
         class="setting-choice-options"
       >
-        <label
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_1_"
-            type="radio"
-          />
           20
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="true"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            checked=""
-            class="setting-choice-input"
-            name="_r_1_"
-            type="radio"
-          />
           30
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_1_"
-            type="radio"
-          />
           40
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_1_"
-            type="radio"
-          />
           ∞
-        </label>
+        </button>
       </div>
     </div>
     <div
       aria-labelledby="_r_2_"
       class="setting-choice"
-      role="radiogroup"
+      role="group"
     >
       <span
         class="setting-choice-label"
@@ -143,37 +114,27 @@ exports[`EngineOptions > matches snapshot 1`] = `
       <div
         class="setting-choice-options"
       >
-        <label
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_2_"
-            type="radio"
-          />
           16 MB
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="true"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            checked=""
-            class="setting-choice-input"
-            name="_r_2_"
-            type="radio"
-          />
           64 MB
-        </label>
-        <label
+        </button>
+        <button
+          aria-pressed="false"
           class="setting-choice-option"
+          type="button"
         >
-          <input
-            class="setting-choice-input"
-            name="_r_2_"
-            type="radio"
-          />
           256 MB
-        </label>
+        </button>
       </div>
     </div>
   </div>

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { SettingChoice } from './SettingChoice';
 
-it('names the group and checks the current option', () => {
+it('names the group and presses the current option', () => {
   render(
     <SettingChoice
       label="Memory"
@@ -13,11 +13,15 @@ it('names the group and checks the current option', () => {
     />,
   );
 
-  expect(
-    screen.getByRole('radiogroup', { name: 'Memory' }),
-  ).toBeInTheDocument();
-  expect(screen.getByRole('radio', { name: '64 MB' })).toBeChecked();
-  expect(screen.getByRole('radio', { name: '16 MB' })).not.toBeChecked();
+  expect(screen.getByRole('group', { name: 'Memory' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '64 MB' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(screen.getByRole('button', { name: '16 MB' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
 });
 
 it('reports the option chosen', () => {
@@ -31,7 +35,7 @@ it('reports the option chosen', () => {
     />,
   );
 
-  fireEvent.click(screen.getByRole('radio', { name: '2' }));
+  fireEvent.click(screen.getByRole('button', { name: '2' }));
 
   expect(onChange.mock.calls).toEqual([[2]]);
 });

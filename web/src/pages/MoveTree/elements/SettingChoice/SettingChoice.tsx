@@ -18,23 +18,24 @@ export function SettingChoice<T>({
 }: SettingChoiceProps<T>) {
   const id = useId();
 
+  // Buttons, not radios: the arrow keys step through the moves unless an input
+  // has focus.
   return (
-    <div className="setting-choice" role="radiogroup" aria-labelledby={id}>
+    <div className="setting-choice" role="group" aria-labelledby={id}>
       <span id={id} className="setting-choice-label">
         {label}
       </span>
       <div className="setting-choice-options">
         {options.map((option) => (
-          <label key={format(option)} className="setting-choice-option">
-            <input
-              type="radio"
-              name={id}
-              className="setting-choice-input"
-              checked={option === value}
-              onChange={() => onChange(option)}
-            />
+          <button
+            key={format(option)}
+            type="button"
+            className="setting-choice-option"
+            aria-pressed={option === value}
+            onClick={() => onChange(option)}
+          >
             {format(option)}
-          </label>
+          </button>
         ))}
       </div>
     </div>

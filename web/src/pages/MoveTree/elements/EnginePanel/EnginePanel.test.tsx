@@ -16,6 +16,7 @@ const renderPanel = (overrides: Partial<Engine> = {}) =>
 const engineSwitch = () => screen.getByRole('switch', { name: 'Engine' });
 const bestLines = () => screen.queryByRole('list', { name: 'Best lines' });
 const gameOver = () => screen.queryByText('No legal moves: the game is over.');
+const linesSetting = () => screen.queryByRole('group', { name: 'Lines' });
 
 const settingsWith = (on: boolean) => ({ ...buildEngine().settings, on });
 
@@ -50,15 +51,15 @@ it.each([true, false])('flips the engine when it is on: %s', (on) => {
 it('opens and closes the settings with the gear', () => {
   renderPanel();
   const gear = screen.getByRole('button', { name: 'Engine settings' });
-  expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument();
+  expect(linesSetting()).not.toBeInTheDocument();
 
   fireEvent.click(gear);
   expect(gear).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getAllByRole('radiogroup')).toHaveLength(3);
+  expect(linesSetting()).toBeInTheDocument();
 
   fireEvent.click(gear);
   expect(gear).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument();
+  expect(linesSetting()).not.toBeInTheDocument();
 });
 
 it('says so when the game is over', () => {
