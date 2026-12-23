@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { confidenceWeight } from './confidenceWeight';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 
 it.each([
   ['line', 0, 1.2],
