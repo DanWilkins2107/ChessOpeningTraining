@@ -4,6 +4,7 @@ import { buildExercise } from '../Exercise/Exercise.builder.test';
 import { deriveExercises } from '../deriveExercises/deriveExercises';
 import type { Exercise } from '../Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
+import { always } from '../../tests-shared/always';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 
 const lineAt = (san: string) => buildExercise({ path: [san] });
@@ -15,7 +16,6 @@ const sessionOn = (
   trees: ReturnType<typeof whiteTree>,
   pool: Exercise[] = [],
 ) => ({ exercises: deriveExercises(trees), pool, history: [] });
-const always = (value: number) => () => value;
 
 it('tops active work up to 15 with new lines at 4 each', () => {
   // Given three active lines worth 2 each and five new lines
