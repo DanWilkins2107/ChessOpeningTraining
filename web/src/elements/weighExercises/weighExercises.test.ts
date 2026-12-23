@@ -96,6 +96,30 @@ it('weighs splits by their lowest reply', () => {
   ]);
 });
 
+it('weighs own splits by their lowest own move', () => {
+  // Given white playing 1.e4 at 1 or 1.d4 at 0, and 2.Nf3 at 1 or 2.Bc4 at 2
+  // after 1.e4 e5
+  const trees = {
+    white: [
+      rated(1, 'e4', move('e5', rated(1, 'Nf3'), rated(2, 'Bc4'))),
+      rated(0, 'd4'),
+    ],
+    black: [],
+  };
+  const ownSplitAt = (path: string[]) =>
+    buildExercise({ type: 'ownSplit', path });
+
+  // When the own splits are weighed
+  const [root, afterE5] = weightsOf(trees, [
+    ownSplitAt([]),
+    ownSplitAt(['e4', 'e5']),
+  ]);
+
+  // Then the root, with 1.d4 at 0, weighs twice the one after 1...e5
+  expect(afterE5).toBeGreaterThan(0);
+  expect(root).toBeCloseTo(2 * afterE5);
+});
+
 it('weighs other-colour lines by their lowest quizzed reply', () => {
   // Given finished white lines with lone black replies at 1 and 0, seen as
   // black, 54% confident overall
