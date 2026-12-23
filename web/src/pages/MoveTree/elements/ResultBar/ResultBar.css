@@ -1,0 +1,32 @@
+.result-bar {
+  display: flex;
+  overflow: hidden;
+  height: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.1rem;
+}
+
+.result-bar > span {
+  flex-basis: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.result-bar-white {
+  background: #fff;
+  color: #333;
+}
+
+.result-bar-draw {
+  background: #a8a8a8;
+  color: #222;
+}
+
+.result-bar-black {
+  background: #3a3a3a;
+  color: #fff;
+}
