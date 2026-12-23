@@ -150,3 +150,19 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   );
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
+
+it('plays a book move onto the board and into the tree', async () => {
+  // Given 1. e4, on the Book tab
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // When the book's e5 is clicked
+  fireEvent.click(screen.getByRole('button', { name: 'Play e5' }));
+
+  // Then it is on the board, the book shows the replies, and the tree lists it
+  expect(editorSquare('e5')).toHaveAccessibleName('e5, black pawn');
+  expect(screen.getByRole('button', { name: 'Play Nf3' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+});
