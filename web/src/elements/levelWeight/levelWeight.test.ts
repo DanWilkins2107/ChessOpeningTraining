@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { levelWeight } from './levelWeight';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 import { move, rated } from '../../tests-shared/moveNode';
 
 it.each([

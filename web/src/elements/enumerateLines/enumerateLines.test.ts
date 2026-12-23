@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { enumerateLines } from './enumerateLines';
 import { move } from '../../tests-shared/moveNode';
-import { buildExercise } from '../../tests-shared/buildExercise';
+import { buildExercise } from '../Exercise/Exercise.builder.test';
 
 it('has no lines for an empty tree', () => {
   // Given an empty tree

@@ -1,4 +1,4 @@
-import type { RepertoireFolder } from '../elements/RepertoireFolder/RepertoireFolder';
+import type { RepertoireFolder } from './RepertoireFolder';
 
 export const buildRepertoireFolder = (
   overrides: Partial<RepertoireFolder> = {},
