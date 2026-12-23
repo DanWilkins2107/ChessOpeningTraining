@@ -1,11 +1,16 @@
-import { execSync } from 'node:child_process';
 import { inspect } from 'node:util';
 import { configDefaults, defineConfig } from 'vitest/config';
 import web from './web/vite.config.ts';
 
-const testStack = JSON.parse(
-  execSync('npm run -s db:test -- status -o json', { encoding: 'utf8' }),
-);
+const INTEGRATION_TESTS = '**/*.integration.test.{ts,tsx}';
+// Relative to each project's root.
+const TEST_STACK_SETUP = '../vitest.testStack.setup.ts';
+
+const supabase = {
+  root: './supabase',
+  // Edge functions import npm packages as npm:<name>@<version>, which Deno resolves.
+  alias: [{ find: /^npm:(@?[^@]+)@.+$/, replacement: '$1' }],
+};
 
 export default defineConfig({
   test: {
@@ -22,28 +27,23 @@ export default defineConfig({
           name: 'integration',
           include: ['src/**/*.integration.test.{ts,tsx}'],
           exclude: configDefaults.exclude,
-          env: {
-            VITE_SUPABASE_URL: testStack.API_URL,
-            VITE_SUPABASE_ANON_KEY: testStack.ANON_KEY,
-            SUPABASE_SERVICE_ROLE_KEY: testStack.SERVICE_ROLE_KEY,
-          },
+          globalSetup: TEST_STACK_SETUP,
         },
       },
       { test: { root: './meta' } },
       {
         test: {
+          ...supabase,
           name: 'supabase',
-          root: './supabase',
-          // Edge functions import npm packages as npm:<name>@<version>, which Deno resolves.
-          alias: [{ find: /^npm:(@?[^@]+)@.+$/, replacement: '$1' }],
-          env: {
-            SUPABASE_DB_URL: testStack.DB_URL,
-            SUPABASE_URL: testStack.API_URL,
-            SUPABASE_ANON_KEY: testStack.ANON_KEY,
-            SUPABASE_SERVICE_ROLE_KEY: testStack.SERVICE_ROLE_KEY,
-            MAILPIT_URL: testStack.MAILPIT_URL,
-            SUPABASE_JWT_SECRET: testStack.JWT_SECRET,
-          },
+          include: [INTEGRATION_TESTS],
+          globalSetup: TEST_STACK_SETUP,
+        },
+      },
+      {
+        test: {
+          ...supabase,
+          name: 'supabase-unit',
+          exclude: [...configDefaults.exclude, INTEGRATION_TESTS],
         },
       },
     ],
@@ -62,6 +62,7 @@ export default defineConfig({
         '.claude/**',
         // Tooling config and test setup.
         '**/*.config.ts',
+        'vitest.testStack.setup.ts',
         'web/tests/**',
         // CLI script, run by npm run email:build.
         'supabase/emailTemplates/buildEmailTemplates.ts',
