@@ -1,0 +1,10 @@
+.folder-actions {
+  display: flex;
+  gap: 0.125rem;
+}
+
+@media (max-width: 480px) {
+  .folder-actions {
+    gap: 0;
+  }
+}

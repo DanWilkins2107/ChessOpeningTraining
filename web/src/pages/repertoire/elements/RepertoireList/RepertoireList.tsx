@@ -67,9 +67,9 @@ export function RepertoireList() {
             <FolderItem
               key={folder.id}
               folder={folder}
-              moveTrees={repertoire.move_trees.filter(
-                (moveTree) => moveTree.folder_id === folder.id,
-              )}
+              folders={repertoire.folders}
+              moveTrees={repertoire.move_trees}
+              refetch={repertoire.refetch}
             />
           ))}
           {moveTrees.map((moveTree) => (

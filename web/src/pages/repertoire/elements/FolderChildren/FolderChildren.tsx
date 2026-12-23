@@ -1,24 +1,18 @@
+import { Children } from 'react';
+import type { ReactNode } from 'react';
 import { EmptyFolder } from '../EmptyFolder/EmptyFolder';
-import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
-import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import './FolderChildren.css';
 
 export function FolderChildren({
   id,
-  moveTrees,
+  children,
 }: {
   id: string;
-  moveTrees: RepertoireMoveTree[];
+  children?: ReactNode;
 }) {
   return (
     <ul id={id} className="folder-children">
-      {moveTrees.length === 0 ? (
-        <EmptyFolder />
-      ) : (
-        moveTrees.map((moveTree) => (
-          <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
-        ))
-      )}
+      {Children.toArray(children).length === 0 ? <EmptyFolder /> : children}
     </ul>
   );
 }
