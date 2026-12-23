@@ -6,6 +6,8 @@ create table public.training_days (
   primary key (owner_id, day)
 );
 
+revoke all on table public.training_days from anon, authenticated;
+
 grant select on table public.training_days to authenticated;
 create policy "Owners read their training days" on public.training_days
   for select to authenticated

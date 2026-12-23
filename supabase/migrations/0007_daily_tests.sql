@@ -17,6 +17,8 @@ create table public.daily_tests (
   check (score is null or line_index = 10)
 );
 
+revoke all on table public.daily_tests from anon, authenticated;
+
 grant select on table public.daily_tests to authenticated;
 create policy "Owners read their daily tests" on public.daily_tests
   for select to authenticated

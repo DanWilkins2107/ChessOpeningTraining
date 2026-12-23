@@ -79,3 +79,15 @@ it('shows the pawn of the side played', () => {
   // Then the black pawn is shown
   expect(screen.getByRole('img', { name: 'black pawn' })).toBeInTheDocument();
 });
+
+it('shows the pawn without a tile background', () => {
+  // Given a switch on white
+  const { container } = render(
+    <SideSwitch side={Side.White} onChange={() => {}} />,
+  );
+
+  // When it renders
+
+  // Then the pawn is bare, unlike a created move tree's tile
+  expect(container.querySelector('.pawn-tile-bare')).toBeInTheDocument();
+});

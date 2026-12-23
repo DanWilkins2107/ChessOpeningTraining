@@ -12,7 +12,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         class="side-switch"
       >
         <span
-          class="pawn-tile"
+          class="pawn-tile pawn-tile-bare"
         >
           <img
             alt="white pawn"
