@@ -13,6 +13,7 @@ const GHOST = 'tree-drag-ghost';
 const GHOST_FADE_MS = 150;
 
 type Lift = {
+  pointerId: number;
   drag: TreeDrag;
   drop: TreeDrop | null;
   ghost: HTMLElement;
@@ -43,13 +44,15 @@ export function TreeDragProvider({
     [],
   );
 
+  // What this pointer has lifted: another finger neither moves nor drops it.
+  const heldBy = ({ pointerId }: PointerEvent) =>
+    lift.current?.pointerId === pointerId ? lift.current : null;
+
   function letGo() {
-    const held = lift.current;
     lift.current = null;
     document.body.classList.remove(DRAGGING);
     setDrag(null);
     setDrop(null);
-    return held;
   }
 
   const handleProps = (item: TreeDrag): HandleProps => ({
@@ -59,12 +62,17 @@ export function TreeDragProvider({
       event.preventDefault();
       event.stopPropagation();
       event.currentTarget.setPointerCapture(event.pointerId);
-      lift.current = { drag: item, drop: null, ...pickUp(event) };
+      lift.current = {
+        pointerId: event.pointerId,
+        drag: item,
+        drop: null,
+        ...pickUp(event),
+      };
       document.body.classList.add(DRAGGING);
       setDrag(item);
     },
     onPointerMove: (event) => {
-      const held = lift.current;
+      const held = heldBy(event);
       if (held === null) return;
       held.ghost.style.transform = `translate(${held.left}px, ${event.clientY - held.grabY}px)`;
       const over = rowAt(event.clientX, event.clientY);
@@ -72,9 +80,10 @@ export function TreeDragProvider({
       held.drop = dropAt(held.drag, over.row, over.upperHalf);
       setDrop(held.drop);
     },
-    onPointerUp: () => {
-      const held = letGo();
+    onPointerUp: (event) => {
+      const held = heldBy(event);
       if (held === null) return;
+      letGo();
       if (held.drop === null) {
         held.ghost.remove();
         return;
@@ -82,7 +91,12 @@ export function TreeDragProvider({
       onDrop(held.drag, held.drop);
       fadeOut(held.ghost);
     },
-    onPointerCancel: () => letGo()?.ghost.remove(),
+    onPointerCancel: (event) => {
+      const held = heldBy(event);
+      if (held === null) return;
+      letGo();
+      held.ghost.remove();
+    },
     // The handle sits inside a link or beside a toggle; using it does neither.
     onClick: (event) => {
       event.preventDefault();

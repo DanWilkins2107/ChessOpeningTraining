@@ -71,7 +71,8 @@ const rowOf = (name: string) =>
 const handleOf = (name: string) =>
   rowOf(name).querySelector<HTMLElement>('.drag-handle')!;
 
-const ghost = () => document.body.querySelector('.tree-drag-ghost');
+const ghost = () =>
+  document.body.querySelector<HTMLElement>('.tree-drag-ghost');
 
 const pick = (name: string, clientY = UPPER) =>
   fireEvent.pointerDown(handleOf(name), {
@@ -215,8 +216,11 @@ it('reorders folders among folders', () => {
 
   // When it is let go over the upper half of London
   pointedAt = rowOf('London');
-  fireEvent.pointerMove(handleOf('Caro-Kann'), { clientY: UPPER });
-  fireEvent.pointerUp(handleOf('Caro-Kann'));
+  fireEvent.pointerMove(handleOf('Caro-Kann'), {
+    pointerId: 1,
+    clientY: UPPER,
+  });
+  fireEvent.pointerUp(handleOf('Caro-Kann'), { pointerId: 1 });
 
   // Then it is dropped before London
   expect(onDrop).toHaveBeenCalledWith(
@@ -233,7 +237,7 @@ it('keeps the last drop while the pointer is between rows', () => {
 
   // When the pointer is over no row, and lets go
   hover(null, 200);
-  fireEvent.pointerUp(handleOf('Scotch'));
+  fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then it still drops after Sicilian
   expect(onDrop).toHaveBeenCalledWith(
@@ -249,7 +253,7 @@ it('puts the row back when let go where it cannot land', () => {
 
   // When it is let go over its own row
   hover('Scotch', UPPER);
-  fireEvent.pointerUp(handleOf('Scotch'));
+  fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then nothing is dropped and the ghost is gone
   expect(onDrop).not.toHaveBeenCalled();
@@ -264,7 +268,7 @@ it('puts the row back when the pointer is cancelled', () => {
   hover('Sicilian', UPPER);
 
   // When the browser cancels the pointer
-  fireEvent.pointerCancel(handleOf('Scotch'));
+  fireEvent.pointerCancel(handleOf('Scotch'), { pointerId: 1 });
 
   // Then nothing is dropped and the ghost is gone
   expect(onDrop).not.toHaveBeenCalled();
@@ -279,8 +283,8 @@ it('ignores other buttons, and pointer moves with nothing lifted', () => {
   // When Scotch's handle is right-clicked, then the pointer moves and lifts
   fireEvent.pointerDown(handleOf('Scotch'), { button: 2 });
   hover('Sicilian', UPPER);
-  fireEvent.pointerUp(handleOf('Scotch'));
-  fireEvent.pointerCancel(handleOf('Scotch'));
+  fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
+  fireEvent.pointerCancel(handleOf('Scotch'), { pointerId: 1 });
 
   // Then nothing lifts or drops
   expect(ghost()).toBeNull();
@@ -288,18 +292,41 @@ it('ignores other buttons, and pointer moves with nothing lifted', () => {
   expect(onDrop).not.toHaveBeenCalled();
 });
 
-it('lifts nothing more while a row is already lifted', () => {
-  // Given Scotch is lifted
-  renderTree();
+it('ignores a second finger while a row is already lifted', () => {
+  // Given Scotch is lifted over London
+  const { onDrop } = renderTree();
   pick('Scotch');
+  hover('London', UPPER);
+  const transform = ghost()?.style.transform;
 
   // When a second finger presses Sicilian's handle
-  pick('Sicilian');
+  const secondFinger = { button: 0, pointerId: 2, clientY: LOWER };
+  fireEvent.pointerDown(handleOf('Sicilian'), secondFinger);
 
   // Then only Scotch is lifted
   expect(document.querySelectorAll('.tree-drag-ghost')).toHaveLength(1);
   expect(ghost()).toHaveTextContent('Scotch');
   expect(rowOf('Sicilian')).not.toHaveClass('tree-row-lifted');
+
+  // When the second finger moves over Sicilian, then lifts or is cancelled
+  pointedAt = rowOf('Sicilian');
+  fireEvent.pointerMove(handleOf('Sicilian'), secondFinger);
+  fireEvent.pointerUp(handleOf('Sicilian'), secondFinger);
+  fireEvent.pointerCancel(handleOf('Sicilian'), secondFinger);
+
+  // Then Scotch stays lifted where it was, over London
+  expect(onDrop).not.toHaveBeenCalled();
+  expect(ghost()?.style.transform).toBe(transform);
+  expect(rowOf('London')).toHaveClass('tree-drop-into');
+
+  // When the first finger lifts
+  fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
+
+  // Then Scotch drops into London
+  expect(onDrop).toHaveBeenCalledExactlyOnceWith(
+    { id: 't2', kind: 'move_tree' },
+    { mode: 'into', targetId: 'f1', parentId: 'f1' },
+  );
 });
 
 it('neither follows the link nor toggles the folder when the handle is clicked', () => {
