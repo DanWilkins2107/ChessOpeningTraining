@@ -8,6 +8,7 @@ import { addTrainingResult } from './addTrainingResult';
 const AFTER_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 
 const e4 = (correct: boolean): TrainingEvent => ({
+  moveTreeId: 'tree',
   side: Side.White,
   path: ['e4'],
   correct,

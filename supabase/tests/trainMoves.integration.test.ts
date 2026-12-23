@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import postgres from 'postgres';
+import { randomUUID } from 'node:crypto';
 import { env } from 'node:process';
 import { afterAll, expect, it } from 'vitest';
 import { Side } from '../functions/train-moves/Side';
@@ -12,7 +13,11 @@ import { utcDay } from './tests-shared/utcDay';
 const sql = postgres(env.SUPABASE_DB_URL!);
 afterAll(() => sql.end());
 
-const event = (change: Partial<TrainingEvent> = {}): TrainingEvent => ({
+const event = (
+  moveTreeId: string,
+  change: Partial<TrainingEvent> = {},
+): TrainingEvent => ({
+  moveTreeId,
   position: KEY_AT_START,
   san: 'e4',
   path: ['e4'],
@@ -27,15 +32,18 @@ const E4_C6 = [{ san: 'e4', children: [{ san: 'c6', children: [] }] }];
 // A user with a white tree holding 1. e4 c6, so the events below are found.
 async function trainer() {
   const user = await signedInUser();
-  await saveTree(user.client, Side.White, E4_C6);
-  return user;
+  const moveTreeId = await saveTree(user.client, Side.White, E4_C6);
+  return { ...user, moveTreeId };
 }
 
 async function saveTree(client: SupabaseClient, side: Side, moves: object[]) {
-  const { error } = await client
+  const { data, error } = await client
     .from('move_trees')
-    .insert({ name: 'Tree', side, moves });
+    .insert({ name: 'Tree', side, moves })
+    .select('id')
+    .single();
   if (error) throw error;
+  return data.id as string;
 }
 
 const storedEvents = async (ownerId: string) =>
@@ -57,14 +65,14 @@ const movesTrained = async (ownerId: string) =>
 
 it('stores each move trained as an event, in order', async () => {
   // Given a signed-in user
-  const { id } = await trainer();
+  const { id, moveTreeId } = await trainer();
 
   // When they train e4 right, then c6 wrong
-  await trainMove(sql, id, event());
+  await trainMove(sql, id, event(moveTreeId));
   await trainMove(
     sql,
     id,
-    event({
+    event(moveTreeId, {
       position: KEY_AFTER_E4,
       san: 'c6',
       path: ['e4', 'c6'],
@@ -93,15 +101,19 @@ it('stores each move trained as an event, in order', async () => {
 
 it("counts the user's own moves on the day, right or wrong, and not the opponent's", async () => {
   // Given a white user
-  const { id } = await trainer();
+  const { id, moveTreeId } = await trainer();
 
   // When they train two of their moves and one of the opponent's
-  await trainMove(sql, id, event());
-  await trainMove(sql, id, event({ correct: false }));
+  await trainMove(sql, id, event(moveTreeId));
+  await trainMove(sql, id, event(moveTreeId, { correct: false }));
   await trainMove(
     sql,
     id,
-    event({ position: KEY_AFTER_E4, san: 'c6', path: ['e4', 'c6'] }),
+    event(moveTreeId, {
+      position: KEY_AFTER_E4,
+      san: 'c6',
+      path: ['e4', 'c6'],
+    }),
   );
 
   // Then the day counts two moves
@@ -110,11 +122,11 @@ it("counts the user's own moves on the day, right or wrong, and not the opponent
 
 it('counts days separately', async () => {
   // Given a signed-in user
-  const { id } = await trainer();
+  const { id, moveTreeId } = await trainer();
 
   // When they train a move yesterday and one today
-  await trainMove(sql, id, event({ day: utcDay(-1) }));
-  await trainMove(sql, id, event());
+  await trainMove(sql, id, event(moveTreeId, { day: utcDay(-1) }));
+  await trainMove(sql, id, event(moveTreeId));
 
   // Then each day counts one move
   expect(await movesTrained(id)).toEqual(
@@ -125,32 +137,20 @@ it('counts days separately', async () => {
   );
 });
 
-it("records a move from any of the side's trees", async () => {
-  // Given a user whose second white tree holds 1. d4
-  const { id, client } = await trainer();
-  await saveTree(client, Side.White, [{ san: 'd4', children: [] }]);
-
-  // When they train 1. d4
-  const result = await trainMove(sql, id, event({ san: 'd4', path: ['d4'] }));
-
-  // Then it is recorded
-  expect(result).toBe('recorded');
-  expect(await storedEvents(id)).toHaveLength(1);
-});
-
 it.each([
-  ['a move no tree holds', event({ san: 'd4', path: ['d4'] })],
+  ['a move the tree does not hold', { san: 'd4', path: ['d4'] }],
   [
-    'a line no tree holds',
-    event({ position: KEY_AFTER_E4, san: 'c5', path: ['e4', 'c5'] }),
+    'a line the tree does not hold',
+    { position: KEY_AFTER_E4, san: 'c5', path: ['e4', 'c5'] },
   ],
-  ["a move only the other side's tree holds", event({ side: Side.Black })],
+  ['a tree that is now for the other side', { side: Side.Black }],
+  ['a deleted tree', { moveTreeId: randomUUID() }],
 ])('records nothing for %s', async (_, missing) => {
-  // Given a user whose only white tree holds 1. e4 c6
-  const { id } = await trainer();
+  // Given a user with a white tree holding 1. e4 c6
+  const { id, moveTreeId } = await trainer();
 
   // When they train a move it does not hold
-  const result = await trainMove(sql, id, missing);
+  const result = await trainMove(sql, id, event(moveTreeId, missing));
 
   // Then the move is not found, and neither an event nor a move trained is stored
   expect(result).toBe('moveNotFound');
@@ -158,13 +158,30 @@ it.each([
   expect(await movesTrained(id)).toEqual([]);
 });
 
+it("only looks in the given tree, not the side's others", async () => {
+  // Given a user whose second white tree holds 1. d4
+  const { id, client, moveTreeId } = await trainer();
+  const d4TreeId = await saveTree(client, Side.White, [
+    { san: 'd4', children: [] },
+  ]);
+  const d4 = { san: 'd4', path: ['d4'] };
+
+  // When they train 1. d4 against each tree
+  const inFirst = await trainMove(sql, id, event(moveTreeId, d4));
+  const inSecond = await trainMove(sql, id, event(d4TreeId, d4));
+
+  // Then only the second holds it
+  expect(inFirst).toBe('moveNotFound');
+  expect(inSecond).toBe('recorded');
+});
+
 it("does not find a move in another user's tree", async () => {
-  // Given another user's tree holds 1. e4, and this user has no trees
-  await trainer();
+  // Given another user's tree holds 1. e4
+  const { moveTreeId } = await trainer();
   const { id } = await signedInUser();
 
-  // When this user trains 1. e4
-  const result = await trainMove(sql, id, event());
+  // When this user trains 1. e4 against it
+  const result = await trainMove(sql, id, event(moveTreeId));
 
   // Then the move is not found
   expect(result).toBe('moveNotFound');
@@ -172,8 +189,8 @@ it("does not find a move in another user's tree", async () => {
 
 it("deletes a user's training events with their account", async () => {
   // Given a user who trained a move
-  const { id } = await trainer();
-  await trainMove(sql, id, event());
+  const { id, moveTreeId } = await trainer();
+  await trainMove(sql, id, event(moveTreeId));
 
   // When their account is deleted
   await deleteUser(id);

@@ -10,7 +10,7 @@ export function trainMove(
   event: TrainingEvent,
 ): Promise<TrainMoveResult> {
   return sql.begin(async (tx) => {
-    if (!(await inSavedTree(tx, userId, event))) return 'moveNotFound';
+    if (!(await savedTreeHoldsPath(tx, userId, event))) return 'moveNotFound';
 
     await tx`
       insert into public.training_events (owner_id, side, position, san, correct, day)
@@ -27,14 +27,16 @@ export function trainMove(
   });
 }
 
-// Whether one of the user's trees for the side holds the path. A path in the combined trees is always in a single
-// tree, since combining only merges moves with the same path.
-async function inSavedTree(sql: Sql, userId: string, event: TrainingEvent) {
-  const { path } = event;
+async function savedTreeHoldsPath(
+  sql: Sql,
+  userId: string,
+  event: TrainingEvent,
+) {
+  const { moveTreeId, side, path } = event;
   const [{ found }] = await sql`
     with recursive walk (depth, nodes) as (
       select 0, moves from public.move_trees
-      where owner_id = ${userId} and side = ${event.side}
+      where id = ${moveTreeId} and owner_id = ${userId} and side = ${side}
       union all
       select walk.depth + 1, node -> 'children'
       from walk, jsonb_array_elements(walk.nodes) as node

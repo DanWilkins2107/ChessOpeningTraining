@@ -4,7 +4,7 @@ import { maxConfidence } from '../maxConfidence/maxConfidence';
 import type { TrainingEvent } from '../trainingEvent/trainingEvent';
 
 // Folds one more event into the confidences, as get_confidences does on the server
-// (supabase/migrations/0013_get_confidences.sql): +1 right, -1 wrong, kept between 0 and the move's max.
+// (supabase/schemas/functions/get_confidences.sql): +1 right, -1 wrong, kept between 0 and the move's max.
 export function addTrainingResult(
   confidences: Confidence[],
   event: TrainingEvent,

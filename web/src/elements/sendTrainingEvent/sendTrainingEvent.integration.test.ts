@@ -5,6 +5,7 @@ import type { TrainingEvent } from '../trainingEvent/trainingEvent';
 import { sendTrainingEvent } from './sendTrainingEvent';
 
 const event: TrainingEvent = {
+  moveTreeId: 'tree',
   side: Side.White,
   path: ['e4'],
   correct: true,

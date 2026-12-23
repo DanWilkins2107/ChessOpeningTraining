@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { localDay } from '../../shared/localDay/localDay';
 import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { addTrainingResult } from '../addTrainingResult/addTrainingResult';
+import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
 import type { Confidence } from '../Confidence/Confidence';
+import { holdingMoveTreeId } from '../holdingMoveTreeId/holdingMoveTreeId';
 import { sendTrainingEvent } from '../sendTrainingEvent/sendTrainingEvent';
 import {
   trainingEvent,
@@ -14,15 +16,16 @@ import { CONFIDENCES_QUERY_KEY } from '../useConfidences/useConfidences.constant
 
 // Scores each move as it is played. The local confidences change at once and the event is sent in the background,
 // so nothing waits on the network. A failed send only loses that move's result, and is not retried.
-// outOfSync turns on when the server's trees don't hold the move, e.g. after an edit on another device. Everything
-// is then refetched, and it stays on: the page should stop training.
-export function useTrainMove() {
+// outOfSync turns on when the server's copy of the tree doesn't hold the move, e.g. after an edit on another device.
+// Everything is then refetched, and it stays on: the page should stop training.
+export function useTrainMove(trees: ChosenMoveTree[]) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
   const [outOfSync, setOutOfSync] = useState(false);
 
   async function trainMove(move: TrainedMove) {
-    const event = trainingEvent(move, localDay(new Date()));
+    const moveTreeId = holdingMoveTreeId(trees, move.side, move.path);
+    const event = trainingEvent(move, moveTreeId, localDay(new Date()));
     const sent = sendTrainingEvent(event);
 
     const queryKey = [CONFIDENCES_QUERY_KEY, userId];

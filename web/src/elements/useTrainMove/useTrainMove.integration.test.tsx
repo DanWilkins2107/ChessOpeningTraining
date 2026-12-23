@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { localDay } from '../../shared/localDay/localDay';
 import { Side } from '../../shared/Side/Side';
 import { buildConfidence } from '../Confidence/Confidence.builder.test';
+import { chosenTree, move } from '../../tests-shared/moveNode';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
@@ -60,7 +61,7 @@ async function renderTrainMoveTestingHarness() {
     </QueryClientProvider>
   );
   const { result } = renderHook(
-    () => ({ ...useTrainMove(), confidences: useConfidences() }),
+    () => ({ ...useTrainMove(TREES), confidences: useConfidences() }),
     { wrapper },
   );
   await waitFor(() =>
@@ -71,6 +72,7 @@ async function renderTrainMoveTestingHarness() {
   return { result, trainerId: trainer.user.id };
 }
 
+const TREES = [chosenTree('e4-tree', [move('e4')])];
 const E4_RIGHT = { side: Side.White, path: ['e4'], correct: true };
 
 it('updates the confidence without waiting for the send', async () => {
@@ -103,6 +105,7 @@ it('sends the move as a training event for the local day', async () => {
   expect(trainMovesBodies(fetchSpy)).toEqual([
     {
       ...E4_RIGHT,
+      moveTreeId: 'e4-tree',
       position: START_KEY,
       san: 'e4',
       day: localDay(new Date()),

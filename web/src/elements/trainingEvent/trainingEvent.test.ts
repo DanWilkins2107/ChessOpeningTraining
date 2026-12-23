@@ -11,11 +11,13 @@ it('keys the first move by the start position', () => {
   // When its event is built
   const event = trainingEvent(
     { side: Side.White, path: ['e4'], correct: true },
+    'tree',
     DAY,
   );
 
   // Then it is played from the start position
   expect(event).toEqual({
+    moveTreeId: 'tree',
     side: Side.White,
     path: ['e4'],
     correct: true,
@@ -31,6 +33,7 @@ it('keys a later move by the position it is played from', () => {
   // When its event is built
   const event = trainingEvent(
     { side: Side.Black, path: ['e4', 'c6'], correct: false },
+    'tree',
     DAY,
   );
 
@@ -50,7 +53,7 @@ it.each([
 
   // When its event is built
   const build = () =>
-    trainingEvent({ side: Side.White, path, correct: true }, DAY);
+    trainingEvent({ side: Side.White, path, correct: true }, 'tree', DAY);
 
   // Then it throws
   expect(build).toThrow(message);

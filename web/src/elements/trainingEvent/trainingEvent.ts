@@ -8,12 +8,17 @@ export type TrainedMove = { side: Side; path: string[]; correct: boolean };
 
 // The body train-moves takes (trainingEventSchema in supabase/functions/train-moves/trainingEvent.ts).
 export type TrainingEvent = TrainedMove & {
+  moveTreeId: string;
   position: string;
   san: string;
   day: string;
 };
 
-export function trainingEvent(move: TrainedMove, day: string): TrainingEvent {
+export function trainingEvent(
+  move: TrainedMove,
+  moveTreeId: string,
+  day: string,
+): TrainingEvent {
   const san = move.path.at(-1);
   if (san === undefined) throw new Error('A trained move needs a path');
   const chess = new Chess();
@@ -22,5 +27,5 @@ export function trainingEvent(move: TrainedMove, day: string): TrainingEvent {
       throw new Error(`${played} is illegal from ${positionKey(chess)}`);
     }
   }
-  return { ...move, position: positionKey(chess), san, day };
+  return { ...move, moveTreeId, position: positionKey(chess), san, day };
 }
