@@ -27,8 +27,6 @@ const moveTreeParentage = {
   }),
 };
 
-// The repertoire with the dragged item dropped, and where it went, or null
-// when the drop changes nothing.
 export function movedRepertoire(
   repertoire: Repertoire,
   drag: TreeDrag,

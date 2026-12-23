@@ -1,6 +1,5 @@
 import './EmptyFolder.css';
 
-// Carries its folder's id, so a move tree dropped here lands in the folder.
 export function EmptyFolder({ folderId }: { folderId: string }) {
   return (
     <li
