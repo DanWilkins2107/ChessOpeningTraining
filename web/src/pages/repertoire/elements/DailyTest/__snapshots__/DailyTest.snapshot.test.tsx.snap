@@ -8,7 +8,7 @@ exports[`DailyTest > matches snapshot 1`] = `
   >
     <img
       alt=""
-      class="home-card-piece"
+      class="home-card-watermark home-card-piece"
       src="/src/shared/pieces/bR.svg"
     />
     <h2

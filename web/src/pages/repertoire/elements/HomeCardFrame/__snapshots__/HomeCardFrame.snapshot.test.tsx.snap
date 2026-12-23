@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HomeCardFrame > matches snapshot 1`] = `
+<div>
+  <section
+    aria-labelledby="_r_0_"
+    class="home-card home-card-ink home-card-static"
+  >
+    <span>
+      mark
+    </span>
+    <h2
+      class="home-card-heading"
+      id="_r_0_"
+    >
+      Daily test
+    </h2>
+    <p>
+      Body
+    </p>
+  </section>
+</div>
+`;
