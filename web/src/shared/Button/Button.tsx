@@ -4,6 +4,7 @@ const VARIANT_CLASS = {
   primary: 'button',
   danger: 'button button-danger',
   secondary: 'button button-secondary',
+  'secondary-danger': 'button button-secondary-danger',
 } as const;
 
 type ButtonProps = {

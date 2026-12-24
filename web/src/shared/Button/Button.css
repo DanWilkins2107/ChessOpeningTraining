@@ -36,3 +36,13 @@
 .button-secondary:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--accent-surface);
 }
+
+.button-secondary-danger {
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+}
+
+.button-secondary-danger:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--danger-surface);
+}
