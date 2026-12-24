@@ -1,14 +1,13 @@
-import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
-import { CreateMoveTreeForm } from './elements/CreateMoveTreeForm/CreateMoveTreeForm';
+import { CreateItemForm } from './shared/CreateItemForm/CreateItemForm';
 import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from './elements/FolderItem/FolderItem';
 import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
-import { PlusIcon } from './elements/PlusIcon/PlusIcon';
-import { RepertoireAction } from './elements/RepertoireAction/RepertoireAction';
+import { PlusIcon } from './shared/PlusIcon/PlusIcon';
+import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
-import { useNamingRow } from './elements/useNamingRow/useNamingRow';
+import { useNamingRow } from './shared/useNamingRow/useNamingRow';
 import { useRepertoire } from './elements/useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
@@ -68,27 +67,23 @@ export function RepertoireList() {
       </RepertoireHeader>
       <RepertoireCard>
         <ul className="repertoire-list">
-          {naming === 'moveTree' && (
+          {naming && (
             <li>
-              <CreateMoveTreeForm
+              <CreateItemForm
+                item={naming}
                 folderId={null}
                 onCreated={itemCreated}
                 onCancel={close}
               />
             </li>
           )}
-          {naming === 'folder' && (
-            <li>
-              <CreateFolderForm onCreated={itemCreated} onCancel={close} />
-            </li>
-          )}
           {folders.map((folder) => (
             <FolderItem
               key={folder.id}
               folder={folder}
-              moveTrees={repertoire.move_trees.filter(
-                (moveTree) => moveTree.folder_id === folder.id,
-              )}
+              folders={repertoire.folders}
+              moveTrees={repertoire.move_trees}
+              refetch={repertoire.refetch}
             />
           ))}
           {moveTrees.map((moveTree) => (

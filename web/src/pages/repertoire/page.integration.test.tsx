@@ -209,6 +209,53 @@ it('creates a folder with New folder, after the existing ones', async () => {
   );
 });
 
+it('lists a move tree that saves after its row was swapped for the folder one', async () => {
+  // Given a user who has just submitted a new move tree
+  const swapping = await createTestUser();
+  const client = await swapping.signedInClient();
+  await insert(client, 'folders', { name: 'Slav' });
+  await swapping.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'New move tree in Slav' }),
+  );
+  await submitMoveTreeNamed('Dutch');
+
+  // When they press the folder's New folder before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Slav' }));
+
+  // Then the move tree is still listed, and the folder row stays open
+  expect(
+    await screen.findByRole('link', { name: /Dutch/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
+it('leaves focus on a name being typed in one folder when a save in another finishes', async () => {
+  // Given a user who has just submitted a new move tree in one folder
+  const moving = await createTestUser();
+  const client = await moving.signedInClient();
+  await insert(client, 'folders', { name: 'Slav' });
+  await insert(client, 'folders', { name: 'Benoni' });
+  await moving.signIn();
+  await renderSettledAt('/repertoire');
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Slav',
+  });
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Exchange');
+
+  // When they start naming a folder in the other before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Benoni' }));
+
+  // Then the first folder's row closes without taking focus
+  await waitFor(() =>
+    expect(newTree).toHaveAttribute('aria-expanded', 'false'),
+  );
+  expect(screen.getByRole('link', { name: /Exchange/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
 it('closes the naming row on Escape, back to the empty state', async () => {
   // Given a user with nothing yet, naming a first folder
   const escaping = await createTestUser();
@@ -331,6 +378,44 @@ it('expands a folder in place to show its move trees', async () => {
   expect(
     within(londonTrees).getByRole('link', { name: /Filed/ }),
   ).toBeInTheDocument();
+});
+
+it('creates a subfolder inside a folder, then a move tree inside that', async () => {
+  // Given a user with a London folder
+  const nesting = await createTestUser();
+  const client = await nesting.signedInClient();
+  const londonId = await insert(client, 'folders', { name: 'London' });
+  await nesting.signIn();
+  await renderSettledAt('/repertoire');
+  const newSubfolder = await screen.findByRole('button', {
+    name: 'New folder in London',
+  });
+
+  // When they create a subfolder in it
+  fireEvent.click(newSubfolder);
+  await submitFolderNamed('Sidelines');
+
+  // Then it is listed and filed inside London, with focus back on the button
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Sidelines',
+  });
+  await waitFor(() => expect(newSubfolder).toHaveFocus());
+  const { data: subfolder } = await supabase
+    .from('folders')
+    .select('id, parent_id')
+    .eq('name', 'Sidelines')
+    .single();
+  expect(subfolder?.parent_id).toBe(londonId);
+
+  // When they create a move tree in the subfolder
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Jobava');
+
+  // Then it is listed and filed there
+  expect(
+    await screen.findByRole('link', { name: /Jobava/ }),
+  ).toBeInTheDocument();
+  expect((await newestMoveTree())?.folder_id).toBe(subfolder?.id);
 });
 
 it('lists move trees when there are no folders', async () => {

@@ -1,5 +1,5 @@
 import './LoadedBoard.css';
-import type { PartialMove } from 'chess.ts';
+import type { Move, PartialMove } from 'chess.ts';
 import { use } from 'react';
 import { BoardPieces } from './elements/BoardPieces/BoardPieces';
 import { BoardSquares } from './elements/BoardSquares/BoardSquares';
@@ -16,6 +16,12 @@ const axesFor = (orientation: Side) =>
   orientation === Side.White
     ? { files: FILES, ranks: RANKS }
     : { files: [...FILES].reverse(), ranks: [...RANKS].reverse() };
+
+const shownFen = (fen: string, promoting?: { shown: string }) =>
+  promoting?.shown ?? fen;
+
+const targetSquares = (selected?: { moves: Move[] }) =>
+  selected?.moves.map((move) => move.to);
 
 type LoadedBoardProps = {
   position: Promise<string>;
@@ -36,28 +42,29 @@ export function LoadedBoard({
   const { files, ranks } = axesFor(orientation);
   const { selected, choose, pickUp, promoting, promote, cancelPromotion } =
     useMoveSelection(fen, onMove);
-  const pieces = useTrackedPieces(promoting?.shown ?? fen);
+  const pieces = useTrackedPieces(shownFen(fen, promoting));
   const { dragged, pointerProps } = usePieceDrag({
     files,
     ranks,
     pickUp,
     drop: choose,
   });
+  const pointers: Partial<typeof pointerProps> = onMove ? pointerProps : {};
 
   return (
     <div
       className={onMove ? 'board board-interactive' : 'board'}
-      onPointerDown={onMove && pointerProps.onPointerDown}
-      onPointerMove={onMove && pointerProps.onPointerMove}
-      onPointerUp={onMove && pointerProps.onPointerUp}
-      onPointerCancel={onMove && pointerProps.onPointerCancel}
+      onPointerDown={pointers.onPointerDown}
+      onPointerMove={pointers.onPointerMove}
+      onPointerUp={pointers.onPointerUp}
+      onPointerCancel={pointers.onPointerCancel}
     >
       <BoardSquares
         files={files}
         ranks={ranks}
         pieces={pieces}
         selected={selected?.square}
-        targets={selected?.moves.map((move) => move.to)}
+        targets={targetSquares(selected)}
         showHints={showMoveHints}
         onSquareClick={onMove && choose}
       />

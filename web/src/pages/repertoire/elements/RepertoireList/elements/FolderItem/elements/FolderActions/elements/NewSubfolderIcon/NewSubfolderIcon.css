@@ -1,0 +1,9 @@
+.new-subfolder-icon {
+  width: var(--size-xs);
+  height: var(--size-xs);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
