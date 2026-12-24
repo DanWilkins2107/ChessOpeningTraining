@@ -6,7 +6,19 @@ import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
 import { ToolButton } from './elements/ToolButton/ToolButton';
 import './EditingTools.css';
 
-export function EditingTools() {
+type EditingToolsProps = {
+  canMakeMainLine: boolean;
+  canPromote: boolean;
+  onMakeMainLine: () => void;
+  onPromote: () => void;
+};
+
+export function EditingTools({
+  canMakeMainLine,
+  canPromote,
+  onMakeMainLine,
+  onPromote,
+}: EditingToolsProps) {
   const headingId = useId();
   const [open, setOpen] = useState(false);
 
@@ -17,10 +29,18 @@ export function EditingTools() {
       </h2>
       {open && (
         <div className="editing-tools-buttons">
-          <ToolButton icon={MainLineIcon} disabled>
+          <ToolButton
+            icon={MainLineIcon}
+            disabled={!canMakeMainLine}
+            onClick={onMakeMainLine}
+          >
             Make main line
           </ToolButton>
-          <ToolButton icon={PromoteIcon} disabled>
+          <ToolButton
+            icon={PromoteIcon}
+            disabled={!canPromote}
+            onClick={onPromote}
+          >
             Promote
           </ToolButton>
           <ToolButton icon={DeleteIcon} disabled danger>

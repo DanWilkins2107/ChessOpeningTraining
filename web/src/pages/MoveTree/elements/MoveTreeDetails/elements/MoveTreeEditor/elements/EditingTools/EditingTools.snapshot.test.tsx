@@ -4,7 +4,14 @@ import { EditingTools } from './EditingTools';
 
 describe('EditingTools', () => {
   it('matches snapshot', () => {
-    const { container } = render(<EditingTools />);
+    const { container } = render(
+      <EditingTools
+        canMakeMainLine
+        canPromote
+        onMakeMainLine={() => {}}
+        onPromote={() => {}}
+      />,
+    );
     expect(container).toMatchSnapshot();
   });
 });
