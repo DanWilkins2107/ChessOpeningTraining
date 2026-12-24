@@ -1,6 +1,8 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
+import { CommentBox } from './elements/CommentBox/CommentBox';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -8,6 +10,7 @@ import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
+import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -24,6 +27,19 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const commentInput = useRef<HTMLTextAreaElement>(null);
+
+  const editComment = (to: string[]) => {
+    // The box has to be on the page before it can take the focus.
+    flushSync(() => {
+      dispatch({ type: 'jump', line: to });
+      setToolsOpen(true);
+    });
+    const input = commentInput.current!;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  };
 
   return (
     <MoveTreeLayout
@@ -54,6 +70,8 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
           state.tree.length > 0 ? (
             <>
               <EditingTools
+                open={toolsOpen}
+                onToggle={() => setToolsOpen(!toolsOpen)}
                 canMakeMainLine={
                   editorReducer(state, { type: 'makeMainLine' }) !== state
                 }
@@ -62,11 +80,20 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
                 onDelete={() => dispatch({ type: 'delete' })}
-              />
+              >
+                <CommentBox
+                  key={line.join(' ')}
+                  line={line}
+                  comment={findMoveNode(state.tree, line)?.comment ?? ''}
+                  onComment={(text) => dispatch({ type: 'comment', text })}
+                  inputRef={commentInput}
+                />
+              </EditingTools>
               <MoveList
                 tree={state.tree}
                 current={line}
                 onJump={(to) => dispatch({ type: 'jump', line: to })}
+                onEditComment={editComment}
               />
             </>
           ) : undefined

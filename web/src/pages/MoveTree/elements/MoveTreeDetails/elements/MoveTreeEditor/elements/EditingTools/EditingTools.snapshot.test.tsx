@@ -6,6 +6,8 @@ describe('EditingTools', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <EditingTools
+        open
+        onToggle={() => {}}
         canMakeMainLine
         canPromote
         canDelete

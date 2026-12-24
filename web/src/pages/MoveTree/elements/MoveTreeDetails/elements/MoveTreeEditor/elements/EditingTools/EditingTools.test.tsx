@@ -1,19 +1,31 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { EditingTools } from './EditingTools';
 
-const renderTools = (canDelete = false) => {
-  const onDelete = vi.fn();
-  render(
+type ToolsProps = { canDelete: boolean; onDelete: () => void };
+
+function Tools({ canDelete, onDelete }: ToolsProps) {
+  const [open, setOpen] = useState(false);
+  return (
     <EditingTools
+      open={open}
+      onToggle={() => setOpen(!open)}
       canMakeMainLine={false}
       canPromote={false}
       canDelete={canDelete}
       onMakeMainLine={() => {}}
       onPromote={() => {}}
       onDelete={onDelete}
-    />,
+    >
+      <p>Comment</p>
+    </EditingTools>
   );
+}
+
+const renderTools = (canDelete = false) => {
+  const onDelete = vi.fn();
+  render(<Tools canDelete={canDelete} onDelete={onDelete} />);
   return onDelete;
 };
 
@@ -37,6 +49,15 @@ it.each(['Make main line', 'Promote', 'Delete'])(
     expect(screen.getByRole('button', { name })).toBeDisabled();
   },
 );
+
+it('shows its children with the tools only while open', () => {
+  renderTools();
+  expect(screen.queryByText('Comment')).not.toBeInTheDocument();
+
+  fireEvent.click(toolsToggle());
+
+  expect(screen.getByText('Comment')).toBeInTheDocument();
+});
 
 it('shuts again when its heading is clicked', () => {
   // Given the open section

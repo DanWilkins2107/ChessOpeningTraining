@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { mapMovesToLineArray } from '../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { moveListItems } from './elements/moveListItems/moveListItems';
 import './MoveList.css';
@@ -7,6 +8,7 @@ type MoveListProps = {
   tree: MoveNode[];
   current: string[];
   onJump: (line: string[]) => void;
+  onEditComment: (line: string[]) => void;
 };
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
@@ -18,6 +20,7 @@ const lineKey = (line: string[]) => line.join(' ');
 
 const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
   if (item.kind === 'row') return item.white ?? item.black;
+  if (item.kind === 'comment') return item.move;
   if (item.kind === 'rows') return firstMoveOf(item.items[0]);
   return item.tokens.flatMap((token) =>
     token.kind === 'move' ? [token.move] : [],
@@ -33,13 +36,21 @@ const PAREN_CLASS = {
   close: 'move-list-paren move-list-paren-close',
 };
 
-export function MoveList({ tree, current, onJump }: MoveListProps) {
+export function MoveList({
+  tree,
+  current,
+  onJump,
+  onEditComment,
+}: MoveListProps) {
   const currentMove = useRef<HTMLButtonElement>(null);
   const currentKey = lineKey(current);
+  // Changes when moves do but not when a comment does, so typing one doesn't
+  // scroll the page.
+  const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
 
   useEffect(() => {
     currentMove.current?.scrollIntoView({ block: 'nearest' });
-  }, [currentKey, tree]);
+  }, [currentKey, movesKey]);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
     const isCurrent = lineKey(line) === currentKey;
@@ -57,6 +68,17 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
     );
   };
 
+  const commentButton = ({ line, label, comment }: ListedMove) => (
+    <button
+      type="button"
+      className="move-list-comment"
+      aria-label={`Edit comment on ${label}: ${comment}`}
+      onClick={() => onEditComment(line)}
+    >
+      {comment}
+    </button>
+  );
+
   const row = (entry: MoveRow) => (
     <div key={itemKey(entry)} className="move-list-row">
       <span className="move-list-number">{entry.number}.</span>
@@ -72,6 +94,8 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
   const token = (part: InlineToken, index: number) => {
     if (part.kind === 'move')
       return <span key={index}>{moveButton(part.move)}</span>;
+    if (part.kind === 'comment')
+      return <span key={index}>{commentButton(part.move)}</span>;
     if (part.kind === 'number')
       return (
         <span key={index} className="move-list-number">
@@ -87,6 +111,8 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
 
   const item = (entry: MoveListItem) => {
     if (entry.kind === 'row') return row(entry);
+    if (entry.kind === 'comment')
+      return <div key={itemKey(entry)}>{commentButton(entry.move)}</div>;
     return (
       <div
         key={itemKey(entry)}
