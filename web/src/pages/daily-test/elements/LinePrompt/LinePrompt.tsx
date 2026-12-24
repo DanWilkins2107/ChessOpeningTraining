@@ -1,4 +1,5 @@
 import { Button } from '../../../../shared/Button/Button';
+import { Side } from '../../../../shared/Side/Side';
 import { LineFeedback } from '../LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../LineFeedback/LineFeedback';
 import { MovesSoFar } from '../MovesSoFar/MovesSoFar';
@@ -26,7 +27,7 @@ export function LinePrompt({
         <span className="line-prompt-side" data-side={line.side} />
         <div>
           <h2 className="line-prompt-heading">
-            {line.side === 'white' ? 'White' : 'Black'} to move
+            {line.side === Side.White ? 'White' : 'Black'} to move
           </h2>
           <p className="line-prompt-name">{line.name}</p>
         </div>

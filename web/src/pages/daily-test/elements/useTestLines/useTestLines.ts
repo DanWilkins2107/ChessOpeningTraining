@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
+import { Side } from '../../../../shared/Side/Side';
 import type { LineFeedbackProps } from '../LineFeedback/LineFeedback';
 import type { TestLine } from '../TestLine/TestLine';
 
@@ -22,7 +23,7 @@ export function useTestLines(lines: TestLine[]) {
   const [ply, setPly] = useState(line.startPly);
   const [feedback, setFeedback] = useState(IDLE);
   const moves = useMemo(() => line.moves.slice(0, ply), [line, ply]);
-  const asking = !finished && ply % 2 === (line.side === 'white' ? 0 : 1);
+  const asking = !finished && ply % 2 === (line.side === Side.White ? 0 : 1);
 
   // After the user's move, play the reply, or go on to the next line.
   useEffect(() => {
