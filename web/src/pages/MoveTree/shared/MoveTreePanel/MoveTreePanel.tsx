@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Tabs } from './elements/Tabs/Tabs';
-import { PanelEmptyState } from './elements/PanelEmptyState/PanelEmptyState';
+import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
 
 type MoveTreePanelProps = { moves?: ReactNode; book?: ReactNode };
 

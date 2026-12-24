@@ -1,4 +1,4 @@
-import type { BookMove } from '../BookMove/BookMove';
+import type { BookMove } from '../../shared/BookMove/BookMove';
 
 const book = (
   ...moves: [san: string, white: number, draws: number, black: number][]

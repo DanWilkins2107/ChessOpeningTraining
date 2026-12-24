@@ -1,8 +1,8 @@
-import type { BookMove } from '../BookMove/BookMove';
-import { BookRow } from '../BookRow/BookRow';
-import { BookTableHead } from '../BookTableHead/BookTableHead';
-import { PanelEmptyState } from '../../shared/MoveTreePanel/elements/PanelEmptyState/PanelEmptyState';
-import { gamesOf } from '../gamesOf/gamesOf';
+import type { BookMove } from '../../shared/BookMove/BookMove';
+import { BookRow } from './elements/BookRow/BookRow';
+import { BookTableHead } from './elements/BookTableHead/BookTableHead';
+import { PanelEmptyState } from '../../../../../../shared/PanelEmptyState/PanelEmptyState';
+import { gamesOf } from './shared/gamesOf/gamesOf';
 import './BookPanel.css';
 
 type BookPanelProps = { moves: BookMove[]; onPlay: (san: string) => void };

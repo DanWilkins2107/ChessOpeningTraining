@@ -1,13 +1,13 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
-import { BookPanel } from '../../../BookPanel/BookPanel';
+import { BookPanel } from './elements/BookPanel/BookPanel';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
-import { stubBook } from '../../../stubBook/stubBook';
+import { stubBook } from './elements/stubBook/stubBook';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 

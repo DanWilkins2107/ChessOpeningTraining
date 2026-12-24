@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react';
-import type { BookMove } from '../BookMove/BookMove';
-import { ResultBar } from '../ResultBar/ResultBar';
-import { gamesOf } from '../gamesOf/gamesOf';
-import { percentOf } from '../percentOf/percentOf';
+import type { BookMove } from '../../../../shared/BookMove/BookMove';
+import { ResultBar } from './elements/ResultBar/ResultBar';
+import { gamesOf } from '../../shared/gamesOf/gamesOf';
+import { percentOf } from './shared/percentOf/percentOf';
 import './BookRow.css';
 
 type BookRowProps = {
