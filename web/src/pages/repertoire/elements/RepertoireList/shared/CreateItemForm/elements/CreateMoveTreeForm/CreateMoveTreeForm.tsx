@@ -5,7 +5,7 @@ import { Side } from '../../../../../../../../shared/Side/Side';
 import { NameInput } from '../../shared/NameInput/NameInput';
 import { NamingRow } from '../../shared/NamingRow/NamingRow';
 import { SideSwitch } from './elements/SideSwitch/SideSwitch';
-import { useCreateMoveTree } from './elements/useCreateMoveTree/useCreateMoveTree';
+import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {

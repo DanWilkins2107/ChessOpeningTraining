@@ -1,8 +1,8 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation } from '@tanstack/react-query';
-import { supabase } from '../../../../../../../../../../supabase';
+import { supabase } from '../../supabase';
 import { createMoveTreeErrorMessage } from './elements/createMoveTreeErrorMessage/createMoveTreeErrorMessage';
-import type { Side } from '../../../../../../../../../../shared/Side/Side';
+import type { Side } from '../Side/Side';
 
 type NewMoveTree = {
   folderId: string | null;

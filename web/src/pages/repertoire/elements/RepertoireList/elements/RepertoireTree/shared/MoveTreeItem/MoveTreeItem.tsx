@@ -1,7 +1,7 @@
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { DragHandle } from '../DragHandle/DragHandle';
-import { PawnTile } from '../../../../shared/PawnTile/PawnTile';
+import { PawnTile } from '../../../../../../../../shared/PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';

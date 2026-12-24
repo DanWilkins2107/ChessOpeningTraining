@@ -17,7 +17,7 @@ import {
 } from '../../tests-shared/testUser';
 import { failRequestsTo } from './tests-shared/failRequestsTo';
 import { insertRow } from './tests-shared/insertRow';
-import { newestMoveTree } from './tests-shared/newestMoveTree';
+import { newestMoveTree } from '../../tests-shared/newestMoveTree';
 
 const pageUser = registerTestUser();
 
