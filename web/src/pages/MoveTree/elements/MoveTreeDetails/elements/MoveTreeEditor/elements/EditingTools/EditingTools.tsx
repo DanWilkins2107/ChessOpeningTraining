@@ -8,7 +8,7 @@ import './EditingTools.css';
 
 export function EditingTools() {
   const headingId = useId();
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <section className="editing-tools" aria-labelledby={headingId}>
