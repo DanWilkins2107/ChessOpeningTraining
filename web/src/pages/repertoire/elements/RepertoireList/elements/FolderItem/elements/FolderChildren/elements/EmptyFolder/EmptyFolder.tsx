@@ -1,5 +1,5 @@
 import './EmptyFolder.css';
 
 export function EmptyFolder() {
-  return <li className="empty-folder">No move trees yet</li>;
+  return <li className="empty-folder">Empty folder</li>;
 }

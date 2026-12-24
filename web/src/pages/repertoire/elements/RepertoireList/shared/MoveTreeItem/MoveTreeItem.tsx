@@ -1,6 +1,6 @@
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../MoveTree/router.constants';
-import { PawnTile } from '../../../../shared/PawnTile/PawnTile';
+import { PawnTile } from '../PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 import './MoveTreeItem.css';
 
