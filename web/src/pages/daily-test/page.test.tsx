@@ -68,6 +68,19 @@ it('plays the reply after the right move', () => {
   expect(revealButton()).toHaveAttribute('aria-disabled', 'false');
 });
 
+it('takes the next move once the reply is on the board', () => {
+  // Given the first line, 1. e4 e5 2. Nf3, played up to e5
+  playSquares('e2', 'e4');
+  wait(600);
+
+  // When Nf3 is played
+  playSquares('g1', 'f3');
+
+  // Then it is marked correct
+  expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
+});
+
 it('asks again after a wrong move, leaving the board as it was', () => {
   // Given the first line, which starts 1. e4
 

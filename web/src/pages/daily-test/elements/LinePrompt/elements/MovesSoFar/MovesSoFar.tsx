@@ -12,8 +12,9 @@ export function MovesSoFar({ moves, asking }: MovesSoFarProps) {
 
   // A long line scrolls, so keep its latest move in view.
   useEffect(() => {
-    const { current } = scroller;
-    if (current) current.scrollTop = current.scrollHeight;
+    // Effects run after mount, so the ref is always set.
+    const element = scroller.current!;
+    element.scrollTop = element.scrollHeight;
   }, [moves, asking]);
 
   return (
