@@ -12,8 +12,8 @@
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  color: var(--eval-black);
+  background: var(--result-white);
+  color: var(--result-white-ink);
   font-size: var(--text-lg);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -21,9 +21,9 @@
 }
 
 .engine-status-score-black {
-  border-color: var(--eval-black);
-  background: var(--eval-black);
-  color: var(--eval-white);
+  border-color: var(--result-black);
+  background: var(--result-black);
+  color: var(--result-black-ink);
 }
 
 .engine-status-progress {
