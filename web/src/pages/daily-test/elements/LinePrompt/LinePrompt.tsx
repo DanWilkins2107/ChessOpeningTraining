@@ -34,7 +34,12 @@ export function LinePrompt({
       </div>
       <LineFeedback tone={feedback.tone} text={feedback.text} />
       <MovesSoFar moves={moves} asking={asking} />
-      <Button variant="secondary" disabled={!asking} onClick={onSkip}>
+      <Button
+        variant="secondary"
+        disabled={false}
+        aria-disabled={!asking}
+        onClick={onSkip}
+      >
         Skip move
       </Button>
     </>

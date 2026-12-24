@@ -20,12 +20,11 @@ export function DailyTestPage() {
       </div>
       <div className="daily-test-page-board">
         <Board
-          key={linesDone}
           position={position}
           orientation={line.side}
           animatePieces
           showMoveHints
-          onMove={asking ? play : undefined}
+          onMove={play}
         />
       </div>
       <section className="daily-test-page-prompt">

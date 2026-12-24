@@ -935,6 +935,7 @@ exports[`DailyTestPage > matches snapshot 1`] = `
         </li>
       </ol>
       <button
+        aria-disabled="false"
         class="button button-secondary"
         type="button"
       >

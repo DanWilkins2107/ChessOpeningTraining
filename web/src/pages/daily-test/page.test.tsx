@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { TestLine } from './elements/TestLine/TestLine';
 import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
 
@@ -27,9 +28,8 @@ const skipButton = () => screen.getByRole('button', { name: 'Skip move' });
 
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
-const skipLine = () => {
-  const count = screen.getByText(/^Line \d+ of 10$/).textContent;
-  while (screen.queryByText(count) !== null) {
+const skipLine = ({ moves, startPly }: TestLine) => {
+  for (let ply = startPly; ply < moves.length; ply += 2) {
     fireEvent.click(skipButton());
     wait(1500);
   }
@@ -55,7 +55,7 @@ it('plays the reply after the right move', () => {
   // Then it is marked correct, and the board waits for the reply
   expect(screen.getByRole('status')).toHaveTextContent('Correct');
   expect(testSquare('e4')).toHaveAccessibleName('e4, white pawn');
-  expect(skipButton()).toBeDisabled();
+  expect(skipButton()).toHaveAttribute('aria-disabled', 'true');
 
   // And the reply comes, asking for the next move
   wait(600);
@@ -63,7 +63,7 @@ it('plays the reply after the right move', () => {
   expect(screen.getByRole('status')).toHaveTextContent(
     'Play the move from your repertoire.',
   );
-  expect(skipButton()).toBeEnabled();
+  expect(skipButton()).toHaveAttribute('aria-disabled', 'false');
 });
 
 it('asks again after a wrong move, leaving the board as it was', () => {
@@ -97,11 +97,68 @@ it('shows a skipped move for long enough to read it', () => {
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
 });
 
+it('ignores moves and skips until the reply has come', () => {
+  // Given the first line, 1. e4 e5, with e4 just played
+  playSquares('e2', 'e4');
+
+  // When a move is tried for Black, and Skip is clicked
+  playSquares('d7', 'd5');
+  fireEvent.click(skipButton());
+
+  // Then neither does anything
+  expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
+  expect(screen.getByRole('status')).toHaveTextContent('Correct');
+
+  // And the reply comes as usual
+  wait(600);
+  expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
+});
+
+it('keeps focus on the square through the reply', () => {
+  // Given focus on e4
+  act(() => testSquare('e4').focus());
+
+  // When e4 is played
+  playSquares('e2', 'e4');
+
+  // Then e4 can still hold focus while the reply is on its way
+  expect(testSquare('e4')).toHaveFocus();
+  expect(testSquare('e4')).toHaveAttribute('tabindex', '0');
+
+  // And after it
+  wait(600);
+  expect(testSquare('e4')).toHaveFocus();
+});
+
+it('keeps focus on the square when the next line flips the board', () => {
+  // Given focus on e4, in a line played as White
+  act(() => testSquare('e4').focus());
+
+  // When the line ends, and the next is played as Black
+  skipLine(STUB_LINES[0]);
+
+  // Then focus is still on e4
+  expect(screen.getByText('Line 2 of 10')).toBeInTheDocument();
+  expect(testSquare('e4')).toHaveFocus();
+});
+
+it('keeps focus on Skip after a skip', () => {
+  // Given focus on Skip
+  act(() => skipButton().focus());
+
+  // When it is clicked
+  fireEvent.click(skipButton());
+
+  // Then it can still hold focus while the reply is on its way
+  expect(skipButton()).toHaveFocus();
+  expect(skipButton()).toBeEnabled();
+});
+
 it('goes on to the next line, from the side it is played from', () => {
   // Given the first line
 
   // When it is played through
-  skipLine();
+  skipLine(STUB_LINES[0]);
 
   // Then the second opens after 1. e4, with Black at the bottom
   expect(screen.getByText('Line 2 of 10')).toBeInTheDocument();

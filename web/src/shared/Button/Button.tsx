@@ -8,6 +8,9 @@ const VARIANT_CLASS = {
 
 type ButtonProps = {
   disabled: boolean;
+  // Looks disabled but keeps keyboard focus. onClick still runs, so the caller
+  // ignores it.
+  'aria-disabled'?: boolean;
   variant?: keyof typeof VARIANT_CLASS;
   onClick?: () => void;
   autoFocus?: boolean;
@@ -16,6 +19,7 @@ type ButtonProps = {
 
 export function Button({
   disabled,
+  'aria-disabled': ariaDisabled,
   variant = 'primary',
   onClick,
   autoFocus = false,
@@ -26,6 +30,7 @@ export function Button({
       className={VARIANT_CLASS[variant]}
       type={onClick ? 'button' : 'submit'}
       disabled={disabled}
+      aria-disabled={ariaDisabled}
       onClick={onClick}
       autoFocus={autoFocus}
     >

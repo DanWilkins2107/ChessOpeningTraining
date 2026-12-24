@@ -40,7 +40,10 @@ export function useTestLines(lines: TestLine[]) {
     return () => clearTimeout(timer);
   }, [finished, asking, ply, line, lines, linesDone, feedback.tone]);
 
+  // The board and the skip button stay live while the reply is on its way, so
+  // that they keep keyboard focus.
   const play = (move: PartialMove) => {
+    if (!asking) return;
     const chess = new Chess();
     for (const san of moves) chess.move(san);
     // The board only hands over legal moves.
@@ -57,6 +60,7 @@ export function useTestLines(lines: TestLine[]) {
   };
 
   const skip = () => {
+    if (!asking) return;
     setFeedback({ tone: 'skipped', text: `The move was ${line.moves[ply]}` });
     setPly(ply + 1);
   };
