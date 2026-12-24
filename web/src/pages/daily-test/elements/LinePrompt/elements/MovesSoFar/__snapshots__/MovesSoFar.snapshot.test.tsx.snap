@@ -2,70 +2,76 @@
 
 exports[`MovesSoFar > matches snapshot 1`] = `
 <div>
-  <ol
+  <div
     aria-label="Moves so far"
     class="moves-so-far"
+    role="region"
+    tabindex="0"
   >
-    <li
-      class="moves-so-far-row"
+    <ol
+      class="moves-so-far-list"
     >
-      <span
-        class="moves-so-far-number"
+      <li
+        class="moves-so-far-row"
       >
-        1
-        .
-      </span>
-      <span
-        class="moves-so-far-move"
-        data-asked="false"
+        <span
+          class="moves-so-far-number"
+        >
+          1
+          .
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="false"
+        >
+          e4
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="false"
+        >
+          e5
+        </span>
+      </li>
+      <li
+        class="moves-so-far-row"
       >
-        e4
-      </span>
-      <span
-        class="moves-so-far-move"
-        data-asked="false"
+        <span
+          class="moves-so-far-number"
+        >
+          2
+          .
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="false"
+        >
+          Nf3
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="false"
+        >
+          Nc6
+        </span>
+      </li>
+      <li
+        class="moves-so-far-row"
       >
-        e5
-      </span>
-    </li>
-    <li
-      class="moves-so-far-row"
-    >
-      <span
-        class="moves-so-far-number"
-      >
-        2
-        .
-      </span>
-      <span
-        class="moves-so-far-move"
-        data-asked="false"
-      >
-        Nf3
-      </span>
-      <span
-        class="moves-so-far-move"
-        data-asked="false"
-      >
-        Nc6
-      </span>
-    </li>
-    <li
-      class="moves-so-far-row"
-    >
-      <span
-        class="moves-so-far-number"
-      >
-        3
-        .
-      </span>
-      <span
-        class="moves-so-far-move"
-        data-asked="true"
-      >
-        ?
-      </span>
-    </li>
-  </ol>
+        <span
+          class="moves-so-far-number"
+        >
+          3
+          .
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="true"
+        >
+          ?
+        </span>
+      </li>
+    </ol>
+  </div>
 </div>
 `;

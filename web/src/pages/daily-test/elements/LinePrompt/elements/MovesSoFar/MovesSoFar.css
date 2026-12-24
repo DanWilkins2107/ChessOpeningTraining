@@ -1,5 +1,12 @@
+/* Takes the height left beside the board, and scrolls past it. */
 .moves-so-far {
-  width: 100%;
+  flex: 1 1 0;
+  min-height: 6rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+.moves-so-far-list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -9,6 +16,7 @@
   display: grid;
   grid-template-columns: 2.5rem 1fr 1fr;
   align-items: center;
+  padding: 3px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -22,5 +30,52 @@
 }
 
 .moves-so-far-move[data-asked='true'] {
+  justify-self: start;
+  min-width: 2.5rem;
+  border-radius: var(--radius-sm);
   background: var(--highlight);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  /* One line, always the same height, so the panel never resizes. */
+  .moves-so-far {
+    flex: none;
+    min-height: 0;
+    height: var(--size-md);
+    overflow: hidden;
+    border-top: none;
+  }
+
+  .moves-so-far-list {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .moves-so-far-row {
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  /* Only the last two rows, about three moves. */
+  .moves-so-far-row:nth-last-child(n + 3) {
+    display: none;
+  }
+
+  .moves-so-far-row:nth-last-child(2):not(:first-child)::before {
+    content: '…';
+    color: var(--ink-muted);
+  }
+
+  .moves-so-far-move {
+    padding: 2px;
+    line-height: 1.5rem;
+  }
+
+  .moves-so-far-move[data-asked='true'] {
+    min-width: 2rem;
+  }
 }

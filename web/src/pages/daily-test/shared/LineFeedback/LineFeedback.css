@@ -1,5 +1,4 @@
 .line-feedback {
-  width: 100%;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
@@ -14,4 +13,11 @@
 .line-feedback[data-tone='wrong'] {
   background: var(--danger-surface);
   color: var(--danger);
+}
+
+@media (max-width: 760px) and (max-height: 780px) {
+  .line-feedback {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+  }
 }
