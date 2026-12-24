@@ -429,11 +429,11 @@ it('neither follows the link nor toggles the folder when the handle is clicked',
   renderTree();
 
   // When the handles of Scotch and London are clicked
-  const followed = fireEvent.click(handleOf('Scotch'));
+  fireEvent.click(handleOf('Scotch'));
   fireEvent.click(handleOf('London'));
 
-  // Then the link is not followed, and London stays closed
-  expect(followed).toBe(false);
+  // Then Scotch's handle is outside its link, and London stays closed
+  expect(handleOf('Scotch').closest('a')).toBeNull();
   expect(screen.getByRole('button', { name: 'London' })).toHaveAttribute(
     'aria-expanded',
     'false',

@@ -103,11 +103,6 @@ export function TreeDragProvider({
       document.body.dataset.treeDragging = '';
       setDrag(item);
     },
-    // The handle sits beside a link or toggle; using it does neither.
-    onClick: (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-    },
   });
 
   return (
