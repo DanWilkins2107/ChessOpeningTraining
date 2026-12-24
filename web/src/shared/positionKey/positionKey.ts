@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- 7ac03f3f 2027-01-29 landed ahead of training events (7ac03f3f), its first consumer.
 import type { Chess } from 'chess.ts';
 
 export function positionKey(chess: Chess): string {

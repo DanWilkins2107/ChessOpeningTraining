@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TreeDragProvider > matches snapshot 1`] = `
+<div>
+  <div>
+    <p>
+      Rows
+    </p>
+  </div>
+</div>
+`;

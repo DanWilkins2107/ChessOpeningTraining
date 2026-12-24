@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EmptyFolder > matches snapshot 1`] = `
+<div>
+  <ul>
+    <li
+      class="empty-folder"
+      data-tree-id="a4f1"
+      data-tree-row="empty_folder"
+    >
+      Empty folder
+    </li>
+  </ul>
+</div>
+`;

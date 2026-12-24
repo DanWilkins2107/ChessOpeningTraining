@@ -1,5 +1,6 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
+import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -57,8 +58,10 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                   editorReducer(state, { type: 'makeMainLine' }) !== state
                 }
                 canPromote={editorReducer(state, { type: 'promote' }) !== state}
+                canDelete={state.ply > 0}
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
+                onDelete={() => dispatch({ type: 'delete' })}
               />
               <MoveList
                 tree={state.tree}
@@ -67,6 +70,12 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
               />
             </>
           ) : undefined
+        }
+        book={
+          <BookPanel
+            line={line}
+            onPlay={(san) => dispatch({ type: 'play', move: san })}
+          />
         }
       />
     </MoveTreeLayout>

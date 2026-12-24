@@ -8,8 +8,10 @@ describe('EditingTools', () => {
       <EditingTools
         canMakeMainLine
         canPromote
+        canDelete
         onMakeMainLine={() => {}}
         onPromote={() => {}}
+        onDelete={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();
