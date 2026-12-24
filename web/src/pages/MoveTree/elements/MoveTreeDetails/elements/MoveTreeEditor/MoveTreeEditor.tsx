@@ -8,7 +8,6 @@ import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
-import { stubBook } from './elements/stubBook/stubBook';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -72,7 +71,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         }
         book={
           <BookPanel
-            moves={stubBook(line)}
+            line={line}
             onPlay={(san) => dispatch({ type: 'play', move: san })}
           />
         }

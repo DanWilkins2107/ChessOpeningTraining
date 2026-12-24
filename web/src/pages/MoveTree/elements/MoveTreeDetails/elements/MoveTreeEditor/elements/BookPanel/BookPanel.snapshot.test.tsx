@@ -1,18 +1,23 @@
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import {
+  bookReply,
+  stubLichessBook,
+} from '../../../../../../tests-shared/lichessBook';
 import { BookPanel } from './BookPanel';
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe('BookPanel', () => {
-  it('matches snapshot', () => {
+  it('matches snapshot', async () => {
+    stubLichessBook(() => bookReply(['e4', 50, 5, 45], ['d4', 40, 20, 40]));
     const { container } = render(
-      <BookPanel
-        moves={[
-          { san: 'e4', white: 50, draws: 5, black: 45 },
-          { san: 'd4', white: 40, draws: 20, black: 40 },
-        ]}
-        onPlay={() => {}}
-      />,
+      withQueryClient(<BookPanel line={[]} onPlay={() => {}} />),
     );
+    await screen.findByRole('button', { name: 'Play e4' });
     expect(container).toMatchSnapshot();
   });
 });

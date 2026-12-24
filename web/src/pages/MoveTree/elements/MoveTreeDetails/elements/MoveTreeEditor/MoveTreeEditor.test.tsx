@@ -1,9 +1,31 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
+import {
+  bookReply,
+  stubLichessBook,
+} from '../../../../tests-shared/lichessBook';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const BOOK: Record<string, ReturnType<typeof bookReply>> = {
+  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR': bookReply(['e4', 2, 1, 1]),
+  'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR': bookReply(['e5', 2, 1, 1]),
+  'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR': bookReply([
+    'Nf3',
+    2,
+    1,
+    1,
+  ]),
+};
+
+const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
+
 const renderEditor = async () => {
-  render(<MoveTreeEditor name="Italian" side="white" />);
+  render(withQueryClient(<MoveTreeEditor name="Italian" side="white" />));
   await screen.findByRole('grid', { name: 'Chess board' });
 };
 
@@ -172,25 +194,45 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
 
 it('plays a book move onto the board and into the tree', async () => {
   // Given 1. e4, on the Book tab
+  stubEditorBook();
   await renderEditor();
   await play('e2', 'e4');
   fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
 
   // When the book's e5 is clicked
-  fireEvent.click(screen.getByRole('button', { name: 'Play e5' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Play e5' }));
 
   // Then it is on the board, the book shows the replies, and the tree lists it
   expect(editorSquare('e5')).toHaveAccessibleName('e5, black pawn');
-  expect(screen.getByRole('button', { name: 'Play Nf3' })).toBeInTheDocument();
+  expect(
+    await screen.findByRole('button', { name: 'Play Nf3' }),
+  ).toBeInTheDocument();
   fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
   expect(listedMoves()).toEqual(['e4', 'e5']);
 });
 
+it('asks for book moves only while the Book tab is open', async () => {
+  // Given 1. e4 on the Moves tab, for longer than the pause before asking
+  const book = stubEditorBook();
+  await renderEditor();
+  await play('e2', 'e4');
+  await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
+  expect(book).not.toHaveBeenCalled();
+
+  // When the Book tab is opened
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // Then it asks once, for the position on the board
+  await screen.findByRole('button', { name: 'Play e5' });
+  expect(book).toHaveBeenCalledOnce();
+});
+
 it('keeps focus in the Book tab after a book move is played', async () => {
   // Given the Book tab, with the e4 button focused
+  stubEditorBook();
   await renderEditor();
   fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
-  const button = screen.getByRole('button', { name: 'Play e4' });
+  const button = await screen.findByRole('button', { name: 'Play e4' });
   button.focus();
 
   // When it is pressed
