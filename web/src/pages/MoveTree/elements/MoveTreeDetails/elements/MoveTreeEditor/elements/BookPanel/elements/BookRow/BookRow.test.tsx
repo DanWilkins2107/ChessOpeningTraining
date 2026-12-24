@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import type { BookMove } from '../../../../shared/BookMove/BookMove';
 import { BookRow } from './BookRow';
 
-const e4: BookMove = {
+const bookE4: BookMove = {
   san: 'e4',
   white: 1_500_000,
   draws: 300_000,
@@ -15,7 +15,7 @@ const renderRow = () => {
   render(
     <table>
       <tbody>
-        <BookRow move={e4} totalGames={4_000_000} onPlay={onPlay} />
+        <BookRow move={bookE4} totalGames={4_000_000} onPlay={onPlay} />
       </tbody>
     </table>,
   );
