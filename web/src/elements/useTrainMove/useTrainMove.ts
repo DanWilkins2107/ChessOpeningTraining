@@ -8,7 +8,7 @@ import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree'
 import type { Confidence } from '../../shared/Confidence/Confidence';
 import { holdingMoveTreeId } from './elements/holdingMoveTreeId/holdingMoveTreeId';
 import { sendTrainingEvent } from './elements/sendTrainingEvent/sendTrainingEvent';
-import type { TrainedMove } from './shared/TrainedMove/TrainedMove';
+import type { TrainedMove } from '../../shared/TrainedMove/TrainedMove';
 import { trainingEvent } from './shared/trainingEvent/trainingEvent';
 import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
 
