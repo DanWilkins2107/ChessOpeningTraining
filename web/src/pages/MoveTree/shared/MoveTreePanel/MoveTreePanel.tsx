@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import { Tabs } from './elements/Tabs/Tabs';
-import { PanelEmptyState } from './elements/PanelEmptyState/PanelEmptyState';
+import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
 
-type MoveTreePanelProps = { moves?: ReactNode; engine?: ReactNode };
+type MoveTreePanelProps = {
+  moves?: ReactNode;
+  book?: ReactNode;
+  engine?: ReactNode;
+};
 
-export function MoveTreePanel({ moves, engine }: MoveTreePanelProps) {
+export function MoveTreePanel({ moves, book, engine }: MoveTreePanelProps) {
   return (
     <Tabs
       label="Move tree panel"
@@ -29,7 +33,7 @@ export function MoveTreePanel({ moves, engine }: MoveTreePanelProps) {
         },
         {
           label: 'Book',
-          content: (
+          content: book ?? (
             <PanelEmptyState
               title="No book moves"
               hint="Opening book moves for this position will show here."

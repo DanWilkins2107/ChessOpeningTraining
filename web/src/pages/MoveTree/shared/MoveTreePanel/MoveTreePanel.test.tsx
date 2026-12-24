@@ -46,6 +46,18 @@ it('shows the engine it is given on the Engine tab', () => {
   expect(screen.getByRole('tabpanel')).not.toHaveTextContent('No engine lines');
 });
 
+it('shows the book it is given on the Book tab', () => {
+  // Given a book to show
+  render(<MoveTreePanel book={<p>e4 4.8m</p>} />);
+
+  // When the Book tab is chosen
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // Then it shows the book, not its empty state
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('e4 4.8m');
+  expect(screen.getByRole('tabpanel')).not.toHaveTextContent('No book moves');
+});
+
 it('shows the moves it is given on the Moves tab', () => {
   // Given moves to show
   // When the panel renders with them

@@ -39,7 +39,7 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
 
   useEffect(() => {
     currentMove.current?.scrollIntoView({ block: 'nearest' });
-  }, [currentKey]);
+  }, [currentKey, tree]);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
     const isCurrent = lineKey(line) === currentKey;

@@ -932,28 +932,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           id="_r_0_-panel-1"
           role="tabpanel"
           tabindex="0"
-        >
-          <div
-            class="engine-panel"
-          >
-            <div
-              class="engine-panel-header"
-            >
-              <button
-                aria-checked="false"
-                aria-label="Engine"
-                class="engine-panel-switch"
-                role="switch"
-                type="button"
-              />
-              <span
-                class="engine-panel-name"
-              >
-                Stockfish 17.1
-              </span>
-            </div>
-          </div>
-        </div>
+        />
         <div
           aria-labelledby="_r_0_-tab-2"
           class="tabs-panel"
@@ -961,22 +940,7 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           id="_r_0_-panel-2"
           role="tabpanel"
           tabindex="0"
-        >
-          <div
-            class="panel-empty-state"
-          >
-            <p
-              class="panel-empty-state-title"
-            >
-              No book moves
-            </p>
-            <p
-              class="panel-empty-state-hint"
-            >
-              Opening book moves for this position will show here.
-            </p>
-          </div>
-        </div>
+        />
       </div>
     </div>
   </section>

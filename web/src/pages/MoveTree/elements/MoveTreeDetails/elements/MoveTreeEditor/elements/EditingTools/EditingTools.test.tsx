@@ -2,10 +2,20 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { EditingTools } from './EditingTools';
 
+const renderTools = () =>
+  render(
+    <EditingTools
+      canMakeMainLine={false}
+      canPromote={false}
+      onMakeMainLine={() => {}}
+      onPromote={() => {}}
+    />,
+  );
+
 const toolsToggle = () => screen.getByRole('button', { name: 'Editing tools' });
 
 it('starts shut, showing only its heading', () => {
-  render(<EditingTools />);
+  renderTools();
 
   expect(toolsToggle()).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
@@ -14,7 +24,7 @@ it('starts shut, showing only its heading', () => {
 it.each(['Make main line', 'Promote', 'Delete'])(
   'opens with %s greyed out',
   (name) => {
-    render(<EditingTools />);
+    renderTools();
 
     fireEvent.click(toolsToggle());
 
@@ -25,7 +35,7 @@ it.each(['Make main line', 'Promote', 'Delete'])(
 
 it('shuts again when its heading is clicked', () => {
   // Given the open section
-  render(<EditingTools />);
+  renderTools();
   fireEvent.click(toolsToggle());
 
   // When its heading is clicked

@@ -4,7 +4,7 @@ import type { Engine } from '../../shared/Engine/Engine';
 import { buildEngine } from '../../shared/Engine/Engine.builder.test';
 import { EnginePanel } from './EnginePanel';
 
-const renderPanel = (overrides: Partial<Engine> = {}) =>
+const renderEnginePanel = (overrides: Partial<Engine> = {}) =>
   render(<EnginePanel engine={buildEngine(overrides)} />);
 
 const depth = () => screen.queryByText(/^Depth/);
@@ -13,7 +13,7 @@ const gameOver = () => screen.queryByText('No legal moves: the game is over.');
 const settingsWith = (on: boolean) => ({ ...buildEngine().settings, on });
 
 it('shows the best score and the depth while the engine is on', () => {
-  renderPanel();
+  renderEnginePanel();
 
   expect(screen.getByRole('switch')).toBeChecked();
   expect(screen.getByText('+0.34')).toBeInTheDocument();
@@ -22,7 +22,7 @@ it('shows the best score and the depth while the engine is on', () => {
 });
 
 it('shows only the header while the engine is off', () => {
-  renderPanel({ settings: settingsWith(false), lines: [] });
+  renderEnginePanel({ settings: settingsWith(false), lines: [] });
 
   expect(screen.getByRole('switch')).not.toBeChecked();
   expect(screen.getByText('Stockfish 17.1')).toBeInTheDocument();
@@ -32,7 +32,7 @@ it('shows only the header while the engine is off', () => {
 
 it.each([true, false])('flips the engine when it is on: %s', (on) => {
   const changeSettings = vi.fn();
-  renderPanel({ settings: settingsWith(on), changeSettings });
+  renderEnginePanel({ settings: settingsWith(on), changeSettings });
 
   fireEvent.click(screen.getByRole('switch'));
 
@@ -40,14 +40,14 @@ it.each([true, false])('flips the engine when it is on: %s', (on) => {
 });
 
 it('says so when the game is over', () => {
-  renderPanel({ searching: false, lines: [] });
+  renderEnginePanel({ searching: false, lines: [] });
 
   expect(gameOver()).toBeInTheDocument();
   expect(depth()).not.toBeInTheDocument();
 });
 
 it('does not call the game over while searching for the first line', () => {
-  renderPanel({ searching: true, lines: [] });
+  renderEnginePanel({ searching: true, lines: [] });
 
   expect(gameOver()).not.toBeInTheDocument();
 });

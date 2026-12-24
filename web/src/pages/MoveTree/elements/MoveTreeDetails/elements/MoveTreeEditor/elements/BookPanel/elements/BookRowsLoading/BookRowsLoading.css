@@ -1,0 +1,11 @@
+.book-rows-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: var(--gap-sm);
+}
+
+.book-rows-loading-row {
+  height: 1rem;
+  border-radius: var(--radius-pill);
+}
