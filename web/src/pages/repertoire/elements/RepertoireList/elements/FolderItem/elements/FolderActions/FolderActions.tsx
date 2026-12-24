@@ -1,6 +1,6 @@
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
 import { NewSubfolderIcon } from './elements/NewSubfolderIcon/NewSubfolderIcon';
-import { PlusIcon } from './elements/PlusIcon/PlusIcon';
+import { PlusIcon } from '../../../../shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from '../../../../shared/RepertoireAction/RepertoireAction';
 import './FolderActions.css';
 

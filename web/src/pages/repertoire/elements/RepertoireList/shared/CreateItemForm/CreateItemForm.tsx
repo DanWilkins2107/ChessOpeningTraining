@@ -1,7 +1,7 @@
 import type { Ref } from 'react';
-import { CreateFolderForm } from '../../../../shared/CreateFolderForm/CreateFolderForm';
+import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
 import { CreateMoveTreeForm } from './elements/CreateMoveTreeForm/CreateMoveTreeForm';
-import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
+import type { NamedItem } from '../NamedItem/NamedItem';
 
 type CreateItemFormProps = {
   item: NamedItem;

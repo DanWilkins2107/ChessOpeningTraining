@@ -2,9 +2,9 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { expect, it } from 'vitest';
-import { createQueryClient } from '../../../../../../../../../../../../elements/createQueryClient/createQueryClient';
-import { createTestUser } from '../../../../../../../../../../../../tests-shared/testUser';
-import { newestMoveTree } from '../../../../../../../../../../tests-shared/newestMoveTree';
+import { createQueryClient } from '../../../../../../../../../../elements/createQueryClient/createQueryClient';
+import { createTestUser } from '../../../../../../../../../../tests-shared/testUser';
+import { newestMoveTree } from '../../../../../../../../tests-shared/newestMoveTree';
 import { useCreateMoveTree } from './useCreateMoveTree';
 
 function renderCreateMoveTreeTestingHarness() {

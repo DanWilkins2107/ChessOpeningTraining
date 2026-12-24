@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { CreateItemForm } from './elements/CreateItemForm/CreateItemForm';
+import { CreateItemForm } from '../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from './elements/FolderChildren/FolderChildren';
 import { FolderReveal } from './elements/FolderReveal/FolderReveal';
@@ -42,9 +42,9 @@ export function FolderItem({
     setExpanded(true);
   }
 
-  async function itemCreated(item: NamedItem) {
+  async function itemCreated() {
     await refetch();
-    close(item);
+    close();
   }
 
   return (
@@ -77,8 +77,8 @@ export function FolderItem({
                 item={naming}
                 folderId={id}
                 nameRef={nameInput}
-                onCreated={() => itemCreated(naming)}
-                onCancel={() => close(naming)}
+                onCreated={itemCreated}
+                onCancel={close}
               />
             </li>
           )}

@@ -1,9 +1,9 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { createQueryClient } from '../../../../../../../../../../elements/createQueryClient/createQueryClient';
-import { createTestUser } from '../../../../../../../../../../tests-shared/testUser';
-import { newestMoveTree } from '../../../../../../../../tests-shared/newestMoveTree';
+import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
+import { createTestUser } from '../../../../../../../../tests-shared/testUser';
+import { newestMoveTree } from '../../../../../../tests-shared/newestMoveTree';
 import { CreateMoveTreeForm } from './CreateMoveTreeForm';
 
 const createMoveTreeButton = () =>

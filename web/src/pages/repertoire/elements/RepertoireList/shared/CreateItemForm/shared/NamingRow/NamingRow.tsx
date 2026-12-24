@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
+import { ErrorMessage } from '../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import './NamingRow.css';
 
 type NamingRowProps = {

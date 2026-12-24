@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { Side } from '../../../../../../../../../../../../shared/Side/Side';
+import { Side } from '../../../../../../../../../../shared/Side/Side';
 import { SideSwitch } from './SideSwitch';
 
 it('shows the side it is given', () => {

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
-import { Button } from '../../../../../../../../../../shared/Button/Button';
-import { Side } from '../../../../../../../../../../shared/Side/Side';
-import { NameInput } from '../../../../../../shared/NameInput/NameInput';
-import { NamingRow } from '../../../../../../shared/NamingRow/NamingRow';
+import { Button } from '../../../../../../../../shared/Button/Button';
+import { Side } from '../../../../../../../../shared/Side/Side';
+import { NameInput } from '../../shared/NameInput/NameInput';
+import { NamingRow } from '../../shared/NamingRow/NamingRow';
 import { SideSwitch } from './elements/SideSwitch/SideSwitch';
 import { useCreateMoveTree } from './elements/useCreateMoveTree/useCreateMoveTree';
 import './CreateMoveTreeForm.css';

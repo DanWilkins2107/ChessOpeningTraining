@@ -1,8 +1,9 @@
-import { CreateFolderForm } from './shared/CreateFolderForm/CreateFolderForm';
+import { CreateItemForm } from './shared/CreateItemForm/CreateItemForm';
 import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from './elements/FolderItem/FolderItem';
 import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
+import { PlusIcon } from './shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
@@ -21,9 +22,9 @@ export function RepertoireList() {
   );
   const empty = folders.length === 0 && moveTrees.length === 0;
 
-  async function folderCreated() {
+  async function itemCreated() {
     await repertoire.refetch();
-    close('folder');
+    close();
   }
 
   if (empty && !naming) {
@@ -31,8 +32,10 @@ export function RepertoireList() {
       <>
         <RepertoireHeader />
         <EmptyRepertoire
+          onCreateMoveTree={() => toggle('moveTree')}
           onCreateFolder={() => toggle('folder')}
-          focusCreate={closed === 'folder'}
+          focusCreateMoveTree={closed === 'moveTree'}
+          focusCreateFolder={closed === 'folder'}
         />
       </>
     );
@@ -42,24 +45,35 @@ export function RepertoireList() {
     <>
       <RepertoireHeader>
         {!empty && (
-          <RepertoireAction
-            label="New folder"
-            expanded={naming === 'folder'}
-            focus={closed === 'folder'}
-            onClick={() => toggle('folder')}
-          >
-            <NewFolderIcon />
-          </RepertoireAction>
+          <>
+            <RepertoireAction
+              label="New move tree"
+              expanded={naming === 'moveTree'}
+              focus={closed === 'moveTree'}
+              onClick={() => toggle('moveTree')}
+            >
+              <PlusIcon />
+            </RepertoireAction>
+            <RepertoireAction
+              label="New folder"
+              expanded={naming === 'folder'}
+              focus={closed === 'folder'}
+              onClick={() => toggle('folder')}
+            >
+              <NewFolderIcon />
+            </RepertoireAction>
+          </>
         )}
       </RepertoireHeader>
       <RepertoireCard>
         <ul className="repertoire-list">
           {naming && (
             <li>
-              <CreateFolderForm
-                parentId={null}
-                onCreated={folderCreated}
-                onCancel={() => close('folder')}
+              <CreateItemForm
+                item={naming}
+                folderId={null}
+                onCreated={itemCreated}
+                onCancel={close}
               />
             </li>
           )}

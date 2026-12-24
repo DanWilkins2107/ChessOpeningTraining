@@ -1,5 +1,5 @@
 import type { PostgrestError } from '@supabase/supabase-js';
-import { CHECK_VIOLATION } from '../../../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import { CHECK_VIOLATION } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 
 export function createMoveTreeErrorMessage({ code }: PostgrestError): string {
   return code === CHECK_VIOLATION

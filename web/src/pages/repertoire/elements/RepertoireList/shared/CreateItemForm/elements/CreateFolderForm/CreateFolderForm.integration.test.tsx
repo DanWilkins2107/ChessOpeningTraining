@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { supabase } from '../../../../../../supabase';
-import { createTestUser } from '../../../../../../tests-shared/testUser';
+import { supabase } from '../../../../../../../../supabase';
+import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { CreateFolderForm } from './CreateFolderForm';
 
 const createButton = () => screen.getByRole('button', { name: 'Create' });

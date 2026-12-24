@@ -10,6 +10,9 @@ exports[`RepertoireLoading > matches snapshot 1`] = `
     >
       Repertoire
     </h2>
+    <div
+      class="repertoire-header-actions"
+    />
   </header>
   <div
     aria-label="Loading repertoire"

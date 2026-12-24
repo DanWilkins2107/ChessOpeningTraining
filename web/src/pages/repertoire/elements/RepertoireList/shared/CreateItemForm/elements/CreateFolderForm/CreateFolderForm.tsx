@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
-import { Button } from '../../../../../../shared/Button/Button';
-import { supabase } from '../../../../../../supabase';
+import { Button } from '../../../../../../../../shared/Button/Button';
+import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
-import { FolderTile } from '../FolderTile/FolderTile';
-import { NameInput } from '../NameInput/NameInput';
-import { NamingRow } from '../NamingRow/NamingRow';
+import { FolderTile } from '../../../FolderTile/FolderTile';
+import { NameInput } from '../../shared/NameInput/NameInput';
+import { NamingRow } from '../../shared/NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
   parentId: string | null;
