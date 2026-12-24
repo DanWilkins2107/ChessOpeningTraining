@@ -1,6 +1,6 @@
 import type { User } from '@supabase/supabase-js';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { authUserQuery } from '../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../authUserQuery/authUserQuery';
 
 export function useAuthenticatedUser(): User {
   const { data } = useSuspenseQuery(authUserQuery);

@@ -1,7 +1,7 @@
 import { LoadBoundary } from '../../../../shared/LoadBoundary/LoadBoundary';
-import { ProfileSettingsLoadError } from '../ProfileSettingsLoadError/ProfileSettingsLoadError';
-import { SettingToggle } from '../SettingToggle/SettingToggle';
-import { PROFILE_SETTINGS } from '../useProfileSettings/useProfileSettings.constants';
+import { ProfileSettingsLoadError } from './elements/ProfileSettingsLoadError/ProfileSettingsLoadError';
+import { SettingToggle } from './elements/SettingToggle/SettingToggle';
+import { PROFILE_SETTINGS } from './shared/useProfileSettings/useProfileSettings.constants';
 import './ProfileSettings.css';
 
 export function ProfileSettings() {
