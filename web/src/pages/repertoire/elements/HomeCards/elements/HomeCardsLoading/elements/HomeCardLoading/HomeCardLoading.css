@@ -10,18 +10,4 @@
   height: 0.9em;
   margin-top: 8px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--surface-raised) 25%, transparent);
-  animation: home-card-loading-pulse 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes home-card-loading-pulse {
-  to {
-    opacity: 0.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-card-loading-line {
-    animation: none;
-  }
 }

@@ -1,0 +1,23 @@
+.drag-handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-md);
+  height: var(--size-md);
+  margin-left: auto;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: grab;
+  opacity: 0.45;
+  touch-action: none;
+}
+
+[data-tree-row]:hover .drag-handle,
+[data-tree-ghost] .drag-handle,
+.drag-handle:hover {
+  opacity: 1;
+}
+
+.drag-handle:hover {
+  background: var(--border);
+}

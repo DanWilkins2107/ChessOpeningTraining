@@ -10,6 +10,9 @@ exports[`RepertoireLoadError > matches snapshot 1`] = `
     >
       Repertoire
     </h2>
+    <div
+      class="repertoire-header-actions"
+    />
   </header>
   <p
     class="error-message"

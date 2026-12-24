@@ -25,7 +25,7 @@ const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
 };
 
 const itemKey = (item: MoveListItem) =>
-  `${item.kind}:${lineKey(firstMoveOf(item)?.line ?? [])}`;
+  `${item.kind}:${firstMoveOf(item)?.line.join(' ')}`;
 
 const PUNCTUATION = { open: '(', close: ')' };
 const PAREN_CLASS = {
@@ -39,7 +39,7 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
 
   useEffect(() => {
     currentMove.current?.scrollIntoView({ block: 'nearest' });
-  }, [currentKey]);
+  }, [currentKey, tree]);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
     const isCurrent = lineKey(line) === currentKey;

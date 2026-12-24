@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { weighExercises } from './weighExercises';
 import { buildExercise } from '../../../../shared/Exercise/Exercise.builder.test';
-import { deriveExercises } from '../../../deriveExercises/deriveExercises';
+import { deriveExercises } from '../../../useExercises/elements/deriveExercises/deriveExercises';
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { move, rated } from '../../../../tests-shared/moveNode';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';

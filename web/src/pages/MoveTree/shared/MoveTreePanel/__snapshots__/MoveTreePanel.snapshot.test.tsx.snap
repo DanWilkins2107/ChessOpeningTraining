@@ -76,6 +76,7 @@ exports[`MoveTreePanel > matches snapshot 1`] = `
     >
       <div
         class="panel-empty-state"
+        style="display: none !important;"
       >
         <p
           class="panel-empty-state-title"
@@ -99,6 +100,7 @@ exports[`MoveTreePanel > matches snapshot 1`] = `
     >
       <div
         class="panel-empty-state"
+        style="display: none !important;"
       >
         <p
           class="panel-empty-state-title"

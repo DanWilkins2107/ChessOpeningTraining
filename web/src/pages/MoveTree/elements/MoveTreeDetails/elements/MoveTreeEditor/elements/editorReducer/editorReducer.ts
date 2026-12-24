@@ -1,7 +1,9 @@
 import type { PartialMove } from 'chess.ts';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { makeMainLine } from './elements/makeMainLine/makeMainLine';
 import { playMove } from './elements/playMove/playMove';
+import { promoteMove } from './elements/promoteMove/promoteMove';
 
 // `path` is the line last walked and `ply` how far along it the board is, so
 // forward retraces the line after going back.
@@ -13,7 +15,9 @@ type EditorAction =
   | { type: 'forward' }
   | { type: 'toStart' }
   | { type: 'toEnd' }
-  | { type: 'jump'; line: string[] };
+  | { type: 'jump'; line: string[] }
+  | { type: 'makeMainLine' }
+  | { type: 'promote' };
 
 const childrenAt = (tree: MoveNode[], line: string[]) =>
   line.length === 0 ? tree : (findMoveNode(tree, line)?.children ?? []);
@@ -58,13 +62,27 @@ function toEnd(state: EditorState): EditorState {
 const jump = (state: EditorState, line: string[]) =>
   walkTo(state, startsWith(state.path, line) ? state.path : line, line.length);
 
-type Step = Exclude<EditorAction['type'], 'play' | 'jump'>;
+// Returns the same state when nothing moves, so callers can tell.
+function reorder(
+  state: EditorState,
+  reorderTree: (tree: MoveNode[], line: string[]) => MoveNode[],
+): EditorState {
+  const tree = reorderTree(state.tree, state.path.slice(0, state.ply));
+  return tree === state.tree ? state : { ...state, tree };
+}
 
-const STEPS: Record<Step, (state: EditorState) => EditorState> = {
+type SimpleAction = Exclude<EditorAction['type'], 'play' | 'jump'>;
+
+const SIMPLE_ACTIONS: Record<
+  SimpleAction,
+  (state: EditorState) => EditorState
+> = {
   back: (state) => walkTo(state, state.path, Math.max(0, state.ply - 1)),
   forward,
   toStart: (state) => walkTo(state, state.path, 0),
   toEnd,
+  makeMainLine: (state) => reorder(state, makeMainLine),
+  promote: (state) => reorder(state, promoteMove),
 };
 
 export function editorReducer(
@@ -73,5 +91,5 @@ export function editorReducer(
 ): EditorState {
   if (action.type === 'play') return play(state, action.move);
   if (action.type === 'jump') return jump(state, action.line);
-  return STEPS[action.type](state);
+  return SIMPLE_ACTIONS[action.type](state);
 }
