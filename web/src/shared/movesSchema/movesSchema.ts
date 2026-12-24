@@ -2,9 +2,6 @@ import { z } from '../../z';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
-// move_trees.moves is checked against this shape by validate_move_tree_moves (supabase/schemas/functions/validate_move_tree_moves.sql).
-// Changing the shape needs a new migration that replaces that check, not an edit to an existing one.
-// movesSchema mirrors that check exactly, so moves the database accepted always load.
 const MAX_PLIES_PER_LINE = 600;
 const MAX_LINES = 1000;
 const MAX_COMMENT_LENGTH = 1000;
