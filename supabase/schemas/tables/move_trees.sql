@@ -11,6 +11,8 @@ create table public.move_trees (
   -- Set by append_move_tree_position on insert, then by move_move_tree. The default only lets inserts, and the
   -- generated types, leave it out.
   position int not null default 0 check (position >= 0),
+  -- Set by bump_moves_version, so save_moves can refuse a save based on out-of-date moves.
+  moves_version int not null default 0 check (moves_version >= 0),
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
   unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
   -- Keeps a move tree out of another user's folder. A null folder_id puts it at the top level.
@@ -20,9 +22,11 @@ create table public.move_trees (
 revoke all on table public.move_trees from anon, authenticated;
 -- Accessed by functions:
 --   append_move_tree_position (invoker)
+--   bump_moves_version (invoker)
 --   enforce_move_trees_per_owner_limit (invoker)
 --   get_repertoire (invoker)
 --   move_move_tree (definer)
+--   save_moves (invoker)
 --   validate_move_tree_moves (invoker)
 
 grant select on table public.move_trees to authenticated;

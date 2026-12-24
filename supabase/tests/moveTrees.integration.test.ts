@@ -114,6 +114,7 @@ it('creates a move tree with no moves in the owner’s folder', async () => {
     side: 'black',
     moves: [],
     position: 0,
+    moves_version: 0,
     created_at: expect.any(String),
   });
 });
@@ -161,7 +162,7 @@ it('lets the owner change a move tree’s name, side and moves', async () => {
     .single();
 
   // Then the move tree is updated
-  expect(data).toEqual({ ...moveTree, ...change });
+  expect(data).toEqual({ ...moveTree, ...change, moves_version: 1 });
 });
 
 it.each([
@@ -170,6 +171,7 @@ it.each([
   ['folder_id', existingFolderId],
   ['owner_id', async () => (await signedInUser()).id],
   ['position', async () => 5],
+  ['moves_version', async () => 5],
 ])('refuses changing a move tree’s %s', async (column, newValue) => {
   // Given a user with a move tree
   const { client, folderId } = await folderOwner();
@@ -293,7 +295,7 @@ it.each([
   expect(await storedMoveTree(moveTree.id)).toEqual(moveTree);
 });
 
-it.each(SERVER_FILLED_COLUMNS)(
+it.each([...SERVER_FILLED_COLUMNS, ['moves_version', 5]])(
   'refuses a client-supplied %s on create',
   async (column, value) => {
     // Given a user with a folder
