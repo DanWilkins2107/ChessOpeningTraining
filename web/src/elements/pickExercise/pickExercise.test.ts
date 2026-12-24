@@ -92,7 +92,10 @@ it('revises finished exercises evenly but holds back recent ones', () => {
 it('picks only from the pool while there is something to learn', () => {
   // Given a finished line and a new one
   const trees = {
-    white: [rated(5, 'e4', move('e5', rated(5, 'Nf3'))), move('d4')],
+    white: [
+      rated(5, 'e4', move('e5', rated(5, 'Nf3'))),
+      move('d4', move('d5', move('c4'))),
+    ],
     black: [],
   };
 
@@ -100,15 +103,15 @@ it('picks only from the pool while there is something to learn', () => {
   const picked = pickFrom(trees, 0);
 
   // Then the new line is picked, not the finished one
-  expect(picked?.exercise).toEqual(buildExercise({ path: ['d4'] }));
+  expect(picked?.exercise).toEqual(queenPawnLine);
 });
 
 it('weighs the pool by level', () => {
   // Given a line at level 1 worth 2 and one at level 3 worth 0.5
   const trees = {
     white: [
-      rated(1, 'e4', move('e5', rated(3, 'Nf3'))),
-      rated(3, 'd4', move('d5', rated(4, 'c4'))),
+      rated(3, 'e4', move('e5', rated(1, 'Nf3'))),
+      rated(4, 'd4', move('d5', rated(3, 'c4'))),
     ],
     black: [],
   };
