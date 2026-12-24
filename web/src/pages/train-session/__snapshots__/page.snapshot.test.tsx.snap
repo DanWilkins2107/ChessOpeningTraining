@@ -689,7 +689,9 @@ exports[`TrainSession > matches snapshot 1`] = `
       <div
         class="training-layout-summary"
       >
-        <div>
+        <div
+          class="training-layout-prompt"
+        >
           <p
             class="train-session-kind"
           >
@@ -724,7 +726,10 @@ exports[`TrainSession > matches snapshot 1`] = `
         </div>
       </div>
       <div
+        aria-label="Moves"
         class="training-layout-moves"
+        role="region"
+        tabindex="0"
       >
         <ol
           aria-label="Moves so far"

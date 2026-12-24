@@ -17,7 +17,9 @@ exports[`TrainingLayout > matches snapshot 1`] = `
       <div
         class="training-layout-summary"
       >
-        <div>
+        <div
+          class="training-layout-prompt"
+        >
           Prompt
         </div>
         <div
@@ -31,7 +33,10 @@ exports[`TrainingLayout > matches snapshot 1`] = `
         </div>
       </div>
       <div
+        aria-label="Moves"
         class="training-layout-moves"
+        role="region"
+        tabindex="0"
       >
         Moves
       </div>
