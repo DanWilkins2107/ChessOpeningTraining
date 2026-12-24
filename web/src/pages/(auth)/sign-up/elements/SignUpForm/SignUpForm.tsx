@@ -6,7 +6,7 @@ import { meetsEveryRule } from '../../../../../shared/meetsEveryRule/meetsEveryR
 import { PasswordChecklist } from '../../../../../shared/PasswordChecklist/PasswordChecklist';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
-import { signUpErrorMessage } from '../signUpErrorMessage/signUpErrorMessage';
+import { signUpErrorMessage } from './elements/signUpErrorMessage/signUpErrorMessage';
 import './SignUpForm.css';
 
 type SignUpFormProps = {
