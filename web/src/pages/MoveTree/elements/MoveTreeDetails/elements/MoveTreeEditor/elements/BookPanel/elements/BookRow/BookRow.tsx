@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import type { BookMove } from '../../../../shared/BookMove/BookMove';
+import type { BookMove } from '../../shared/BookMove/BookMove';
 import { ResultBar } from './elements/ResultBar/ResultBar';
 import { gamesOf } from '../../shared/gamesOf/gamesOf';
 import { percentOf } from './shared/percentOf/percentOf';

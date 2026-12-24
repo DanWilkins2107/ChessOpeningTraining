@@ -1,29 +1,20 @@
 import { CreateItemForm } from './shared/CreateItemForm/CreateItemForm';
 import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
-import { FolderItem } from './elements/FolderItem/FolderItem';
-import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
 import { PlusIcon } from './shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
-import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
+import { RepertoireTree } from './elements/RepertoireTree/RepertoireTree';
 import { useNamingRow } from './shared/useNamingRow/useNamingRow';
-import { useRepertoire } from './elements/useRepertoire/useRepertoire';
-import './RepertoireList.css';
+import { useRepertoire } from './shared/useRepertoire/useRepertoire';
 
 export function RepertoireList() {
-  const repertoire = useRepertoire();
+  const { folders, move_trees, refetch } = useRepertoire();
   const { naming, closed, toggle, close } = useNamingRow();
-  const folders = repertoire.folders.filter(
-    (folder) => folder.parent_id === null,
-  );
-  const moveTrees = repertoire.move_trees.filter(
-    (moveTree) => moveTree.folder_id === null,
-  );
-  const empty = folders.length === 0 && moveTrees.length === 0;
+  const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {
-    await repertoire.refetch();
+    await refetch();
     close();
   }
 
@@ -65,32 +56,18 @@ export function RepertoireList() {
           </>
         )}
       </RepertoireHeader>
-      <RepertoireCard>
-        <ul className="repertoire-list">
-          {naming && (
-            <li>
-              <CreateItemForm
-                item={naming}
-                folderId={null}
-                onCreated={itemCreated}
-                onCancel={close}
-              />
-            </li>
-          )}
-          {folders.map((folder) => (
-            <FolderItem
-              key={folder.id}
-              folder={folder}
-              folders={repertoire.folders}
-              moveTrees={repertoire.move_trees}
-              refetch={repertoire.refetch}
+      <RepertoireTree>
+        {naming && (
+          <li>
+            <CreateItemForm
+              item={naming}
+              folderId={null}
+              onCreated={itemCreated}
+              onCancel={close}
             />
-          ))}
-          {moveTrees.map((moveTree) => (
-            <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
-          ))}
-        </ul>
-      </RepertoireCard>
+          </li>
+        )}
+      </RepertoireTree>
     </>
   );
 }
