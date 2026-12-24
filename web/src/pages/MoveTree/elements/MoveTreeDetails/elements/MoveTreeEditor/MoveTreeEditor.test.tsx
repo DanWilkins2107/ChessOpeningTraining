@@ -170,6 +170,37 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
 
+it('plays a book move onto the board and into the tree', async () => {
+  // Given 1. e4, on the Book tab
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // When the book's e5 is clicked
+  fireEvent.click(screen.getByRole('button', { name: 'Play e5' }));
+
+  // Then it is on the board, the book shows the replies, and the tree lists it
+  expect(editorSquare('e5')).toHaveAccessibleName('e5, black pawn');
+  expect(screen.getByRole('button', { name: 'Play Nf3' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+});
+
+it('keeps focus in the Book tab after a book move is played', async () => {
+  // Given the Book tab, with the e4 button focused
+  await renderEditor();
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+  const button = screen.getByRole('button', { name: 'Play e4' });
+  button.focus();
+
+  // When it is pressed
+  fireEvent.click(button);
+
+  // Then the button is gone, and the tab's panel has the focus
+  expect(button).not.toBeInTheDocument();
+  expect(screen.getByRole('tabpanel', { name: 'Book' })).toHaveFocus();
+});
+
 it('promotes a sideline above the move before it', async () => {
   // Given 1. e4 e5, with c5 and then c6 as sidelines, on c6
   await renderEditor();

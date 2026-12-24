@@ -1,0 +1,32 @@
+.result-bar {
+  display: flex;
+  overflow: hidden;
+  height: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.1rem;
+}
+
+.result-bar > span {
+  flex-basis: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.result-bar-white {
+  background: var(--result-white);
+  color: var(--result-white-ink);
+}
+
+.result-bar-draw {
+  background: var(--result-draw);
+  color: var(--result-draw-ink);
+}
+
+.result-bar-black {
+  background: var(--result-black);
+  color: var(--result-black-ink);
+}
