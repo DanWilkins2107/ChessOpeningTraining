@@ -1,0 +1,42 @@
+.train-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.train-panel-actions .home-card-action {
+  margin-top: 0;
+}
+
+.train-page .home-card .train-panel-streak {
+  position: absolute;
+  top: 50%;
+  right: 200px;
+  font-weight: 600;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.train-panel-streak-count {
+  display: block;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .train-page .home-card .train-panel-streak {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-top: 16px;
+    transform: none;
+  }
+
+  .train-panel-streak-count {
+    font-size: 2.5rem;
+  }
+}

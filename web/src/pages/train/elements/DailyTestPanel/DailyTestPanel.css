@@ -1,0 +1,28 @@
+.daily-panel-todo .home-card-heading {
+  font-size: var(--text-xl);
+}
+
+.daily-panel-todo .daily-test-card-progress {
+  height: 10px;
+  margin-top: 16px;
+}
+
+.train-page .daily-panel-done .home-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.daily-panel-done .home-card-heading {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.daily-panel-done .home-card-stat {
+  margin: 0;
+}
+
+.daily-panel-done .train-link {
+  margin-left: auto;
+}

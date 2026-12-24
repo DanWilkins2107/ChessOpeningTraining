@@ -1,7 +1,7 @@
 .train-page {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: var(--gap-md);
 }
 
 .train-page-heading {
@@ -13,30 +13,33 @@
   white-space: nowrap;
 }
 
-/* Pinned to the bottom, so both sides' actions line up. */
-.train-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-.train-actions .home-card-action {
-  margin-top: 0;
+.train-page .home-card {
+  min-height: 0;
+  padding: 28px 32px;
 }
 
 .train-link,
 .train-link:hover {
-  padding: 9px 0;
   color: inherit;
   font-weight: 600;
   text-underline-offset: 4px;
 }
 
+.train-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
 @media (max-width: 760px) {
-  .train-page {
+  .train-page .home-card {
+    padding: 22px 20px;
+  }
+
+  .train-charts {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--gap-lg);
+    margin-top: 0.5rem;
   }
 }
