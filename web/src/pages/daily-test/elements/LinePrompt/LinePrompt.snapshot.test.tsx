@@ -15,7 +15,7 @@ describe('LinePrompt', () => {
         moves={['e4']}
         asking
         feedback={{ tone: 'idle', text: 'Play the move from your repertoire.' }}
-        onReveal={() => {}}
+        onGiveUp={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();

@@ -21,7 +21,6 @@ exports[`LinePrompt > matches snapshot 1`] = `
       >
         <h2
           class="prompt-title-heading"
-          tabindex="-1"
         >
           Black to move
         </h2>
@@ -75,10 +74,10 @@ exports[`LinePrompt > matches snapshot 1`] = `
   </p>
   <button
     aria-disabled="false"
-    class="button button-secondary"
+    class="button button-secondary-danger"
     type="button"
   >
-    Reveal move
+    Give up
   </button>
 </div>
 `;

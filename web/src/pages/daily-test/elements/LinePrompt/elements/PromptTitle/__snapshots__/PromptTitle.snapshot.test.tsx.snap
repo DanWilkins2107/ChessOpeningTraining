@@ -18,7 +18,6 @@ exports[`PromptTitle > matches snapshot 1`] = `
     >
       <h2
         class="prompt-title-heading"
-        tabindex="-1"
       >
         Black to move
       </h2>

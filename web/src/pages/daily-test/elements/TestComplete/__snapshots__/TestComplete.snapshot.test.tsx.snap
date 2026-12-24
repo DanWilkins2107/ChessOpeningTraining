@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TestComplete > matches snapshot 1`] = `
+<div>
+  <dialog
+    aria-describedby="test-complete-detail"
+    aria-labelledby="test-complete-heading"
+    class="test-complete"
+    open=""
+  >
+    <div
+      class="test-complete-content"
+    >
+      <span
+        class="test-complete-king"
+      >
+        <img
+          alt=""
+          src="/src/shared/pieces/wK.svg"
+        />
+      </span>
+      <h2
+        id="test-complete-heading"
+      >
+        Test complete
+      </h2>
+      <p
+        class="test-complete-detail"
+        id="test-complete-detail"
+      >
+        Come back tomorrow for a new test
+      </p>
+      <button
+        class="button"
+        type="button"
+      >
+        Exit Daily Test
+      </button>
+    </div>
+  </dialog>
+</div>
+`;

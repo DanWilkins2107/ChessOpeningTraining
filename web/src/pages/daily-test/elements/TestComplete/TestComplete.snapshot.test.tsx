@@ -1,11 +1,11 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { TestDone } from './TestDone';
+import { TestComplete } from './TestComplete';
 
-describe('TestDone', () => {
+describe('TestComplete', () => {
   it('matches snapshot', () => {
-    const { container } = render(<TestDone />, { wrapper: MemoryRouter });
+    const { container } = render(<TestComplete />, { wrapper: MemoryRouter });
     expect(container).toMatchSnapshot();
   });
 });

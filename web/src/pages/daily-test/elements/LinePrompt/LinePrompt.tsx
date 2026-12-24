@@ -2,7 +2,7 @@ import { Button } from '../../../../shared/Button/Button';
 import { Side } from '../../../../shared/Side/Side';
 import { LineFeedback } from '../../shared/LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../../shared/LineFeedback/LineFeedback';
-import { PromptTitle } from '../../shared/PromptTitle/PromptTitle';
+import { PromptTitle } from './elements/PromptTitle/PromptTitle';
 import { MovesSoFar } from './elements/MovesSoFar/MovesSoFar';
 import type { TestLine } from '../../shared/TestLine/TestLine';
 import './LinePrompt.css';
@@ -12,7 +12,7 @@ type LinePromptProps = {
   moves: string[];
   asking: boolean;
   feedback: LineFeedbackProps;
-  onReveal: () => void;
+  onGiveUp: () => void;
 };
 
 export function LinePrompt({
@@ -20,7 +20,7 @@ export function LinePrompt({
   moves,
   asking,
   feedback,
-  onReveal,
+  onGiveUp,
 }: LinePromptProps) {
   return (
     <>
@@ -34,12 +34,12 @@ export function LinePrompt({
       <MovesSoFar moves={moves} asking={asking} />
       <LineFeedback tone={feedback.tone} text={feedback.text} />
       <Button
-        variant="secondary"
+        variant="secondary-danger"
         disabled={false}
         aria-disabled={!asking}
-        onClick={onReveal}
+        onClick={onGiveUp}
       >
-        Reveal move
+        Give up
       </Button>
     </>
   );

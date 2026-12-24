@@ -24,13 +24,13 @@ const playSquares = (from: string, to: string) => {
   fireEvent.click(testSquare(to));
 };
 
-const revealButton = () => screen.getByRole('button', { name: 'Reveal move' });
+const giveUpButton = () => screen.getByRole('button', { name: 'Give up' });
 
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
-const revealLine = ({ moves, startPly }: TestLine) => {
+const giveUpLine = ({ moves, startPly }: TestLine) => {
   // Looked up once, as finding it by role is slow beside a whole board.
-  const button = revealButton();
+  const button = giveUpButton();
   for (let ply = startPly; ply < moves.length; ply += 2) {
     fireEvent.click(button);
     wait(1500);
@@ -57,7 +57,7 @@ it('plays the reply after the right move', () => {
   // Then it is marked correct, and the board waits for the reply
   expect(screen.getByRole('status')).toHaveTextContent('Correct');
   expect(testSquare('e4')).toHaveAccessibleName('e4, white pawn');
-  expect(revealButton()).toHaveAttribute('aria-disabled', 'true');
+  expect(giveUpButton()).toHaveAttribute('aria-disabled', 'true');
 
   // And the reply comes, asking for the next move
   wait(600);
@@ -65,7 +65,7 @@ it('plays the reply after the right move', () => {
   expect(screen.getByRole('status')).toHaveTextContent(
     'Play the move from your repertoire.',
   );
-  expect(revealButton()).toHaveAttribute('aria-disabled', 'false');
+  expect(giveUpButton()).toHaveAttribute('aria-disabled', 'false');
 });
 
 it('takes the next move once the reply is on the board', () => {
@@ -100,7 +100,7 @@ it('shows a revealed move for long enough to read it', () => {
   // Given the first line, 1. e4 e5
 
   // When e4 is revealed
-  fireEvent.click(revealButton());
+  fireEvent.click(giveUpButton());
 
   // Then it is played and named, until the reply a moment later
   expect(testSquare('e4')).toHaveAccessibleName('e4, white pawn');
@@ -110,13 +110,13 @@ it('shows a revealed move for long enough to read it', () => {
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
 });
 
-it('ignores moves and reveals until the reply has come', () => {
+it('ignores moves and giving up until the reply has come', () => {
   // Given the first line, 1. e4 e5, with e4 just played
   playSquares('e2', 'e4');
 
-  // When a move is tried for Black, and Reveal move is clicked
+  // When a move is tried for Black, and Give up is clicked
   playSquares('d7', 'd5');
-  fireEvent.click(revealButton());
+  fireEvent.click(giveUpButton());
 
   // Then neither does anything
   expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
@@ -148,30 +148,30 @@ it('keeps focus on the square when the next line flips the board', () => {
   act(() => testSquare('e4').focus());
 
   // When the line ends, and the next is played as Black
-  revealLine(STUB_LINES[0]);
+  giveUpLine(STUB_LINES[0]);
 
   // Then focus is still on e4
   expect(screen.getByText('Line 2 of 10')).toBeInTheDocument();
   expect(testSquare('e4')).toHaveFocus();
 });
 
-it('keeps focus on Reveal move after a reveal', () => {
-  // Given focus on Reveal move
-  act(() => revealButton().focus());
+it('keeps focus on Give up after giving up a move', () => {
+  // Given focus on Give up
+  act(() => giveUpButton().focus());
 
   // When it is clicked
-  fireEvent.click(revealButton());
+  fireEvent.click(giveUpButton());
 
   // Then it can still hold focus while the reply is on its way
-  expect(revealButton()).toHaveFocus();
-  expect(revealButton()).toBeEnabled();
+  expect(giveUpButton()).toHaveFocus();
+  expect(giveUpButton()).toBeEnabled();
 });
 
 it('goes on to the next line, from the side it is played from', () => {
   // Given the first line
 
   // When it is played through
-  revealLine(STUB_LINES[0]);
+  giveUpLine(STUB_LINES[0]);
 
   // Then the second opens after 1. e4, with Black at the bottom
   expect(screen.getByText('Line 2 of 10')).toBeInTheDocument();
@@ -190,16 +190,15 @@ it('ends after the last line, with its position still on the board', () => {
   // Given the test
 
   // When every line is played through
-  STUB_LINES.forEach(revealLine);
+  STUB_LINES.forEach(giveUpLine);
 
-  // Then the test is done, with its heading focused and a way back to the repertoire
+  // Then the test is complete
   expect(screen.getByText('10 of 10 done')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Test done' })).toHaveFocus();
   expect(
-    screen.getByRole('link', { name: 'Back to repertoire' }),
-  ).toHaveAttribute('href', '/repertoire');
+    screen.getByRole('dialog', { name: 'Test complete' }),
+  ).toBeInTheDocument();
   expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
 
-  // And the board no longer takes moves
-  expect(testSquare('f3')).not.toHaveAttribute('tabindex');
+  // And the last move's feedback stays, rather than asking for another move
+  expect(screen.getByRole('status')).toHaveTextContent('The move was');
 });

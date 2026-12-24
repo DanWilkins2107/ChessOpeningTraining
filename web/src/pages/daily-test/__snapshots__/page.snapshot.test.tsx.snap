@@ -904,7 +904,6 @@ exports[`DailyTestPage > matches snapshot 1`] = `
           >
             <h2
               class="prompt-title-heading"
-              tabindex="-1"
             >
               White to move
             </h2>
@@ -952,10 +951,10 @@ exports[`DailyTestPage > matches snapshot 1`] = `
       </p>
       <button
         aria-disabled="false"
-        class="button button-secondary"
+        class="button button-secondary-danger"
         type="button"
       >
-        Reveal move
+        Give up
       </button>
     </section>
   </div>

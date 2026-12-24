@@ -31,16 +31,19 @@ export function useTestLines(lines: TestLine[]) {
     const timer = setTimeout(() => {
       if (ply + 1 < line.moves.length) {
         setPly(ply + 1);
-      } else {
-        setLinesDone(linesDone + 1);
-        setPly(lines[linesDone + 1]?.startPly ?? ply);
+        setFeedback(IDLE);
+        return;
       }
+      setLinesDone(linesDone + 1);
+      // The last line's final position and feedback stay.
+      if (linesDone + 1 === lines.length) return;
+      setPly(lines[linesDone + 1].startPly);
       setFeedback(IDLE);
     }, replyDelayMs(feedback.tone));
     return () => clearTimeout(timer);
   }, [finished, asking, ply, line, lines, linesDone, feedback.tone]);
 
-  // The board and the reveal button stay live while the reply is on its way, so
+  // The board and the give up button stay live while the reply is on its way, so
   // that they keep keyboard focus.
   const play = (move: PartialMove) => {
     if (!asking) return;
@@ -59,11 +62,11 @@ export function useTestLines(lines: TestLine[]) {
     }
   };
 
-  const reveal = () => {
+  const giveUp = () => {
     if (!asking) return;
     setFeedback({ tone: 'revealed', text: `The move was ${line.moves[ply]}` });
     setPly(ply + 1);
   };
 
-  return { linesDone, finished, line, moves, asking, feedback, play, reveal };
+  return { linesDone, finished, line, moves, asking, feedback, play, giveUp };
 }
