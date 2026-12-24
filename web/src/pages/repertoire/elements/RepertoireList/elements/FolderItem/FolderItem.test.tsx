@@ -147,23 +147,26 @@ it('closes the naming row when its button is pressed again', () => {
   expect(opener).toHaveAttribute('aria-expanded', 'false');
 });
 
-it('shows a half-typed name again after its folder was closed', () => {
-  // Given a half-typed subfolder name in a folder since closed
-  const row = renderFolder([]);
-  const opener = screen.getByRole('button', { name: 'New folder in London' });
-  fireEvent.click(opener);
-  fireEvent.change(screen.getByLabelText('Folder name'), {
-    target: { value: 'Side' },
-  });
-  fireEvent.click(row);
-  row.focus();
-  expect(opener).toHaveAttribute('aria-expanded', 'false');
+it.each([{ button: 'New folder in London' }, { button: 'London' }])(
+  'shows a half-typed name again when $button reopens its folder',
+  ({ button }) => {
+    // Given a half-typed subfolder name in a folder since closed
+    const row = renderFolder([]);
+    const opener = screen.getByRole('button', { name: 'New folder in London' });
+    fireEvent.click(opener);
+    fireEvent.change(screen.getByLabelText('Folder name'), {
+      target: { value: 'Side' },
+    });
+    fireEvent.click(row);
+    row.focus();
+    expect(opener).toHaveAttribute('aria-expanded', 'false');
 
-  // When the button is pressed
-  fireEvent.click(opener);
+    // When the folder is opened again
+    fireEvent.click(screen.getByRole('button', { name: button }));
 
-  // Then the folder opens with the name still there, ready to type
-  expect(row).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
-  expect(screen.getByLabelText('Folder name')).toHaveFocus();
-});
+    // Then the name is still there, ready to type
+    expect(row).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
+    expect(screen.getByLabelText('Folder name')).toHaveFocus();
+  },
+);

@@ -1,5 +1,4 @@
-import { useId, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useEffect, useId, useRef, useState } from 'react';
 import { CreateItemForm } from './elements/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from './elements/FolderChildren/FolderChildren';
@@ -30,14 +29,17 @@ export function FolderItem({
   const childrenId = useId();
   const nameInput = useRef<HTMLInputElement>(null);
 
+  // A half-typed name is kept while its folder is closed, so opening the folder
+  // puts the cursor back in it.
+  useEffect(() => {
+    if (expanded) nameInput.current?.focus();
+  }, [expanded]);
+
   function toggleNaming(item: NamedItem) {
-    // A naming row left open in a closed folder is shown again, not closed.
-    // Its input can only take focus once the folder has opened.
-    flushSync(() => {
-      if (expanded || naming !== item) toggle(item);
-      setExpanded(true);
-    });
-    nameInput.current?.focus();
+    // If the folder is closed, its naming row is hidden: show it, don't close it.
+    const hidden = !expanded && naming === item;
+    if (!hidden) toggle(item);
+    setExpanded(true);
   }
 
   async function itemCreated(item: NamedItem) {
