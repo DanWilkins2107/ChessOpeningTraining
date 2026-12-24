@@ -5,7 +5,7 @@ import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
 import { FolderTile } from '../../../FolderTile/FolderTile';
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
-import { NamingRow } from '../../shared/NamingRow/NamingRow';
+import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
   parentId: string | null;

@@ -3,10 +3,10 @@
 exports[`RenameMoveTreeForm > matches snapshot 1`] = `
 <div>
   <form
-    class="rename-form rename-form-row"
+    class="naming-row naming-row-compact"
   >
     <div
-      class="rename-form-fields"
+      class="naming-row-fields"
     >
       <span
         class="rename-form-tile"

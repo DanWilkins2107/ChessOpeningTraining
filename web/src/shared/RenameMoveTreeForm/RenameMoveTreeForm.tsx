@@ -2,9 +2,9 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../Button/Button';
 import { CloseIcon } from './elements/CloseIcon/CloseIcon';
-import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
 import { IconButton } from '../IconButton/IconButton';
 import { NameInput } from '../NameInput/NameInput';
+import { NamingRow } from '../NamingRow/NamingRow';
 import { PawnTile } from '../PawnTile/PawnTile';
 import type { Side } from '../Side/Side';
 import { useRenameMoveTree } from './elements/useRenameMoveTree/useRenameMoveTree';
@@ -41,29 +41,23 @@ export function RenameMoveTreeForm({
   }
 
   return (
-    <form
-      className={side ? 'rename-form rename-form-row' : 'rename-form'}
-      onSubmit={submit}
-    >
-      <div className="rename-form-fields">
-        {side && (
-          <span className="rename-form-tile">
-            <PawnTile side={side} />
-          </span>
-        )}
-        <NameInput
-          ref={selectText}
-          label="Move tree name"
-          value={name}
-          onChange={setName}
-          onCancel={onClose}
-        />
-        <Button disabled={pending || trimmed === ''}>Save</Button>
-        <IconButton label="Cancel rename" title="Cancel" onClick={onClose}>
-          <CloseIcon />
-        </IconButton>
-      </div>
-      {error && <ErrorMessage>{error}</ErrorMessage>}
-    </form>
+    <NamingRow compact plain={!side} onSubmit={submit} error={error}>
+      {side && (
+        <span className="rename-form-tile">
+          <PawnTile side={side} />
+        </span>
+      )}
+      <NameInput
+        ref={selectText}
+        label="Move tree name"
+        value={name}
+        onChange={setName}
+        onCancel={onClose}
+      />
+      <Button disabled={pending || trimmed === ''}>Save</Button>
+      <IconButton label="Cancel rename" title="Cancel" onClick={onClose}>
+        <CloseIcon />
+      </IconButton>
+    </NamingRow>
   );
 }

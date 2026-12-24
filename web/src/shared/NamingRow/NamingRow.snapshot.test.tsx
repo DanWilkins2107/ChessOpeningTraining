@@ -11,4 +11,13 @@ describe('NamingRow', () => {
     );
     expect(container).toMatchSnapshot();
   });
+
+  it('matches snapshot when compact and plain', () => {
+    const { container } = render(
+      <NamingRow compact plain onSubmit={() => {}}>
+        <input aria-label="Name" />
+      </NamingRow>,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });
