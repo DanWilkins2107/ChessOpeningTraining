@@ -4,7 +4,16 @@ import { EditingTools } from './EditingTools';
 
 const renderTools = (canDelete = false) => {
   const onDelete = vi.fn();
-  render(<EditingTools canDelete={canDelete} onDelete={onDelete} />);
+  render(
+    <EditingTools
+      canMakeMainLine={false}
+      canPromote={false}
+      canDelete={canDelete}
+      onMakeMainLine={() => {}}
+      onPromote={() => {}}
+      onDelete={onDelete}
+    />,
+  );
   return onDelete;
 };
 
