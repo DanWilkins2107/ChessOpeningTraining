@@ -1,0 +1,31 @@
+.modal {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink);
+}
+
+.modal::backdrop {
+  background: var(--backdrop);
+}
+
+/* Holds the padding, so only a backdrop click lands on the dialog itself */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: 1.25rem;
+}
+
+/* A bottom sheet */
+@media (width <= 600px) {
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+}

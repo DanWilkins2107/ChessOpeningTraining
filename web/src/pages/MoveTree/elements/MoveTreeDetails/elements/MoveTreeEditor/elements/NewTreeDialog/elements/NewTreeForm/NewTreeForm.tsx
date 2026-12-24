@@ -5,7 +5,7 @@ import { ErrorMessage } from '../../../../../../../../../../shared/ErrorMessage/
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { TextInput } from '../../../../../../../../../../shared/TextInput/TextInput';
-import { useCreateMoveTree } from '../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
+import type { useCreateMoveTree } from '../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
 import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from './elements/lineMoveName/lineMoveName';
@@ -13,12 +13,11 @@ import { lineMoves } from './elements/lineMoves/lineMoves';
 import { newTreeName } from './elements/newTreeName/newTreeName';
 import './NewTreeForm.css';
 
-type NewTreeFormProps = {
+type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   treeName: string;
   side: Side;
   folderId: string | null;
   line: string[];
-  onCreated: (created: { id: string; name: string }) => void;
   onCancel: () => void;
 };
 
@@ -27,13 +26,14 @@ export function NewTreeForm({
   side: treeSide,
   folderId,
   line,
-  onCreated,
+  createMoveTree,
+  pending,
+  error,
   onCancel,
 }: NewTreeFormProps) {
   const moveName = lineMoveName(line);
   const [name, setName] = useState(newTreeName(treeName, moveName));
   const [side, setSide] = useState(treeSide);
-  const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,7 +57,7 @@ export function NewTreeForm({
       <SidePicker side={side} onChange={setSide} />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>
-        <Button disabled={false} variant="secondary" onClick={onCancel}>
+        <Button disabled={pending} variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button disabled={pending || name.trim() === ''}>Create tree</Button>

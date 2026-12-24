@@ -4,11 +4,12 @@ exports[`NewTreeDialog > matches snapshot 1`] = `
 <div>
   <dialog
     aria-labelledby="_r_0_"
-    class="new-tree-dialog"
+    class="modal"
+    closedby="closerequest"
     open=""
   >
     <div
-      class="new-tree-dialog-content"
+      class="modal-content"
     >
       <h2
         aria-live="polite"
