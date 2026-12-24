@@ -36,8 +36,9 @@
 
 /* A larger target than the box, lined up with the move trees' ticks. */
 .choose-folder-tick {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   align-self: stretch;
   padding-inline: 0.75rem;
   cursor: pointer;
@@ -50,4 +51,99 @@
   justify-content: flex-end;
   padding-block: var(--gap-md);
   background: var(--surface-page);
+}
+
+/* Prototype options for a part-chosen folder. */
+.choose-count {
+  display: none;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.choose-tick:indeterminate {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  background: var(--surface-raised);
+}
+
+/* A: an empty box, with the count beside it. */
+[data-partial='count'] .choose-count {
+  display: inline;
+}
+
+[data-partial='count'] .choose-tick:indeterminate {
+  border: 1px solid var(--ink-muted);
+}
+
+/* B: a small square inside the box. */
+[data-partial='square'] .choose-tick:indeterminate::after {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1px;
+  background: var(--accent);
+  content: '';
+}
+
+/* C: the same tick, pale instead of solid. */
+[data-partial='pale'] .choose-tick:indeterminate {
+  border-width: 1px;
+  background: var(--accent-surface);
+}
+
+[data-partial='pale'] .choose-tick:indeterminate::after {
+  width: 0.35rem;
+  height: 0.65rem;
+  margin-top: -0.15rem;
+  border: solid var(--accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+/* D: round ticks, filled by the share chosen. */
+[data-partial='pie'] .choose-tick {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-raised);
+}
+
+[data-partial='pie'] .choose-tick:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+[data-partial='pie'] .choose-tick:checked::after {
+  width: 0.35rem;
+  height: 0.6rem;
+  margin-top: -0.12rem;
+  border: solid var(--surface-raised);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+[data-partial='pie'] .choose-tick:indeterminate {
+  border-color: var(--accent);
+}
+
+[data-partial='pie'] .choose-tick:indeterminate::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent) calc(var(--share) * 1turn),
+    transparent 0
+  );
+  content: '';
+}
+
+.choose-header button {
+  flex: none;
 }
