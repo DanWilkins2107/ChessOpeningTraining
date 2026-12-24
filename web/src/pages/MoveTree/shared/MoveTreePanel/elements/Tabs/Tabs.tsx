@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { Activity, useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import './Tabs.css';
 
@@ -54,7 +54,10 @@ export function Tabs({ label, tabs }: TabsProps) {
           hidden={index !== selected}
           className="tabs-panel"
         >
-          {tab.content}
+          {/* Keeps a hidden tab's state but stops its effects, so it fetches nothing */}
+          <Activity mode={index === selected ? 'visible' : 'hidden'}>
+            {tab.content}
+          </Activity>
         </div>
       ))}
     </div>

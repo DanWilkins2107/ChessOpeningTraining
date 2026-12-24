@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import type { BookMove } from '../../../../shared/BookMove/BookMove';
+import type { BookMove } from '../../shared/BookMove/BookMove';
 import { BookRow } from './BookRow';
 
 const bookE4: BookMove = {

@@ -1,4 +1,4 @@
-import type { BookMove } from '../../../../../../shared/BookMove/BookMove';
+import type { BookMove } from '../../../../shared/BookMove/BookMove';
 import { gamesOf } from '../../../../shared/gamesOf/gamesOf';
 import { percentOf } from '../../shared/percentOf/percentOf';
 import './ResultBar.css';
