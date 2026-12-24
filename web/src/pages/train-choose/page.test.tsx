@@ -15,7 +15,7 @@ const renderPage = () => {
   return router;
 };
 
-const button = (name: string) => screen.getByRole('button', { name });
+const pageButton = (name: string) => screen.getByRole('button', { name });
 const everyBox = () => screen.getAllByRole('checkbox', { hidden: true });
 
 it('opens with nothing chosen, so training cannot start', () => {
@@ -25,7 +25,7 @@ it('opens with nothing chosen, so training cannot start', () => {
 
   // Then nothing is ticked and Start training is off
   for (const box of everyBox()) expect(box).not.toBeChecked();
-  expect(button('Start training')).toBeDisabled();
+  expect(pageButton('Start training')).toBeDisabled();
 });
 
 it('selects everything, then clears it', () => {
@@ -33,17 +33,17 @@ it('selects everything, then clears it', () => {
   renderPage();
 
   // When everything is selected
-  fireEvent.click(button('Select all'));
+  fireEvent.click(pageButton('Select all'));
 
   // Then every box is ticked, those in closed folders included
   for (const box of everyBox()) expect(box).toBeChecked();
 
   // When it is cleared
-  fireEvent.click(button('Clear all'));
+  fireEvent.click(pageButton('Clear all'));
 
   // Then nothing is ticked
   for (const box of everyBox()) expect(box).not.toBeChecked();
-  expect(button('Select all')).toBeInTheDocument();
+  expect(pageButton('Select all')).toBeInTheDocument();
 });
 
 it('starts training once a move tree is chosen', () => {
@@ -54,7 +54,7 @@ it('starts training once a move tree is chosen', () => {
   expect(london).toBeChecked();
 
   // When training is started
-  fireEvent.click(button('Start training'));
+  fireEvent.click(pageButton('Start training'));
 
   // Then the training session opens
   expect(router.state.location.pathname).toBe('/train/session');

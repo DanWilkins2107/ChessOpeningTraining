@@ -4,7 +4,7 @@ import { Button } from '../../shared/Button/Button';
 import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import type { RepertoireMoveTree } from '../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { TreeList } from '../../shared/TreeList/TreeList';
-import { TRAIN_SESSION_ROUTE_PATH } from '../train-session/router.constants';
+import { TRAIN_SESSION_ROUTE_PATH } from './page.constants';
 import { FolderOption } from './elements/FolderOption/FolderOption';
 import {
   STUB_FOLDERS,

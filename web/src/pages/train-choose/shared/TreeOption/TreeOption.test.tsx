@@ -3,13 +3,17 @@ import { expect, it, vi } from 'vitest';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { TreeOption } from './TreeOption';
 
-const najdorf = buildRepertoireMoveTree({ id: 't1', name: 'Najdorf' });
+const najdorfTree = buildRepertoireMoveTree({ id: 't1', name: 'Najdorf' });
 
 it('toggles its move tree from anywhere on the row', () => {
   // Given a move tree that isn't chosen
   const onToggle = vi.fn();
   render(
-    <TreeOption moveTree={najdorf} chosen={new Set()} onToggle={onToggle} />,
+    <TreeOption
+      moveTree={najdorfTree}
+      chosen={new Set()}
+      onToggle={onToggle}
+    />,
   );
   expect(screen.getByRole('checkbox', { name: /Najdorf/ })).not.toBeChecked();
 
@@ -17,7 +21,7 @@ it('toggles its move tree from anywhere on the row', () => {
   fireEvent.click(screen.getByText('Najdorf'));
 
   // Then it asks to toggle that tree
-  expect(onToggle).toHaveBeenCalledExactlyOnceWith([najdorf]);
+  expect(onToggle).toHaveBeenCalledExactlyOnceWith([najdorfTree]);
 });
 
 it('is ticked while chosen', () => {
@@ -25,7 +29,7 @@ it('is ticked while chosen', () => {
   // When its row renders
   render(
     <TreeOption
-      moveTree={najdorf}
+      moveTree={najdorfTree}
       chosen={new Set(['t1'])}
       onToggle={() => {}}
     />,

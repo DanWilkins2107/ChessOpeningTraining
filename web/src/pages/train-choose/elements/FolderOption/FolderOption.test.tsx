@@ -17,7 +17,10 @@ const najdorf = buildRepertoireMoveTree({
   folder_id: 'f2',
 });
 
-const renderFolder = (chosen: string[], moveTrees = [dragon, najdorf]) => {
+const renderFolderOption = (
+  chosen: string[],
+  moveTrees = [dragon, najdorf],
+) => {
   const onToggle = vi.fn();
   render(
     <FolderOption
@@ -35,7 +38,7 @@ const tick = () => screen.getByRole('checkbox', { name: 'All of Sicilian' });
 
 it('starts closed, and opens to its folders and move trees', () => {
   // Given a closed folder
-  renderFolder([]);
+  renderFolderOption([]);
   expect(screen.getAllByRole('checkbox')).toEqual([tick()]);
 
   // When it is opened
@@ -51,7 +54,7 @@ it('starts closed, and opens to its folders and move trees', () => {
 
 it('toggles every move tree inside it, at any depth', () => {
   // Given a folder with a tree of its own and one in an inner folder
-  const onToggle = renderFolder([]);
+  const onToggle = renderFolderOption([]);
 
   // When it is ticked
   fireEvent.click(tick());
@@ -63,7 +66,7 @@ it('toggles every move tree inside it, at any depth', () => {
 it('says how many are chosen when only some are', () => {
   // Given one of its two trees chosen
   // When it renders
-  renderFolder(['t2']);
+  renderFolderOption(['t2']);
 
   // Then it is part ticked, with the count beside it
   expect(tick()).toBePartiallyChecked();
@@ -77,7 +80,7 @@ it.each([
 ])('shows no count when %s are chosen', (_, chosen, checked) => {
   // Given none or all of its trees chosen
   // When it renders
-  renderFolder(chosen);
+  renderFolderOption(chosen);
 
   // Then the box alone says so
   expect(tick()).toHaveProperty('checked', checked);
@@ -88,7 +91,7 @@ it.each([
 it('cannot be ticked while it holds no move trees', () => {
   // Given a folder with no trees at any depth
   // When it renders
-  renderFolder([], []);
+  renderFolderOption([], []);
 
   // Then its box is off and unticked
   expect(tick()).toBeDisabled();

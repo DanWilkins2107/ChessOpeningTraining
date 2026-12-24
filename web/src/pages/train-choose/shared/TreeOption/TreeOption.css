@@ -10,7 +10,3 @@
 .tree-option:hover {
   background: var(--surface-page);
 }
-
-.tree-option .tick {
-  margin-left: auto;
-}
