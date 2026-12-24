@@ -2,16 +2,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import { Side } from '../../../../shared/Side/Side';
 import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryClient/createQueryClient.constants';
-import { buildRepertoireFolder } from '../RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildRepertoireFolder } from './shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from './shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { buildUser } from '../../../../tests-shared/buildUser';
-import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
+import { REPERTOIRE_QUERY_KEY } from './elements/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
-import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireFolder } from './shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from './shared/RepertoireMoveTree/RepertoireMoveTree';
 
 afterEach(() => {
   vi.restoreAllMocks();

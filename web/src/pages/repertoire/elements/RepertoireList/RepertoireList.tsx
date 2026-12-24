@@ -1,15 +1,15 @@
-import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
-import { CreateMoveTreeForm } from '../CreateMoveTreeForm/CreateMoveTreeForm';
-import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
-import { FolderItem } from '../FolderItem/FolderItem';
-import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
-import { NewFolderIcon } from '../NewFolderIcon/NewFolderIcon';
-import { PlusIcon } from '../PlusIcon/PlusIcon';
-import { RepertoireAction } from '../RepertoireAction/RepertoireAction';
-import { RepertoireCard } from '../RepertoireCard/RepertoireCard';
-import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
-import { useNamingRow } from '../useNamingRow/useNamingRow';
-import { useRepertoire } from '../useRepertoire/useRepertoire';
+import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
+import { CreateMoveTreeForm } from './elements/CreateMoveTreeForm/CreateMoveTreeForm';
+import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
+import { FolderItem } from './elements/FolderItem/FolderItem';
+import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
+import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
+import { PlusIcon } from './elements/PlusIcon/PlusIcon';
+import { RepertoireAction } from './elements/RepertoireAction/RepertoireAction';
+import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
+import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
+import { useNamingRow } from './elements/useNamingRow/useNamingRow';
+import { useRepertoire } from './elements/useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
 export function RepertoireList() {
