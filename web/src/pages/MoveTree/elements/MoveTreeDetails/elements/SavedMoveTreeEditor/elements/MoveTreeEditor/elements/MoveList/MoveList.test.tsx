@@ -79,3 +79,22 @@ it('scrolls the current move into view when it changes', () => {
   expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' });
   expect(scroll.mock.contexts.at(-1)).toHaveTextContent('c5');
 });
+
+it('scrolls the current move into view when the tree is reordered', () => {
+  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
+  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+  const { rerender } = render(
+    <MoveList tree={TREE} current={['e4', 'c5']} onJump={() => {}} />,
+  );
+  scroll.mockClear();
+
+  const reordered = [
+    move('e4', move('c5', move('Nf3')), move('e5', move('Nf3'))),
+  ];
+  rerender(
+    <MoveList tree={reordered} current={['e4', 'c5']} onJump={() => {}} />,
+  );
+
+  expect(scroll).toHaveBeenCalledOnce();
+  expect(scroll.mock.contexts[0]).toHaveTextContent('c5');
+});

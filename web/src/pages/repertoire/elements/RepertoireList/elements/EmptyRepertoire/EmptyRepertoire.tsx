@@ -1,14 +1,18 @@
 import { Button } from '../../../../../../shared/Button/Button';
 import { FolderTile } from '../../shared/FolderTile/FolderTile';
-import { PawnTile } from '../../../../shared/PawnTile/PawnTile';
+import { PawnTile } from '../../shared/PawnTile/PawnTile';
 import './EmptyRepertoire.css';
 
 export function EmptyRepertoire({
+  onCreateMoveTree,
   onCreateFolder,
-  focusCreate = false,
+  focusCreateMoveTree = false,
+  focusCreateFolder = false,
 }: {
+  onCreateMoveTree: () => void;
   onCreateFolder: () => void;
-  focusCreate?: boolean;
+  focusCreateMoveTree?: boolean;
+  focusCreateFolder?: boolean;
 }) {
   return (
     <div className="empty-repertoire">
@@ -17,9 +21,23 @@ export function EmptyRepertoire({
         <PawnTile side="white" large />
       </div>
       <h2 className="empty-repertoire-title">Nothing here yet</h2>
-      <Button disabled={false} onClick={onCreateFolder} autoFocus={focusCreate}>
-        Create folder
-      </Button>
+      <div className="empty-repertoire-actions">
+        <Button
+          disabled={false}
+          onClick={onCreateMoveTree}
+          autoFocus={focusCreateMoveTree}
+        >
+          Create move tree
+        </Button>
+        <Button
+          disabled={false}
+          variant="secondary"
+          onClick={onCreateFolder}
+          autoFocus={focusCreateFolder}
+        >
+          Create folder
+        </Button>
+      </div>
     </div>
   );
 }

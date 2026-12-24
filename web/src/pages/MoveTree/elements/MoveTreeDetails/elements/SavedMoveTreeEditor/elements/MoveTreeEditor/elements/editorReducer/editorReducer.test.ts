@@ -109,6 +109,18 @@ it('stays put stepping forward at the end of the tree', () => {
   expect(run(onNf3, { type: 'forward' })).toBe(onNf3);
 });
 
+it('steps forward onto the first move from an empty line', () => {
+  expect(run(state(ITALIAN, []), { type: 'forward' })).toEqual(
+    state(ITALIAN, ['e4']),
+  );
+});
+
+it('stays put stepping forward from a line the tree does not have', () => {
+  const offTree = state(ITALIAN, ['d4']);
+
+  expect(run(offTree, { type: 'forward' })).toBe(offTree);
+});
+
 it('goes to the end of the walked line, then on down the main line', () => {
   // Given the walked line 1. e4, back at the start
   const atStart = state(ITALIAN, ['e4'], 0);
@@ -135,3 +147,40 @@ it('jumps back along the walked line, keeping the line to come back along', () =
     state(ITALIAN, ['e4', 'e5', 'Nf3'], 1),
   );
 });
+
+it('makes the line up to the current move the main line, staying on it', () => {
+  // Given 1. e4 c5 walked as a sideline of 1. d4, back on e4
+  const tree = [move('d4'), move('e4', move('e5'), move('c5'))];
+  const onE4 = state(tree, ['e4', 'c5'], 1);
+
+  // When it is made the main line
+  const next = run(onE4, { type: 'makeMainLine' });
+
+  // Then only e4 moves first, and forward still leads on to c5
+  expect(next).toEqual(
+    state([move('e4', move('e5'), move('c5')), move('d4')], ['e4', 'c5'], 1),
+  );
+});
+
+it('promotes the current move, staying on it', () => {
+  // Given the board on 1... c6, the last of three replies
+  const tree = [move('e4', move('e5'), move('c5'), move('c6'))];
+  const onC6 = state(tree, ['e4', 'c6']);
+
+  // When it is promoted
+  const next = run(onC6, { type: 'promote' });
+
+  // Then it swaps with c5
+  expect(next).toEqual(
+    state([move('e4', move('e5'), move('c6'), move('c5'))], ['e4', 'c6']),
+  );
+});
+
+it.each(['makeMainLine', 'promote'] as const)(
+  'changes nothing when %s has nothing to move',
+  (type) => {
+    const onE5 = state(ITALIAN, ['e4', 'e5']);
+
+    expect(run(onE5, { type })).toBe(onE5);
+  },
+);
