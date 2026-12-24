@@ -1,10 +1,10 @@
-import { CreateFolderForm } from '../CreateFolderForm/CreateFolderForm';
-import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
-import { NewFolderIcon } from '../NewFolderIcon/NewFolderIcon';
-import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
-import { RepertoireTree } from '../RepertoireTree/RepertoireTree';
-import { useNamingRow } from '../useNamingRow/useNamingRow';
-import { useRepertoire } from '../useRepertoire/useRepertoire';
+import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
+import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
+import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
+import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
+import { RepertoireTree } from './elements/RepertoireTree/RepertoireTree';
+import { useNamingRow } from './elements/useNamingRow/useNamingRow';
+import { useRepertoire } from './shared/useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
 export function RepertoireList() {
