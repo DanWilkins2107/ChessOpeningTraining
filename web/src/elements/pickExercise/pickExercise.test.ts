@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { pickExercise } from './pickExercise';
 import { always } from '../../tests-shared/always';
-import { buildExercise } from '../Exercise/Exercise.builder.test';
-import { deriveExercises } from '../deriveExercises/deriveExercises';
-import type { Exercise } from '../Exercise/Exercise';
+import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
+import { deriveExercises } from '../useExercises/elements/deriveExercises/deriveExercises';
+import type { Exercise } from '../../shared/Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import type { Side } from '../../shared/Side/Side';

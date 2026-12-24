@@ -1,5 +1,5 @@
-import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
-import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
+import { MoveTreeLayout } from '../../shared/MoveTreeLayout/MoveTreeLayout';
+import { MoveTreePanel } from '../../shared/MoveTreePanel/MoveTreePanel';
 
 export function MoveTreeLoading() {
   return (

@@ -2,13 +2,13 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { localDay } from '../../shared/localDay/localDay';
 import { Side } from '../../shared/Side/Side';
-import { buildConfidence } from '../Confidence/Confidence.builder.test';
+import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
-import { useConfidences } from '../useConfidences/useConfidences';
+import { useConfidences } from '../../shared/useConfidences/useConfidences';
 import { useTrainMove } from './useTrainMove';
 
 afterEach(() => {

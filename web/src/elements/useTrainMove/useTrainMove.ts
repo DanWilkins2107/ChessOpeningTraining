@@ -3,14 +3,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { localDay } from '../../shared/localDay/localDay';
 import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { addTrainingResult } from '../addTrainingResult/addTrainingResult';
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
-import type { Confidence } from '../Confidence/Confidence';
-import { holdingMoveTreeId } from '../holdingMoveTreeId/holdingMoveTreeId';
-import { sendTrainingEvent } from '../sendTrainingEvent/sendTrainingEvent';
-import type { TrainedMove } from '../TrainedMove/TrainedMove';
-import { trainingEvent } from '../trainingEvent/trainingEvent';
-import { CONFIDENCES_QUERY_KEY } from '../useConfidences/useConfidences.constants';
+import { addTrainingResult } from './elements/addTrainingResult/addTrainingResult';
+import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
+import type { Confidence } from '../../shared/Confidence/Confidence';
+import { holdingMoveTreeId } from './elements/holdingMoveTreeId/holdingMoveTreeId';
+import { sendTrainingEvent } from './elements/sendTrainingEvent/sendTrainingEvent';
+import type { TrainedMove } from './shared/TrainedMove/TrainedMove';
+import { trainingEvent } from './shared/trainingEvent/trainingEvent';
+import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
 
 // Scores each move as it is played. The local confidences change at once and the event is sent in the background,
 // so nothing waits on the network. A failed send only loses that move's result, and is not retried.

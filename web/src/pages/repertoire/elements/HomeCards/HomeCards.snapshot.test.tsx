@@ -2,12 +2,12 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
-import { dailyTestQuery } from '../dailyTestQuery/dailyTestQuery';
+import { dailyTestQuery } from './shared/dailyTestQuery/dailyTestQuery';
 import { localDay } from '../../../../shared/localDay/localDay';
-import { trainingProgressQuery } from '../trainingProgressQuery/trainingProgressQuery';
+import { trainingProgressQuery } from './shared/trainingProgressQuery/trainingProgressQuery';
 import { HomeCards } from './HomeCards';
 
 describe('HomeCards', () => {
