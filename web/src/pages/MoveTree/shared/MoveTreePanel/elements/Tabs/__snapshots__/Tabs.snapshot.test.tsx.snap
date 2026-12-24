@@ -50,7 +50,7 @@ exports[`Tabs > matches snapshot 1`] = `
       role="tabpanel"
       tabindex="0"
     >
-      Engine is off.
+      
     </div>
   </div>
 </div>
