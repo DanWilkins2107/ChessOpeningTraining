@@ -11,7 +11,7 @@ type BookRowProps = {
   onPlay: (san: string) => void;
 };
 
-const compact = new Intl.NumberFormat('en-GB', {
+const compactNumber = new Intl.NumberFormat('en-GB', {
   notation: 'compact',
   maximumFractionDigits: 1,
 });
@@ -39,7 +39,7 @@ export function BookRow({ move, totalGames, onPlay }: BookRowProps) {
           {move.san}
         </button>
       </td>
-      <td>{compact.format(games)}</td>
+      <td>{compactNumber.format(games)}</td>
       <td className="book-row-share">{percentOf(games, totalGames)}%</td>
       <td>
         <ResultBar move={move} />
