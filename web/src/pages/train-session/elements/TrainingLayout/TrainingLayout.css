@@ -72,6 +72,7 @@
 
   .training-layout-moves {
     flex: none;
-    min-height: 0;
+    /* Fits one line of moves, so the first move does not resize the panel. */
+    min-height: 3.25rem;
   }
 }
