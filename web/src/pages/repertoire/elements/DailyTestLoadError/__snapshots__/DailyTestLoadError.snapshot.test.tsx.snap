@@ -4,7 +4,7 @@ exports[`DailyTestLoadError > matches snapshot 1`] = `
 <div>
   <section
     aria-labelledby="_r_0_"
-    class="home-card home-card-ink home-card-static"
+    class="home-card home-card-ink"
   >
     <div
       class="home-card-watermark"

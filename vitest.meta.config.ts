@@ -1,7 +1,7 @@
+import './meta/testLog/testLog.js';
 import { defineConfig } from 'vitest/config';
 
-// Separate from vitest.config.ts, which reads the test stack's status as it
-// loads, so npm run test:meta works with Docker stopped.
+// Its own file so npm run test:meta can run the gates alone. vitest.config.ts includes it as a project.
 export default defineConfig({
   test: {
     name: 'meta',

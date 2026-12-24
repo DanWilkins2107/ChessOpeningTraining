@@ -9,8 +9,6 @@ const TONE_CLASS = {
 export type HomeCardFrameProps = {
   tone: keyof typeof TONE_CLASS;
   heading: string;
-  // A card with no action stays still on hover.
-  isStatic?: boolean;
   // Drawn large and faded in the corner. It should fill the box it's given.
   watermark?: ReactNode;
   children?: ReactNode;
@@ -20,16 +18,12 @@ export type HomeCardFrameProps = {
 export function HomeCardFrame({
   tone,
   heading,
-  isStatic = false,
   watermark,
   children,
 }: HomeCardFrameProps) {
   const headingId = useId();
-  const className = isStatic
-    ? `${TONE_CLASS[tone]} home-card-static`
-    : TONE_CLASS[tone];
   return (
-    <section className={className} aria-labelledby={headingId}>
+    <section className={TONE_CLASS[tone]} aria-labelledby={headingId}>
       {watermark && <div className="home-card-watermark">{watermark}</div>}
       <h2 id={headingId} className="home-card-heading">
         {heading}
