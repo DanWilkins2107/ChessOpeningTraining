@@ -1,11 +1,11 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
-import { ProtectedLayout } from '../ProtectedLayout/ProtectedLayout';
-import { PROTECTED_ROUTE_HANDLE } from '../routes/routes.constants';
+import { ProtectedLayout } from './elements/ProtectedLayout/ProtectedLayout';
+import { PROTECTED_ROUTE_HANDLE } from './shared/routes/routes.constants';
 import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
 import { REPERTOIRE_ROUTE_PATH } from '../../pages/repertoire/router.constants';
 import { MOVE_TREE_ROUTE_PATH } from '../../pages/MoveTree/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../pages/account/router.constants';
-import { RootLayout } from '../RootLayout/RootLayout';
+import { RootLayout } from './elements/RootLayout/RootLayout';
 import { Account } from '../../pages/account/page';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../../pages/(auth)/forgot-password/router.constants';
 import { SET_NEW_PASSWORD_ROUTE_PATH } from '../../pages/(auth)/set-new-password/router.constants';

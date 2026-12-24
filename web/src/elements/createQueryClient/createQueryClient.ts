@@ -1,6 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
 import { supabase } from '../../supabase';
-import { authUserQuery } from '../authUserQuery/authUserQuery';
+import { authUserQuery } from '../../shared/authUserQuery/authUserQuery';
 import { QUERY_CLIENT_DEFAULT_OPTIONS } from './createQueryClient.constants';
 
 export function createQueryClient() {
