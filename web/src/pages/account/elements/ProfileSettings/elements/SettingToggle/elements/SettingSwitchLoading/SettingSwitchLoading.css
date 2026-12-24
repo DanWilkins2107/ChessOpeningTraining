@@ -1,0 +1,5 @@
+.setting-placeholder {
+  width: var(--size-xl);
+  height: var(--size-sm);
+  border-radius: var(--radius-pill);
+}

@@ -42,6 +42,9 @@ describe('isPlaced', () => {
     expect(
       isPlaced('elements/useWidget/useWidget.constants.ts', EXCEPTIONS),
     ).toBe(true);
+    expect(isPlaced('elements/Widget/Widget.builder.test.ts', EXCEPTIONS)).toBe(
+      true,
+    );
     expect(
       isPlaced(
         'elements/Widget/__snapshots__/Widget.snapshot.test.tsx.snap',
@@ -60,6 +63,9 @@ describe('isPlaced', () => {
     expect(isPlaced('elements/Widget.tsx', EXCEPTIONS)).toBe(false);
     expect(isPlaced('shared/Widget.tsx', EXCEPTIONS)).toBe(false);
     expect(isPlaced('elements/Widget/Knob.tsx', EXCEPTIONS)).toBe(false);
+    expect(isPlaced('elements/Widget/Knob.builder.test.ts', EXCEPTIONS)).toBe(
+      false,
+    );
     expect(isPlaced('elements/not.a.name/not.a.name.ts', EXCEPTIONS)).toBe(
       false,
     );
@@ -71,11 +77,26 @@ describe('isPlaced', () => {
     ).toBe(false);
   });
 
-  it('does not nest owners inside a module folder', () => {
+  it('nests elements and shared inside a module folder to any depth', () => {
     expect(isPlaced('elements/Widget/elements/Knob/Knob.tsx', EXCEPTIONS)).toBe(
-      false,
+      true,
     );
     expect(isPlaced('elements/Widget/shared/Knob/Knob.tsx', EXCEPTIONS)).toBe(
+      true,
+    );
+    expect(
+      isPlaced(
+        'pages/Alpha/elements/Widget/shared/Knob/elements/useDial/useDial.test.ts',
+        EXCEPTIONS,
+      ),
+    ).toBe(true);
+  });
+
+  it('rejects anything else inside a module folder', () => {
+    expect(isPlaced('elements/Widget/elements/Knob.tsx', EXCEPTIONS)).toBe(
+      false,
+    );
+    expect(isPlaced('elements/Widget/elements/Knob/Dial.tsx', EXCEPTIONS)).toBe(
       false,
     );
     expect(isPlaced('elements/Widget/tests-shared/knob.ts', EXCEPTIONS)).toBe(

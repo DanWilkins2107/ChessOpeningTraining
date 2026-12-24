@@ -2,12 +2,12 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
-import { buildRepertoireFolder } from '../RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildRepertoireFolder } from './shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from './shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { buildUser } from '../../../../tests-shared/buildUser';
-import { REPERTOIRE_QUERY_KEY } from '../useRepertoire/useRepertoire.constants';
+import { REPERTOIRE_QUERY_KEY } from './elements/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
 
 describe('RepertoireList', () => {

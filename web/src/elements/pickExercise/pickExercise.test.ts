@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { pickExercise } from './pickExercise';
 import { always } from '../../tests-shared/always';
-import { buildExercise } from '../Exercise/Exercise.builder.test';
+import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 import { deriveExercises } from '../deriveExercises/deriveExercises';
-import type { Exercise } from '../Exercise/Exercise';
+import type { Exercise } from '../../shared/Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import type { Side } from '../../shared/Side/Side';
@@ -11,7 +11,7 @@ import type { Side } from '../../shared/Side/Side';
 type Trees = Record<Side, MoveNode[]>;
 
 const startingSession = (trees: Trees, history: Exercise[] = []) => ({
-  exercises: deriveExercises(trees),
+  exercises: deriveExercises(trees).filter(({ type }) => type === 'line'),
   pool: [],
   history,
 });
@@ -36,6 +36,17 @@ it('has nothing to pick from empty trees', () => {
 
   // Then there is none
   expect(picked).toBeUndefined();
+});
+
+it('rolls for itself when not given a roll', () => {
+  // Given a single new line
+  const trees = { white: [move('d4')], black: [] };
+
+  // When an exercise is picked without a roll
+  const picked = pickExercise(trees, startingSession(trees));
+
+  // Then that line is picked
+  expect(picked?.exercise).toEqual(buildExercise({ path: ['d4'] }));
 });
 
 it('draws the first exercise for a roll inside its weight', () => {
