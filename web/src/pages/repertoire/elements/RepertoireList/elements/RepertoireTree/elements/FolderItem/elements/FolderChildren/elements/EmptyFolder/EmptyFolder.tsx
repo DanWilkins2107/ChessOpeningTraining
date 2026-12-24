@@ -7,7 +7,7 @@ export function EmptyFolder({ folderId }: { folderId: string }) {
       data-tree-row="empty_folder"
       data-tree-id={folderId}
     >
-      No move trees yet
+      Empty folder
     </li>
   );
 }

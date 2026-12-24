@@ -21,9 +21,19 @@ begin
       ? ((@.san.type() == "string" && @.children.type() == "array") is unknown
         || !(@.san.type() == "string" && @.children.type() == "array"))')
     or jsonb_path_exists(new.moves, 'strict $.** ? (@.type() == "object").keyvalue()
-      ? (@.key != "san" && @.key != "children")')
+      ? (@.key != "san" && @.key != "children" && @.key != "comment")')
   then
     raise exception 'Every move must be a string san and a children array'
+      using errcode = 'check_violation';
+  end if;
+
+  -- Only moves are objects, so every comment found here belongs to a move.
+  if exists (
+    select
+    from jsonb_path_query(new.moves, 'strict $.** ? (@.type() == "object" && exists(@.comment)).comment') as comment
+    where jsonb_typeof(comment) <> 'string' or char_length(comment #>> '{}') not between 1 and 1000
+  ) then
+    raise exception 'A move comment must be a string of 1 to 1000 characters'
       using errcode = 'check_violation';
   end if;
 

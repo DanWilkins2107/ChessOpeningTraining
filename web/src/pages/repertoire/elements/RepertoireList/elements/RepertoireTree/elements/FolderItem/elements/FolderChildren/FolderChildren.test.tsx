@@ -1,33 +1,31 @@
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderChildren } from './FolderChildren';
 
-it("lists the folder's move trees", () => {
-  // Given a folder holding one move tree
-  const jobava = buildRepertoireMoveTree({
-    id: 'e5f6',
-    name: 'Jobava',
-    folder_id: 'a4f1',
-  });
-
+it('lists its children', () => {
+  // Given a folder holding one row
   // When its children render
-  render(<FolderChildren id="kids" folderId="a4f1" moveTrees={[jobava]} />, {
-    wrapper: MemoryRouter,
-  });
+  render(
+    <FolderChildren id="kids" folderId="a4f1">
+      <li>Jobava</li>
+    </FolderChildren>,
+  );
 
-  // Then the list carries the id and links to the tree
-  const list = screen.getByRole('list');
-  expect(list).toHaveAttribute('id', 'kids');
-  expect(list).toContainElement(screen.getByRole('link', { name: /Jobava/ }));
+  // Then the list carries the id and holds only that row
+  expect(screen.getByRole('list')).toHaveAttribute('id', 'kids');
+  expect(screen.getByRole('listitem')).toHaveTextContent('Jobava');
 });
 
-it('says so when there are no move trees', () => {
-  // Given an empty folder
+it('says so when there is nothing to list', () => {
+  // Given an empty folder, with no row being named and no subfolders
   // When its children render
-  render(<FolderChildren id="kids" folderId="a4f1" moveTrees={[]} />);
+  render(
+    <FolderChildren id="kids" folderId="a4f1">
+      {undefined}
+      {[]}
+    </FolderChildren>,
+  );
 
-  // Then it says there are none yet
-  expect(screen.getByRole('listitem')).toHaveTextContent('No move trees yet');
+  // Then it says the folder is empty
+  expect(screen.getByRole('listitem')).toHaveTextContent('Empty folder');
 });

@@ -9,7 +9,7 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { localDay } from './elements/HomeCards/shared/localDay/localDay';
+import { localDay } from '../../shared/localDay/localDay';
 import {
   adminClient,
   createTestUser,
@@ -17,6 +17,7 @@ import {
 } from '../../tests-shared/testUser';
 import { failRequestsTo } from './tests-shared/failRequestsTo';
 import { insertRow } from './tests-shared/insertRow';
+import { newestMoveTree } from './tests-shared/newestMoveTree';
 
 const pageUser = registerTestUser();
 
@@ -106,6 +107,79 @@ async function submitFolderNamed(name: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Create' }));
 }
 
+async function submitMoveTreeNamed(name: string) {
+  fireEvent.change(await screen.findByLabelText('Move tree name'), {
+    target: { value: name },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+}
+
+it('creates a first move tree from the empty state and lists it', async () => {
+  // Given a signed-in user with nothing yet
+  const starting = await createTestUser();
+  await starting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they create a move tree from the empty state
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Create move tree' }),
+  );
+  await submitMoveTreeNamed('Najdorf');
+
+  // Then the naming row closes, the move tree is listed and saved outside any
+  // folder, and focus is on New move tree
+  await waitFor(() =>
+    expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument(),
+  );
+  expect(await listedRows()).toEqual(['Najdorf']);
+  expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus();
+  expect(await newestMoveTree()).toEqual({
+    folder_id: null,
+    name: 'Najdorf',
+    side: 'white',
+  });
+});
+
+it('creates a move tree with New move tree, after the existing ones', async () => {
+  // Given a signed-in user who already has a folder and a move tree
+  const creating = await createTestUser();
+  const client = await creating.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'move_trees', { name: 'Scotch', side: 'white' });
+  await creating.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they open New move tree and name one
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // Then it is listed last, and focus is back on New move tree
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(await listedRows()).toEqual(['Slav', 'Scotch', 'Dutch']);
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus(),
+  );
+});
+
+it('lists a move tree still being saved when New folder is opened', async () => {
+  // Given a user with a folder who has just submitted a move tree
+  const switching = await createTestUser();
+  const client = await switching.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await switching.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // When they open New folder before it has saved
+  fireEvent.click(screen.getByRole('button', { name: 'New folder' }));
+
+  // Then the move tree is still listed, and the folder row stays open and
+  // focused
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
 it('creates a first folder from the empty state and lists it', async () => {
   // Given a signed-in user with nothing yet
   await pageUser.signIn();
@@ -149,6 +223,53 @@ it('creates a folder with New folder, after the existing ones', async () => {
   await waitFor(() =>
     expect(screen.getByRole('button', { name: 'New folder' })).toHaveFocus(),
   );
+});
+
+it('lists a move tree that saves after its row was swapped for the folder one', async () => {
+  // Given a user who has just submitted a new move tree
+  const swapping = await createTestUser();
+  const client = await swapping.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await swapping.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'New move tree in Slav' }),
+  );
+  await submitMoveTreeNamed('Dutch');
+
+  // When they press the folder's New folder before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Slav' }));
+
+  // Then the move tree is still listed, and the folder row stays open
+  expect(
+    await screen.findByRole('link', { name: /Dutch/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
+it('leaves focus on a name being typed in one folder when a save in another finishes', async () => {
+  // Given a user who has just submitted a new move tree in one folder
+  const moving = await createTestUser();
+  const client = await moving.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Benoni' });
+  await moving.signIn();
+  await renderSettledAt('/repertoire');
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Slav',
+  });
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Exchange');
+
+  // When they start naming a folder in the other before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Benoni' }));
+
+  // Then the first folder's row closes without taking focus
+  await waitFor(() =>
+    expect(newTree).toHaveAttribute('aria-expanded', 'false'),
+  );
+  expect(screen.getByRole('link', { name: /Exchange/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
 });
 
 it('closes the naming row on Escape, back to the empty state', async () => {
@@ -273,6 +394,44 @@ it('expands a folder in place to show its move trees', async () => {
   expect(
     within(londonTrees).getByRole('link', { name: /Filed/ }),
   ).toBeInTheDocument();
+});
+
+it('creates a subfolder inside a folder, then a move tree inside that', async () => {
+  // Given a user with a London folder
+  const nesting = await createTestUser();
+  const client = await nesting.signedInClient();
+  const londonId = await insertRow(client, 'folders', { name: 'London' });
+  await nesting.signIn();
+  await renderSettledAt('/repertoire');
+  const newSubfolder = await screen.findByRole('button', {
+    name: 'New folder in London',
+  });
+
+  // When they create a subfolder in it
+  fireEvent.click(newSubfolder);
+  await submitFolderNamed('Sidelines');
+
+  // Then it is listed and filed inside London, with focus back on the button
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Sidelines',
+  });
+  await waitFor(() => expect(newSubfolder).toHaveFocus());
+  const { data: subfolder } = await supabase
+    .from('folders')
+    .select('id, parent_id')
+    .eq('name', 'Sidelines')
+    .single();
+  expect(subfolder?.parent_id).toBe(londonId);
+
+  // When they create a move tree in the subfolder
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Jobava');
+
+  // Then it is listed and filed there
+  expect(
+    await screen.findByRole('link', { name: /Jobava/ }),
+  ).toBeInTheDocument();
+  expect((await newestMoveTree())?.folder_id).toBe(subfolder?.id);
 });
 
 it('lists move trees when there are no folders', async () => {
@@ -551,7 +710,7 @@ it('drags a move tree out of its folder when the top level has none', async () =
   await dragRow('Filed', 'Move out of folder');
 
   // Then London is empty, and the move tree is saved at the top level
-  expect(await screen.findByText('No move trees yet')).toBeInTheDocument();
+  expect(await screen.findByText('Empty folder')).toBeInTheDocument();
   expect(screen.queryByText('Move out of folder')).not.toBeInTheDocument();
   await waitFor(async () => {
     const { data } = await supabase.from('move_trees').select('folder_id');

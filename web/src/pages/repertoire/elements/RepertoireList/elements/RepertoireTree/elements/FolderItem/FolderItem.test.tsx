@@ -1,12 +1,19 @@
+import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
+const sidelines = buildRepertoireFolder({
+  id: 'b2c3',
+  name: 'Sidelines',
+  parent_id: 'a4f1',
+});
 const jobava = buildRepertoireMoveTree({
   id: 'e5f6',
   name: 'Jobava',
@@ -15,10 +22,18 @@ const jobava = buildRepertoireMoveTree({
 
 function renderFolder(moveTrees: RepertoireMoveTree[]) {
   render(
-    <ul>
-      <FolderItem folder={londonFolder} moveTrees={moveTrees} />
-    </ul>,
-    { wrapper: MemoryRouter },
+    <QueryClientProvider client={createQueryClient()}>
+      <MemoryRouter>
+        <ul>
+          <FolderItem
+            folder={londonFolder}
+            folders={[londonFolder, sidelines]}
+            moveTrees={moveTrees}
+            refetch={() => Promise.resolve()}
+          />
+        </ul>
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
   return screen.getByRole('button', { name: 'London' });
 }
@@ -58,13 +73,100 @@ it('expands in place to list its move trees, and collapses again', () => {
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 
-it('says so when an expanded folder has no move trees', () => {
-  // Given an empty folder
-  const row = renderFolder([]);
+it('lists its subfolders before its move trees, each opening in place', () => {
+  // Given an open folder with a subfolder that holds a move tree
+  const gambit = buildRepertoireMoveTree({
+    id: 'd7e8',
+    name: 'Gambit',
+    folder_id: 'b2c3',
+  });
+  fireEvent.click(renderFolder([jobava, gambit]));
+  const subfolder = screen.getByRole('button', { name: 'Sidelines' });
+  expect(
+    subfolder.compareDocumentPosition(
+      screen.getByRole('link', { name: /Jobava/ }),
+    ),
+  ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(
+    screen.queryByRole('link', { name: /Gambit/ }),
+  ).not.toBeInTheDocument();
 
-  // When it is expanded
-  fireEvent.click(row);
+  // When the subfolder is clicked
+  fireEvent.click(subfolder);
 
-  // Then it says there are no move trees yet
-  expect(screen.getByText('No move trees yet')).toBeInTheDocument();
+  // Then its own move tree shows
+  expect(screen.getByRole('link', { name: /Gambit/ })).toBeInTheDocument();
 });
+
+it('says so when a folder is empty', () => {
+  // Given a folder holding only an empty subfolder
+
+  // When it renders
+  renderFolder([]);
+
+  // Then only the subfolder says it is empty
+  expect(screen.getAllByText('Empty folder')).toHaveLength(1);
+});
+
+it.each([
+  { button: 'New move tree in London', field: 'Move tree name' },
+  { button: 'New folder in London', field: 'Folder name' },
+])('names a new item inside the folder from $button', ({ button, field }) => {
+  // Given a collapsed folder
+  const row = renderFolder([]);
+  const opener = screen.getByRole('button', { name: button });
+
+  // When the button is pressed
+  fireEvent.click(opener);
+
+  // Then the folder opens on the naming row, ready to type
+  expect(row).toHaveAttribute('aria-expanded', 'true');
+  expect(opener).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getByRole('textbox', { name: field })).toHaveFocus();
+
+  // When Escape is pressed
+  fireEvent.keyDown(screen.getByLabelText(field), { key: 'Escape' });
+
+  // Then the row closes, with focus back on the button and the folder open
+  expect(screen.queryByLabelText(field)).not.toBeInTheDocument();
+  expect(opener).toHaveFocus();
+  expect(row).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('closes the naming row when its button is pressed again', () => {
+  // Given a folder with a subfolder being named
+  renderFolder([]);
+  const opener = screen.getByRole('button', { name: 'New folder in London' });
+  fireEvent.click(opener);
+
+  // When the button is pressed again
+  fireEvent.click(opener);
+
+  // Then the naming row is gone
+  expect(screen.queryByLabelText('Folder name')).not.toBeInTheDocument();
+  expect(opener).toHaveAttribute('aria-expanded', 'false');
+});
+
+it.each([{ button: 'New folder in London' }, { button: 'London' }])(
+  'shows a half-typed name again when $button reopens its folder',
+  ({ button }) => {
+    // Given a half-typed subfolder name in a folder since closed
+    const row = renderFolder([]);
+    const opener = screen.getByRole('button', { name: 'New folder in London' });
+    fireEvent.click(opener);
+    fireEvent.change(screen.getByLabelText('Folder name'), {
+      target: { value: 'Side' },
+    });
+    fireEvent.click(row);
+    row.focus();
+    expect(opener).toHaveAttribute('aria-expanded', 'false');
+
+    // When the folder is opened again
+    fireEvent.click(screen.getByRole('button', { name: button }));
+
+    // Then the name is still there, ready to type
+    expect(row).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
+    expect(screen.getByLabelText('Folder name')).toHaveFocus();
+  },
+);

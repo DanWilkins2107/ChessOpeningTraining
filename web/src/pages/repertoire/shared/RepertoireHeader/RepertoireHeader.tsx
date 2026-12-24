@@ -5,7 +5,7 @@ export function RepertoireHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="repertoire-header">
       <h2 className="repertoire-header-title">Repertoire</h2>
-      {children}
+      <div className="repertoire-header-actions">{children}</div>
     </header>
   );
 }

@@ -5,13 +5,17 @@ import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/Reper
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
 
+const londonRow = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
+
 describe('FolderItem', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <ul>
         <FolderItem
-          folder={buildRepertoireFolder({ id: 'a4f1', name: 'London' })}
+          folder={londonRow}
+          folders={[londonRow]}
           moveTrees={[]}
+          refetch={() => Promise.resolve()}
         />
       </ul>,
     );
@@ -22,7 +26,15 @@ describe('FolderItem', () => {
     const { container } = render(
       <ul>
         <FolderItem
-          folder={buildRepertoireFolder({ id: 'a4f1', name: 'London' })}
+          folder={londonRow}
+          folders={[
+            londonRow,
+            buildRepertoireFolder({
+              id: 'b2c3',
+              name: 'Sidelines',
+              parent_id: 'a4f1',
+            }),
+          ]}
           moveTrees={[
             buildRepertoireMoveTree({
               id: 'e5f6',
@@ -30,6 +42,7 @@ describe('FolderItem', () => {
               folder_id: 'a4f1',
             }),
           ]}
+          refetch={() => Promise.resolve()}
         />
       </ul>,
       { wrapper: MemoryRouter },

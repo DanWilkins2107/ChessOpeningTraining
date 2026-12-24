@@ -42,6 +42,9 @@ describe('isPlaced', () => {
     expect(
       isPlaced('elements/useWidget/useWidget.constants.ts', EXCEPTIONS),
     ).toBe(true);
+    expect(isPlaced('elements/Widget/Widget.builder.test.ts', EXCEPTIONS)).toBe(
+      true,
+    );
     expect(
       isPlaced(
         'elements/Widget/__snapshots__/Widget.snapshot.test.tsx.snap',
@@ -60,6 +63,9 @@ describe('isPlaced', () => {
     expect(isPlaced('elements/Widget.tsx', EXCEPTIONS)).toBe(false);
     expect(isPlaced('shared/Widget.tsx', EXCEPTIONS)).toBe(false);
     expect(isPlaced('elements/Widget/Knob.tsx', EXCEPTIONS)).toBe(false);
+    expect(isPlaced('elements/Widget/Knob.builder.test.ts', EXCEPTIONS)).toBe(
+      false,
+    );
     expect(isPlaced('elements/not.a.name/not.a.name.ts', EXCEPTIONS)).toBe(
       false,
     );

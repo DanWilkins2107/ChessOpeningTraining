@@ -7,6 +7,7 @@ import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import { TreeDragProvider } from './TreeDragProvider';
 
 // Every row is laid out at 10px across, 100px down, 300px wide and 40px tall,
@@ -20,6 +21,28 @@ const jobavaTree = buildRepertoireMoveTree({
   name: 'Jobava',
   folder_id: 'f1',
 });
+
+// London (f1) holds Sidelines (f3); Caro-Kann (f2) is empty.
+const nestingLondon = buildRepertoireFolder({ id: 'f1' });
+const caroKann = buildRepertoireFolder({ id: 'f2', name: 'Caro-Kann' });
+const allFolders = [
+  nestingLondon,
+  caroKann,
+  buildRepertoireFolder({ id: 'f3', name: 'Sidelines', parent_id: 'f1' }),
+];
+const filedTrees = [
+  jobavaTree,
+  buildRepertoireMoveTree({ id: 't4', name: 'Gambit', folder_id: 'f3' }),
+];
+const folderItem = (folder: RepertoireFolder) => (
+  <FolderItem
+    key={folder.id}
+    folder={folder}
+    folders={allFolders}
+    moveTrees={filedTrees}
+    refetch={() => Promise.resolve()}
+  />
+);
 
 let pointedAt: Element | null = null;
 
@@ -47,14 +70,8 @@ function renderTree(onDrop = vi.fn()) {
   const view = render(
     <TreeDragProvider onDrop={onDrop}>
       <ul>
-        <FolderItem
-          folder={buildRepertoireFolder({ id: 'f1' })}
-          moveTrees={[jobavaTree]}
-        />
-        <FolderItem
-          folder={buildRepertoireFolder({ id: 'f2', name: 'Caro-Kann' })}
-          moveTrees={[]}
-        />
+        {folderItem(nestingLondon)}
+        {folderItem(caroKann)}
         <MoveTreeItem moveTree={buildRepertoireMoveTree({ id: 't2' })} />
         <MoveTreeItem
           moveTree={buildRepertoireMoveTree({ id: 't3', name: 'Sicilian' })}
@@ -200,7 +217,7 @@ it('drops a move tree into an empty folder from its placeholder', () => {
   pick('Scotch');
 
   // When it is let go over Caro-Kann's placeholder
-  hover('No move trees yet', UPPER);
+  hover('Empty folder', UPPER);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then it is dropped into Caro-Kann
@@ -228,6 +245,37 @@ it('reorders folders among folders', () => {
     { id: 'f2', kind: 'folder' },
     { mode: 'before', targetId: 'f1', parentId: null },
   );
+});
+
+it('drops a folder beside a subfolder, into the folder that holds it', () => {
+  // Given Caro-Kann is lifted
+  const { onDrop } = renderTree();
+  pick('Caro-Kann');
+
+  // When it is let go over the lower half of Sidelines, in London
+  hover('Sidelines', LOWER);
+  fireEvent.pointerUp(handleOf('Caro-Kann'), { pointerId: 1 });
+
+  // Then it is dropped after Sidelines, in London
+  expect(onDrop).toHaveBeenCalledWith(
+    { id: 'f2', kind: 'folder' },
+    { mode: 'after', targetId: 'f3', parentId: 'f1' },
+  );
+});
+
+it('never drops a folder inside itself', () => {
+  // Given London is lifted over Caro-Kann
+  const { onDrop } = renderTree();
+  pick('London');
+  hover('Caro-Kann', LOWER);
+
+  // When it moves over its own subfolder, and is let go
+  hover('Sidelines', LOWER);
+  expect(rowOf('Sidelines')).not.toHaveClass('tree-drop-after');
+  fireEvent.pointerUp(handleOf('London'), { pointerId: 1 });
+
+  // Then nothing is dropped
+  expect(onDrop).not.toHaveBeenCalled();
 });
 
 it('keeps the last drop while the pointer is between rows', () => {
@@ -280,13 +328,6 @@ it('puts the row back when the pointer is cancelled', () => {
 it('still drops a row that moved in the list mid-drag', () => {
   // Given Scotch is lifted, below London
   const onDrop = vi.fn();
-  const london = (
-    <FolderItem
-      key="f1"
-      folder={buildRepertoireFolder({ id: 'f1' })}
-      moveTrees={[]}
-    />
-  );
   const scotch = (
     <MoveTreeItem key="t2" moveTree={buildRepertoireMoveTree({ id: 't2' })} />
   );
@@ -295,16 +336,16 @@ it('still drops a row that moved in the list mid-drag', () => {
       <ul>{rows}</ul>
     </TreeDragProvider>
   );
-  const { rerender } = render(tree([london, scotch]), {
+  const { rerender } = render(tree([folderItem(nestingLondon), scotch]), {
     wrapper: MemoryRouter,
   });
   pick('Scotch');
 
   // When a failed save swaps the rows, and Scotch is let go over London with
   // the pointer away from its handle
-  rerender(tree([scotch, london]));
+  rerender(tree([scotch, folderItem(nestingLondon)]));
   pointedAt = rowOf('London');
-  const list = screen.getByRole('list');
+  const list = screen.getAllByRole('list')[0];
   fireEvent.pointerMove(list, { pointerId: 1, clientY: UPPER });
   fireEvent.pointerUp(list, { pointerId: 1 });
 

@@ -59,9 +59,11 @@ export function TreeDragProvider({
     const held = heldBy(event);
     if (held === null) return;
     held.ghost.style.transform = `translate(${held.left}px, ${event.clientY - held.grabY}px)`;
-    const over = rowAt(event.clientX, event.clientY);
+    const over = rowAt(event.clientX, event.clientY, held.drag);
     if (over === null) return;
-    held.drop = dropAt(held.drag, over.row, over.upperHalf);
+    held.drop = over.inDragged
+      ? null
+      : dropAt(held.drag, over.row, over.upperHalf);
     setDrop(held.drop);
   }
 
@@ -138,7 +140,7 @@ function pickUp(event: PointerEvent<HTMLElement>) {
   return { ghost, left: rect.left, grabY: event.clientY - rect.top };
 }
 
-function rowAt(x: number, y: number) {
+function rowAt(x: number, y: number, drag: TreeDrag) {
   const element = document
     .elementFromPoint(x, y)
     ?.closest<HTMLElement>('[data-tree-row]');
@@ -147,6 +149,8 @@ function rowAt(x: number, y: number) {
   return {
     row: readRow(element),
     upperHalf: y < rect.top + rect.height / 2,
+    // A folder can't land among its own contents.
+    inDragged: element.closest(`[data-tree-folder="${drag.id}"]`) !== null,
   };
 }
 

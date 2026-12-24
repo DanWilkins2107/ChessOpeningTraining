@@ -1,15 +1,41 @@
 .folder-item-row {
   display: flex;
   align-items: center;
+  gap: 0.25rem;
   padding-right: 0.75rem;
+  border-radius: var(--radius-sm);
 }
 
 /* Mid-drag, only where the drop lands is marked. */
-body:not([data-tree-dragging]) .folder-item-row:hover {
+body:not([data-tree-dragging]) .folder-item-row:hover,
+body:not([data-tree-dragging]) .folder-item-row:has(:focus-visible) {
   background: var(--surface-page);
 }
 
-.folder-item-row > :first-child {
-  flex: 1;
-  min-width: 0;
+.folder-item-actions {
+  flex: none;
+  opacity: 0;
+}
+
+.folder-item-row:hover .folder-item-actions,
+.folder-item-row:has(:focus-visible) .folder-item-actions,
+.folder-item-actions:has([aria-expanded='true']) {
+  opacity: 1;
+}
+
+/* Touch has no hover, so the actions show on open folders only, leaving closed
+   rows free for their names. */
+@media (hover: none) {
+  body:not([data-tree-dragging]) .folder-item-row:hover {
+    background: none;
+  }
+
+  .folder-item-actions {
+    display: none;
+  }
+
+  .folder-item-row-open .folder-item-actions {
+    display: block;
+    opacity: 1;
+  }
 }

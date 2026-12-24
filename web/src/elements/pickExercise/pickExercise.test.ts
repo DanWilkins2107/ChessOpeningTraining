@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { pickExercise } from './pickExercise';
 import { always } from '../../tests-shared/always';
 import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
-import { deriveExercises } from '../deriveExercises/deriveExercises';
+import { deriveExercises } from '../useExercises/elements/deriveExercises/deriveExercises';
 import type { Exercise } from '../../shared/Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
@@ -36,6 +36,17 @@ it('has nothing to pick from empty trees', () => {
 
   // Then there is none
   expect(picked).toBeUndefined();
+});
+
+it('rolls for itself when not given a roll', () => {
+  // Given a single new line
+  const trees = { white: [move('d4')], black: [] };
+
+  // When an exercise is picked without a roll
+  const picked = pickExercise(trees, startingSession(trees));
+
+  // Then that line is picked
+  expect(picked?.exercise).toEqual(buildExercise({ path: ['d4'] }));
 });
 
 it('draws the first exercise for a roll inside its weight', () => {

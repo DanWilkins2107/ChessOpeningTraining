@@ -12,7 +12,9 @@ exports[`RepertoireTree > matches snapshot 1`] = `
         <li>
           Naming row
         </li>
-        <li>
+        <li
+          data-tree-folder="a4f1"
+        >
           <div
             class="folder-item-row tree-row"
             data-tree-id="a4f1"
@@ -52,6 +54,51 @@ exports[`RepertoireTree > matches snapshot 1`] = `
                 London
               </span>
             </button>
+            <div
+              class="folder-item-actions"
+            >
+              <div
+                class="folder-actions"
+              >
+                <button
+                  aria-expanded="false"
+                  aria-label="New move tree in London"
+                  class="repertoire-action repertoire-action-quiet"
+                  title="New move tree in London"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="plus-icon"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 5v14M5 12h14"
+                    />
+                  </svg>
+                </button>
+                <button
+                  aria-expanded="false"
+                  aria-label="New folder in London"
+                  class="repertoire-action repertoire-action-quiet"
+                  title="New folder in London"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="new-subfolder-icon"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M3.5 7A2.5 2.5 0 0 1 6 4.5h3.5l2 2.2H18A2.5 2.5 0 0 1 20.5 9.2v8.3A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5Z"
+                    />
+                    <path
+                      d="M12 10.5v6M9 13.5h6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
             <span
               aria-hidden="true"
               class="drag-handle"
@@ -109,7 +156,7 @@ exports[`RepertoireTree > matches snapshot 1`] = `
                 data-tree-id="a4f1"
                 data-tree-row="empty_folder"
               >
-                No move trees yet
+                Empty folder
               </li>
             </ul>
           </div>
