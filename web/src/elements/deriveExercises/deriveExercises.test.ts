@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { deriveExercises } from './deriveExercises';
 import { move, rated } from '../../tests-shared/moveNode';
-import { buildExercise } from '../Exercise/Exercise.builder.test';
+import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 
 it('has no exercises for empty trees', () => {
   // Given empty white and black trees

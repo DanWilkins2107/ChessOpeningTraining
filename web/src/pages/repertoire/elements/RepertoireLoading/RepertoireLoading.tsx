@@ -1,5 +1,5 @@
-import { RepertoireCard } from '../RepertoireCard/RepertoireCard';
-import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
+import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
+import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import './RepertoireLoading.css';
 
 const PLACEHOLDER_ROWS = 3;

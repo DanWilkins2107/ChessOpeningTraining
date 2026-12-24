@@ -1,0 +1,92 @@
+import './BoardSquares.css';
+import { FILES } from '../../shared/files/files.constants';
+import type { PlacedPiece } from '../../shared/placedPiece/placedPiece';
+import { useRovingFocus } from './elements/useRovingFocus/useRovingFocus';
+
+type BoardSquaresProps = {
+  files: string[];
+  ranks: number[];
+  pieces: PlacedPiece[];
+  selected?: string;
+  targets?: string[];
+  showHints: boolean;
+  onSquareClick?: (square: string) => void;
+};
+
+function hintClass(
+  square: string,
+  occupied: boolean,
+  selected?: string,
+  targets?: string[],
+) {
+  if (square === selected) return 'board-square-selected';
+  if (!targets?.includes(square)) return undefined;
+  return occupied ? 'board-square-capture' : 'board-square-target';
+}
+
+export function BoardSquares({
+  files,
+  ranks,
+  pieces,
+  selected,
+  targets,
+  showHints,
+  onSquareClick,
+}: BoardSquaresProps) {
+  const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
+  const { grid, focusProps } = useRovingFocus(`${files[0]}${ranks[0]}`);
+  const hints = showHints ? { selected, targets } : {};
+
+  return (
+    <div ref={grid} role="grid" aria-label="Chess board" className="board-grid">
+      {ranks.map((rank, row) => (
+        <div role="row" key={rank} className="board-row">
+          {files.map((file, column) => {
+            const square = `${file}${rank}`;
+            const piece = placement.get(square);
+            const focus = onSquareClick && focusProps(square, row, column);
+            return (
+              <div
+                role="gridcell"
+                key={file}
+                aria-label={
+                  piece === undefined ? square : `${square}, ${piece.name}`
+                }
+                className={[
+                  'board-square',
+                  (FILES.indexOf(file) + rank) % 2 === 1
+                    ? 'board-square-dark'
+                    : 'board-square-light',
+                  hintClass(
+                    square,
+                    piece !== undefined,
+                    hints.selected,
+                    hints.targets,
+                  ),
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                aria-selected={onSquareClick && square === selected}
+                onClick={onSquareClick && (() => onSquareClick(square))}
+                tabIndex={focus?.tabIndex}
+                onFocus={focus?.onFocus}
+                onKeyDown={focus?.onKeyDown}
+              >
+                {column === 0 && (
+                  <span aria-hidden className="board-rank">
+                    {rank}
+                  </span>
+                )}
+                {row === 7 && (
+                  <span aria-hidden className="board-file">
+                    {file}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
