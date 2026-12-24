@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
-import { buildConfidence } from '../Confidence/Confidence.builder.test';
+import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
 import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';

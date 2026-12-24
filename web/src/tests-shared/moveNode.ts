@@ -1,4 +1,4 @@
-import type { ChosenMoveTree } from '../elements/ChosenMoveTree/ChosenMoveTree';
+import type { ChosenMoveTree } from '../shared/ChosenMoveTree/ChosenMoveTree';
 import type { MoveNode } from '../shared/MoveNode/MoveNode';
 import { Side } from '../shared/Side/Side';
 

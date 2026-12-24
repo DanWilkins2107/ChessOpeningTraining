@@ -1,6 +1,6 @@
 import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../email/router.constants';
 import { CHANGE_PASSWORD_ROUTE_PATH } from '../../password/router.constants';
-import { AccountLinkRow } from '../AccountLinkRow/AccountLinkRow';
+import { AccountLinkRow } from './elements/AccountLinkRow/AccountLinkRow';
 
 type AccountDetailsProps = { email: string | undefined };
 

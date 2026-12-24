@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { ChosenMoveTree } from '../ChosenMoveTree/ChosenMoveTree';
+import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
 import { combineMoveTrees } from './combineMoveTrees';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 

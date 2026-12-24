@@ -1,7 +1,7 @@
 import type { BookMove } from '../BookMove/BookMove';
 import { BookRow } from '../BookRow/BookRow';
 import { BookTableHead } from '../BookTableHead/BookTableHead';
-import { PanelEmptyState } from '../PanelEmptyState/PanelEmptyState';
+import { PanelEmptyState } from '../../shared/MoveTreePanel/elements/PanelEmptyState/PanelEmptyState';
 import { gamesOf } from '../gamesOf/gamesOf';
 import './BookPanel.css';
 

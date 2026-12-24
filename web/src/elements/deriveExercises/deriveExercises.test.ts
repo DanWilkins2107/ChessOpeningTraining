@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { deriveExercises } from './deriveExercises';
 import { move, rated } from '../../tests-shared/moveNode';
-import { buildExercise } from '../Exercise/Exercise.builder.test';
+import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 
 it('has no exercises for empty trees', () => {
   // Given empty white and black trees
@@ -50,6 +50,23 @@ it('lists lines, splits and other-colour lines with their statuses', () => {
       status: 'unseen',
     },
   ]);
+});
+
+it('lists own splits with their statuses', () => {
+  // Given a white tree playing 1.e4 at 5 and 1.d4 at 3
+  const trees = {
+    white: [rated(5, 'e4'), rated(3, 'd4')],
+    black: [],
+  };
+
+  // When the exercises are derived
+  const exercises = deriveExercises(trees);
+
+  // Then the root own split is active
+  expect(exercises).toContainEqual({
+    ...buildExercise({ type: 'ownSplit', path: [] }),
+    status: 'active',
+  });
 });
 
 it('derives an other-colour status from the other side tree', () => {
