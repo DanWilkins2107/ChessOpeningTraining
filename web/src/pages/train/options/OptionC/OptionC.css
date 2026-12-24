@@ -1,3 +1,176 @@
 .option-c {
   display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.option-c-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.option-c-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-md);
+}
+
+/* Sits at the card's foot, level with the daily test's button. */
+.option-c-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm) 20px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.option-c-actions .home-card-action {
+  margin-top: 0;
+}
+
+.option-c-choose,
+.option-c-choose:hover {
+  padding: 9px 0;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.week {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+}
+
+.week-heading {
+  margin-bottom: var(--gap-md);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+}
+
+.week-grid {
+  --bar-height: 104px;
+
+  display: grid;
+  grid-template-columns: 8rem repeat(7, minmax(0, 1fr));
+}
+
+.week-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.week-row-moves {
+  --tone: var(--accent);
+
+  grid-row: 1;
+}
+
+.week-row-scores {
+  --tone: var(--ink);
+
+  grid-row: 2;
+}
+
+.week-days {
+  grid-row: 3;
+}
+
+/* One tint behind today's whole column, tying its two bars together. */
+.week-today {
+  grid-area: 1 / -2 / 4 / -1;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.week-row-label {
+  align-self: end;
+  font-size: var(--text-base);
+  line-height: 1.2;
+}
+
+.week-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: calc(var(--bar-height) + 44px);
+  padding: 12px 12px 0;
+}
+
+.week-value {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.week-bar {
+  width: 100%;
+  height: max(3px, calc(var(--share) * var(--bar-height)));
+  margin-top: 4px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: color-mix(in srgb, var(--tone) 30%, var(--surface-raised));
+}
+
+.week-day {
+  padding: 10px 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.week-day:first-child {
+  grid-column-start: 2;
+}
+
+.week-cell:last-child .week-value,
+.week-day:last-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.week-cell:last-child .week-bar {
+  background: var(--tone);
+}
+
+@media (max-width: 760px) {
+  .option-c-cards {
+    order: -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .week {
+    padding: 20px;
+  }
+
+  .week-grid {
+    --bar-height: 72px;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .week-row-label {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    font-size: var(--text-sm);
+  }
+
+  .week-cell {
+    height: calc(var(--bar-height) + 32px);
+    padding: 8px 4px 0;
+  }
+
+  .week-value,
+  .week-day {
+    font-size: var(--text-sm);
+  }
+
+  .week-day:first-child {
+    grid-column-start: 1;
+  }
 }
