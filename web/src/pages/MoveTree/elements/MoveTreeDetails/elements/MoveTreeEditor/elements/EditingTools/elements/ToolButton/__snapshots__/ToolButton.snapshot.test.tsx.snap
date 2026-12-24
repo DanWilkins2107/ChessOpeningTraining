@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ToolButton > matches snapshot with danger false 1`] = `
+<div>
+  <button
+    class="tool-button"
+    disabled=""
+    type="button"
+  >
+    <svg
+      class="tool-button-icon"
+    />
+    Tool
+  </button>
+</div>
+`;
+
+exports[`ToolButton > matches snapshot with danger true 1`] = `
+<div>
+  <button
+    class="tool-button tool-button-danger"
+    disabled=""
+    type="button"
+  >
+    <svg
+      class="tool-button-icon"
+    />
+    Tool
+  </button>
+</div>
+`;

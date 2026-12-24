@@ -7,6 +7,8 @@ const daysFromToday = (days: number) =>
 const validEvent = {
   position: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -',
   san: 'c6',
+  moveTreeId: '0b0e7f0a-3c1d-4a52-9f6e-2d8c5b7a1e34',
+  path: ['e4', 'c6'],
   correct: true,
   side: 'black',
   day: daysFromToday(0),
@@ -30,7 +32,7 @@ it.each([
 it.each(['O-O', 'O-O-O+', 'Nbd7', 'exd8=Q#', 'R1xa3', 'Kxe2'])(
   'accepts the move %s',
   (san) => {
-    expect(accepts({ san })).toBe(true);
+    expect(accepts({ san, path: ['e4', san] })).toBe(true);
   },
 );
 
@@ -40,8 +42,12 @@ it.each([
   ['a bad side to move', { position: '8/8/8/8/8/8/8/8 x - -' }],
   ['empty castling', { position: '8/8/8/8/8/8/8/8 w  -' }],
   ['a bad en passant square', { position: '8/8/8/8/8/8/8/8 w - e4' }],
-  ['a move that is not SAN', { san: 'Pe4' }],
-  ['a promotion to a king', { san: 'e8=K' }],
+  ['a move that is not SAN', { san: 'Pe4', path: ['e4', 'Pe4'] }],
+  ['a path that does not end in the move', { path: ['e4', 'c5'] }],
+  ['an empty path', { path: [] }],
+  ['a path move that is not SAN', { path: ['Pe4', 'c6'] }],
+  ['a move tree id that is not a uuid', { moveTreeId: 'tree' }],
+  ['a promotion to a king', { san: 'e8=K', path: ['e8=K'] }],
   ['no right or wrong', { correct: undefined }],
   ['a side that is not white or black', { side: 'both' }],
   ['a day before yesterday', { day: daysFromToday(-2) }],

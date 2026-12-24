@@ -6,7 +6,7 @@ exports[`EmptyFolder > matches snapshot 1`] = `
     <li
       class="empty-folder"
     >
-      No move trees yet
+      Empty folder
     </li>
   </ul>
 </div>

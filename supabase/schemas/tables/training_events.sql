@@ -1,6 +1,6 @@
 -- One row per move trained. Written only by the train-moves edge function (service role); owners read.
 -- position and san match trainingEventSchema (supabase/functions/train-moves/trainingEvent.ts).
--- position is the FEN the move is played from, without the move counters (web/src/elements/attachConfidences/elements/keyMoveTree/elements/positionKey).
+-- position is the FEN the move is played from, without the move counters (web/src/shared/positionKey).
 create table public.training_events (
   id bigint generated always as identity primary key,
   owner_id uuid not null references auth.users on delete cascade,
@@ -19,6 +19,8 @@ create table public.training_events (
 create index training_events_owner_id_side_id_idx on public.training_events (owner_id, side, id);
 
 revoke all on table public.training_events from anon, authenticated;
+-- Accessed by functions:
+--   get_confidences (invoker)
 
 grant select on table public.training_events to authenticated;
 create policy "Owners read their training events" on public.training_events

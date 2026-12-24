@@ -17,8 +17,8 @@ exports[`HomeCardsLoading > matches snapshot 1`] = `
       class="home-card-loading"
       role="status"
     >
-      <div
-        class="home-card-loading-line"
+      <span
+        class="skeleton skeleton-on-colour home-card-loading-line"
       />
     </div>
   </section>
@@ -37,8 +37,8 @@ exports[`HomeCardsLoading > matches snapshot 1`] = `
       class="home-card-loading"
       role="status"
     >
-      <div
-        class="home-card-loading-line"
+      <span
+        class="skeleton skeleton-on-colour home-card-loading-line"
       />
     </div>
   </section>

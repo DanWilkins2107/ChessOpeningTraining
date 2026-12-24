@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DeleteIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="icon"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"
+    />
+  </svg>
+</div>
+`;
