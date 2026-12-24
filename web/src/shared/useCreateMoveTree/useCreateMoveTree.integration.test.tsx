@@ -1,18 +1,22 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../elements/createQueryClient/createQueryClient';
 import { createTestUser } from '../../tests-shared/testUser';
+import { supabase } from '../../supabase';
+import { move } from '../../tests-shared/moveNode';
 import { newestMoveTree } from '../../tests-shared/newestMoveTree';
 import { useCreateMoveTree } from './useCreateMoveTree';
 
-function renderCreateMoveTreeTestingHarness() {
+function renderCreateMoveTreeTestingHarness(
+  onCreated: Parameters<typeof useCreateMoveTree>[0] = () => {},
+) {
   const client = createQueryClient();
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
-  return renderHook(() => useCreateMoveTree(() => {}), { wrapper }).result;
+  return renderHook(() => useCreateMoveTree(onCreated), { wrapper }).result;
 }
 
 type Created = ReturnType<typeof renderCreateMoveTreeTestingHarness>;
@@ -75,6 +79,34 @@ it('creates a top-level move tree without a folder', async () => {
 
   // Then it is stored outside any folder
   expect((await newestMoveTree())?.folder_id).toBeNull();
+});
+
+it('stores the moves it is given, and reports the new move tree', async () => {
+  // Given a signed-in user
+  const moveTreeAuthor = await createTestUser();
+  await moveTreeAuthor.signIn();
+  const onCreated = vi.fn();
+  const hook = renderCreateMoveTreeTestingHarness(onCreated);
+  const moves = [move('e4', move('e5'))];
+
+  // When they create a move tree holding 1. e4 e5
+  await create(hook, {
+    folderId: null,
+    name: ' Open Game ',
+    side: 'white',
+    moves,
+  });
+
+  // Then it holds those moves, and its id and stored name are reported
+  const { data } = await supabase
+    .from('move_trees')
+    .select('id, name, moves')
+    .single();
+  expect(data).toMatchObject({ name: 'Open Game', moves });
+  expect(onCreated.mock.calls[0]![0]).toEqual({
+    id: data?.id,
+    name: 'Open Game',
+  });
 });
 
 it('trims the name it stores', async () => {
