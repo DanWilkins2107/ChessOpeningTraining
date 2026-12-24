@@ -15,14 +15,15 @@ Test the minimum needed, with the smallest command that covers your change. Seve
 
 - To run one whole group of tests, use its command, not the full test suite:
 
-  | Command                    | Runs                                     | Needs Docker and the test database |
-  | -------------------------- | ---------------------------------------- | ---------------------------------- |
-  | `npm run test:meta`        | Meta tests                               | No                                 |
-  | `npm run test:integration` | Web integration tests                    | Yes                                |
-  | `npm run test:supabase`    | All Supabase tests, unit and integration | Yes                                |
+  | Command                      | Runs                                     | Needs Docker and the test database |
+  | ---------------------------- | ---------------------------------------- | ---------------------------------- |
+  | `npm run test:unit`          | All unit tests, web and Supabase         | No                                 |
+  | `npm run test:meta`          | Meta tests                               | No                                 |
+  | `npm run test:integration`   | Web integration tests                    | Yes                                |
+  | `npm run test:supabase`      | All Supabase tests, unit and integration | Yes                                |
+  | `npm run test:supabase:unit` | Supabase unit tests                      | No                                 |
 
 - Start the test database with `npm run db:test:start` if it isn't already running. Other agents share it, so don't stop or restart it.
-- Supabase unit tests don't need Docker when you run them by file path.
 - Every run saves its full output in `reports/tests/` and prints the file's path as its last line. To see more of a run's output, search its log instead of rerunning.
 - Don't rerun without changing something first. The one exception is a timeout: rerun that test once on its own, and if it times out again, leave it to CI.
 - Never run the full suite or mutation testing. CI runs the full suite on every PR, and mutation testing runs nightly.
