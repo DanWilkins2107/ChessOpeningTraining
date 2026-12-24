@@ -1,5 +1,5 @@
 import { generatePath, useNavigate } from 'react-router-dom';
-import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../../../../pages/MoveTree/router.constants';
+import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../../router.constants';
 import { Button } from '../../../../../../../../../../shared/Button/Button';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
 
