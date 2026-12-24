@@ -23,14 +23,9 @@ export function RepertoireList() {
   );
   const empty = folders.length === 0 && moveTrees.length === 0;
 
-  async function moveTreeCreated() {
+  async function itemCreated() {
     await repertoire.refetch();
-    close('moveTree');
-  }
-
-  async function folderCreated() {
-    await repertoire.refetch();
-    close('folder');
+    close();
   }
 
   if (empty && !naming) {
@@ -77,17 +72,14 @@ export function RepertoireList() {
             <li>
               <CreateMoveTreeForm
                 folderId={null}
-                onCreated={moveTreeCreated}
-                onCancel={() => close('moveTree')}
+                onCreated={itemCreated}
+                onCancel={close}
               />
             </li>
           )}
           {naming === 'folder' && (
             <li>
-              <CreateFolderForm
-                onCreated={folderCreated}
-                onCancel={() => close('folder')}
-              />
+              <CreateFolderForm onCreated={itemCreated} onCancel={close} />
             </li>
           )}
           {folders.map((folder) => (

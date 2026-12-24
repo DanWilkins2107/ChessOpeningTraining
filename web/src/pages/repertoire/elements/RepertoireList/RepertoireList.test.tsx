@@ -1,10 +1,10 @@
-import { QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
 import { Side } from '../../../../shared/Side/Side';
-import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
+import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryClient/createQueryClient.constants';
 import { buildRepertoireFolder } from '../RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { buildUser } from '../../../../tests-shared/buildUser';
@@ -13,6 +13,10 @@ import { RepertoireList } from './RepertoireList';
 import type { RepertoireFolder } from '../RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../RepertoireMoveTree/RepertoireMoveTree';
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 const london = buildRepertoireFolder({ name: 'London' });
 const moveTree = buildRepertoireMoveTree({ name: 'Scotch' });
 
@@ -20,7 +24,10 @@ const renderWith = (repertoire: {
   folders: RepertoireFolder[];
   move_trees: RepertoireMoveTree[];
 }) => {
-  const client = createQueryClient();
+  // Not createQueryClient, which signs the user out once it finds no session.
+  const client = new QueryClient({
+    defaultOptions: QUERY_CLIENT_DEFAULT_OPTIONS,
+  });
   client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
   client.setQueryData([REPERTOIRE_QUERY_KEY, 'user'], repertoire);
   render(
@@ -207,4 +214,46 @@ it('swaps the move tree form for the folder form', () => {
   expect(screen.getByLabelText('Folder name')).toHaveFocus();
   expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument();
   expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
+});
+
+it('keeps a reopened move tree form open when an earlier save finishes', async () => {
+  // Given a move tree still saving when its form was closed, and the form
+  // opened again with a new name typed in
+  let finishSave = () => {};
+  const saved = new Promise<Response>((resolve) => {
+    finishSave = () => resolve(new Response(null, { status: 201 }));
+  });
+  // mock-reason: the save has to finish after the form is reopened, and unit
+  // tests have no server.
+  vi.spyOn(window, 'fetch').mockImplementation((input) =>
+    String(input).includes('/rest/v1/move_trees')
+      ? saved
+      : Promise.resolve(
+          Response.json({
+            folders: [],
+            move_trees: [{ ...moveTree, name: 'Dutch' }],
+          }),
+        ),
+  );
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+  fireEvent.change(screen.getByLabelText('Move tree name'), {
+    target: { value: 'Dutch' },
+  });
+  fireEvent.click(button('Create'));
+  fireEvent.keyDown(screen.getByLabelText('Move tree name'), {
+    key: 'Escape',
+  });
+  fireEvent.click(button('New move tree'));
+  fireEvent.change(screen.getByLabelText('Move tree name'), {
+    target: { value: 'Najdorf' },
+  });
+
+  // When the first save finishes and its move tree is listed
+  finishSave();
+  await screen.findByText('Dutch');
+  await act(() => new Promise((resolve) => setTimeout(resolve)));
+
+  // Then the reopened form is still there with its text
+  expect(screen.getByLabelText('Move tree name')).toHaveValue('Najdorf');
 });
