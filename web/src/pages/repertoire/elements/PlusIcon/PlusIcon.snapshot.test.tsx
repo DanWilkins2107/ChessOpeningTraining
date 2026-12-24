@@ -1,10 +1,10 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { NewMoveTreeIcon } from './NewMoveTreeIcon';
+import { PlusIcon } from './PlusIcon';
 
-describe('NewMoveTreeIcon', () => {
+describe('PlusIcon', () => {
   it('matches snapshot', () => {
-    const { container } = render(<NewMoveTreeIcon />);
+    const { container } = render(<PlusIcon />);
     expect(container).toMatchSnapshot();
   });
 });

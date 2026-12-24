@@ -1,19 +1,18 @@
-import { createRef } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { RepertoireHeaderButton } from './RepertoireHeaderButton';
+import { RepertoireAction } from './RepertoireAction';
 
-describe('RepertoireHeaderButton', () => {
+describe('RepertoireAction', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <RepertoireHeaderButton
-        label="New folder"
+      <RepertoireAction
+        label="New thing"
         expanded={false}
-        ref={createRef()}
+        focus={false}
         onClick={() => {}}
       >
-        Icon
-      </RepertoireHeaderButton>,
+        +
+      </RepertoireAction>,
     );
     expect(container).toMatchSnapshot();
   });

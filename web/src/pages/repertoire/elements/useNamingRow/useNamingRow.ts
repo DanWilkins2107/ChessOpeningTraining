@@ -1,41 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import type { NamedItem } from '../NamedItem/NamedItem';
 
-type Row = 'moveTree' | 'folder';
+type NamingRow = { naming?: NamedItem; closed?: NamedItem };
 
-type NamingRowState = {
-  naming: Row | null;
-  closed: Row | null;
-};
-
-// Which naming row is open, at most one at a time. `closed` is the row that was
-// just closed, whose opener takes focus back.
 export function useNamingRow() {
-  const [{ naming, closed }, setState] = useState<NamingRowState>({
-    naming: null,
-    closed: null,
-  });
-  const moveTreeOpener = useRef<HTMLButtonElement>(null);
-  const folderOpener = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (closed === 'moveTree') moveTreeOpener.current?.focus();
-    if (closed === 'folder') folderOpener.current?.focus();
-  }, [closed]);
+  const [{ naming, closed }, setRow] = useState<NamingRow>({});
 
   return {
     naming,
     closed,
-    moveTreeOpener,
-    folderOpener,
-    toggle: (row: Row) =>
-      setState((state) => ({
-        naming: state.naming === row ? null : row,
-        closed: null,
-      })),
-    // Does nothing if another row has opened since.
-    close: (row: Row) =>
-      setState((state) =>
-        state.naming === row ? { naming: null, closed: row } : state,
+    toggle: (item: NamedItem) =>
+      setRow((row) =>
+        row.naming === item ? { closed: item } : { naming: item },
       ),
+    // A save can finish after the user has moved on to the other row, so this
+    // only closes the row it was asked to.
+    close: (item: NamedItem) =>
+      setRow((row) => (row.naming === item ? { closed: item } : row)),
   };
 }

@@ -16,13 +16,13 @@ exports[`RepertoireList > matches snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-label="New move tree"
-        class="repertoire-header-button"
+        class="repertoire-action"
         title="New move tree"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="new-move-tree-icon"
+          class="plus-icon"
           viewBox="0 0 24 24"
         >
           <path
@@ -33,7 +33,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-label="New folder"
-        class="repertoire-header-button"
+        class="repertoire-action"
         title="New folder"
         type="button"
       >

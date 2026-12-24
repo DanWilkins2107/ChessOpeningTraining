@@ -4,18 +4,17 @@ import { EmptyRepertoire } from '../EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from '../NewFolderIcon/NewFolderIcon';
-import { NewMoveTreeIcon } from '../NewMoveTreeIcon/NewMoveTreeIcon';
+import { PlusIcon } from '../PlusIcon/PlusIcon';
+import { RepertoireAction } from '../RepertoireAction/RepertoireAction';
 import { RepertoireCard } from '../RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
-import { RepertoireHeaderButton } from '../RepertoireHeaderButton/RepertoireHeaderButton';
 import { useNamingRow } from '../useNamingRow/useNamingRow';
 import { useRepertoire } from '../useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
 export function RepertoireList() {
   const repertoire = useRepertoire();
-  const { naming, closed, moveTreeOpener, folderOpener, toggle, close } =
-    useNamingRow();
+  const { naming, closed, toggle, close } = useNamingRow();
   const folders = repertoire.folders.filter(
     (folder) => folder.parent_id === null,
   );
@@ -34,7 +33,7 @@ export function RepertoireList() {
     close('folder');
   }
 
-  if (empty && naming === null) {
+  if (empty && !naming) {
     return (
       <>
         <RepertoireHeader />
@@ -53,22 +52,22 @@ export function RepertoireList() {
       <RepertoireHeader>
         {!empty && (
           <>
-            <RepertoireHeaderButton
+            <RepertoireAction
               label="New move tree"
               expanded={naming === 'moveTree'}
-              ref={moveTreeOpener}
+              focus={closed === 'moveTree'}
               onClick={() => toggle('moveTree')}
             >
-              <NewMoveTreeIcon />
-            </RepertoireHeaderButton>
-            <RepertoireHeaderButton
+              <PlusIcon />
+            </RepertoireAction>
+            <RepertoireAction
               label="New folder"
               expanded={naming === 'folder'}
-              ref={folderOpener}
+              focus={closed === 'folder'}
               onClick={() => toggle('folder')}
             >
               <NewFolderIcon />
-            </RepertoireHeaderButton>
+            </RepertoireAction>
           </>
         )}
       </RepertoireHeader>

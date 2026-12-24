@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RepertoireAction > matches snapshot 1`] = `
+<div>
+  <button
+    aria-expanded="false"
+    aria-label="New thing"
+    class="repertoire-action"
+    title="New thing"
+    type="button"
+  >
+    +
+  </button>
+</div>
+`;
