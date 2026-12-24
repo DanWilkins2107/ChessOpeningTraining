@@ -10,6 +10,11 @@ li:has(> .tree-row-lifted) {
   opacity: 0.35;
 }
 
+/* An open folder's line is drawn on its whole item, below its contents. */
+li.tree-drop-after {
+  position: relative;
+}
+
 /* A line between rows where the drag would land. */
 .tree-drop-before::before,
 .tree-drop-after::after {

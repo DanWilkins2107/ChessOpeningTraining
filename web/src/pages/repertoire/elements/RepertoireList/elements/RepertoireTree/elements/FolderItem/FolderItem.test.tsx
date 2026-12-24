@@ -6,6 +6,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
+import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
@@ -170,3 +171,37 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
     expect(screen.getByLabelText('Folder name')).toHaveFocus();
   },
 );
+
+it('marks a drop after it below its contents while open', () => {
+  // Given a closed folder that a dragged folder would land after
+  render(
+    <TreeDragContext
+      value={{
+        drag: { id: 'c9d0', kind: 'folder' },
+        drop: { mode: 'after', targetId: 'a4f1', parentId: null },
+        handleProps: () => ({}),
+      }}
+    >
+      <ul>
+        <FolderItem
+          folder={londonFolder}
+          folders={[londonFolder, sidelines]}
+          moveTrees={[]}
+          refetch={() => Promise.resolve()}
+        />
+      </ul>
+    </TreeDragContext>,
+  );
+  const toggle = screen.getByRole('button', { name: 'London' });
+  const row = toggle.closest('[data-tree-row]');
+  const item = toggle.closest('li');
+  expect(row).toHaveClass('tree-drop-after');
+  expect(item).not.toHaveClass('tree-drop-after');
+
+  // When it is opened
+  fireEvent.click(toggle);
+
+  // Then the whole item is marked, not its row
+  expect(item).toHaveClass('tree-drop-after');
+  expect(row).not.toHaveClass('tree-drop-after');
+});

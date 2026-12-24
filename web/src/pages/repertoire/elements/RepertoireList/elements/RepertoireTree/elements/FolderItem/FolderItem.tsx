@@ -35,6 +35,12 @@ export function FolderItem({
   const nameInput = useNameFocus(expanded);
   const treeDrag = useTreeDrag();
   useSpringOpen(id, expanded, setExpanded);
+  // A folder dropped after an open one lands below its contents, not its row.
+  const dropBelowContents =
+    expanded &&
+    treeDrag.drop?.mode === 'after' &&
+    treeDrag.drop.targetId === id;
+  const rowDrag = dropBelowContents ? { ...treeDrag, drop: null } : treeDrag;
 
   function toggleNaming(item: NamedItem) {
     // If the folder is closed, its naming row is hidden: show it, don't close it.
@@ -49,9 +55,12 @@ export function FolderItem({
   }
 
   return (
-    <li data-tree-folder={id}>
+    <li
+      className={dropBelowContents ? 'tree-drop-after' : undefined}
+      data-tree-folder={id}
+    >
       <div
-        className={`folder-item-row ${treeRowClass(id, treeDrag)}`}
+        className={`folder-item-row ${treeRowClass(id, rowDrag)}`}
         data-open={expanded}
         data-tree-row="folder"
         data-tree-id={id}
