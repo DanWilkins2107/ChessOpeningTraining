@@ -58,8 +58,10 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                   editorReducer(state, { type: 'makeMainLine' }) !== state
                 }
                 canPromote={editorReducer(state, { type: 'promote' }) !== state}
+                canDelete={state.ply > 0}
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
+                onDelete={() => dispatch({ type: 'delete' })}
               />
               <MoveList
                 tree={state.tree}
