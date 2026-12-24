@@ -1,0 +1,8 @@
+.plus-icon {
+  width: var(--size-xs);
+  height: var(--size-xs);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--plus-icon-weight, 2.5);
+  stroke-linecap: round;
+}
