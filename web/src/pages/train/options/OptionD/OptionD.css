@@ -1,0 +1,72 @@
+.option-d {
+  --slant: 72px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.option-d .home-card {
+  min-height: 248px;
+  padding: 32px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Pulled over the train side, so its slanted edge cuts into the green. */
+.option-d .home-card-ink {
+  margin-left: calc(-1 * var(--slant));
+  padding-left: calc(var(--slant) + 24px);
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.option-d .home-card-accent .home-card-watermark {
+  top: 24px;
+  right: 56px;
+  width: 200px;
+  height: 200px;
+}
+
+.option-d .daily-test-card-progress::-webkit-progress-value {
+  background: var(--surface-raised);
+}
+
+.option-d .daily-test-card-progress::-moz-progress-bar {
+  background: var(--surface-raised);
+}
+
+@media (max-width: 760px) {
+  .option-d {
+    --slant: 28px;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .option-d .home-card {
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .option-d .home-card-accent {
+    padding-bottom: calc(var(--slant) + 24px);
+  }
+
+  .option-d .home-card-ink {
+    margin: calc(-1 * var(--slant)) 0 0;
+    padding: calc(var(--slant) + 16px) 20px 24px;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+  }
+
+  .option-d .home-card-accent .home-card-watermark {
+    top: 0;
+    right: -12px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .option-d .home-card-ink .home-card-watermark {
+    top: 24px;
+  }
+}

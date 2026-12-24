@@ -1,0 +1,42 @@
+.train-page {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.train-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pinned to the bottom, so both sides' actions line up. */
+.train-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.train-actions .home-card-action {
+  margin-top: 0;
+}
+
+.train-link,
+.train-link:hover {
+  padding: 9px 0;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .train-page {
+    gap: var(--gap-lg);
+  }
+}

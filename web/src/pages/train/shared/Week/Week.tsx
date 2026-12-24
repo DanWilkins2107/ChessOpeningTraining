@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { dayLabels } from '../../shared/dayLabels';
-import type { OptionProps } from '../../shared/OptionProps';
+import { dayLabels } from '../dayLabels';
+import './Week.css';
 
 type RowProps = {
   tone: 'moves' | 'scores';
@@ -38,15 +38,20 @@ function Row({ tone, label, values, max, unit }: RowProps) {
   );
 }
 
-export function WeekChart({
-  moves,
-  scores,
-}: Pick<OptionProps, 'moves' | 'scores'>) {
+type WeekProps = {
+  // Both cover the last 7 days, oldest first, ending today.
+  moves: number[];
+  // null: no test finished that day (or today's isn't finished yet).
+  scores: (number | null)[];
+  streak: number;
+};
+
+export function Week({ moves, scores, streak }: WeekProps) {
   return (
-    <section className="week" aria-labelledby="week-heading">
-      <h2 id="week-heading" className="week-heading">
-        Last 7 days
-      </h2>
+    <section className="week" aria-label="Last 7 days">
+      <p className="week-streak">
+        <span className="week-streak-count">{streak}</span> day streak
+      </p>
       <div className="week-grid">
         <div className="week-today" />
         <Row
