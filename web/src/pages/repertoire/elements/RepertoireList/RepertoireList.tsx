@@ -1,17 +1,18 @@
-import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
+import { CreateFolderForm } from './shared/CreateFolderForm/CreateFolderForm';
 import { EmptyRepertoire } from './elements/EmptyRepertoire/EmptyRepertoire';
 import { FolderItem } from './elements/FolderItem/FolderItem';
 import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
 import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
+import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
-import { useNamingRow } from './elements/useNamingRow/useNamingRow';
+import { useNamingRow } from './shared/useNamingRow/useNamingRow';
 import { useRepertoire } from './elements/useRepertoire/useRepertoire';
 import './RepertoireList.css';
 
 export function RepertoireList() {
   const repertoire = useRepertoire();
-  const { naming, closed, opener, open, toggle, close } = useNamingRow();
+  const { naming, closed, toggle, close } = useNamingRow();
   const folders = repertoire.folders.filter(
     (folder) => folder.parent_id === null,
   );
@@ -22,14 +23,17 @@ export function RepertoireList() {
 
   async function folderCreated() {
     await repertoire.refetch();
-    close();
+    close('folder');
   }
 
   if (empty && !naming) {
     return (
       <>
         <RepertoireHeader />
-        <EmptyRepertoire onCreateFolder={open} focusCreate={closed} />
+        <EmptyRepertoire
+          onCreateFolder={() => toggle('folder')}
+          focusCreate={closed === 'folder'}
+        />
       </>
     );
   }
@@ -38,33 +42,34 @@ export function RepertoireList() {
     <>
       <RepertoireHeader>
         {!empty && (
-          <button
-            type="button"
-            ref={opener}
-            className="repertoire-list-new-folder"
-            aria-label="New folder"
-            title="New folder"
-            aria-expanded={naming}
-            onClick={toggle}
+          <RepertoireAction
+            label="New folder"
+            expanded={naming === 'folder'}
+            focus={closed === 'folder'}
+            onClick={() => toggle('folder')}
           >
             <NewFolderIcon />
-          </button>
+          </RepertoireAction>
         )}
       </RepertoireHeader>
       <RepertoireCard>
         <ul className="repertoire-list">
           {naming && (
             <li>
-              <CreateFolderForm onCreated={folderCreated} onCancel={close} />
+              <CreateFolderForm
+                parentId={null}
+                onCreated={folderCreated}
+                onCancel={() => close('folder')}
+              />
             </li>
           )}
           {folders.map((folder) => (
             <FolderItem
               key={folder.id}
               folder={folder}
-              moveTrees={repertoire.move_trees.filter(
-                (moveTree) => moveTree.folder_id === folder.id,
-              )}
+              folders={repertoire.folders}
+              moveTrees={repertoire.move_trees}
+              refetch={repertoire.refetch}
             />
           ))}
           {moveTrees.map((moveTree) => (
