@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type { Tables } from '../../../../../../supabase/database.types';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { movesSchema } from '../../../../elements/movesSchema/movesSchema';
+import { movesSchema } from '../../../../shared/movesSchema/movesSchema';
 import { Side } from '../../../../shared/Side/Side';
 import { supabase } from '../../../../supabase';
 import { z } from '../../../../z';
