@@ -5,7 +5,8 @@ const book = (
 ): BookMove[] =>
   moves.map(([san, white, draws, black]) => ({ san, white, draws, black }));
 
-// Placeholder book for a few opening lines, keyed by the line played so far
+// TODO 411d6d83 2027-02-20: replace this placeholder with real book data
+// A few opening lines, keyed by the line played so far
 const STUB: Record<string, BookMove[]> = {
   '': book(
     ['e4', 2_406_170, 240_617, 2_165_553],
