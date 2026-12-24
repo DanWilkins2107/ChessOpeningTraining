@@ -72,9 +72,13 @@ function renderTree(onDrop = vi.fn()) {
       <ul>
         {folderItem(nestingLondon)}
         {folderItem(caroKann)}
-        <MoveTreeItem moveTree={buildRepertoireMoveTree({ id: 't2' })} />
+        <MoveTreeItem
+          moveTree={buildRepertoireMoveTree({ id: 't2' })}
+          refetch={() => Promise.resolve()}
+        />
         <MoveTreeItem
           moveTree={buildRepertoireMoveTree({ id: 't3', name: 'Sicilian' })}
+          refetch={() => Promise.resolve()}
         />
       </ul>
     </TreeDragProvider>,
@@ -329,7 +333,11 @@ it('still drops a row that moved in the list mid-drag', () => {
   // Given Scotch is lifted, below London
   const onDrop = vi.fn();
   const scotch = (
-    <MoveTreeItem key="t2" moveTree={buildRepertoireMoveTree({ id: 't2' })} />
+    <MoveTreeItem
+      key="t2"
+      moveTree={buildRepertoireMoveTree({ id: 't2' })}
+      refetch={() => Promise.resolve()}
+    />
   );
   const tree = (rows: ReactNode[]) => (
     <TreeDragProvider onDrop={onDrop}>

@@ -357,26 +357,53 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 data-tree-parent="a4f1"
                 data-tree-row="move_tree"
               >
-                <a
-                  class="move-tree-item"
-                  data-discover="true"
-                  draggable="false"
-                  href="/tree/f7a8"
+                <div
+                  class="move-tree-item-row"
                 >
-                  <span
-                    class="pawn-tile"
+                  <a
+                    class="move-tree-item"
+                    data-discover="true"
+                    draggable="false"
+                    href="/tree/f7a8"
                   >
-                    <img
-                      alt="white pawn"
-                      class="pawn-tile-icon"
-                      src="/src/shared/pieces/wP.svg"
-                    />
-                  </span>
-                  <span
-                    class="move-tree-item-name"
+                    <span
+                      class="pawn-tile"
+                    >
+                      <img
+                        alt="white pawn"
+                        class="pawn-tile-icon"
+                        src="/src/shared/pieces/wP.svg"
+                      />
+                    </span>
+                    <span
+                      class="move-tree-item-name"
+                    >
+                      Filed
+                    </span>
+                  </a>
+                  <div
+                    class="move-tree-item-actions"
                   >
-                    Filed
-                  </span>
+                    <button
+                      aria-label="Rename Filed"
+                      class="icon-button"
+                      title="Rename"
+                      type="button"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="pencil-icon"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                        />
+                        <path
+                          d="M14.5 6l3.5 3.5"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                   <span
                     aria-hidden="true"
                     class="drag-handle"
@@ -419,7 +446,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                       />
                     </svg>
                   </span>
-                </a>
+                </div>
               </li>
             </ul>
           </div>
@@ -429,26 +456,53 @@ exports[`RepertoireList > matches snapshot 1`] = `
           data-tree-id="c3d4"
           data-tree-row="move_tree"
         >
-          <a
-            class="move-tree-item"
-            data-discover="true"
-            draggable="false"
-            href="/tree/c3d4"
+          <div
+            class="move-tree-item-row"
           >
-            <span
-              class="pawn-tile"
+            <a
+              class="move-tree-item"
+              data-discover="true"
+              draggable="false"
+              href="/tree/c3d4"
             >
-              <img
-                alt="white pawn"
-                class="pawn-tile-icon"
-                src="/src/shared/pieces/wP.svg"
-              />
-            </span>
-            <span
-              class="move-tree-item-name"
+              <span
+                class="pawn-tile"
+              >
+                <img
+                  alt="white pawn"
+                  class="pawn-tile-icon"
+                  src="/src/shared/pieces/wP.svg"
+                />
+              </span>
+              <span
+                class="move-tree-item-name"
+              >
+                Scotch
+              </span>
+            </a>
+            <div
+              class="move-tree-item-actions"
             >
-              Scotch
-            </span>
+              <button
+                aria-label="Rename Scotch"
+                class="icon-button"
+                title="Rename"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pencil-icon"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                  />
+                  <path
+                    d="M14.5 6l3.5 3.5"
+                  />
+                </svg>
+              </button>
+            </div>
             <span
               aria-hidden="true"
               class="drag-handle"
@@ -491,33 +545,60 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 />
               </svg>
             </span>
-          </a>
+          </div>
         </li>
         <li
           class="tree-row"
           data-tree-id="e5f6"
           data-tree-row="move_tree"
         >
-          <a
-            class="move-tree-item"
-            data-discover="true"
-            draggable="false"
-            href="/tree/e5f6"
+          <div
+            class="move-tree-item-row"
           >
-            <span
-              class="pawn-tile"
+            <a
+              class="move-tree-item"
+              data-discover="true"
+              draggable="false"
+              href="/tree/e5f6"
             >
-              <img
-                alt="black pawn"
-                class="pawn-tile-icon"
-                src="/src/shared/pieces/bP.svg"
-              />
-            </span>
-            <span
-              class="move-tree-item-name"
+              <span
+                class="pawn-tile"
+              >
+                <img
+                  alt="black pawn"
+                  class="pawn-tile-icon"
+                  src="/src/shared/pieces/bP.svg"
+                />
+              </span>
+              <span
+                class="move-tree-item-name"
+              >
+                Sicilian
+              </span>
+            </a>
+            <div
+              class="move-tree-item-actions"
             >
-              Sicilian
-            </span>
+              <button
+                aria-label="Rename Sicilian"
+                class="icon-button"
+                title="Rename"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pencil-icon"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                  />
+                  <path
+                    d="M14.5 6l3.5 3.5"
+                  />
+                </svg>
+              </button>
+            </div>
             <span
               aria-hidden="true"
               class="drag-handle"
@@ -560,7 +641,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 />
               </svg>
             </span>
-          </a>
+          </div>
         </li>
       </ul>
     </div>

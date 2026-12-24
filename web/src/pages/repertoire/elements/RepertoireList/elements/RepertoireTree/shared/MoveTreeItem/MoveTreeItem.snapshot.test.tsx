@@ -9,6 +9,7 @@ describe('MoveTreeItem', () => {
     const { container } = render(
       <ul>
         <MoveTreeItem
+          refetch={() => Promise.resolve()}
           moveTree={buildRepertoireMoveTree({
             id: 'e5f6',
             name: 'Sicilian',

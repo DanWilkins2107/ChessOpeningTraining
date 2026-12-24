@@ -456,26 +456,53 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
             data-tree-parent="a4f1"
             data-tree-row="move_tree"
           >
-            <a
-              class="move-tree-item"
-              data-discover="true"
-              draggable="false"
-              href="/tree/e5f6"
+            <div
+              class="move-tree-item-row"
             >
-              <span
-                class="pawn-tile"
+              <a
+                class="move-tree-item"
+                data-discover="true"
+                draggable="false"
+                href="/tree/e5f6"
               >
-                <img
-                  alt="white pawn"
-                  class="pawn-tile-icon"
-                  src="/src/shared/pieces/wP.svg"
-                />
-              </span>
-              <span
-                class="move-tree-item-name"
+                <span
+                  class="pawn-tile"
+                >
+                  <img
+                    alt="white pawn"
+                    class="pawn-tile-icon"
+                    src="/src/shared/pieces/wP.svg"
+                  />
+                </span>
+                <span
+                  class="move-tree-item-name"
+                >
+                  Jobava
+                </span>
+              </a>
+              <div
+                class="move-tree-item-actions"
               >
-                Jobava
-              </span>
+                <button
+                  aria-label="Rename Jobava"
+                  class="icon-button"
+                  title="Rename"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="pencil-icon"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                    />
+                    <path
+                      d="M14.5 6l3.5 3.5"
+                    />
+                  </svg>
+                </button>
+              </div>
               <span
                 aria-hidden="true"
                 class="drag-handle"
@@ -518,7 +545,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
                   />
                 </svg>
               </span>
-            </a>
+            </div>
           </li>
         </ul>
       </div>
