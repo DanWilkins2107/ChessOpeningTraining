@@ -2,6 +2,7 @@ import { Button } from '../../../../shared/Button/Button';
 import { Side } from '../../../../shared/Side/Side';
 import { LineFeedback } from '../../shared/LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../../shared/LineFeedback/LineFeedback';
+import { PromptTitle } from '../../shared/PromptTitle/PromptTitle';
 import { MovesSoFar } from './elements/MovesSoFar/MovesSoFar';
 import type { TestLine } from '../../shared/TestLine/TestLine';
 import './LinePrompt.css';
@@ -11,7 +12,7 @@ type LinePromptProps = {
   moves: string[];
   asking: boolean;
   feedback: LineFeedbackProps;
-  onSkip: () => void;
+  onReveal: () => void;
 };
 
 export function LinePrompt({
@@ -19,28 +20,26 @@ export function LinePrompt({
   moves,
   asking,
   feedback,
-  onSkip,
+  onReveal,
 }: LinePromptProps) {
   return (
     <>
       <div className="line-prompt-title">
-        <span className="line-prompt-side" data-side={line.side} />
-        <div>
-          <h2 className="line-prompt-heading">
-            {line.side === Side.White ? 'White' : 'Black'} to move
-          </h2>
-          <p className="line-prompt-name">{line.name}</p>
-        </div>
+        <PromptTitle
+          side={line.side}
+          heading={`${line.side === Side.White ? 'White' : 'Black'} to move`}
+          detail={line.name}
+        />
       </div>
-      <LineFeedback tone={feedback.tone} text={feedback.text} />
       <MovesSoFar moves={moves} asking={asking} />
+      <LineFeedback tone={feedback.tone} text={feedback.text} />
       <Button
         variant="secondary"
         disabled={false}
         aria-disabled={!asking}
-        onClick={onSkip}
+        onClick={onReveal}
       >
-        Skip move
+        Reveal move
       </Button>
     </>
   );

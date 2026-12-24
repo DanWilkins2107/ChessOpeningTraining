@@ -10,9 +10,9 @@ const IDLE: LineFeedbackProps = {
   text: 'Play the move from your repertoire.',
 };
 
-// Longer after a skip, to leave time to read which move was skipped.
+// Longer after a reveal, to leave time to read the move.
 const replyDelayMs = (tone: LineFeedbackProps['tone']) =>
-  tone === 'skipped' ? 1500 : 600;
+  tone === 'revealed' ? 1500 : 600;
 
 export function useTestLines(lines: TestLine[]) {
   const [linesDone, setLinesDone] = useState(0);
@@ -40,7 +40,7 @@ export function useTestLines(lines: TestLine[]) {
     return () => clearTimeout(timer);
   }, [finished, asking, ply, line, lines, linesDone, feedback.tone]);
 
-  // The board and the skip button stay live while the reply is on its way, so
+  // The board and the reveal button stay live while the reply is on its way, so
   // that they keep keyboard focus.
   const play = (move: PartialMove) => {
     if (!asking) return;
@@ -54,16 +54,16 @@ export function useTestLines(lines: TestLine[]) {
     } else {
       setFeedback({
         tone: 'wrong',
-        text: `${san} isn't in your repertoire here. Try again.`,
+        text: 'Wrong move, try again',
       });
     }
   };
 
-  const skip = () => {
+  const reveal = () => {
     if (!asking) return;
-    setFeedback({ tone: 'skipped', text: `The move was ${line.moves[ply]}` });
+    setFeedback({ tone: 'revealed', text: `The move was ${line.moves[ply]}` });
     setPly(ply + 1);
   };
 
-  return { linesDone, finished, line, moves, asking, feedback, play, skip };
+  return { linesDone, finished, line, moves, asking, feedback, play, reveal };
 }

@@ -9,7 +9,7 @@ import { useTestLines } from './elements/useTestLines/useTestLines';
 import './page.css';
 
 export function DailyTestPage() {
-  const { linesDone, finished, line, moves, asking, feedback, play, skip } =
+  const { linesDone, finished, line, moves, asking, feedback, play, reveal } =
     useTestLines(STUB_LINES);
   const position = useMemo(() => linePosition(moves), [moves]);
 
@@ -24,7 +24,7 @@ export function DailyTestPage() {
           orientation={line.side}
           animatePieces
           showMoveHints
-          onMove={play}
+          onMove={finished ? undefined : play}
         />
       </div>
       <section className="daily-test-page-prompt">
@@ -36,7 +36,7 @@ export function DailyTestPage() {
             moves={moves}
             asking={asking}
             feedback={feedback}
-            onSkip={skip}
+            onReveal={reveal}
           />
         )}
       </section>

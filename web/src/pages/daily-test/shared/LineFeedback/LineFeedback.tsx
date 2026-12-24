@@ -1,7 +1,7 @@
 import './LineFeedback.css';
 
 export type LineFeedbackProps = {
-  tone: 'idle' | 'right' | 'wrong' | 'skipped';
+  tone: 'idle' | 'right' | 'wrong' | 'revealed';
   text: string;
 };
 

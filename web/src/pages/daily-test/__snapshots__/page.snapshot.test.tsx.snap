@@ -888,23 +888,60 @@ exports[`DailyTestPage > matches snapshot 1`] = `
       <div
         class="line-prompt-title"
       >
-        <span
-          class="line-prompt-side"
-          data-side="white"
-        />
-        <div>
-          <h2
-            class="line-prompt-heading"
+        <div
+          class="prompt-title"
+        >
+          <span
+            class="prompt-title-king"
           >
-            White
-             to move
-          </h2>
-          <p
-            class="line-prompt-name"
+            <img
+              alt=""
+              src="/src/shared/pieces/wK.svg"
+            />
+          </span>
+          <div
+            class="prompt-title-text"
           >
-            Scotch Game
-          </p>
+            <h2
+              class="prompt-title-heading"
+              tabindex="-1"
+            >
+              White to move
+            </h2>
+            <p
+              class="prompt-title-detail"
+            >
+              Scotch Game
+            </p>
+          </div>
         </div>
+      </div>
+      <div
+        aria-label="Moves so far"
+        class="moves-so-far"
+        role="region"
+        tabindex="0"
+      >
+        <ol
+          class="moves-so-far-list"
+        >
+          <li
+            class="moves-so-far-row"
+          >
+            <span
+              class="moves-so-far-number"
+            >
+              1
+              .
+            </span>
+            <span
+              class="moves-so-far-move"
+              data-asked="true"
+            >
+              ?
+            </span>
+          </li>
+        </ol>
       </div>
       <p
         class="line-feedback"
@@ -913,33 +950,12 @@ exports[`DailyTestPage > matches snapshot 1`] = `
       >
         Play the move from your repertoire.
       </p>
-      <ol
-        aria-label="Moves so far"
-        class="moves-so-far"
-      >
-        <li
-          class="moves-so-far-row"
-        >
-          <span
-            class="moves-so-far-number"
-          >
-            1
-            .
-          </span>
-          <span
-            class="moves-so-far-move"
-            data-asked="true"
-          >
-            ?
-          </span>
-        </li>
-      </ol>
       <button
         aria-disabled="false"
         class="button button-secondary"
         type="button"
       >
-        Skip move
+        Reveal move
       </button>
     </section>
   </div>

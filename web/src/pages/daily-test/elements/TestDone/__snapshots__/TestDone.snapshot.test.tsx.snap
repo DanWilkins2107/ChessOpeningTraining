@@ -2,17 +2,35 @@
 
 exports[`TestDone > matches snapshot 1`] = `
 <div>
-  <h2
-    class="test-done-heading"
+  <div
+    class="prompt-title"
   >
-    Test done
-  </h2>
-  <p
-    class="test-done-text"
-  >
-    Come back tomorrow for ten more lines.
-  </p>
+    <span
+      class="prompt-title-king"
+    >
+      <img
+        alt=""
+        src="/src/shared/pieces/wK.svg"
+      />
+    </span>
+    <div
+      class="prompt-title-text"
+    >
+      <h2
+        class="prompt-title-heading"
+        tabindex="-1"
+      >
+        Test done
+      </h2>
+      <p
+        class="prompt-title-detail"
+      >
+        Come back tomorrow for ten more lines.
+      </p>
+    </div>
+  </div>
   <a
+    class="test-done-link"
     data-discover="true"
     href="/repertoire"
   >
