@@ -2,7 +2,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { authUserQuery } from '../../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../../elements/createQueryClient/createQueryClient';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { AccountDetails } from './AccountDetails';

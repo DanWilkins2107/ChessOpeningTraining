@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { z } from '../../z';
 import { movesSchema } from './movesSchema';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../MoveNode/MoveNode';
 import { leaves, move } from '../../tests-shared/moveNode';
 
 const line = (plies: number) =>

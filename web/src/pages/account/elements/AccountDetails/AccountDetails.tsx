@@ -1,7 +1,7 @@
 import { useUser } from '../../../../shared/useUser/useUser';
 import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../email/router.constants';
 import { CHANGE_PASSWORD_ROUTE_PATH } from '../../password/router.constants';
-import { AccountLinkRow } from '../AccountLinkRow/AccountLinkRow';
+import { AccountLinkRow } from './elements/AccountLinkRow/AccountLinkRow';
 
 export function AccountDetails() {
   // Read here, not in the page: a page that re-renders as the user loads, while

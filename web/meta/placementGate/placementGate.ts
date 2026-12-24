@@ -14,10 +14,12 @@ const companionOf = (base: string) =>
   new RegExp(String.raw`^(?:${base}\.${EXT}|__snapshots__/${base}\.${SNAP})$`);
 const stemOf = (name: string) => name.replace(/\..*$/, '');
 
-const inModuleFolder = ([folder, name, ...rest]: string[]) => {
+const inModuleFolder = ([folder, name, ...rest]: string[]): boolean => {
   if (!MODULE_FOLDERS.includes(folder) || !IS_NAME.test(name)) return false;
   const file = rest.join('/');
-  return companionOf(name).test(file) || ASSET.test(file);
+  return (
+    companionOf(name).test(file) || ASSET.test(file) || inModuleFolder(rest)
+  );
 };
 
 const placedInLevel = (parts: string[]) =>

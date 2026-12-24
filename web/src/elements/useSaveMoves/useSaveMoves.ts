@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../supabase';
-import { MOVES_QUERY_KEY } from '../useMoves/useMoves.constants';
+import { MOVES_QUERY_KEY } from './elements/useMoves/useMoves.constants';
 
 async function saveMoves(moveTreeId: string, moves: MoveNode[]) {
   const { error } = await supabase
