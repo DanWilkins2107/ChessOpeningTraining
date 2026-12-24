@@ -1,6 +1,6 @@
-import { MoveTreeEditor } from '../MoveTreeEditor/MoveTreeEditor';
-import { MoveTreeNotFound } from '../MoveTreeNotFound/MoveTreeNotFound';
-import { useMoveTree } from '../useMoveTree/useMoveTree';
+import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
+import { MoveTreeNotFound } from '../../shared/MoveTreeNotFound/MoveTreeNotFound';
+import { useMoveTree } from './elements/useMoveTree/useMoveTree';
 
 export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
   const moveTree = useMoveTree(moveTreeId);

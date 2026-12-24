@@ -2,14 +2,14 @@ import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { usePrefetchQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { DailyTest } from '../DailyTest/DailyTest';
-import { dailyTestQuery } from '../dailyTestQuery/dailyTestQuery';
-import { DailyTestLoadError } from '../DailyTestLoadError/DailyTestLoadError';
-import { HomeCardsLoading } from '../HomeCardsLoading/HomeCardsLoading';
-import { localDay } from '../localDay/localDay';
-import { RepertoireTrainCard } from '../RepertoireTrainCard/RepertoireTrainCard';
-import { TrainCardLoadError } from '../TrainCardLoadError/TrainCardLoadError';
-import { trainingProgressQuery } from '../trainingProgressQuery/trainingProgressQuery';
+import { DailyTest } from './elements/DailyTest/DailyTest';
+import { dailyTestQuery } from './shared/dailyTestQuery/dailyTestQuery';
+import { DailyTestLoadError } from './elements/DailyTestLoadError/DailyTestLoadError';
+import { HomeCardsLoading } from './elements/HomeCardsLoading/HomeCardsLoading';
+import { localDay } from './shared/localDay/localDay';
+import { RepertoireTrainCard } from './elements/RepertoireTrainCard/RepertoireTrainCard';
+import { TrainCardLoadError } from './elements/TrainCardLoadError/TrainCardLoadError';
+import { trainingProgressQuery } from './shared/trainingProgressQuery/trainingProgressQuery';
 
 // Both fetches start before either card suspends, so they run in parallel.
 function Cards() {
