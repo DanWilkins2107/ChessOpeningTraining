@@ -58,6 +58,18 @@ async function renderMoveHarness(beforeMove: () => void) {
   return result;
 }
 
+async function foldersPutBack(
+  hook: Awaited<ReturnType<typeof renderMoveHarness>>,
+) {
+  await waitFor(() =>
+    expect(hook.current.error).toBe("Couldn't save the new order, try again"),
+  );
+  expect(hook.current.repertoire.folders.map(({ name }) => name)).toEqual([
+    'London',
+    'Caro-Kann',
+  ]);
+}
+
 const savedNames = async (
   client: Client,
   table: 'folders' | 'move_trees',
@@ -140,13 +152,7 @@ it('puts the order back and says so when the save fails', async () => {
   );
 
   // Then the error shows and London is back first
-  await waitFor(() =>
-    expect(hook.current.error).toBe("Couldn't save the new order, try again"),
-  );
-  expect(hook.current.repertoire.folders.map(({ name }) => name)).toEqual([
-    'London',
-    'Caro-Kann',
-  ]);
+  await foldersPutBack(hook);
 });
 
 it('drops the moves queued behind one that fails, and says so', async () => {
@@ -174,13 +180,7 @@ it('drops the moves queued behind one that fails, and says so', async () => {
 
   // Then the error shows, both are back where they were, and Scotch's move
   // was never saved
-  await waitFor(() =>
-    expect(hook.current.error).toBe("Couldn't save the new order, try again"),
-  );
-  expect(hook.current.repertoire.folders.map(({ name }) => name)).toEqual([
-    'London',
-    'Caro-Kann',
-  ]);
+  await foldersPutBack(hook);
   expect(
     hook.current.repertoire.move_trees.find(({ id }) => id === scotch),
   ).toMatchObject({ folder_id: null });

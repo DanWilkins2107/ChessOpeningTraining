@@ -17,6 +17,7 @@ exports[`RepertoireTree > matches snapshot 1`] = `
         >
           <div
             class="folder-item-row tree-row"
+            data-open="false"
             data-tree-id="a4f1"
             data-tree-row="folder"
           >

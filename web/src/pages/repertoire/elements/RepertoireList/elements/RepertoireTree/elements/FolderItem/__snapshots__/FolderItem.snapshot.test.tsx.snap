@@ -8,6 +8,7 @@ exports[`FolderItem > matches snapshot 1`] = `
     >
       <div
         class="folder-item-row tree-row"
+        data-open="false"
         data-tree-id="a4f1"
         data-tree-row="folder"
       >
@@ -163,7 +164,8 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
       data-tree-folder="a4f1"
     >
       <div
-        class="folder-item-row folder-item-row-open tree-row"
+        class="folder-item-row tree-row"
+        data-open="true"
         data-tree-id="a4f1"
         data-tree-row="folder"
       >
@@ -302,6 +304,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
           >
             <div
               class="folder-item-row tree-row"
+              data-open="false"
               data-tree-id="b2c3"
               data-tree-parent="a4f1"
               data-tree-row="folder"

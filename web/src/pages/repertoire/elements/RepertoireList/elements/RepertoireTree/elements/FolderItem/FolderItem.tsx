@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { DragHandle } from '../../shared/DragHandle/DragHandle';
 import { FolderActions } from './elements/FolderActions/FolderActions';
@@ -10,11 +10,11 @@ import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
 import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { treeRowClass } from '../../shared/treeRowClass/treeRowClass';
+import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../shared/useNamingRow/useNamingRow';
+import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 import { useTreeDrag } from '../../shared/useTreeDrag/useTreeDrag';
 import './FolderItem.css';
-
-const SPRING_OPEN_MS = 600;
 
 type FolderItemProps = {
   folder: RepertoireFolder;
@@ -32,25 +32,9 @@ export function FolderItem({
   const [expanded, setExpanded] = useState(false);
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
-  const nameInput = useRef<HTMLInputElement>(null);
+  const nameInput = useNameFocus(expanded);
   const treeDrag = useTreeDrag();
-  // A move tree held over a closed folder opens it, to drop among its trees.
-  const springOpen =
-    !expanded &&
-    treeDrag.drop?.mode === 'into' &&
-    treeDrag.drop.targetId === id;
-
-  useEffect(() => {
-    if (!springOpen) return;
-    const timer = setTimeout(() => setExpanded(true), SPRING_OPEN_MS);
-    return () => clearTimeout(timer);
-  }, [springOpen]);
-
-  // A half-typed name is kept while its folder is closed, so opening the folder
-  // puts the cursor back in it.
-  useEffect(() => {
-    if (expanded) nameInput.current?.focus();
-  }, [expanded]);
+  useSpringOpen(id, expanded, setExpanded);
 
   function toggleNaming(item: NamedItem) {
     // If the folder is closed, its naming row is hidden: show it, don't close it.
@@ -67,7 +51,8 @@ export function FolderItem({
   return (
     <li data-tree-folder={id}>
       <div
-        className={`folder-item-row ${expanded ? 'folder-item-row-open ' : ''}${treeRowClass(id, treeDrag)}`}
+        className={`folder-item-row ${treeRowClass(id, treeDrag)}`}
+        data-open={expanded}
         data-tree-row="folder"
         data-tree-id={id}
         data-tree-parent={parent_id}

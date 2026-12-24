@@ -34,7 +34,7 @@ body:not([data-tree-dragging]) .folder-item-row:has(:focus-visible) {
     display: none;
   }
 
-  .folder-item-row-open .folder-item-actions {
+  .folder-item-row[data-open='true'] .folder-item-actions {
     display: block;
     opacity: 1;
   }
