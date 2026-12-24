@@ -28,8 +28,8 @@ const isMoveTreeRequest = (input: RequestInfo | URL) =>
 const selectOf = (input: RequestInfo | URL) =>
   new URL(String(input)).searchParams.get('select');
 
-const isNameAndSideRequest = (input: RequestInfo | URL) =>
-  isMoveTreeRequest(input) && selectOf(input) === 'name,side';
+const isDetailsRequest = (input: RequestInfo | URL) =>
+  isMoveTreeRequest(input) && selectOf(input) === 'name,side,start_fen';
 
 const moveTreeLayout = () =>
   screen.queryByRole('region', { name: 'Move tree' });
@@ -129,7 +129,7 @@ it('shows the move tree name, its start position from its side, and the panel ta
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
-it('requests the name and side once, never the moves', async () => {
+it('requests the name, side and start FEN once, never the moves', async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
   const moveTreeRequests = spyOnMoveTreeRequests();
@@ -138,11 +138,11 @@ it('requests the name and side once, never the moves', async () => {
   await renderPageAt(`/tree/${mainLineId}`);
   await moveTreeRequests.answered();
 
-  // Then it requested the move tree once, for its name and side alone
+  // Then it requested the move tree once, for its name, side and start FEN alone
   const [{ input }, ...later] = moveTreeRequests.requests();
   expect(later).toEqual([]);
   expect(Object.fromEntries(new URL(String(input)).searchParams)).toEqual({
-    select: 'name,side',
+    select: 'name,side,start_fen',
     id: `eq.${mainLineId}`,
   });
 });
@@ -159,12 +159,12 @@ it.each([
   await renderPageAt(`/tree/${moveTreeId()}`);
 
   // Then it shows not found beside the placeholder board, after a single
-  // request for the name and side
+  // request for its details
   await expectAlertBesideBoard('Move tree not found');
   expect(
     moveTreeRequests
       .requests()
-      .filter(({ input }) => isNameAndSideRequest(input)),
+      .filter(({ input }) => isDetailsRequest(input)),
   ).toHaveLength(1);
 });
 
