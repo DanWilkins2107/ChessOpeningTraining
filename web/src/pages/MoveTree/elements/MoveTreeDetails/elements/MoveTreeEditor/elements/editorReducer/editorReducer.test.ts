@@ -109,6 +109,18 @@ it('stays put stepping forward at the end of the tree', () => {
   expect(run(onNf3, { type: 'forward' })).toBe(onNf3);
 });
 
+it('steps forward onto the first move from an empty line', () => {
+  expect(run(state(ITALIAN, []), { type: 'forward' })).toEqual(
+    state(ITALIAN, ['e4']),
+  );
+});
+
+it('stays put stepping forward from a line the tree does not have', () => {
+  const offTree = state(ITALIAN, ['d4']);
+
+  expect(run(offTree, { type: 'forward' })).toBe(offTree);
+});
+
 it('goes to the end of the walked line, then on down the main line', () => {
   // Given the walked line 1. e4, back at the start
   const atStart = state(ITALIAN, ['e4'], 0);

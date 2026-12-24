@@ -24,6 +24,17 @@ function hintClass(
   return occupied ? 'board-square-capture' : 'board-square-target';
 }
 
+const squareLabel = (square: string, piece?: PlacedPiece['piece']) =>
+  piece === undefined ? square : `${square}, ${piece.name}`;
+
+function squareClass(file: string, rank: number, hint?: string) {
+  const shade =
+    (FILES.indexOf(file) + rank) % 2 === 1
+      ? 'board-square-dark'
+      : 'board-square-light';
+  return ['board-square', shade, hint].filter(Boolean).join(' ');
+}
+
 export function BoardSquares({
   files,
   ranks,
@@ -44,33 +55,29 @@ export function BoardSquares({
           {files.map((file, column) => {
             const square = `${file}${rank}`;
             const piece = placement.get(square);
-            const focus = onSquareClick && focusProps(square, row, column);
+            const focus: Partial<ReturnType<typeof focusProps>> = onSquareClick
+              ? focusProps(square, row, column)
+              : {};
             return (
               <div
                 role="gridcell"
                 key={file}
-                aria-label={
-                  piece === undefined ? square : `${square}, ${piece.name}`
-                }
-                className={[
-                  'board-square',
-                  (FILES.indexOf(file) + rank) % 2 === 1
-                    ? 'board-square-dark'
-                    : 'board-square-light',
+                aria-label={squareLabel(square, piece)}
+                className={squareClass(
+                  file,
+                  rank,
                   hintClass(
                     square,
                     piece !== undefined,
                     hints.selected,
                     hints.targets,
                   ),
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                )}
                 aria-selected={onSquareClick && square === selected}
                 onClick={onSquareClick && (() => onSquareClick(square))}
-                tabIndex={focus?.tabIndex}
-                onFocus={focus?.onFocus}
-                onKeyDown={focus?.onKeyDown}
+                tabIndex={focus.tabIndex}
+                onFocus={focus.onFocus}
+                onKeyDown={focus.onKeyDown}
               >
                 {column === 0 && (
                   <span aria-hidden className="board-rank">

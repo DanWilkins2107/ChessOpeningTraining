@@ -1,3 +1,4 @@
+import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
 import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import './RepertoireLoading.css';
@@ -12,8 +13,8 @@ export function RepertoireLoading() {
         <RepertoireCard>
           {Array.from({ length: PLACEHOLDER_ROWS }, (_, row) => (
             <div key={row} className="repertoire-loading-row">
-              <div className="repertoire-loading-tile" />
-              <div className="repertoire-loading-name" />
+              <Skeleton className="repertoire-loading-tile" />
+              <Skeleton className="repertoire-loading-name" />
             </div>
           ))}
         </RepertoireCard>
