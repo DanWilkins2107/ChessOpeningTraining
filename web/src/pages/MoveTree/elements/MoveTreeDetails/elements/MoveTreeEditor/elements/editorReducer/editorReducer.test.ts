@@ -147,3 +147,26 @@ it('jumps back along the walked line, keeping the line to come back along', () =
     state(ITALIAN, ['e4', 'e5', 'Nf3'], 1),
   );
 });
+
+it('deletes the current move and everything after it, stepping back to its parent', () => {
+  // Given 1. e4 e5 2. Nf3, back on 1... e5
+  const onE5 = state(ITALIAN, ['e4', 'e5', 'Nf3'], 2);
+
+  // When it is deleted
+  const next = run(onE5, { type: 'delete' });
+
+  // Then e5 and Nf3 are gone, the sideline stays, and the board is on e4
+  expect(next).toEqual(state([move('e4', move('c5'))], ['e4']));
+});
+
+it('deletes the first move, leaving the board at the start', () => {
+  const onE4 = state(ITALIAN, ['e4']);
+
+  expect(run(onE4, { type: 'delete' })).toEqual(state([], []));
+});
+
+it('deletes nothing at the start', () => {
+  const atStart = state(ITALIAN, ['e4', 'e5'], 0);
+
+  expect(run(atStart, { type: 'delete' })).toBe(atStart);
+});

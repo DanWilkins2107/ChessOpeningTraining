@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { deleteMoveFromMoves } from './deleteMoveFromMoves';
-import { move } from '../../tests-shared/moveNode';
+import { move } from '../../../../../../../../../../tests-shared/moveNode';
 
 it('deletes a move and everything after it', () => {
   // Given a sideline part way through a first move that has a sibling
