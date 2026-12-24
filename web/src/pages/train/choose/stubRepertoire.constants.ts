@@ -1,35 +1,35 @@
 import { Side } from '../../../shared/Side/Side';
+import type { RepertoireFolder } from '../../repertoire/elements/RepertoireList/shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../../repertoire/elements/RepertoireList/shared/RepertoireMoveTree/RepertoireMoveTree';
 
-export type TrainableTree = {
-  id: string;
-  name: string;
-  side: Side;
-  folder: string | null;
-  // Percent, or null when it's never been trained.
-  confidence: number | null;
-};
+const folder = (name: string): RepertoireFolder => ({
+  id: name,
+  name,
+  parent_id: null,
+});
 
 const tree = (
   name: string,
   side: Side,
-  folder: string | null,
-  confidence: number | null,
-): TrainableTree => ({ id: name, name, side, folder, confidence });
+  folder_id: string | null,
+): RepertoireMoveTree => ({ id: name, name, side, folder_id });
 
-// Stub data until the page reads the user's real trees.
-export const STUB_FOLDERS = ['Italian Game', 'Sicilian Defence', 'Gambits'];
+// Stub data until the page reads the user's real repertoire.
+export const STUB_FOLDERS = [
+  folder('Italian Game'),
+  folder('Sicilian Defence'),
+  folder('Gambits'),
+];
 
-export const STUB_TREES: TrainableTree[] = [
-  tree('Giuoco Piano', Side.White, 'Italian Game', 82),
-  tree('Evans Gambit', Side.White, 'Italian Game', 46),
-  tree('Two Knights Defence', Side.White, 'Italian Game', 61),
-  tree('Hungarian Defence', Side.White, 'Italian Game', 70),
-  tree('Najdorf', Side.Black, 'Sicilian Defence', 35),
-  tree('Accelerated Dragon', Side.Black, 'Sicilian Defence', null),
-  tree('London System', Side.White, null, 74),
-  tree('Caro-Kann Advance', Side.Black, null, 58),
-  tree("Queen's Gambit Declined", Side.Black, null, 20),
-  tree('Scotch Game', Side.White, null, null),
-  tree("King's Gambit", Side.White, 'Gambits', 52),
-  tree('Benko Gambit', Side.Black, 'Gambits', 28),
+export const STUB_TREES = [
+  tree('Giuoco Piano', Side.White, 'Italian Game'),
+  tree('Evans Gambit', Side.White, 'Italian Game'),
+  tree('Two Knights Defence', Side.White, 'Italian Game'),
+  tree('Najdorf', Side.Black, 'Sicilian Defence'),
+  tree('Accelerated Dragon', Side.Black, 'Sicilian Defence'),
+  tree("King's Gambit", Side.White, 'Gambits'),
+  tree('Benko Gambit', Side.Black, 'Gambits'),
+  tree('London System', Side.White, null),
+  tree('Caro-Kann Advance', Side.Black, null),
+  tree("Queen's Gambit Declined", Side.Black, null),
 ];
