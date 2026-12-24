@@ -19,15 +19,15 @@ const play = async (from: string, to: string) => {
   });
 };
 
-const listedMoves = () =>
-  within(screen.getByRole('tabpanel'))
-    .queryAllByRole('button')
-    .map((button) => button.textContent);
+const moveButtons = () =>
+  within(screen.getByRole('tabpanel')).queryAllByRole('button', {
+    name: /^\d+\./,
+  });
+
+const listedMoves = () => moveButtons().map((button) => button.textContent);
 
 const currentMove = () =>
-  within(screen.getByRole('tabpanel'))
-    .queryAllByRole('button')
-    .find((button) => button.getAttribute('aria-current') === 'true')
+  moveButtons().find((button) => button.getAttribute('aria-current') === 'true')
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
@@ -46,6 +46,25 @@ it('shows the empty state until a move is played', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
   expect(nav('Back')).toBeDisabled();
   expect(nav('Forward')).toBeDisabled();
+});
+
+it('shows the editing tools above the moves once a move is played', async () => {
+  // Given an empty tree, with no editing tools
+  await renderEditor();
+  expect(
+    screen.queryByRole('region', { name: 'Editing tools' }),
+  ).not.toBeInTheDocument();
+
+  // When a move is played
+  await play('e2', 'e4');
+
+  // Then the tools come before it on the Moves tab
+  const tools = within(screen.getByRole('tabpanel')).getByRole('region', {
+    name: 'Editing tools',
+  });
+  expect(tools.compareDocumentPosition(moveButtons()[0])).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
 });
 
 it('plays moves into the tree and lists them', async () => {
