@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
+import { NAME_MAX_LENGTH } from '../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { TextInput } from '../../../../../../../../../../shared/TextInput/TextInput';
 import { useCreateMoveTree } from '../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
@@ -10,7 +11,6 @@ import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from './elements/lineMoveName/lineMoveName';
 import { lineMoves } from './elements/lineMoves/lineMoves';
 import { newTreeName } from './elements/newTreeName/newTreeName';
-import { MAX_NAME_LENGTH } from './elements/newTreeName/newTreeName.constants';
 import './NewTreeForm.css';
 
 type NewTreeFormProps = {
@@ -50,7 +50,7 @@ export function NewTreeForm({
         name="name"
         type="text"
         autoComplete="off"
-        maxLength={MAX_NAME_LENGTH}
+        maxLength={NAME_MAX_LENGTH}
         defaultValue={name}
         onChange={setName}
       />
