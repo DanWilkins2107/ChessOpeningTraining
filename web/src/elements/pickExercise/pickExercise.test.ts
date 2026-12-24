@@ -38,6 +38,17 @@ it('has nothing to pick from empty trees', () => {
   expect(picked).toBeUndefined();
 });
 
+it('rolls for itself when not given a roll', () => {
+  // Given a single new line
+  const trees = { white: [move('d4')], black: [] };
+
+  // When an exercise is picked without a roll
+  const picked = pickExercise(trees, startingSession(trees));
+
+  // Then that line is picked
+  expect(picked?.exercise).toEqual(buildExercise({ path: ['d4'] }));
+});
+
 it('draws the first exercise for a roll inside its weight', () => {
   // Given two finished lines of equal weight
 

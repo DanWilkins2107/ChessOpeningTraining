@@ -48,6 +48,13 @@ it.each([
   expect(handlers[handler]).toHaveBeenCalledOnce();
 });
 
+it('leaves other keys alone', () => {
+  renderMoveNav();
+
+  // fireEvent returns false when the key's default is prevented.
+  expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(true);
+});
+
 it('leaves keys alone that something else has used', () => {
   // Given a control on the page that handles the arrow keys itself
   const handlers = renderMoveNav();
