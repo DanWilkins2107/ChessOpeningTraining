@@ -4,7 +4,7 @@ import './MoveToolbar.css';
 export const moveName = (line: string[]) => {
   const ply = line.length;
   const number = Math.ceil(ply / 2);
-  return `${number}${ply % 2 === 1 ? '.' : '...'} ${line[ply - 1]}`;
+  return `${number}${ply % 2 === 1 ? '. ' : '...'}${line[ply - 1]}`;
 };
 
 const countMoves = (nodes: MoveNode[]): number =>

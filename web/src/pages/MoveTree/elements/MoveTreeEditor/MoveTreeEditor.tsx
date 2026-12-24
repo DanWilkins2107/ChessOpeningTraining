@@ -1,29 +1,62 @@
 import { useMemo, useReducer, useState } from 'react';
-import { MoveToolbar, indexes, moveName } from '../MoveToolbar/MoveToolbar';
+import { MoveToolbar, moveName } from '../MoveToolbar/MoveToolbar';
 import { NewTreeDialog } from '../NewTreeDialog/NewTreeDialog';
 import { Board } from '../../../../elements/Board/Board';
 import { MoveList } from '../MoveList/MoveList';
 import { MoveNav } from '../MoveNav/MoveNav';
 import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../MoveTreePanel/MoveTreePanel';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { editorReducer } from '../editorReducer/editorReducer';
 import { linePosition } from '../linePosition/linePosition';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: 'white' | 'black' };
+type Side = 'white' | 'black';
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+type MoveTreeEditorProps = {
+  name: string;
+  side: Side;
+  startLine?: string[];
+  onOpenTree?: (name: string, side: Side, line: string[]) => void;
+};
+
+const lineTree = (line: string[]): MoveNode[] =>
+  line.reduceRight<MoveNode[]>((children, san) => [{ san, children }], []);
+
+// Prototype: opens the "new" tree in place, since nothing is saved.
+export function ProtoEditor() {
+  const [open, setOpen] = useState<{
+    name: string;
+    side: Side;
+    line: string[];
+  }>({ name: 'Italian Game', side: 'white', line: [] });
+  return (
+    <MoveTreeEditor
+      key={open.name}
+      name={open.name}
+      side={open.side}
+      startLine={open.line}
+      onOpenTree={(name, side, line) => setOpen({ name, side, line })}
+    />
+  );
+}
+
+export function MoveTreeEditor({
+  name,
+  side,
+  startLine = [],
+  onOpenTree,
+}: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
-    path: [],
-    ply: 0,
+    tree: lineTree(startLine),
+    path: startLine,
+    ply: startLine.length,
   });
   const line = useMemo(
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const [notice, setNotice] = useState<string | null>(null);
   const [newTree, setNewTree] = useState(false);
 
   return (
@@ -57,7 +90,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
               <MoveToolbar
                 line={line}
                 tree={state.tree}
-                notice={notice}
+                notice={null}
                 onMainLine={() => dispatch({ type: 'mainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
                 onNewTree={() => setNewTree(true)}
@@ -67,13 +100,11 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 <NewTreeDialog
                   treeName={name}
                   side={side}
-                  line={line}
-                  movesAfter={indexes(state.tree, line).after}
                   moveLabel={moveName(line)}
                   onCancel={() => setNewTree(false)}
-                  onCreate={(summary) => {
+                  onOpen={(newName, newSide) => {
                     setNewTree(false);
-                    setNotice(summary);
+                    onOpenTree?.(newName, newSide, line);
                   }}
                 />
               )}
@@ -81,7 +112,6 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 tree={state.tree}
                 current={line}
                 onJump={(to) => {
-                  setNotice(null);
                   dispatch({ type: 'jump', line: to });
                 }}
               />
