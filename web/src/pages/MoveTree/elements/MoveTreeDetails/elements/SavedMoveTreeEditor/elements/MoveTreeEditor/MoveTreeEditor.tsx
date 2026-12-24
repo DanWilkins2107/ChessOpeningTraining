@@ -1,5 +1,6 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -7,6 +8,7 @@ import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTree
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
+import { stubBook } from './elements/stubBook/stubBook';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../../../../../shared/Side/Side';
@@ -80,6 +82,12 @@ export function MoveTreeEditor({
               />
             </>
           ) : undefined
+        }
+        book={
+          <BookPanel
+            moves={stubBook(line)}
+            onPlay={(san) => dispatch({ type: 'play', move: san })}
+          />
         }
       />
     </MoveTreeLayout>

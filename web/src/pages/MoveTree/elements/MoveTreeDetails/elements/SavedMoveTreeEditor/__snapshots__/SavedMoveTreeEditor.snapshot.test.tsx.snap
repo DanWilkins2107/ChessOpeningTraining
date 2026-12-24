@@ -956,20 +956,316 @@ exports[`SavedMoveTreeEditor > matches snapshot 1`] = `
           role="tabpanel"
           tabindex="0"
         >
-          <div
-            class="panel-empty-state"
+          <table
+            class="book-panel"
           >
-            <p
-              class="panel-empty-state-title"
+            <thead
+              class="book-table-head"
             >
-              No book moves
-            </p>
-            <p
-              class="panel-empty-state-hint"
-            >
-              Opening book moves for this position will show here.
-            </p>
-          </div>
+              <tr>
+                <th
+                  scope="col"
+                >
+                  Move
+                </th>
+                <th
+                  scope="col"
+                >
+                  Games
+                </th>
+                <th
+                  class="book-table-head-share"
+                  scope="col"
+                >
+                  Share
+                </th>
+                <th
+                  class="book-table-head-results"
+                  scope="col"
+                >
+                  White / Draw / Black
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play e4"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    e4
+                  </button>
+                </td>
+                <td>
+                  4.8m
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  49
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 50%, draw 5%, black 45%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 2406170;"
+                    >
+                      50%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 240617;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 2165553;"
+                    >
+                      45%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play d4"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    d4
+                  </button>
+                </td>
+                <td>
+                  3.4m
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  35
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 51%, draw 6%, black 43%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 1734625;"
+                    >
+                      51%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 204074;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 1462526;"
+                    >
+                      43%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play Nf3"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    Nf3
+                  </button>
+                </td>
+                <td>
+                  812k
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  8
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 50%, draw 7%, black 43%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 406002;"
+                    >
+                      50%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 56840;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 349162;"
+                    >
+                      43%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play c4"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    c4
+                  </button>
+                </td>
+                <td>
+                  540.1k
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  6
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 52%, draw 6%, black 42%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 280861;"
+                    >
+                      52%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 32407;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 226850;"
+                    >
+                      42%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play e3"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    e3
+                  </button>
+                </td>
+                <td>
+                  98.3k
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  1
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 46%, draw 5%, black 49%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 45224;"
+                    >
+                      46%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 4916;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 48172;"
+                    >
+                      49%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <tr
+                class="book-row"
+              >
+                <td>
+                  <button
+                    aria-label="Play g3"
+                    class="book-row-move"
+                    type="button"
+                  >
+                    g3
+                  </button>
+                </td>
+                <td>
+                  61.9k
+                </td>
+                <td
+                  class="book-row-share"
+                >
+                  1
+                  %
+                </td>
+                <td>
+                  <div
+                    aria-label="White 49%, draw 6%, black 45%"
+                    class="result-bar"
+                    role="img"
+                  >
+                    <span
+                      class="result-bar-white"
+                      style="flex-grow: 30316;"
+                    >
+                      49%
+                    </span>
+                    <span
+                      class="result-bar-draw"
+                      style="flex-grow: 3712;"
+                    />
+                    <span
+                      class="result-bar-black"
+                      style="flex-grow: 27842;"
+                    >
+                      45%
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
