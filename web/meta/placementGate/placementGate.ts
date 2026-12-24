@@ -1,5 +1,5 @@
 const NAME = String.raw`[\w-]+`;
-const EXT = String.raw`(?:tsx|ts|css|svg|constants\.ts|test\.ts|test\.tsx|snapshot\.test\.tsx|integration\.test\.ts|integration\.test\.tsx)`;
+const EXT = String.raw`(?:tsx|ts|css|svg|constants\.ts|test\.ts|test\.tsx|builder\.test\.ts|snapshot\.test\.tsx|integration\.test\.ts|integration\.test\.tsx)`;
 const SNAP = String.raw`snapshot\.test\.tsx\.snap`;
 
 const IS_NAME = new RegExp(`^${NAME}$`);
@@ -14,10 +14,12 @@ const companionOf = (base: string) =>
   new RegExp(String.raw`^(?:${base}\.${EXT}|__snapshots__/${base}\.${SNAP})$`);
 const stemOf = (name: string) => name.replace(/\..*$/, '');
 
-const inModuleFolder = ([folder, name, ...rest]: string[]) => {
+const inModuleFolder = ([folder, name, ...rest]: string[]): boolean => {
   if (!MODULE_FOLDERS.includes(folder) || !IS_NAME.test(name)) return false;
   const file = rest.join('/');
-  return companionOf(name).test(file) || ASSET.test(file);
+  return (
+    companionOf(name).test(file) || ASSET.test(file) || inModuleFolder(rest)
+  );
 };
 
 const placedInLevel = (parts: string[]) =>

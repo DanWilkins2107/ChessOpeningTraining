@@ -13,15 +13,46 @@ exports[`Repertoire > matches snapshot 1`] = `
     <div
       class="repertoire-cards"
     >
-      <div
-        aria-label="Loading your cards"
-        class="home-cards-loading"
-        role="status"
-      />
-      <div
-        aria-hidden="true"
-        class="home-cards-loading"
-      />
+      <section
+        aria-labelledby="_r_0_"
+        class="home-card home-card-accent"
+      >
+        <h2
+          class="home-card-heading"
+          id="_r_0_"
+        >
+          Train
+        </h2>
+        <div
+          aria-label="Loading Train"
+          class="home-card-loading"
+          role="status"
+        >
+          <span
+            class="skeleton skeleton-on-colour home-card-loading-line"
+          />
+        </div>
+      </section>
+      <section
+        aria-labelledby="_r_1_"
+        class="home-card home-card-ink"
+      >
+        <h2
+          class="home-card-heading"
+          id="_r_1_"
+        >
+          Daily test
+        </h2>
+        <div
+          aria-label="Loading Daily test"
+          class="home-card-loading"
+          role="status"
+        >
+          <span
+            class="skeleton skeleton-on-colour home-card-loading-line"
+          />
+        </div>
+      </section>
     </div>
     <section
       class="repertoire"
@@ -45,31 +76,31 @@ exports[`Repertoire > matches snapshot 1`] = `
           <div
             class="repertoire-loading-row"
           >
-            <div
-              class="repertoire-loading-tile"
+            <span
+              class="skeleton repertoire-loading-tile"
             />
-            <div
-              class="repertoire-loading-name"
-            />
-          </div>
-          <div
-            class="repertoire-loading-row"
-          >
-            <div
-              class="repertoire-loading-tile"
-            />
-            <div
-              class="repertoire-loading-name"
+            <span
+              class="skeleton repertoire-loading-name"
             />
           </div>
           <div
             class="repertoire-loading-row"
           >
-            <div
-              class="repertoire-loading-tile"
+            <span
+              class="skeleton repertoire-loading-tile"
             />
-            <div
-              class="repertoire-loading-name"
+            <span
+              class="skeleton repertoire-loading-name"
+            />
+          </div>
+          <div
+            class="repertoire-loading-row"
+          >
+            <span
+              class="skeleton repertoire-loading-tile"
+            />
+            <span
+              class="skeleton repertoire-loading-name"
             />
           </div>
         </div>

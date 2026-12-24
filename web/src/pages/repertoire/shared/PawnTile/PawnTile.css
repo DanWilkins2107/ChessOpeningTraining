@@ -1,0 +1,29 @@
+.pawn-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.pawn-tile-icon {
+  width: var(--size-md);
+  height: var(--size-md);
+}
+
+.pawn-tile-large {
+  width: var(--size-2xl);
+  height: var(--size-2xl);
+}
+
+.pawn-tile-large .pawn-tile-icon {
+  width: var(--size-xl);
+  height: var(--size-xl);
+}
+
+.pawn-tile-bare {
+  width: auto;
+  background: none;
+}

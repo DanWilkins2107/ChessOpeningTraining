@@ -8,7 +8,7 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { localDay } from './elements/localDay/localDay';
+import { localDay } from './elements/HomeCards/shared/localDay/localDay';
 import {
   adminClient,
   createTestUser,
@@ -341,8 +341,8 @@ it("shows today's daily test above the repertoire", async () => {
   await renderSettledAt('/repertoire');
 
   // Then the daily test card offers to start it, ahead of the repertoire
-  const card = await screen.findByRole('heading', { name: 'Daily test' });
   expect(await screen.findByText('Not started')).toBeInTheDocument();
+  const card = screen.getByRole('heading', { name: 'Daily test' });
   expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
   const repertoire = screen.getByRole('heading', { name: 'Repertoire' });
   expect(card.compareDocumentPosition(repertoire)).toBe(
@@ -359,10 +359,12 @@ it("shows a generic message when today's test fails to load, and the repertoire 
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then they see a generic message in place of the card, not the server's,
-  // and the repertoire still shows
-  expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load today's test",
+  // Then the card stays, with a generic message in place of its progress,
+  // not the server's, and the repertoire still shows
+  const alert = await screen.findByRole('alert');
+  expect(alert).toHaveTextContent("Couldn't load today's test");
+  expect(screen.getByRole('region', { name: 'Daily test' })).toContainElement(
+    alert,
   );
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
   expect(await emptyHeading()).toBeInTheDocument();
@@ -431,10 +433,11 @@ it('shows a generic message on the train card when training progress fails to lo
   // When they open the repertoire
   await renderSettledAt('/repertoire');
 
-  // Then the card's place shows a generic message, and the repertoire still loads
-  expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load your training progress",
-  );
+  // Then the card stays, with a generic message in place of its progress,
+  // and the repertoire still loads
+  const alert = await screen.findByRole('alert');
+  expect(alert).toHaveTextContent("Couldn't load your training progress");
+  expect(screen.getByRole('region', { name: 'Train' })).toContainElement(alert);
   expect(await emptyHeading()).toBeInTheDocument();
   expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
 });
@@ -468,18 +471,20 @@ it('shows the train and daily test cards together, once both have loaded', async
   await act(() => testAnswered);
   await emptyHeading();
 
-  // Then neither card shows until training progress arrives too
+  // Then both cards are still loading until training progress arrives too
   expect(
-    screen.getByRole('status', { name: 'Loading your cards' }),
+    screen.getByRole('status', { name: 'Loading Train' }),
   ).toBeInTheDocument();
   expect(
-    screen.queryByRole('heading', { name: 'Daily test' }),
-  ).not.toBeInTheDocument();
+    screen.getByRole('status', { name: 'Loading Daily test' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByText('Not started')).not.toBeInTheDocument();
   act(() => releaseTraining());
-  expect(
-    await screen.findByRole('heading', { name: 'Daily test' }),
-  ).toBeInTheDocument();
+  expect(await screen.findByText('Not started')).toBeInTheDocument();
   expect(
     screen.getByText('Get started by training your moves'),
   ).toBeInTheDocument();
+  expect(
+    screen.queryByRole('status', { name: /^Loading/ }),
+  ).not.toBeInTheDocument();
 });
