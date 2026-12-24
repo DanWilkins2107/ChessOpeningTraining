@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
-import { ReauthenticationCodeInput } from '../ReauthenticationCodeInput/ReauthenticationCodeInput';
+import { ReauthenticationCodeInput } from './elements/ReauthenticationCodeInput/ReauthenticationCodeInput';
 import './ReauthenticationCodeForm.css';
 
 type ReauthenticationCodeFormProps = {

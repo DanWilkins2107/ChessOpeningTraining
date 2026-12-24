@@ -1,5 +1,5 @@
 import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
-import { MoveTreeLayout } from '../MoveTreeLayout/MoveTreeLayout';
+import { MoveTreeLayout } from '../../shared/MoveTreeLayout/MoveTreeLayout';
 
 export function MoveTreeLoadError() {
   return (

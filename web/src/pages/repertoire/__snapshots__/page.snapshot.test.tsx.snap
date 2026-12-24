@@ -15,7 +15,7 @@ exports[`Repertoire > matches snapshot 1`] = `
     >
       <section
         aria-labelledby="_r_0_"
-        class="home-card home-card-accent home-card-static"
+        class="home-card home-card-accent"
       >
         <h2
           class="home-card-heading"
@@ -35,7 +35,7 @@ exports[`Repertoire > matches snapshot 1`] = `
       </section>
       <section
         aria-labelledby="_r_1_"
-        class="home-card home-card-ink home-card-static"
+        class="home-card home-card-ink"
       >
         <h2
           class="home-card-heading"

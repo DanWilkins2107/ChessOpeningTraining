@@ -1,0 +1,78 @@
+.home-card {
+  --home-card-fade-in: home-card-fade-in 0.4s ease-out backwards;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  padding: 24px;
+  color: var(--surface-raised);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.home-card-accent {
+  background: var(--accent);
+}
+
+.home-card-ink {
+  background: var(--ink);
+}
+
+.home-card > :not(.home-card-watermark) {
+  position: relative;
+}
+
+/* Everything but the heading fades in, as the heading already showed while
+   the card loaded. */
+.home-card > :not(.home-card-heading, .home-card-watermark) {
+  animation: var(--home-card-fade-in);
+}
+
+.home-card-watermark {
+  position: absolute;
+  top: -10px;
+  right: 4px;
+  width: 150px;
+  height: 150px;
+  opacity: 0.15;
+  animation: var(--home-card-fade-in);
+}
+
+/* From transparent to each element's own opacity. */
+@keyframes home-card-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.home-card-heading {
+  margin-bottom: 6px;
+  font-size: var(--text-xl);
+  line-height: 1.1;
+}
+
+@media (max-width: 760px) {
+  .home-card {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .home-card-heading {
+    font-size: var(--text-lg);
+  }
+
+  .home-card-watermark {
+    top: -8px;
+    right: 0;
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card {
+    --home-card-fade-in: none;
+  }
+}
