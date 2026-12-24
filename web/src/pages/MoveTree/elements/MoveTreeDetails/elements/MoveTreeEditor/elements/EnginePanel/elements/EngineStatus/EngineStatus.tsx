@@ -1,6 +1,6 @@
-import type { EngineScore } from '../EngineScore/EngineScore';
-import { formatScore } from '../formatScore/formatScore';
-import { isWhiteAhead } from '../isWhiteAhead/isWhiteAhead';
+import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
+import { formatScore } from './elements/formatScore/formatScore';
+import { isWhiteAhead } from './elements/isWhiteAhead/isWhiteAhead';
 import './EngineStatus.css';
 
 type EngineStatusProps = {

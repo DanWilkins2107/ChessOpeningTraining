@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Engine } from '../Engine/Engine';
-import type { EngineSettings } from '../EngineSettings/EngineSettings';
-import { stubEngineLines } from '../stubEngineLines/stubEngineLines';
+import type { Engine } from '../../shared/Engine/Engine';
+import type { EngineSettings } from '../../shared/EngineSettings/EngineSettings';
+import { stubEngineLines } from './elements/stubEngineLines/stubEngineLines';
 
 const DEPTH_MS = 90;
 const DEEPEST = 99;

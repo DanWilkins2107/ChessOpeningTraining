@@ -1,5 +1,5 @@
 import { Chess } from 'chess.ts';
-import type { EngineLine } from '../EngineLine/EngineLine';
+import type { EngineLine } from '../../../../shared/EngineLine/EngineLine';
 
 const LINE_LENGTH = 12;
 

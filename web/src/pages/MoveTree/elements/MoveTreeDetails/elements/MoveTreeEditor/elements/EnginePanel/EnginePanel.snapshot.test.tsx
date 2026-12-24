@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { buildEngine } from '../Engine/Engine.builder.test';
+import { buildEngine } from '../../shared/Engine/Engine.builder.test';
 import { EnginePanel } from './EnginePanel';
 
 describe('EnginePanel', () => {

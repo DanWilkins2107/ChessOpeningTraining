@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import type { Engine } from '../Engine/Engine';
-import { buildEngine } from '../Engine/Engine.builder.test';
+import type { Engine } from '../../shared/Engine/Engine';
+import { buildEngine } from '../../shared/Engine/Engine.builder.test';
 import { EnginePanel } from './EnginePanel';
 
 const renderPanel = (overrides: Partial<Engine> = {}) =>

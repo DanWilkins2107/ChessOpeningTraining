@@ -1,5 +1,5 @@
-import type { Engine } from '../Engine/Engine';
-import { EngineStatus } from '../EngineStatus/EngineStatus';
+import type { Engine } from '../../shared/Engine/Engine';
+import { EngineStatus } from './elements/EngineStatus/EngineStatus';
 import './EnginePanel.css';
 
 export function EnginePanel({ engine }: { engine: Engine }) {

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { EngineSettings } from '../EngineSettings/EngineSettings';
+import type { EngineSettings } from '../../shared/EngineSettings/EngineSettings';
 import { useStubEngine } from './useStubEngine';
 
 const KING_AND_PAWN = '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1';
