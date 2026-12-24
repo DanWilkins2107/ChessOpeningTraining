@@ -1,5 +1,6 @@
 import {
   act,
+  cleanup,
   fireEvent,
   screen,
   waitFor,
@@ -8,13 +9,15 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { localDay } from './elements/HomeCards/shared/localDay/localDay';
+import { localDay } from '../../shared/localDay/localDay';
 import {
   adminClient,
   createTestUser,
   registerTestUser,
 } from '../../tests-shared/testUser';
 import { failRequestsTo } from './tests-shared/failRequestsTo';
+import { insertRow } from './tests-shared/insertRow';
+import { newestMoveTree } from './tests-shared/newestMoveTree';
 
 const pageUser = registerTestUser();
 
@@ -38,27 +41,41 @@ const listedRows = async () =>
 
 type Client = Awaited<ReturnType<typeof pageUser.signedInClient>>;
 
-async function insert(
-  client: Client,
-  table: 'folders' | 'move_trees',
-  row: Record<string, string>,
-) {
-  const { data, error } = await client
-    .from(table)
-    .insert(row)
-    .select('id')
-    .single();
-  if (error) throw error;
-  return data.id;
+const rowNamed = (name: string) => {
+  const row = screen.getByText(name).closest<HTMLElement>('[data-tree-row]');
+  if (row === null) throw new Error(`${name} is not in a row`);
+  return row;
+};
+
+// Drags a repertoire row by its handle onto the upper half of another. The
+// other row may only show up once the drag starts.
+async function dragRow(name: string, onto: string) {
+  const handle = rowNamed(name).querySelector('.drag-handle');
+  if (handle === null) throw new Error(`${name} has no drag handle`);
+  // jsdom has no layout, pointer capture, media queries or Web Animations.
+  // Rows measure 0 tall at 0 down, so a pointer at -1 is over an upper half.
+  HTMLElement.prototype.setPointerCapture = vi.fn();
+  Element.prototype.animate = () =>
+    // as-reason: the drag only awaits finished.
+    ({ finished: Promise.resolve() }) as unknown as Animation;
+  // as-reason: the slide only reads matches.
+  window.matchMedia = () => ({ matches: true }) as MediaQueryList;
+  fireEvent.pointerDown(handle, { button: 0 });
+  const target = rowNamed(onto);
+  document.elementFromPoint = () => target;
+  fireEvent.pointerMove(handle, { clientY: -1 });
+  await act(async () => {
+    fireEvent.pointerUp(handle);
+  });
 }
 
 async function seedRepertoire(client: Client) {
-  await insert(client, 'folders', { name: 'Caro-Kann' });
-  const london = await insert(client, 'folders', { name: 'London' });
-  await insert(client, 'move_trees', { name: 'Scotch', side: 'white' });
-  await insert(client, 'move_trees', { name: 'Sicilian', side: 'black' });
-  await insert(client, 'folders', { name: 'Nested', parent_id: london });
-  await insert(client, 'move_trees', {
+  await insertRow(client, 'folders', { name: 'Caro-Kann' });
+  const london = await insertRow(client, 'folders', { name: 'London' });
+  await insertRow(client, 'move_trees', { name: 'Scotch', side: 'white' });
+  await insertRow(client, 'move_trees', { name: 'Sicilian', side: 'black' });
+  await insertRow(client, 'folders', { name: 'Nested', parent_id: london });
+  await insertRow(client, 'move_trees', {
     name: 'Filed',
     side: 'white',
     folder_id: london,
@@ -90,6 +107,79 @@ async function submitFolderNamed(name: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Create' }));
 }
 
+async function submitMoveTreeNamed(name: string) {
+  fireEvent.change(await screen.findByLabelText('Move tree name'), {
+    target: { value: name },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+}
+
+it('creates a first move tree from the empty state and lists it', async () => {
+  // Given a signed-in user with nothing yet
+  const starting = await createTestUser();
+  await starting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they create a move tree from the empty state
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Create move tree' }),
+  );
+  await submitMoveTreeNamed('Najdorf');
+
+  // Then the naming row closes, the move tree is listed and saved outside any
+  // folder, and focus is on New move tree
+  await waitFor(() =>
+    expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument(),
+  );
+  expect(await listedRows()).toEqual(['Najdorf']);
+  expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus();
+  expect(await newestMoveTree()).toEqual({
+    folder_id: null,
+    name: 'Najdorf',
+    side: 'white',
+  });
+});
+
+it('creates a move tree with New move tree, after the existing ones', async () => {
+  // Given a signed-in user who already has a folder and a move tree
+  const creating = await createTestUser();
+  const client = await creating.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'move_trees', { name: 'Scotch', side: 'white' });
+  await creating.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they open New move tree and name one
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // Then it is listed last, and focus is back on New move tree
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(await listedRows()).toEqual(['Slav', 'Scotch', 'Dutch']);
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus(),
+  );
+});
+
+it('lists a move tree still being saved when New folder is opened', async () => {
+  // Given a user with a folder who has just submitted a move tree
+  const switching = await createTestUser();
+  const client = await switching.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await switching.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
+  await submitMoveTreeNamed('Dutch');
+
+  // When they open New folder before it has saved
+  fireEvent.click(screen.getByRole('button', { name: 'New folder' }));
+
+  // Then the move tree is still listed, and the folder row stays open and
+  // focused
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
 it('creates a first folder from the empty state and lists it', async () => {
   // Given a signed-in user with nothing yet
   await pageUser.signIn();
@@ -118,7 +208,7 @@ it('creates a folder with New folder, after the existing ones', async () => {
   // Given a signed-in user who already has a folder
   const creating = await createTestUser();
   const client = await creating.signedInClient();
-  await insert(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Slav' });
   await creating.signIn();
   await renderSettledAt('/repertoire');
 
@@ -133,6 +223,53 @@ it('creates a folder with New folder, after the existing ones', async () => {
   await waitFor(() =>
     expect(screen.getByRole('button', { name: 'New folder' })).toHaveFocus(),
   );
+});
+
+it('lists a move tree that saves after its row was swapped for the folder one', async () => {
+  // Given a user who has just submitted a new move tree
+  const swapping = await createTestUser();
+  const client = await swapping.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await swapping.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'New move tree in Slav' }),
+  );
+  await submitMoveTreeNamed('Dutch');
+
+  // When they press the folder's New folder before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Slav' }));
+
+  // Then the move tree is still listed, and the folder row stays open
+  expect(
+    await screen.findByRole('link', { name: /Dutch/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
+
+it('leaves focus on a name being typed in one folder when a save in another finishes', async () => {
+  // Given a user who has just submitted a new move tree in one folder
+  const moving = await createTestUser();
+  const client = await moving.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Benoni' });
+  await moving.signIn();
+  await renderSettledAt('/repertoire');
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Slav',
+  });
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Exchange');
+
+  // When they start naming a folder in the other before it saves
+  fireEvent.click(screen.getByRole('button', { name: 'New folder in Benoni' }));
+
+  // Then the first folder's row closes without taking focus
+  await waitFor(() =>
+    expect(newTree).toHaveAttribute('aria-expanded', 'false'),
+  );
+  expect(screen.getByRole('link', { name: /Exchange/ })).toBeInTheDocument();
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
 });
 
 it('closes the naming row on Escape, back to the empty state', async () => {
@@ -160,7 +297,7 @@ it('closes the naming row on Escape, back to New folder', async () => {
   // Given a user with a folder and the naming row open
   const escaping = await createTestUser();
   const client = await escaping.signedInClient();
-  await insert(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Slav' });
   await escaping.signIn();
   await renderSettledAt('/repertoire');
   const newFolder = await screen.findByRole('button', { name: 'New folder' });
@@ -179,7 +316,7 @@ it('closes the naming row when New folder is pressed again', async () => {
   // Given a user with a folder and the naming row open
   const closing = await createTestUser();
   const client = await closing.signedInClient();
-  await insert(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Slav' });
   await closing.signIn();
   await renderSettledAt('/repertoire');
   const newFolder = await screen.findByRole('button', { name: 'New folder' });
@@ -259,11 +396,49 @@ it('expands a folder in place to show its move trees', async () => {
   ).toBeInTheDocument();
 });
 
+it('creates a subfolder inside a folder, then a move tree inside that', async () => {
+  // Given a user with a London folder
+  const nesting = await createTestUser();
+  const client = await nesting.signedInClient();
+  const londonId = await insertRow(client, 'folders', { name: 'London' });
+  await nesting.signIn();
+  await renderSettledAt('/repertoire');
+  const newSubfolder = await screen.findByRole('button', {
+    name: 'New folder in London',
+  });
+
+  // When they create a subfolder in it
+  fireEvent.click(newSubfolder);
+  await submitFolderNamed('Sidelines');
+
+  // Then it is listed and filed inside London, with focus back on the button
+  const newTree = await screen.findByRole('button', {
+    name: 'New move tree in Sidelines',
+  });
+  await waitFor(() => expect(newSubfolder).toHaveFocus());
+  const { data: subfolder } = await supabase
+    .from('folders')
+    .select('id, parent_id')
+    .eq('name', 'Sidelines')
+    .single();
+  expect(subfolder?.parent_id).toBe(londonId);
+
+  // When they create a move tree in the subfolder
+  fireEvent.click(newTree);
+  await submitMoveTreeNamed('Jobava');
+
+  // Then it is listed and filed there
+  expect(
+    await screen.findByRole('link', { name: /Jobava/ }),
+  ).toBeInTheDocument();
+  expect((await newestMoveTree())?.folder_id).toBe(subfolder?.id);
+});
+
 it('lists move trees when there are no folders', async () => {
   // Given a user with a top-level move tree and no folders
   const treesOnly = await createTestUser();
   const client = await treesOnly.signedInClient();
-  await insert(client, 'move_trees', { name: 'Scotch', side: 'white' });
+  await insertRow(client, 'move_trees', { name: 'Scotch', side: 'white' });
   await treesOnly.signIn();
 
   // When the page renders
@@ -281,7 +456,7 @@ it('leaves focus alone when the page loads', async () => {
   // Given a user with a folder
   const loading = await createTestUser();
   const client = await loading.signedInClient();
-  await insert(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Slav' });
   await loading.signIn();
 
   // When the page renders
@@ -487,4 +662,82 @@ it('shows the train and daily test cards together, once both have loaded', async
   expect(
     screen.queryByRole('status', { name: /^Loading/ }),
   ).not.toBeInTheDocument();
+});
+
+it('keeps a dragged order when the repertoire is opened again', async () => {
+  // Given a user with Scotch then Sicilian at the top level
+  const dragging = await createTestUser();
+  await seedRepertoire(await dragging.signedInClient());
+  await dragging.signIn();
+  await renderSettledAt('/repertoire');
+  await screen.findByText('Sicilian');
+
+  // When they drag Sicilian above Scotch
+  await dragRow('Sicilian', 'Scotch');
+
+  // Then it is listed above at once, and still is on opening the page again
+  const reordered = ['Caro-Kann', 'London', 'Sicilian', 'Scotch'];
+  await waitFor(async () => expect(await listedRows()).toEqual(reordered));
+  await waitFor(async () => {
+    const { data } = await supabase
+      .from('move_trees')
+      .select('name')
+      .is('folder_id', null)
+      .order('position');
+    expect(data).toEqual([{ name: 'Sicilian' }, { name: 'Scotch' }]);
+  });
+  cleanup();
+  await renderSettledAt('/repertoire');
+  await screen.findByText('Sicilian');
+  expect(await listedRows()).toEqual(reordered);
+});
+
+it('drags a move tree out of its folder when the top level has none', async () => {
+  // Given a user whose only move tree is in their London folder, opened
+  const filing = await createTestUser();
+  const client = await filing.signedInClient();
+  const london = await insertRow(client, 'folders', { name: 'London' });
+  await insertRow(client, 'move_trees', {
+    name: 'Filed',
+    side: 'white',
+    folder_id: london,
+  });
+  await filing.signIn();
+  await renderSettledAt('/repertoire');
+  fireEvent.click(await screen.findByRole('button', { name: 'London' }));
+
+  // When they drag it onto the row for moving it out
+  await dragRow('Filed', 'Move out of folder');
+
+  // Then London is empty, and the move tree is saved at the top level
+  expect(await screen.findByText('Empty folder')).toBeInTheDocument();
+  expect(screen.queryByText('Move out of folder')).not.toBeInTheDocument();
+  await waitFor(async () => {
+    const { data } = await supabase.from('move_trees').select('folder_id');
+    expect(data).toEqual([{ folder_id: null }]);
+  });
+});
+
+it('puts a dragged row back and says so when the move fails to save', async () => {
+  // Given a user whose moves fail to save
+  const failing = await createTestUser();
+  await seedRepertoire(await failing.signedInClient());
+  await failing.signIn();
+  await renderSettledAt('/repertoire');
+  await screen.findByText('Sicilian');
+  failRequestsTo('/rest/v1/rpc/move_move_tree');
+
+  // When they drag Sicilian above Scotch
+  await dragRow('Sicilian', 'Scotch');
+
+  // Then a message says it wasn't saved, and Scotch is above again
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't save the new order, try again",
+  );
+  expect(await listedRows()).toEqual([
+    'Caro-Kann',
+    'London',
+    'Scotch',
+    'Sicilian',
+  ]);
 });

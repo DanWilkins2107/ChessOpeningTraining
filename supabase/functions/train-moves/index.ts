@@ -31,7 +31,9 @@ async function handleTraining(request: Request) {
   );
   if (!event.success) return respond({ error: event.error.message }, 400);
 
-  await trainMove(sql, userId, event.data);
+  if ((await trainMove(sql, userId, event.data)) === 'moveNotFound') {
+    return respond({ error: 'Move not found' }, 409);
+  }
   return new Response(null, { status: 204, headers: corsHeaders });
 }
 

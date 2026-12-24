@@ -16,6 +16,13 @@ create table public.folders (
 );
 
 revoke all on table public.folders from anon, authenticated;
+-- Accessed by functions:
+--   append_folder_position (invoker)
+--   enforce_folders_per_owner_limit (invoker)
+--   get_repertoire (invoker)
+--   move_folder (definer)
+--   move_move_tree (definer)
+--   validate_folder_nesting (invoker)
 
 grant select on table public.folders to authenticated;
 create policy "Owners read their folders" on public.folders

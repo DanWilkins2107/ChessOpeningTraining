@@ -6,6 +6,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
 import config from '../../../vite.config';
 
 const ATTACKER = 'https://attacker.example';
+const LICHESS = 'https://explorer.lichess.org';
 
 const app: InlineConfig = {
   ...config,
@@ -103,18 +104,21 @@ it('blocks a script from another origin', async () => {
   ]);
 });
 
-it('lets the app reach Supabase but blocks requests anywhere else', async () => {
+it('lets the app reach Supabase and the opening book but blocks requests anywhere else', async () => {
   // Given the production build loaded in Chromium
   const { page, violations } = await openProductionBuild();
+  // mock-reason: Lichess is a live third party. The browser applies the policy
+  // before a request gets this far.
+  await page.route(`${LICHESS}/**`, (route) => route.abort());
 
-  // When it requests Supabase, then another origin
+  // When it requests Supabase and Lichess, then another origin
   await page.evaluate(
     async (urls) => {
       for (const url of urls) {
         await fetch(url).catch(() => undefined);
       }
     },
-    [import.meta.env.VITE_SUPABASE_URL, ATTACKER],
+    [import.meta.env.VITE_SUPABASE_URL, LICHESS, ATTACKER],
   );
 
   // Then only the other origin is blocked

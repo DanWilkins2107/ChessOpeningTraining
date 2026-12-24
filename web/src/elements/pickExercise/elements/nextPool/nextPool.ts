@@ -14,7 +14,7 @@ const ENOUGH_WORK = 15;
 export const nextPool = (
   trees: Trees,
   { exercises, pool }: TrainingSession,
-  random: () => number = Math.random,
+  random: () => number,
 ): Exercise[] => {
   const work = (exercise: Exercise) => levelWeight(trees, exercise);
   const kept = exercises.filter((exercise) => staysIn(exercise, pool));

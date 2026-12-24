@@ -1,9 +1,31 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
+import {
+  bookReply,
+  stubLichessBook,
+} from '../../../../tests-shared/lichessBook';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const BOOK: Record<string, ReturnType<typeof bookReply>> = {
+  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR': bookReply(['e4', 2, 1, 1]),
+  'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR': bookReply(['e5', 2, 1, 1]),
+  'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR': bookReply([
+    'Nf3',
+    2,
+    1,
+    1,
+  ]),
+};
+
+const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
+
 const renderEditor = async () => {
-  render(<MoveTreeEditor name="Italian" side="white" />);
+  render(withQueryClient(<MoveTreeEditor name="Italian" side="white" />));
   await screen.findByRole('grid', { name: 'Chess board' });
 };
 
@@ -19,15 +41,15 @@ const play = async (from: string, to: string) => {
   });
 };
 
-const listedMoves = () =>
-  within(screen.getByRole('tabpanel'))
-    .queryAllByRole('button')
-    .map((button) => button.textContent);
+const moveButtons = () =>
+  within(screen.getByRole('tabpanel')).queryAllByRole('button', {
+    name: /^\d+\./,
+  });
+
+const listedMoves = () => moveButtons().map((button) => button.textContent);
 
 const currentMove = () =>
-  within(screen.getByRole('tabpanel'))
-    .queryAllByRole('button')
-    .find((button) => button.getAttribute('aria-current') === 'true')
+  moveButtons().find((button) => button.getAttribute('aria-current') === 'true')
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
@@ -46,6 +68,25 @@ it('shows the empty state until a move is played', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
   expect(nav('Back')).toBeDisabled();
   expect(nav('Forward')).toBeDisabled();
+});
+
+it('shows the editing tools above the moves once a move is played', async () => {
+  // Given an empty tree, with no editing tools
+  await renderEditor();
+  expect(
+    screen.queryByRole('region', { name: 'Editing tools' }),
+  ).not.toBeInTheDocument();
+
+  // When a move is played
+  await play('e2', 'e4');
+
+  // Then the tools come before it on the Moves tab
+  const tools = within(screen.getByRole('tabpanel')).getByRole('region', {
+    name: 'Editing tools',
+  });
+  expect(tools.compareDocumentPosition(moveButtons()[0])).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
 });
 
 it('plays moves into the tree and lists them', async () => {
@@ -149,4 +190,94 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
     'true',
   );
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
+});
+
+it('plays a book move onto the board and into the tree', async () => {
+  // Given 1. e4, on the Book tab
+  stubEditorBook();
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // When the book's e5 is clicked
+  fireEvent.click(await screen.findByRole('button', { name: 'Play e5' }));
+
+  // Then it is on the board, the book shows the replies, and the tree lists it
+  expect(editorSquare('e5')).toHaveAccessibleName('e5, black pawn');
+  expect(
+    await screen.findByRole('button', { name: 'Play Nf3' }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+});
+
+it('asks for book moves only while the Book tab is open', async () => {
+  // Given 1. e4 on the Moves tab, for longer than the pause before asking
+  const book = stubEditorBook();
+  await renderEditor();
+  await play('e2', 'e4');
+  await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
+  expect(book).not.toHaveBeenCalled();
+
+  // When the Book tab is opened
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+
+  // Then it asks once, for the position on the board
+  await screen.findByRole('button', { name: 'Play e5' });
+  expect(book).toHaveBeenCalledOnce();
+});
+
+it('keeps focus in the Book tab after a book move is played', async () => {
+  // Given the Book tab, with the e4 button focused
+  stubEditorBook();
+  await renderEditor();
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+  const button = await screen.findByRole('button', { name: 'Play e4' });
+  button.focus();
+
+  // When it is pressed
+  fireEvent.click(button);
+
+  // Then the button is gone, and the tab's panel has the focus
+  expect(button).not.toBeInTheDocument();
+  expect(screen.getByRole('tabpanel', { name: 'Book' })).toHaveFocus();
+});
+
+it('promotes a sideline above the move before it', async () => {
+  // Given 1. e4 e5, with c5 and then c6 as sidelines, on c6
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c6');
+  fireEvent.click(nav('Editing tools'));
+
+  // When it is promoted
+  fireEvent.click(nav('Promote'));
+
+  // Then it passes c5 only, and is still the current move
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c6', 'c5']);
+  expect(currentMove()).toBe('c6');
+});
+
+it('makes a line the main line from a move deep in a sideline', async () => {
+  // Given 1. e4 e5 with the sideline 1... c5 2. Nf3, on Nf3
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c5');
+  await play('g1', 'f3');
+  fireEvent.click(nav('Editing tools'));
+  expect(nav('Promote')).toBeDisabled();
+
+  // When it is made the main line
+  fireEvent.click(nav('Make main line'));
+
+  // Then e5 is the sideline, Nf3 is still current and there is no more to do
+  expect(listedMoves()).toEqual(['e4', 'c5', 'e5', 'Nf3']);
+  expect(currentMove()).toBe('Nf3');
+  expect(nav('Make main line')).toBeDisabled();
 });

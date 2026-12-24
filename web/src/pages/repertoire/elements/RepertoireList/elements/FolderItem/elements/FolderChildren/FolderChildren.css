@@ -1,9 +1,0 @@
-.folder-children {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  margin: 0 0 0 1.75rem;
-  padding: 0 0 0 0.5rem;
-  border-left: 2px solid var(--surface-page);
-  list-style: none;
-}
