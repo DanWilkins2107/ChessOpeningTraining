@@ -4,7 +4,7 @@ import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 import { move, rated } from '../../tests-shared/moveNode';
 
 const RUY = ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5'];
-const ruyLopez = ([e4, e5, Nf3, Nc6, Bb5]: number[]) => ({
+const ruyLopezRated = ([e4, e5, Nf3, Nc6, Bb5]: number[]) => ({
   white: [
     rated(
       e4,
@@ -16,33 +16,28 @@ const ruyLopez = ([e4, e5, Nf3, Nc6, Bb5]: number[]) => ({
 });
 
 it.each([
-  ['the first move below 5', [5, 0, 4, 0, 5], ['Nf3', 'Bb5']],
-  ['the first move when all are at 5', [5, 0, 5, 0, 5], ['e4', 'Nf3', 'Bb5']],
-])('starts a line at %s', (_, confidences, expected) => {
-  // Given a white line with those confidences
-  const trees = ruyLopez(confidences);
+  ['line', 'the first below 5', [5, 0, 4, 0, 5], ['Nf3', 'Bb5']],
+  [
+    'line',
+    'the first when all are at 5',
+    [5, 0, 5, 0, 5],
+    ['e4', 'Nf3', 'Bb5'],
+  ],
+  ['otherColour', 'the first below 2', [0, 2, 0, 1, 0], ['Nc6']],
+  [
+    'otherColour',
+    'the first when all are at 2',
+    [0, 2, 0, 2, 0],
+    ['e5', 'Nc6'],
+  ],
+] as const)('starts a %s exercise at %s', (type, _, confidences, expected) => {
+  // Given a white line with those confidences and no alternatives
+  const trees = ruyLopezRated([...confidences]);
 
-  // When the line starts
-  const play = startExercise(trees, buildExercise({ type: 'line', path: RUY }));
+  // When the exercise starts
+  const play = startExercise(trees, buildExercise({ type, path: RUY }));
 
-  // Then it asks for your moves from there to the end
-  expect(play.toPlay.map((path) => path.at(-1))).toEqual(expected);
-});
-
-it.each([
-  ['the first move below 2', [0, 2, 0, 1, 0], ['Nc6']],
-  ['the first move when all are at 2', [0, 2, 0, 2, 0], ['e5', 'Nc6']],
-])('starts an other-colour line at %s', (_, confidences, expected) => {
-  // Given a white tree whose lone replies have those confidences
-  const trees = ruyLopez(confidences);
-
-  // When the other-colour line starts
-  const play = startExercise(
-    trees,
-    buildExercise({ type: 'otherColour', path: RUY }),
-  );
-
-  // Then it asks for the opponent's moves from there to the last one
+  // Then it asks for the player's moves from there to their last
   expect(play.toPlay.map((path) => path.at(-1))).toEqual(expected);
 });
 
