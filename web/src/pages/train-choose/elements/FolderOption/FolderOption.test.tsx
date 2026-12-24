@@ -34,7 +34,8 @@ const renderFolderOption = (
   return onToggle;
 };
 
-const tick = () => screen.getByRole('checkbox', { name: 'All of Sicilian' });
+const tick = (name = 'All of Sicilian') =>
+  screen.getByRole('checkbox', { name });
 
 it('starts closed, and opens to its folders and move trees', () => {
   // Given a closed folder
@@ -68,10 +69,11 @@ it('says how many are chosen when only some are', () => {
   // When it renders
   renderFolderOption(['t2']);
 
-  // Then it is part ticked, with the count beside it
-  expect(tick()).toBePartiallyChecked();
-  expect(tick()).not.toBeChecked();
-  expect(tick().parentElement).toHaveTextContent('1 of 2');
+  // Then it is part ticked, with the count in its name and beside it
+  const partTick = tick('All of Sicilian, 1 of 2 chosen');
+  expect(partTick).toBePartiallyChecked();
+  expect(partTick).not.toBeChecked();
+  expect(partTick.parentElement).toHaveTextContent('1 of 2');
 });
 
 it.each([

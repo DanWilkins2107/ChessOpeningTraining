@@ -47,12 +47,10 @@ exports[`FolderOption > matches snapshot 1`] = `
           <span
             class="folder-option-count"
           >
-            1
-             of 
-            2
+            1 of 2
           </span>
           <input
-            aria-label="All of London"
+            aria-label="All of London, 1 of 2 chosen"
             class="tick"
             type="checkbox"
           />

@@ -27,6 +27,7 @@ export function FolderOption({
   const inside = treesInFolder(folderId, folders, moveTrees);
   const count = inside.filter(({ id }) => chosen.has(id)).length;
   const partial = count > 0 && count < inside.length;
+  const progress = `${count} of ${inside.length}`;
 
   return (
     <li>
@@ -38,13 +39,9 @@ export function FolderOption({
           onToggle={() => setExpanded(!expanded)}
         />
         <label className="folder-option-tick">
-          {partial && (
-            <span className="folder-option-count">
-              {count} of {inside.length}
-            </span>
-          )}
+          {partial && <span className="folder-option-count">{progress}</span>}
           <Tick
-            label={`All of ${name}`}
+            label={`All of ${name}${partial ? `, ${progress} chosen` : ''}`}
             checked={count > 0 && !partial}
             partial={partial}
             disabled={inside.length === 0}
