@@ -1,3 +1,4 @@
+import type { DailyTestState } from '../DailyTestState/DailyTestState';
 import { HomeCard } from '../HomeCard/HomeCard';
 import rook from '../../../../shared/pieces/bR.svg';
 import {
@@ -6,11 +7,6 @@ import {
   DAILY_TEST_ROUTE_PATH,
 } from './DailyTestCard.constants';
 import './DailyTestCard.css';
-
-export type DailyTestState =
-  | { status: 'not-started' }
-  | { status: 'in-progress'; linesDone: number }
-  | { status: 'done'; score: number };
 
 const ACTION_TEXT = {
   'not-started': 'Start test',
