@@ -17,7 +17,8 @@ export type ModuleSources = Record<string, string>;
 const SOURCE = /\.(tsx?|css|svg)$/;
 const TEST = /\.test\.tsx?$/;
 const TEST_HELPER_FOLDER = 'tests-shared';
-const PLACEMENT_FOLDERS = ['elements', 'shared', TEST_HELPER_FOLDER];
+const MODULE_FOLDERS = ['elements', 'shared'];
+const PLACEMENT_FOLDERS = [...MODULE_FOLDERS, TEST_HELPER_FOLDER];
 const RELATIVE_IMPORT = /\b(?:from|import)\s*\(?\s*['"](\.[^'"]*)['"]/g;
 const RESOLVED_EXTENSIONS = ['', '.ts', '.tsx'];
 
@@ -81,7 +82,7 @@ function misplacements(sources: ModuleSources): Record<string, string> {
       ...new Set(
         (consumers[unit] ?? [])
           .filter((consumer) => isTestCode(consumer) === helper)
-          .map(owningFolder),
+          .map(helper ? levelFolder : owningFolder),
       ),
     ].sort();
     if (owners.length === 0) continue;
@@ -117,7 +118,7 @@ function importedUnits(
     .map((target) => resolveModule(target, sources))
     .filter((resolved) => resolved !== null)
     .map(unitOf)
-    .filter((unit) => unit !== unitOf(file));
+    .filter((unit) => unit !== file && !file.startsWith(`${unit}/`));
 }
 
 function importedModules(file: string, text: string): string[] {
@@ -161,13 +162,22 @@ function declaredFolder(modulePath: string): string | null {
   return innermost === -1 ? null : folders.slice(0, innermost + 1).join('/');
 }
 
-function owningFolder(modulePath: string): string {
-  const folder = declaredFolder(modulePath) ?? modulePath;
-  return collapsePages(path.posix.dirname(folder));
+const owningFolder = (modulePath: string) =>
+  collapsePages(path.posix.dirname(modulePath));
+
+// Module folders hold no tests-shared, so a test helper is placed by the page
+// or src folder above them.
+function levelFolder(modulePath: string): string {
+  const folders = modulePath.split('/').slice(0, -1);
+  const outermost = folders.findIndex((folder) =>
+    PLACEMENT_FOLDERS.includes(folder),
+  );
+  const level = outermost === -1 ? folders : folders.slice(0, outermost);
+  return collapsePages(level.join('/'));
 }
 
 function requiredFolder(owners: string[], helper: boolean): string {
-  const shared = collapsePages(owners.reduce(commonPrefix));
+  const shared = holdingFolder(owners.reduce(commonPrefix));
   if (helper) return `${shared}/${TEST_HELPER_FOLDER}`;
   return `${shared}/${owners.length === 1 ? 'elements' : 'shared'}`;
 }
@@ -178,6 +188,13 @@ function commonPrefix(left: string, right: string): string {
   while (shared < a.length && a[shared] === b[shared]) shared += 1;
   return a.slice(0, shared).join('/');
 }
+
+const holdingFolder = (folder: string) =>
+  collapsePages(
+    MODULE_FOLDERS.includes(path.posix.basename(folder))
+      ? path.posix.dirname(folder)
+      : folder,
+  );
 
 const collapsePages = (folder: string) =>
   folder === 'src/pages' ? 'src' : folder;

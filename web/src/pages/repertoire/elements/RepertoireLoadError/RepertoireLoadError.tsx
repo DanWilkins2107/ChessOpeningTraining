@@ -1,5 +1,5 @@
 import { ErrorMessage } from '../../../../shared/ErrorMessage/ErrorMessage';
-import { RepertoireHeader } from '../RepertoireHeader/RepertoireHeader';
+import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 
 export function RepertoireLoadError() {
   return (
