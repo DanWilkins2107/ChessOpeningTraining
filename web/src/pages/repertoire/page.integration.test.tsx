@@ -8,7 +8,7 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
 import { renderSettledAt } from '../../tests-shared/renderAt';
-import { localDay } from './elements/HomeCards/shared/localDay/localDay';
+import { localDay } from '../../shared/localDay/localDay';
 import {
   adminClient,
   createTestUser,
