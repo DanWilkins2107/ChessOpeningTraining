@@ -1,0 +1,58 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RenameMoveTreeForm > matches snapshot 1`] = `
+<div>
+  <form
+    class="rename-form rename-form-row"
+  >
+    <div
+      class="rename-form-fields"
+    >
+      <span
+        class="rename-form-tile"
+      >
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="black pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/bP.svg"
+          />
+        </span>
+      </span>
+      <input
+        aria-label="Move tree name"
+        autocomplete="off"
+        class="name-input"
+        maxlength="100"
+        required=""
+        type="text"
+        value="Italian"
+      />
+      <button
+        class="button"
+        type="submit"
+      >
+        Save
+      </button>
+      <button
+        aria-label="Cancel rename"
+        class="icon-button"
+        title="Cancel"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="close-icon"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M6 6l12 12M18 6L6 18"
+          />
+        </svg>
+      </button>
+    </div>
+  </form>
+</div>
+`;
