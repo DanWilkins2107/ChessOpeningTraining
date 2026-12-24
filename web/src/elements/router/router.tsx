@@ -29,7 +29,7 @@ import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { DailyTestPage } from '../../pages/daily-test/page';
-import { DAILY_TEST_ROUTE_PATH } from '../../pages/repertoire/elements/DailyTestCard/DailyTestCard.constants';
+import { DAILY_TEST_ROUTE_PATH } from '../../pages/repertoire/elements/HomeCards/shared/DailyTestCard/DailyTestCard.constants';
 
 export const router = createBrowserRouter([
   {

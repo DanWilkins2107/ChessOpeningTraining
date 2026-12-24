@@ -1,0 +1,309 @@
+/* Prototype: the side panel options, on top of page.css. */
+
+/* ---- Shared ---- */
+
+.daily-test-prompt {
+  align-self: stretch;
+}
+
+.daily-test-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.daily-test-king {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+}
+
+.daily-test-king img {
+  width: 44px;
+  height: 44px;
+}
+
+.daily-test-action {
+  width: 100%;
+  margin-top: auto;
+}
+
+.daily-test-action .button,
+.daily-test-back {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.daily-test-back {
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.daily-test-back:hover {
+  background: var(--accent-hover);
+  color: var(--surface-raised);
+}
+
+.daily-test-asked-chip {
+  display: inline-block;
+  min-width: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--highlight);
+  text-align: center;
+}
+
+.daily-test-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.daily-test-inline-move {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.daily-test-inline .daily-test-moves-number {
+  font-weight: 400;
+}
+
+/* The rook sits clear of the progress bar. */
+.daily-test-progress-piece {
+  top: 8px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.3;
+}
+
+/* ---- A: tidied. Same two cards, filling the board's height. ---- */
+
+[data-variant] .daily-test-moves-row {
+  padding: 3px 0;
+}
+
+[data-variant] .daily-test-move-asked {
+  justify-self: start;
+  min-width: 2.5rem;
+  margin-left: 2px;
+  padding: 0.125rem var(--gap-sm);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+/* ---- B: one panel. Progress is its header, Skip its footer. ---- */
+
+.daily-test-page[data-variant='b'] {
+  row-gap: 0;
+}
+
+[data-variant='b'] .daily-test-progress {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: none;
+}
+
+[data-variant='b'] .daily-test-prompt {
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/* B shows the move table on desktop and the shorter inline moves on mobile. */
+[data-variant='b'] .daily-test-inline {
+  display: none;
+  order: 1;
+}
+
+[data-variant='b'] .daily-test-moves {
+  order: 1;
+  border-top: 1px solid var(--border);
+}
+
+[data-variant='b'] .daily-test-feedback {
+  order: 2;
+  margin-top: auto;
+}
+
+[data-variant='b'] .daily-test-action {
+  order: 3;
+}
+
+[data-variant='b'] .daily-test-feedback ~ .daily-test-action,
+[data-variant='c'] .daily-test-inline + .daily-test-action,
+[data-variant='c'] .daily-test-hero + .daily-test-action {
+  margin-top: 0;
+}
+
+/* ---- C: prompt first. Numbered lines, then a big prompt that takes the
+   feedback's colour. ---- */
+
+.daily-test-steps {
+  grid-area: progress;
+}
+
+.daily-test-steps-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.daily-test-steps-heading span {
+  color: var(--ink-muted);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+
+.daily-test-steps-list {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-test-steps-list li {
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.daily-test-steps-list li[data-state='done'] {
+  border-color: transparent;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.daily-test-steps-list li[data-state='current'] {
+  border-color: var(--highlight);
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+[data-variant='c'] .daily-test-prompt {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.daily-test-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--surface-raised);
+  box-shadow: var(--shadow);
+  transition: background 0.2s;
+}
+
+.daily-test-hero[data-tone='right'] {
+  background: var(--accent);
+}
+
+.daily-test-hero[data-tone='wrong'] {
+  background: var(--danger);
+}
+
+.daily-test-hero .daily-test-prompt-heading {
+  font-size: 1.625rem;
+}
+
+.daily-test-hero .daily-test-prompt-source {
+  color: inherit;
+}
+
+.daily-test-hero .daily-test-feedback[data-tone] {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+}
+
+.daily-test-hero[data-tone='right'] .daily-test-king {
+  background: var(--accent-hover);
+}
+
+[data-variant='c'] .daily-test-inline {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+@media (max-width: 760px) {
+  .daily-test-king {
+    width: 44px;
+    height: 44px;
+  }
+
+  .daily-test-king img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .daily-test-progress-piece {
+    top: 5px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .daily-test-hero {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .daily-test-hero .daily-test-prompt-heading {
+    font-size: var(--text-lg);
+  }
+
+  .daily-test-steps-list {
+    margin-top: 8px;
+  }
+
+  [data-variant='c'] .daily-test-inline {
+    padding: 12px 16px;
+  }
+
+  /* The board splits B's panel in two, so round each part. */
+  .daily-test-page[data-variant='b'] {
+    row-gap: 12px;
+  }
+
+  [data-variant='b'] .daily-test-progress {
+    border-radius: var(--radius-md);
+  }
+
+  [data-variant='b'] .daily-test-prompt {
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  [data-variant='b'] .daily-test-moves {
+    display: none;
+  }
+
+  [data-variant='b'] .daily-test-inline {
+    display: flex;
+  }
+}

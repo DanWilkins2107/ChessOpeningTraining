@@ -5,12 +5,16 @@ import type { PartialMove } from 'chess.ts';
 import { Board } from '../../elements/Board/Board';
 import { Button } from '../../shared/Button/Button';
 import rook from '../../shared/pieces/bR.svg';
-import { linePosition } from '../MoveTree/elements/linePosition/linePosition';
+import whiteKing from '../../shared/pieces/wK.svg';
+import blackKing from '../../shared/pieces/bK.svg';
+import { linePosition } from '../MoveTree/elements/MoveTreeDetails/elements/MoveTreeEditor/elements/linePosition/linePosition';
 import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
 import { STUB_LINES } from './stubLines.constants';
 import './page.css';
+import './panels.css';
 
 // Prototype: stub lines, nothing saved. `?line=4` opens on a given line.
+// `?v=a|b|c` picks a side panel: a = tidied, b = one panel, c = prompt first.
 
 type Feedback = { tone: 'right' | 'wrong' | 'skipped'; text: string } | null;
 
@@ -73,8 +77,51 @@ function MovesSoFar({ moves, asking }: { moves: string[]; asking: boolean }) {
   );
 }
 
+function Steps({ done }: { done: number }) {
+  const total = STUB_LINES.length;
+  return (
+    <section className="daily-test-steps">
+      <h1 className="daily-test-steps-heading">
+        Daily test
+        <span>
+          {done < total ? `Line ${done + 1} of ${total}` : 'All done'}
+        </span>
+      </h1>
+      <ol className="daily-test-steps-list" aria-label="Lines">
+        {STUB_LINES.map((_, i) => (
+          <li
+            key={i}
+            data-state={i < done ? 'done' : i === done ? 'current' : 'todo'}
+          >
+            {i < done ? '✓' : i + 1}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function MovesInline({ moves, asking }: { moves: string[]; asking: boolean }) {
+  const cells = asking ? [...moves, '?'] : moves;
+  return (
+    <p className="daily-test-inline" aria-label="Moves so far">
+      {cells.map((san, i) => (
+        <span key={i} className="daily-test-inline-move">
+          {i % 2 === 0 && (
+            <span className="daily-test-moves-number">{i / 2 + 1}.</span>
+          )}
+          <span className={san === '?' ? 'daily-test-asked-chip' : undefined}>
+            {san}
+          </span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function DailyTestPage() {
   const [params] = useSearchParams();
+  const variant = params.get('v') ?? 'a';
   const [index, setIndex] = useState(Number(params.get('line') ?? 1) - 1);
   const [ply, setPly] = useState(STUB_LINES[index]?.startPly ?? 0);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -122,9 +169,39 @@ export function DailyTestPage() {
     setPly(ply + 1);
   };
 
+  const title = (
+    <div className="daily-test-title">
+      <span className="daily-test-king">
+        <img
+          src={finished || line.side === 'white' ? whiteKing : blackKing}
+          alt=""
+        />
+      </span>
+      <div>
+        <h2 className="daily-test-prompt-heading">
+          {finished
+            ? 'Test done'
+            : `${line.side === 'white' ? 'White' : 'Black'} to move`}
+        </h2>
+        <p className="daily-test-prompt-source">
+          {finished ? 'Come back tomorrow for ten more lines.' : line.name}
+        </p>
+      </div>
+    </div>
+  );
+  const status = !finished && (
+    <p
+      className="daily-test-feedback"
+      data-tone={feedback?.tone ?? 'idle'}
+      role="status"
+    >
+      {feedback?.text ?? 'Play the move from your repertoire.'}
+    </p>
+  );
+
   return (
-    <div className="daily-test-page">
-      <Progress done={index} />
+    <div className="daily-test-page" data-variant={variant}>
+      {variant === 'c' ? <Steps done={index} /> : <Progress done={index} />}
       <div className="daily-test-board">
         <Board
           key={index}
@@ -136,38 +213,34 @@ export function DailyTestPage() {
         />
       </div>
       <section className="daily-test-prompt">
-        {finished ? (
-          <>
-            <h2 className="daily-test-prompt-heading">Test done</h2>
-            <p className="daily-test-prompt-source">
-              Come back tomorrow for ten more lines.
-            </p>
-            <Link to={REPERTOIRE_ROUTE_PATH}>Back to repertoire</Link>
-          </>
+        {variant === 'c' ? (
+          <div className="daily-test-hero" data-tone={feedback?.tone ?? 'idle'}>
+            {title}
+            {status}
+          </div>
         ) : (
           <>
-            <div className="daily-test-prompt-title">
-              <span className="daily-test-side" data-side={line.side} />
-              <div>
-                <h2 className="daily-test-prompt-heading">
-                  {line.side === 'white' ? 'White' : 'Black'} to move
-                </h2>
-                <p className="daily-test-prompt-source">{line.name}</p>
-              </div>
-            </div>
-            <p
-              className="daily-test-feedback"
-              data-tone={feedback?.tone ?? 'idle'}
-              role="status"
-            >
-              {feedback?.text ?? 'Play the move from your repertoire.'}
-            </p>
-            <MovesSoFar moves={shown} asking={asking} />
+            {title}
+            {status}
+          </>
+        )}
+        {!finished && variant !== 'c' && (
+          <MovesSoFar moves={shown} asking={asking} />
+        )}
+        {!finished && variant !== 'a' && (
+          <MovesInline moves={shown} asking={asking} />
+        )}
+        <div className="daily-test-action">
+          {finished ? (
+            <Link className="daily-test-back" to={REPERTOIRE_ROUTE_PATH}>
+              Back to repertoire
+            </Link>
+          ) : (
             <Button variant="secondary" disabled={!asking} onClick={skip}>
               Skip move
             </Button>
-          </>
-        )}
+          )}
+        </div>
       </section>
     </div>
   );
