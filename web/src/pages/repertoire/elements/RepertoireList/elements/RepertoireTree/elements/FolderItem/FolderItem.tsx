@@ -9,11 +9,10 @@ import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
 import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
-import { treeRowClass } from '../../shared/treeRowClass/treeRowClass';
+import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../shared/useNamingRow/useNamingRow';
 import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
-import { useTreeDrag } from '../../shared/useTreeDrag/useTreeDrag';
 import './FolderItem.css';
 
 type FolderItemProps = {
@@ -33,14 +32,8 @@ export function FolderItem({
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
-  const treeDrag = useTreeDrag();
+  const { itemClass, rowClass } = useFolderDropClasses(id, expanded);
   useSpringOpen(id, expanded, setExpanded);
-  // A folder dropped after an open one lands below its contents, not its row.
-  const dropBelowContents =
-    expanded &&
-    treeDrag.drop?.mode === 'after' &&
-    treeDrag.drop.targetId === id;
-  const rowDrag = dropBelowContents ? { ...treeDrag, drop: null } : treeDrag;
 
   function toggleNaming(item: NamedItem) {
     // If the folder is closed, its naming row is hidden: show it, don't close it.
@@ -55,12 +48,9 @@ export function FolderItem({
   }
 
   return (
-    <li
-      className={dropBelowContents ? 'tree-drop-after' : undefined}
-      data-tree-folder={id}
-    >
+    <li className={itemClass} data-tree-folder={id}>
       <div
-        className={`folder-item-row ${treeRowClass(id, rowDrag)}`}
+        className={`folder-item-row ${rowClass}`}
         data-open={expanded}
         data-tree-row="folder"
         data-tree-id={id}
