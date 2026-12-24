@@ -5,6 +5,7 @@ create table public.profiles (
 );
 
 revoke all on table public.profiles from anon, authenticated;
+-- Accessed by functions: none
 
 grant select on table public.profiles to authenticated;
 create policy "Owners read their profile" on public.profiles
