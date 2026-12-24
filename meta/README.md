@@ -18,3 +18,6 @@ helpers in `tests-shared/`.
 
 A violation is a string naming the file and what is wrong with it, so a failing
 gate reads as a fix list.
+
+`testLog/` is not a gate: the Vitest configs import it to save each run's output
+in `reports/tests/`.

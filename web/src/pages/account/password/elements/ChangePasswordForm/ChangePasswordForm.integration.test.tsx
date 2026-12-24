@@ -1,6 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { PASSWORDS_DIFFER_MESSAGE } from '../../../../../elements/ConfirmPasswordInput/ConfirmPasswordInput.constants';
+import { PASSWORDS_DIFFER_MESSAGE } from '../../../../../shared/NewPasswordForm/elements/ConfirmPasswordInput/ConfirmPasswordInput.constants';
 import { TRY_AGAIN_MESSAGE } from '../../../../../shared/newPasswordErrorMessage/newPasswordErrorMessage.constants';
 import { CHANGE_PASSWORD_ROUTE_PATH } from '../../router.constants';
 import {
@@ -10,7 +10,7 @@ import {
 import { pathOf, renderSettledAt } from '../../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../../tests-shared/testUser';
 import { supabase } from '../../../../../supabase';
-import { CODE_SENT_MESSAGE } from '../../confirmation/elements/ReauthenticationCodeInput/ReauthenticationCodeInput.constants';
+import { CODE_SENT_MESSAGE } from '../../confirmation/elements/ReauthenticationCodeForm/elements/ReauthenticationCodeInput/ReauthenticationCodeInput.constants';
 import {
   answerRequests,
   askForReauthentication,

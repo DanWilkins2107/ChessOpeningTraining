@@ -6,9 +6,9 @@ import { useUser } from '../../../../../shared/useUser/useUser';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
 import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../router.constants';
-import { changeEmailErrorMessage } from '../changeEmailErrorMessage/changeEmailErrorMessage';
-import { CurrentEmail } from '../CurrentEmail/CurrentEmail';
-import { EmailLinkMessage } from '../EmailLinkMessage/EmailLinkMessage';
+import { changeEmailErrorMessage } from './elements/changeEmailErrorMessage/changeEmailErrorMessage';
+import { CurrentEmail } from './elements/CurrentEmail/CurrentEmail';
+import { EmailLinkMessage } from './elements/EmailLinkMessage/EmailLinkMessage';
 import './ChangeEmailForm.css';
 
 export function ChangeEmailForm() {

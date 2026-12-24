@@ -1,4 +1,4 @@
--- moves holds a MoveNode[] that movesSchema (web/src/elements/movesSchema/movesSchema.ts) loads. A change to the
+-- moves holds a MoveNode[] that movesSchema (web/src/shared/movesSchema/movesSchema.ts) loads. A change to the
 -- shape validate_move_tree_moves checks must change that schema too.
 create table public.move_trees (
   id uuid primary key default gen_random_uuid(),

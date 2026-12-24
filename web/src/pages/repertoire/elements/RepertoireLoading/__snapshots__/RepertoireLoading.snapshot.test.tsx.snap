@@ -21,31 +21,31 @@ exports[`RepertoireLoading > matches snapshot 1`] = `
       <div
         class="repertoire-loading-row"
       >
-        <div
-          class="repertoire-loading-tile"
+        <span
+          class="skeleton repertoire-loading-tile"
         />
-        <div
-          class="repertoire-loading-name"
-        />
-      </div>
-      <div
-        class="repertoire-loading-row"
-      >
-        <div
-          class="repertoire-loading-tile"
-        />
-        <div
-          class="repertoire-loading-name"
+        <span
+          class="skeleton repertoire-loading-name"
         />
       </div>
       <div
         class="repertoire-loading-row"
       >
-        <div
-          class="repertoire-loading-tile"
+        <span
+          class="skeleton repertoire-loading-tile"
         />
-        <div
-          class="repertoire-loading-name"
+        <span
+          class="skeleton repertoire-loading-name"
+        />
+      </div>
+      <div
+        class="repertoire-loading-row"
+      >
+        <span
+          class="skeleton repertoire-loading-tile"
+        />
+        <span
+          class="skeleton repertoire-loading-name"
         />
       </div>
     </div>

@@ -10,7 +10,7 @@ import {
 } from '../../../../../shared/signOut/signOut.constants';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
-import { deleteAccountErrorMessage } from '../deleteAccountErrorMessage/deleteAccountErrorMessage';
+import { deleteAccountErrorMessage } from './elements/deleteAccountErrorMessage/deleteAccountErrorMessage';
 import './DeleteAccountForm.css';
 
 export function DeleteAccountForm() {

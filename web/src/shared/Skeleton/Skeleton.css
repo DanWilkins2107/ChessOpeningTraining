@@ -1,0 +1,34 @@
+/* The gradient is fixed to the viewport, so one wide, faint band of light
+   crosses every skeleton on the page together. */
+.skeleton {
+  --skeleton-base: var(--border);
+  --skeleton-light: color-mix(in srgb, var(--border) 45%, var(--surface-muted));
+
+  display: block;
+  background: linear-gradient(
+      100deg,
+      var(--skeleton-base) 37%,
+      var(--skeleton-light) 50%,
+      var(--skeleton-base) 63%
+    )
+    fixed 110% 0 / 300% 100%;
+  animation: skeleton-shimmer 2.6s linear infinite;
+}
+
+.skeleton-on-colour {
+  --skeleton-base: color-mix(in srgb, var(--surface-raised) 25%, transparent);
+  --skeleton-light: color-mix(in srgb, var(--surface-raised) 36%, transparent);
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position-x: -10%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    background: var(--skeleton-base);
+    animation: none;
+  }
+}

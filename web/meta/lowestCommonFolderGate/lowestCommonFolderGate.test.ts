@@ -37,7 +37,7 @@ describe('placementProblems', () => {
         [],
       ),
     ).toEqual([
-      'src/elements/Foo: consumed from src, src/pages/Home, so it belongs in src/shared',
+      'src/elements/Foo: consumed from src/elements/Bar, src/pages/Home, so it belongs in src/shared',
     ]);
   });
 
@@ -53,9 +53,6 @@ describe('placementProblems', () => {
         {
           'src/shared/Foo/Foo.tsx': '',
           'src/pages/Home/page.tsx': imports('../../shared/Foo/Foo'),
-          'src/pages/Home/elements/Bar/Bar.tsx': imports(
-            '../../../../shared/Foo/Foo',
-          ),
         },
         [],
       ),
@@ -64,23 +61,22 @@ describe('placementProblems', () => {
     ]);
   });
 
-  it('owns a consumer in a module folder by the folder above elements', () => {
+  it('shares a module used by a page and its element in the page', () => {
     expect(
       placementProblems(
         {
-          'src/pages/Home/elements/Deep/Deep.tsx': '',
-          'src/elements/Shell/Shell.tsx': imports(
-            '../../pages/Home/elements/Deep/Deep',
-          ),
+          'src/pages/Home/elements/Foo/Foo.tsx': '',
+          'src/pages/Home/page.tsx': imports('./elements/Foo/Foo'),
+          'src/pages/Home/elements/Bar/Bar.tsx': imports('../Foo/Foo'),
         },
         [],
       ),
     ).toEqual([
-      'src/pages/Home/elements/Deep: consumed from src, so it belongs in src/elements',
+      'src/pages/Home/elements/Foo: consumed from src/pages/Home, src/pages/Home/elements/Bar, so it belongs in src/pages/Home/shared',
     ]);
   });
 
-  it('does not treat a module folder as an owner', () => {
+  it('places a module with one importer in the elements folder of that importer', () => {
     expect(
       placementProblems(
         {
@@ -92,8 +88,66 @@ describe('placementProblems', () => {
         [],
       ),
     ).toEqual([
-      'src/pages/Home/elements/Foo/elements/Bar: consumed from src/pages/Home, so it belongs in src/pages/Home/elements',
+      'src/pages/Home/elements/Baz: consumed from src/pages/Home/elements/Qux, so it belongs in src/pages/Home/elements/Qux/elements',
     ]);
+  });
+
+  it.each(['elements', 'shared'])(
+    'shares a module used by two siblings in %s in the folder above',
+    (folder) => {
+      expect(
+        placementProblems(
+          {
+            'src/pages/Home/elements/Foo/Foo.tsx': '',
+            [`src/pages/Home/${folder}/Bar/Bar.tsx`]: imports(
+              '../../elements/Foo/Foo',
+            ),
+            [`src/pages/Home/${folder}/Baz/Baz.tsx`]: imports(
+              '../../elements/Foo/Foo',
+            ),
+          },
+          [],
+        ),
+      ).toEqual([
+        `src/pages/Home/elements/Foo: consumed from src/pages/Home/${folder}/Bar, src/pages/Home/${folder}/Baz, so it belongs in src/pages/Home/shared`,
+      ]);
+    },
+  );
+
+  it('shares a module in the outer of two importers when one contains the other', () => {
+    expect(
+      placementProblems(
+        {
+          'src/elements/Foo/Foo.tsx': imports(
+            './shared/Baz/Baz',
+            './elements/Qux/Qux',
+          ),
+          'src/elements/Foo/elements/Bar/Bar.tsx': imports(
+            '../../shared/Baz/Baz',
+            '../Qux/Qux',
+          ),
+          'src/elements/Foo/shared/Baz/Baz.tsx': '',
+          'src/elements/Foo/elements/Qux/Qux.tsx': '',
+        },
+        [],
+      ),
+    ).toEqual([
+      'src/elements/Foo/elements/Qux: consumed from src/elements/Foo, src/elements/Foo/elements/Bar, so it belongs in src/elements/Foo/shared',
+    ]);
+  });
+
+  it('does not count a module nested in the one it imports as a consumer', () => {
+    expect(
+      placementProblems(
+        {
+          'src/pages/Home/page.tsx': imports('./elements/Foo/Foo'),
+          'src/pages/Home/elements/Foo/Foo.tsx': imports('./elements/Bar/Bar'),
+          'src/pages/Home/elements/Foo/elements/Bar/Bar.tsx':
+            imports('../../Foo'),
+        },
+        [],
+      ),
+    ).toEqual([]);
   });
 
   it('places a module folder by consumers of any of its files but its own', () => {
@@ -209,6 +263,23 @@ describe('placementProblems', () => {
       'src/tests-shared/renderAt.ts: consumed from src/pages/Home, so it belongs in src/pages/Home/tests-shared',
       'src/tests-shared/signIn.ts: consumed from src/pages/Home, so it belongs in src/pages/Home/tests-shared',
     ]);
+  });
+
+  it('places a test helper by the page above the module folders of its tests', () => {
+    expect(
+      placementProblems(
+        {
+          'src/pages/Home/tests-shared/renderAt.ts': '',
+          'src/pages/Home/elements/Foo/Foo.test.tsx': imports(
+            '../../tests-shared/renderAt',
+          ),
+          'src/pages/Home/elements/Foo/elements/Bar/Bar.test.tsx': imports(
+            '../../../../tests-shared/renderAt',
+          ),
+        },
+        [],
+      ),
+    ).toEqual([]);
   });
 
   it('places elements by app code alone and test helpers by tests alone', () => {

@@ -7,7 +7,7 @@ import {
 } from '../../../../shared/signOut/signOut.constants';
 import { supabase } from '../../../../supabase';
 import { DELETE_ACCOUNT_ROUTE_PATH } from '../../delete/router.constants';
-import { AccountRow } from '../AccountRow/AccountRow';
+import { AccountRow } from '../../shared/AccountRow/AccountRow';
 
 export function AccountActions() {
   const navigate = useNavigate();
