@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { PASSWORDS_DIFFER_MESSAGE } from '../../elements/ConfirmPasswordInput/ConfirmPasswordInput.constants';
+import { PASSWORDS_DIFFER_MESSAGE } from './elements/ConfirmPasswordInput/ConfirmPasswordInput.constants';
 import { NewPasswordForm } from './NewPasswordForm';
 
 const password = 'Aa1!correct-horse';

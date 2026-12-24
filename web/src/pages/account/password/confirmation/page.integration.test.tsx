@@ -5,7 +5,7 @@ import { CHANGE_PASSWORD_ROUTE_PATH } from '../router.constants';
 import { SERVER, savePassword } from '../../../../tests-shared/newPasswordForm';
 import { pathOf, renderSettledAt } from '../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../tests-shared/testUser';
-import { CODE_SENT_MESSAGE } from './elements/ReauthenticationCodeInput/ReauthenticationCodeInput.constants';
+import { CODE_SENT_MESSAGE } from './elements/ReauthenticationCodeForm/elements/ReauthenticationCodeInput/ReauthenticationCodeInput.constants';
 import {
   answerRequests,
   askForReauthentication,

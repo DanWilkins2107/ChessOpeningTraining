@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { TestLine } from './elements/TestLine/TestLine';
+import type { TestLine } from './shared/TestLine/TestLine';
 import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
 

@@ -1,5 +1,5 @@
 import { Side } from '../../../../shared/Side/Side';
-import type { TestLine } from '../TestLine/TestLine';
+import type { TestLine } from '../../shared/TestLine/TestLine';
 
 const line = (
   name: string,

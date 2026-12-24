@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../Button/Button';
-import { ConfirmPasswordInput } from '../../elements/ConfirmPasswordInput/ConfirmPasswordInput';
+import { ConfirmPasswordInput } from './elements/ConfirmPasswordInput/ConfirmPasswordInput';
 import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
 import { meetsEveryRule } from '../meetsEveryRule/meetsEveryRule';
 import { PasswordChecklist } from '../PasswordChecklist/PasswordChecklist';

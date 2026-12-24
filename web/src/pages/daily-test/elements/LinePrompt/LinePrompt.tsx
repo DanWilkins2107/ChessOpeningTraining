@@ -1,9 +1,9 @@
 import { Button } from '../../../../shared/Button/Button';
 import { Side } from '../../../../shared/Side/Side';
-import { LineFeedback } from '../LineFeedback/LineFeedback';
-import type { LineFeedbackProps } from '../LineFeedback/LineFeedback';
-import { MovesSoFar } from '../MovesSoFar/MovesSoFar';
-import type { TestLine } from '../TestLine/TestLine';
+import { LineFeedback } from '../../shared/LineFeedback/LineFeedback';
+import type { LineFeedbackProps } from '../../shared/LineFeedback/LineFeedback';
+import { MovesSoFar } from './elements/MovesSoFar/MovesSoFar';
+import type { TestLine } from '../../shared/TestLine/TestLine';
 import './LinePrompt.css';
 
 type LinePromptProps = {
