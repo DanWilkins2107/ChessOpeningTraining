@@ -22,8 +22,9 @@ async function fetchMoveTree(moveTreeId: string) {
 
 export function useMoveTree(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
-  return useSuspenseQuery({
+  const { data: moveTree, refetch } = useSuspenseQuery({
     queryKey: [MOVE_TREE_QUERY_KEY, userId, moveTreeId],
     queryFn: () => fetchMoveTree(moveTreeId),
-  }).data;
+  });
+  return { moveTree, refetch };
 }
