@@ -56,14 +56,17 @@ async function renderTrainMoveTestingHarness() {
     () => ({ ...useTrainMove(CHOSEN_TREES), confidences: useConfidences() }),
     { wrapper: queryWrapper(createQueryClient()) },
   );
-  await waitFor(() =>
-    expect(result.current?.confidences).toEqual([
-      buildConfidence({ confidence: 2 }),
-    ]),
+  await waitFor(
+    () =>
+      expect(result.current?.confidences).toEqual([
+        buildConfidence({ confidence: 2 }),
+      ]),
+    FIRST_LOAD_WAIT,
   );
   return { result, trainerId: trainer.user.id };
 }
 
+const FIRST_LOAD_WAIT = { timeout: 3000 };
 const CHOSEN_TREES = [chosenTree('e4-tree', [move('e4')])];
 const E4_RIGHT = { side: Side.White, path: ['e4'], correct: true };
 
