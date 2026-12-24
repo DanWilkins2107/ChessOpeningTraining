@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TopLevelDrop > matches snapshot 1`] = `
+<div>
+  <ul>
+    <li
+      class="top-level-drop tree-row"
+      data-tree-id="top-level"
+      data-tree-row="top_level"
+    >
+      Move out of folder
+    </li>
+  </ul>
+</div>
+`;
