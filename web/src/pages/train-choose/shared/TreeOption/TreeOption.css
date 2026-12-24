@@ -1,0 +1,16 @@
+.tree-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: var(--gap-sm) 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.tree-option:hover {
+  background: var(--surface-page);
+}
+
+.tree-option .tick {
+  margin-left: auto;
+}
