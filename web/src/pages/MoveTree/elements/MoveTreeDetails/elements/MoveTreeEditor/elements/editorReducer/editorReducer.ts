@@ -13,7 +13,8 @@ type EditorAction =
   | { type: 'forward' }
   | { type: 'toStart' }
   | { type: 'toEnd' }
-  | { type: 'jump'; line: string[] };
+  | { type: 'jump'; line: string[] }
+  | { type: 'comment'; text: string };
 
 const childrenAt = (tree: MoveNode[], line: string[]) =>
   line.length === 0 ? tree : (findMoveNode(tree, line)?.children ?? []);
@@ -58,7 +59,19 @@ function toEnd(state: EditorState): EditorState {
 const jump = (state: EditorState, line: string[]) =>
   walkTo(state, startsWith(state.path, line) ? state.path : line, line.length);
 
-type Step = Exclude<EditorAction['type'], 'play' | 'jump'>;
+const setComment = (
+  nodes: MoveNode[],
+  [san, ...rest]: string[],
+  text: string,
+): MoveNode[] =>
+  nodes.map((node) => {
+    if (node.san !== san) return node;
+    if (rest.length > 0)
+      return { ...node, children: setComment(node.children, rest, text) };
+    return { ...node, comment: text.trim() ? text : undefined };
+  });
+
+type Step = Exclude<EditorAction['type'], 'play' | 'jump' | 'comment'>;
 
 const STEPS: Record<Step, (state: EditorState) => EditorState> = {
   back: (state) => walkTo(state, state.path, Math.max(0, state.ply - 1)),
@@ -73,5 +86,9 @@ export function editorReducer(
 ): EditorState {
   if (action.type === 'play') return play(state, action.move);
   if (action.type === 'jump') return jump(state, action.line);
+  if (action.type === 'comment') {
+    const line = state.path.slice(0, state.ply);
+    return { ...state, tree: setComment(state.tree, line, action.text) };
+  }
   return STEPS[action.type](state);
 }

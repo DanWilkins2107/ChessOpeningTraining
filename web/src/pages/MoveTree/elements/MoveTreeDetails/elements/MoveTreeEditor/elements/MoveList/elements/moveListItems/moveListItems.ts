@@ -2,7 +2,12 @@ import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/Mov
 
 // label names the move with its number, "2. Nf3" or "1... c5", for screen
 // readers.
-type ListedMove = { san: string; line: string[]; label: string };
+type ListedMove = {
+  san: string;
+  line: string[];
+  label: string;
+  comment?: string;
+};
 
 type MoveRow = {
   kind: 'row';
@@ -14,11 +19,13 @@ type MoveRow = {
 type InlineToken =
   | { kind: 'number'; text: string }
   | { kind: 'move'; move: ListedMove }
+  | { kind: 'comment'; move: ListedMove }
   | { kind: 'open' }
   | { kind: 'close' };
 
 type MoveListItem =
   | MoveRow
+  | { kind: 'comment'; move: ListedMove }
   | { kind: 'rows'; items: MoveListItem[] }
   | { kind: 'inline'; tokens: InlineToken[] };
 
@@ -30,8 +37,12 @@ const isWhite = (ply: number) => ply % 2 === 0;
 const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
 const numberText = (ply: number) =>
   `${moveNumber(ply)}${isWhite(ply) ? '.' : '...'}`;
-const listedMove = (san: string, line: string[]): ListedMove => ({
+const listedMove = (
+  { san, comment }: MoveNode,
+  line: string[],
+): ListedMove => ({
   san,
+  comment,
   line: [...line, san],
   label: `${numberText(line.length)} ${san}`,
 });
@@ -50,13 +61,16 @@ function inlineTokens(
     ...(numbered || isWhite(ply)
       ? [{ kind: 'number' as const, text: numberText(ply) }]
       : []),
-    { kind: 'move', move: listedMove(main.san, line) },
+    { kind: 'move', move: listedMove(main, line) },
+    ...(main.comment
+      ? [{ kind: 'comment' as const, move: listedMove(main, line) }]
+      : []),
     ...sides.flatMap((side): InlineToken[] => [
       { kind: 'open' },
       ...inlineTokens([side], line),
       { kind: 'close' },
     ]),
-    ...inlineTokens(main.children, next, sides.length > 0),
+    ...inlineTokens(main.children, next, sides.length > 0 || !!main.comment),
   ];
 }
 
@@ -82,15 +96,16 @@ function lineRows(
   if (!main) return open ? [open] : [];
   const ply = line.length;
   const next = [...line, main.san];
-  const move = listedMove(main.san, line);
+  const move = listedMove(main, line);
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
     : { kind: 'row', number: moveNumber(ply), ...open, black: move };
-  if (isWhite(ply) && sides.length === 0) {
+  if (isWhite(ply) && sides.length === 0 && !main.comment) {
     return lineRows(main.children, next, depth, row);
   }
   return [
     row,
+    ...(main.comment ? [{ kind: 'comment' as const, move }] : []),
     ...sides.map((side) => sideline([side], line, depth + 1)),
     ...lineRows(main.children, next, depth),
   ];

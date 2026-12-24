@@ -1,4 +1,7 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 import { Board } from '../../../../../../elements/Board/Board';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
@@ -10,11 +13,19 @@ import { linePosition } from './elements/linePosition/linePosition';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side };
+type MoveTreeEditorProps = {
+  name: string;
+  side: Side;
+  initialTree?: MoveNode[];
+};
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  name,
+  side,
+  initialTree = [],
+}: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
+    tree: initialTree,
     path: [],
     ply: 0,
   });
@@ -23,6 +34,19 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const commentRef = useRef<HTMLTextAreaElement>(null);
+
+  const editComment = (to: string[]) => {
+    flushSync(() => {
+      dispatch({ type: 'jump', line: to });
+      setToolsOpen(true);
+    });
+    const input = commentRef.current;
+    input?.focus();
+    input?.setSelectionRange(input.value.length, input.value.length);
+  };
 
   return (
     <MoveTreeLayout
@@ -52,11 +76,19 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         moves={
           state.tree.length > 0 ? (
             <>
-              <EditingTools />
+              <EditingTools
+                open={toolsOpen}
+                onToggle={() => setToolsOpen(!toolsOpen)}
+                line={line}
+                comment={findMoveNode(state.tree, line)?.comment ?? ''}
+                onComment={(text) => dispatch({ type: 'comment', text })}
+                commentRef={commentRef}
+              />
               <MoveList
                 tree={state.tree}
                 current={line}
                 onJump={(to) => dispatch({ type: 'jump', line: to })}
+                onEditComment={editComment}
               />
             </>
           ) : undefined
