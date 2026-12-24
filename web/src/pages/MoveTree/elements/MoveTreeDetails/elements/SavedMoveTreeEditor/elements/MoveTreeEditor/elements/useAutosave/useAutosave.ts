@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
-// Saves `value` once it has been unchanged for AUTOSAVE_DELAY_MS. One save runs
-// at a time: a value that settles while one is running is saved after it.
-// A failed save is dropped, and the next change saves again.
 export function useAutosave<T>(value: T, save: (value: T) => Promise<unknown>) {
   const lastSent = useRef(value);
   const saving = useRef(false);
