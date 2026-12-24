@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NewTreeCreated > matches snapshot 1`] = `
+<div>
+  <div
+    class="dialog-actions"
+  >
+    <button
+      class="button button-secondary"
+      type="button"
+    >
+      Stay here
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Go to new tree
+    </button>
+  </div>
+</div>
+`;

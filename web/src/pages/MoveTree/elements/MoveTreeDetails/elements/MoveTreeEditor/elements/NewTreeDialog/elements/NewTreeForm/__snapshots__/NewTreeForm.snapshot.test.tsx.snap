@@ -1,0 +1,111 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NewTreeForm > matches snapshot 1`] = `
+<div>
+  <form
+    class="new-tree-form"
+  >
+    <p
+      class="new-tree-form-start"
+    >
+      Starts from 
+      <strong>
+        1. e4
+      </strong>
+    </p>
+    <div
+      class="text-input"
+    >
+      <label
+        for="_r_0_"
+      >
+        Name
+      </label>
+      <div
+        class="text-input-control"
+      >
+        <input
+          autocomplete="off"
+          class="text-input-field"
+          id="_r_0_"
+          maxlength="100"
+          name="name"
+          required=""
+          type="text"
+          value="Italian: 1. e4"
+        />
+      </div>
+    </div>
+    <fieldset
+      class="side-picker"
+    >
+      <legend
+        class="side-picker-legend"
+      >
+        Side
+      </legend>
+      <div
+        class="side-picker-options"
+      >
+        <label
+          class="side-picker-option"
+        >
+          <input
+            aria-label="White"
+            checked=""
+            class="side-picker-radio"
+            name="_r_1_"
+            type="radio"
+          />
+          <span
+            class="pawn-tile"
+          >
+            <img
+              alt="white pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/wP.svg"
+            />
+          </span>
+          White
+        </label>
+        <label
+          class="side-picker-option"
+        >
+          <input
+            aria-label="Black"
+            class="side-picker-radio"
+            name="_r_1_"
+            type="radio"
+          />
+          <span
+            class="pawn-tile"
+          >
+            <img
+              alt="black pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/bP.svg"
+            />
+          </span>
+          Black
+        </label>
+      </div>
+    </fieldset>
+    <div
+      class="dialog-actions"
+    >
+      <button
+        class="button button-secondary"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        class="button"
+        type="submit"
+      >
+        Create tree
+      </button>
+    </div>
+  </form>
+</div>
+`;

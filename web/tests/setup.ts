@@ -2,3 +2,12 @@ import '@testing-library/jest-dom/vitest';
 
 // jsdom doesn't lay pages out, so it has no scrollIntoView.
 Element.prototype.scrollIntoView = () => {};
+
+// jsdom has no modal dialogs either.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+  this.dispatchEvent(new Event('close'));
+};

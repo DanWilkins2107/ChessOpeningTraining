@@ -1,0 +1,14 @@
+.new-tree-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.new-tree-form-start {
+  margin-top: calc(-1 * var(--gap-sm));
+  color: var(--ink-muted);
+}
+
+.new-tree-form-start strong {
+  color: var(--ink);
+}
