@@ -52,7 +52,14 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         moves={
           state.tree.length > 0 ? (
             <>
-              <EditingTools />
+              <EditingTools
+                canMakeMainLine={
+                  editorReducer(state, { type: 'makeMainLine' }) !== state
+                }
+                canPromote={editorReducer(state, { type: 'promote' }) !== state}
+                onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
+                onPromote={() => dispatch({ type: 'promote' })}
+              />
               <MoveList
                 tree={state.tree}
                 current={line}

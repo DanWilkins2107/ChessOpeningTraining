@@ -169,3 +169,42 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   );
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
+
+it('promotes a sideline above the move before it', async () => {
+  // Given 1. e4 e5, with c5 and then c6 as sidelines, on c6
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c6');
+  fireEvent.click(nav('Editing tools'));
+
+  // When it is promoted
+  fireEvent.click(nav('Promote'));
+
+  // Then it passes c5 only, and is still the current move
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c6', 'c5']);
+  expect(currentMove()).toBe('c6');
+});
+
+it('makes a line the main line from a move deep in a sideline', async () => {
+  // Given 1. e4 e5 with the sideline 1... c5 2. Nf3, on Nf3
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  await play('c7', 'c5');
+  await play('g1', 'f3');
+  fireEvent.click(nav('Editing tools'));
+  expect(nav('Promote')).toBeDisabled();
+
+  // When it is made the main line
+  fireEvent.click(nav('Make main line'));
+
+  // Then e5 is the sideline, Nf3 is still current and there is no more to do
+  expect(listedMoves()).toEqual(['e4', 'c5', 'e5', 'Nf3']);
+  expect(currentMove()).toBe('Nf3');
+  expect(nav('Make main line')).toBeDisabled();
+});
