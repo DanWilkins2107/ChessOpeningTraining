@@ -9,15 +9,19 @@ import './EditingTools.css';
 type EditingToolsProps = {
   canMakeMainLine: boolean;
   canPromote: boolean;
+  canDelete: boolean;
   onMakeMainLine: () => void;
   onPromote: () => void;
+  onDelete: () => void;
 };
 
 export function EditingTools({
   canMakeMainLine,
   canPromote,
+  canDelete,
   onMakeMainLine,
   onPromote,
+  onDelete,
 }: EditingToolsProps) {
   const headingId = useId();
   const [open, setOpen] = useState(false);
@@ -43,7 +47,12 @@ export function EditingTools({
           >
             Promote
           </ToolButton>
-          <ToolButton icon={DeleteIcon} disabled danger>
+          <ToolButton
+            icon={DeleteIcon}
+            disabled={!canDelete}
+            danger
+            onClick={onDelete}
+          >
             Delete
           </ToolButton>
         </div>

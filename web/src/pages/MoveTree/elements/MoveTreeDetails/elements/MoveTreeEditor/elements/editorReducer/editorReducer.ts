@@ -1,6 +1,7 @@
 import type { PartialMove } from 'chess.ts';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { deleteMoveFromMoves } from './elements/deleteMoveFromMoves/deleteMoveFromMoves';
 import { makeMainLine } from './elements/makeMainLine/makeMainLine';
 import { playMove } from './elements/playMove/playMove';
 import { promoteMove } from './elements/promoteMove/promoteMove';
@@ -17,7 +18,8 @@ type EditorAction =
   | { type: 'toEnd' }
   | { type: 'jump'; line: string[] }
   | { type: 'makeMainLine' }
-  | { type: 'promote' };
+  | { type: 'promote' }
+  | { type: 'delete' };
 
 const childrenAt = (tree: MoveNode[], line: string[]) =>
   line.length === 0 ? tree : (findMoveNode(tree, line)?.children ?? []);
@@ -62,6 +64,17 @@ function toEnd(state: EditorState): EditorState {
 const jump = (state: EditorState, line: string[]) =>
   walkTo(state, startsWith(state.path, line) ? state.path : line, line.length);
 
+function deleteCurrent(state: EditorState): EditorState {
+  if (state.ply === 0) return state;
+  const line = state.path.slice(0, state.ply);
+  const parent = line.slice(0, -1);
+  return {
+    tree: deleteMoveFromMoves(state.tree, line),
+    path: parent,
+    ply: parent.length,
+  };
+}
+
 // Returns the same state when nothing moves, so callers can tell.
 function reorder(
   state: EditorState,
@@ -83,6 +96,7 @@ const SIMPLE_ACTIONS: Record<
   toEnd,
   makeMainLine: (state) => reorder(state, makeMainLine),
   promote: (state) => reorder(state, promoteMove),
+  delete: deleteCurrent,
 };
 
 export function editorReducer(
