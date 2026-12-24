@@ -1,5 +1,10 @@
+import { useState } from 'react';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
+import {
+  RenameButton,
+  RenameMoveTree,
+} from '../../../../../../../../shared/RenameMoveTree/RenameMoveTree';
 import { DragHandle } from '../DragHandle/DragHandle';
 import { PawnTile } from '../../../../shared/PawnTile/PawnTile';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -13,6 +18,20 @@ export function MoveTreeItem({
   moveTree: RepertoireMoveTree;
 }) {
   const treeDrag = useTreeDrag();
+  const [renaming, setRenaming] = useState(false);
+
+  if (renaming)
+    return (
+      <li>
+        <RenameMoveTree
+          id={id}
+          name={name}
+          side={side}
+          onClose={() => setRenaming(false)}
+        />
+      </li>
+    );
+
   return (
     <li
       className={treeRowClass(id, treeDrag)}
@@ -20,16 +39,21 @@ export function MoveTreeItem({
       data-tree-id={id}
       data-tree-parent={folder_id}
     >
-      {/* Not natively draggable, or that drag would cancel the handle's. */}
-      <Link
-        className="move-tree-item"
-        draggable={false}
-        to={generatePath(MOVE_TREE_ROUTE_PATH, { moveTreeId: id })}
-      >
-        <PawnTile side={side} />
-        <span className="move-tree-item-name">{name}</span>
+      <div className="move-tree-item-row">
+        {/* Not natively draggable, or that drag would cancel the handle's. */}
+        <Link
+          className="move-tree-item"
+          draggable={false}
+          to={generatePath(MOVE_TREE_ROUTE_PATH, { moveTreeId: id })}
+        >
+          <PawnTile side={side} />
+          <span className="move-tree-item-name">{name}</span>
+        </Link>
+        <div className="move-tree-item-actions">
+          <RenameButton name={name} onClick={() => setRenaming(true)} />
+        </div>
         <DragHandle item={{ id, kind: 'move_tree' }} />
-      </Link>
+      </div>
     </li>
   );
 }

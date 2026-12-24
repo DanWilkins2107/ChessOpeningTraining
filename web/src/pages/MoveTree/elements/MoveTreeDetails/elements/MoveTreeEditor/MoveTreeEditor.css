@@ -4,6 +4,13 @@
   gap: var(--gap-sm);
 }
 
+.move-tree-editor-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+}
+
 .move-tree-editor-title {
   font-size: var(--text-lg);
 }

@@ -1,0 +1,50 @@
+.rename-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.rename-button:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.rename-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.rename-form-row {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-surface);
+}
+
+.rename-form-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rename-form-row .pawn-tile {
+  margin-right: 0.25rem;
+}
