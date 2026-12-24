@@ -1,11 +1,11 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import type { Exercise } from '../Exercise/Exercise';
+import type { Exercise } from '../../shared/Exercise/Exercise';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { nextPool } from '../nextPool/nextPool';
-import { recencyWeight } from '../recencyWeight/recencyWeight';
+import { nextPool } from './elements/nextPool/nextPool';
+import { recencyWeight } from './shared/recencyWeight/recencyWeight';
 import type { Side } from '../../shared/Side/Side';
-import type { TrainingSession } from '../TrainingSession/TrainingSession';
-import { weighExercises } from '../weighExercises/weighExercises';
+import type { TrainingSession } from './shared/TrainingSession/TrainingSession';
+import { weighExercises } from './elements/weighExercises/weighExercises';
 
 type Trees = Record<Side, MoveNode[]>;
 type Candidate = ReturnType<typeof weighExercises>[number];
