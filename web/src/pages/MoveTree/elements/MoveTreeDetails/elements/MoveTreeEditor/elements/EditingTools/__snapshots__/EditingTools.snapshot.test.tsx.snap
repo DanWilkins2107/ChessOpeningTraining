@@ -18,7 +18,7 @@ exports[`EditingTools > matches snapshot 1`] = `
         Editing tools
         <svg
           aria-hidden="true"
-          class="editing-tools-icon editing-tools-chevron"
+          class="editing-tools-chevron"
           viewBox="0 0 24 24"
         >
           <path
@@ -31,13 +31,13 @@ exports[`EditingTools > matches snapshot 1`] = `
       class="editing-tools-buttons"
     >
       <button
-        class="editing-tools-button"
+        class="tool-button"
         disabled=""
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="editing-tools-icon"
+          class="tool-button-icon"
           viewBox="0 0 24 24"
         >
           <path
@@ -47,13 +47,13 @@ exports[`EditingTools > matches snapshot 1`] = `
         Make main line
       </button>
       <button
-        class="editing-tools-button"
+        class="tool-button"
         disabled=""
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="editing-tools-icon"
+          class="tool-button-icon"
           viewBox="0 0 24 24"
         >
           <path
@@ -63,13 +63,13 @@ exports[`EditingTools > matches snapshot 1`] = `
         Promote
       </button>
       <button
-        class="editing-tools-button editing-tools-delete"
+        class="tool-button tool-button-danger"
         disabled=""
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="editing-tools-icon"
+          class="tool-button-icon"
           viewBox="0 0 24 24"
         >
           <path

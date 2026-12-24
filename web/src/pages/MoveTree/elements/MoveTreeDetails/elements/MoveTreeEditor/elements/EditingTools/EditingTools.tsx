@@ -1,8 +1,9 @@
 import { useId, useState } from 'react';
-import { ChevronIcon } from './elements/ChevronIcon/ChevronIcon';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
+import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
 import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
+import { ToolButton } from './elements/ToolButton/ToolButton';
 import './EditingTools.css';
 
 export function EditingTools() {
@@ -12,34 +13,19 @@ export function EditingTools() {
   return (
     <section className="editing-tools" aria-labelledby={headingId}>
       <h2 id={headingId} className="editing-tools-heading">
-        <button
-          type="button"
-          className="editing-tools-toggle"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          Editing tools
-          <ChevronIcon className="editing-tools-icon editing-tools-chevron" />
-        </button>
+        <EditingToolsToggle open={open} onToggle={() => setOpen(!open)} />
       </h2>
       {open && (
         <div className="editing-tools-buttons">
-          <button type="button" className="editing-tools-button" disabled>
-            <MainLineIcon className="editing-tools-icon" />
+          <ToolButton icon={MainLineIcon} disabled>
             Make main line
-          </button>
-          <button type="button" className="editing-tools-button" disabled>
-            <PromoteIcon className="editing-tools-icon" />
+          </ToolButton>
+          <ToolButton icon={PromoteIcon} disabled>
             Promote
-          </button>
-          <button
-            type="button"
-            className="editing-tools-button editing-tools-delete"
-            disabled
-          >
-            <DeleteIcon className="editing-tools-icon" />
+          </ToolButton>
+          <ToolButton icon={DeleteIcon} disabled danger>
             Delete
-          </button>
+          </ToolButton>
         </div>
       )}
     </section>
