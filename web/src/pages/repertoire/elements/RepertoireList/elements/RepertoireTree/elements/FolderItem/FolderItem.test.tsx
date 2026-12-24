@@ -3,11 +3,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
-import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
-import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
 const sidelines = buildRepertoireFolder({

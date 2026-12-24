@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
 import { FolderItem } from './elements/FolderItem/FolderItem';
 import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
-import { RepertoireCard } from '../../../../shared/RepertoireCard/RepertoireCard';
+import { RepertoireCard } from '../../../../../../shared/RepertoireCard/RepertoireCard';
 import { TopLevelDrop } from './elements/TopLevelDrop/TopLevelDrop';
+import { TreeList } from '../../../../../../shared/TreeList/TreeList';
 import { TreeDragProvider } from './elements/TreeDragProvider/TreeDragProvider';
 import { useFlip } from './elements/useFlip/useFlip';
 import { useMoveRepertoireItem } from './elements/useMoveRepertoireItem/useMoveRepertoireItem';
 import { useRepertoire } from '../../shared/useRepertoire/useRepertoire';
-import './RepertoireTree.css';
 
 // The folders, then the top level's move trees, each draggable. children is a
 // row to show above them.
@@ -28,7 +28,7 @@ export function RepertoireTree({ children }: { children: ReactNode }) {
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <RepertoireCard>
         <TreeDragProvider onDrop={move}>
-          <ul className="repertoire-tree">
+          <TreeList>
             {children}
             {folders.map((folder) => (
               <FolderItem
@@ -43,7 +43,7 @@ export function RepertoireTree({ children }: { children: ReactNode }) {
               <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
             ))}
             {moveTrees.length === 0 && <TopLevelDrop />}
-          </ul>
+          </TreeList>
         </TreeDragProvider>
       </RepertoireCard>
     </>

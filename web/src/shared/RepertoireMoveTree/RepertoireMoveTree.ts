@@ -1,4 +1,4 @@
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { Side } from '../Side/Side';
 
 export type RepertoireMoveTree = {
   id: string;

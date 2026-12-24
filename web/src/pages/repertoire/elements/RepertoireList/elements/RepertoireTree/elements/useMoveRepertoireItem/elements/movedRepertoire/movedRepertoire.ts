@@ -1,6 +1,6 @@
 import type { Repertoire } from '../../../../../../shared/Repertoire/Repertoire';
-import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireFolder } from '../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import type { TreeDrag } from '../../../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../../../shared/TreeDrop/TreeDrop';
 import { placeItem } from './elements/placeItem/placeItem';
