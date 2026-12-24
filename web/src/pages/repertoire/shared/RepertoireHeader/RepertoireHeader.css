@@ -8,3 +8,8 @@
 .repertoire-header-title {
   font-size: var(--text-xl);
 }
+
+.repertoire-header-actions {
+  display: flex;
+  gap: var(--gap-sm);
+}

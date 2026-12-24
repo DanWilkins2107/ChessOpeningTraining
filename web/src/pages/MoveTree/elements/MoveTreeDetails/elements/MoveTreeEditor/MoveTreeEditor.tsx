@@ -1,11 +1,14 @@
 import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
+import { BookPanel } from './elements/BookPanel/BookPanel';
+import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
+import { stubBook } from './elements/stubBook/stubBook';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -50,12 +53,28 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       <MoveTreePanel
         moves={
           state.tree.length > 0 ? (
-            <MoveList
-              tree={state.tree}
-              current={line}
-              onJump={(to) => dispatch({ type: 'jump', line: to })}
-            />
+            <>
+              <EditingTools
+                canMakeMainLine={
+                  editorReducer(state, { type: 'makeMainLine' }) !== state
+                }
+                canPromote={editorReducer(state, { type: 'promote' }) !== state}
+                onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
+                onPromote={() => dispatch({ type: 'promote' })}
+              />
+              <MoveList
+                tree={state.tree}
+                current={line}
+                onJump={(to) => dispatch({ type: 'jump', line: to })}
+              />
+            </>
           ) : undefined
+        }
+        book={
+          <BookPanel
+            moves={stubBook(line)}
+            onPlay={(san) => dispatch({ type: 'play', move: san })}
+          />
         }
       />
     </MoveTreeLayout>

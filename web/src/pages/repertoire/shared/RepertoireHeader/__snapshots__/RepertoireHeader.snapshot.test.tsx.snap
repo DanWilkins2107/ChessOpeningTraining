@@ -10,11 +10,15 @@ exports[`RepertoireHeader > matches snapshot 1`] = `
     >
       Repertoire
     </h2>
-    <button
-      type="button"
+    <div
+      class="repertoire-header-actions"
     >
-      Action
-    </button>
+      <button
+        type="button"
+      >
+        Action
+      </button>
+    </div>
   </header>
 </div>
 `;

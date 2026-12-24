@@ -11,7 +11,7 @@ import {
   Loading,
 } from '../../../../../../../../tests-shared/loadStates';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
-import { localDay } from '../../../../shared/localDay/localDay';
+import { localDay } from '../../../../../../../../shared/localDay/localDay';
 import { useDailyTest } from './useDailyTest';
 import { failRequestsTo } from '../../../../../../tests-shared/failRequestsTo';
 

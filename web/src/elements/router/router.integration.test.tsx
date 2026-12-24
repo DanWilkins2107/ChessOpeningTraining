@@ -15,7 +15,9 @@ it('wraps pages in the root layout', () => {
   renderAt('/');
 
   // Then the header is there
-  expect(screen.getByRole('banner')).toBeInTheDocument();
+  expect(
+    screen.getByRole('link', { name: 'Chess Opening Training' }),
+  ).toBeInTheDocument();
 });
 
 it('shows a protected page while the user is still loading', () => {

@@ -334,7 +334,32 @@ it.each([
   ],
   [
     'a move with an extra key',
-    { moves: [{ ...move('e4'), comment: 'Best by test' }] },
+    { moves: [{ ...move('e4'), note: 'Best by test' }] },
+    CHECK_VIOLATION,
+  ],
+  [
+    'an empty comment',
+    { moves: [{ ...move('e4'), comment: '' }] },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a 1001-character comment',
+    { moves: [{ ...move('e4'), comment: 'a'.repeat(1001) }] },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a 1001-character comment of emoji',
+    { moves: [{ ...move('e4'), comment: '\u{1F600}'.repeat(1001) }] },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a comment that is not a string',
+    { moves: [{ ...move('e4'), comment: 4 }] },
+    CHECK_VIOLATION,
+  ],
+  [
+    'an invalid comment deep in a sideline',
+    { moves: [move('e4', move('c6', { ...move('d4'), comment: '' }))] },
     CHECK_VIOLATION,
   ],
   [
@@ -374,6 +399,19 @@ it.each([
     { moves: [...leaves(600), move('d4', ...leaves(400))] },
   ],
   ['moves of exactly 512 KB', { moves: movesOfTextLength(MAX_MOVES_BYTES) }],
+  [
+    'a comment deep in a sideline',
+    { moves: [move('e4', move('c6', { ...move('d4'), comment: 'Advance' }))] },
+  ],
+  [
+    'a 1000-character comment',
+    { moves: [{ ...move('e4'), comment: 'a'.repeat(1000) }] },
+  ],
+  [
+    // Each emoji is one character but two UTF-16 units, as movesSchema counts too.
+    'a 1000-character comment of emoji',
+    { moves: [{ ...move('e4'), comment: '\u{1F600}'.repeat(1000) }] },
+  ],
 ])('accepts a move tree with %s', async (_, change) => {
   // Given a user with a folder
   const { client, folderId } = await folderOwner();
