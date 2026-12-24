@@ -1,9 +1,10 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
+import { NewTreeDialog } from './elements/NewTreeDialog/NewTreeDialog';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
@@ -11,14 +12,19 @@ import { linePosition } from './elements/linePosition/linePosition';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side };
+type MoveTreeEditorProps = {
+  name: string;
+  side: Side;
+  folderId: string | null;
+};
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+export function MoveTreeEditor({ name, side, folderId }: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
     tree: [],
     path: [],
     ply: 0,
   });
+  const [newTreeOpen, setNewTreeOpen] = useState(false);
   const line = useMemo(
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
@@ -58,9 +64,11 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                   editorReducer(state, { type: 'makeMainLine' }) !== state
                 }
                 canPromote={editorReducer(state, { type: 'promote' }) !== state}
+                canCreateTree={state.ply > 0}
                 canDelete={state.ply > 0}
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
+                onNewTree={() => setNewTreeOpen(true)}
                 onDelete={() => dispatch({ type: 'delete' })}
               />
               <MoveList
@@ -78,6 +86,15 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
           />
         }
       />
+      {newTreeOpen && (
+        <NewTreeDialog
+          treeName={name}
+          side={side}
+          folderId={folderId}
+          line={line}
+          onClose={() => setNewTreeOpen(false)}
+        />
+      )}
     </MoveTreeLayout>
   );
 }

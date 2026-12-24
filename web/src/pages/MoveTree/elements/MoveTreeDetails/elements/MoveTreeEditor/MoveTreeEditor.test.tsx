@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
 import {
@@ -25,7 +26,13 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async () => {
-  render(withQueryClient(<MoveTreeEditor name="Italian" side="white" />));
+  render(
+    withQueryClient(
+      <MemoryRouter>
+        <MoveTreeEditor name="Italian" side="white" folderId={null} />
+      </MemoryRouter>,
+    ),
+  );
   await screen.findByRole('grid', { name: 'Chess board' });
 };
 
@@ -310,4 +317,53 @@ it('greys out Delete at the start position', async () => {
 
   // Then there is no move to delete
   expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
+});
+
+it('starts a new tree from the current move, not the last one', async () => {
+  // Given 1. e4 e5, stepped back to e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  fireEvent.click(nav('Editing tools'));
+
+  // When New tree is clicked
+  fireEvent.click(nav('New tree'));
+
+  // Then the dialog offers a tree from e4
+  const dialog = screen.getByRole('dialog', { name: 'New move tree' });
+  expect(within(dialog).getByLabelText('Name')).toHaveValue('Italian: 1. e4');
+
+  // And cancelling leaves the editor on e4
+  fireEvent.click(nav('Cancel'));
+  expect(dialog).not.toBeInTheDocument();
+  expect(currentMove()).toBe('e4');
+});
+
+it('greys out New tree at the start position', async () => {
+  // Given 1. e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  expect(nav('New tree')).toBeEnabled();
+
+  // When going to the start
+  fireEvent.click(nav('To start'));
+
+  // Then there is no line to start a tree from
+  expect(nav('New tree')).toBeDisabled();
+});
+
+it('leaves the moves alone when an arrow key is pressed in the new tree dialog', async () => {
+  // Given the new tree dialog open on 1. e4
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  fireEvent.click(nav('New tree'));
+
+  // When ← is pressed on one of its buttons
+  fireEvent.keyDown(nav('Cancel'), { key: 'ArrowLeft' });
+
+  // Then the board is still on e4
+  expect(currentMove()).toBe('e4');
 });

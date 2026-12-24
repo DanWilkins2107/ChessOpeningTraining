@@ -53,3 +53,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Four tools across a phone only fit with each label under its icon */
+@media (width <= 600px) {
+  .tool-button {
+    flex-direction: column;
+  }
+}

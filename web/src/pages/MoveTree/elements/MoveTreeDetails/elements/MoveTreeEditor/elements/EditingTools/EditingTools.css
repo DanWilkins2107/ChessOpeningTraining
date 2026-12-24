@@ -16,6 +16,6 @@
 /* "Make main line" needs more room than the others */
 .editing-tools-buttons {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
   border-top: 1px solid var(--border);
 }

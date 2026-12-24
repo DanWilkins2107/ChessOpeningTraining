@@ -8,9 +8,11 @@ describe('EditingTools', () => {
       <EditingTools
         canMakeMainLine
         canPromote
+        canCreateTree
         canDelete
         onMakeMainLine={() => {}}
         onPromote={() => {}}
+        onNewTree={() => {}}
         onDelete={() => {}}
       />,
     );
