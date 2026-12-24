@@ -3,7 +3,7 @@ import { QueryClientProvider, type QueryKey } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { createElement, type ReactElement } from 'react';
 import { onTestFinished, vi } from 'vitest';
-import { authUserQuery } from '../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../shared/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
 import { authSettled } from '../../../tests-shared/authSettled';
 

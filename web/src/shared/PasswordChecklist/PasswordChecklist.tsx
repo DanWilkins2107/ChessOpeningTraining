@@ -1,4 +1,4 @@
-import { passwordRules } from '../../elements/passwordRules/passwordRules';
+import { passwordRules } from '../passwordRules/passwordRules';
 import './PasswordChecklist.css';
 
 type PasswordChecklistProps = {

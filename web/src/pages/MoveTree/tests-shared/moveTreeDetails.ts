@@ -1,6 +1,6 @@
 import { createElement } from 'react';
 import { MoveTreeDetails } from '../elements/MoveTreeDetails/MoveTreeDetails';
-import { MOVE_TREE_QUERY_KEY } from '../elements/useMoveTree/useMoveTree.constants';
+import { MOVE_TREE_QUERY_KEY } from '../elements/MoveTreeDetails/elements/useMoveTree/useMoveTree.constants';
 import { renderSignedIn } from './renderSignedIn';
 import type { Side } from '../../../shared/Side/Side';
 

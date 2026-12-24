@@ -1,14 +1,14 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createElement } from 'react';
 import type { ReactNode } from 'react';
-import { authUserQuery } from '../../../elements/authUserQuery/authUserQuery';
+import { authUserQuery } from '../../../shared/authUserQuery/authUserQuery';
 import { buildUser } from '../../../tests-shared/buildUser';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
-import type { UseProfileSettings } from '../elements/useProfileSettings/useProfileSettings';
+import type { UseProfileSettings } from '../elements/ProfileSettings/shared/useProfileSettings/useProfileSettings';
 import {
   PROFILE_SETTINGS_QUERY_KEY,
   type ProfileSetting,
-} from '../elements/useProfileSettings/useProfileSettings.constants';
+} from '../elements/ProfileSettings/shared/useProfileSettings/useProfileSettings.constants';
 import type { registerTestUser } from '../../../tests-shared/testUser';
 
 export const isProfilesRequest = (input: RequestInfo | URL) =>

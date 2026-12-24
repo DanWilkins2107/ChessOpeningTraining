@@ -3,7 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../supabase';
 import { z } from '../../z';
-import type { Confidence } from '../Confidence/Confidence';
+import type { Confidence } from '../../shared/Confidence/Confidence';
 import { Side } from '../../shared/Side/Side';
 import { CONFIDENCES_QUERY_KEY } from './useConfidences.constants';
 
