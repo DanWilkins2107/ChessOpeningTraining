@@ -1,14 +1,11 @@
 import { useEffect } from 'react';
+import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
+import { goToEnd } from './elements/goToEnd/goToEnd';
+import { stepForward } from './elements/stepForward/stepForward';
 import './MoveNav.css';
 
-type MoveNavProps = {
-  canBack: boolean;
-  canForward: boolean;
-  onToStart: () => void;
-  onBack: () => void;
-  onForward: () => void;
-  onToEnd: () => void;
-};
+type MoveNavProps = { state: EditorState; setState: SetEditorState };
 
 const hasModifier = (event: KeyboardEvent) =>
   event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
@@ -20,25 +17,27 @@ const isTextField = (target: EventTarget | null) =>
     null ||
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-export function MoveNav({
-  canBack,
-  canForward,
-  onToStart,
-  onBack,
-  onForward,
-  onToEnd,
-}: MoveNavProps) {
+const goToStart = (state: EditorState): EditorState => ({ ...state, ply: 0 });
+
+const stepBack = (state: EditorState): EditorState => ({
+  ...state,
+  ply: Math.max(0, state.ply - 1),
+});
+
+export function MoveNav({ state, setState }: MoveNavProps) {
+  const canBack = state.ply > 0;
+  const canForward = stepForward(state) !== state;
   const controls = [
-    { label: 'To start', key: 'Home', icon: '⏮', run: onToStart, on: canBack },
-    { label: 'Back', key: 'ArrowLeft', icon: '◀', run: onBack, on: canBack },
+    { label: 'To start', key: 'Home', icon: '⏮', go: goToStart, on: canBack },
+    { label: 'Back', key: 'ArrowLeft', icon: '◀', go: stepBack, on: canBack },
     {
       label: 'Forward',
       key: 'ArrowRight',
       icon: '▶',
-      run: onForward,
+      go: stepForward,
       on: canForward,
     },
-    { label: 'To end', key: 'End', icon: '⏭', run: onToEnd, on: canForward },
+    { label: 'To end', key: 'End', icon: '⏭', go: goToEnd, on: canForward },
   ];
 
   useEffect(() => {
@@ -54,7 +53,7 @@ export function MoveNav({
       const control = controls.find(({ key }) => key === event.key);
       if (!control) return;
       event.preventDefault();
-      control.run();
+      setState(control.go);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -62,13 +61,13 @@ export function MoveNav({
 
   return (
     <div className="move-nav" role="group" aria-label="Move navigation">
-      {controls.map(({ label, icon, run, on }) => (
+      {controls.map(({ label, icon, go, on }) => (
         <button
           key={label}
           type="button"
           className="move-nav-button"
           aria-label={label}
-          onClick={run}
+          onClick={() => setState(go)}
           disabled={!on}
         >
           {icon}

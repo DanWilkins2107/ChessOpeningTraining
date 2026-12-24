@@ -1,19 +1,15 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import {
+  editorState,
+  ITALIAN,
+} from '../../../../../../tests-shared/editorState';
 import { MoveNav } from './MoveNav';
 
 describe('MoveNav', () => {
   it('matches snapshot', () => {
-    const noop = () => {};
     const { container } = render(
-      <MoveNav
-        canBack={false}
-        canForward
-        onToStart={noop}
-        onBack={noop}
-        onForward={noop}
-        onToEnd={noop}
-      />,
+      <MoveNav state={editorState(ITALIAN, [])} setState={() => {}} />,
     );
     expect(container).toMatchSnapshot();
   });

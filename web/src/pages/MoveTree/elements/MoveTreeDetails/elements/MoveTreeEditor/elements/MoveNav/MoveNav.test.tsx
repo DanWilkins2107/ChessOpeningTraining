@@ -1,51 +1,60 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
+import {
+  editorState,
+  heldEditorState,
+  ITALIAN,
+} from '../../../../../../tests-shared/editorState';
 import { MoveNav } from './MoveNav';
 
-function renderMoveNav(canBack = true, canForward = true) {
-  const handlers = {
-    onToStart: vi.fn(),
-    onBack: vi.fn(),
-    onForward: vi.fn(),
-    onToEnd: vi.fn(),
-  };
-  render(
-    <MoveNav
-      canBack={canBack}
-      canForward={canForward}
-      onToStart={handlers.onToStart}
-      onBack={handlers.onBack}
-      onForward={handlers.onForward}
-      onToEnd={handlers.onToEnd}
-    />,
+const ITALIAN_LINE = ['e4', 'e5', 'Nf3'];
+
+function renderMoveNav(ply = 2) {
+  const { held, setState } = heldEditorState(
+    editorState(ITALIAN, ITALIAN_LINE, ply),
   );
-  return handlers;
+  render(<MoveNav state={held.state} setState={setState} />);
+  return held;
 }
 
 it.each([
-  ['To start', 'onToStart'],
-  ['Back', 'onBack'],
-  ['Forward', 'onForward'],
-  ['To end', 'onToEnd'],
-] as const)('runs %s when its button is pressed', (label, handler) => {
-  const handlers = renderMoveNav();
+  ['To start', 0],
+  ['Back', 1],
+  ['Forward', 3],
+  ['To end', 3],
+])('moves along the line when %s is pressed', (label, ply) => {
+  const held = renderMoveNav();
 
   fireEvent.click(screen.getByRole('button', { name: label }));
 
-  expect(handlers[handler]).toHaveBeenCalledOnce();
+  expect(held.state).toEqual(editorState(ITALIAN, ITALIAN_LINE, ply));
 });
 
 it.each([
-  ['Home', 'onToStart'],
-  ['ArrowLeft', 'onBack'],
-  ['ArrowRight', 'onForward'],
-  ['End', 'onToEnd'],
-] as const)('runs %s from the keyboard', (key, handler) => {
-  const handlers = renderMoveNav();
+  ['Home', 0],
+  ['ArrowLeft', 1],
+  ['ArrowRight', 3],
+  ['End', 3],
+])('moves along the line with the %s key', (key, ply) => {
+  const held = renderMoveNav();
 
   fireEvent.keyDown(document.body, { key });
 
-  expect(handlers[handler]).toHaveBeenCalledOnce();
+  expect(held.state).toEqual(editorState(ITALIAN, ITALIAN_LINE, ply));
+});
+
+it('goes back once per key press, stopping at the start', () => {
+  // Given the board two moves in
+  const held = renderMoveNav();
+
+  // When ← is pressed twice before the page renders again
+  fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+  fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+
+  // Then it goes back two moves, and a third press changes nothing
+  expect(held.state.ply).toBe(0);
+  fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+  expect(held.state.ply).toBe(0);
 });
 
 it('leaves other keys alone', () => {
@@ -57,7 +66,7 @@ it('leaves other keys alone', () => {
 
 it('leaves keys alone that something else has used', () => {
   // Given a control on the page that handles the arrow keys itself
-  const handlers = renderMoveNav();
+  const held = renderMoveNav();
   document.body.addEventListener('keydown', (event) => event.preventDefault(), {
     once: true,
   });
@@ -66,40 +75,40 @@ it('leaves keys alone that something else has used', () => {
   fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
 
   // Then the moves don't change
-  expect(handlers.onBack).not.toHaveBeenCalled();
+  expect(held.state.ply).toBe(2);
 });
 
 it.each(['input', 'textarea', 'select'])('leaves keys alone in a %s', (tag) => {
-  const handlers = renderMoveNav();
+  const held = renderMoveNav();
   const field = document.body.appendChild(document.createElement(tag));
 
   fireEvent.keyDown(field, { key: 'ArrowLeft' });
 
-  expect(handlers.onBack).not.toHaveBeenCalled();
+  expect(held.state.ply).toBe(2);
   field.remove();
 });
 
 it('leaves keys alone in editable text', () => {
-  const handlers = renderMoveNav();
+  const held = renderMoveNav();
   const field = document.body.appendChild(document.createElement('div'));
   field.setAttribute('contenteditable', 'true');
 
   fireEvent.keyDown(field, { key: 'End' });
 
-  expect(handlers.onToEnd).not.toHaveBeenCalled();
+  expect(held.state.ply).toBe(2);
   field.remove();
 });
 
 it('leaves keys alone with a modifier held', () => {
-  const handlers = renderMoveNav();
+  const held = renderMoveNav();
 
   fireEvent.keyDown(document.body, { key: 'ArrowLeft', altKey: true });
 
-  expect(handlers.onBack).not.toHaveBeenCalled();
+  expect(held.state.ply).toBe(2);
 });
 
 it('disables back and to start at the start', () => {
-  renderMoveNav(false, true);
+  renderMoveNav(0);
 
   expect(screen.getByRole('button', { name: 'To start' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
@@ -107,7 +116,7 @@ it('disables back and to start at the start', () => {
 });
 
 it('disables forward and to end with nothing to come', () => {
-  renderMoveNav(true, false);
+  renderMoveNav(3);
 
   expect(screen.getByRole('button', { name: 'Forward' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'To end' })).toBeDisabled();

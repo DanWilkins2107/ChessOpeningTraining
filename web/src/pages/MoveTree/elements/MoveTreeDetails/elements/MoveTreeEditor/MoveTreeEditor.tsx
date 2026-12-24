@@ -1,4 +1,5 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useState } from 'react';
+import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
@@ -6,24 +7,26 @@ import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
-import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
+import { playInEditor } from './elements/playInEditor/playInEditor';
+import { currentLine } from './shared/currentLine/currentLine';
+import type { EditorState } from './shared/EditorState/EditorState';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = { name: string; side: Side };
 
 export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
-  const [state, dispatch] = useReducer(editorReducer, {
+  const [state, setState] = useState<EditorState>({
     tree: [],
     path: [],
     ply: 0,
   });
-  const line = useMemo(
-    () => state.path.slice(0, state.ply),
-    [state.path, state.ply],
-  );
+  const { tree, path, ply } = state;
+  const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
+  const play = (move: string | PartialMove) =>
+    setState((current) => playInEditor(current, move));
 
   return (
     <MoveTreeLayout
@@ -36,47 +39,22 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
             orientation={side}
             animatePieces
             showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
+            onMove={play}
           />
-          <MoveNav
-            canBack={state.ply > 0}
-            canForward={editorReducer(state, { type: 'forward' }) !== state}
-            onToStart={() => dispatch({ type: 'toStart' })}
-            onBack={() => dispatch({ type: 'back' })}
-            onForward={() => dispatch({ type: 'forward' })}
-            onToEnd={() => dispatch({ type: 'toEnd' })}
-          />
+          <MoveNav state={state} setState={setState} />
         </div>
       }
     >
       <MoveTreePanel
         moves={
-          state.tree.length > 0 ? (
+          tree.length > 0 ? (
             <>
-              <EditingTools
-                canMakeMainLine={
-                  editorReducer(state, { type: 'makeMainLine' }) !== state
-                }
-                canPromote={editorReducer(state, { type: 'promote' }) !== state}
-                canDelete={state.ply > 0}
-                onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
-                onPromote={() => dispatch({ type: 'promote' })}
-                onDelete={() => dispatch({ type: 'delete' })}
-              />
-              <MoveList
-                tree={state.tree}
-                current={line}
-                onJump={(to) => dispatch({ type: 'jump', line: to })}
-              />
+              <EditingTools state={state} setState={setState} />
+              <MoveList state={state} setState={setState} />
             </>
           ) : undefined
         }
-        book={
-          <BookPanel
-            line={line}
-            onPlay={(san) => dispatch({ type: 'play', move: san })}
-          />
-        }
+        book={<BookPanel line={line} onPlay={play} />}
       />
     </MoveTreeLayout>
   );

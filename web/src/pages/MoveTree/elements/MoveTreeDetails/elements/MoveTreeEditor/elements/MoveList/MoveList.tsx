@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react';
-import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { currentLine } from '../../shared/currentLine/currentLine';
+import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
+import { goToLine } from '../../shared/goToLine/goToLine';
 import { moveListItems } from './elements/moveListItems/moveListItems';
 import './MoveList.css';
 
-type MoveListProps = {
-  tree: MoveNode[];
-  current: string[];
-  onJump: (line: string[]) => void;
-};
+type MoveListProps = { state: EditorState; setState: SetEditorState };
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
 type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
@@ -33,9 +32,10 @@ const PAREN_CLASS = {
   close: 'move-list-paren move-list-paren-close',
 };
 
-export function MoveList({ tree, current, onJump }: MoveListProps) {
+export function MoveList({ state, setState }: MoveListProps) {
+  const { tree } = state;
   const currentMove = useRef<HTMLButtonElement>(null);
-  const currentKey = lineKey(current);
+  const currentKey = lineKey(currentLine(state));
 
   useEffect(() => {
     currentMove.current?.scrollIntoView({ block: 'nearest' });
@@ -50,7 +50,7 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
         className="move-list-move"
         aria-label={label}
         aria-current={isCurrent ? 'true' : undefined}
-        onClick={() => onJump(line)}
+        onClick={() => setState((current) => goToLine(current, line))}
       >
         {san}
       </button>
