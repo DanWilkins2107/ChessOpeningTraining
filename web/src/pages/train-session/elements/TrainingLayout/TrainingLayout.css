@@ -28,6 +28,12 @@
   padding: var(--gap-md);
 }
 
+.training-layout-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
 .training-layout-feedback {
   padding: var(--gap-sm) var(--gap-md);
   border-radius: var(--radius-sm);
@@ -41,6 +47,11 @@
   padding: var(--gap-sm) var(--gap-md);
   overflow-y: auto;
   border-block: 1px solid var(--border);
+}
+
+/* Inside the edge, where the panel does not clip it. */
+.training-layout-moves:focus-visible {
+  outline-offset: -2px;
 }
 
 .training-layout-actions {

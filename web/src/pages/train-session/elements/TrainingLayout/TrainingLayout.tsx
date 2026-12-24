@@ -24,13 +24,20 @@ export function TrainingLayout({
       <div className="training-layout-board">{board}</div>
       <div className="training-layout-panel">
         <div className="training-layout-summary">
-          <div>{prompt}</div>
+          <div className="training-layout-prompt">{prompt}</div>
           <div role="status" className="training-layout-feedback">
             {feedback}
           </div>
           <div>{progress}</div>
         </div>
-        <div className="training-layout-moves">{moves}</div>
+        <div
+          role="region"
+          aria-label="Moves"
+          tabIndex={0}
+          className="training-layout-moves"
+        >
+          {moves}
+        </div>
         <div className="training-layout-actions">{actions}</div>
       </div>
     </section>
