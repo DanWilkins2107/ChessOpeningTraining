@@ -25,7 +25,7 @@ const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
 };
 
 const itemKey = (item: MoveListItem) =>
-  `${item.kind}:${lineKey(firstMoveOf(item)?.line ?? [])}`;
+  `${item.kind}:${firstMoveOf(item)?.line.join(' ')}`;
 
 const PUNCTUATION = { open: '(', close: ')' };
 const PAREN_CLASS = {

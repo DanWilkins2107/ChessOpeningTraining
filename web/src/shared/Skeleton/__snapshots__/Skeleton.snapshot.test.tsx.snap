@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Skeleton > matches snapshot 1`] = `
+<div>
+  <span
+    class="skeleton line"
+  />
+</div>
+`;
+
+exports[`Skeleton > matches snapshot on a coloured card 1`] = `
+<div>
+  <span
+    class="skeleton skeleton-on-colour line"
+  />
+</div>
+`;
