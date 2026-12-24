@@ -162,9 +162,7 @@ it.each([
   // request for its details
   await expectAlertBesideBoard('Move tree not found');
   expect(
-    moveTreeRequests
-      .requests()
-      .filter(({ input }) => isDetailsRequest(input)),
+    moveTreeRequests.requests().filter(({ input }) => isDetailsRequest(input)),
   ).toHaveLength(1);
 });
 
