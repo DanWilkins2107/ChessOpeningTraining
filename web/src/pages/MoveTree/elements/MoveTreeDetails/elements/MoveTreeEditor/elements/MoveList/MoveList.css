@@ -36,7 +36,13 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  /* Keeps the current move clear of the editing tools when it scrolls in */
+  /* Keeps the current move clear of the editing tools' heading when it scrolls
+     in */
+  scroll-margin-top: 3rem;
+}
+
+/* The buttons and comment box are stuck there too while the tools are open */
+.editing-tools:has([aria-expanded='true']) ~ .move-list .move-list-move {
   scroll-margin-top: 16rem;
 }
 
