@@ -1,11 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { EditingTools } from './EditingTools';
+
+const renderTools = (canDelete = false) => {
+  const onDelete = vi.fn();
+  render(<EditingTools canDelete={canDelete} onDelete={onDelete} />);
+  return onDelete;
+};
 
 const toolsToggle = () => screen.getByRole('button', { name: 'Editing tools' });
 
 it('starts shut, showing only its heading', () => {
-  render(<EditingTools />);
+  renderTools();
 
   expect(toolsToggle()).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
@@ -14,7 +20,7 @@ it('starts shut, showing only its heading', () => {
 it.each(['Make main line', 'Promote', 'Delete'])(
   'opens with %s greyed out',
   (name) => {
-    render(<EditingTools />);
+    renderTools();
 
     fireEvent.click(toolsToggle());
 
@@ -25,7 +31,7 @@ it.each(['Make main line', 'Promote', 'Delete'])(
 
 it('shuts again when its heading is clicked', () => {
   // Given the open section
-  render(<EditingTools />);
+  renderTools();
   fireEvent.click(toolsToggle());
 
   // When its heading is clicked
@@ -34,4 +40,16 @@ it('shuts again when its heading is clicked', () => {
   // Then only the heading is left
   expect(toolsToggle()).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
+});
+
+it('deletes when Delete is clicked', () => {
+  // Given the open section, with a move to delete
+  const onDelete = renderTools(true);
+  fireEvent.click(toolsToggle());
+
+  // When Delete is clicked
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then it asks for the delete once
+  expect(onDelete).toHaveBeenCalledOnce();
 });

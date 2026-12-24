@@ -169,3 +169,33 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   );
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
+
+it('deletes the current move from the editing tools', async () => {
+  // Given 1. e4 e5, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(screen.getByRole('button', { name: 'Editing tools' }));
+
+  // When Delete is clicked
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then e5 is gone and the board is on e4
+  expect(listedMoves()).toEqual(['e4']);
+  expect(currentMove()).toBe('e4');
+  expect(editorSquare('e5')).toHaveAccessibleName('e5');
+});
+
+it('greys out Delete at the start position', async () => {
+  // Given 1. e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(screen.getByRole('button', { name: 'Editing tools' }));
+  expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled();
+
+  // When going to the start
+  fireEvent.click(nav('To start'));
+
+  // Then there is no move to delete
+  expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
+});

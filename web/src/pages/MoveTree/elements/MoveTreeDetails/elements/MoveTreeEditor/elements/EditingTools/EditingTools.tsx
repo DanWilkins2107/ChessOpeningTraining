@@ -6,7 +6,9 @@ import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
 import { ToolButton } from './elements/ToolButton/ToolButton';
 import './EditingTools.css';
 
-export function EditingTools() {
+type EditingToolsProps = { canDelete: boolean; onDelete: () => void };
+
+export function EditingTools({ canDelete, onDelete }: EditingToolsProps) {
   const headingId = useId();
   const [open, setOpen] = useState(false);
 
@@ -23,7 +25,12 @@ export function EditingTools() {
           <ToolButton icon={PromoteIcon} disabled>
             Promote
           </ToolButton>
-          <ToolButton icon={DeleteIcon} disabled danger>
+          <ToolButton
+            icon={DeleteIcon}
+            disabled={!canDelete}
+            danger
+            onClick={onDelete}
+          >
             Delete
           </ToolButton>
         </div>

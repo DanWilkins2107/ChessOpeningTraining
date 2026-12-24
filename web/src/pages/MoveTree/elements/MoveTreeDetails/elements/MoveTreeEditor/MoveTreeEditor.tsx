@@ -52,7 +52,10 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         moves={
           state.tree.length > 0 ? (
             <>
-              <EditingTools />
+              <EditingTools
+                canDelete={state.ply > 0}
+                onDelete={() => dispatch({ type: 'delete' })}
+              />
               <MoveList
                 tree={state.tree}
                 current={line}
