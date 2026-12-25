@@ -25,8 +25,8 @@ const weightsOf = (
 const learningLines = {
   startFen: START_FEN,
   white: [
-    rated(1, 'e4', move('e5', rated(3, 'Nf3'))),
-    rated(3, 'd4', move('d5', rated(4, 'c4'))),
+    rated(3, 'e4', move('e5', rated(1, 'Nf3'))),
+    rated(4, 'd4', move('d5', rated(3, 'c4'))),
     rated(5, 'c4', move('c5', rated(5, 'Nc3'))),
   ],
   black: [],

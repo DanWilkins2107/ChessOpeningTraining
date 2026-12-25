@@ -144,8 +144,11 @@ it.each([
   [0, 'unseen'],
   [1, 'finished'],
 ])('reads a root split with 2. Nf3 at %i as %s', (level, expected) => {
-  // Given white splits on black's first moves after 1. e4, both at 2
-  const tree = [rated(2, 'e5', rated(level, 'Nf3')), rated(2, 'c5')];
+  // Given white's split on black's first moves after 1. e4, both at 2
+  const tree = [
+    rated(2, 'e5', rated(level, 'Nf3')),
+    rated(2, 'c5', move('Nf3')),
+  ];
 
   // When the root split's status is derived
   const status = splitStatus('white', tree, [], BLACK_FIRST_FEN);

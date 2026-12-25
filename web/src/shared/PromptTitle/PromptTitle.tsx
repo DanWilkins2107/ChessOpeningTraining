@@ -1,6 +1,6 @@
-import blackKing from '../../../../../../shared/pieces/bK.svg';
-import whiteKing from '../../../../../../shared/pieces/wK.svg';
-import { Side } from '../../../../../../shared/Side/Side';
+import blackKing from '../pieces/bK.svg';
+import whiteKing from '../pieces/wK.svg';
+import { Side } from '../Side/Side';
 import './PromptTitle.css';
 
 type PromptTitleProps = {

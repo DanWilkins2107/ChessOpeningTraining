@@ -8,12 +8,16 @@ import { always } from '../../../../tests-shared/always';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { START_FEN } from '../../../../tests-shared/startPosition';
 
-const lineAt = (san: string) => buildExercise({ path: [san] });
-const whiteTree = (...moves: MoveNode[]) => [
-  { startFen: START_FEN, white: moves, black: [] },
+const lineAt = (san: string) =>
+  buildExercise({ side: 'black', path: [san, 'e6'] });
+// A line asking only for black's reply to the first move.
+const blackLine = (san: string, confidence = 0) =>
+  move(san, rated(confidence, 'e6'));
+const blackTree = (...moves: MoveNode[]) => [
+  { startFen: START_FEN, white: [], black: moves },
 ];
 const sessionOn = (
-  trees: ReturnType<typeof whiteTree>,
+  trees: ReturnType<typeof blackTree>,
   pool: Exercise[] = [],
 ) => ({
   exercises: deriveExercises(trees).filter(({ type }) => type === 'line'),
@@ -23,11 +27,11 @@ const sessionOn = (
 
 it('tops active work up to 15 with new lines at 4 each', () => {
   // Given three active lines worth 2 each and five new lines
-  const trees = whiteTree(
-    rated(1, 'a3'),
-    rated(1, 'b3'),
-    rated(1, 'c3'),
-    ...['d3', 'e3', 'f3', 'g3', 'h3'].map((san) => move(san)),
+  const trees = blackTree(
+    blackLine('a3', 1),
+    blackLine('b3', 1),
+    blackLine('c3', 1),
+    ...['d3', 'e3', 'f3', 'g3', 'h3'].map((san) => blackLine(san)),
   );
 
   // When the pool is drawn, always from the start of what's left
@@ -41,7 +45,7 @@ it('draws new lines at random', () => {
   // Given three new lines and nothing in training
 
   // When the pool is drawn, always from the end of what's left
-  const trees = whiteTree(move('a3'), move('b3'), move('c3'));
+  const trees = blackTree(blackLine('a3'), blackLine('b3'), blackLine('c3'));
   const pool = nextPool(trees, sessionOn(trees), always(0.99));
 
   // Then they join last first
@@ -52,7 +56,7 @@ it('leaves finished lines out', () => {
   // Given one finished line and one new line
 
   // When the pool is drawn
-  const trees = whiteTree(rated(5, 'a3'), move('b3'));
+  const trees = blackTree(blackLine('a3', 5), blackLine('b3'));
   const pool = nextPool(trees, sessionOn(trees), always(0));
 
   // Then only the new line is in training
@@ -61,11 +65,11 @@ it('leaves finished lines out', () => {
 
 it('keeps unlearnt lines from the previous pool before drawing others', () => {
   // Given d3 and e3 were in the previous pool but are still unlearnt
-  const trees = whiteTree(
-    rated(1, 'a3'),
-    rated(1, 'b3'),
-    rated(1, 'c3'),
-    ...['d3', 'e3', 'f3', 'g3'].map((san) => move(san)),
+  const trees = blackTree(
+    blackLine('a3', 1),
+    blackLine('b3', 1),
+    blackLine('c3', 1),
+    ...['d3', 'e3', 'f3', 'g3'].map((san) => blackLine(san)),
   );
   const session = sessionOn(trees, [lineAt('d3'), lineAt('e3')]);
 
@@ -78,12 +82,12 @@ it('keeps unlearnt lines from the previous pool before drawing others', () => {
 
 it('keeps the previous pool even with enough active work', () => {
   // Given 16 of active work and c3 still unlearnt from the previous pool
-  const trees = whiteTree(
+  const trees = blackTree(
     ...['a3', 'b3', 'c4', 'd4', 'e4', 'f4', 'g4', 'h4'].map((san) =>
-      rated(1, san),
+      blackLine(san, 1),
     ),
-    move('c3'),
-    move('d3'),
+    blackLine('c3'),
+    blackLine('d3'),
   );
   const session = sessionOn(trees, [lineAt('c3')]);
 

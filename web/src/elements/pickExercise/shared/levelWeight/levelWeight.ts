@@ -6,6 +6,7 @@ import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../../../../shared/ownConfidences/ownConfidences';
 import { quizzedConfidences } from '../../../../shared/quizzedConfidences/quizzedConfidences';
 import { replyConfidences } from '../../../../shared/replyConfidences/replyConfidences';
+import { treeOf } from '../../../../shared/treeOf/treeOf';
 
 export const levelWeight = (
   trees: CombinedMoveTrees[],
@@ -13,15 +14,6 @@ export const levelWeight = (
 ): number => {
   const level = lowestConfidence(treeOf(trees, exercise), exercise);
   return weightAt(levelWeights[exercise.type], level);
-};
-
-const treeOf = (
-  trees: CombinedMoveTrees[],
-  { side, startFen }: Exercise,
-): MoveNode[] => {
-  const sharing = trees.find((candidate) => candidate.startFen === startFen);
-  if (!sharing) throw new Error(`No move trees start from ${startFen}`);
-  return sharing[side];
 };
 
 const lowestConfidence = (tree: MoveNode[], exercise: Exercise) =>

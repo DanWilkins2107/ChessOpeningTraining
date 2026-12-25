@@ -4,10 +4,8 @@ import { move, rated } from '../../../../../../tests-shared/moveNode';
 import { START_FEN } from '../../../../../../tests-shared/startPosition';
 
 it('is unseen when every line through it is unseen', () => {
-  // Given a white own split after 1.e4 e5 whose lines end on own moves at 0
-  const tree = [
-    rated(5, 'e4', rated(2, 'e5', move('Nf3', move('Nc6')), move('Bc4'))),
-  ];
+  // Given a white own split after 1.e4 e5 with 1.e4 still at 0
+  const tree = [move('e4', rated(2, 'e5', move('Nf3'), move('Bc4')))];
 
   // When its status is derived
   const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
@@ -16,14 +14,20 @@ it('is unseen when every line through it is unseen', () => {
   expect(status).toBe('unseen');
 });
 
-it('is active once one line is seen and an own move is below 5', () => {
-  // Given a white own split after 1.e4 e5 where only 2.Nf3 is learned
-  const tree = [rated(5, 'e4', rated(2, 'e5', rated(3, 'Nf3'), move('Bc4')))];
+it.each([
+  ['the moves leading to it are seen', move('e5', move('Nf3'), move('Bc4'))],
+  [
+    'one own move is seen but another is not',
+    rated(2, 'e5', rated(3, 'Nf3'), move('Bc4')),
+  ],
+])('is active once %s', (_, reply) => {
+  // Given a white own split after a seen 1.e4 and its reply
+  const tree = [rated(1, 'e4', reply)];
 
   // When its status is derived
   const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
-  // Then it is active
+  // Then it is active, as an own move there is below 5
   expect(status).toBe('active');
 });
 
@@ -56,7 +60,14 @@ it('only counts lines through the own split, not sibling lines', () => {
   // 1.e4 e5 is not
   const tree = [
     rated(5, 'd4', rated(2, 'd5', rated(5, 'c4'))),
-    move('e4', move('e5', move('Nf3'), move('Bc4'))),
+    move(
+      'e4',
+      move(
+        'e5',
+        move('Nf3', move('Nc6', move('Bb5'))),
+        move('Bc4', move('Nc6', move('Nf3'))),
+      ),
+    ),
   ];
 
   // When the own split's status is derived

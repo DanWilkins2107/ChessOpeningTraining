@@ -3,8 +3,9 @@ import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/Exe
 import { lineStatus } from '../../shared/lineStatus/lineStatus';
 import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
 import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import { otherSide } from '../../../../../../shared/otherSide/otherSide';
 import { quizzedConfidences } from '../../../../../../shared/quizzedConfidences/quizzedConfidences';
-import { Side } from '../../../../../../shared/Side/Side';
+import type { Side } from '../../../../../../shared/Side/Side';
 
 export const otherColourStatus = (
   side: Side,
@@ -12,7 +13,7 @@ export const otherColourStatus = (
   path: string[],
 ): ExerciseStatus => {
   const { startFen } = trees;
-  const yourSide = side === Side.White ? Side.Black : Side.White;
+  const yourSide = otherSide(side);
   if (lineStatus(yourSide, trees[yourSide], path, startFen) === 'unseen')
     return 'unseen';
   const opponentMax = maxConfidence('opponent');

@@ -42,6 +42,19 @@ it('keeps a white line that is only the first move', () => {
   expect(found).toEqual([buildExercise({ type: 'line', path: ['e4'] })]);
 });
 
+it('drops lines whose own moves all have alternatives', () => {
+  // Given a white tree where only 1.d4 is followed by another own move
+  const tree = [move('e4'), move('d4', move('d5', move('c4')))];
+
+  // When its lines are enumerated
+  const found = enumerateLines('white', tree, START_FEN);
+
+  // Then only the 1.d4 line is kept, for 2.c4
+  expect(found).toEqual([
+    buildExercise({ type: 'line', path: ['d4', 'd5', 'c4'] }),
+  ]);
+});
+
 it('drops black paths with no black move', () => {
   // Given a black tree where one branch stops after white's first move
   const tree = [move('e4'), move('d4', move('Nf6'))];

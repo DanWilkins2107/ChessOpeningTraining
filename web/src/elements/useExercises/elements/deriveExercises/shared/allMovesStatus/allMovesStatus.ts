@@ -9,7 +9,6 @@ import { replyConfidences } from '../../../../../../shared/replyConfidences/repl
 import type { Side } from '../../../../../../shared/Side/Side';
 import type { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 
-// The status of an exercise that asks for every move after path, all played by mover.
 export const allMovesStatus = (
   side: Side,
   tree: MoveNode[],

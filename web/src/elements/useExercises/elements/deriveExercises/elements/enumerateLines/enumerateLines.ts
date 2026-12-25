@@ -2,8 +2,8 @@
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences';
 import type { Side } from '../../../../../../shared/Side/Side';
-import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 
 export const enumerateLines = (
   side: Side,
@@ -11,7 +11,5 @@ export const enumerateLines = (
   startFen: string,
 ): Exercise[] =>
   mapMovesToLineArray(tree)
-    .filter((path) =>
-      path.some((_, index) => whoseMove(side, startFen, index) === 'own'),
-    )
+    .filter((path) => ownConfidences(side, tree, path, startFen).length > 0)
     .map((path) => ({ type: 'line', side, startFen, path }));
