@@ -1,0 +1,84 @@
+/* Runs to the edges of the tab, over its padding. */
+.engine-panel {
+  margin: calc(-1 * var(--gap-md));
+}
+
+.engine-panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.engine-panel-switch {
+  position: relative;
+  flex: none;
+  width: var(--size-lg);
+  height: var(--size-xs);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.engine-panel-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--size-xs) - 4px);
+  height: calc(var(--size-xs) - 4px);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  transition: transform 150ms ease;
+}
+
+.engine-panel-switch[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.engine-panel-switch[aria-checked='true']::before {
+  transform: translateX(calc(var(--size-lg) - var(--size-xs)));
+}
+
+.engine-panel-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.engine-panel-gear {
+  display: grid;
+  place-items: center;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.engine-panel-gear:hover,
+.engine-panel-gear[aria-expanded='true'] {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.engine-panel-empty {
+  padding: var(--gap-lg) var(--gap-md);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-panel-switch,
+  .engine-panel-switch::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,32 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TreeOption > matches snapshot 1`] = `
+<div>
+  <ul>
+    <li>
+      <label
+        class="tree-option"
+      >
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="white pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/wP.svg"
+          />
+        </span>
+        <span
+          class="move-tree-name"
+        >
+          Scotch
+        </span>
+        <input
+          class="tick"
+          type="checkbox"
+        />
+      </label>
+    </li>
+  </ul>
+</div>
+`;
