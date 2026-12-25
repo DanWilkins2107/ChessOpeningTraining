@@ -3,26 +3,27 @@
 exports[`DailyTestPage > matches snapshot 1`] = `
 <div>
   <div
-    class="daily-test-page"
+    class="play-layout"
   >
     <div
-      class="daily-test-page-progress"
+      class="play-layout-progress"
     >
       <section
-        class="test-progress"
+        class="play-progress"
+        data-tone="ink"
       >
         <img
           alt=""
-          class="test-progress-piece"
+          class="play-progress-piece"
           src="/src/shared/pieces/bR.svg"
         />
         <h1
-          class="test-progress-heading"
+          class="play-progress-heading"
         >
           Daily test
         </h1>
         <p
-          class="test-progress-count"
+          class="play-progress-count"
         >
           Line 1 of 10
         </p>
@@ -31,54 +32,54 @@ exports[`DailyTestPage > matches snapshot 1`] = `
           aria-valuemax="10"
           aria-valuemin="0"
           aria-valuenow="0"
-          class="test-progress-segments"
+          class="play-progress-segments"
           role="progressbar"
         >
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="current"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
           <span
-            class="test-progress-segment"
+            class="play-progress-segment"
             data-state="upcoming"
           />
         </div>
       </section>
     </div>
     <div
-      class="daily-test-page-board"
+      class="play-layout-board"
     >
       <div
         class="board board-interactive"
@@ -883,36 +884,32 @@ exports[`DailyTestPage > matches snapshot 1`] = `
       </div>
     </div>
     <section
-      class="daily-test-page-prompt"
+      class="play-layout-prompt"
     >
       <div
-        class="line-prompt-title"
+        class="prompt-title"
       >
-        <div
-          class="prompt-title"
+        <span
+          class="prompt-title-king"
         >
-          <span
-            class="prompt-title-king"
+          <img
+            alt=""
+            src="/src/shared/pieces/wK.svg"
+          />
+        </span>
+        <div
+          class="prompt-title-text"
+        >
+          <h2
+            class="prompt-title-heading"
           >
-            <img
-              alt=""
-              src="/src/shared/pieces/wK.svg"
-            />
-          </span>
-          <div
-            class="prompt-title-text"
+            White to move
+          </h2>
+          <p
+            class="prompt-title-detail"
           >
-            <h2
-              class="prompt-title-heading"
-            >
-              White to move
-            </h2>
-            <p
-              class="prompt-title-detail"
-            >
-              Scotch Game
-            </p>
-          </div>
+            Scotch Game
+          </p>
         </div>
       </div>
       <div
