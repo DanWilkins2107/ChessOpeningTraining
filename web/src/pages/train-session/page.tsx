@@ -18,8 +18,8 @@ export function TrainSession() {
     <PlayLayout
       progress={
         <PlayProgress
+          tone="accent"
           heading="Training"
-          count="Move 4 of 6"
           label="Your moves played"
           done={3}
           total={6}

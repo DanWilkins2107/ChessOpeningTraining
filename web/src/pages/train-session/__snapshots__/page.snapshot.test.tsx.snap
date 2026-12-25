@@ -10,6 +10,7 @@ exports[`TrainSession > matches snapshot 1`] = `
     >
       <section
         class="play-progress"
+        data-tone="accent"
       >
         <img
           alt=""
@@ -21,11 +22,6 @@ exports[`TrainSession > matches snapshot 1`] = `
         >
           Training
         </h1>
-        <p
-          class="play-progress-count"
-        >
-          Move 4 of 6
-        </p>
         <div
           aria-label="Your moves played"
           aria-valuemax="6"

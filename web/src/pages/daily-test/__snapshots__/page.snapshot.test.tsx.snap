@@ -10,6 +10,7 @@ exports[`DailyTestPage > matches snapshot 1`] = `
     >
       <section
         class="play-progress"
+        data-tone="ink"
       >
         <img
           alt=""

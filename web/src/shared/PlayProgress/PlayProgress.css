@@ -1,8 +1,15 @@
 .play-progress {
   position: relative;
   padding: 20px 24px 24px;
-  background: var(--ink);
   color: var(--surface-raised);
+}
+
+.play-progress[data-tone='ink'] {
+  background: var(--ink);
+}
+
+.play-progress[data-tone='accent'] {
+  background: var(--accent);
 }
 
 .play-progress-piece {
@@ -46,6 +53,13 @@
 
 .play-progress-segment[data-state='current'] {
   box-shadow: inset 0 0 0 2px var(--highlight);
+}
+
+@media (min-width: 761px) {
+  /* With no count between them, keeps the bar clear of the piece. */
+  .play-progress-heading + .play-progress-segments {
+    margin-top: 26px;
+  }
 }
 
 @media (max-width: 760px) {

@@ -5,8 +5,8 @@ import { PlayProgress } from './PlayProgress';
 it('marks each segment as done, current or upcoming', () => {
   render(
     <PlayProgress
+      tone="accent"
       heading="Training"
-      count="Move 2 of 3"
       label="Moves done"
       done={1}
       total={3}

@@ -4,6 +4,7 @@ exports[`TestProgress > matches snapshot 1`] = `
 <div>
   <section
     class="play-progress"
+    data-tone="ink"
   >
     <img
       alt=""

@@ -5,6 +5,7 @@ type TestProgressProps = { linesDone: number; total: number };
 export function TestProgress({ linesDone, total }: TestProgressProps) {
   return (
     <PlayProgress
+      tone="ink"
       heading="Daily test"
       count={
         linesDone < total

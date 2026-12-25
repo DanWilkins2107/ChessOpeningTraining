@@ -1,9 +1,56 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`PlayProgress > matches snapshot 1`] = `
+exports[`PlayProgress > matches snapshot with a count 1`] = `
 <div>
   <section
     class="play-progress"
+    data-tone="ink"
+  >
+    <img
+      alt=""
+      class="play-progress-piece"
+      src="/src/shared/pieces/bR.svg"
+    />
+    <h1
+      class="play-progress-heading"
+    >
+      Daily test
+    </h1>
+    <p
+      class="play-progress-count"
+    >
+      Line 2 of 3
+    </p>
+    <div
+      aria-label="Lines done"
+      aria-valuemax="3"
+      aria-valuemin="0"
+      aria-valuenow="1"
+      class="play-progress-segments"
+      role="progressbar"
+    >
+      <span
+        class="play-progress-segment"
+        data-state="done"
+      />
+      <span
+        class="play-progress-segment"
+        data-state="current"
+      />
+      <span
+        class="play-progress-segment"
+        data-state="upcoming"
+      />
+    </div>
+  </section>
+</div>
+`;
+
+exports[`PlayProgress > matches snapshot without a count 1`] = `
+<div>
+  <section
+    class="play-progress"
+    data-tone="accent"
   >
     <img
       alt=""
@@ -15,11 +62,6 @@ exports[`PlayProgress > matches snapshot 1`] = `
     >
       Training
     </h1>
-    <p
-      class="play-progress-count"
-    >
-      Move 2 of 3
-    </p>
     <div
       aria-label="Moves done"
       aria-valuemax="3"
