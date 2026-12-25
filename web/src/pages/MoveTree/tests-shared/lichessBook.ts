@@ -15,8 +15,6 @@ export const bookReply =
       })),
     });
 
-// Answers each book request by the board part of its position. Tests restore it
-// with vi.restoreAllMocks.
 export function stubLichessBook(
   replyTo: (board: string) => Reply,
 ): MockInstance<typeof fetch> {

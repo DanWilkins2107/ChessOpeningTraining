@@ -1,7 +1,5 @@
 import './Tick.css';
 
-// partial is for a folder with only some of its move trees chosen. label names
-// the box when no visible text does.
 export function Tick({
   checked,
   partial = false,
