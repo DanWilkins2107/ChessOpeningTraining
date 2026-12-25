@@ -1,13 +1,17 @@
 import { expect, it } from 'vitest';
 import { lineStatus } from './lineStatus';
 import { move, rated } from '../../../../../../tests-shared/moveNode';
+import {
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../../../tests-shared/startPosition';
 
 it('is unseen when the last own move is at 0', () => {
   // Given a white line where only the first own move has been learned
   const tree = [rated(5, 'e4', rated(2, 'e5', move('Nf3')))];
 
   // When its status is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then it is unseen
   expect(status).toBe('unseen');
@@ -18,7 +22,7 @@ it('is finished when every own move is at 5', () => {
   const tree = [rated(5, 'e4', move('e5', rated(5, 'Nf3')))];
 
   // When its status is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then it is finished, since opponent moves don't count
   expect(status).toBe('finished');
@@ -29,7 +33,7 @@ it('is active when the last own move is learned but another is not at 5', () => 
   const tree = [rated(4, 'e4', move('e5', rated(5, 'Nf3')))];
 
   // When its status is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then it is active
   expect(status).toBe('active');
@@ -40,7 +44,7 @@ it('is active when the last own move is between 0 and 5', () => {
   const tree = [rated(5, 'e4', move('e5', rated(1, 'Nf3')))];
 
   // When its status is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then it is active
   expect(status).toBe('active');
@@ -51,7 +55,12 @@ it('reads black own moves from the odd path indexes', () => {
   const tree = [move('e4', rated(5, 'c5', move('Nf3', rated(5, 'd6'))))];
 
   // When its status is derived for black
-  const status = lineStatus('black', tree, ['e4', 'c5', 'Nf3', 'd6']);
+  const status = lineStatus(
+    'black',
+    tree,
+    ['e4', 'c5', 'Nf3', 'd6'],
+    START_FEN,
+  );
 
   // Then it is finished
   expect(status).toBe('finished');
@@ -62,7 +71,12 @@ it('ignores a high opponent move when the last own move is at 0', () => {
   const tree = [rated(2, 'e4', rated(3, 'c5', rated(2, 'Nf3', move('d6'))))];
 
   // When its status is derived for black
-  const status = lineStatus('black', tree, ['e4', 'c5', 'Nf3', 'd6']);
+  const status = lineStatus(
+    'black',
+    tree,
+    ['e4', 'c5', 'Nf3', 'd6'],
+    START_FEN,
+  );
 
   // Then it is unseen
   expect(status).toBe('unseen');
@@ -75,7 +89,7 @@ it('only follows the path, not sibling moves', () => {
   ];
 
   // When the main line's status is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then the sideline's confidence is not used
   expect(status).toBe('unseen');
@@ -86,7 +100,7 @@ it('treats moves missing from the tree as 0', () => {
   const tree = [rated(5, 'e4')];
 
   // When the status of a longer path is derived
-  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3'], START_FEN);
 
   // Then the missing own move makes it unseen
   expect(status).toBe('unseen');
@@ -97,8 +111,19 @@ it('is unseen when the path has no own move', () => {
   const tree = [rated(2, 'e4')];
 
   // When its status is derived for black
-  const status = lineStatus('black', tree, ['e4']);
+  const status = lineStatus('black', tree, ['e4'], START_FEN);
 
   // Then it is unseen
   expect(status).toBe('unseen');
+});
+
+it('reads own moves from the start FEN when black moves first', () => {
+  // Given a black line from after 1. e4 with only black's move at 5
+  const tree = [rated(5, 'e5', move('Nf3'))];
+
+  // When its status is derived for black
+  const status = lineStatus('black', tree, ['e5', 'Nf3'], BLACK_FIRST_FEN);
+
+  // Then it is finished
+  expect(status).toBe('finished');
 });

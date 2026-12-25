@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { ownSplitStatus } from './ownSplitStatus';
 import { move, rated } from '../../../../../../tests-shared/moveNode';
+import { START_FEN } from '../../../../../../tests-shared/startPosition';
 
 it('is unseen when every line through it is unseen', () => {
   // Given a white own split after 1.e4 e5 whose lines end on own moves at 0
@@ -9,7 +10,7 @@ it('is unseen when every line through it is unseen', () => {
   ];
 
   // When its status is derived
-  const status = ownSplitStatus('white', tree, ['e4', 'e5']);
+  const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
   // Then it is unseen
   expect(status).toBe('unseen');
@@ -20,7 +21,7 @@ it('is active once one line is seen and an own move is below 5', () => {
   const tree = [rated(5, 'e4', rated(2, 'e5', rated(3, 'Nf3'), move('Bc4')))];
 
   // When its status is derived
-  const status = ownSplitStatus('white', tree, ['e4', 'e5']);
+  const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
   // Then it is active
   expect(status).toBe('active');
@@ -33,7 +34,7 @@ it('is finished when every own move there is at 5', () => {
   ];
 
   // When its status is derived
-  const status = ownSplitStatus('white', tree, ['e4', 'e5']);
+  const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
   // Then it is finished
   expect(status).toBe('finished');
@@ -44,7 +45,7 @@ it('reads a root own split from the first moves', () => {
   const tree = [rated(5, 'e4', move('e5')), rated(5, 'd4', move('d5'))];
 
   // When the root own split's status is derived
-  const status = ownSplitStatus('white', tree, []);
+  const status = ownSplitStatus('white', tree, [], START_FEN);
 
   // Then it is finished
   expect(status).toBe('finished');
@@ -59,7 +60,7 @@ it('only counts lines through the own split, not sibling lines', () => {
   ];
 
   // When the own split's status is derived
-  const status = ownSplitStatus('white', tree, ['e4', 'e5']);
+  const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
   // Then it is unseen
   expect(status).toBe('unseen');
@@ -70,7 +71,7 @@ it('reads black own splits with the own max for black moves', () => {
   const tree = [move('d4', rated(5, 'Nf6', move('c4')), rated(5, 'd5'))];
 
   // When its status is derived for black
-  const status = ownSplitStatus('black', tree, ['d4']);
+  const status = ownSplitStatus('black', tree, ['d4'], START_FEN);
 
   // Then it is finished
   expect(status).toBe('finished');
@@ -81,7 +82,7 @@ it('is unseen when the own split is missing from the tree', () => {
   const tree = [rated(5, 'd4')];
 
   // When the status of an own split after 1.e4 e5 is derived
-  const status = ownSplitStatus('white', tree, ['e4', 'e5']);
+  const status = ownSplitStatus('white', tree, ['e4', 'e5'], START_FEN);
 
   // Then it is unseen
   expect(status).toBe('unseen');

@@ -5,20 +5,25 @@ import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 import { deriveExercises } from '../useExercises/elements/deriveExercises/deriveExercises';
 import type { Exercise } from '../../shared/Exercise/Exercise';
 import { move, rated } from '../../tests-shared/moveNode';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import type { Side } from '../../shared/Side/Side';
+import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import { START_FEN } from '../../tests-shared/startPosition';
 
-type Trees = Record<Side, MoveNode[]>;
-
-const startingSession = (trees: Trees, history: Exercise[] = []) => ({
-  exercises: deriveExercises(trees).filter(({ type }) => type === 'line'),
+const startingSession = (
+  trees: CombinedMoveTrees,
+  history: Exercise[] = [],
+) => ({
+  exercises: deriveExercises([trees]).filter(({ type }) => type === 'line'),
   pool: [],
   history,
 });
-const pickFrom = (trees: Trees, roll: number, history?: Exercise[]) =>
-  pickExercise(trees, startingSession(trees, history), always(roll));
+const pickFrom = (
+  trees: CombinedMoveTrees,
+  roll: number,
+  history?: Exercise[],
+) => pickExercise([trees], startingSession(trees, history), always(roll));
 
 const finishedLines = {
+  startFen: START_FEN,
   white: [
     rated(5, 'e4', move('e5', rated(5, 'Nf3'))),
     rated(5, 'd4', move('d5', rated(5, 'c4'))),
@@ -32,7 +37,7 @@ it('has nothing to pick from empty trees', () => {
   // Given empty white and black trees
 
   // When an exercise is picked
-  const picked = pickFrom({ white: [], black: [] }, 0);
+  const picked = pickFrom({ startFen: START_FEN, white: [], black: [] }, 0);
 
   // Then there is none
   expect(picked).toBeUndefined();
@@ -40,10 +45,10 @@ it('has nothing to pick from empty trees', () => {
 
 it('rolls for itself when not given a roll', () => {
   // Given a single new line
-  const trees = { white: [move('d4')], black: [] };
+  const trees = { startFen: START_FEN, white: [move('d4')], black: [] };
 
   // When an exercise is picked without a roll
-  const picked = pickExercise(trees, startingSession(trees));
+  const picked = pickExercise([trees], startingSession(trees));
 
   // Then that line is picked
   expect(picked?.exercise).toEqual(buildExercise({ path: ['d4'] }));
@@ -92,6 +97,7 @@ it('revises finished exercises evenly but holds back recent ones', () => {
 it('picks only from the pool while there is something to learn', () => {
   // Given a finished line and a new one
   const trees = {
+    startFen: START_FEN,
     white: [rated(5, 'e4', move('e5', rated(5, 'Nf3'))), move('d4')],
     black: [],
   };
@@ -106,6 +112,7 @@ it('picks only from the pool while there is something to learn', () => {
 it('weighs the pool by level', () => {
   // Given a line at level 1 worth 2 and one at level 3 worth 0.5
   const trees = {
+    startFen: START_FEN,
     white: [
       rated(1, 'e4', move('e5', rated(3, 'Nf3'))),
       rated(3, 'd4', move('d5', rated(4, 'c4'))),
@@ -122,7 +129,7 @@ it('weighs the pool by level', () => {
 
 it('records the pick and the pool in the session', () => {
   // Given a new line and a session with an earlier pick
-  const trees = { white: [move('d4')], black: [] };
+  const trees = { startFen: START_FEN, white: [move('d4')], black: [] };
   const newLine = buildExercise({ path: ['d4'] });
 
   // When an exercise is picked
@@ -130,7 +137,7 @@ it('records the pick and the pool in the session', () => {
 
   // Then the session's pool holds the new line and its history ends with it
   expect(picked?.session).toEqual({
-    exercises: deriveExercises(trees),
+    exercises: deriveExercises([trees]),
     pool: [newLine],
     history: [kingPawnLine, newLine],
   });

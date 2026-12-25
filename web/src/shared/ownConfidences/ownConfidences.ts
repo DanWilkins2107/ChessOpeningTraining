@@ -1,18 +1,17 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 split out of the exercise statuses, unused until the training session (aaf71c83).
 import type { MoveNode } from '../MoveNode/MoveNode';
-import { Side } from '../Side/Side';
+import type { Side } from '../Side/Side';
+import { whoseMove } from '../whoseMove/whoseMove';
 
 export const ownConfidences = (
   side: Side,
   tree: MoveNode[],
   path: string[],
-): number[] => {
-  // White plays the even path indexes, black the odd ones.
-  const firstOwnIndex = side === Side.White ? 0 : 1;
-  return confidences(tree, path).filter(
-    (_, index) => index % 2 === firstOwnIndex,
+  startFen: string,
+): number[] =>
+  confidences(tree, path).filter(
+    (_, index) => whoseMove(side, startFen, index) === 'own',
   );
-};
 
 const confidences = (tree: MoveNode[], path: string[]): number[] => {
   let nodes: MoveNode[] | undefined = tree;

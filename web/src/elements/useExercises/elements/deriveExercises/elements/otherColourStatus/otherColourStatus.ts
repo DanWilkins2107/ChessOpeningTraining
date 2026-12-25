@@ -2,20 +2,21 @@
 import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
 import { lineStatus } from '../../shared/lineStatus/lineStatus';
 import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import { quizzedConfidences } from '../../../../../../shared/quizzedConfidences/quizzedConfidences';
 import { Side } from '../../../../../../shared/Side/Side';
 
 export const otherColourStatus = (
   side: Side,
-  trees: Record<Side, MoveNode[]>,
+  trees: CombinedMoveTrees,
   path: string[],
 ): ExerciseStatus => {
+  const { startFen } = trees;
   const yourSide = side === Side.White ? Side.Black : Side.White;
-  if (lineStatus(yourSide, trees[yourSide], path) === 'unseen') return 'unseen';
-  const opponentParity = side === Side.White ? 1 : 0;
-  const opponentMax = maxConfidence(opponentParity + 1, side);
-  return quizzedConfidences(side, trees[side], path).every(
+  if (lineStatus(yourSide, trees[yourSide], path, startFen) === 'unseen')
+    return 'unseen';
+  const opponentMax = maxConfidence('opponent');
+  return quizzedConfidences(side, trees[side], path, startFen).every(
     (confidence) => confidence === opponentMax,
   )
     ? 'finished'

@@ -1,10 +1,7 @@
 // fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
-import { Side } from '../Side/Side';
+import type { whoseMove } from '../whoseMove/whoseMove';
 
-const USER_MAX_CONFIDENCE = 5;
-const OPPONENT_MAX_CONFIDENCE = 2;
+const MAX_CONFIDENCE = { own: 5, opponent: 2 };
 
-export const maxConfidence = (ply: number, side: Side) =>
-  (ply % 2 === 1) === (side === Side.White)
-    ? USER_MAX_CONFIDENCE
-    : OPPONENT_MAX_CONFIDENCE;
+export const maxConfidence = (mover: ReturnType<typeof whoseMove>): number =>
+  MAX_CONFIDENCE[mover];

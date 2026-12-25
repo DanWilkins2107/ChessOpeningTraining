@@ -6,4 +6,5 @@ export type ChosenMoveTree = {
   id: string;
   side: Side;
   moves: MoveNode[];
+  startFen?: string | null;
 };

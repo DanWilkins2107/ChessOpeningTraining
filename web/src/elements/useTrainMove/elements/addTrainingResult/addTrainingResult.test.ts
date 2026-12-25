@@ -57,6 +57,11 @@ it.each([
 it.each([
   ["the user's own move at 5", e4(true), 5],
   ["the opponent's move at 2", c6(true), 2],
+  [
+    "the opponent's first move from a custom start at 2",
+    { ...c6(true), path: ['c6'] },
+    2,
+  ],
 ])('caps %s', (_, event, max) => {
   // Given the move at its max
   const known = [

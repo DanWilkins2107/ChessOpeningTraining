@@ -6,12 +6,12 @@ import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { move, rated } from '../../../../tests-shared/moveNode';
 import { always } from '../../../../tests-shared/always';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { START_FEN } from '../../../../tests-shared/startPosition';
 
 const lineAt = (san: string) => buildExercise({ path: [san] });
-const whiteTree = (...moves: MoveNode[]) => ({
-  white: moves,
-  black: [],
-});
+const whiteTree = (...moves: MoveNode[]) => [
+  { startFen: START_FEN, white: moves, black: [] },
+];
 const sessionOn = (
   trees: ReturnType<typeof whiteTree>,
   pool: Exercise[] = [],

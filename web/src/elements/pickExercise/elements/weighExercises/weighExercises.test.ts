@@ -4,22 +4,26 @@ import { buildExercise } from '../../../../shared/Exercise/Exercise.builder.test
 import { deriveExercises } from '../../../useExercises/elements/deriveExercises/deriveExercises';
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { move, rated } from '../../../../tests-shared/moveNode';
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import { Side } from '../../../../shared/Side/Side';
+import { START_FEN } from '../../../../tests-shared/startPosition';
 
-type Trees = Record<Side, MoveNode[]>;
-
-const startOf = (trees: Trees, history: Exercise[] = []) => ({
-  exercises: deriveExercises(trees),
+const startOf = (trees: CombinedMoveTrees, history: Exercise[] = []) => ({
+  exercises: deriveExercises([trees]),
   pool: [],
   history,
 });
-const weightsOf = (trees: Trees, pool: Exercise[], history?: Exercise[]) =>
-  weighExercises(trees, startOf(trees, history), pool).map(
+const weightsOf = (
+  trees: CombinedMoveTrees,
+  pool: Exercise[],
+  history?: Exercise[],
+) =>
+  weighExercises([trees], startOf(trees, history), pool).map(
     ({ weight }) => weight,
   );
 
 const learningLines = {
+  startFen: START_FEN,
   white: [
     rated(1, 'e4', move('e5', rated(3, 'Nf3'))),
     rated(3, 'd4', move('d5', rated(4, 'c4'))),
@@ -65,6 +69,7 @@ it('weighs splits by their lowest reply', () => {
   // Given finished white lines through splits whose lowest replies are 0 and
   // 1, 86% confident overall
   const trees = {
+    startFen: START_FEN,
     white: [
       rated(
         5,
@@ -100,6 +105,7 @@ it('weighs own splits by their lowest own move', () => {
   // Given white playing 1.e4 at 1 or 1.d4 at 0, and 2.Nf3 at 1 or 2.Bc4 at 2
   // after 1.e4 e5
   const trees = {
+    startFen: START_FEN,
     white: [
       rated(1, 'e4', move('e5', rated(1, 'Nf3'), rated(2, 'Bc4'))),
       rated(0, 'd4'),
@@ -124,6 +130,7 @@ it('weighs other-colour lines by their lowest quizzed reply', () => {
   // Given finished white lines with lone black replies at 1 and 0, seen as
   // black, 54% confident overall
   const trees = {
+    startFen: START_FEN,
     white: [
       rated(5, 'e4', rated(1, 'e5', rated(5, 'Nf3'))),
       rated(5, 'd4', rated(0, 'd5', rated(5, 'c4'))),
