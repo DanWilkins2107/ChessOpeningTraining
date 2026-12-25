@@ -1,8 +1,8 @@
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { DragHandle } from '../DragHandle/DragHandle';
-import { PawnTile } from '../../../../../../../../shared/PawnTile/PawnTile';
-import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
+import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
@@ -26,8 +26,7 @@ export function MoveTreeItem({
         draggable={false}
         to={generatePath(MOVE_TREE_ROUTE_PATH, { moveTreeId: id })}
       >
-        <PawnTile side={side} />
-        <span className="move-tree-item-name">{name}</span>
+        <MoveTreeName name={name} side={side} />
         <DragHandle item={{ id, kind: 'move_tree' }} />
       </Link>
     </li>

@@ -5,13 +5,13 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import { Side } from '../../../../shared/Side/Side';
 import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryClient/createQueryClient.constants';
-import { buildRepertoireFolder } from './shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from './shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from './shared/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
-import type { RepertoireFolder } from './shared/RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from './shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 afterEach(() => {
   vi.restoreAllMocks();

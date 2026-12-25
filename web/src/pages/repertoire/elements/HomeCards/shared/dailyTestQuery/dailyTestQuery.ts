@@ -17,9 +17,9 @@ async function fetchDailyTest(day: string): Promise<DailyTestState> {
     .eq('day', day)
     .maybeSingle();
   if (error) throw error;
-  if (data === null) return { status: 'not-started' };
+  if (data === null) return { status: 'not_started' };
   if (data.score === null)
-    return { status: 'in-progress', linesDone: data.line_index };
+    return { status: 'in_progress', linesDone: data.line_index };
   return { status: 'done', score: data.score };
 }
 

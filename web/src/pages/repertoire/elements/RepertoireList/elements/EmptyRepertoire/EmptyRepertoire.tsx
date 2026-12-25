@@ -1,5 +1,5 @@
 import { Button } from '../../../../../../shared/Button/Button';
-import { FolderTile } from '../../shared/FolderTile/FolderTile';
+import { FolderTile } from '../../../../../../shared/FolderTile/FolderTile';
 import { PawnTile } from '../../../../../../shared/PawnTile/PawnTile';
 import './EmptyRepertoire.css';
 

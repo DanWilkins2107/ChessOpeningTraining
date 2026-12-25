@@ -7,10 +7,17 @@ create table public.move_trees (
   name text not null check (name = trim(name) and char_length(name) between 1 and 100),
   side text not null check (side in ('white', 'black')),
   moves jsonb not null default '[]',
+  -- The full FEN that moves are played from. Null is the normal start position. Only the format is checked here,
+  -- not that the position is legal.
+  start_fen text check (
+    start_fen ~ '^[1-8pnbrqkPNBRQK]{1,8}(/[1-8pnbrqkPNBRQK]{1,8}){7} [wb] (-|KQ?k?q?|Qk?q?|kq?|q) (-|[a-h][36]) (0|[1-9][0-9]{0,3}) [1-9][0-9]{0,3}$'
+  ),
   created_at timestamptz not null default now(),
   -- Set by append_move_tree_position on insert, then by move_move_tree. The default only lets inserts, and the
   -- generated types, leave it out.
   position int not null default 0 check (position >= 0),
+  -- Set by bump_moves_version, so save_moves can refuse a save based on out-of-date moves.
+  moves_version int not null default 0 check (moves_version >= 0),
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
   unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
   -- Keeps a move tree out of another user's folder. A null folder_id puts it at the top level.
@@ -20,9 +27,12 @@ create table public.move_trees (
 revoke all on table public.move_trees from anon, authenticated;
 -- Accessed by functions:
 --   append_move_tree_position (invoker)
+--   bump_moves_version (invoker)
 --   enforce_move_trees_per_owner_limit (invoker)
+--   get_move_trees (invoker)
 --   get_repertoire (invoker)
 --   move_move_tree (definer)
+--   save_moves (invoker)
 --   validate_move_tree_moves (invoker)
 
 grant select on table public.move_trees to authenticated;
@@ -30,12 +40,13 @@ create policy "Owners read their move trees" on public.move_trees
   for select to authenticated
   using (owner_id = (select auth.uid()));
 
-grant insert (folder_id, name, side, moves) on table public.move_trees to authenticated;
+grant insert (folder_id, name, side, moves, start_fen) on table public.move_trees to authenticated;
 create policy "Owners create their move trees" on public.move_trees
   for insert to authenticated
   with check (owner_id = (select auth.uid()));
 
--- Moves go through move_move_tree, which renumbers both the old and new siblings.
+-- Moves go through move_move_tree, which renumbers both the old and new siblings. start_fen is set on insert only, as
+-- changing it could make the saved moves illegal.
 grant update (name, side, moves) on table public.move_trees to authenticated;
 create policy "Owners update their move trees" on public.move_trees
   for update to authenticated

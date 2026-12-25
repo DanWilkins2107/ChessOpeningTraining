@@ -8,13 +8,14 @@ import type { Side } from '../../../../../../shared/Side/Side';
 type MoveTreeResponse = PostgrestMaybeSingleResponse<{
   name: string;
   side: Side;
+  start_fen: string | null;
   folder_id: string | null;
 }>;
 
 async function fetchMoveTree(moveTreeId: string) {
   const { data, error }: MoveTreeResponse = await supabase
     .from('move_trees')
-    .select('name, side, folder_id')
+    .select('name, side, start_fen, folder_id')
     .eq('id', moveTreeId)
     .maybeSingle();
   if (error) throw error;

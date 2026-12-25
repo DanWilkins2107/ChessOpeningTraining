@@ -1,8 +1,19 @@
 .setting-row {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-md);
+  gap: var(--gap-sm);
   min-height: var(--size-2xl);
   padding: 0 var(--gap-md);
+}
+
+.setting-row-label {
+  flex: 1;
+}
+
+/* Stretches the label over the row, so a click anywhere on it flips the switch. */
+.setting-row-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }

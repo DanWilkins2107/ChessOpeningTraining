@@ -1,5 +1,5 @@
-import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeNotFound } from '../../shared/MoveTreeNotFound/MoveTreeNotFound';
+import { SavedMoveTreeEditor } from './elements/SavedMoveTreeEditor/SavedMoveTreeEditor';
 import { useMoveTree } from './elements/useMoveTree/useMoveTree';
 
 export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
@@ -7,7 +7,7 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
   if (moveTree === null) return <MoveTreeNotFound />;
 
   return (
-    <MoveTreeEditor
+    <SavedMoveTreeEditor
       name={moveTree.name}
       side={moveTree.side}
       folderId={moveTree.folder_id}
