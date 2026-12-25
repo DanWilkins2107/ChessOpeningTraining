@@ -1,8 +1,15 @@
 import type { Engine } from '../../shared/Engine/Engine';
+import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
 import './EnginePanel.css';
 
-export function EnginePanel({ engine }: { engine: Engine }) {
+type EnginePanelProps = {
+  fen: string;
+  engine: Engine;
+  onHoverLine: (index: number | undefined) => void;
+};
+
+export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
   const { settings, changeSettings, depth, searching, lines } = engine;
 
   return (
@@ -24,12 +31,15 @@ export function EnginePanel({ engine }: { engine: Engine }) {
         <p className="engine-panel-empty">No legal moves: the game is over.</p>
       )}
       {settings.on && lines.length > 0 && (
-        <EngineStatus
-          score={lines[0].score}
-          depth={depth}
-          maxDepth={settings.maxDepth}
-          searching={searching}
-        />
+        <>
+          <EngineStatus
+            score={lines[0].score}
+            depth={depth}
+            maxDepth={settings.maxDepth}
+            searching={searching}
+          />
+          <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
+        </>
       )}
     </div>
   );

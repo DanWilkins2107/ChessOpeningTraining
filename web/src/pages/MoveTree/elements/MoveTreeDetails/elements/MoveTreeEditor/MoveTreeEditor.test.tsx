@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
 import {
@@ -236,8 +243,62 @@ it('says so when the moves played end the game', async () => {
   await play('g2', 'g4');
   await play('d8', 'h4');
 
-  // Then the engine has nothing to score
+  // Then the engine has nothing to score or point at
+  expect(arrowPlacement()).toBeUndefined();
   expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
+});
+
+const switchOnEngine = () => {
+  openEngineTab();
+  fireEvent.click(engineSwitch());
+};
+
+const bestLines = () => screen.getByRole('list', { name: 'Best lines' });
+
+const hoverSecondLine = () =>
+  fireEvent.mouseEnter(within(bestLines()).getAllByRole('listitem')[1]);
+
+const arrowPlacement = () =>
+  document.querySelector('.move-arrow path')?.getAttribute('transform');
+
+it('shows no arrow until the engine is switched on', async () => {
+  await renderEditor();
+  expect(arrowPlacement()).toBeUndefined();
+
+  switchOnEngine();
+
+  expect(arrowPlacement()).toBeDefined();
+});
+
+it('points the arrow at the best line, or the line hovered', async () => {
+  // Given the engine on, with the arrow on its best line
+  await renderEditor();
+  switchOnEngine();
+  const best = arrowPlacement();
+
+  // When the second line is hovered
+  hoverSecondLine();
+
+  // Then the arrow moves to it, and back once the mouse leaves
+  expect(arrowPlacement()).not.toBe(best);
+  fireEvent.mouseLeave(bestLines());
+  await waitFor(() => expect(arrowPlacement()).toBe(best));
+});
+
+it('forgets the line hovered when the engine is switched off', async () => {
+  // Given the second line hovered
+  await renderEditor();
+  switchOnEngine();
+  const best = arrowPlacement();
+  hoverSecondLine();
+
+  // When the engine is switched off and on without moving the mouse
+  fireEvent.click(engineSwitch());
+  await waitFor(() => expect(arrowPlacement()).toBeUndefined());
+  fireEvent.click(engineSwitch());
+
+  // Then the arrow is back on the best line
+  await waitFor(() => expect(arrowPlacement()).toBe(best));
 });
 
 it('plays a book move onto the board and into the tree', async () => {

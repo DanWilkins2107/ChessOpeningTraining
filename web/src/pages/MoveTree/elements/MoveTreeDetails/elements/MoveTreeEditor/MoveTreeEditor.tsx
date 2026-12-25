@@ -1,8 +1,9 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { MoveArrow } from './elements/MoveArrow/MoveArrow';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -26,7 +27,10 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const engine = useStubEngine(position.value);
+  const fen = position.value;
+  const engine = useStubEngine(fen);
+  const [hoveredLine, setHoveredLine] = useState<number>();
+  const arrowLine = engine.lines[hoveredLine ?? 0] ?? engine.lines[0];
 
   return (
     <MoveTreeLayout
@@ -34,13 +38,22 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       board={
         <div className="move-tree-editor-board">
           <h1 className="move-tree-editor-title">{name}</h1>
-          <Board
-            position={position}
-            orientation={side}
-            animatePieces
-            showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
-          />
+          <div className="move-tree-editor-board-squares">
+            <Board
+              position={position}
+              orientation={side}
+              animatePieces
+              showMoveHints
+              onMove={(move) => dispatch({ type: 'play', move })}
+            />
+            {arrowLine && (
+              <MoveArrow
+                fen={fen}
+                san={arrowLine.moves[0]}
+                orientation={side}
+              />
+            )}
+          </div>
           <MoveNav
             canBack={state.ply > 0}
             canForward={editorReducer(state, { type: 'forward' }) !== state}
@@ -80,7 +93,9 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
             onPlay={(san) => dispatch({ type: 'play', move: san })}
           />
         }
-        engine={<EnginePanel engine={engine} />}
+        engine={
+          <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
+        }
       />
     </MoveTreeLayout>
   );

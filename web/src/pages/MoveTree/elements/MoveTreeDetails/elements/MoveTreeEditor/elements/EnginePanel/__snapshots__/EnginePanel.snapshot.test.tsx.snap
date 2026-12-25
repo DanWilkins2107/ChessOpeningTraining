@@ -51,6 +51,69 @@ exports[`EnginePanel > matches snapshot 1`] = `
         </div>
       </div>
     </div>
+    <ol
+      aria-label="Best lines"
+      class="engine-lines"
+    >
+      <li
+        class="engine-lines-line"
+      >
+        <span
+          class="engine-lines-score"
+        >
+          +0.34
+        </span>
+        <span
+          class="engine-lines-moves"
+        >
+          <span
+            class="engine-lines-number"
+          >
+            1.
+             
+          </span>
+          <strong>
+            e4
+          </strong>
+           
+          e5
+           
+          <span
+            class="engine-lines-number"
+          >
+            2.
+             
+          </span>
+          Nf3
+           
+        </span>
+      </li>
+      <li
+        class="engine-lines-line"
+      >
+        <span
+          class="engine-lines-score"
+        >
+          -0.08
+        </span>
+        <span
+          class="engine-lines-moves"
+        >
+          <span
+            class="engine-lines-number"
+          >
+            1.
+             
+          </span>
+          <strong>
+            d4
+          </strong>
+           
+          d5
+           
+        </span>
+      </li>
+    </ol>
   </div>
 </div>
 `;
