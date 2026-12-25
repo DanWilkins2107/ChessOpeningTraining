@@ -9,6 +9,16 @@
   background: var(--surface-muted);
 }
 
+/* How far the moves below must scroll in to clear what's stuck here: the
+   heading, plus the buttons and comment box while open. */
+.editing-tools ~ * {
+  --editing-tools-clearance: 3rem;
+}
+
+.editing-tools:has([aria-expanded='true']) ~ * {
+  --editing-tools-clearance: 16rem;
+}
+
 .editing-tools-heading {
   font-size: var(--text-sm);
 }
