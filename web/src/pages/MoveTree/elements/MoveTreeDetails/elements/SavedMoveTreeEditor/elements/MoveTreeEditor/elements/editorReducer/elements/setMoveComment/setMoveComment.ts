@@ -1,6 +1,5 @@
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 
-// A blank comment is no comment: saved moves can't hold an empty one.
 export const setMoveComment = (
   tree: MoveNode[],
   [san, ...rest]: string[],

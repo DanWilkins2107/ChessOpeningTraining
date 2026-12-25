@@ -54,7 +54,6 @@
   outline-offset: -2px;
 }
 
-/* A comment reads as prose under its move, and opens for editing on click */
 .move-list-comment {
   display: block;
   width: 100%;

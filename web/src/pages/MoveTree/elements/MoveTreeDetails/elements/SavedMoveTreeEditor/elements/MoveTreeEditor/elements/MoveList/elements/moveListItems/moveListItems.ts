@@ -88,9 +88,6 @@ function sideline(
     : { kind: 'rows', items: lineRows(nodes, line, depth) };
 }
 
-// A row holds a white and a black move. Where a move has a comment or the line
-// branches, the row ends early: the comment goes underneath it, then each
-// sideline, one level deeper.
 function lineRows(
   nodes: MoveNode[],
   line: string[],

@@ -11,8 +11,6 @@ type CommentBoxProps = {
   inputRef?: RefObject<HTMLTextAreaElement | null>;
 };
 
-// Give it a key per move: it keeps its own text, as a blank comment isn't kept
-// in the tree.
 export function CommentBox({
   line,
   comment,
