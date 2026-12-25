@@ -6,7 +6,7 @@ import { toEngineLine } from './elements/toEngineLine/toEngineLine';
 import { useAnalysis } from './elements/useAnalysis/useAnalysis';
 import type { EngineSearch } from './shared/EngineSearch/EngineSearch';
 
-// Off until it is switched on, as Stockfish is a 7 MB download.
+// Off until it is switched on, as Stockfish is a 1.8 MB download.
 export function useStockfish(fen: string): Engine {
   const [settings, setSettings] = useState<EngineSettings>({
     on: false,

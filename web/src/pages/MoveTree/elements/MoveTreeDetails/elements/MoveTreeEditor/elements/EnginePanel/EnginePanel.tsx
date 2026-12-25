@@ -23,7 +23,7 @@ export function EnginePanel({ engine }: { engine: Engine }) {
           aria-checked={settings.on}
           onClick={() => changeSettings({ on: !settings.on })}
         />
-        <span className="engine-panel-name">Stockfish 17.1</span>
+        <span className="engine-panel-name">Stockfish 19</span>
         <button
           type="button"
           className="engine-panel-gear"

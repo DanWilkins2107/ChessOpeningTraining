@@ -25,7 +25,7 @@ it('shows only the header while the engine is off', () => {
   renderEnginePanel({ settings: settingsWith(false), lines: [] });
 
   expect(screen.getByRole('switch')).not.toBeChecked();
-  expect(screen.getByText('Stockfish 17.1')).toBeInTheDocument();
+  expect(screen.getByText('Stockfish 19')).toBeInTheDocument();
   expect(depth()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });

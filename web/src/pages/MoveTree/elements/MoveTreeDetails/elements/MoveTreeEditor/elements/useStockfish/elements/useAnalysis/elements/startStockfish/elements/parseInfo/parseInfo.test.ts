@@ -23,7 +23,7 @@ it('reads a line that gets mated', () => {
 });
 
 it.each([
-  'Stockfish 17.1 Lite WASM by the Stockfish developers (see AUTHORS file)',
+  'Stockfish 19 Lite WASM by the Stockfish developers (see AUTHORS file)',
   'info string NNUE evaluation using nn-9067e33176e8.nnue',
   'info depth 20 currmove e2e4 currmovenumber 1',
   'info depth 11 seldepth 15 multipv 2 score cp -5 lowerbound nodes 17027 nps 340540 hashfull 0 time 50 pv e8f7',

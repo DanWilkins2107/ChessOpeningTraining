@@ -27,9 +27,7 @@ const start = () => {
 };
 
 it('runs the vendored engine', () => {
-  expect(start().worker.url).toBe(
-    '/stockfish/stockfish-17.1-lite-single-03e3232.js',
-  );
+  expect(start().worker.url).toBe('/stockfish/stockfish-19.0.2-lite-single.js');
 });
 
 it('searches the position with its settings', () => {
