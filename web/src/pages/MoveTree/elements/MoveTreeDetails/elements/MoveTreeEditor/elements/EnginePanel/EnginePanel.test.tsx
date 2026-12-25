@@ -1,0 +1,53 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
+import type { Engine } from '../../shared/Engine/Engine';
+import { buildEngine } from '../../shared/Engine/Engine.builder.test';
+import { EnginePanel } from './EnginePanel';
+
+const renderEnginePanel = (overrides: Partial<Engine> = {}) =>
+  render(<EnginePanel engine={buildEngine(overrides)} />);
+
+const depth = () => screen.queryByText(/^Depth/);
+const gameOver = () => screen.queryByText('No legal moves: the game is over.');
+
+const settingsWith = (on: boolean) => ({ ...buildEngine().settings, on });
+
+it('shows the best score and the depth while the engine is on', () => {
+  renderEnginePanel();
+
+  expect(screen.getByRole('switch')).toBeChecked();
+  expect(screen.getByText('+0.34')).toBeInTheDocument();
+  expect(depth()).toHaveTextContent('Depth 12/30');
+  expect(gameOver()).not.toBeInTheDocument();
+});
+
+it('shows only the header while the engine is off', () => {
+  renderEnginePanel({ settings: settingsWith(false), lines: [] });
+
+  expect(screen.getByRole('switch')).not.toBeChecked();
+  expect(screen.getByText('Stockfish 17.1')).toBeInTheDocument();
+  expect(depth()).not.toBeInTheDocument();
+  expect(gameOver()).not.toBeInTheDocument();
+});
+
+it.each([true, false])('flips the engine when it is on: %s', (on) => {
+  const changeSettings = vi.fn();
+  renderEnginePanel({ settings: settingsWith(on), changeSettings });
+
+  fireEvent.click(screen.getByRole('switch'));
+
+  expect(changeSettings.mock.calls).toEqual([[{ on: !on }]]);
+});
+
+it('says so when the game is over', () => {
+  renderEnginePanel({ searching: false, lines: [] });
+
+  expect(gameOver()).toBeInTheDocument();
+  expect(depth()).not.toBeInTheDocument();
+});
+
+it('does not call the game over while searching for the first line', () => {
+  renderEnginePanel({ searching: true, lines: [] });
+
+  expect(gameOver()).not.toBeInTheDocument();
+});
