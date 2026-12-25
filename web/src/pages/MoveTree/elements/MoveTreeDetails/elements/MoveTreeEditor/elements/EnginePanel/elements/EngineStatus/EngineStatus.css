@@ -1,0 +1,81 @@
+.engine-status {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: var(--gap-sm) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.engine-status-score {
+  min-width: 4.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--result-white);
+  color: var(--result-white-ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.engine-status-score-black {
+  border-color: var(--result-black);
+  background: var(--result-black);
+  color: var(--result-black-ink);
+}
+
+.engine-status-progress {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.engine-status-depth {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-status-depth strong {
+  color: var(--ink);
+}
+
+.engine-status-track {
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.engine-status-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 90ms linear;
+}
+
+.engine-status-fill-searching {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 60%, var(--surface-raised)),
+    var(--accent)
+  );
+  background-size: 200% 100%;
+  animation: engine-status-shimmer 1s linear infinite;
+}
+
+@keyframes engine-status-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-status-fill {
+    transition: none;
+    animation: none;
+  }
+}
