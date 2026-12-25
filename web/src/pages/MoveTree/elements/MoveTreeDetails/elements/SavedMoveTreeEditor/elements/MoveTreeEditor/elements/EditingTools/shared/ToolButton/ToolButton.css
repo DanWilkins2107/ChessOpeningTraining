@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tool-button + .tool-button {
+.tool-button:not(:first-child) {
   border-left: 1px solid var(--border);
 }
 

@@ -6,7 +6,6 @@ import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
-import { NewTreeDialog } from './elements/NewTreeDialog/NewTreeDialog';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
@@ -34,7 +33,6 @@ export function MoveTreeEditor({
     path: [],
     ply: 0,
   });
-  const [newTreeOpen, setNewTreeOpen] = useState(false);
   const line = useMemo(
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
@@ -90,12 +88,18 @@ export function MoveTreeEditor({
                   editorReducer(state, { type: 'makeMainLine' }) !== state
                 }
                 canPromote={editorReducer(state, { type: 'promote' }) !== state}
-                canCreateTree={state.ply > 0}
                 canDelete={state.ply > 0}
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
-                onNewTree={() => setNewTreeOpen(true)}
                 onDelete={() => dispatch({ type: 'delete' })}
+                newTree={{
+                  name,
+                  side,
+                  startFen,
+                  folderId,
+                  moves: state.tree,
+                  line,
+                }}
                 commentBox={{
                   line,
                   comment: findMoveNode(state.tree, line)?.comment ?? '',
@@ -120,17 +124,6 @@ export function MoveTreeEditor({
         }
         engine={<EnginePanel engine={engine} />}
       />
-      {newTreeOpen && (
-        <NewTreeDialog
-          treeName={name}
-          side={side}
-          startFen={startFen}
-          folderId={folderId}
-          tree={state.tree}
-          line={line}
-          onClose={() => setNewTreeOpen(false)}
-        />
-      )}
     </MoveTreeLayout>
   );
 }

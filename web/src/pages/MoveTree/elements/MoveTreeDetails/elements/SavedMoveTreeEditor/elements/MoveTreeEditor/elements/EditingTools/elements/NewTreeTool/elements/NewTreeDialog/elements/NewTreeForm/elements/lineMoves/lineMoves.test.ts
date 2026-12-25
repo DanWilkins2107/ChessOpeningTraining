@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import {
   move,
   rated,
-} from '../../../../../../../../../../../../../../tests-shared/moveNode';
+} from '../../../../../../../../../../../../../../../../../../tests-shared/moveNode';
 import { lineMoves } from './lineMoves';
 
 it('keeps only the line, dropping sidelines and later moves', () => {

@@ -3,9 +3,9 @@ import { CommentBox } from './elements/CommentBox/CommentBox';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
-import { NewTreeIcon } from './elements/NewTreeIcon/NewTreeIcon';
+import { NewTreeTool } from './elements/NewTreeTool/NewTreeTool';
 import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
-import { ToolButton } from './elements/ToolButton/ToolButton';
+import { ToolButton } from './shared/ToolButton/ToolButton';
 import './EditingTools.css';
 
 type EditingToolsProps = {
@@ -13,12 +13,11 @@ type EditingToolsProps = {
   onToggle: () => void;
   canMakeMainLine: boolean;
   canPromote: boolean;
-  canCreateTree: boolean;
   canDelete: boolean;
   onMakeMainLine: () => void;
   onPromote: () => void;
-  onNewTree: () => void;
   onDelete: () => void;
+  newTree: ComponentProps<typeof NewTreeTool>['source'];
   commentBox: ComponentProps<typeof CommentBox>;
 };
 
@@ -27,12 +26,11 @@ export function EditingTools({
   onToggle,
   canMakeMainLine,
   canPromote,
-  canCreateTree,
   canDelete,
   onMakeMainLine,
   onPromote,
-  onNewTree,
   onDelete,
+  newTree,
   commentBox,
 }: EditingToolsProps) {
   const headingId = useId();
@@ -59,13 +57,7 @@ export function EditingTools({
             >
               Promote
             </ToolButton>
-            <ToolButton
-              icon={NewTreeIcon}
-              disabled={!canCreateTree}
-              onClick={onNewTree}
-            >
-              New tree
-            </ToolButton>
+            <NewTreeTool source={newTree} />
             <ToolButton
               icon={DeleteIcon}
               disabled={!canDelete}

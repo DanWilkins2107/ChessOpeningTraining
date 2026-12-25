@@ -3,14 +3,9 @@ import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { EditingTools } from './EditingTools';
 
-type ToolsProps = {
-  canCreateTree: boolean;
-  canDelete: boolean;
-  onNewTree: () => void;
-  onDelete: () => void;
-};
+type ToolsProps = { canDelete: boolean; onDelete: () => void };
 
-function Tools({ canCreateTree, canDelete, onNewTree, onDelete }: ToolsProps) {
+function Tools({ canDelete, onDelete }: ToolsProps) {
   const [open, setOpen] = useState(false);
   return (
     <EditingTools
@@ -18,12 +13,18 @@ function Tools({ canCreateTree, canDelete, onNewTree, onDelete }: ToolsProps) {
       onToggle={() => setOpen(!open)}
       canMakeMainLine={false}
       canPromote={false}
-      canCreateTree={canCreateTree}
       canDelete={canDelete}
       onMakeMainLine={() => {}}
       onPromote={() => {}}
-      onNewTree={onNewTree}
       onDelete={onDelete}
+      newTree={{
+        name: 'Italian',
+        side: 'white',
+        startFen: null,
+        folderId: null,
+        moves: [],
+        line: [],
+      }}
       commentBox={{
         line: ['e4'],
         comment: 'Best by test',
@@ -33,18 +34,10 @@ function Tools({ canCreateTree, canDelete, onNewTree, onDelete }: ToolsProps) {
   );
 }
 
-const renderTools = ({ canCreateTree = false, canDelete = false } = {}) => {
-  const onNewTree = vi.fn();
+const renderTools = (canDelete = false) => {
   const onDelete = vi.fn();
-  render(
-    <Tools
-      canCreateTree={canCreateTree}
-      canDelete={canDelete}
-      onNewTree={onNewTree}
-      onDelete={onDelete}
-    />,
-  );
-  return { onNewTree, onDelete };
+  render(<Tools canDelete={canDelete} onDelete={onDelete} />);
+  return onDelete;
 };
 
 const toolsToggle = () => screen.getByRole('button', { name: 'Editing tools' });
@@ -92,7 +85,7 @@ it('shuts again when its heading is clicked', () => {
 
 it('deletes when Delete is clicked', () => {
   // Given the open section, with a move to delete
-  const { onDelete } = renderTools({ canDelete: true });
+  const onDelete = renderTools(true);
   fireEvent.click(toolsToggle());
 
   // When Delete is clicked
@@ -100,16 +93,4 @@ it('deletes when Delete is clicked', () => {
 
   // Then it asks for the delete once
   expect(onDelete).toHaveBeenCalledOnce();
-});
-
-it('asks for a new tree when New tree is clicked', () => {
-  // Given the open section, on a move
-  const { onNewTree } = renderTools({ canCreateTree: true });
-  fireEvent.click(toolsToggle());
-
-  // When New tree is clicked
-  fireEvent.click(screen.getByRole('button', { name: 'New tree' }));
-
-  // Then it asks for the new tree once
-  expect(onNewTree).toHaveBeenCalledOnce();
 });

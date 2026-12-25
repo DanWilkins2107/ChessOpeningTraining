@@ -1,31 +1,14 @@
 import { useId, useRef, useState } from 'react';
-import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
-import type { Side } from '../../../../../../../../../../shared/Side/Side';
-import { useCreateMoveTree } from '../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
+import { useCreateMoveTree } from '../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { Modal } from './elements/Modal/Modal';
 import { NewTreeCreated } from './elements/NewTreeCreated/NewTreeCreated';
 import { NewTreeForm } from './elements/NewTreeForm/NewTreeForm';
+import type { SourceTree } from '../../shared/SourceTree/SourceTree';
 import './NewTreeDialog.css';
 
-type NewTreeDialogProps = {
-  treeName: string;
-  side: Side;
-  startFen: string | null;
-  folderId: string | null;
-  tree: MoveNode[];
-  line: string[];
-  onClose: () => void;
-};
+type NewTreeDialogProps = { source: SourceTree; onClose: () => void };
 
-export function NewTreeDialog({
-  treeName,
-  side,
-  startFen,
-  folderId,
-  tree,
-  line,
-  onClose,
-}: NewTreeDialogProps) {
+export function NewTreeDialog({ source, onClose }: NewTreeDialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [created, setCreated] = useState<{ id: string; name: string }>();
@@ -43,12 +26,7 @@ export function NewTreeDialog({
         <NewTreeCreated moveTreeId={created.id} onStay={close} />
       ) : (
         <NewTreeForm
-          treeName={treeName}
-          side={side}
-          startFen={startFen}
-          folderId={folderId}
-          tree={tree}
-          line={line}
+          source={source}
           createMoveTree={createMoveTree}
           pending={pending}
           error={error}

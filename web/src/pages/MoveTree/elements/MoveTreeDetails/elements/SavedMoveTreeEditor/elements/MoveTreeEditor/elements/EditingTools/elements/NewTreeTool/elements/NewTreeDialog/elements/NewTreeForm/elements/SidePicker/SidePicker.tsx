@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { PawnTile } from '../../../../../../../../../../../../../../shared/PawnTile/PawnTile';
-import { Side } from '../../../../../../../../../../../../../../shared/Side/Side';
+import { PawnTile } from '../../../../../../../../../../../../../../../../../../shared/PawnTile/PawnTile';
+import { Side } from '../../../../../../../../../../../../../../../../../../shared/Side/Side';
 import './SidePicker.css';
 
 const SIDES = [

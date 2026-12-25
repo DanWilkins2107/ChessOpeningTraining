@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
+import { withQueryClient } from '../../../../../../../../../../../../../../tests-shared/withQueryClient';
 import { NewTreeDialog } from './NewTreeDialog';
 
 afterEach(() => vi.restoreAllMocks());
@@ -12,12 +12,14 @@ const openNewTreeDialog = () => {
     withQueryClient(
       <MemoryRouter>
         <NewTreeDialog
-          treeName="Italian Game"
-          side="black"
-          startFen={null}
-          folderId={null}
-          tree={[]}
-          line={['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']}
+          source={{
+            name: 'Italian Game',
+            side: 'black',
+            startFen: null,
+            folderId: null,
+            moves: [],
+            line: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'],
+          }}
           onClose={onClose}
         />
       </MemoryRouter>,

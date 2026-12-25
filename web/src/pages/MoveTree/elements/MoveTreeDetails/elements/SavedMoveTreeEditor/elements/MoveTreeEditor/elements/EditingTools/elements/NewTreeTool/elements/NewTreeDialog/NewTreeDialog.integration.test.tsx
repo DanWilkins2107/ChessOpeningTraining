@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
-import { supabase } from '../../../../../../../../../../supabase';
-import { move } from '../../../../../../../../../../tests-shared/moveNode';
-import { newestMoveTree } from '../../../../../../../../../../tests-shared/newestMoveTree';
-import { createTestUser } from '../../../../../../../../../../tests-shared/testUser';
-import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
+import { supabase } from '../../../../../../../../../../../../../../supabase';
+import { move } from '../../../../../../../../../../../../../../tests-shared/moveNode';
+import { newestMoveTree } from '../../../../../../../../../../../../../../tests-shared/newestMoveTree';
+import { createTestUser } from '../../../../../../../../../../../../../../tests-shared/testUser';
+import { withQueryClient } from '../../../../../../../../../../../../../../tests-shared/withQueryClient';
 import { NewTreeDialog } from './NewTreeDialog';
 
 const KNIGHT_ODDS_FEN =
@@ -23,12 +23,14 @@ const renderOnRouter = (folderId: string | null = null) => {
       path: '*',
       element: (
         <NewTreeDialog
-          treeName="Italian Game"
-          side="white"
-          startFen={KNIGHT_ODDS_FEN}
-          folderId={folderId}
-          tree={[COMMENTED_E4]}
-          line={['e4', 'e5']}
+          source={{
+            name: 'Italian Game',
+            side: 'white',
+            startFen: KNIGHT_ODDS_FEN,
+            folderId: folderId,
+            moves: [COMMENTED_E4],
+            line: ['e4', 'e5'],
+          }}
           onClose={onClose}
         />
       ),
