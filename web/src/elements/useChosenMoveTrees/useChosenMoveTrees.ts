@@ -2,7 +2,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { ChosenMoveTreesState } from '../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
+import type { ChosenMoveTreesState } from './elements/ChosenMoveTreesState/ChosenMoveTreesState';
 import { movesSchema } from '../../shared/movesSchema/movesSchema';
 import { Side } from '../../shared/Side/Side';
 import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
