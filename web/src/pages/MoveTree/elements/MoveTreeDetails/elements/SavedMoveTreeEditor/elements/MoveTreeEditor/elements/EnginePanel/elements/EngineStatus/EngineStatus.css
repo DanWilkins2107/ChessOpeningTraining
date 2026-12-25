@@ -9,7 +9,7 @@
 
 .engine-status-score {
   min-width: 4.75rem;
-  padding: 0.3rem 0.5rem;
+  padding: var(--gap-xs) var(--gap-sm);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--result-white);
@@ -30,7 +30,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--gap-xs);
 }
 
 .engine-status-depth {

@@ -1,10 +1,10 @@
 .folder-toggle {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--gap-sm);
   flex: 1;
   min-width: 0;
-  padding: var(--gap-sm) 0.75rem var(--gap-sm) 0.25rem;
+  padding: var(--gap-sm) var(--gap-sm) var(--gap-sm) var(--gap-xs);
   border: none;
   border-radius: var(--radius-sm);
   background: none;

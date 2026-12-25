@@ -1,7 +1,7 @@
 .tree-list {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--gap-2xs);
   margin: 0;
   padding: 0;
   list-style: none;

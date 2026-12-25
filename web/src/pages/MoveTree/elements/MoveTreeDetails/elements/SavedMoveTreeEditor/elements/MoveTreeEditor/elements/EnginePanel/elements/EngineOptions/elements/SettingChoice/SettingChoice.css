@@ -27,8 +27,8 @@
   color: inherit;
   font: inherit;
   min-width: 2.5rem;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.875rem;
+  padding: var(--gap-xs) var(--gap-sm);
+  font-size: var(--text-md);
   text-align: center;
   cursor: pointer;
 }

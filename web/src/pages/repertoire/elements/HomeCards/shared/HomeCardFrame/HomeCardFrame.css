@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   min-height: 160px;
-  padding: 24px;
+  padding: var(--gap-md);
   color: var(--surface-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
@@ -48,7 +48,7 @@
 }
 
 .home-card-heading {
-  margin-bottom: 6px;
+  margin-bottom: var(--gap-xs);
   font-size: var(--text-xl);
   line-height: 1.1;
 }
@@ -56,7 +56,6 @@
 @media (max-width: 760px) {
   .home-card {
     min-height: 0;
-    padding: 20px;
   }
 
   .home-card-heading {

@@ -1,8 +1,8 @@
 .repertoire-loading-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: var(--gap-sm) 0.75rem;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm);
 }
 
 .repertoire-loading-tile {

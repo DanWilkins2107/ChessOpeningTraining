@@ -1,5 +1,5 @@
 .line-feedback {
-  padding: 10px 14px;
+  padding: var(--gap-sm) var(--gap-md);
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
 }
@@ -17,7 +17,7 @@
 
 @media (max-width: 760px) and (max-height: 780px) {
   .line-feedback {
-    padding: 6px 10px;
-    font-size: 0.875rem;
+    padding: var(--gap-xs) var(--gap-sm);
+    font-size: var(--text-md);
   }
 }

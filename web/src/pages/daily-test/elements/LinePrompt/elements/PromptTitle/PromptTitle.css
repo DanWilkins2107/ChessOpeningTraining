@@ -1,7 +1,7 @@
 .prompt-title {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--gap-md);
 }
 
 .prompt-title-king {
@@ -51,7 +51,7 @@
   .prompt-title-text {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: var(--gap-sm);
   }
 
   .prompt-title-heading {

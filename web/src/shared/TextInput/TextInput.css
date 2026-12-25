@@ -22,7 +22,7 @@
 }
 
 .text-input-control:has(.text-input-reveal) .text-input-field {
-  padding-right: 4rem;
+  padding-right: calc(2 * var(--gap-lg));
 }
 
 .text-input-reveal {
