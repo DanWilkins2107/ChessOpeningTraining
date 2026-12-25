@@ -27,6 +27,7 @@ const moveTreeRowSchema = z.object({
   side: z.enum(Side),
   folder_id: z.string().nullable(),
   moves: movesSchema,
+  start_fen: z.string().nullable(),
   owner_id: z.string(),
   position: z.number(),
   created_at: z.string(),
@@ -43,6 +44,7 @@ const moveTreeSchema = moveTreeRowSchema.omit({
   moves: true,
   owner_id: true,
   position: true,
+  start_fen: true,
 });
 
 const repertoireSchema = z.object({

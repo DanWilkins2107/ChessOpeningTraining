@@ -224,6 +224,24 @@ it('still steps through the moves after the engine is switched on', async () => 
   expect(editorSquare('e4')).toHaveAccessibleName('e4');
 });
 
+it('still steps through the moves after an engine setting is chosen', async () => {
+  // Given 1. e4, with a setting just chosen and still focused
+  await renderEditor();
+  await play('e2', 'e4');
+  openEngineTab();
+  fireEvent.click(screen.getByRole('button', { name: 'Engine settings' }));
+  const fiveLines = screen.getByRole('button', { name: '5' });
+  fiveLines.focus();
+  fireEvent.click(fiveLines);
+  expect(fiveLines).toHaveAttribute('aria-pressed', 'true');
+
+  // When the left arrow is pressed on it
+  fireEvent.keyDown(fiveLines, { key: 'ArrowLeft' });
+
+  // Then the board is back at the start
+  expect(editorSquare('e4')).toHaveAccessibleName('e4');
+});
+
 it('says so when the moves played end the game', async () => {
   // Given the engine on
   await renderEditor();
