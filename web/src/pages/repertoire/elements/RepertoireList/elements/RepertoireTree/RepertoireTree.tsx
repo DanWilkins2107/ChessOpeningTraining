@@ -10,8 +10,6 @@ import { useFlip } from './elements/useFlip/useFlip';
 import { useMoveRepertoireItem } from './elements/useMoveRepertoireItem/useMoveRepertoireItem';
 import { useRepertoire } from '../../shared/useRepertoire/useRepertoire';
 
-// The folders, then the top level's move trees, each draggable. children is a
-// row to show above them.
 export function RepertoireTree({ children }: { children: ReactNode }) {
   const repertoire = useRepertoire();
   const noteRows = useFlip(repertoire.folders, repertoire.move_trees);

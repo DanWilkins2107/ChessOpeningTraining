@@ -5,13 +5,13 @@ import { TRAINING_PROGRESS_QUERY_KEY } from './trainingProgressQuery.constants';
 
 type TrainingDay = { day: string; moves_trained: number };
 
-// A day after today can exist when the user trained in a timezone ahead of
-// this one, so it is left out rather than counted as today.
 async function fetchLastTrainingDay(today: string) {
   const { data, error }: PostgrestMaybeSingleResponse<TrainingDay> =
     await supabase
       .from('training_days')
       .select('day, moves_trained')
+      // A later day can exist when the user trained in a timezone ahead of
+      // this one.
       .lte('day', today)
       .order('day', { ascending: false })
       .limit(1)

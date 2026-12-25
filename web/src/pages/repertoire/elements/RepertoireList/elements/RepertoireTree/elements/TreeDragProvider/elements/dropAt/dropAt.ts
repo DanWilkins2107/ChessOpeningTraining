@@ -2,9 +2,6 @@ import type { TreeDrag } from '../../../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../../../shared/TreeDrop/TreeDrop';
 import type { TreeRow } from '../../shared/TreeRow/TreeRow';
 
-// Folders reorder among folders. Move trees reorder among move trees, drop into
-// a folder from its row or its empty placeholder, or drop out to a top level
-// that has none.
 export function dropAt(
   drag: TreeDrag,
   row: TreeRow,
