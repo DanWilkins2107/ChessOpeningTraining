@@ -1,0 +1,21 @@
+.setting-note {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  margin-right: calc(-1 * var(--gap-sm));
+  white-space: nowrap;
+}
+
+.setting-note-saved {
+  color: var(--accent);
+  animation: setting-note-fade 400ms ease 2s forwards;
+}
+
+.setting-note-failed {
+  color: var(--danger);
+}
+
+@keyframes setting-note-fade {
+  to {
+    opacity: 0;
+  }
+}
