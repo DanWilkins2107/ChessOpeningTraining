@@ -1,0 +1,26 @@
+.train-choose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.train-choose-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+
+.train-choose-header button {
+  flex: none;
+}
+
+/* Stays in reach however long the list is. */
+.train-choose-start {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--gap-md);
+  background: var(--surface-page);
+}

@@ -1,0 +1,83 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LinePrompt > matches snapshot 1`] = `
+<div>
+  <div
+    class="line-prompt-title"
+  >
+    <div
+      class="prompt-title"
+    >
+      <span
+        class="prompt-title-king"
+      >
+        <img
+          alt=""
+          src="/src/shared/pieces/bK.svg"
+        />
+      </span>
+      <div
+        class="prompt-title-text"
+      >
+        <h2
+          class="prompt-title-heading"
+        >
+          Black to move
+        </h2>
+        <p
+          class="prompt-title-detail"
+        >
+          Caro-Kann
+        </p>
+      </div>
+    </div>
+  </div>
+  <div
+    aria-label="Moves so far"
+    class="moves-so-far"
+    role="region"
+    tabindex="0"
+  >
+    <ol
+      class="moves-so-far-list"
+    >
+      <li
+        class="moves-so-far-row"
+      >
+        <span
+          class="moves-so-far-number"
+        >
+          1
+          .
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="false"
+        >
+          e4
+        </span>
+        <span
+          class="moves-so-far-move"
+          data-asked="true"
+        >
+          ?
+        </span>
+      </li>
+    </ol>
+  </div>
+  <p
+    class="line-feedback"
+    data-tone="idle"
+    role="status"
+  >
+    Play the move from your repertoire.
+  </p>
+  <button
+    aria-disabled="false"
+    class="button button-secondary-danger"
+    type="button"
+  >
+    Give up
+  </button>
+</div>
+`;

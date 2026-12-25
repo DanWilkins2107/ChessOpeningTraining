@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tick > matches snapshot 1`] = `
+<div>
+  <input
+    aria-label="All of London"
+    checked=""
+    class="tick"
+    type="checkbox"
+  />
+</div>
+`;
