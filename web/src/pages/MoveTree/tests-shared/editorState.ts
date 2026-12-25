@@ -12,9 +12,9 @@ export const editorState = (
   ply = path.length,
 ): EditorState => ({ tree, path, ply });
 
-// Holds the state without rendering again, so a component under test keeps the
-// props it first had, as it does between two quick key presses.
 export function heldEditorState(state: EditorState) {
+  // Held without rendering again, so a component under test keeps the props it
+  // first had, as it does between two quick key presses.
   const held = { state };
   const setState: SetEditorState = (update) => {
     held.state = update(held.state);
