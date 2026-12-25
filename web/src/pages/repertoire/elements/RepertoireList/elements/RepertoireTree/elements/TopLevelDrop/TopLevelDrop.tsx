@@ -2,7 +2,7 @@ import { treeRowClass } from '../../shared/treeRowClass/treeRowClass';
 import { useTreeDrag } from '../../shared/useTreeDrag/useTreeDrag';
 import './TopLevelDrop.css';
 
-const ID = 'top-level';
+const ID = 'top_level';
 
 // Stands in for the top level's move trees when it has none, so one can still
 // be dragged out of its folder. Only shows while a move tree is dragged.

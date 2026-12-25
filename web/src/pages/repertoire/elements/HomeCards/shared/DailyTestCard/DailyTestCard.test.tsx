@@ -5,7 +5,7 @@ import { DailyTestCard } from './DailyTestCard';
 
 it('offers to start a test not yet started', () => {
   // Given today's test is not started
-  render(<DailyTestCard test={{ status: 'not-started' }} />, {
+  render(<DailyTestCard test={{ status: 'not_started' }} />, {
     wrapper: MemoryRouter,
   });
 
@@ -21,7 +21,7 @@ it('offers to start a test not yet started', () => {
 
 it('offers to resume a test in progress', () => {
   // Given 3 lines of today's test are done
-  render(<DailyTestCard test={{ status: 'in-progress', linesDone: 3 }} />, {
+  render(<DailyTestCard test={{ status: 'in_progress', linesDone: 3 }} />, {
     wrapper: MemoryRouter,
   });
 
