@@ -4,8 +4,8 @@ import rook from '../../../../../../shared/pieces/bR.svg';
 import {
   DAILY_TEST_CARD_HEADING,
   DAILY_TEST_LINES,
-  DAILY_TEST_ROUTE_PATH,
 } from './DailyTestCard.constants';
+import { DAILY_TEST_ROUTE_PATH } from '../../../../../daily-test/router.constants';
 import './DailyTestCard.css';
 
 const ACTION_TEXT = {
