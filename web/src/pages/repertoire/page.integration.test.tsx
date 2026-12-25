@@ -8,6 +8,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
+import { renameMoveTree } from '../../tests-shared/renameMoveTree';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { localDay } from '../../shared/localDay/localDay';
 import {
@@ -738,4 +739,23 @@ it('puts a dragged row back and says so when the move fails to save', async () =
     'Scotch',
     'Sicilian',
   ]);
+});
+
+it('shows the new name once a move tree is renamed', async () => {
+  // Given a signed-in user with a move tree
+  const renamingUser = await createTestUser();
+  await insertRow(await renamingUser.signedInClient(), 'move_trees', {
+    name: 'Slav',
+    side: 'black',
+  });
+  await renamingUser.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they rename it from its row
+  await renameMoveTree('Slav', 'Semi-Slav');
+
+  // Then the row changes
+  expect(
+    await screen.findByRole('link', { name: /Semi-Slav/ }),
+  ).toBeInTheDocument();
 });

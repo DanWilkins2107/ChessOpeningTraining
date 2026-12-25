@@ -7,5 +7,5 @@ export type TreeDragState = {
   drop: TreeDrop | null;
   handleProps: (
     item: TreeDrag,
-  ) => Pick<HTMLAttributes<HTMLElement>, 'onPointerDown' | 'onClick'>;
+  ) => Pick<HTMLAttributes<HTMLElement>, 'onPointerDown'>;
 };
