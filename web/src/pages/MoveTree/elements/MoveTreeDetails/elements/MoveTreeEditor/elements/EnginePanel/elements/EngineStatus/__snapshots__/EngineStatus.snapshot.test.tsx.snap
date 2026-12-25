@@ -1,0 +1,36 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EngineStatus > matches snapshot 1`] = `
+<div>
+  <div
+    class="engine-status"
+  >
+    <span
+      class="engine-status-score"
+    >
+      +0.34
+    </span>
+    <div
+      class="engine-status-progress"
+    >
+      <span
+        class="engine-status-depth"
+      >
+        Depth 
+        <strong>
+          12
+        </strong>
+        /30
+      </span>
+      <div
+        class="engine-status-track"
+      >
+        <div
+          class="engine-status-fill engine-status-fill-searching"
+          style="width: 40%;"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+`;

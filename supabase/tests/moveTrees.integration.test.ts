@@ -16,10 +16,13 @@ import {
   NOT_NULL_VIOLATION,
   PERMISSION_DENIED,
 } from './tests-shared/pgErrorCodes';
+import { KEY_AFTER_E4 } from './tests-shared/positionKeys';
 import { randomTimestamp } from './tests-shared/randomTimestamp';
 import { SERVER_FILLED_COLUMNS } from './tests-shared/serverFilledColumns';
 
 const MAX_MOVES_BYTES = 512 * 1024;
+
+const FEN_AFTER_E4 = `${KEY_AFTER_E4} 0 1`;
 
 const MOVES = [move('e4', move('c6', move('d4'), move('Nc3')))];
 
@@ -113,6 +116,7 @@ it('creates a move tree with no moves in the owner’s folder', async () => {
     name: 'Main line',
     side: 'black',
     moves: [],
+    start_fen: null,
     position: 0,
     moves_version: 0,
     created_at: expect.any(String),
@@ -129,6 +133,20 @@ it('creates a move tree outside any folder', async () => {
   // Then it is theirs, at the top level
   expect(error).toBeNull();
   expect(data).toMatchObject({ owner_id: id, folder_id: null });
+});
+
+it('creates a move tree with a start FEN', async () => {
+  // Given a signed-in user
+  const { client } = await signedInUser();
+
+  // When they create a move tree that starts after 1. e4
+  const { data, error } = await createMoveTree(client, null, {
+    start_fen: FEN_AFTER_E4,
+  });
+
+  // Then the start FEN is saved with it
+  expect(error).toBeNull();
+  expect(data).toMatchObject({ start_fen: FEN_AFTER_E4 });
 });
 
 it('lets the owner read their move tree', async () => {
@@ -172,6 +190,7 @@ it.each([
   ['owner_id', async () => (await signedInUser()).id],
   ['position', async () => 5],
   ['moves_version', async () => 5],
+  ['start_fen', async () => FEN_AFTER_E4],
 ])('refuses changing a move tree’s %s', async (column, newValue) => {
   // Given a user with a move tree
   const { client, folderId } = await folderOwner();
@@ -371,6 +390,32 @@ it.each([
     { moves: [move('e4', move('c6', { san: 'd4' } as MoveNode))] },
     CHECK_VIOLATION,
   ],
+  ['an empty start FEN', { start_fen: '' }, CHECK_VIOLATION],
+  [
+    'a start FEN without move counters',
+    { start_fen: KEY_AFTER_E4 },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a start FEN with seven ranks',
+    { start_fen: '8/8/8/8/8/8/8 w - - 0 1' },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a start FEN with empty castling',
+    { start_fen: '4k3/8/8/8/8/8/8/4K3 w  - 0 1' },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a start FEN at move 0',
+    { start_fen: `${KEY_AFTER_E4} 0 0` },
+    CHECK_VIOLATION,
+  ],
+  [
+    'a start FEN with a trailing newline',
+    { start_fen: `${FEN_AFTER_E4}\n` },
+    CHECK_VIOLATION,
+  ],
   ['1001 lines at one ply', { moves: leaves(1001) }, CHECK_VIOLATION],
   [
     '1001 lines ending at different plies',
@@ -395,6 +440,16 @@ it.each([
 
 it.each([
   ['a 100-character name', { name: 'a'.repeat(100) }],
+  [
+    'a start FEN with en passant and partial castling',
+    {
+      start_fen: 'rnbqkbnr/ppp1pppp/8/8/3pP3/P7/RPPP1PPP/1NBQKBNR b Kkq e3 0 3',
+    },
+  ],
+  [
+    'a start FEN with four-digit move counters',
+    { start_fen: '4k3/8/8/8/8/8/8/4K3 w - - 9999 9999' },
+  ],
   ['1000 lines at one ply', { moves: leaves(1000) }],
   [
     '1000 lines ending at different plies',
