@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
 import { Side } from '../../../../shared/Side/Side';
@@ -10,9 +10,9 @@ const IDLE: LineFeedbackProps = {
   text: 'Play the move from your repertoire.',
 };
 
-// Longer after a reveal, to leave time to read the move.
-const replyDelayMs = (tone: LineFeedbackProps['tone']) =>
-  tone === 'revealed' ? 1500 : 600;
+const REPLY_DELAY_MS = 600;
+// Longer, to leave time to read the move.
+const REVEALED_REPLY_DELAY_MS = 1500;
 
 export function useTestLines(lines: TestLine[]) {
   const [linesDone, setLinesDone] = useState(0);
@@ -25,12 +25,13 @@ export function useTestLines(lines: TestLine[]) {
   const moves = useMemo(() => line.moves.slice(0, ply), [line, ply]);
   const asking = !finished && ply % 2 === (line.side === Side.White ? 0 : 1);
 
-  // After the user's move, play the reply, or go on to the next line.
-  useEffect(() => {
-    if (finished || asking) return;
-    const timer = setTimeout(() => {
-      if (ply + 1 < line.moves.length) {
-        setPly(ply + 1);
+  // Plays the expected move, then the reply or the next line after a delay.
+  const advance = (moveFeedback: LineFeedbackProps, delayMs: number) => {
+    setFeedback(moveFeedback);
+    setPly(ply + 1);
+    setTimeout(() => {
+      if (ply + 2 < line.moves.length) {
+        setPly(ply + 2);
         setFeedback(IDLE);
         return;
       }
@@ -39,9 +40,8 @@ export function useTestLines(lines: TestLine[]) {
       if (linesDone + 1 === lines.length) return;
       setPly(lines[linesDone + 1].startPly);
       setFeedback(IDLE);
-    }, replyDelayMs(feedback.tone));
-    return () => clearTimeout(timer);
-  }, [finished, asking, ply, line, lines, linesDone, feedback.tone]);
+    }, delayMs);
+  };
 
   // The board and the give up button stay live while the reply is on its way, so
   // that they keep keyboard focus.
@@ -52,8 +52,7 @@ export function useTestLines(lines: TestLine[]) {
     // The board only hands over legal moves.
     const { san } = chess.move(move)!;
     if (san === line.moves[ply]) {
-      setFeedback({ tone: 'right', text: 'Correct' });
-      setPly(ply + 1);
+      advance({ tone: 'right', text: 'Correct' }, REPLY_DELAY_MS);
     } else {
       setFeedback({
         tone: 'wrong',
@@ -64,8 +63,10 @@ export function useTestLines(lines: TestLine[]) {
 
   const giveUp = () => {
     if (!asking) return;
-    setFeedback({ tone: 'revealed', text: `The move was ${line.moves[ply]}` });
-    setPly(ply + 1);
+    advance(
+      { tone: 'revealed', text: `The move was ${line.moves[ply]}` },
+      REVEALED_REPLY_DELAY_MS,
+    );
   };
 
   return { linesDone, finished, line, moves, asking, feedback, play, giveUp };
