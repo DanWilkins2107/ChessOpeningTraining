@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import {
@@ -6,11 +7,27 @@ import {
   heldEditorState,
   ITALIAN,
 } from '../../../../../../../../tests-shared/editorState';
+import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { EditingTools } from './EditingTools';
+
+type ToolsProps = { state: EditorState; setState: SetEditorState };
+
+function Tools({ state, setState }: ToolsProps) {
+  const [open, setOpen] = useState(false);
+  return (
+    <EditingTools
+      state={state}
+      setState={setState}
+      open={open}
+      onToggle={() => setOpen(!open)}
+    />
+  );
+}
 
 const renderTools = (state = editorState(ITALIAN, [])) => {
   const { held, setState } = heldEditorState(state);
-  render(<EditingTools state={held.state} setState={setState} />);
+  render(<Tools state={held.state} setState={setState} />);
   return held;
 };
 
@@ -34,6 +51,16 @@ it.each(['Make main line', 'Promote', 'Delete'])(
     expect(screen.getByRole('button', { name })).toBeDisabled();
   },
 );
+
+it('shows the comment box with the tools only while open', () => {
+  const tree = [{ ...move('e4'), comment: 'Best by test' }];
+  renderTools(editorState(tree, ['e4']));
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+
+  fireEvent.click(toolsToggle());
+
+  expect(screen.getByRole('textbox')).toHaveValue('Best by test');
+});
 
 it('shuts again when its heading is clicked', () => {
   // Given the open section
@@ -103,5 +130,25 @@ it('deletes the current move, stepping back to its parent', () => {
   // Then c5 is gone and the board is on e4
   expect(held.state).toEqual(
     editorState([move('e4', move('e5', move('Nf3')))], ['e4']),
+  );
+});
+
+it('comments on the current move, keeping the line to come back along', () => {
+  // Given 1. e4 e5 2. Nf3, back on 1. e4
+  const held = renderTools(editorState(ITALIAN, ['e4', 'e5', 'Nf3'], 1));
+  fireEvent.click(toolsToggle());
+
+  // When a comment is written
+  fireEvent.change(screen.getByRole('textbox'), {
+    target: { value: 'Best by test' },
+  });
+
+  // Then e4 has it, and the board hasn't moved
+  expect(held.state).toEqual(
+    editorState(
+      [{ ...ITALIAN[0]!, comment: 'Best by test' }],
+      ['e4', 'e5', 'Nf3'],
+      1,
+    ),
   );
 });

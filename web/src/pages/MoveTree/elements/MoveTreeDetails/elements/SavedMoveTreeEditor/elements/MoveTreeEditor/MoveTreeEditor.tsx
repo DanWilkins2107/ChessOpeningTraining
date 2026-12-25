@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
@@ -11,6 +12,7 @@ import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePa
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
+import { goToLine } from './shared/goToLine/goToLine';
 import type { EditorState } from './shared/EditorState/EditorState';
 import { useStubEngine } from './elements/useStubEngine/useStubEngine';
 import type { Side } from '../../../../../../../../shared/Side/Side';
@@ -30,6 +32,19 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move));
   const engine = useStubEngine(position.value);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const commentInput = useRef<HTMLTextAreaElement>(null);
+
+  const editComment = (to: string[]) => {
+    // The box has to be on the page before it can take the focus.
+    flushSync(() => {
+      setState((current) => goToLine(current, to));
+      setToolsOpen(true);
+    });
+    const input = commentInput.current!;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  };
 
   return (
     <MoveTreeLayout
@@ -52,8 +67,18 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
         moves={
           tree.length > 0 ? (
             <>
-              <EditingTools state={state} setState={setState} />
-              <MoveList state={state} setState={setState} />
+              <EditingTools
+                state={state}
+                setState={setState}
+                open={toolsOpen}
+                onToggle={() => setToolsOpen(!toolsOpen)}
+                commentInput={commentInput}
+              />
+              <MoveList
+                state={state}
+                setState={setState}
+                onEditComment={editComment}
+              />
             </>
           ) : undefined
         }

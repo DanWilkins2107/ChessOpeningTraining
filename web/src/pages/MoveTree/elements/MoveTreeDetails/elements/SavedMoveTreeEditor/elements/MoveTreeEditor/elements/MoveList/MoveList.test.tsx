@@ -15,7 +15,13 @@ const listedSans = () =>
   screen.getAllByRole('button').map((button) => button.textContent);
 
 it('lists the main line and its sidelines in order', () => {
-  render(<MoveList state={editorState(TREE, [])} setState={() => {}} />);
+  render(
+    <MoveList
+      state={editorState(TREE, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   expect(listedSans()).toEqual(['e4', 'e5', 'c5', 'Nf3', 'Nf3']);
 });
@@ -25,6 +31,7 @@ it('marks the current move', () => {
     <MoveList
       state={editorState(TREE, ['e4', 'c5', 'Nf3'])}
       setState={() => {}}
+      onEditComment={() => {}}
     />,
   );
 
@@ -38,7 +45,13 @@ it('marks the current move', () => {
 
 it('jumps to a move when it is clicked', () => {
   const { held, setState } = heldEditorState(editorState(TREE, []));
-  render(<MoveList state={held.state} setState={setState} />);
+  render(
+    <MoveList
+      state={held.state}
+      setState={setState}
+      onEditComment={() => {}}
+    />,
+  );
 
   fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
@@ -46,7 +59,13 @@ it('jumps to a move when it is clicked', () => {
 });
 
 it('names each move with its number and side', () => {
-  render(<MoveList state={editorState(TREE, [])} setState={() => {}} />);
+  render(
+    <MoveList
+      state={editorState(TREE, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   expect(
     screen
@@ -56,7 +75,13 @@ it('names each move with its number and side', () => {
 });
 
 it('marks a missing white move with an ellipsis', () => {
-  render(<MoveList state={editorState(TREE, [])} setState={() => {}} />);
+  render(
+    <MoveList
+      state={editorState(TREE, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   const sideline = screen
     .getByRole('button', { name: '1... c5' })
@@ -66,7 +91,11 @@ it('marks a missing white move with an ellipsis', () => {
 
 it('writes deep sidelines inline, in brackets', () => {
   render(
-    <MoveList state={editorState(deepSidelines, [])} setState={() => {}} />,
+    <MoveList
+      state={editorState(deepSidelines, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
   const inline = document.querySelector('.move-list-inline');
@@ -80,11 +109,19 @@ it('scrolls the current move into view when it changes', () => {
   // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
-    <MoveList state={editorState(TREE, ['e4'])} setState={() => {}} />,
+    <MoveList
+      state={editorState(TREE, ['e4'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
   rerender(
-    <MoveList state={editorState(TREE, ['e4', 'c5'])} setState={() => {}} />,
+    <MoveList
+      state={editorState(TREE, ['e4', 'c5'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
   expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' });
@@ -95,7 +132,11 @@ it('scrolls the current move into view when the tree is reordered', () => {
   // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
-    <MoveList state={editorState(TREE, ['e4', 'c5'])} setState={() => {}} />,
+    <MoveList
+      state={editorState(TREE, ['e4', 'c5'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
   );
   scroll.mockClear();
 
@@ -106,9 +147,115 @@ it('scrolls the current move into view when the tree is reordered', () => {
     <MoveList
       state={editorState(reordered, ['e4', 'c5'])}
       setState={() => {}}
+      onEditComment={() => {}}
     />,
   );
 
   expect(scroll).toHaveBeenCalledOnce();
   expect(scroll.mock.contexts[0]).toHaveTextContent('c5');
+});
+
+it('shows a comment under its move, breaking the row', () => {
+  // Given 1. e4 {Best by test} e5
+  const tree = [{ ...move('e4', move('e5')), comment: 'Best by test' }];
+
+  // When it is listed
+  render(
+    <MoveList
+      state={editorState(tree, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then the comment comes between the two moves
+  expect(listedSans()).toEqual(['e4', 'Best by test', 'e5']);
+});
+
+it('asks to edit the comment that is clicked', () => {
+  // Given a comment in a sideline
+  const onEditComment = vi.fn();
+  const tree = [
+    move('e4', move('e5'), { ...move('c5'), comment: 'The Sicilian' }),
+  ];
+  render(
+    <MoveList
+      state={editorState(tree, [])}
+      setState={() => {}}
+      onEditComment={onEditComment}
+    />,
+  );
+
+  // When it is clicked
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Edit comment on 1... c5: The Sicilian',
+    }),
+  );
+
+  // Then it asks for that move's comment
+  expect(onEditComment).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
+});
+
+it('writes a comment in a deep sideline inline', () => {
+  // Given a comment on 3. Nc3, four sidelines deep
+  const tree = [
+    move(
+      'e4',
+      move('e5'),
+      move(
+        'c5',
+        move('Nf3'),
+        move(
+          'c3',
+          move('d5'),
+          move('Nf6', move('e5'), {
+            ...move('Nc3', move('d5')),
+            comment: 'Transposes',
+          }),
+        ),
+      ),
+    ),
+  ];
+
+  // When it is listed
+  render(
+    <MoveList
+      state={editorState(tree, [])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then it follows its move, and the next move is numbered again
+  expect(document.querySelector('.move-list-inline')).toHaveTextContent(
+    '3.Nc3Transposes3...d5',
+  );
+});
+
+it('stays put while a comment is typed', () => {
+  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
+  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+  // Given the current move, already scrolled to
+  const { rerender } = render(
+    <MoveList
+      state={editorState([move('e4')], ['e4'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+  scroll.mockClear();
+
+  // When its comment changes
+  rerender(
+    <MoveList
+      state={editorState([{ ...move('e4'), comment: 'B' }], ['e4'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then nothing scrolls
+  expect(scroll).not.toHaveBeenCalled();
 });

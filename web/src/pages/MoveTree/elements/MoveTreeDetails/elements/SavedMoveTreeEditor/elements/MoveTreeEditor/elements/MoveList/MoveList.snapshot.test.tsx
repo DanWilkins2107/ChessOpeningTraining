@@ -10,6 +10,7 @@ describe('MoveList', () => {
       <MoveList
         state={editorState(deepSidelines, ['e4', 'e5'])}
         setState={() => {}}
+        onEditComment={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();

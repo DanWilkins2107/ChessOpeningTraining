@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SettingNote > matches snapshot when saved 1`] = `
+<div>
+  <span
+    class="setting-note setting-note-saved"
+    role="status"
+  >
+    <span
+      aria-hidden="true"
+    >
+      ✓ 
+    </span>
+    Saved
+  </span>
+</div>
+`;
+
+exports[`SettingNote > matches snapshot when saving failed 1`] = `
+<div>
+  <span
+    class="setting-note setting-note-failed"
+    role="alert"
+  >
+    Not saved
+  </span>
+</div>
+`;
