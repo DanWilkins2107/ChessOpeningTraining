@@ -7,8 +7,6 @@ type Parentage<T> = {
   reparent: (item: T, parentId: string | null) => T;
 };
 
-// Moves one item of a list to where drop says, returning the new list and its
-// position among its new siblings, or null when nothing would change.
 export function placeItem<T extends Item>(
   items: T[],
   id: string,
@@ -31,8 +29,6 @@ export function placeItem<T extends Item>(
   return unchanged ? null : { items: placed, position };
 }
 
-// Into a folder goes after its last item; beside a row goes before or after
-// it. -1 when the target row is gone.
 function insertionIndex<T extends Item>(
   rest: T[],
   drop: TreeDrop,

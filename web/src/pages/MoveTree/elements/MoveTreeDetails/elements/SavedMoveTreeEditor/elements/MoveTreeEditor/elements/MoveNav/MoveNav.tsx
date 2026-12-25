@@ -13,7 +13,6 @@ type MoveNavProps = {
 const hasModifier = (event: KeyboardEvent) =>
   event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 
-// The keys move the caret in a text field, so they're left to it there.
 const isTextField = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.closest('[contenteditable]:not([contenteditable="false"])') !==
@@ -42,9 +41,10 @@ export function MoveNav({
   ];
 
   useEffect(() => {
-    // The keys work whichever tab is open, unless something on the page, such
-    // as the tab list, has already used the key.
     const onKeyDown = (event: KeyboardEvent) => {
+      // The keys work whichever tab is open, unless something on the page, such
+      // as the tab list, has already used the key. In a text field they move the
+      // caret.
       if (
         event.defaultPrevented ||
         hasModifier(event) ||

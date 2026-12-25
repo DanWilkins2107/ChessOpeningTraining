@@ -129,6 +129,18 @@ it('shows the daily test to a signed-in user', async () => {
   ).toBeInTheDocument();
 });
 
+it('shows the training session to a signed-in user', async () => {
+  // Given a signed-in user
+  await signIn();
+
+  // When the router renders the training session and the user loads
+  renderAt('/train/session');
+  await authSettled();
+
+  // Then it shows the training session
+  expect(screen.getByRole('heading', { name: 'Training' })).toBeInTheDocument();
+});
+
 it('sends a signed-out visitor from a move tree page to sign in', async () => {
   // Given a signed-out visitor
 

@@ -39,10 +39,6 @@ async function saveMove({ drag, parentId, position }: SavedMove) {
   if (error) throw error;
 }
 
-// Drops a dragged folder or move tree: the cached repertoire takes the new
-// order at once, so rows land without waiting, and goes back if the save fails,
-// dropping any moves queued behind it.
-// beforeMove runs just before the order changes on screen.
 export function useMoveRepertoireItem(beforeMove: () => void) {
   const queryClient = useQueryClient();
   const queryKey = [REPERTOIRE_QUERY_KEY, useAuthenticatedUser().id];

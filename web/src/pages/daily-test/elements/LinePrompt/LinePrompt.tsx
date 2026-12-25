@@ -1,11 +1,10 @@
 import { Button } from '../../../../shared/Button/Button';
 import { Side } from '../../../../shared/Side/Side';
-import { LineFeedback } from '../../shared/LineFeedback/LineFeedback';
-import type { LineFeedbackProps } from '../../shared/LineFeedback/LineFeedback';
-import { PromptTitle } from './elements/PromptTitle/PromptTitle';
-import { MovesSoFar } from './elements/MovesSoFar/MovesSoFar';
+import { LineFeedback } from '../../../../shared/LineFeedback/LineFeedback';
+import type { LineFeedbackProps } from '../../../../shared/LineFeedback/LineFeedback';
+import { PromptTitle } from '../../../../shared/PromptTitle/PromptTitle';
+import { MovesSoFar } from '../../../../shared/MovesSoFar/MovesSoFar';
 import type { TestLine } from '../../shared/TestLine/TestLine';
-import './LinePrompt.css';
 
 type LinePromptProps = {
   line: TestLine;
@@ -24,13 +23,11 @@ export function LinePrompt({
 }: LinePromptProps) {
   return (
     <>
-      <div className="line-prompt-title">
-        <PromptTitle
-          side={line.side}
-          heading={`${line.side === Side.White ? 'White' : 'Black'} to move`}
-          detail={line.name}
-        />
-      </div>
+      <PromptTitle
+        side={line.side}
+        heading={`${line.side === Side.White ? 'White' : 'Black'} to move`}
+        detail={line.name}
+      />
       <MovesSoFar moves={moves} asking={asking} />
       <LineFeedback tone={feedback.tone} text={feedback.text} />
       <Button

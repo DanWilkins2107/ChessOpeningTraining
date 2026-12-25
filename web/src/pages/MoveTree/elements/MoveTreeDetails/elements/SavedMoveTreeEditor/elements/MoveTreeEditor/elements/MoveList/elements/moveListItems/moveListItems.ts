@@ -51,7 +51,6 @@ const listedMove = (
 const commentOn = (move: ListedMove): CommentItem[] =>
   move.comment ? [{ kind: 'comment', move }] : [];
 
-// "12. Nf3 Nc6 (12... a6 13. a4) 13. d4"
 function inlineTokens(
   nodes: MoveNode[],
   line: string[],
@@ -102,6 +101,8 @@ function lineRows(
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
     : { kind: 'row', number: moveNumber(ply), ...open, black: move };
+  // Where the line branches, or the move has a comment, the row ends early and
+  // what it carries goes underneath.
   const under = [
     ...commentOn(move),
     ...sides.map((side) => sideline([side], line, depth + 1)),

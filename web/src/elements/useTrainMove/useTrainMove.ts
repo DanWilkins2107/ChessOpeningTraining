@@ -8,14 +8,10 @@ import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree'
 import type { Confidence } from '../../shared/Confidence/Confidence';
 import { holdingMoveTreeId } from './elements/holdingMoveTreeId/holdingMoveTreeId';
 import { sendTrainingEvent } from './elements/sendTrainingEvent/sendTrainingEvent';
-import type { TrainedMove } from './shared/TrainedMove/TrainedMove';
+import type { TrainedMove } from '../../shared/TrainedMove/TrainedMove';
 import { trainingEvent } from './shared/trainingEvent/trainingEvent';
 import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
 
-// Scores each move as it is played. The local confidences change at once and the event is sent in the background,
-// so nothing waits on the network. A failed send only loses that move's result, and is not retried.
-// outOfSync turns on when the server's copy of the tree doesn't hold the move, e.g. after an edit on another device.
-// Everything is then refetched, and it stays on: the page should stop training.
 export function useTrainMove(trees: ChosenMoveTree[]) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
@@ -24,6 +20,7 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
   async function trainMove(move: TrainedMove) {
     const moveTreeId = holdingMoveTreeId(trees, move.side, move.path);
     const event = trainingEvent(move, moveTreeId, localDay(new Date()));
+    // Awaited last, so nothing on screen waits on the network. A failed send only loses this move's result.
     const sent = sendTrainingEvent(event);
 
     const queryKey = [CONFIDENCES_QUERY_KEY, userId];
@@ -35,6 +32,7 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
     );
 
     if ((await sent) === 'moveNotFound') {
+      // The server's copy of the tree changed, e.g. on another device. This stays on: the page should stop training.
       setOutOfSync(true);
       await queryClient.invalidateQueries();
     }

@@ -14,7 +14,6 @@ export type HomeCardFrameProps = {
   children?: ReactNode;
 };
 
-// The coloured card and its heading, shared by a loaded, loading and failed card.
 export function HomeCardFrame({
   tone,
   heading,
