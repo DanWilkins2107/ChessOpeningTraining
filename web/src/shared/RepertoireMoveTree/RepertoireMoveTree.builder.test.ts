@@ -1,4 +1,4 @@
-import { Side } from '../../../../../../shared/Side/Side';
+import { Side } from '../Side/Side';
 import type { RepertoireMoveTree } from './RepertoireMoveTree';
 
 export const buildRepertoireMoveTree = (
