@@ -1,8 +1,17 @@
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import { firstPly } from '../../../../shared/firstPly/firstPly';
+import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
 
 // label names the move with its number, "2. Nf3" or "1... c5", for screen
 // readers.
-type ListedMove = { san: string; line: string[]; label: string };
+type ListedMove = {
+  san: string;
+  line: string[];
+  label: string;
+  comment?: string;
+};
+
+type CommentItem = { kind: 'comment'; move: ListedMove };
 
 type MoveRow = {
   kind: 'row';
@@ -14,11 +23,13 @@ type MoveRow = {
 type InlineToken =
   | { kind: 'number'; text: string }
   | { kind: 'move'; move: ListedMove }
+  | CommentItem
   | { kind: 'open' }
   | { kind: 'close' };
 
 type MoveListItem =
   | MoveRow
+  | CommentItem
   | { kind: 'rows'; items: MoveListItem[] }
   | { kind: 'inline'; tokens: InlineToken[] };
 
@@ -26,23 +37,21 @@ type MoveListItem =
 // don't indent off the side of the panel.
 const ROW_DEPTH = 3;
 
-// Plies are counted from move 1, so a tree starting from a later position starts
-// at a later ply.
-const firstPly = (startFen?: string) => {
-  if (startFen === undefined) return 0;
-  const fields = startFen.split(' ');
-  return (Number(fields[5]) - 1) * 2 + (fields[1] === 'b' ? 1 : 0);
-};
-
 const isWhite = (ply: number) => ply % 2 === 0;
 const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
-const numberText = (ply: number) =>
-  `${moveNumber(ply)}${isWhite(ply) ? '.' : '...'}`;
-const listedMove = (san: string, line: string[], ply: number): ListedMove => ({
+const listedMove = (
+  { san, comment }: MoveNode,
+  line: string[],
+  ply: number,
+): ListedMove => ({
   san,
+  comment,
   line: [...line, san],
-  label: `${numberText(ply)} ${san}`,
+  label: `${moveNumberText(ply)} ${san}`,
 });
+
+const commentOn = (move: ListedMove): CommentItem[] =>
+  move.comment ? [{ kind: 'comment', move }] : [];
 
 // "12. Nf3 Nc6 (12... a6 13. a4) 13. d4"
 function inlineTokens(
@@ -54,17 +63,25 @@ function inlineTokens(
   const [main, ...sides] = nodes;
   if (!main) return [];
   const next = [...line, main.san];
+  const move = listedMove(main, line, ply);
+  const comment = commentOn(move);
   return [
     ...(numbered || isWhite(ply)
-      ? [{ kind: 'number' as const, text: numberText(ply) }]
+      ? [{ kind: 'number' as const, text: moveNumberText(ply) }]
       : []),
-    { kind: 'move', move: listedMove(main.san, line, ply) },
+    { kind: 'move', move },
+    ...comment,
     ...sides.flatMap((side): InlineToken[] => [
       { kind: 'open' },
       ...inlineTokens([side], line, ply),
       { kind: 'close' },
     ]),
-    ...inlineTokens(main.children, next, ply + 1, sides.length > 0),
+    ...inlineTokens(
+      main.children,
+      next,
+      ply + 1,
+      comment.length + sides.length > 0,
+    ),
   ];
 }
 
@@ -79,8 +96,6 @@ function sideline(
     : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
 }
 
-// A row holds a white and a black move. Where the line branches the row ends
-// early and each sideline goes underneath it, one level deeper.
 function lineRows(
   nodes: MoveNode[],
   line: string[],
@@ -91,18 +106,18 @@ function lineRows(
   const [main, ...sides] = nodes;
   if (!main) return open ? [open] : [];
   const next = [...line, main.san];
-  const move = listedMove(main.san, line, ply);
+  const move = listedMove(main, line, ply);
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
     : { kind: 'row', number: moveNumber(ply), ...open, black: move };
-  if (isWhite(ply) && sides.length === 0) {
+  const under = [
+    ...commentOn(move),
+    ...sides.map((side) => sideline([side], line, ply, depth + 1)),
+  ];
+  if (isWhite(ply) && under.length === 0) {
     return lineRows(main.children, next, ply + 1, depth, row);
   }
-  return [
-    row,
-    ...sides.map((side) => sideline([side], line, ply, depth + 1)),
-    ...lineRows(main.children, next, ply + 1, depth),
-  ];
+  return [row, ...under, ...lineRows(main.children, next, ply + 1, depth)];
 }
 
 export const moveListItems = (tree: MoveNode[], startFen?: string) =>

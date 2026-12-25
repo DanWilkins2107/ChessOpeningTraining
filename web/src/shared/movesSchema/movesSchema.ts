@@ -1,10 +1,10 @@
 import { z } from '../../z';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
+import { maxCommentLength } from '../maxCommentLength/maxCommentLength';
 import type { MoveNode } from '../MoveNode/MoveNode';
 
 const MAX_PLIES_PER_LINE = 600;
 const MAX_LINES = 1000;
-const MAX_COMMENT_LENGTH = 1000;
 
 const moveNodeSchema: z.ZodType<MoveNode> = z.strictObject({
   san: z.string(),
@@ -13,7 +13,7 @@ const moveNodeSchema: z.ZodType<MoveNode> = z.strictObject({
     .string()
     .refine(
       (comment) =>
-        [...comment].length >= 1 && [...comment].length <= MAX_COMMENT_LENGTH,
+        [...comment].length >= 1 && [...comment].length <= maxCommentLength,
       'A move comment must be 1 to 1000 characters',
     )
     .optional(),

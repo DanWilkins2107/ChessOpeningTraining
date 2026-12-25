@@ -7,28 +7,27 @@ import { moveListItems } from './moveListItems';
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
 
-// Writes the items as text: rows as "1. e4 e5", "2. … Nc6", nested levels
-// indented two spaces, inline sidelines as their PGN.
+type InlineToken = Extract<MoveListItem, { kind: 'inline' }>['tokens'][number];
+type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
+
+const showToken = (token: InlineToken) => {
+  if (token.kind === 'number') return token.text;
+  if (token.kind === 'move') return token.move.san;
+  if (token.kind === 'comment') return `{${token.move.comment}}`;
+  return { open: '(', close: ')' }[token.kind];
+};
+
+const showRow = ({ number, white, black }: MoveRow) =>
+  `${number}. ${white?.san ?? '…'}${black ? ` ${black.san}` : ''}`;
+
+// Writes the items as text: rows as "1. e4 e5", "2. … Nc6", comments in
+// braces, nested levels indented two spaces, inline sidelines as their PGN.
 const show = (items: MoveListItem[], indent = ''): string[] =>
   items.flatMap((item) => {
-    if (item.kind === 'row')
-      return [
-        `${indent}${item.number}. ${item.white?.san ?? '…'}${item.black ? ` ${item.black.san}` : ''}`,
-      ];
+    if (item.kind === 'row') return [`${indent}${showRow(item)}`];
+    if (item.kind === 'comment') return [`${indent}{${item.move.comment}}`];
     if (item.kind === 'rows') return show(item.items, `${indent}  `);
-    return [
-      `${indent}  ${item.tokens
-        .map((token) =>
-          token.kind === 'number'
-            ? token.text
-            : token.kind === 'move'
-              ? token.move.san
-              : token.kind === 'open'
-                ? '('
-                : ')',
-        )
-        .join(' ')}`,
-    ];
+    return [`${indent}  ${item.tokens.map(showToken).join(' ')}`];
   });
 
 const chain = (...sans: string[]): MoveNode[] => {
@@ -87,6 +86,26 @@ it('writes sidelines past three levels deep inline', () => {
     '      2. … Nf6',
     '      3. e5',
     '        3. Nc3 d5 ( 3... e6 4. Nf3 )',
+    '2. Nf3',
+  ]);
+});
+
+it('breaks the row for a comment, which goes above the sidelines', () => {
+  // 1. e4 {Best} (1. d4) 1... e5 {Classical} 2. Nf3
+  const tree = [
+    {
+      ...move('e4', { ...move('e5', move('Nf3')), comment: 'Classical' }),
+      comment: 'Best',
+    },
+    move('d4'),
+  ];
+
+  expect(show(moveListItems(tree))).toEqual([
+    '1. e4',
+    '{Best}',
+    '  1. d4',
+    '1. … e5',
+    '{Classical}',
     '2. Nf3',
   ]);
 });

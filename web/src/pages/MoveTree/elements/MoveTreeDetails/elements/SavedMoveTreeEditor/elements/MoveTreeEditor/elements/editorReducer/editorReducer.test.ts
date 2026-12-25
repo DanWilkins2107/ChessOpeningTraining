@@ -207,3 +207,20 @@ it('deletes nothing at the start', () => {
 
   expect(run(atStart, { type: 'delete' })).toBe(atStart);
 });
+
+it('comments on the current move, keeping the line to come back along', () => {
+  // Given 1. e4 e5 2. Nf3, back on 1. e4
+  const onE4 = state(ITALIAN, ['e4', 'e5', 'Nf3'], 1);
+
+  // When a comment is written
+  const next = run(onE4, { type: 'comment', text: 'Best by test' });
+
+  // Then e4 has it, and the board hasn't moved
+  expect(next).toEqual(
+    state(
+      [{ ...ITALIAN[0]!, comment: 'Best by test' }],
+      ['e4', 'e5', 'Nf3'],
+      1,
+    ),
+  );
+});
