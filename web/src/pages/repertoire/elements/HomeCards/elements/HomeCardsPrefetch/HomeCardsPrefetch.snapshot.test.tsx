@@ -17,7 +17,7 @@ describe('HomeCardsPrefetch', () => {
     client.setQueryData(authUserQuery.queryKey, user);
     client.setQueryData(trainingProgressQuery(user.id, today).queryKey, null);
     client.setQueryData(dailyTestQuery(user.id, today).queryKey, {
-      status: 'not-started',
+      status: 'not_started',
     });
     const { container } = render(
       <QueryClientProvider client={client}>

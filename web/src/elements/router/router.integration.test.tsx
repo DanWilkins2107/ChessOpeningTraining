@@ -101,6 +101,20 @@ it('shows a move tree page to a signed-in user', async () => {
   expect(screen.getByRole('region', { name: 'Move tree' })).toBeInTheDocument();
 });
 
+it('shows the daily test to a signed-in user', async () => {
+  // Given a signed-in user
+  await signIn();
+
+  // When the router renders the daily test and the user loads
+  renderAt('/daily-test');
+  await authSettled();
+
+  // Then it shows the daily test
+  expect(
+    screen.getByRole('heading', { name: 'Daily test' }),
+  ).toBeInTheDocument();
+});
+
 it('sends a signed-out visitor from a move tree page to sign in', async () => {
   // Given a signed-out visitor
 

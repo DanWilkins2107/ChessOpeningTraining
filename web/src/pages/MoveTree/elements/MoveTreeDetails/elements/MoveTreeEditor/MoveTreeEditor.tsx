@@ -8,7 +8,7 @@ import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
-import { linePosition } from './elements/linePosition/linePosition';
+import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
 import type { EditorState } from './shared/EditorState/EditorState';

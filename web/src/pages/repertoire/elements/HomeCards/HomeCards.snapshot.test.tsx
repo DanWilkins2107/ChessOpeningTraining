@@ -17,7 +17,7 @@ describe('HomeCards', () => {
     const today = localDay(new Date());
     client.setQueryData(authUserQuery.queryKey, user);
     const lastTrainingDay = { day: today, moves_trained: 12 };
-    const dailyTest = { status: 'in-progress', linesDone: 3 } as const;
+    const dailyTest = { status: 'in_progress', linesDone: 3 } as const;
     client.setQueryData(
       trainingProgressQuery(user.id, today).queryKey,
       lastTrainingDay,
