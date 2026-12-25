@@ -29,6 +29,7 @@ revoke all on table public.move_trees from anon, authenticated;
 --   append_move_tree_position (invoker)
 --   bump_moves_version (invoker)
 --   enforce_move_trees_per_owner_limit (invoker)
+--   get_move_trees (invoker)
 --   get_repertoire (invoker)
 --   move_move_tree (definer)
 --   save_moves (invoker)

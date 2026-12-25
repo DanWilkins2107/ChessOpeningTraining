@@ -12,11 +12,3 @@
 .move-tree-item:focus-visible {
   background: var(--surface-page);
 }
-
-.move-tree-item-name {
-  min-width: 0;
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}

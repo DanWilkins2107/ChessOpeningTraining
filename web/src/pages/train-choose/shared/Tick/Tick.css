@@ -1,0 +1,20 @@
+.tick {
+  flex: none;
+  width: var(--size-xs);
+  height: var(--size-xs);
+  margin: 0 0 0 auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tick:disabled {
+  cursor: default;
+}
+
+/* An empty box, not the browser's dash: the count beside it says how many. */
+.tick:indeterminate {
+  appearance: none;
+  border: 1px solid var(--ink-muted);
+  border-radius: 3px;
+  background: var(--surface-raised);
+}
