@@ -8,7 +8,7 @@ import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
-import { linePosition } from './elements/linePosition/linePosition';
+import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';

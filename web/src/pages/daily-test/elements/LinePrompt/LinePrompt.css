@@ -1,0 +1,6 @@
+@media (max-width: 760px) {
+  /* However long the opening's name, so the panel keeps its height. */
+  .line-prompt-title {
+    white-space: nowrap;
+  }
+}

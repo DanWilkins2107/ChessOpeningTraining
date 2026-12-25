@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
+import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
+import { GearIcon } from './elements/GearIcon/GearIcon';
 import './EnginePanel.css';
 
 export function EnginePanel({ engine }: { engine: Engine }) {
+  const [showOptions, setShowOptions] = useState(false);
   const { settings, changeSettings, failed, depth, searching, lines } = engine;
 
   return (
@@ -20,18 +24,30 @@ export function EnginePanel({ engine }: { engine: Engine }) {
           onClick={() => changeSettings({ on: !settings.on })}
         />
         <span className="engine-panel-name">Stockfish 17.1</span>
+        <button
+          type="button"
+          className="engine-panel-gear"
+          aria-label="Engine settings"
+          aria-expanded={showOptions}
+          onClick={() => setShowOptions(!showOptions)}
+        >
+          <GearIcon />
+        </button>
       </div>
-      {settings.on && !searching && lines.length === 0 && (
-        <EngineNotice failed={failed} />
+      {showOptions && (
+        <EngineOptions settings={settings} onChange={changeSettings} />
       )}
-      {settings.on && lines.length > 0 && (
-        <EngineStatus
-          score={lines[0].score}
-          depth={depth}
-          maxDepth={settings.maxDepth}
-          searching={searching}
-        />
-      )}
+      {settings.on &&
+        (lines.length > 0 ? (
+          <EngineStatus
+            score={lines[0].score}
+            depth={depth}
+            maxDepth={settings.maxDepth}
+            searching={searching}
+          />
+        ) : (
+          !searching && <EngineNotice failed={failed} />
+        ))}
     </div>
   );
 }

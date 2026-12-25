@@ -1,0 +1,92 @@
+.test-progress {
+  position: relative;
+  padding: 20px 24px 24px;
+  background: var(--ink);
+  color: var(--surface-raised);
+}
+
+.test-progress-piece {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  filter: brightness(0) invert(1);
+  opacity: 0.3;
+}
+
+.test-progress-heading {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.test-progress-count {
+  margin-top: 2px;
+}
+
+.test-progress-segments {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.test-progress-segment {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface-raised) 20%, transparent);
+  transition: background 0.3s;
+}
+
+.test-progress-segment[data-state='done'] {
+  background: var(--highlight);
+}
+
+.test-progress-segment[data-state='current'] {
+  box-shadow: inset 0 0 0 2px var(--highlight);
+}
+
+@media (max-width: 760px) {
+  .test-progress {
+    padding: 12px 16px 14px;
+  }
+
+  .test-progress-heading,
+  .test-progress-count {
+    display: inline-block;
+    margin: 0 10px 0 0;
+  }
+
+  .test-progress-segments {
+    margin-top: 8px;
+  }
+
+  .test-progress-piece {
+    top: 5px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 780px) {
+  .test-progress {
+    padding: 6px 12px 10px;
+  }
+
+  .test-progress-heading {
+    font-size: var(--text-base);
+  }
+
+  .test-progress-segments {
+    margin-top: 4px;
+  }
+
+  .test-progress-piece {
+    top: 4px;
+    width: 24px;
+    height: 24px;
+  }
+}

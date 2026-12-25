@@ -5,6 +5,23 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 
+const RESTRICTED_SYNTAX = [
+  {
+    selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+    message:
+      'dangerouslySetInnerHTML is an XSS path to the localStorage session.',
+  },
+  {
+    selector: 'JSXSpreadAttribute',
+    message:
+      'Pass props by name, not {...spread}, so each one a component gets is visible.',
+  },
+];
+
+// The exceptions are names HTML sets: attributes and autocomplete values.
+const DASHED_NAME =
+  '/^(?!(aria|data)-|(http-equiv|current-password|new-password|one-time-code)$)[a-z0-9]+(-[a-z0-9]+)+$/';
+
 export default tseslint.config(
   {
     ignores: [
@@ -28,25 +45,26 @@ export default tseslint.config(
       globals: globals.browser,
     },
     rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
-          message:
-            'dangerouslySetInnerHTML is an XSS path to the localStorage session.',
-        },
-        {
-          selector: 'JSXSpreadAttribute',
-          message:
-            'Pass props by name, not {...spread}, so each one a component gets is visible.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...RESTRICTED_SYNTAX],
       'no-restricted-imports': [
         'error',
         {
           name: 'zod',
           message:
             "Import z from web/src/z.ts, which stops zod's new Function probe that the CSP blocks.",
+        },
+      ],
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...RESTRICTED_SYNTAX,
+        {
+          selector: `:matches(TSLiteralType > Literal, Property > Literal.key, TSPropertySignature > Literal.key)[value=${DASHED_NAME}]`,
+          message: 'Use underscores, not dashes, in names we choose.',
         },
       ],
     },
