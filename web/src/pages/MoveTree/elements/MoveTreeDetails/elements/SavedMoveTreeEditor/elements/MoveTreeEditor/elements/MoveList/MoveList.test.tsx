@@ -11,14 +11,26 @@ const listedSans = () =>
   screen.getAllByRole('button').map((button) => button.textContent);
 
 it('lists the main line and its sidelines in order', () => {
-  render(<MoveList tree={TREE} current={[]} onJump={() => {}} />);
+  render(
+    <MoveList
+      tree={TREE}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   expect(listedSans()).toEqual(['e4', 'e5', 'c5', 'Nf3', 'Nf3']);
 });
 
 it('marks the current move', () => {
   render(
-    <MoveList tree={TREE} current={['e4', 'c5', 'Nf3']} onJump={() => {}} />,
+    <MoveList
+      tree={TREE}
+      current={['e4', 'c5', 'Nf3']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
   const current = screen
@@ -31,7 +43,14 @@ it('marks the current move', () => {
 
 it('jumps to a move when it is clicked', () => {
   const onJump = vi.fn();
-  render(<MoveList tree={TREE} current={[]} onJump={onJump} />);
+  render(
+    <MoveList
+      tree={TREE}
+      current={[]}
+      onJump={onJump}
+      onEditComment={() => {}}
+    />,
+  );
 
   fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
@@ -39,7 +58,14 @@ it('jumps to a move when it is clicked', () => {
 });
 
 it('names each move with its number and side', () => {
-  render(<MoveList tree={TREE} current={[]} onJump={() => {}} />);
+  render(
+    <MoveList
+      tree={TREE}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   expect(
     screen
@@ -49,7 +75,14 @@ it('names each move with its number and side', () => {
 });
 
 it('marks a missing white move with an ellipsis', () => {
-  render(<MoveList tree={TREE} current={[]} onJump={() => {}} />);
+  render(
+    <MoveList
+      tree={TREE}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   const sideline = screen
     .getByRole('button', { name: '1... c5' })
@@ -58,7 +91,14 @@ it('marks a missing white move with an ellipsis', () => {
 });
 
 it('writes deep sidelines inline, in brackets', () => {
-  render(<MoveList tree={deepSidelines} current={[]} onJump={() => {}} />);
+  render(
+    <MoveList
+      tree={deepSidelines}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   const inline = document.querySelector('.move-list-inline');
   expect(inline).toHaveTextContent('3.Nc3d5(3...e64.Nf3)');
@@ -71,10 +111,22 @@ it('scrolls the current move into view when it changes', () => {
   // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
-    <MoveList tree={TREE} current={['e4']} onJump={() => {}} />,
+    <MoveList
+      tree={TREE}
+      current={['e4']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
-  rerender(<MoveList tree={TREE} current={['e4', 'c5']} onJump={() => {}} />);
+  rerender(
+    <MoveList
+      tree={TREE}
+      current={['e4', 'c5']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
 
   expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' });
   expect(scroll.mock.contexts.at(-1)).toHaveTextContent('c5');
@@ -84,7 +136,12 @@ it('scrolls the current move into view when the tree is reordered', () => {
   // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
-    <MoveList tree={TREE} current={['e4', 'c5']} onJump={() => {}} />,
+    <MoveList
+      tree={TREE}
+      current={['e4', 'c5']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
   );
   scroll.mockClear();
 
@@ -92,9 +149,124 @@ it('scrolls the current move into view when the tree is reordered', () => {
     move('e4', move('c5', move('Nf3')), move('e5', move('Nf3'))),
   ];
   rerender(
-    <MoveList tree={reordered} current={['e4', 'c5']} onJump={() => {}} />,
+    <MoveList
+      tree={reordered}
+      current={['e4', 'c5']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
   );
 
   expect(scroll).toHaveBeenCalledOnce();
   expect(scroll.mock.contexts[0]).toHaveTextContent('c5');
+});
+
+it('shows a comment under its move, breaking the row', () => {
+  // Given 1. e4 {Best by test} e5
+  const tree = [{ ...move('e4', move('e5')), comment: 'Best by test' }];
+
+  // When it is listed
+  render(
+    <MoveList
+      tree={tree}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then the comment comes between the two moves
+  expect(listedSans()).toEqual(['e4', 'Best by test', 'e5']);
+});
+
+it('asks to edit the comment that is clicked', () => {
+  // Given a comment in a sideline
+  const onEditComment = vi.fn();
+  const tree = [
+    move('e4', move('e5'), { ...move('c5'), comment: 'The Sicilian' }),
+  ];
+  render(
+    <MoveList
+      tree={tree}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={onEditComment}
+    />,
+  );
+
+  // When it is clicked
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Edit comment on 1... c5: The Sicilian',
+    }),
+  );
+
+  // Then it asks for that move's comment
+  expect(onEditComment).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
+});
+
+it('writes a comment in a deep sideline inline', () => {
+  // Given a comment on 3. Nc3, four sidelines deep
+  const tree = [
+    move(
+      'e4',
+      move('e5'),
+      move(
+        'c5',
+        move('Nf3'),
+        move(
+          'c3',
+          move('d5'),
+          move('Nf6', move('e5'), {
+            ...move('Nc3', move('d5')),
+            comment: 'Transposes',
+          }),
+        ),
+      ),
+    ),
+  ];
+
+  // When it is listed
+  render(
+    <MoveList
+      tree={tree}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then it follows its move, and the next move is numbered again
+  expect(document.querySelector('.move-list-inline')).toHaveTextContent(
+    '3.Nc3Transposes3...d5',
+  );
+});
+
+it('stays put while a comment is typed', () => {
+  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
+  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+  // Given the current move, already scrolled to
+  const { rerender } = render(
+    <MoveList
+      tree={[move('e4')]}
+      current={['e4']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+  scroll.mockClear();
+
+  // When its comment changes
+  rerender(
+    <MoveList
+      tree={[{ ...move('e4'), comment: 'B' }]}
+      current={['e4']}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  // Then nothing scrolls
+  expect(scroll).not.toHaveBeenCalled();
 });

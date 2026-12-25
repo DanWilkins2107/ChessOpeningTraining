@@ -10,6 +10,7 @@ describe('MoveList', () => {
         tree={deepSidelines}
         current={['e4', 'e5']}
         onJump={() => {}}
+        onEditComment={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();
