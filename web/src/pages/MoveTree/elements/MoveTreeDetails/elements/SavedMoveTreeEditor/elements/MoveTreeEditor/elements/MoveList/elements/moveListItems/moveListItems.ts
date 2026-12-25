@@ -12,12 +12,10 @@ type ListedMove = {
 
 type CommentItem = { kind: 'comment'; move: ListedMove };
 
-type MoveRow = {
-  kind: 'row';
-  number: number;
-  white?: ListedMove;
-  black?: ListedMove;
-};
+type MoveRow = { kind: 'row'; number: number } & (
+  | { white: ListedMove; black?: ListedMove }
+  | { white?: undefined; black: ListedMove }
+);
 
 type InlineToken =
   | { kind: 'number'; text: string }
