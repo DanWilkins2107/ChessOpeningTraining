@@ -1,20 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
-import type { EngineSettings } from '../../shared/EngineSettings/EngineSettings';
 import { stubEngineLines } from './elements/stubEngineLines/stubEngineLines';
+import { useEngineSettings } from './elements/useEngineSettings/useEngineSettings';
 
 const DEPTH_MS = 90;
 const DEEPEST = 99;
 
 // TODO ad67457d 2027-02-20: remove this once Stockfish is in.
 export function useStubEngine(fen: string): Engine {
-  const [settings, setSettings] = useState<EngineSettings>({
-    // Off until it is switched on, so made-up scores never show unasked.
-    on: false,
-    lines: 3,
-    maxDepth: 30,
-    memoryMb: 64,
-  });
+  const { settings, changeSettings } = useEngineSettings();
   const [search, setSearch] = useState({ fen, depth: 1 });
 
   const lines = useMemo(
@@ -36,8 +30,7 @@ export function useStubEngine(fen: string): Engine {
 
   return {
     settings,
-    changeSettings: (changes) =>
-      setSettings((current) => ({ ...current, ...changes })),
+    changeSettings,
     depth,
     searching,
     lines,
