@@ -1,14 +1,41 @@
+.move-tree-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Mid-drag, only where the drop lands is marked. */
+body:not([data-tree-dragging]) .move-tree-item-row:hover,
+body:not([data-tree-dragging]) .move-tree-item-row:has(:focus-visible) {
+  background: var(--surface-page);
+}
+
 .move-tree-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: var(--gap-sm) 0.75rem;
-  border-radius: var(--radius-sm);
+  flex: 1;
+  min-width: 0;
+  padding: var(--gap-sm) 0 var(--gap-sm) 0.75rem;
   color: inherit;
   text-decoration: none;
 }
 
-.move-tree-item:hover,
-.move-tree-item:focus-visible {
-  background: var(--surface-page);
+.move-tree-item-actions {
+  flex: none;
+  opacity: 0;
+}
+
+.move-tree-item-row:hover .move-tree-item-actions,
+.move-tree-item-row:has(:focus-visible) .move-tree-item-actions {
+  opacity: 1;
+}
+
+/* Touch has no hover, so the action always shows. */
+@media (hover: none) {
+  .move-tree-item-actions {
+    opacity: 1;
+  }
 }
