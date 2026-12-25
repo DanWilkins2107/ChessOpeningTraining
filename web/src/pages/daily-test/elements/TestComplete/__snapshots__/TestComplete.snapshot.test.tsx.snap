@@ -36,6 +36,13 @@ exports[`TestComplete > matches snapshot 1`] = `
       >
         Exit Daily Test
       </button>
+      <button
+        class="button button-secondary"
+        disabled=""
+        type="submit"
+      >
+        View Results
+      </button>
     </div>
   </dialog>
 </div>
