@@ -11,7 +11,8 @@ export const lineStatus = (
   path: string[],
 ): ExerciseStatus => {
   const own = ownConfidences(side, tree, path);
-  if ((own.at(-1) ?? 0) === 0) return 'unseen';
+  // A line that asks nothing counts as finished, so the splits on it can start.
+  if (own.at(-1) === 0) return 'unseen';
   // White's moves are the odd plies, black's the even ones.
   const ownMax = maxConfidence(side === Side.White ? 1 : 2, side);
   return own.every((confidence) => confidence === ownMax)
