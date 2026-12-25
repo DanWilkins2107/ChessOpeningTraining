@@ -3,33 +3,29 @@
 exports[`LinePrompt > matches snapshot 1`] = `
 <div>
   <div
-    class="line-prompt-title"
+    class="prompt-title"
   >
-    <div
-      class="prompt-title"
+    <span
+      class="prompt-title-king"
     >
-      <span
-        class="prompt-title-king"
+      <img
+        alt=""
+        src="/src/shared/pieces/bK.svg"
+      />
+    </span>
+    <div
+      class="prompt-title-text"
+    >
+      <h2
+        class="prompt-title-heading"
       >
-        <img
-          alt=""
-          src="/src/shared/pieces/bK.svg"
-        />
-      </span>
-      <div
-        class="prompt-title-text"
+        Black to move
+      </h2>
+      <p
+        class="prompt-title-detail"
       >
-        <h2
-          class="prompt-title-heading"
-        >
-          Black to move
-        </h2>
-        <p
-          class="prompt-title-detail"
-        >
-          Caro-Kann
-        </p>
-      </div>
+        Caro-Kann
+      </p>
     </div>
   </div>
   <div

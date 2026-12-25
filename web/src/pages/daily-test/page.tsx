@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { Board } from '../../elements/Board/Board';
 import { linePosition } from '../../shared/linePosition/linePosition';
+import { PlayLayout } from '../../shared/PlayLayout/PlayLayout';
 import { LinePrompt } from './elements/LinePrompt/LinePrompt';
 import { TestComplete } from './elements/TestComplete/TestComplete';
 import { TestProgress } from './elements/TestProgress/TestProgress';
 import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { useTestLines } from './elements/useTestLines/useTestLines';
-import './page.css';
 
 export function DailyTestPage() {
   const { linesDone, finished, line, moves, asking, feedback, play, giveUp } =
@@ -14,29 +14,31 @@ export function DailyTestPage() {
   const position = useMemo(() => linePosition(moves), [moves]);
 
   return (
-    <div className="daily-test-page">
-      <div className="daily-test-page-progress">
-        <TestProgress linesDone={linesDone} total={STUB_LINES.length} />
-      </div>
-      <div className="daily-test-page-board">
-        <Board
-          position={position}
-          orientation={line.side}
-          animatePieces
-          showMoveHints
-          onMove={play}
-        />
-      </div>
-      <section className="daily-test-page-prompt">
-        <LinePrompt
-          line={line}
-          moves={moves}
-          asking={asking}
-          feedback={feedback}
-          onGiveUp={giveUp}
-        />
-      </section>
+    <>
+      <PlayLayout
+        progress={
+          <TestProgress linesDone={linesDone} total={STUB_LINES.length} />
+        }
+        board={
+          <Board
+            position={position}
+            orientation={line.side}
+            animatePieces
+            showMoveHints
+            onMove={play}
+          />
+        }
+        prompt={
+          <LinePrompt
+            line={line}
+            moves={moves}
+            asking={asking}
+            feedback={feedback}
+            onGiveUp={giveUp}
+          />
+        }
+      />
       {finished && <TestComplete />}
-    </div>
+    </>
   );
 }

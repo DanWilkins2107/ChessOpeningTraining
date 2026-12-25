@@ -92,13 +92,24 @@ it('treats moves missing from the tree as 0', () => {
   expect(status).toBe('unseen');
 });
 
-it('is unseen when the path has no own move', () => {
-  // Given a black path that is only white's first move
-  const tree = [rated(2, 'e4')];
+it('skips own moves with alternatives', () => {
+  // Given a white line ending on one of two own moves, both at 0
+  const tree = [rated(5, 'e4', move('e5', move('Nf3'), move('Bc4')))];
 
-  // When its status is derived for black
-  const status = lineStatus('black', tree, ['e4']);
+  // When its status is derived
+  const status = lineStatus('white', tree, ['e4', 'e5', 'Nf3']);
 
-  // Then it is unseen
-  expect(status).toBe('unseen');
+  // Then only 1.e4 counts
+  expect(status).toBe('finished');
+});
+
+it('is finished when every own move has alternatives', () => {
+  // Given a white tree that is only a choice of first moves
+  const tree = [move('e4'), move('d4')];
+
+  // When the status of one of them is derived
+  const status = lineStatus('white', tree, ['e4']);
+
+  // Then it is finished, as it asks nothing
+  expect(status).toBe('finished');
 });

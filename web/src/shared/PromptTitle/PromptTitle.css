@@ -28,7 +28,6 @@
   line-height: 1.2;
 }
 
-/* Cut short where its container keeps it to one line. */
 .prompt-title-detail {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -36,6 +35,11 @@
 }
 
 @media (max-width: 760px) {
+  /* Cut short to one line, so the panel keeps its height. */
+  .prompt-title-text {
+    white-space: nowrap;
+  }
+
   .prompt-title-king {
     width: var(--size-xl);
     height: var(--size-xl);
