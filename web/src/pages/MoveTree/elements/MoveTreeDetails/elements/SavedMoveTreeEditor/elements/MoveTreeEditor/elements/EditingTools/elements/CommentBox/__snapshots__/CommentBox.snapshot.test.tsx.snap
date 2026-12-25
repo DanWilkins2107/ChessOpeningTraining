@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CommentBox > matches snapshot 1`] = `
+<div>
+  <div
+    class="comment-box"
+  >
+    <label
+      class="comment-box-label"
+      for="_r_0_"
+    >
+      Comment on 1... e5
+    </label>
+    <textarea
+      class="comment-box-input"
+      id="_r_0_"
+      maxlength="1000"
+      placeholder="Add a comment…"
+      rows="3"
+    >
+      The classical reply
+    </textarea>
+  </div>
+</div>
+`;
