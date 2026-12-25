@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-// For the button that opened a row or form: focuses it once `closed` is true.
 export function useRefocus(closed: boolean) {
   const button = useRef<HTMLButtonElement>(null);
 

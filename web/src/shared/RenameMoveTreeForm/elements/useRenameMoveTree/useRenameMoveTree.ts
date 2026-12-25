@@ -1,8 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '../../../../supabase';
 
-// onRenamed belongs to the mutation, not the mutate call, so it still runs if
-// the form closes before the save finishes.
 export function useRenameMoveTree(
   id: string,
   onRenamed: () => Promise<unknown>,
@@ -15,6 +13,8 @@ export function useRenameMoveTree(
         .eq('id', id);
       if (error) throw error;
     },
+    // Here, not on the mutate call, so it still runs if the form closes before
+    // the save finishes.
     onSuccess: onRenamed,
   });
 

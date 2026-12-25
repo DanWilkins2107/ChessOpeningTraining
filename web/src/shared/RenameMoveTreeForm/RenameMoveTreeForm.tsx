@@ -19,7 +19,6 @@ type RenameMoveTreeFormProps = {
   onClose: () => void;
 };
 
-// Outside the component, so it runs on opening only, not every render.
 const selectText = (input: HTMLInputElement | null) => input?.select();
 
 export function RenameMoveTreeForm({
@@ -48,6 +47,7 @@ export function RenameMoveTreeForm({
         </span>
       )}
       <NameInput
+        // Defined outside, so it runs on opening only, not every render.
         ref={selectText}
         label="Move tree name"
         value={name}
