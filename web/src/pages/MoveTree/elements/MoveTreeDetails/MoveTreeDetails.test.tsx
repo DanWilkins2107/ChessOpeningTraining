@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import { BLACK_FIRST_FEN } from '../../../../tests-shared/blackFirstPosition';
 import { renderMoveTreeDetails } from '../../tests-shared/moveTreeDetails';
 
 const board = () => screen.findByRole('grid', { name: 'Chess board' });
@@ -43,4 +44,16 @@ it('takes moves on the board', async () => {
   renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
   expect((await board()).closest('.board')).toHaveClass('board-interactive');
+});
+
+it('starts from the start FEN when the move tree has one', async () => {
+  renderMoveTreeDetails({
+    name: 'Italian',
+    side: 'white',
+    start_fen: BLACK_FIRST_FEN,
+  });
+
+  expect(
+    within(await board()).getByRole('gridcell', { name: 'c4, white bishop' }),
+  ).toBeInTheDocument();
 });

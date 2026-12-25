@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
+import { BLACK_FIRST_FEN } from '../../../../../../tests-shared/blackFirstPosition';
 import {
   bookReply,
   stubLichessBook,
@@ -24,8 +25,12 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async () => {
-  render(withQueryClient(<MoveTreeEditor name="Italian" side="white" />));
+const renderEditor = async (startFen?: string) => {
+  render(
+    withQueryClient(
+      <MoveTreeEditor name="Italian" side="white" startFen={startFen} />,
+    ),
+  );
   await screen.findByRole('grid', { name: 'Chess board' });
 };
 
@@ -358,4 +363,27 @@ it('greys out Delete at the start position', async () => {
 
   // Then there is no move to delete
   expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
+});
+
+it('plays from the start FEN on the board and in the book', async () => {
+  // Given a tree starting after 4. c3, with Black to move
+  stubLichessBook((board) =>
+    board === 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R'
+      ? bookReply(['d4', 2, 1, 1])
+      : bookReply(),
+  );
+  await renderEditor(BLACK_FIRST_FEN);
+  expect(editorSquare('c4')).toHaveAccessibleName('c4, white bishop');
+
+  // When Black plays Nf6 on the board, then White the book's d4
+  await play('g8', 'f6');
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Play d4' }));
+
+  // Then both are on the board, numbered on from move 4
+  expect(editorSquare('d4')).toHaveAccessibleName('d4, white pawn');
+  fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+  expect(
+    moveButtons().map((button) => button.getAttribute('aria-label')),
+  ).toEqual(['4... Nf6', '5. d4']);
 });

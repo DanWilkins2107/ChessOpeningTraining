@@ -1,4 +1,5 @@
 import { useMemo, useReducer } from 'react';
+import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -13,9 +14,9 @@ import { useStubEngine } from './elements/useStubEngine/useStubEngine';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side };
+type MoveTreeEditorProps = { name: string; side: Side; startFen?: string };
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+export function MoveTreeEditor({ name, side, startFen }: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
     tree: [],
     path: [],
@@ -25,8 +26,13 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     () => state.path.slice(0, state.ply),
     [state.path, state.ply],
   );
-  const position = useMemo(() => linePosition(line), [line]);
+  const position = useMemo(
+    () => linePosition(line, startFen),
+    [line, startFen],
+  );
   const engine = useStubEngine(position.value);
+  const play = (move: string | PartialMove) =>
+    dispatch({ type: 'play', move, startFen });
 
   return (
     <MoveTreeLayout
@@ -39,7 +45,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
             orientation={side}
             animatePieces
             showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
+            onMove={play}
           />
           <MoveNav
             canBack={state.ply > 0}
@@ -69,17 +75,13 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
               <MoveList
                 tree={state.tree}
                 current={line}
+                startFen={startFen}
                 onJump={(to) => dispatch({ type: 'jump', line: to })}
               />
             </>
           ) : undefined
         }
-        book={
-          <BookPanel
-            line={line}
-            onPlay={(san) => dispatch({ type: 'play', move: san })}
-          />
-        }
+        book={<BookPanel line={line} startFen={startFen} onPlay={play} />}
         engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>
