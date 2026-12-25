@@ -9,9 +9,11 @@ type SettingRowProps = { setting: ProfileSetting; children?: ReactNode };
 
 export function SettingRow({ setting, children }: SettingRowProps) {
   return (
-    <label className="setting-row">
-      {PROFILE_SETTING_LABELS[setting]}
+    <div className="setting-row">
+      <label htmlFor={setting} className="setting-row-label">
+        {PROFILE_SETTING_LABELS[setting]}
+      </label>
       {children}
-    </label>
+    </div>
   );
 }

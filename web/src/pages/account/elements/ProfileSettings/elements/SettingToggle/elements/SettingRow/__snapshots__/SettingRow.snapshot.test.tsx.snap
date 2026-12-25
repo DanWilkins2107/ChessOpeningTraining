@@ -2,13 +2,18 @@
 
 exports[`SettingRow > matches snapshot 1`] = `
 <div>
-  <label
+  <div
     class="setting-row"
   >
-    Show move hints
+    <label
+      class="setting-row-label"
+      for="show_move_hints"
+    >
+      Show move hints
+    </label>
     <input
       type="checkbox"
     />
-  </label>
+  </div>
 </div>
 `;
