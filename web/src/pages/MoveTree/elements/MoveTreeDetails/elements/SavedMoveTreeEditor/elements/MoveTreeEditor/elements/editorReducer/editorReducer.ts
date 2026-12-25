@@ -75,12 +75,12 @@ function deleteCurrent(state: EditorState): EditorState {
   };
 }
 
-// Returns the same state when nothing moves, so callers can tell.
 function reorder(
   state: EditorState,
   reorderTree: (tree: MoveNode[], line: string[]) => MoveNode[],
 ): EditorState {
   const tree = reorderTree(state.tree, state.path.slice(0, state.ply));
+  // The same state when nothing moves, so callers can tell.
   return tree === state.tree ? state : { ...state, tree };
 }
 

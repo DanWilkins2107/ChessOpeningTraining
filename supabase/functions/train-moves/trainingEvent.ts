@@ -3,7 +3,6 @@ import { Side } from './Side.ts';
 
 const DAY_MS = 86_400_000;
 
-// The client sends its local date, and every timezone's date is within a day of UTC's.
 const isWithinADayOfToday = (day: string) =>
   Math.abs(
     Date.parse(day) - Date.parse(new Date().toISOString().slice(0, 10)),
@@ -25,6 +24,7 @@ export const trainingEventSchema = z
     side: z.enum(Side),
     day: z.iso
       .date()
+      // The client sends its local date, and every timezone's date is within a day of UTC's.
       .refine(isWithinADayOfToday, 'Day must be within a day of today'),
   })
   .refine((event) => event.path.at(-1) === event.san, 'Path must end in san');

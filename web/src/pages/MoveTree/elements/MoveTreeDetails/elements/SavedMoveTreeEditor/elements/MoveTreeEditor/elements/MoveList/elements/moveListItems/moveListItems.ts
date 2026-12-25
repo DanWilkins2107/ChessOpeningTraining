@@ -36,7 +36,6 @@ const listedMove = (san: string, line: string[]): ListedMove => ({
   label: `${numberText(line.length)} ${san}`,
 });
 
-// "12. Nf3 Nc6 (12... a6 13. a4) 13. d4"
 function inlineTokens(
   nodes: MoveNode[],
   line: string[],
@@ -70,8 +69,6 @@ function sideline(
     : { kind: 'rows', items: lineRows(nodes, line, depth) };
 }
 
-// A row holds a white and a black move. Where the line branches the row ends
-// early and each sideline goes underneath it, one level deeper.
 function lineRows(
   nodes: MoveNode[],
   line: string[],
@@ -89,6 +86,8 @@ function lineRows(
   if (isWhite(ply) && sides.length === 0) {
     return lineRows(main.children, next, depth, row);
   }
+  // Where the line branches the row ends early and each sideline goes
+  // underneath it, one level deeper.
   return [
     row,
     ...sides.map((side) => sideline([side], line, depth + 1)),

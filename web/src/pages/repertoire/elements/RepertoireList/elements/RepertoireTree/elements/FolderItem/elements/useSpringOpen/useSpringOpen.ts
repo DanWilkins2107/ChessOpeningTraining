@@ -3,7 +3,6 @@ import { useTreeDrag } from '../../../../shared/useTreeDrag/useTreeDrag';
 
 const SPRING_OPEN_MS = 600;
 
-// A move tree held over a closed folder opens it, to drop among its trees.
 export function useSpringOpen(
   folderId: string,
   expanded: boolean,
