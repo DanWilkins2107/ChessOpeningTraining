@@ -3,14 +3,16 @@ import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { CommentBox } from './elements/CommentBox/CommentBox';
+import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
-import { linePosition } from './elements/linePosition/linePosition';
 import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode';
+import { linePosition } from '../../../../../../shared/linePosition/linePosition';
+import { useStubEngine } from './elements/useStubEngine/useStubEngine';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -27,6 +29,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
+  const engine = useStubEngine(position.value);
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -104,6 +107,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
             onPlay={(san) => dispatch({ type: 'play', move: san })}
           />
         }
+        engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>
   );
