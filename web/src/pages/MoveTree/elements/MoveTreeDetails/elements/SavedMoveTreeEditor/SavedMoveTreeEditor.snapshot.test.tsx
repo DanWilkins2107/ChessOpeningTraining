@@ -7,7 +7,12 @@ describe('SavedMoveTreeEditor', () => {
   it('matches snapshot', () => {
     const { container } = render(
       withQueryClient(
-        <SavedMoveTreeEditor name="Italian" side="white" folderId={null} />,
+        <SavedMoveTreeEditor
+          name="Italian"
+          side="white"
+          startFen={null}
+          folderId={null}
+        />,
       ),
     );
     expect(container).toMatchSnapshot();

@@ -30,7 +30,12 @@ const renderEditor = async () => {
   render(
     withQueryClient(
       <MemoryRouter>
-        <MoveTreeEditor name="Italian" side="white" folderId={null} />
+        <MoveTreeEditor
+          name="Italian"
+          side="white"
+          startFen={null}
+          folderId={null}
+        />
       </MemoryRouter>,
     ),
   );

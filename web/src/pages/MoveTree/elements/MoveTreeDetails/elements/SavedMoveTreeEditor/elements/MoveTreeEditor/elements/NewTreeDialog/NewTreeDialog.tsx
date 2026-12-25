@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { useCreateMoveTree } from '../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { Modal } from './elements/Modal/Modal';
@@ -9,7 +10,9 @@ import './NewTreeDialog.css';
 type NewTreeDialogProps = {
   treeName: string;
   side: Side;
+  startFen: string | null;
   folderId: string | null;
+  tree: MoveNode[];
   line: string[];
   onClose: () => void;
 };
@@ -17,7 +20,9 @@ type NewTreeDialogProps = {
 export function NewTreeDialog({
   treeName,
   side,
+  startFen,
   folderId,
+  tree,
   line,
   onClose,
 }: NewTreeDialogProps) {
@@ -40,7 +45,9 @@ export function NewTreeDialog({
         <NewTreeForm
           treeName={treeName}
           side={side}
+          startFen={startFen}
           folderId={folderId}
+          tree={tree}
           line={line}
           createMoveTree={createMoveTree}
           pending={pending}

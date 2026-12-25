@@ -24,7 +24,7 @@ export function renderMoveTreeDetails(
   client.setQueryData(authUserQuery.queryKey, user);
   client.setQueryData(
     [MOVE_TREE_QUERY_KEY, 'user', MOVE_TREE_ID],
-    moveTree && { ...moveTree, folder_id: null },
+    moveTree && { ...moveTree, start_fen: null, folder_id: null },
   );
   return render(
     createElement(

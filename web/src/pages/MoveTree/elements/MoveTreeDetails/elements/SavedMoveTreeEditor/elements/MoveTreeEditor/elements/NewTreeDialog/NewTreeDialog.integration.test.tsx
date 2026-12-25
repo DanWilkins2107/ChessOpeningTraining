@@ -8,6 +8,14 @@ import { createTestUser } from '../../../../../../../../../../tests-shared/testU
 import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
 import { NewTreeDialog } from './NewTreeDialog';
 
+const KNIGHT_ODDS_FEN =
+  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1';
+
+const COMMENTED_E4 = {
+  ...move('e4', move('e5', move('Nf3'))),
+  comment: 'Best by test',
+};
+
 const renderOnRouter = (folderId: string | null = null) => {
   const onClose = vi.fn();
   const router = createMemoryRouter([
@@ -17,7 +25,9 @@ const renderOnRouter = (folderId: string | null = null) => {
         <NewTreeDialog
           treeName="Italian Game"
           side="white"
+          startFen={KNIGHT_ODDS_FEN}
           folderId={folderId}
+          tree={[COMMENTED_E4]}
           line={['e4', 'e5']}
           onClose={onClose}
         />
@@ -32,7 +42,8 @@ const createTree = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
 
 const onlyMoveTree = async () =>
-  (await supabase.from('move_trees').select('id, moves').single()).data;
+  (await supabase.from('move_trees').select('id, moves, start_fen').single())
+    .data;
 
 it('creates a tree of the line in the same folder, then offers to stay', async () => {
   // Given a signed-in user, starting a new tree from one in their folder
@@ -51,7 +62,8 @@ it('creates a tree of the line in the same folder, then offers to stay', async (
   fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
   createTree();
 
-  // Then they are told, and it is stored in that folder, holding the line
+  // Then they are told, and it is stored in that folder, holding the line,
+  // its comment and its start position
   expect(
     await screen.findByRole('dialog', {
       name: 'Italian Game: 1...e5 has been created',
@@ -62,7 +74,10 @@ it('creates a tree of the line in the same folder, then offers to stay', async (
     name: 'Italian Game: 1...e5',
     side: 'black',
   });
-  expect((await onlyMoveTree())?.moves).toEqual([move('e4', move('e5'))]);
+  expect(await onlyMoveTree()).toMatchObject({
+    moves: [{ ...move('e4', move('e5')), comment: 'Best by test' }],
+    start_fen: KNIGHT_ODDS_FEN,
+  });
 
   // And staying closes the dialog without leaving the page
   fireEvent.click(screen.getByRole('button', { name: 'Stay here' }));

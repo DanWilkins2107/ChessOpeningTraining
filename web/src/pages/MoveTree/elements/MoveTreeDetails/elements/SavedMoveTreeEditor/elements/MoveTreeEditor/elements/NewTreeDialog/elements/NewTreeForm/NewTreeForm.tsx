@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
+import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../../../../../../../../../shared/Side/Side';
 import { TextInput } from '../../../../../../../../../../../../shared/TextInput/TextInput';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
@@ -16,7 +17,9 @@ import './NewTreeForm.css';
 type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   treeName: string;
   side: Side;
+  startFen: string | null;
   folderId: string | null;
+  tree: MoveNode[];
   line: string[];
   onCancel: () => void;
 };
@@ -24,7 +27,9 @@ type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
 export function NewTreeForm({
   treeName,
   side: treeSide,
+  startFen,
   folderId,
+  tree,
   line,
   createMoveTree,
   pending,
@@ -37,7 +42,13 @@ export function NewTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree({ folderId, name, side, moves: lineMoves(line) });
+    createMoveTree({
+      folderId,
+      name,
+      side,
+      startFen,
+      moves: lineMoves(tree, line),
+    });
   }
 
   return (

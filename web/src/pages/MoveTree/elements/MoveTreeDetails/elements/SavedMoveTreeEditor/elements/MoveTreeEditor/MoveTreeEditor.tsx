@@ -19,10 +19,16 @@ import './MoveTreeEditor.css';
 type MoveTreeEditorProps = {
   name: string;
   side: Side;
+  startFen: string | null;
   folderId: string | null;
 };
 
-export function MoveTreeEditor({ name, side, folderId }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  name,
+  side,
+  startFen,
+  folderId,
+}: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
     tree: [],
     path: [],
@@ -118,7 +124,9 @@ export function MoveTreeEditor({ name, side, folderId }: MoveTreeEditorProps) {
         <NewTreeDialog
           treeName={name}
           side={side}
+          startFen={startFen}
           folderId={folderId}
+          tree={state.tree}
           line={line}
           onClose={() => setNewTreeOpen(false)}
         />

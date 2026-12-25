@@ -10,6 +10,7 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
     <SavedMoveTreeEditor
       name={moveTree.name}
       side={moveTree.side}
+      startFen={moveTree.start_fen}
       folderId={moveTree.folder_id}
     />
   );

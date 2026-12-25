@@ -14,7 +14,9 @@ const openNewTreeDialog = () => {
         <NewTreeDialog
           treeName="Italian Game"
           side="black"
+          startFen={null}
           folderId={null}
+          tree={[]}
           line={['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']}
           onClose={onClose}
         />
