@@ -2,6 +2,7 @@ import { useMemo, useReducer } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
+import { EvalBar } from './elements/EvalBar/EvalBar';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -34,13 +35,20 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
       board={
         <div className="move-tree-editor-board">
           <h1 className="move-tree-editor-title">{name}</h1>
-          <Board
-            position={position}
-            orientation={side}
-            animatePieces
-            showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
-          />
+          <div className="move-tree-editor-board-row">
+            {engine.settings.on && (
+              <EvalBar score={engine.lines[0]?.score} orientation={side} />
+            )}
+            <div className="move-tree-editor-board-squares">
+              <Board
+                position={position}
+                orientation={side}
+                animatePieces
+                showMoveHints
+                onMove={(move) => dispatch({ type: 'play', move })}
+              />
+            </div>
+          </div>
           <MoveNav
             canBack={state.ply > 0}
             canForward={editorReducer(state, { type: 'forward' }) !== state}
