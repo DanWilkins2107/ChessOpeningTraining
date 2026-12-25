@@ -39,6 +39,21 @@ it.each([true, false])('flips the engine when it is on: %s', (on) => {
   expect(changeSettings.mock.calls).toEqual([[{ on: !on }]]);
 });
 
+it('opens and closes the settings with the gear', () => {
+  renderEnginePanel();
+  const gear = screen.getByRole('button', { name: 'Engine settings' });
+  const linesSetting = () => screen.queryByRole('group', { name: 'Lines' });
+  expect(linesSetting()).not.toBeInTheDocument();
+
+  fireEvent.click(gear);
+  expect(gear).toHaveAttribute('aria-expanded', 'true');
+  expect(linesSetting()).toBeInTheDocument();
+
+  fireEvent.click(gear);
+  expect(gear).toHaveAttribute('aria-expanded', 'false');
+  expect(linesSetting()).not.toBeInTheDocument();
+});
+
 it('says so when the game is over', () => {
   renderEnginePanel({ searching: false, lines: [] });
 
