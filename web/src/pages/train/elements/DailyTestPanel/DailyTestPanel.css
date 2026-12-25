@@ -1,0 +1,40 @@
+.daily-test-waiting h2 {
+  font-size: var(--text-xl);
+}
+
+.daily-test-waiting progress {
+  height: 10px;
+  margin-top: 16px;
+}
+
+.daily-test-done {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  color: var(--surface-raised);
+}
+
+.daily-test-done h2 {
+  font-size: var(--text-base);
+}
+
+.daily-test-done p {
+  opacity: 0.85;
+}
+
+.daily-test-done a {
+  margin-left: auto;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .daily-test-done {
+    padding-inline: 20px;
+  }
+}

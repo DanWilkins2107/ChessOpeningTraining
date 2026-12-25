@@ -1,0 +1,99 @@
+.bar-chart {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.bar-chart-accent {
+  --tone: var(--accent);
+}
+
+.bar-chart-ink {
+  --tone: var(--ink);
+}
+
+.bar-chart-title {
+  margin-bottom: 24px;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.bar-chart-range {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.bar-chart-plot {
+  position: relative;
+  height: 160px;
+  margin: 0 0 28px 44px;
+}
+
+.bar-chart-tick {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--share) * 100%);
+  left: 0;
+  border-top: 1px solid var(--border);
+}
+
+.bar-chart-tick-label {
+  position: absolute;
+  right: calc(100% + 8px);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.bar-chart-bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.bar-chart-column {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar-chart-bar {
+  position: relative;
+  width: 24px;
+  height: calc(var(--share) * 100%);
+  border-radius: 4px 4px 0 0;
+  background: var(--tone);
+}
+
+/* The axis gives the rough value; hover or focus gives the exact one. */
+.bar-chart-value {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.bar-chart-column:hover .bar-chart-value,
+.bar-chart-column:focus-visible .bar-chart-value {
+  opacity: 1;
+}
+
+.bar-chart-day {
+  position: absolute;
+  top: calc(100% + 8px);
+  color: var(--ink-muted);
+}
+
+.bar-chart-column:last-child .bar-chart-day {
+  color: var(--ink);
+  font-weight: 700;
+}

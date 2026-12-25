@@ -1,6 +1,7 @@
 import { HomeCard } from '../../../../../../shared/HomeCard/HomeCard';
 import knight from '../../../../../../shared/pieces/bN.svg';
-import { TRAIN_CARD_HEADING, TRAIN_ROUTE_PATH } from './TrainCard.constants';
+import { TRAIN_ROUTE_PATH } from '../../../../../train/router.constants';
+import { TRAIN_CARD_HEADING } from './TrainCard.constants';
 
 type TrainCardProps = {
   daysSinceLastTrained: number | null;

@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DailyTestPanel > matches snapshot once the test is done 1`] = `
+<div>
+  <section
+    aria-labelledby="daily-test-heading"
+    class="daily-test-done"
+  >
+    <h2
+      id="daily-test-heading"
+    >
+      Daily test
+    </h2>
+    <p>
+      Done · 
+      90
+      %
+    </p>
+    <a
+      data-discover="true"
+      href="/daily-test"
+    >
+      View result
+    </a>
+  </section>
+</div>
+`;

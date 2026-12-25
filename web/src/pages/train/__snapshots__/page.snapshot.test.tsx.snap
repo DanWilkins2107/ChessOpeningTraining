@@ -1,0 +1,591 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Training > matches snapshot 1`] = `
+<div>
+  <div
+    class="training"
+  >
+    <h1
+      class="training-heading"
+    >
+      Training
+    </h1>
+    <div
+      class="daily-test-waiting"
+    >
+      <section
+        aria-labelledby="_r_0_"
+        class="home-card home-card-ink"
+      >
+        <div
+          class="home-card-watermark"
+        >
+          <img
+            alt=""
+            class="home-card-piece"
+            src="/src/shared/pieces/bR.svg"
+          />
+        </div>
+        <h2
+          class="home-card-heading"
+          id="_r_0_"
+        >
+          Daily test
+        </h2>
+        <p
+          class="home-card-stat"
+        >
+          4 of 10 done
+        </p>
+        <progress
+          aria-label="Lines done"
+          class="daily-test-card-progress"
+          max="10"
+          value="4"
+        />
+        <div
+          class="home-card-actions"
+        >
+          <a
+            class="home-card-action"
+            data-discover="true"
+            href="/daily-test"
+          >
+            Resume test
+          </a>
+        </div>
+      </section>
+    </div>
+    <section
+      aria-labelledby="_r_1_"
+      class="home-card home-card-accent"
+    >
+      <div
+        class="home-card-watermark"
+      >
+        <img
+          alt=""
+          class="home-card-piece"
+          src="/src/shared/pieces/bN.svg"
+        />
+      </div>
+      <h2
+        class="home-card-heading"
+        id="_r_1_"
+      >
+        Train
+      </h2>
+      <p
+        class="home-card-stat"
+      >
+        38 moves trained today
+      </p>
+      <div
+        class="home-card-actions"
+      >
+        <a
+          class="home-card-action"
+          data-discover="true"
+          href="/train/session"
+        >
+          Train everything
+        </a>
+        <a
+          class="home-card-secondary-action"
+          data-discover="true"
+          href="/train/choose"
+        >
+          Choose what to train
+        </a>
+      </div>
+    </section>
+    <div
+      class="training-charts"
+    >
+      <figure
+        class="bar-chart bar-chart-accent"
+      >
+        <figcaption
+          class="bar-chart-title"
+        >
+          Moves trained
+           
+          <span
+            class="bar-chart-range"
+          >
+            Last 
+            7
+             days
+          </span>
+        </figcaption>
+        <div
+          class="bar-chart-plot"
+        >
+          <div
+            class="bar-chart-tick"
+            style="--share: 0;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              0
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.25;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              20
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.5;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              40
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.75;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              60
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 1;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              80
+            </span>
+          </div>
+          <div
+            class="bar-chart-bars"
+          >
+            <div
+              aria-label="Saturday 19 December: 31"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.3875;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  31
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Sat
+              </span>
+            </div>
+            <div
+              aria-label="Sunday 20 December: 54"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.675;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  54
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Sun
+              </span>
+            </div>
+            <div
+              aria-label="Monday 21 December: 0"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  0
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Mon
+              </span>
+            </div>
+            <div
+              aria-label="Tuesday 22 December: 22"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.275;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  22
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Tue
+              </span>
+            </div>
+            <div
+              aria-label="Wednesday 23 December: 67"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.8375;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  67
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Wed
+              </span>
+            </div>
+            <div
+              aria-label="Thursday 24 December: 45"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.5625;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  45
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Thu
+              </span>
+            </div>
+            <div
+              aria-label="Friday 25 December: 38"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.475;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  38
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Today
+              </span>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <figure
+        class="bar-chart bar-chart-ink"
+      >
+        <figcaption
+          class="bar-chart-title"
+        >
+          Daily test score
+           
+          <span
+            class="bar-chart-range"
+          >
+            Last 
+            7
+             days
+          </span>
+        </figcaption>
+        <div
+          class="bar-chart-plot"
+        >
+          <div
+            class="bar-chart-tick"
+            style="--share: 0;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              0
+              %
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.25;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              25
+              %
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.5;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              50
+              %
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 0.75;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              75
+              %
+            </span>
+          </div>
+          <div
+            class="bar-chart-tick"
+            style="--share: 1;"
+          >
+            <span
+              class="bar-chart-tick-label"
+            >
+              100
+              %
+            </span>
+          </div>
+          <div
+            class="bar-chart-bars"
+          >
+            <div
+              aria-label="Saturday 19 December: 70%"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.7;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  70%
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Sat
+              </span>
+            </div>
+            <div
+              aria-label="Sunday 20 December: 80%"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.8;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  80%
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Sun
+              </span>
+            </div>
+            <div
+              aria-label="Monday 21 December: None"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  None
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Mon
+              </span>
+            </div>
+            <div
+              aria-label="Tuesday 22 December: 60%"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.6;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  60%
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Tue
+              </span>
+            </div>
+            <div
+              aria-label="Wednesday 23 December: 90%"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.9;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  90%
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Wed
+              </span>
+            </div>
+            <div
+              aria-label="Thursday 24 December: 80%"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0.8;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  80%
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Thu
+              </span>
+            </div>
+            <div
+              aria-label="Friday 25 December: None"
+              class="bar-chart-column"
+              role="img"
+              tabindex="0"
+            >
+              <div
+                class="bar-chart-bar"
+                style="--share: 0;"
+              >
+                <span
+                  class="bar-chart-value"
+                >
+                  None
+                </span>
+              </div>
+              <span
+                class="bar-chart-day"
+              >
+                Today
+              </span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <dl
+      class="training-stats"
+    >
+      <div>
+        <dt>
+          Total moves trained
+        </dt>
+        <dd>
+          257
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Average score
+        </dt>
+        <dd>
+          76%
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>
+`;

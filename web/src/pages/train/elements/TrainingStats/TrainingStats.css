@@ -1,0 +1,29 @@
+.training-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  margin: 0;
+}
+
+/* The number reads first, with its label beneath. */
+.training-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.training-stats dt {
+  color: var(--ink-muted);
+}
+
+.training-stats dd {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .training-stats {
+    gap: var(--gap-md);
+  }
+}

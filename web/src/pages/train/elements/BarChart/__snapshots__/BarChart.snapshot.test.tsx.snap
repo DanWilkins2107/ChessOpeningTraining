@@ -1,0 +1,137 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BarChart > matches snapshot 1`] = `
+<div>
+  <figure
+    class="bar-chart bar-chart-accent"
+  >
+    <figcaption
+      class="bar-chart-title"
+    >
+      Moves trained
+       
+      <span
+        class="bar-chart-range"
+      >
+        Last 
+        3
+         days
+      </span>
+    </figcaption>
+    <div
+      class="bar-chart-plot"
+    >
+      <div
+        class="bar-chart-tick"
+        style="--share: 0;"
+      >
+        <span
+          class="bar-chart-tick-label"
+        >
+          0
+        </span>
+      </div>
+      <div
+        class="bar-chart-tick"
+        style="--share: 0.3333333333333333;"
+      >
+        <span
+          class="bar-chart-tick-label"
+        >
+          20
+        </span>
+      </div>
+      <div
+        class="bar-chart-tick"
+        style="--share: 0.6666666666666666;"
+      >
+        <span
+          class="bar-chart-tick-label"
+        >
+          40
+        </span>
+      </div>
+      <div
+        class="bar-chart-tick"
+        style="--share: 1;"
+      >
+        <span
+          class="bar-chart-tick-label"
+        >
+          60
+        </span>
+      </div>
+      <div
+        class="bar-chart-bars"
+      >
+        <div
+          aria-label="Wednesday 23 December: 31"
+          class="bar-chart-column"
+          role="img"
+          tabindex="0"
+        >
+          <div
+            class="bar-chart-bar"
+            style="--share: 0.5166666666666667;"
+          >
+            <span
+              class="bar-chart-value"
+            >
+              31
+            </span>
+          </div>
+          <span
+            class="bar-chart-day"
+          >
+            Wed
+          </span>
+        </div>
+        <div
+          aria-label="Thursday 24 December: None"
+          class="bar-chart-column"
+          role="img"
+          tabindex="0"
+        >
+          <div
+            class="bar-chart-bar"
+            style="--share: 0;"
+          >
+            <span
+              class="bar-chart-value"
+            >
+              None
+            </span>
+          </div>
+          <span
+            class="bar-chart-day"
+          >
+            Thu
+          </span>
+        </div>
+        <div
+          aria-label="Friday 25 December: 54"
+          class="bar-chart-column"
+          role="img"
+          tabindex="0"
+        >
+          <div
+            class="bar-chart-bar"
+            style="--share: 0.9;"
+          >
+            <span
+              class="bar-chart-value"
+            >
+              54
+            </span>
+          </div>
+          <span
+            class="bar-chart-day"
+          >
+            Today
+          </span>
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>
+`;
