@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainChooseHeader > matches snapshot 1`] = `
+<div>
+  <header
+    class="train-choose-header"
+  >
+    <h1>
+      Select training content
+    </h1>
+    Actions
+  </header>
+</div>
+`;
