@@ -9,19 +9,28 @@ type Question = {
   found: string[];
 };
 
-// What is asked now, or undefined once the exercise is over. position is the moves already on the board.
 export function currentQuestion(play: ExercisePlay): Question | undefined {
   if (play.toPlay.length === 0) return undefined;
-  const position = play.toPlay[0].slice(0, -1);
-  // Asked paths share one line or one split, so those of equal length are alternatives here.
-  const sansHere = (paths: string[][]) =>
-    paths
-      .filter((path) => path.length === position.length + 1)
-      .map((path) => path[position.length]);
-  return {
-    position,
-    toMove: position.length % 2 === 0 ? Side.White : Side.Black,
-    expected: sansHere(play.toPlay),
-    found: sansHere(play.done),
-  };
+  const next = play.toPlay[0];
+  const position = next.slice(0, -1);
+  const toMove = sideToMove(position);
+  switch (play.type) {
+    case 'line':
+    case 'otherColour':
+      return { position, toMove, expected: lastMoves([next]), found: [] };
+    case 'split':
+    case 'ownSplit':
+      return {
+        position,
+        toMove,
+        expected: lastMoves(play.toPlay),
+        found: lastMoves(play.done),
+      };
+  }
 }
+
+const sideToMove = (position: string[]) =>
+  position.length % 2 === 0 ? Side.White : Side.Black;
+
+const lastMoves = (paths: string[][]) =>
+  paths.map((path) => path[path.length - 1]);

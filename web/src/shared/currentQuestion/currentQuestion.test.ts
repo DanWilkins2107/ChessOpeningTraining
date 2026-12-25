@@ -4,6 +4,7 @@ import { currentQuestion } from './currentQuestion';
 it('asks for the next move of a line only', () => {
   // Given a black line with 1...e5 played and two moves left
   const play = {
+    type: 'line' as const,
     side: 'black' as const,
     toPlay: [
       ['e4', 'e5', 'Nf3', 'Nc6'],
@@ -28,6 +29,7 @@ it('asks for the next move of a line only', () => {
 it('asks for every move left in a split', () => {
   // Given an own split on the first move with 1.c4 found
   const play = {
+    type: 'ownSplit' as const,
     side: 'white' as const,
     toPlay: [['e4'], ['d4']],
     done: [['c4']],
@@ -49,6 +51,7 @@ it('asks for every move left in a split', () => {
 it('asks nothing once every move is done', () => {
   // Given an exercise with nothing left to play
   const play = {
+    type: 'line' as const,
     side: 'white' as const,
     toPlay: [],
     done: [['e4']],

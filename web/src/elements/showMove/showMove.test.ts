@@ -4,6 +4,7 @@ import { showMove } from './showMove';
 it('scores one line move as wrong and carries on', () => {
   // Given a line with two moves left and a wrong try at the first
   const line = {
+    type: 'line' as const,
     side: 'white' as const,
     toPlay: [['e4'], ['e4', 'e5', 'Nf3']],
     done: [],
@@ -16,6 +17,7 @@ it('scores one line move as wrong and carries on', () => {
   // Then 1.e4 scores as wrong and 2.Nf3 starts afresh
   expect(scored).toEqual([{ side: 'white', path: ['e4'], correct: false }]);
   expect(play).toEqual({
+    type: 'line',
     side: 'white',
     toPlay: [['e4', 'e5', 'Nf3']],
     done: [['e4']],
@@ -26,6 +28,7 @@ it('scores one line move as wrong and carries on', () => {
 it('scores every split move left as wrong and ends it', () => {
   // Given a split with 1...e6 found and two moves left
   const split = {
+    type: 'split' as const,
     side: 'white' as const,
     toPlay: [
       ['e4', 'e5'],
@@ -49,6 +52,7 @@ it('scores every split move left as wrong and ends it', () => {
 it('has nothing to show once the exercise is over', () => {
   // Given an exercise with nothing left to play
   const over = {
+    type: 'line' as const,
     side: 'white' as const,
     toPlay: [],
     done: [['e4']],

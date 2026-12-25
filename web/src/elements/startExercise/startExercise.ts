@@ -6,8 +6,6 @@ import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { movesToAsk } from '../../shared/movesToAsk/movesToAsk';
 import type { Side } from '../../shared/Side/Side';
 
-// Starts at the first move still to learn, or the first asked move when all are learned.
-// A split always asks for all of its moves.
 export function startExercise(
   trees: Record<Side, MoveNode[]>,
   exercise: Exercise,
@@ -20,6 +18,7 @@ export function startExercise(
   );
   const start = inOrder ? Math.max(firstToLearn, 0) : 0;
   return {
+    type,
     side,
     toPlay: asked.slice(start).map(({ path }) => path),
     done: [],

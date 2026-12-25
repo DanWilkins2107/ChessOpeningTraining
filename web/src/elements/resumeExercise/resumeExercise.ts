@@ -5,16 +5,16 @@ import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { movesToAsk } from '../../shared/movesToAsk/movesToAsk';
 import type { Side } from '../../shared/Side/Side';
 
-// For the daily test: asks for every move from the first, apart from those already scored.
 export function resumeExercise(
   trees: Record<Side, MoveNode[]>,
   exercise: Exercise,
   scored: string[][],
 ): ExercisePlay {
-  const { side } = exercise;
+  const { type, side } = exercise;
   const scoredKeys = new Set(scored.map(key));
   const paths = movesToAsk(trees[side], exercise).map(({ path }) => path);
   return {
+    type,
     side,
     toPlay: paths.filter((path) => !scoredKeys.has(key(path))),
     done: paths.filter((path) => scoredKeys.has(key(path))),

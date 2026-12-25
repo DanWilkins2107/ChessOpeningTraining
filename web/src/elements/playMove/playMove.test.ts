@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { playMove } from './playMove';
 
 const linePlay = {
+  type: 'line' as const,
   side: 'white' as const,
   toPlay: [['e4'], ['e4', 'e5', 'Nf3']],
   done: [],
@@ -9,6 +10,7 @@ const linePlay = {
 };
 
 const splitPlay = {
+  type: 'split' as const,
   side: 'white' as const,
   toPlay: [
     ['e4', 'e5'],
@@ -79,4 +81,35 @@ it('refuses a move once the exercise is over', () => {
 
   // Then it throws
   expect(act).toThrow('The exercise is over');
+});
+
+it('plays the other colour in order', () => {
+  // Given a black line asked from the other colour
+  const otherColour = {
+    ...linePlay,
+    type: 'otherColour' as const,
+    side: 'black' as const,
+  };
+
+  // When its later move is played first
+  const { answer } = playMove(otherColour, 'Nf3');
+
+  // Then it is wrong
+  expect(answer).toBe('wrong');
+});
+
+it('plays an own split in any order', () => {
+  // Given an own split on the first move
+  const ownSplit = {
+    ...linePlay,
+    type: 'ownSplit' as const,
+    toPlay: [['e4'], ['d4']],
+  };
+
+  // When its second move is played first
+  const { answer, play } = playMove(ownSplit, 'd4');
+
+  // Then it is right and the first is left
+  expect(answer).toBe('right');
+  expect(play.toPlay).toEqual([['e4']]);
 });

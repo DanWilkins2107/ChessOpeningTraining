@@ -4,20 +4,15 @@ import type { TrainedMove } from '../TrainedMove/TrainedMove';
 
 type Scored = { play: ExercisePlay; scored: TrainedMove[] };
 
-// Scores the next moves to play: one in a line, as many as given in a split.
 export function scoreMoves(
   play: ExercisePlay,
-  sans: string[],
+  paths: string[][],
   correct: boolean,
 ): Scored {
-  const count = play.toPlay[0]?.length;
-  const isScored = (path: string[]) =>
-    path.length === count && sans.includes(path[count - 1]);
-  const paths = play.toPlay.filter(isScored);
   return {
     play: {
-      side: play.side,
-      toPlay: play.toPlay.filter((path) => !isScored(path)),
+      ...play,
+      toPlay: play.toPlay.filter((path) => !paths.includes(path)),
       done: [...play.done, ...paths],
       missed: false,
     },
