@@ -22,7 +22,7 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
   const [outOfSync, setOutOfSync] = useState(false);
 
   async function trainMove(move: TrainedMove) {
-    const moveTreeId = holdingMoveTreeId(trees, move.side, move.path);
+    const moveTreeId = holdingMoveTreeId(trees, move);
     const event = trainingEvent(move, moveTreeId, localDay(new Date()));
     const sent = sendTrainingEvent(event);
 

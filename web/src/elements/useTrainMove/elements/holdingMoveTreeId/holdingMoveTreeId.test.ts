@@ -2,6 +2,10 @@ import { expect, it } from 'vitest';
 import { Side } from '../../../../shared/Side/Side';
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
 import { holdingMoveTreeId } from './holdingMoveTreeId';
+import {
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../tests-shared/startPosition';
 
 const SIDED_TREES = [
   chosenTree('black', [move('e4', move('c5'))], Side.Black),
@@ -17,7 +21,11 @@ it.each([
   // Given the trees above
 
   // When the path's tree is looked up
-  const found = holdingMoveTreeId(SIDED_TREES, side, path);
+  const found = holdingMoveTreeId(SIDED_TREES, {
+    side,
+    startFen: START_FEN,
+    path,
+  });
 
   // Then it is the expected one
   expect(found).toBe(id);
@@ -30,8 +38,30 @@ it.each([
   // Given no tree of the side holds the whole path
 
   // When its tree is looked up
-  const lookUp = () => holdingMoveTreeId(SIDED_TREES, side, path);
+  const lookUp = () =>
+    holdingMoveTreeId(SIDED_TREES, { side, startFen: START_FEN, path });
 
   // Then it throws
   expect(lookUp).toThrow(`No ${side} move tree holds ${path.join(' ')}`);
+});
+
+it('finds the tree with the same start, ignoring move counters', () => {
+  // Given 1... c5 held from the normal start by one tree and after 1. e4 by another
+  const trees = [
+    chosenTree('normal', [move('c5')]),
+    {
+      ...chosenTree('custom', [move('c5')]),
+      startFen: BLACK_FIRST_FEN.replace('0 1', '3 12'),
+    },
+  ];
+
+  // When 1... c5 from after 1. e4 is looked up
+  const found = holdingMoveTreeId(trees, {
+    side: Side.White,
+    startFen: BLACK_FIRST_FEN,
+    path: ['c5'],
+  });
+
+  // Then it is the tree that starts there
+  expect(found).toBe('custom');
 });

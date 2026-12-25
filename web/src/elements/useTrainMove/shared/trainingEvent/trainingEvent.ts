@@ -4,7 +4,7 @@ import { positionKey } from '../../../../shared/positionKey/positionKey';
 import type { TrainedMove } from '../TrainedMove/TrainedMove';
 
 // The body train-moves takes (trainingEventSchema in supabase/functions/train-moves/trainingEvent.ts).
-export type TrainingEvent = TrainedMove & {
+export type TrainingEvent = Omit<TrainedMove, 'startFen'> & {
   moveTreeId: string;
   position: string;
   san: string;
@@ -12,13 +12,13 @@ export type TrainingEvent = TrainedMove & {
 };
 
 export function trainingEvent(
-  move: TrainedMove,
+  { startFen, ...move }: TrainedMove,
   moveTreeId: string,
   day: string,
 ): TrainingEvent {
   const san = move.path.at(-1);
   if (san === undefined) throw new Error('A trained move needs a path');
-  const chess = new Chess();
+  const chess = new Chess(startFen);
   for (const played of move.path.slice(0, -1)) {
     if (chess.move(played) === null) {
       throw new Error(`${played} is illegal from ${positionKey(chess)}`);
