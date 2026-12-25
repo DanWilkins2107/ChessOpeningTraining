@@ -26,17 +26,13 @@ exports[`HomeCards > matches snapshot 1`] = `
     >
       12 moves trained today
     </p>
-    <div
-      class="home-card-actions"
+    <a
+      class="home-card-action"
+      data-discover="true"
+      href="/train"
     >
-      <a
-        class="home-card-action"
-        data-discover="true"
-        href="/train"
-      >
-        Start training
-      </a>
-    </div>
+      Start training
+    </a>
   </section>
   <section
     aria-labelledby="_r_1_"
@@ -68,17 +64,13 @@ exports[`HomeCards > matches snapshot 1`] = `
       max="10"
       value="3"
     />
-    <div
-      class="home-card-actions"
+    <a
+      class="home-card-action"
+      data-discover="true"
+      href="/daily-test"
     >
-      <a
-        class="home-card-action"
-        data-discover="true"
-        href="/daily-test"
-      >
-        Resume test
-      </a>
-    </div>
+      Resume test
+    </a>
   </section>
 </div>
 `;

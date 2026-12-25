@@ -9,15 +9,9 @@
   opacity: 0.85;
 }
 
-.home-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 20px;
-}
-
 .home-card-action {
+  align-self: flex-start;
+  margin-top: 20px;
   padding: 9px 18px;
   border-radius: var(--radius-sm);
   background: var(--highlight);
@@ -30,29 +24,6 @@
 .home-card-action:hover {
   color: var(--ink);
   transform: translateY(-1px);
-}
-
-.home-card-secondary-action,
-.home-card-secondary-action:hover {
-  color: inherit;
-  font-weight: 600;
-  text-underline-offset: 4px;
-}
-
-/* Too narrow for both side by side, so they stack as buttons of one width. */
-@media (max-width: 760px) {
-  .home-card-actions {
-    display: grid;
-    justify-content: start;
-    text-align: center;
-  }
-
-  .home-card-secondary-action {
-    padding: 7px 16px;
-    border: 2px solid currentcolor;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
