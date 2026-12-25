@@ -29,6 +29,12 @@ it('keeps the first 12 moves', () => {
   expect(toEngineLine(WHITE_TO_MOVE, line).moves).toHaveLength(12);
 });
 
+it('leaves out a move it cannot read', () => {
+  const line = lineOf(['e1e8', 'e1e2']);
+
+  expect(toEngineLine(WHITE_TO_MOVE, line).moves).toEqual(['Ke2']);
+});
+
 it("leaves the score alone on white's move", () => {
   const { score } = toEngineLine(WHITE_TO_MOVE, lineOf(['e1e2']));
 
