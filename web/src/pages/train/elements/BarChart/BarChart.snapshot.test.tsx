@@ -1,16 +1,10 @@
 import { render } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { BarChart } from './BarChart';
+import { registerToday } from '../../tests-shared/registerToday';
 
 describe('BarChart', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 11, 25, 12));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
+  registerToday(2026, 12, 25);
 
   it('matches snapshot', () => {
     const { container } = render(

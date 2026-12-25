@@ -1,14 +1,8 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { dayLabels } from './dayLabels';
+import { registerToday } from '../../../../tests-shared/registerToday';
 
-beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date(2026, 11, 1, 12));
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-});
+registerToday(2026, 12, 1);
 
 it.each([
   [0, 'Today', 'Tuesday 1 December'],

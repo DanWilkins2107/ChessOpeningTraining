@@ -1,15 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { BarChart } from './BarChart';
+import { registerToday } from '../../tests-shared/registerToday';
 
-beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date(2026, 11, 25, 12));
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-});
+registerToday(2026, 12, 25);
 
 it('names each day with its value', () => {
   // Given scores for two of the last three days
