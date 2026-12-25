@@ -56,14 +56,14 @@ function renderMovesTestingHarness(
   moveTreeId: string,
   client = createQueryClient(),
 ) {
-  render(
+  const { unmount } = render(
     <QueryClientProvider client={client}>
       <LoadBoundary Loading={Loading} LoadError={LoadError}>
         <Moves moveTreeId={moveTreeId} />
       </LoadBoundary>
     </QueryClientProvider>,
   );
-  return client;
+  return { client, unmount };
 }
 
 it('is loading while the moves load', () => {
@@ -176,7 +176,7 @@ it("fails for someone else's tree", async () => {
   await nonOwner.signIn();
 
   // When the moves load
-  const client = renderMovesTestingHarness(moveTreeId);
+  const { client } = renderMovesTestingHarness(moveTreeId);
 
   // Then loading fails with the database's no-row error
   expect(await screen.findByText(ERROR)).toBeInTheDocument();
@@ -185,6 +185,33 @@ it("fails for someone else's tree", async () => {
   ).toMatchObject({
     code: 'PGRST116',
   });
+});
+
+it('loads the moves on reopening after a failed load', async () => {
+  // Given a signed-in treeOwner whose moves failed to load
+  const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
+  await treeOwner.signIn();
+  const realFetch = window.fetch;
+  // mock-reason: the local server can't be made to fail on demand. Requests
+  // after the failed load are sent for real.
+  const fetchSpy = vi
+    .spyOn(window, 'fetch')
+    .mockImplementation(async (input, init) =>
+      isMoveTreesRequest(input)
+        ? Response.json({ message: 'Failed' }, { status: 400 })
+        : realFetch(input, init),
+    );
+  const client = createQueryClient();
+  const { unmount } = renderMovesTestingHarness(moveTreeId, client);
+  await screen.findByText(ERROR);
+  unmount();
+  fetchSpy.mockRestore();
+
+  // When the moves are opened again
+  renderMovesTestingHarness(moveTreeId, client);
+
+  // Then they load
+  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
 });
 
 it('fails without asking for moves while signed out', async () => {

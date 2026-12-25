@@ -41,7 +41,7 @@ export function useMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
   const key = [MOVES_QUERY_KEY, userId, moveTreeId];
-  const { data, isFetchedAfterMount, fetchStatus } = useQuery({
+  const { data, error, isFetchedAfterMount, fetchStatus } = useQuery({
     queryKey: key,
     queryFn: async () => {
       await savesFinished(queryClient, key);
@@ -50,8 +50,10 @@ export function useMoves(moveTreeId: string) {
     refetchOnMount: 'always',
     // No refetches after that: one would unmount an open editor.
     staleTime: Infinity,
-    throwOnError: true,
   });
+
+  // Not throwOnError: it stops a failed load being retried on the next visit.
+  if (error && fetchStatus === 'idle') throw error;
 
   // A save finishing also counts as fetched, so check the fetch is over too.
   return isFetchedAfterMount && fetchStatus === 'idle' ? data : undefined;
