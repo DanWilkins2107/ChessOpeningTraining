@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import { BLACK_FIRST_FEN } from '../../../../../../../../../../tests-shared/blackFirstPosition';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import { deepSidelines } from '../../../../../../../../tests-shared/deepSidelines';
 import { moveListItems } from './moveListItems';
@@ -103,4 +104,37 @@ it('carries the line and a numbered label to each move', () => {
 
 it('lists nothing for an empty tree', () => {
   expect(moveListItems([])).toEqual([]);
+});
+
+it('numbers moves on from a start FEN with Black to move', () => {
+  // 4... Nf6 (4... d6 5. d4) 5. d4 exd4
+  const tree = [...chain('Nf6', 'd4', 'exd4'), ...chain('d6', 'd4')];
+
+  const items = moveListItems(tree, BLACK_FIRST_FEN);
+
+  expect(show(items)).toEqual([
+    '4. … Nf6',
+    '  4. … d6',
+    '  5. d4',
+    '5. d4 exd4',
+  ]);
+  expect(items[0]).toMatchObject({
+    black: { line: ['Nf6'], label: '4... Nf6' },
+  });
+});
+
+it('numbers moves on from a start FEN with White to move', () => {
+  const afterNf6 =
+    'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5';
+
+  expect(show(moveListItems(chain('d4', 'exd4', 'cxd4'), afterNf6))).toEqual([
+    '5. d4 exd4',
+    '6. cxd4',
+  ]);
+});
+
+it('numbers inline sidelines on from the start FEN', () => {
+  const shown = show(moveListItems(deepSidelines, BLACK_FIRST_FEN));
+
+  expect(shown.join()).toContain('6... Nc3 7. d5 ( 7. e6 Nf3 )');
 });

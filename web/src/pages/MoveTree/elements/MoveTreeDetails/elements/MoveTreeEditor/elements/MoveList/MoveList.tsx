@@ -6,6 +6,7 @@ import './MoveList.css';
 type MoveListProps = {
   tree: MoveNode[];
   current: string[];
+  startFen?: string;
   onJump: (line: string[]) => void;
 };
 
@@ -33,7 +34,7 @@ const PAREN_CLASS = {
   close: 'move-list-paren move-list-paren-close',
 };
 
-export function MoveList({ tree, current, onJump }: MoveListProps) {
+export function MoveList({ tree, current, startFen, onJump }: MoveListProps) {
   const currentMove = useRef<HTMLButtonElement>(null);
   const currentKey = lineKey(current);
 
@@ -103,5 +104,7 @@ export function MoveList({ tree, current, onJump }: MoveListProps) {
     );
   };
 
-  return <div className="move-list">{moveListItems(tree).map(item)}</div>;
+  return (
+    <div className="move-list">{moveListItems(tree, startFen).map(item)}</div>
+  );
 }
