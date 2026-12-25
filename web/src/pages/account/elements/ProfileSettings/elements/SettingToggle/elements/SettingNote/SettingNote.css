@@ -19,3 +19,10 @@
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Still hides the note after its delay, without a visible fade. */
+  .setting-note-saved {
+    animation-duration: 1ms;
+  }
+}
