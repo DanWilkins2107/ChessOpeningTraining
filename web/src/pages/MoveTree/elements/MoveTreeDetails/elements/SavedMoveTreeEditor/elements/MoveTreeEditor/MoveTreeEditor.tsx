@@ -10,14 +10,15 @@ import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePa
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { useStubEngine } from './elements/useStubEngine/useStubEngine';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side };
+type MoveTreeEditorProps = { name: string; side: Side; moves: MoveNode[] };
 
-export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
+export function MoveTreeEditor({ name, side, moves }: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
+    tree: moves,
     path: [],
     ply: 0,
   });

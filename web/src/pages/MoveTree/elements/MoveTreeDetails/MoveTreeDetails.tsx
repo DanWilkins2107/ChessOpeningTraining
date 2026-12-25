@@ -6,5 +6,11 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
   const moveTree = useMoveTree(moveTreeId);
   if (moveTree === null) return <MoveTreeNotFound />;
 
-  return <SavedMoveTreeEditor name={moveTree.name} side={moveTree.side} />;
+  return (
+    <SavedMoveTreeEditor
+      moveTreeId={moveTreeId}
+      name={moveTree.name}
+      side={moveTree.side}
+    />
+  );
 }
