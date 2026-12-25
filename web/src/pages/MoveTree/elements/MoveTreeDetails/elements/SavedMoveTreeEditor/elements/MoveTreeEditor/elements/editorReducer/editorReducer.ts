@@ -5,6 +5,7 @@ import { deleteMoveFromMoves } from './elements/deleteMoveFromMoves/deleteMoveFr
 import { makeMainLine } from './elements/makeMainLine/makeMainLine';
 import { playMove } from './elements/playMove/playMove';
 import { promoteMove } from './elements/promoteMove/promoteMove';
+import { setMoveComment } from './elements/setMoveComment/setMoveComment';
 
 // `path` is the line last walked and `ply` how far along it the board is, so
 // forward retraces the line after going back.
@@ -17,6 +18,7 @@ type EditorAction =
   | { type: 'toStart' }
   | { type: 'toEnd' }
   | { type: 'jump'; line: string[] }
+  | { type: 'comment'; text: string }
   | { type: 'makeMainLine' }
   | { type: 'promote' }
   | { type: 'delete' };
@@ -75,6 +77,11 @@ function deleteCurrent(state: EditorState): EditorState {
   };
 }
 
+const comment = (state: EditorState, text: string): EditorState => ({
+  ...state,
+  tree: setMoveComment(state.tree, state.path.slice(0, state.ply), text),
+});
+
 // Returns the same state when nothing moves, so callers can tell.
 function reorder(
   state: EditorState,
@@ -84,7 +91,7 @@ function reorder(
   return tree === state.tree ? state : { ...state, tree };
 }
 
-type SimpleAction = Exclude<EditorAction['type'], 'play' | 'jump'>;
+type SimpleAction = Exclude<EditorAction['type'], 'play' | 'jump' | 'comment'>;
 
 const SIMPLE_ACTIONS: Record<
   SimpleAction,
@@ -105,5 +112,6 @@ export function editorReducer(
 ): EditorState {
   if (action.type === 'play') return play(state, action.move);
   if (action.type === 'jump') return jump(state, action.line);
+  if (action.type === 'comment') return comment(state, action.text);
   return SIMPLE_ACTIONS[action.type](state);
 }
