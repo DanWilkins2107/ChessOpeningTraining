@@ -6,8 +6,6 @@ import { moveListItems } from './moveListItems';
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
 
-// Writes the items as text: rows as "1. e4 e5", "2. … Nc6", nested levels
-// indented two spaces, inline sidelines as their PGN.
 const show = (items: MoveListItem[], indent = ''): string[] =>
   items.flatMap((item) => {
     if (item.kind === 'row')
