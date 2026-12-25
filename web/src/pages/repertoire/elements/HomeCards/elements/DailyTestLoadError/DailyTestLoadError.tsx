@@ -1,4 +1,4 @@
-import { DAILY_TEST_CARD_HEADING } from '../../shared/DailyTestCard/DailyTestCard.constants';
+import { DAILY_TEST_CARD_HEADING } from '../../../../../../shared/DailyTestCard/DailyTestCard.constants';
 import { HomeCardError } from '../../shared/HomeCardError/HomeCardError';
 
 export function DailyTestLoadError() {

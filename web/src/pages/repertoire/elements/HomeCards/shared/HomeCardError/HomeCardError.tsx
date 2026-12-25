@@ -1,7 +1,7 @@
 import {
   HomeCardFrame,
   type HomeCardFrameProps,
-} from '../HomeCardFrame/HomeCardFrame';
+} from '../../../../../../shared/HomeCardFrame/HomeCardFrame';
 import { WarningIcon } from './elements/WarningIcon/WarningIcon';
 import './HomeCardError.css';
 

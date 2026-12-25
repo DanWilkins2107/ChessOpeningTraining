@@ -1,7 +1,7 @@
 import type { PostgrestMaybeSingleResponse } from '@supabase/supabase-js';
 import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '../../../../../../supabase';
-import type { DailyTestState } from '../DailyTestState/DailyTestState';
+import type { DailyTestState } from '../../../../../../shared/DailyTestState/DailyTestState';
 import { DAILY_TEST_QUERY_KEY } from './dailyTestQuery.constants';
 
 type DailyTestResponse = PostgrestMaybeSingleResponse<{

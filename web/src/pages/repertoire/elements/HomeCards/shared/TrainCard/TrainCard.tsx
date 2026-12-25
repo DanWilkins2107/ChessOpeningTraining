@@ -1,4 +1,4 @@
-import { HomeCard } from '../HomeCard/HomeCard';
+import { HomeCard } from '../../../../../../shared/HomeCard/HomeCard';
 import knight from '../../../../../../shared/pieces/bN.svg';
 import { TRAIN_CARD_HEADING, TRAIN_ROUTE_PATH } from './TrainCard.constants';
 

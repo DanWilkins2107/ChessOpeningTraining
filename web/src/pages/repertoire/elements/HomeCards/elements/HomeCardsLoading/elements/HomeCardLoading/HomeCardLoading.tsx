@@ -2,7 +2,7 @@ import { Skeleton } from '../../../../../../../../shared/Skeleton/Skeleton';
 import {
   HomeCardFrame,
   type HomeCardFrameProps,
-} from '../../../../shared/HomeCardFrame/HomeCardFrame';
+} from '../../../../../../../../shared/HomeCardFrame/HomeCardFrame';
 import './HomeCardLoading.css';
 
 type HomeCardLoadingProps = {

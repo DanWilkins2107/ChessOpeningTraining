@@ -1,11 +1,11 @@
 import type { DailyTestState } from '../DailyTestState/DailyTestState';
 import { HomeCard } from '../HomeCard/HomeCard';
-import rook from '../../../../../../shared/pieces/bR.svg';
+import rook from '../pieces/bR.svg';
 import {
   DAILY_TEST_CARD_HEADING,
   DAILY_TEST_LINES,
 } from './DailyTestCard.constants';
-import { DAILY_TEST_ROUTE_PATH } from '../../../../../daily-test/router.constants';
+import { DAILY_TEST_ROUTE_PATH } from '../../pages/daily-test/router.constants';
 import './DailyTestCard.css';
 
 const ACTION_TEXT = {

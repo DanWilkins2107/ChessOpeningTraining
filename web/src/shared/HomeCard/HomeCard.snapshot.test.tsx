@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import knight from '../../../../../../shared/pieces/bN.svg';
+import knight from '../pieces/bN.svg';
 import { HomeCard } from './HomeCard';
 
 describe('HomeCard', () => {
