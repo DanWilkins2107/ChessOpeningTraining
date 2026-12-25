@@ -32,13 +32,17 @@ exports[`DailyTest > matches snapshot 1`] = `
       max="10"
       value="3"
     />
-    <a
-      class="home-card-action"
-      data-discover="true"
-      href="/daily-test"
+    <div
+      class="home-card-actions"
     >
-      Resume test
-    </a>
+      <a
+        class="home-card-action"
+        data-discover="true"
+        href="/daily-test"
+      >
+        Resume test
+      </a>
+    </div>
   </section>
 </div>
 `;
