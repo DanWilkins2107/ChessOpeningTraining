@@ -5,10 +5,11 @@ const ROUND_STEPS = [1, 2, 2.5, 5, 10];
 export function axisTicks(max: number) {
   const smallest = Math.max(max / MAX_STEPS, 1);
   const power = 10 ** Math.floor(Math.log10(smallest));
-  const step =
-    ROUND_STEPS.map((round) => round * power).find(
+  const step = Math.min(
+    ...ROUND_STEPS.map((round) => round * power).filter(
       (round) => round >= smallest && Number.isInteger(round),
-    ) ?? smallest;
+    ),
+  );
   const steps = Math.max(Math.ceil(max / step), 1);
   return Array.from({ length: steps + 1 }, (_, i) => i * step);
 }
