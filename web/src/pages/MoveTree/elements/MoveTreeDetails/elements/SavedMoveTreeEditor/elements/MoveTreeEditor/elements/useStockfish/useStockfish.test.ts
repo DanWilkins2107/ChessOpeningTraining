@@ -6,6 +6,7 @@ import { useStockfish } from './useStockfish';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 const PAWN_ENDING = '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1';
@@ -39,6 +40,16 @@ it('loads nothing until it is switched on', () => {
     searching: false,
     lines: [],
   });
+});
+
+it('keeps the settings for next time', () => {
+  const { change, unmount } = renderEngine();
+  change({ lines: 5 });
+  unmount();
+
+  const { result } = renderEngine();
+
+  expect(result.current.settings.lines).toBe(5);
 });
 
 it('gives the lines found, until the search finishes', () => {
