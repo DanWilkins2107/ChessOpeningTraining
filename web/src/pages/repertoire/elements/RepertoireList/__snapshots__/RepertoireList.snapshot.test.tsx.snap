@@ -58,7 +58,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
   >
     <div>
       <ul
-        class="repertoire-tree"
+        class="tree-list"
       >
         <li
           data-tree-folder="a4f1"
@@ -376,7 +376,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                       />
                     </span>
                     <span
-                      class="move-tree-item-name"
+                      class="move-tree-name"
                     >
                       Filed
                     </span>
@@ -475,7 +475,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 />
               </span>
               <span
-                class="move-tree-item-name"
+                class="move-tree-name"
               >
                 Scotch
               </span>
@@ -571,7 +571,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 />
               </span>
               <span
-                class="move-tree-item-name"
+                class="move-tree-name"
               >
                 Sicilian
               </span>

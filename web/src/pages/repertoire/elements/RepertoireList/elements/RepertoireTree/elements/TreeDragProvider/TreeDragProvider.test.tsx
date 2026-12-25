@@ -5,9 +5,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { DragHandle } from '../../shared/DragHandle/DragHandle';
 import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
-import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
-import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
+import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import { TreeDragProvider } from './TreeDragProvider';
 
 // Every row is laid out at 10px across, 100px down, 300px wide and 40px tall,

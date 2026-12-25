@@ -475,7 +475,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
                   />
                 </span>
                 <span
-                  class="move-tree-item-name"
+                  class="move-tree-name"
                 >
                   Jobava
                 </span>

@@ -23,14 +23,6 @@ body:not([data-tree-dragging]) .move-tree-item-row:has(:focus-visible) {
   text-decoration: none;
 }
 
-.move-tree-item-name {
-  min-width: 0;
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .move-tree-item-actions {
   flex: none;
   opacity: 0;

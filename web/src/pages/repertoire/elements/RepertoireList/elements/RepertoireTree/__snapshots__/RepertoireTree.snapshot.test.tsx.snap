@@ -7,7 +7,7 @@ exports[`RepertoireTree > matches snapshot 1`] = `
   >
     <div>
       <ul
-        class="repertoire-tree"
+        class="tree-list"
       >
         <li>
           Naming row
@@ -186,7 +186,7 @@ exports[`RepertoireTree > matches snapshot 1`] = `
                 />
               </span>
               <span
-                class="move-tree-item-name"
+                class="move-tree-name"
               >
                 Scotch
               </span>
