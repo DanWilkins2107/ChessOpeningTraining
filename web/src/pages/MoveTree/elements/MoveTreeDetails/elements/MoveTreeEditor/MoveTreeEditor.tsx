@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
+import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -11,6 +12,7 @@ import { linePosition } from './elements/linePosition/linePosition';
 import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
 import type { EditorState } from './shared/EditorState/EditorState';
+import { useStubEngine } from './elements/useStubEngine/useStubEngine';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -27,6 +29,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move));
+  const engine = useStubEngine(position.value);
 
   return (
     <MoveTreeLayout
@@ -55,6 +58,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
           ) : undefined
         }
         book={<BookPanel line={line} onPlay={play} />}
+        engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>
   );
