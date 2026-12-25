@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PlayLayout > matches snapshot 1`] = `
+<div>
+  <div
+    class="play-layout"
+  >
+    <div
+      class="play-layout-progress"
+    >
+      Progress
+    </div>
+    <div
+      class="play-layout-board"
+    >
+      Board
+    </div>
+    <section
+      class="play-layout-prompt"
+    >
+      Prompt
+    </section>
+  </div>
+</div>
+`;
