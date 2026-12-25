@@ -34,7 +34,7 @@ export function LinePrompt({
       <MovesSoFar moves={moves} asking={asking} />
       <LineFeedback tone={feedback.tone} text={feedback.text} />
       <Button
-        variant="secondary-danger"
+        variant="secondary_danger"
         disabled={false}
         aria-disabled={!asking}
         onClick={onGiveUp}

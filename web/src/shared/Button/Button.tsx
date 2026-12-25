@@ -4,12 +4,13 @@ const VARIANT_CLASS = {
   primary: 'button',
   danger: 'button button-danger',
   secondary: 'button button-secondary',
-  'secondary-danger': 'button button-secondary-danger',
+  secondary_danger: 'button button-secondary-danger',
 } as const;
 
 type ButtonProps = {
   disabled: boolean;
-  // Looks disabled but keeps keyboard focus. onClick still runs, so the caller
+  // For a button that turns off just after it's pressed: disabled would drop
+  // keyboard focus. Looks the same, but onClick still runs, so the caller
   // ignores it.
   'aria-disabled'?: boolean;
   variant?: keyof typeof VARIANT_CLASS;

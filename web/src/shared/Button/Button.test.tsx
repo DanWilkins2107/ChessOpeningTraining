@@ -51,7 +51,7 @@ it('styles a secondary button as an outline', () => {
 it('styles a secondary danger button as a red outline', () => {
   // Given a secondary danger button
   render(
-    <Button disabled={false} variant="secondary-danger">
+    <Button disabled={false} variant="secondary_danger">
       Give up
     </Button>,
   );
