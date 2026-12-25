@@ -6,8 +6,6 @@ import { Side } from '../Side/Side';
 
 type AskedMove = { path: string[]; confidence: number };
 
-// The player's moves along the path, leaving out those with alternatives: nothing says which one is wanted,
-// so the split exercises ask for them instead. A move missing from the tree counts as 0.
 export function askedMoves(
   player: Side,
   tree: MoveNode[],

@@ -5,7 +5,6 @@ import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences';
 import type { Side } from '../../../../../../shared/Side/Side';
 
-// Leaves out lines that ask nothing: no own move, or only ones with alternatives.
 export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] =>
   mapMovesToLineArray(tree)
     .filter((path) => ownConfidences(side, tree, path).length > 0)
