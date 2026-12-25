@@ -17,9 +17,9 @@ async function insertMoveTree({ folderId, name, side }: NewMoveTree) {
   if (error) throw error;
 }
 
-// onCreated belongs to the mutation, not the mutate call, so it still runs if
-// the form closes before the save finishes.
 export function useCreateMoveTree(onCreated: () => void | Promise<void>) {
+  // onCreated belongs to the mutation, not the mutate call, so it still runs if
+  // the form closes before the save finishes.
   const { mutate, isPending, error } = useMutation<
     void,
     PostgrestError,

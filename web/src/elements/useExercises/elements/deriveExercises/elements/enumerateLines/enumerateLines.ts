@@ -2,11 +2,10 @@
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { Side } from '../../../../../../shared/Side/Side';
+import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences';
+import type { Side } from '../../../../../../shared/Side/Side';
 
-export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] => {
-  const firstOwnIndex = side === Side.White ? 0 : 1;
-  return mapMovesToLineArray(tree)
-    .filter((path) => path.length > firstOwnIndex)
+export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] =>
+  mapMovesToLineArray(tree)
+    .filter((path) => ownConfidences(side, tree, path).length > 0)
     .map((path) => ({ type: 'line', side, path }));
-};

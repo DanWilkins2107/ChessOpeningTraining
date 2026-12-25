@@ -16,8 +16,8 @@ export function TestComplete() {
 
   useEffect(() => dialog.current?.showModal(), []);
 
-  // Only a link within the app is sure to have a page of ours to go back to.
   const exit = () =>
+    // Only a link within the app is sure to have a page of ours to go back to.
     arrivedBy === NavigationType.Push
       ? navigate(-1)
       : navigate(REPERTOIRE_ROUTE_PATH);

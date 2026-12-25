@@ -48,8 +48,6 @@ const rowNamed = (name: string) => {
   return row;
 };
 
-// Drags a repertoire row by its handle onto the upper half of another. The
-// other row may only show up once the drag starts.
 async function dragRow(name: string, onto: string) {
   const handle = rowNamed(name).querySelector('.drag-handle');
   if (handle === null) throw new Error(`${name} has no drag handle`);
@@ -62,6 +60,7 @@ async function dragRow(name: string, onto: string) {
   // as-reason: the slide only reads matches.
   window.matchMedia = () => ({ matches: true }) as MediaQueryList;
   fireEvent.pointerDown(handle, { button: 0 });
+  // The other row may only show up once the drag starts.
   const target = rowNamed(onto);
   document.elementFromPoint = () => target;
   fireEvent.pointerMove(handle, { clientY: -1 });
@@ -83,18 +82,17 @@ async function seedRepertoire(client: Client) {
   });
 }
 
-// The local day this many days from today, negative for the past.
 function dayFromToday(offset: number) {
   const date = new Date();
   date.setDate(date.getDate() + offset);
   return localDay(date);
 }
 
-// Training days are written only by the server, so tests seed them directly.
 async function seedTrainingDays(
   ownerId: string,
   days: { day: string; moves_trained: number }[],
 ) {
+  // Training days are written only by the server.
   const { error } = await adminClient
     .from('training_days')
     .insert(days.map((day) => ({ owner_id: ownerId, ...day })));

@@ -20,9 +20,6 @@ type Lift = {
   grabY: number;
 };
 
-// Drags rows of the repertoire tree by their handles. The row lifts into a
-// ghost that follows the pointer up and down, while the row under it shows
-// where it would land. Dropping hands the drag and drop to onDrop.
 export function TreeDragProvider({
   onDrop,
   children,
@@ -44,8 +41,8 @@ export function TreeDragProvider({
     [],
   );
 
-  // What this pointer has lifted: another finger neither moves nor drops it.
   const heldBy = ({ pointerId }: PointerEvent) =>
+    // Another finger neither moves nor drops what this pointer lifted.
     lift.current?.pointerId === pointerId ? lift.current : null;
 
   function letGo() {
