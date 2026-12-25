@@ -4,6 +4,7 @@ exports[`SettingSwitch > matches snapshot 1`] = `
 <div>
   <input
     class="setting-switch"
+    id="show_move_hints"
     role="switch"
     type="checkbox"
   />
