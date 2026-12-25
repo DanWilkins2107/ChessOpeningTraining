@@ -19,8 +19,6 @@ type Client = Awaited<
   ReturnType<Awaited<ReturnType<typeof createTestUser>>['signedInClient']>
 >;
 
-// A signed-in user with London (holding Jobava) then Caro-Kann, and Scotch at
-// the top level.
 async function signedInWithRepertoire() {
   const user = await createTestUser();
   const client = await user.signedInClient();

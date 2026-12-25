@@ -7,8 +7,6 @@ const DROP_CLASSES = {
   into: 'tree-drop-into',
 };
 
-// A tree row's classes: faded while it is the one lifted, and marked when the
-// drag would land beside or into it.
 export function treeRowClass(
   id: string,
   { drag, drop }: Pick<TreeDragState, 'drag' | 'drop'>,

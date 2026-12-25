@@ -10,8 +10,6 @@ const keyOf = ({ dataset }: HTMLElement) =>
 
 const treeRows = () => [...document.querySelectorAll<HTMLElement>(ROWS)];
 
-// Slides tree rows from where they were to where the next change of the
-// repertoire puts them. Returns the function that notes where they are now.
 export function useFlip(
   folders: RepertoireFolder[],
   moveTrees: RepertoireMoveTree[],
