@@ -4,7 +4,7 @@ import { build, preview } from 'vite';
 import type { InlineConfig, PreviewServer } from 'vite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import config from '../../../vite.config';
-import { STOCKFISH_URL } from '../../pages/MoveTree/elements/MoveTreeDetails/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/startStockfish.constants';
+import { STOCKFISH_URL } from '../../pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/startStockfish.constants';
 
 const ATTACKER = 'https://attacker.example';
 const LICHESS = 'https://explorer.lichess.org';
