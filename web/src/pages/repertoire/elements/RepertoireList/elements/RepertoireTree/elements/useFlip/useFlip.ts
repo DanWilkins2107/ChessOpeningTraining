@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
-import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const ROWS = '[data-tree-row="folder"], [data-tree-row="move_tree"]';
 const SLIDE = { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' };

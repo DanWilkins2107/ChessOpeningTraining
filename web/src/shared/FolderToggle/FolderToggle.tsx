@@ -1,5 +1,5 @@
 import { FolderChevron } from './elements/FolderChevron/FolderChevron';
-import { FolderTile } from '../../../../../../shared/FolderTile/FolderTile';
+import { FolderTile } from '../FolderTile/FolderTile';
 import './FolderToggle.css';
 
 export function FolderToggle({

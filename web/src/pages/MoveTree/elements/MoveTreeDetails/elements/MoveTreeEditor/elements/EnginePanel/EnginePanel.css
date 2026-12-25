@@ -47,7 +47,27 @@
 }
 
 .engine-panel-name {
+  flex: 1;
   font-weight: 700;
+}
+
+.engine-panel-gear {
+  display: grid;
+  place-items: center;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.engine-panel-gear:hover,
+.engine-panel-gear[aria-expanded='true'] {
+  background: var(--border);
+  color: var(--ink);
 }
 
 .engine-panel-empty {

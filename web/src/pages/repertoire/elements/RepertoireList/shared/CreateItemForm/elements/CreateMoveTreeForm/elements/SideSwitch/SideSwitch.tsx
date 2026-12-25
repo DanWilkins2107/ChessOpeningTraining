@@ -1,5 +1,5 @@
 import { Side } from '../../../../../../../../../../shared/Side/Side';
-import { PawnTile } from '../../../../../PawnTile/PawnTile';
+import { PawnTile } from '../../../../../../../../../../shared/PawnTile/PawnTile';
 import { SwitchSideIcon } from './elements/SwitchSideIcon/SwitchSideIcon';
 import './SideSwitch.css';
 
