@@ -378,3 +378,67 @@ it('greys out Delete at the start position', async () => {
   // Then there is no move to delete
   expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
 });
+
+const commentBox = () => screen.getByRole('textbox', { name: /^Comment/ });
+
+const writeComment = (text: string) =>
+  fireEvent.change(commentBox(), { target: { value: text } });
+
+const listedComment = (name: RegExp) =>
+  within(screen.getByRole('tabpanel')).queryByRole('button', { name });
+
+it('lists the comment as it is typed, and drops it once cleared', async () => {
+  // Given 1. e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+
+  // When a comment is written
+  writeComment('Best by test');
+
+  // Then the list shows it
+  expect(listedComment(/^Edit comment on 1\. e4/)).toHaveTextContent(
+    'Best by test',
+  );
+
+  // And clearing the box takes it away
+  writeComment('');
+  expect(listedComment(/^Edit comment/)).not.toBeInTheDocument();
+});
+
+it("shows each move's own comment in the box", async () => {
+  // Given 1. e4 {Best by test} e5
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  writeComment('Best by test');
+  await play('e7', 'e5');
+  expect(commentBox()).toHaveAccessibleName('Comment on 1... e5');
+  expect(commentBox()).toHaveValue('');
+
+  // When going back to e4
+  fireEvent.click(nav('Back'));
+
+  // Then its comment is back in the box
+  expect(commentBox()).toHaveAccessibleName('Comment on 1. e4');
+  expect(commentBox()).toHaveValue('Best by test');
+});
+
+it('opens a comment clicked in the list for editing', async () => {
+  // Given 1. e4 {Best by test} e5, on e5 with the editing tools shut
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  writeComment('Best by test');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Editing tools'));
+
+  // When e4's comment is clicked
+  fireEvent.click(listedComment(/^Edit comment on 1\. e4/)!);
+
+  // Then the board is on e4 and the box has the focus, at the end of the text
+  expect(currentMove()).toBe('e4');
+  expect(commentBox()).toHaveValue('Best by test');
+  expect(commentBox()).toHaveFocus();
+  expect(commentBox()).toHaveProperty('selectionStart', 12);
+});

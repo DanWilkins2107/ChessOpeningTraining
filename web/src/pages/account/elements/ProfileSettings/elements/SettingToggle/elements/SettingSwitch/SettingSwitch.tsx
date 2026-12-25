@@ -13,6 +13,7 @@ export function SettingSwitch({ setting, chosen, choose }: SettingSwitchProps) {
 
   return (
     <input
+      id={setting}
       type="checkbox"
       role="switch"
       className="setting-switch"
