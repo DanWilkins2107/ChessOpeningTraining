@@ -28,6 +28,8 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+import { Training } from '../../pages/train/page';
+import { TRAIN_ROUTE_PATH } from '../../pages/train/router.constants';
 import { TrainChoose } from '../../pages/train-choose/page';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../../pages/train-choose/router.constants';
 import { DailyTestPage } from '../../pages/daily-test/page';
@@ -61,6 +63,7 @@ export const router = createBrowserRouter([
           { path: DELETE_ACCOUNT_ROUTE_PATH, element: <DeleteAccount /> },
           { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
+          { path: TRAIN_ROUTE_PATH, element: <Training /> },
           { path: TRAIN_CHOOSE_ROUTE_PATH, element: <TrainChoose /> },
           { path: DAILY_TEST_ROUTE_PATH, element: <DailyTestPage /> },
         ],

@@ -101,6 +101,20 @@ it('shows a move tree page to a signed-in user', async () => {
   expect(screen.getByRole('region', { name: 'Move tree' })).toBeInTheDocument();
 });
 
+it('opens the training page from the header link for a signed-in user', async () => {
+  // Given a signed-in user on the account page
+  await signIn();
+  const memoryRouter = renderAt('/account');
+  await authSettled();
+
+  // When they follow the Training link
+  fireEvent.click(screen.getByRole('link', { name: 'Training' }));
+
+  // Then they are on the training page
+  expect(pathOf(memoryRouter)).toBe('/train');
+  expect(screen.getByRole('heading', { name: 'Training' })).toBeInTheDocument();
+});
+
 it('shows the page for choosing what to train to a signed-in user', async () => {
   // Given a signed-in user
   await signIn();

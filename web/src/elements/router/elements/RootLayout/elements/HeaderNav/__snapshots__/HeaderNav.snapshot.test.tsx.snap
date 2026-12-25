@@ -15,6 +15,13 @@ exports[`HeaderNav > matches snapshot on a protected page 1`] = `
     <a
       class="header-nav-link"
       data-discover="true"
+      href="/train"
+    >
+      Training
+    </a>
+    <a
+      class="header-nav-link"
+      data-discover="true"
       href="/account"
     >
       Account
