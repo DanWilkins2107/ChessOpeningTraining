@@ -21,3 +21,19 @@ exports[`NamingRow > matches snapshot 1`] = `
   </form>
 </div>
 `;
+
+exports[`NamingRow > matches snapshot when compact and plain 1`] = `
+<div>
+  <form
+    class="naming-row naming-row-compact naming-row-plain"
+  >
+    <div
+      class="naming-row-fields"
+    >
+      <input
+        aria-label="Name"
+      />
+    </div>
+  </form>
+</div>
+`;

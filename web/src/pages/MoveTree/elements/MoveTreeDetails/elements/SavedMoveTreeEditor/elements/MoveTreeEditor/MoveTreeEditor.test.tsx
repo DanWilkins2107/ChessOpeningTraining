@@ -28,7 +28,16 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async () => {
-  render(withQueryClient(<MoveTreeEditor name="Italian" side="white" />));
+  render(
+    withQueryClient(
+      <MoveTreeEditor
+        id="e5f6"
+        name="Italian"
+        side="white"
+        refetch={() => Promise.resolve()}
+      />,
+    ),
+  );
   await screen.findByRole('grid', { name: 'Chess board' });
 };
 

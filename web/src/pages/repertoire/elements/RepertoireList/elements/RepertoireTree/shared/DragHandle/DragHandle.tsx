@@ -4,7 +4,7 @@ import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './DragHandle.css';
 
 export function DragHandle({ item }: { item: TreeDrag }) {
-  const { onPointerDown, onClick } = useTreeDrag().handleProps(item);
+  const { onPointerDown } = useTreeDrag().handleProps(item);
   return (
     <span
       className="drag-handle"
@@ -12,7 +12,6 @@ export function DragHandle({ item }: { item: TreeDrag }) {
       // Pointer only, so it is hidden from assistive tech.
       aria-hidden="true"
       onPointerDown={onPointerDown}
-      onClick={onClick}
     >
       <DragHandleIcon />
     </span>

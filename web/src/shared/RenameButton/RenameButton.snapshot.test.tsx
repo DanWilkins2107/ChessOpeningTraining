@@ -1,13 +1,11 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { NamingRow } from './NamingRow';
+import { RenameButton } from './RenameButton';
 
-describe('NamingRow', () => {
+describe('RenameButton', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <NamingRow onSubmit={() => {}} error="Name taken">
-        <input aria-label="Name" />
-      </NamingRow>,
+      <RenameButton name="Italian" focus={false} onClick={() => {}} />,
     );
     expect(container).toMatchSnapshot();
   });
