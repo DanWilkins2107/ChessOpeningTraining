@@ -17,9 +17,12 @@ it.each([
   expect(container.querySelector('path')).toHaveAttribute('transform', placed);
 });
 
-it('draws nothing for a move the position does not allow', () => {
+it.each([
+  ['without a move', undefined],
+  ['for a move the position does not allow', 'Qh5'],
+])('draws nothing %s', (_, san) => {
   const { container } = render(
-    <MoveArrow fen={ROOK_AND_PAWN} san="Qh5" orientation="white" />,
+    <MoveArrow fen={ROOK_AND_PAWN} san={san} orientation="white" />,
   );
 
   expect(container).toBeEmptyDOMElement();

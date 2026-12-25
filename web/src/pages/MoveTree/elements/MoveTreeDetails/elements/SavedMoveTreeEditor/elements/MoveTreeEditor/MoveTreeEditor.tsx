@@ -5,6 +5,7 @@ import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveArrow } from './elements/MoveArrow/MoveArrow';
+import { arrowMove } from './elements/arrowMove/arrowMove';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -32,7 +33,6 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
   const fen = position.value;
   const engine = useStubEngine(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
-  const arrowLine = engine.lines[hoveredLine ?? 0] ?? engine.lines[0];
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -61,13 +61,11 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
               showMoveHints
               onMove={(move) => dispatch({ type: 'play', move })}
             />
-            {arrowLine && (
-              <MoveArrow
-                fen={fen}
-                san={arrowLine.moves[0]}
-                orientation={side}
-              />
-            )}
+            <MoveArrow
+              fen={fen}
+              san={arrowMove(engine.lines, hoveredLine)}
+              orientation={side}
+            />
           </div>
           <MoveNav
             canBack={state.ply > 0}

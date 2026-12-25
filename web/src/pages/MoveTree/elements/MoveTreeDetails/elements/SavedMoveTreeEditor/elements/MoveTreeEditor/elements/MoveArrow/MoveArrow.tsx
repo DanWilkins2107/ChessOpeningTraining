@@ -2,7 +2,7 @@ import { Side } from '../../../../../../../../../../shared/Side/Side';
 import { moveSquares } from './elements/moveSquares/moveSquares';
 import './MoveArrow.css';
 
-type MoveArrowProps = { fen: string; san: string; orientation: Side };
+type MoveArrowProps = { fen: string; san?: string; orientation: Side };
 
 // Square centres, in squares from the top left of the board.
 function centreOf(square: string, orientation: Side) {
@@ -15,7 +15,7 @@ function centreOf(square: string, orientation: Side) {
 
 // Laid over a board, in a wrapper the size of the board.
 export function MoveArrow({ fen, san, orientation }: MoveArrowProps) {
-  const squares = moveSquares(fen, san);
+  const squares = san && moveSquares(fen, san);
   if (!squares) return null;
 
   const start = centreOf(squares.from, orientation);
