@@ -7,7 +7,6 @@ import { HomeCardsPrefetch } from './elements/HomeCardsPrefetch/HomeCardsPrefetc
 import { RepertoireTrainCard } from './elements/RepertoireTrainCard/RepertoireTrainCard';
 import { TrainCardLoadError } from './elements/TrainCardLoadError/TrainCardLoadError';
 
-// One Suspense shows the cards together; each still fails on its own.
 export function HomeCards() {
   return (
     <Suspense fallback={<HomeCardsLoading />}>

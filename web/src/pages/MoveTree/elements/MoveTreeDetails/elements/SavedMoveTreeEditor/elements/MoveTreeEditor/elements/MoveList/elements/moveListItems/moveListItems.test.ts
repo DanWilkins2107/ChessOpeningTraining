@@ -19,8 +19,6 @@ const showToken = (token: InlineToken) => {
 const showRow = ({ number, white, black }: MoveRow) =>
   `${number}. ${white?.san ?? '…'}${black ? ` ${black.san}` : ''}`;
 
-// Writes the items as text: rows as "1. e4 e5", "2. … Nc6", comments in
-// braces, nested levels indented two spaces, inline sidelines as their PGN.
 const show = (items: MoveListItem[], indent = ''): string[] =>
   items.flatMap((item) => {
     if (item.kind === 'row') return [`${indent}${showRow(item)}`];

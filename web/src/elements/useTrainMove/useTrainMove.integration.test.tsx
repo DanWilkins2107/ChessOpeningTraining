@@ -46,7 +46,6 @@ async function answerE4OnServer(ownerId: string, correct: boolean) {
   if (error) throw error;
 }
 
-// A signed-in trainer whose confidences have loaded, with 1. e4 at 2.
 async function renderTrainMoveTestingHarness() {
   const trainer = await createTestUser();
   await answerE4OnServer(trainer.user.id, true);

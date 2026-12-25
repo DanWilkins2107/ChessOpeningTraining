@@ -29,7 +29,6 @@ const e4Event = (
 
 const E4_C6 = [{ san: 'e4', children: [{ san: 'c6', children: [] }] }];
 
-// A user with a white tree holding 1. e4 c6, so the events below are found.
 async function trainer() {
   const user = await signedInUser();
   const moveTreeId = await saveTree(user.client, Side.White, E4_C6);

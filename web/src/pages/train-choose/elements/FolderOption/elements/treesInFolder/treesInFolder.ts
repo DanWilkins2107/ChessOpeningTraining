@@ -1,7 +1,6 @@
 import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
-// The folder's move trees, including those in the folders inside it.
 export function treesInFolder(
   folderId: string,
   folders: RepertoireFolder[],
