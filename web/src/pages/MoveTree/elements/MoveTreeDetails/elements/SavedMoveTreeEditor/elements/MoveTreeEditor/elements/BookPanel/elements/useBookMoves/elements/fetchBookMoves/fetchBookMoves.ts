@@ -12,12 +12,11 @@ const bookSchema = z.object({
   ),
 });
 
-// The one place that knows where the book comes from: Lichess's masters games.
-// Its /lichess games need a token, but these don't.
 export async function fetchBookMoves(
   position: string,
   signal: AbortSignal,
 ): Promise<BookMove[]> {
+  // Lichess's /lichess games need a token, but its masters games don't.
   const url = new URL('https://explorer.lichess.org/masters');
   url.searchParams.set('fen', position);
   url.searchParams.set('topGames', '0');
