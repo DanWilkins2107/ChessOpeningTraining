@@ -1,0 +1,18 @@
+import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { PlayProgress } from './PlayProgress';
+
+describe('PlayProgress', () => {
+  it('matches snapshot', () => {
+    const { container } = render(
+      <PlayProgress
+        heading="Training"
+        count="Move 2 of 3"
+        label="Moves done"
+        done={1}
+        total={3}
+      />,
+    );
+    expect(container).toMatchSnapshot();
+  });
+});

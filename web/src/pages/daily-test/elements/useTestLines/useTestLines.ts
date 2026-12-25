@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
 import { Side } from '../../../../shared/Side/Side';
-import type { LineFeedbackProps } from '../../shared/LineFeedback/LineFeedback';
+import type { LineFeedbackProps } from '../../../../shared/LineFeedback/LineFeedback';
 import type { TestLine } from '../../shared/TestLine/TestLine';
 
 const IDLE: LineFeedbackProps = {
