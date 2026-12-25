@@ -1,7 +1,16 @@
 .move-tree-layout {
+  /* The screen below the header, less main's top and bottom padding. */
+  --screen-space: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  /* 5.5rem is the title above the board and the move buttons below it. */
+  --board-max-size: max(14rem, var(--screen-space) - 5.5rem);
+
   display: grid;
   grid-template-areas: 'board panel';
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* The board gets three fifths of the width, or less if it would be too tall
+     for the screen. The panel takes the rest. */
+  grid-template-columns:
+    min(0.6 * (100% - var(--gap-lg)), var(--board-max-size))
+    minmax(0, 1fr);
   align-items: start;
   gap: var(--gap-lg);
 }
@@ -15,8 +24,7 @@
 }
 
 .move-tree-layout-panel--full-height {
-  /* The screen below the header, less main's top and bottom padding. */
-  height: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  height: var(--screen-space);
   min-height: 24rem;
   display: flex;
   flex-direction: column;
