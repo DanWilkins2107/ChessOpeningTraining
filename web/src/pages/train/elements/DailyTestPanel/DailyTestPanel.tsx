@@ -4,7 +4,6 @@ import type { DailyTestState } from '../../../../shared/DailyTestState/DailyTest
 import { DAILY_TEST_ROUTE_PATH } from '../../../daily-test/router.constants';
 import './DailyTestPanel.css';
 
-// Large while today's test is waiting, one slim row once it's done.
 export function DailyTestPanel({ test }: { test: DailyTestState }) {
   if (test.status !== 'done')
     return (
