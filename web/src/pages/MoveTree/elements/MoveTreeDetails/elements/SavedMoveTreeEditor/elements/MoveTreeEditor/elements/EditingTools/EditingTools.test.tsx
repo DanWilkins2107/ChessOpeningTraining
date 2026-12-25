@@ -17,9 +17,10 @@ function Tools({ canDelete, onDelete }: ToolsProps) {
       onMakeMainLine={() => {}}
       onPromote={() => {}}
       onDelete={onDelete}
-    >
-      <p>Comment</p>
-    </EditingTools>
+      line={['e4']}
+      comment="Best by test"
+      onComment={() => {}}
+    />
   );
 }
 
@@ -50,13 +51,13 @@ it.each(['Make main line', 'Promote', 'Delete'])(
   },
 );
 
-it('shows its children with the tools only while open', () => {
+it('shows the comment box with the tools only while open', () => {
   renderTools();
-  expect(screen.queryByText('Comment')).not.toBeInTheDocument();
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
 
   fireEvent.click(toolsToggle());
 
-  expect(screen.getByText('Comment')).toBeInTheDocument();
+  expect(screen.getByRole('textbox')).toHaveValue('Best by test');
 });
 
 it('shuts again when its heading is clicked', () => {

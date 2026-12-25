@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type RefObject } from 'react';
+import { CommentBox } from './elements/CommentBox/CommentBox';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
@@ -15,7 +16,10 @@ type EditingToolsProps = {
   onMakeMainLine: () => void;
   onPromote: () => void;
   onDelete: () => void;
-  children?: ReactNode;
+  line: string[];
+  comment: string;
+  onComment: (text: string) => void;
+  commentInput?: RefObject<HTMLTextAreaElement | null>;
 };
 
 export function EditingTools({
@@ -27,7 +31,10 @@ export function EditingTools({
   onMakeMainLine,
   onPromote,
   onDelete,
-  children,
+  line,
+  comment,
+  onComment,
+  commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
 
@@ -62,7 +69,13 @@ export function EditingTools({
               Delete
             </ToolButton>
           </div>
-          {children}
+          <CommentBox
+            key={line.join(' ')}
+            line={line}
+            comment={comment}
+            onComment={onComment}
+            inputRef={commentInput}
+          />
         </>
       )}
     </section>

@@ -76,6 +76,25 @@ exports[`EditingTools > matches snapshot 1`] = `
         Delete
       </button>
     </div>
+    <div
+      class="comment-box"
+    >
+      <label
+        class="comment-box-label"
+        for="_r_1_"
+      >
+        Comment on 1... e5
+      </label>
+      <textarea
+        class="comment-box-input"
+        id="_r_1_"
+        maxlength="1000"
+        placeholder="Add a comment…"
+        rows="3"
+      >
+        The classical reply
+      </textarea>
+    </div>
   </section>
 </div>
 `;

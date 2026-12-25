@@ -2,7 +2,6 @@ import { useMemo, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
-import { CommentBox } from './elements/CommentBox/CommentBox';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
@@ -83,15 +82,11 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
                 onDelete={() => dispatch({ type: 'delete' })}
-              >
-                <CommentBox
-                  key={line.join(' ')}
-                  line={line}
-                  comment={findMoveNode(state.tree, line)?.comment ?? ''}
-                  onComment={(text) => dispatch({ type: 'comment', text })}
-                  inputRef={commentInput}
-                />
-              </EditingTools>
+                line={line}
+                comment={findMoveNode(state.tree, line)?.comment ?? ''}
+                onComment={(text) => dispatch({ type: 'comment', text })}
+                commentInput={commentInput}
+              />
               <MoveList
                 tree={state.tree}
                 current={line}
