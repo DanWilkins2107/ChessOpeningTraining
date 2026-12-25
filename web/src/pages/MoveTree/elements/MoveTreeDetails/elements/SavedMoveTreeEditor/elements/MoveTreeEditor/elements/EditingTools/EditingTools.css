@@ -16,7 +16,7 @@
 }
 
 .editing-tools:has([aria-expanded='true']) ~ * {
-  --editing-tools-clearance: 16rem;
+  --editing-tools-clearance: 17rem;
 }
 
 .editing-tools-heading {
