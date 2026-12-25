@@ -134,18 +134,24 @@ it('ignores a stray bestmove', () => {
   expect(worker.sent).toEqual([]);
 });
 
-it('reports a worker that breaks', () => {
+it('ends and reports a worker that breaks', () => {
   const { worker, onFail } = start();
 
   worker.onerror?.();
 
   expect(onFail).toHaveBeenCalledOnce();
+  expect(worker.terminate).toHaveBeenCalledOnce();
 });
 
-it('ends the worker when it quits', () => {
-  const { worker, quit } = start();
+it('ends the worker when it quits, and ignores anything late from it', () => {
+  const { worker, search, quit, onLines, onFail } = start();
+  search(SEARCH);
 
   quit();
+  worker.say(info(1, 1), info(1, 2));
+  worker.onerror?.();
 
   expect(worker.terminate).toHaveBeenCalledOnce();
+  expect(onLines).not.toHaveBeenCalled();
+  expect(onFail).not.toHaveBeenCalled();
 });

@@ -56,7 +56,17 @@ export function startStockfish({
     }
   }
 
-  worker.onerror = onFail;
+  function quit() {
+    // An error can already be on its way, and terminating doesn't stop it.
+    worker.onerror = null;
+    worker.onmessage = null;
+    worker.terminate();
+  }
+
+  worker.onerror = () => {
+    quit();
+    onFail();
+  };
   worker.onmessage = ({ data }: MessageEvent<string>) => {
     if (data.startsWith('bestmove')) return end();
     const line = parseInfo(data);
@@ -70,6 +80,6 @@ export function startStockfish({
       if (running === null) begin();
       else worker.postMessage('stop');
     },
-    quit: () => worker.terminate(),
+    quit,
   };
 }
