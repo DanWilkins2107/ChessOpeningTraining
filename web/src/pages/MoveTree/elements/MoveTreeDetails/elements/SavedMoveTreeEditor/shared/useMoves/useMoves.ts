@@ -9,8 +9,6 @@ import { useAuthenticatedUser } from '../../../../../../../../shared/useAuthenti
 import { supabase } from '../../../../../../../../supabase';
 import { MOVES_QUERY_KEY } from './useMoves.constants';
 
-// batchCalls checks after a tick, by when a save queued behind the one that
-// just finished has started, so it is waited for too.
 const savesFinished = (client: QueryClient, mutationKey: string[]) =>
   new Promise<void>((resolve) => {
     const check = () => {
@@ -18,6 +16,8 @@ const savesFinished = (client: QueryClient, mutationKey: string[]) =>
       unsubscribe();
       resolve();
     };
+    // batchCalls checks after a tick, by when a save queued behind the one that
+    // just finished has started, so it is waited for too.
     const unsubscribe = client
       .getMutationCache()
       .subscribe(notifyManager.batchCalls(check));
@@ -34,9 +34,6 @@ async function fetchMoves(moveTreeId: string) {
   return movesSchema.parse(data.moves);
 }
 
-// The moves as stored when the caller mounted, or undefined while they load.
-// Never cached ones: the editor saves the whole tree, so starting from old
-// moves would overwrite newer ones.
 export function useMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
@@ -55,6 +52,8 @@ export function useMoves(moveTreeId: string) {
   // Not throwOnError: it stops a failed load being retried on the next visit.
   if (error && fetchStatus === 'idle') throw error;
 
+  // Never cached moves: the editor saves the whole tree, so starting from old
+  // ones would overwrite newer ones.
   // A save finishing also counts as fetched, so check the fetch is over too.
   return isFetchedAfterMount && fetchStatus === 'idle' ? data : undefined;
 }

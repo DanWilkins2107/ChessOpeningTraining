@@ -7,7 +7,6 @@ import { authUserQuery } from '../../../shared/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
 import { authSettled } from '../../../tests-shared/authSettled';
 
-// Renders as the user 'user', whose move trees have no moves.
 export async function renderSignedIn(
   element: ReactElement,
   cached: [QueryKey, unknown][] = [],
