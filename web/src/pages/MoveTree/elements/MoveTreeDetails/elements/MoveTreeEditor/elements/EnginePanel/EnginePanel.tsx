@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
 import { EngineLines } from './elements/EngineLines/EngineLines';
+import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
+import { GearIcon } from './elements/GearIcon/GearIcon';
 import './EnginePanel.css';
 
 type EnginePanelProps = {
@@ -10,6 +13,7 @@ type EnginePanelProps = {
 };
 
 export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
+  const [showOptions, setShowOptions] = useState(false);
   const { settings, changeSettings, depth, searching, lines } = engine;
 
   return (
@@ -26,21 +30,37 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
           onClick={() => changeSettings({ on: !settings.on })}
         />
         <span className="engine-panel-name">Stockfish 17.1</span>
+        <button
+          type="button"
+          className="engine-panel-gear"
+          aria-label="Engine settings"
+          aria-expanded={showOptions}
+          onClick={() => setShowOptions(!showOptions)}
+        >
+          <GearIcon />
+        </button>
       </div>
-      {settings.on && !searching && lines.length === 0 && (
-        <p className="engine-panel-empty">No legal moves: the game is over.</p>
+      {showOptions && (
+        <EngineOptions settings={settings} onChange={changeSettings} />
       )}
-      {settings.on && lines.length > 0 && (
-        <>
-          <EngineStatus
-            score={lines[0].score}
-            depth={depth}
-            maxDepth={settings.maxDepth}
-            searching={searching}
-          />
-          <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
-        </>
-      )}
+      {settings.on &&
+        (lines.length > 0 ? (
+          <>
+            <EngineStatus
+              score={lines[0].score}
+              depth={depth}
+              maxDepth={settings.maxDepth}
+              searching={searching}
+            />
+            <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
+          </>
+        ) : (
+          !searching && (
+            <p className="engine-panel-empty">
+              No legal moves: the game is over.
+            </p>
+          )
+        ))}
     </div>
   );
 }
