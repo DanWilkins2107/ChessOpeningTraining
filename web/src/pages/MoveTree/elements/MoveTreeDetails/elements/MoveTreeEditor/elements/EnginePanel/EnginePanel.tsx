@@ -3,6 +3,7 @@ import type { Engine } from '../../shared/Engine/Engine';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
+import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import './EnginePanel.css';
 
@@ -45,8 +46,10 @@ export function EnginePanel({ engine }: { engine: Engine }) {
             maxDepth={settings.maxDepth}
             searching={searching}
           />
+        ) : searching ? (
+          <EngineStatusLoading />
         ) : (
-          !searching && <EngineNotice failed={failed} />
+          <EngineNotice failed={failed} />
         ))}
     </div>
   );
