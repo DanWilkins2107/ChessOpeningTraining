@@ -1,9 +1,10 @@
 import type { Engine } from '../../shared/Engine/Engine';
+import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
 import './EnginePanel.css';
 
 export function EnginePanel({ engine }: { engine: Engine }) {
-  const { settings, changeSettings, depth, searching, lines } = engine;
+  const { settings, changeSettings, failed, depth, searching, lines } = engine;
 
   return (
     <div className="engine-panel">
@@ -21,7 +22,7 @@ export function EnginePanel({ engine }: { engine: Engine }) {
         <span className="engine-panel-name">Stockfish 17.1</span>
       </div>
       {settings.on && !searching && lines.length === 0 && (
-        <p className="engine-panel-empty">No legal moves: the game is over.</p>
+        <EngineNotice failed={failed} />
       )}
       {settings.on && lines.length > 0 && (
         <EngineStatus

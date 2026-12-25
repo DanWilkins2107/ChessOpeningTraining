@@ -9,7 +9,7 @@ import { MoveTreeLayout } from '../../../../shared/MoveTreeLayout/MoveTreeLayout
 import { MoveTreePanel } from '../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from './elements/linePosition/linePosition';
-import { useStubEngine } from './elements/useStubEngine/useStubEngine';
+import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -26,7 +26,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const engine = useStubEngine(position.value);
+  const engine = useStockfish(position.value);
 
   return (
     <MoveTreeLayout

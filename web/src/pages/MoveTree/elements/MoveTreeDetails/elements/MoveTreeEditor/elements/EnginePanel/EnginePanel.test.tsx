@@ -46,6 +46,13 @@ it('says so when the game is over', () => {
   expect(depth()).not.toBeInTheDocument();
 });
 
+it('says so when Stockfish fails', () => {
+  renderEnginePanel({ failed: true, searching: false, lines: [] });
+
+  expect(screen.getByRole('alert')).toHaveTextContent("Couldn't run Stockfish");
+  expect(gameOver()).not.toBeInTheDocument();
+});
+
 it('does not call the game over while searching for the first line', () => {
   renderEnginePanel({ searching: true, lines: [] });
 

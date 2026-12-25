@@ -50,12 +50,6 @@
   font-weight: 700;
 }
 
-.engine-panel-empty {
-  padding: var(--gap-lg) var(--gap-md);
-  color: var(--ink-muted);
-  text-align: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .engine-panel-switch,
   .engine-panel-switch::before {
