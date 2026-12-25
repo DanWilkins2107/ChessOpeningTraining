@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import type { Tables } from '../../../../../../../../supabase/database.types';
-import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { movesSchema } from '../../../../../../shared/movesSchema/movesSchema';
-import { Side } from '../../../../../../shared/Side/Side';
-import { supabase } from '../../../../../../supabase';
-import { z } from '../../../../../../z';
+import type { Tables } from '../../../../supabase/database.types';
+import { useAuthenticatedUser } from '../useAuthenticatedUser/useAuthenticatedUser';
+import { movesSchema } from '../movesSchema/movesSchema';
+import { Side } from '../Side/Side';
+import { supabase } from '../../supabase';
+import { z } from '../../z';
 import type { Repertoire } from '../Repertoire/Repertoire';
 import { REPERTOIRE_QUERY_KEY } from './useRepertoire.constants';
 

@@ -8,7 +8,7 @@ import { TreeList } from '../../../../../../shared/TreeList/TreeList';
 import { TreeDragProvider } from './elements/TreeDragProvider/TreeDragProvider';
 import { useFlip } from './elements/useFlip/useFlip';
 import { useMoveRepertoireItem } from './elements/useMoveRepertoireItem/useMoveRepertoireItem';
-import { useRepertoire } from '../../shared/useRepertoire/useRepertoire';
+import { useRepertoire } from '../../../../../../shared/useRepertoire/useRepertoire';
 
 export function RepertoireTree({ children }: { children: ReactNode }) {
   const repertoire = useRepertoire();

@@ -1,4 +1,4 @@
-.empty-repertoire {
+.empty-repertoire-card {
   display: grid;
   justify-items: center;
   gap: var(--gap-md);
@@ -10,16 +10,16 @@
   box-shadow: var(--shadow);
 }
 
-.empty-repertoire-tiles {
+.empty-repertoire-card-tiles {
   display: flex;
   gap: 0.625rem;
 }
 
-.empty-repertoire-title {
+.empty-repertoire-card-title {
   font-size: var(--text-lg);
 }
 
-.empty-repertoire-actions {
+.empty-repertoire-card-actions {
   display: flex;
   flex-direction: column;
   gap: var(--gap-sm);

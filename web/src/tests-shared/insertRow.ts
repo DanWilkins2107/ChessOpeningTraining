@@ -1,4 +1,4 @@
-import type { createTestUser } from '../../../tests-shared/testUser';
+import type { createTestUser } from './testUser';
 
 type Client = Awaited<
   ReturnType<Awaited<ReturnType<typeof createTestUser>>['signedInClient']>

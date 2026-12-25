@@ -2,11 +2,11 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createQueryClient } from '../../../../../../elements/createQueryClient/createQueryClient';
-import { authSettled } from '../../../../../../tests-shared/authSettled';
-import { createTestUser } from '../../../../../../tests-shared/testUser';
+import { createQueryClient } from '../../elements/createQueryClient/createQueryClient';
+import { authSettled } from '../../tests-shared/authSettled';
+import { createTestUser } from '../../tests-shared/testUser';
 import { useRepertoire } from './useRepertoire';
-import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 
 afterEach(() => {
   vi.restoreAllMocks();
