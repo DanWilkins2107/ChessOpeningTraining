@@ -18,10 +18,8 @@ const chosenMoveTreesStateSchema: z.ZodType<ChosenMoveTreesState> = z.object({
   chosenMoveTreeIds: z.array(z.string()),
 });
 
-async function fetchMoveTrees(): Promise<ChosenMoveTree[]> {
-  const { data, error } = await supabase
-    .from('move_trees')
-    .select('id, side, moves');
+async function fetchMoveTrees(ids: string[]): Promise<ChosenMoveTree[]> {
+  const { data, error } = await supabase.rpc('get_move_trees', { ids });
   if (error) throw error;
   return chosenMoveTreesSchema.parse(data);
 }
@@ -34,10 +32,7 @@ export function useChosenMoveTrees(): ChosenMoveTree[] {
   const state = chosenMoveTreesStateSchema.safeParse(useLocation().state);
   const ids = state.data?.chosenMoveTreeIds ?? [];
   return useSuspenseQuery({
-    queryKey: [CHOSEN_MOVE_TREES_QUERY_KEY, userId],
-    queryFn: fetchMoveTrees,
-    // Filtered here because hundreds of ids would make the request URL too long.
-    select: (trees) =>
-      ids.length === 0 ? trees : trees.filter(({ id }) => ids.includes(id)),
+    queryKey: [CHOSEN_MOVE_TREES_QUERY_KEY, userId, ids],
+    queryFn: () => fetchMoveTrees(ids),
   }).data;
 }

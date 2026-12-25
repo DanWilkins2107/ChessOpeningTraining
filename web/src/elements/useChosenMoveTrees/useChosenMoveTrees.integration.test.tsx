@@ -8,7 +8,6 @@ import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../../shared/Side/Side';
 import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { chosenTree, move } from '../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../tests-shared/moveTreesRequests';
 import { createTestUser } from '../../tests-shared/testUser';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { useChosenMoveTrees } from './useChosenMoveTrees';
@@ -130,7 +129,7 @@ it("fails with the server's error when the request fails", async () => {
   // mock-reason: the local database cannot be made to fail on demand. Only the
   // move trees request is failed; everything else is real.
   vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isMoveTreesRequest(input)
+    String(input).includes('/rest/v1/rpc/get_move_trees')
       ? Promise.resolve(
           Response.json({ message: 'Server down' }, { status: 500 }),
         )
@@ -143,6 +142,6 @@ it("fails with the server's error when the request fails", async () => {
   // Then loading fails with that error
   expect(await screen.findByText(ERROR)).toBeInTheDocument();
   expect(
-    client.getQueryState([CHOSEN_MOVE_TREES_QUERY_KEY, userId])?.error,
+    client.getQueryState([CHOSEN_MOVE_TREES_QUERY_KEY, userId, []])?.error,
   ).toMatchObject({ message: 'Server down' });
 });
