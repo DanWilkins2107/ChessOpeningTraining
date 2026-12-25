@@ -1,0 +1,36 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SettingChoice > matches snapshot 1`] = `
+<div>
+  <div
+    aria-labelledby="_r_0_"
+    class="setting-choice"
+    role="group"
+  >
+    <span
+      class="setting-choice-label"
+      id="_r_0_"
+    >
+      Lines
+    </span>
+    <div
+      class="setting-choice-options"
+    >
+      <button
+        aria-pressed="false"
+        class="setting-choice-option"
+        type="button"
+      >
+        1
+      </button>
+      <button
+        aria-pressed="true"
+        class="setting-choice-option"
+        type="button"
+      >
+        2
+      </button>
+    </div>
+  </div>
+</div>
+`;
