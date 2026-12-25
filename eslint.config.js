@@ -6,7 +6,14 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '.stryker-tmp', 'supabase/database.types.ts'] },
+  {
+    ignores: [
+      '**/dist',
+      '.stryker-tmp',
+      'supabase/database.types.ts',
+      'web/public/stockfish',
+    ],
+  },
   {
     files: ['**/*.{js,ts,tsx}'],
     extends: [

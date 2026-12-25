@@ -4,6 +4,7 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   "production": true,
+  "ignorePatterns": ["web/public/stockfish/**"],
   // The Vite plugin finds no entries in production mode.
   "entry": ["web/src/main.tsx", "web/vite.config.ts"],
   // Only tests consume these, so the default pass checks them.
