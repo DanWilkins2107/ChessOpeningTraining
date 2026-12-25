@@ -18,7 +18,7 @@ type SavedMove = {
   failureBefore: PostgrestError | null;
 };
 
-const mutationKey = ['move-repertoire-item'];
+const mutationKey = ['move_repertoire_item'];
 
 async function saveMove({ drag, parentId, position }: SavedMove) {
   // as-reason: null means the top level, but the generated types never mark a
@@ -51,7 +51,7 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
   const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
     mutationKey,
     // One at a time: each position counts on the moves before it being saved.
-    scope: { id: 'move-repertoire-item' },
+    scope: { id: 'move_repertoire_item' },
     mutationFn: async (move) => {
       // A move queued behind one that failed was placed in an order that never
       // saved, so it fails too.

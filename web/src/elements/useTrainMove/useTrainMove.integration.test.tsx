@@ -67,7 +67,7 @@ async function renderTrainMoveTestingHarness() {
 }
 
 const FIRST_LOAD_WAIT = { timeout: 3000 };
-const CHOSEN_TREES = [chosenTree('e4-tree', [move('e4')])];
+const CHOSEN_TREES = [chosenTree('e4_tree', [move('e4')])];
 const E4_RIGHT = { side: Side.White, path: ['e4'], correct: true };
 
 it('updates the confidence without waiting for the send', async () => {
@@ -100,7 +100,7 @@ it('sends the move as a training event for the local day', async () => {
   expect(trainMovesBodies(fetchSpy)).toEqual([
     {
       ...E4_RIGHT,
-      moveTreeId: 'e4-tree',
+      moveTreeId: 'e4_tree',
       position: START_KEY,
       san: 'e4',
       day: localDay(new Date()),
