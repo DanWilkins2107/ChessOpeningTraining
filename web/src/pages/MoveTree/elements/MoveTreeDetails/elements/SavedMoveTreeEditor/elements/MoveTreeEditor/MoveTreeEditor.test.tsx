@@ -192,6 +192,54 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
   expect(editorSquare('e4')).toHaveAccessibleName('e4, white pawn');
 });
 
+const engineSwitch = () => screen.getByRole('switch', { name: 'Engine' });
+
+const openEngineTab = () =>
+  fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
+
+it('keeps the engine off until it is switched on', async () => {
+  await renderEditor();
+  openEngineTab();
+  expect(engineSwitch()).not.toBeChecked();
+  expect(screen.getByRole('tabpanel')).not.toHaveTextContent('Depth');
+
+  fireEvent.click(engineSwitch());
+
+  expect(engineSwitch()).toBeChecked();
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('Depth 1/30');
+});
+
+it('still steps through the moves after the engine is switched on', async () => {
+  // Given 1. e4, with the switch just pressed and still focused
+  await renderEditor();
+  await play('e2', 'e4');
+  openEngineTab();
+  engineSwitch().focus();
+  fireEvent.click(engineSwitch());
+
+  // When the left arrow is pressed on it
+  fireEvent.keyDown(engineSwitch(), { key: 'ArrowLeft' });
+
+  // Then the board is back at the start
+  expect(editorSquare('e4')).toHaveAccessibleName('e4');
+});
+
+it('says so when the moves played end the game', async () => {
+  // Given the engine on
+  await renderEditor();
+  openEngineTab();
+  fireEvent.click(engineSwitch());
+
+  // When fool's mate is played
+  await play('f2', 'f3');
+  await play('e7', 'e5');
+  await play('g2', 'g4');
+  await play('d8', 'h4');
+
+  // Then the engine has nothing to score
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
+});
+
 it('plays a book move onto the board and into the tree', async () => {
   // Given 1. e4, on the Book tab
   stubEditorBook();
