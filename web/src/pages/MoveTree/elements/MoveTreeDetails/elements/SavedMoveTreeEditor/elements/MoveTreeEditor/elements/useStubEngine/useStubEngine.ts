@@ -7,8 +7,6 @@ const DEPTH_MS = 90;
 const DEEPEST = 99;
 
 // TODO ad67457d 2027-02-20: remove this once Stockfish is in.
-// Stands in for Stockfish: counts the depth up on a timer over placeholder
-// lines. Off until it is switched on, so made-up scores never show unasked.
 export function useStubEngine(fen: string): Engine {
   const { settings, changeSettings } = useEngineSettings();
   const [search, setSearch] = useState({ fen, depth: 1 });

@@ -165,9 +165,9 @@ function declaredFolder(modulePath: string): string | null {
 const owningFolder = (modulePath: string) =>
   collapsePages(path.posix.dirname(modulePath));
 
-// Module folders hold no tests-shared, so a test helper is placed by the page
-// or src folder above them.
 function levelFolder(modulePath: string): string {
+  // Module folders hold no tests-shared, so a test helper is placed by the page
+  // or src folder above them.
   const folders = modulePath.split('/').slice(0, -1);
   const outermost = folders.findIndex((folder) =>
     PLACEMENT_FOLDERS.includes(folder),

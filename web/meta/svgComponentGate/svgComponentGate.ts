@@ -38,8 +38,6 @@ function isSvg(node: ts.Node): boolean {
 const isSvgTag = (tag: ts.JsxTagNameExpression) =>
   ts.isIdentifier(tag) && tag.text === 'svg';
 
-// The <svg> is the whole of what a component returns: `return <svg>` or
-// `() => <svg>`, optionally in parentheses.
 function isRoot(node: ts.Node): boolean {
   let parent = node.parent;
   while (ts.isParenthesizedExpression(parent)) parent = parent.parent;

@@ -76,7 +76,6 @@ function listedValueExports(
     .map((element) => element.name.text);
 }
 
-// `export const { a, b } = c` exports both a and b.
 function boundNames(name: ts.BindingName): string[] {
   if (ts.isIdentifier(name)) return [name.text];
   return name.elements.flatMap((element) =>

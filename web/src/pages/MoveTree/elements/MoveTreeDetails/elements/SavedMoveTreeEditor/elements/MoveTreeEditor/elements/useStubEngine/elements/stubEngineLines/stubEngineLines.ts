@@ -3,8 +3,6 @@ import type { EngineLine } from '../../../../shared/EngineLine/EngineLine';
 
 const LINE_LENGTH = 12;
 
-// Placeholder analysis until Stockfish is in: legal moves with made-up scores,
-// always the same for the same position.
 export function stubEngineLines(fen: string, count: number): EngineLine[] {
   const seed = [...fen].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   const chess = new Chess(fen);

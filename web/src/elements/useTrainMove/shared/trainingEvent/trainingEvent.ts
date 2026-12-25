@@ -1,7 +1,7 @@
 // fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import { Chess } from 'chess.ts';
 import { positionKey } from '../../../../shared/positionKey/positionKey';
-import type { TrainedMove } from '../TrainedMove/TrainedMove';
+import type { TrainedMove } from '../../../../shared/TrainedMove/TrainedMove';
 
 // The body train-moves takes (trainingEventSchema in supabase/functions/train-moves/trainingEvent.ts).
 export type TrainingEvent = TrainedMove & {

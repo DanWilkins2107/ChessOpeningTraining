@@ -1,6 +1,5 @@
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
-// Chooses all the move trees, or clears them if all were already chosen.
 export function toggleTrees(
   chosen: ReadonlySet<string>,
   moveTrees: RepertoireMoveTree[],
