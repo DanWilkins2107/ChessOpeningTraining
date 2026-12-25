@@ -1,0 +1,100 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EditingTools > matches snapshot 1`] = `
+<div>
+  <section
+    aria-labelledby="_r_0_"
+    class="editing-tools"
+  >
+    <h2
+      class="editing-tools-heading"
+      id="_r_0_"
+    >
+      <button
+        aria-expanded="true"
+        class="editing-tools-toggle"
+        type="button"
+      >
+        Editing tools
+        <svg
+          aria-hidden="true"
+          class="editing-tools-chevron"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M6 9l6 6 6-6"
+          />
+        </svg>
+      </button>
+    </h2>
+    <div
+      class="editing-tools-buttons"
+    >
+      <button
+        class="tool-button"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="tool-button-icon"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M4 12h16M14 6l6 6-6 6"
+          />
+        </svg>
+        Make main line
+      </button>
+      <button
+        class="tool-button"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="tool-button-icon"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M12 19V5M5 12l7-7 7 7"
+          />
+        </svg>
+        Promote
+      </button>
+      <button
+        class="tool-button tool-button-danger"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="tool-button-icon"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"
+          />
+        </svg>
+        Delete
+      </button>
+    </div>
+    <div
+      class="comment-box"
+    >
+      <label
+        class="comment-box-label"
+        for="_r_1_"
+      >
+        Comment on 1... e5
+      </label>
+      <textarea
+        class="comment-box-input"
+        id="_r_1_"
+        maxlength="1000"
+        placeholder="Add a comment…"
+        rows="3"
+      >
+        The classical reply
+      </textarea>
+    </div>
+  </section>
+</div>
+`;

@@ -345,9 +345,7 @@ it('turns back on and says so when saving fails', async () => {
   fireEvent.click(box);
 
   // Then it is on again, with a generic message
-  expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't save your setting, try again",
-  );
+  expect(await screen.findByRole('alert')).toHaveTextContent('Not saved');
   expect(toggle()).toBeChecked();
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
 

@@ -1,0 +1,43 @@
+.comment-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md) var(--gap-md);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.comment-box-label {
+  font-weight: 600;
+}
+
+.comment-box-input {
+  width: 100%;
+  padding: var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  resize: none;
+}
+
+.comment-box-input::placeholder {
+  font-size: var(--text-sm);
+}
+
+.comment-box-input:disabled {
+  background: none;
+}
+
+.comment-box-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* iOS zooms in on focus when the text is under 16px */
+@media (max-width: 40rem) {
+  .comment-box-input {
+    font-size: var(--text-base);
+  }
+}
