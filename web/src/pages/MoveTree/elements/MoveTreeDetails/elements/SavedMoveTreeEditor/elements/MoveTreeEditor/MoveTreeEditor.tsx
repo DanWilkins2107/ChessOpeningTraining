@@ -82,10 +82,12 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
                 onPromote={() => dispatch({ type: 'promote' })}
                 onDelete={() => dispatch({ type: 'delete' })}
-                line={line}
-                comment={findMoveNode(state.tree, line)?.comment ?? ''}
-                onComment={(text) => dispatch({ type: 'comment', text })}
-                commentInput={commentInput}
+                commentBox={{
+                  line,
+                  comment: findMoveNode(state.tree, line)?.comment ?? '',
+                  onComment: (text) => dispatch({ type: 'comment', text }),
+                  inputRef: commentInput,
+                }}
               />
               <MoveList
                 tree={state.tree}

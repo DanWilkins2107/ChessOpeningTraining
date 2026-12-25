@@ -14,9 +14,11 @@ describe('EditingTools', () => {
         onMakeMainLine={() => {}}
         onPromote={() => {}}
         onDelete={() => {}}
-        line={['e4', 'e5']}
-        comment="The classical reply"
-        onComment={() => {}}
+        commentBox={{
+          line: ['e4', 'e5'],
+          comment: 'The classical reply',
+          onComment: () => {},
+        }}
       />,
     );
     expect(container).toMatchSnapshot();

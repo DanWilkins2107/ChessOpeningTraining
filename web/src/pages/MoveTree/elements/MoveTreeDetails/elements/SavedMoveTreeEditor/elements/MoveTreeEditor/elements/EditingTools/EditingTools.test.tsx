@@ -17,9 +17,11 @@ function Tools({ canDelete, onDelete }: ToolsProps) {
       onMakeMainLine={() => {}}
       onPromote={() => {}}
       onDelete={onDelete}
-      line={['e4']}
-      comment="Best by test"
-      onComment={() => {}}
+      commentBox={{
+        line: ['e4'],
+        comment: 'Best by test',
+        onComment: () => {},
+      }}
     />
   );
 }
