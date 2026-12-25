@@ -1,7 +1,3 @@
-import { HomeCard } from '../../shared/HomeCard/HomeCard';
-import knight from '../../shared/pieces/bN.svg';
-import { TRAIN_SESSION_ROUTE_PATH } from '../train-choose/page.constants';
-import { TRAIN_CHOOSE_ROUTE_PATH } from '../train-choose/router.constants';
 import { BarChart } from './elements/BarChart/BarChart';
 import { DailyTestPanel } from './elements/DailyTestPanel/DailyTestPanel';
 import {
@@ -9,6 +5,7 @@ import {
   STUB_MOVES,
   STUB_SCORES,
 } from './elements/stubProgress/stubProgress.constants';
+import { TrainCardOptions } from './elements/TrainCardOptions/TrainCardOptions';
 import { TrainingStats } from './elements/TrainingStats/TrainingStats';
 import './page.css';
 
@@ -17,17 +14,7 @@ export function Training() {
     <div className="training">
       <h1 className="training-heading">Training</h1>
       <DailyTestPanel test={STUB_DAILY_TEST} />
-      <HomeCard
-        tone="accent"
-        piece={knight}
-        heading="Train"
-        stats={[`${STUB_MOVES[STUB_MOVES.length - 1]} moves trained today`]}
-        action={{ to: TRAIN_SESSION_ROUTE_PATH, label: 'Train everything' }}
-        secondaryAction={{
-          to: TRAIN_CHOOSE_ROUTE_PATH,
-          label: 'Choose what to train',
-        }}
-      />
+      <TrainCardOptions />
       <div className="training-charts">
         <BarChart tone="accent" title="Moves trained" values={STUB_MOVES} />
         <BarChart
