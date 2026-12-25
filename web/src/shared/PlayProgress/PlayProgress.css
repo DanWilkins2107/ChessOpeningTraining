@@ -1,6 +1,6 @@
 .play-progress {
   position: relative;
-  padding: var(--gap-md);
+  padding: var(--gap-lg);
   color: var(--surface-raised);
 }
 
@@ -58,7 +58,7 @@
 @media (min-width: 761px) {
   /* With no count between them, keeps the bar clear of the piece. */
   .play-progress-heading + .play-progress-segments {
-    margin-top: var(--gap-md);
+    margin-top: var(--gap-lg);
   }
 }
 

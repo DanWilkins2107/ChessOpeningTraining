@@ -31,7 +31,8 @@
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
   --gap-md: 1rem;
-  --gap-lg: 2rem;
+  --gap-lg: 1.5rem;
+  --gap-xl: 2rem;
 
   --radius-sm: 6px;
   --radius-md: 10px;

@@ -1,7 +1,7 @@
 .repertoire-page {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-lg);
+  gap: var(--gap-xl);
 }
 
 /* Heads the page for screen readers, ahead of the cards' own headings. */
