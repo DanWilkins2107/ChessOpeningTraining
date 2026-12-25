@@ -13,3 +13,12 @@
   align-items: center;
   gap: var(--gap-sm);
 }
+
+.naming-row-compact .naming-row-fields {
+  flex-wrap: nowrap;
+}
+
+.naming-row-plain {
+  padding: 0;
+  background: none;
+}

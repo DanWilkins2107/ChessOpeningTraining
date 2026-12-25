@@ -1,8 +1,8 @@
 .move-tree-layout {
   /* The screen below the header, less main's top and bottom padding. */
   --screen-space: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
-  /* 5.5rem is the title above the board and the move buttons below it. */
-  --board-max-size: max(14rem, var(--screen-space) - 5.5rem);
+  /* 6rem is the title above the board and the move buttons below it. */
+  --board-max-size: max(14rem, var(--screen-space) - 6rem);
 
   display: grid;
   grid-template-areas: 'board panel';
