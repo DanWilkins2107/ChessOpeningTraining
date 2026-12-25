@@ -1,0 +1,79 @@
+.daily-test-page {
+  display: grid;
+  grid-template-areas:
+    'board progress'
+    'board prompt';
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gap-lg);
+}
+
+.daily-test-page-progress {
+  grid-area: progress;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.daily-test-page-board {
+  grid-area: board;
+  /* Never taller than the screen below the header. */
+  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+}
+
+/* Joins the progress above it into one panel, as tall as the board. */
+.daily-test-page-prompt {
+  grid-area: prompt;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--surface-raised);
+}
+
+@media (max-width: 760px) {
+  .daily-test-page {
+    grid-template-areas: 'progress' 'board' 'prompt';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 12px;
+  }
+
+  /* The board splits the panel in two, so each part is rounded. */
+  .daily-test-page-progress {
+    border-radius: var(--radius-md);
+  }
+
+  .daily-test-page-board {
+    max-width: none;
+  }
+
+  .daily-test-page-prompt {
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Short phones: tighter, with a smaller board if need be, so that the give up
+   button stays on screen. */
+@media (max-width: 760px) and (max-height: 780px) {
+  .daily-test-page {
+    row-gap: var(--gap-sm);
+  }
+
+  .daily-test-page-board {
+    justify-self: center;
+    width: 100%;
+    /* 21rem is everything on screen but the board. */
+    max-width: max(14rem, 100dvh - 21rem);
+  }
+
+  .daily-test-page-prompt {
+    gap: var(--gap-sm);
+    padding: 10px 12px;
+  }
+}

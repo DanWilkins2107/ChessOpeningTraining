@@ -14,7 +14,7 @@ describe('DailyTest', () => {
     const client = createQueryClient();
     client.setQueryData(authUserQuery.queryKey, buildUser());
     client.setQueryData([DAILY_TEST_QUERY_KEY, 'user', localDay(new Date())], {
-      status: 'in-progress',
+      status: 'in_progress',
       linesDone: 3,
     });
     const { container } = render(
