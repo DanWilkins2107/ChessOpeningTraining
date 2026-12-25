@@ -6,12 +6,19 @@ describe('EditingTools', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <EditingTools
+        open
+        onToggle={() => {}}
         canMakeMainLine
         canPromote
         canDelete
         onMakeMainLine={() => {}}
         onPromote={() => {}}
         onDelete={() => {}}
+        commentBox={{
+          line: ['e4', 'e5'],
+          comment: 'The classical reply',
+          onComment: () => {},
+        }}
       />,
     );
     expect(container).toMatchSnapshot();
