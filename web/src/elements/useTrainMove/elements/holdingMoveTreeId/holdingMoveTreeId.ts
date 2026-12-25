@@ -3,7 +3,6 @@ import type { ChosenMoveTree } from '../../../../shared/ChosenMoveTree/ChosenMov
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../shared/Side/Side';
 
-// Combined trees only merge moves with the same path, so a path in them is always whole in at least one tree.
 export function holdingMoveTreeId(
   trees: ChosenMoveTree[],
   side: Side,
@@ -12,6 +11,7 @@ export function holdingMoveTreeId(
   const tree = trees.find(
     (candidate) => candidate.side === side && holds(candidate.moves, path),
   );
+  // Combined trees only merge moves with the same path, so at least one tree holds the whole path.
   if (!tree) throw new Error(`No ${side} move tree holds ${path.join(' ')}`);
   return tree.id;
 }

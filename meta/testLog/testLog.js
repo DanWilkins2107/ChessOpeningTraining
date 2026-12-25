@@ -60,10 +60,10 @@ function copyWrites(stream, log) {
   };
 }
 
-// Names start with the time, so they sort oldest first.
 function deleteOldLogs() {
   const logs = readdirSync(logFolder)
     .filter((file) => file.endsWith('.log'))
+    // Names start with the time, so they sort oldest first.
     .sort();
   for (const file of logs.slice(0, -LOGS_KEPT)) {
     rmSync(path.join(logFolder, file), { force: true });
