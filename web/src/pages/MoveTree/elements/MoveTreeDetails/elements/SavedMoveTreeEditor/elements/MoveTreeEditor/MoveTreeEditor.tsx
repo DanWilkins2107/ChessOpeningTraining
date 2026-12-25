@@ -6,12 +6,12 @@ import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveArrow } from './elements/MoveArrow/MoveArrow';
 import { arrowMove } from './elements/arrowMove/arrowMove';
+import { commentAt } from './elements/commentAt/commentAt';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { editorReducer } from './elements/editorReducer/editorReducer';
-import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { useStubEngine } from './elements/useStubEngine/useStubEngine';
 import type { Side } from '../../../../../../../../shared/Side/Side';
@@ -95,7 +95,7 @@ export function MoveTreeEditor({ name, side }: MoveTreeEditorProps) {
                 onDelete={() => dispatch({ type: 'delete' })}
                 commentBox={{
                   line,
-                  comment: findMoveNode(state.tree, line)?.comment ?? '',
+                  comment: commentAt(state.tree, line),
                   onComment: (text) => dispatch({ type: 'comment', text }),
                   inputRef: commentInput,
                 }}

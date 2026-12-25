@@ -4,8 +4,8 @@ import './MoveArrow.css';
 
 type MoveArrowProps = { fen: string; san?: string; orientation: Side };
 
-// Square centres, in squares from the top left of the board.
 function centreOf(square: string, orientation: Side) {
+  // In squares from the top left of the board.
   const file = square.charCodeAt(0) - 'a'.charCodeAt(0) + 0.5;
   const rank = Number(square[1]) - 0.5;
   return orientation === Side.White
@@ -13,7 +13,6 @@ function centreOf(square: string, orientation: Side) {
     : { x: 8 - file, y: rank };
 }
 
-// Laid over a board, in a wrapper the size of the board.
 export function MoveArrow({ fen, san, orientation }: MoveArrowProps) {
   const squares = san && moveSquares(fen, san);
   if (!squares) return null;

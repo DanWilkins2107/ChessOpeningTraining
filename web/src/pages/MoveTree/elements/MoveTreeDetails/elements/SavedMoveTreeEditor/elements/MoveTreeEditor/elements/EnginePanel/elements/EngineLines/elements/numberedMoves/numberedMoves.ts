@@ -1,7 +1,5 @@
 type NumberedMove = { san: string; number?: string };
 
-// Numbers a line as PGN does: before each white move, and before a black move
-// that starts the line.
 export function numberedMoves(fen: string, moves: string[]): NumberedMove[] {
   const [, turn, , , , fullMove] = fen.split(' ');
   const blackStarts = turn === 'b' ? 1 : 0;
