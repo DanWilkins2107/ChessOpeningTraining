@@ -11,8 +11,9 @@ export function playMove(
   tree: MoveNode[],
   line: string[],
   move: string | PartialMove,
+  startFen?: string,
 ): PlayedMove | null {
-  const chess = new Chess();
+  const chess = new Chess(startFen);
   for (const san of line) {
     if (chess.move(san) === null) {
       throw new Error(`${san} is illegal in line ${line.join(' ')}`);

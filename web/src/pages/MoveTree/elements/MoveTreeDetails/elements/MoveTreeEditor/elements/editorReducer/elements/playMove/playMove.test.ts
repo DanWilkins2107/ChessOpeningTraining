@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { BLACK_FIRST_FEN } from '../../../../../../../../../../tests-shared/blackFirstPosition';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import { playMove } from './playMove';
 
@@ -77,4 +78,18 @@ it('throws when the line it plays from is illegal', () => {
 
   // Then the illegal move is reported
   expect(play).toThrow('d4 is illegal in line e4 d4');
+});
+
+it('plays from the start FEN when there is one', () => {
+  // Given a tree starting after 4. c3, with 4... Nf6 5. d4 played
+  const tree = [move('Nf6', move('d4'))];
+
+  // When Black takes on d4
+  const played = playMove(tree, ['Nf6', 'd4'], 'exd4', BLACK_FIRST_FEN);
+
+  // Then the capture follows d4
+  expect(played).toEqual({
+    tree: [move('Nf6', move('d4', move('exd4')))],
+    line: ['Nf6', 'd4', 'exd4'],
+  });
 });

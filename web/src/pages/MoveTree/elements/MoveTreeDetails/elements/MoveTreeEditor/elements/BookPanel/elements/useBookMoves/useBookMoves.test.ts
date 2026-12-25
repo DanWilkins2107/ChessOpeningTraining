@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../../../../../../../elements/createQueryClient/createQueryClient';
 import { queryWrapper } from '../../../../../../../../../../tests-shared/queryWrapper';
+import { BLACK_FIRST_FEN } from '../../../../../../../../../../tests-shared/blackFirstPosition';
 import {
   bookReply,
   stubLichessBook,
@@ -13,8 +14,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const openBook = (initialLine: string[]) =>
-  renderHook(({ line }) => useBookMoves(line), {
+const openBook = (initialLine: string[], startFen?: string) =>
+  renderHook(({ line }) => useBookMoves(line, startFen), {
     initialProps: { line: initialLine },
     wrapper: queryWrapper(createQueryClient()),
   });
@@ -91,4 +92,18 @@ it('asks again after a failure when the position comes back', async () => {
 
   // Then its moves load
   await waitFor(() => expect(result.current.data).toHaveLength(1));
+});
+
+it('asks for the position reached from the start FEN', async () => {
+  // Given a tree starting after 4. c3
+  const book = stubLichessBook(() => bookReply(['d4', 1, 1, 1]));
+
+  // When the book is opened on 4... Nf6
+  const { result } = openBook(['Nf6'], BLACK_FIRST_FEN);
+  await waitFor(() => expect(result.current.data).toBeDefined());
+
+  // Then it asks for that position
+  expect(requestedPositions(book)).toEqual([
+    'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq -',
+  ]);
 });

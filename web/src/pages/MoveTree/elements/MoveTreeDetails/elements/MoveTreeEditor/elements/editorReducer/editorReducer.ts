@@ -10,8 +10,14 @@ import { promoteMove } from './elements/promoteMove/promoteMove';
 // forward retraces the line after going back.
 type EditorState = { tree: MoveNode[]; path: string[]; ply: number };
 
+type PlayAction = {
+  type: 'play';
+  move: string | PartialMove;
+  startFen?: string;
+};
+
 type EditorAction =
-  | { type: 'play'; move: string | PartialMove }
+  | PlayAction
   | { type: 'back' }
   | { type: 'forward' }
   | { type: 'toStart' }
@@ -33,9 +39,9 @@ const walkTo = (state: EditorState, path: string[], ply: number) => ({
   ply,
 });
 
-function play(state: EditorState, move: string | PartialMove): EditorState {
+function play(state: EditorState, { move, startFen }: PlayAction): EditorState {
   const line = state.path.slice(0, state.ply);
-  const played = playMove(state.tree, line, move);
+  const played = playMove(state.tree, line, move, startFen);
   if (played === null) return state;
   return {
     tree: played.tree,
@@ -103,7 +109,7 @@ export function editorReducer(
   state: EditorState,
   action: EditorAction,
 ): EditorState {
-  if (action.type === 'play') return play(state, action.move);
+  if (action.type === 'play') return play(state, action);
   if (action.type === 'jump') return jump(state, action.line);
   return SIMPLE_ACTIONS[action.type](state);
 }

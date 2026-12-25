@@ -7,10 +7,14 @@ import { gamesOf } from './shared/gamesOf/gamesOf';
 import { useBookMoves } from './elements/useBookMoves/useBookMoves';
 import './BookPanel.css';
 
-type BookPanelProps = { line: string[]; onPlay: (san: string) => void };
+type BookPanelProps = {
+  line: string[];
+  startFen?: string;
+  onPlay: (san: string) => void;
+};
 
-export function BookPanel({ line, onPlay }: BookPanelProps) {
-  const { data: moves, isError } = useBookMoves(line);
+export function BookPanel({ line, startFen, onPlay }: BookPanelProps) {
+  const { data: moves, isError } = useBookMoves(line, startFen);
 
   if (isError) {
     return <ErrorMessage>Couldn't load book moves, try again</ErrorMessage>;
