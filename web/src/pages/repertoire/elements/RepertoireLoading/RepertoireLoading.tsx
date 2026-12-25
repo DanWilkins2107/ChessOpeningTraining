@@ -1,5 +1,5 @@
 import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
-import { RepertoireCard } from '../../shared/RepertoireCard/RepertoireCard';
+import { RepertoireCard } from '../../../../shared/RepertoireCard/RepertoireCard';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import './RepertoireLoading.css';
 

@@ -72,7 +72,7 @@ it('reads a day with no test as not started', async () => {
 
   // Then today's is not started
   expect(
-    await screen.findByText('{"status":"not-started"}'),
+    await screen.findByText('{"status":"not_started"}'),
   ).toBeInTheDocument();
 });
 
@@ -89,7 +89,7 @@ it('reads a started test with no score as in progress', async () => {
 
   // Then it is in progress with 3 lines done
   expect(
-    await screen.findByText('{"status":"in-progress","linesDone":3}'),
+    await screen.findByText('{"status":"in_progress","linesDone":3}'),
   ).toBeInTheDocument();
 });
 

@@ -73,7 +73,7 @@ it('drops a move tree into a folder from its row or its empty placeholder', () =
 it('drops a move tree, but not a folder, out to an empty top level', () => {
   // Given a top level with no move trees
   const topLevel = {
-    id: 'top-level',
+    id: 'top_level',
     kind: 'top_level',
     parentId: null,
   } as const;
@@ -82,7 +82,7 @@ it('drops a move tree, but not a folder, out to an empty top level', () => {
   // Then only the move tree would land there, in no folder
   expect(dropAt({ id: 't3', kind: 'move_tree' }, topLevel, true)).toEqual({
     mode: 'into',
-    targetId: 'top-level',
+    targetId: 'top_level',
     parentId: null,
   });
   expect(dropAt({ id: 'f1', kind: 'folder' }, topLevel, true)).toBeNull();
