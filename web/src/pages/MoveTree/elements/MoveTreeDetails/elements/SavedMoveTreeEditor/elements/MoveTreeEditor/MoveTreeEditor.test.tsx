@@ -10,6 +10,7 @@ import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
   vi.restoreAllMocks();
+  localStorage.clear();
 });
 
 const BOOK: Record<string, ReturnType<typeof bookReply>> = {
