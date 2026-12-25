@@ -30,6 +30,8 @@ import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { DailyTestPage } from '../../pages/daily-test/page';
 import { DAILY_TEST_ROUTE_PATH } from '../../pages/daily-test/router.constants';
+import { TrainSession } from '../../pages/train-session/page';
+import { TRAIN_SESSION_ROUTE_PATH } from '../../pages/train-session/router.constants';
 
 export const router = createBrowserRouter([
   {
@@ -60,6 +62,7 @@ export const router = createBrowserRouter([
           { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
           { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
           { path: DAILY_TEST_ROUTE_PATH, element: <DailyTestPage /> },
+          { path: TRAIN_SESSION_ROUTE_PATH, element: <TrainSession /> },
         ],
       },
       { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
