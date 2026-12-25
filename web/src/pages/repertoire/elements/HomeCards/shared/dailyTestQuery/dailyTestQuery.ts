@@ -9,7 +9,6 @@ type DailyTestResponse = PostgrestMaybeSingleResponse<{
   score: number | null;
 }>;
 
-// No row means not started, a null score in progress, a score done.
 async function fetchDailyTest(day: string): Promise<DailyTestState> {
   const { data, error }: DailyTestResponse = await supabase
     .from('daily_tests')

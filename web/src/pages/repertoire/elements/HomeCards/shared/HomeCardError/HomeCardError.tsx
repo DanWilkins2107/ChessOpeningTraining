@@ -11,7 +11,6 @@ type HomeCardErrorProps = {
   message: string;
 };
 
-// The card in place, with one quiet line where its progress would be.
 export function HomeCardError({ tone, heading, message }: HomeCardErrorProps) {
   return (
     <HomeCardFrame

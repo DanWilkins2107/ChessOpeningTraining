@@ -10,7 +10,6 @@ type HomeCardLoadingProps = {
   heading: string;
 };
 
-// The card with its heading and a bar where its progress line will be.
 export function HomeCardLoading({ tone, heading }: HomeCardLoadingProps) {
   return (
     <HomeCardFrame tone={tone} heading={heading}>

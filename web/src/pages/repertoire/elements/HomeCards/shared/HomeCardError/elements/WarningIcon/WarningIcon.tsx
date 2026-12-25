@@ -1,4 +1,3 @@
-// An exclamation mark in a circle, drawn in the text colour.
 export function WarningIcon({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
