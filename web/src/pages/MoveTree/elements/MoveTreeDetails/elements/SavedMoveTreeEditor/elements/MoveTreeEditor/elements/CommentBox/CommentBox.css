@@ -1,8 +1,8 @@
 .comment-box {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: var(--gap-sm) var(--gap-md) 0.75rem;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md) var(--gap-md);
   border-top: 1px solid var(--border);
   font-size: var(--text-sm);
 }
@@ -32,7 +32,7 @@
 
 .comment-box-input:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: -1px;
+  outline-offset: -2px;
 }
 
 /* iOS zooms in on focus when the text is under 16px */
