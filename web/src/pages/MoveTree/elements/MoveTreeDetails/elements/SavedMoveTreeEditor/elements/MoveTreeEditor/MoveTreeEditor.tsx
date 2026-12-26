@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
@@ -8,6 +7,7 @@ import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
+import { MoveArrows } from './elements/MoveArrows/MoveArrows';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -19,30 +19,35 @@ import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
-  title: ComponentProps<typeof MoveTreeTitle>;
-  side: Side;
+  id: string;
+  moveTree: MoveTree;
   saved: SavedMoves;
   save: (edited: SavedMoves) => Promise<number>;
+  refetch: () => Promise<unknown>;
 };
 
 export function MoveTreeEditor({
-  title,
-  side,
+  id,
+  moveTree,
   saved,
   save,
+  refetch,
 }: MoveTreeEditorProps) {
+  const { name, side } = moveTree;
   const { state, setState, isUnsaved, saveNow } = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move));
-  const engine = useStockfish(position.value);
+  const fen = position.value;
+  const engine = useStockfish(fen);
+  const [hoveredLine, setHoveredLine] = useState<number>();
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -62,11 +67,7 @@ export function MoveTreeEditor({
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
-          <MoveTreeTitle
-            id={title.id}
-            name={title.name}
-            refetch={title.refetch}
-          />
+          <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow>
             <Board
               position={position}
@@ -74,7 +75,14 @@ export function MoveTreeEditor({
               animatePieces
               showMoveHints
               onMove={play}
-            />
+            >
+              <MoveArrows
+                fen={fen}
+                lines={engine.lines}
+                hoveredLine={hoveredLine}
+                orientation={side}
+              />
+            </Board>
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
           <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
@@ -90,6 +98,7 @@ export function MoveTreeEditor({
                 setState={setState}
                 open={toolsOpen}
                 onToggle={() => setToolsOpen(!toolsOpen)}
+                moveTree={moveTree}
                 commentInput={commentInput}
               />
               <MoveList
@@ -101,7 +110,9 @@ export function MoveTreeEditor({
           ) : undefined
         }
         book={<BookPanel line={line} onPlay={play} />}
-        engine={<EnginePanel engine={engine} />}
+        engine={
+          <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
+        }
       />
     </MoveTreeLayout>
   );

@@ -85,3 +85,21 @@ it('reports what is typed', () => {
   // Then the new value is reported
   expect(reported).toEqual(['typed']);
 });
+
+it('starts with its default value', () => {
+  // Given a field with a default value
+  render(
+    <TextInput
+      label="Name"
+      name="name"
+      type="text"
+      autoComplete="off"
+      defaultValue="Italian Game"
+    />,
+  );
+
+  // When it renders
+
+  // Then it holds that value
+  expect(screen.getByLabelText('Name')).toHaveValue('Italian Game');
+});
