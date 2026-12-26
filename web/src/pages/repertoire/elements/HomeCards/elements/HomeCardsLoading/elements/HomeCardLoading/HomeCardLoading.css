@@ -1,13 +1,13 @@
 /* As tall as one stat line and the action, so the repertoire below does not
    jump when the card loads. */
 .home-card-loading {
-  min-height: 90px;
+  min-height: 84px;
 }
 
 .home-card-loading-line {
   width: 55%;
   max-width: 220px;
   height: 0.9em;
-  margin-top: 8px;
+  margin-top: var(--gap-sm);
   border-radius: var(--radius-pill);
 }

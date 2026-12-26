@@ -1,6 +1,6 @@
 .folder-actions {
   display: flex;
-  gap: 0.125rem;
+  gap: var(--gap-2xs);
 }
 
 @media (max-width: 480px) {
