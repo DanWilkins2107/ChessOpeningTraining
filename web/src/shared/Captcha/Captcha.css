@@ -1,0 +1,85 @@
+/* Every state is the size of Turnstile's flexible widget, so the submit button
+   never moves. */
+.captcha-skeleton,
+.captcha-widget,
+.captcha-failed {
+  /* Turnstile is never narrower than 300px. On a small phone it spills evenly
+     into the card's padding. */
+  width: max(100%, 300px);
+  height: 65px;
+  margin-inline: min(0px, (100% - 300px) / 2);
+  border-radius: var(--radius-sm);
+}
+
+.captcha-widget,
+.captcha-failed {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px solid var(--border);
+}
+
+.captcha-widget {
+  background: var(--surface-page);
+  font-size: var(--text-sm);
+}
+
+.captcha-failed {
+  justify-content: space-between;
+  border-color: var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.captcha-failed .button {
+  flex-shrink: 0;
+}
+
+.captcha-spinner,
+.captcha-tick {
+  width: var(--size-sm);
+  height: var(--size-sm);
+  border-radius: var(--radius-pill);
+}
+
+.captcha-spinner {
+  border: 3px dotted var(--accent);
+  animation: captcha-spin 2s linear infinite;
+}
+
+.captcha-tick {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-weight: 600;
+}
+
+.captcha-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  cursor: pointer;
+}
+
+.captcha-checkbox input {
+  width: var(--size-sm);
+  height: var(--size-sm);
+  margin: 0;
+}
+
+.captcha-brand {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+@keyframes captcha-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

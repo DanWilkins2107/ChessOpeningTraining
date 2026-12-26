@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../shared/Button/Button';
+import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
 import { SuccessMessage } from '../../../../../shared/SuccessMessage/SuccessMessage';
 import { supabase } from '../../../../../supabase';
@@ -12,6 +13,8 @@ type CheckEmailProps = {
 
 export function CheckEmail({ email }: CheckEmailProps) {
   const [pending, setPending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
   const [resent, setResent] = useState<boolean>();
 
   async function resend(event: FormEvent<HTMLFormElement>) {
@@ -20,9 +23,10 @@ export function CheckEmail({ email }: CheckEmailProps) {
     const { error } = await supabase.auth.resend({
       type: 'signup',
       email,
-      options: { emailRedirectTo: window.location.origin },
+      options: { captchaToken, emailRedirectTo: window.location.origin },
     });
     setPending(false);
+    setAttempt((n) => n + 1);
     setResent(!error);
   }
 
@@ -35,7 +39,8 @@ export function CheckEmail({ email }: CheckEmailProps) {
           <ErrorMessage>Couldn&apos;t resend, try again</ErrorMessage>
         )}
         {resent && <SuccessMessage>Sent again</SuccessMessage>}
-        <Button disabled={pending}>Resend email</Button>
+        <Captcha key={attempt} onToken={setCaptchaToken} />
+        <Button disabled={pending || !captchaToken}>Resend email</Button>
       </form>
     </section>
   );

@@ -4,6 +4,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../forgot-password/router.constants';
 import { SIGN_UP_ROUTE_PATH } from '../sign-up/router.constants';
 import { Button } from '../../../shared/Button/Button';
+import { Captcha } from '../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../shared/ErrorMessage/ErrorMessage';
 import { useUser } from '../../../shared/useUser/useUser';
 import { SuccessMessage } from '../../../shared/SuccessMessage/SuccessMessage';
@@ -27,6 +28,8 @@ export function SignIn() {
   const user = useUser();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pending, setPending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string>();
   const [fieldsValid, setFieldsValid] = useState<boolean>();
 
@@ -44,8 +47,10 @@ export function SignIn() {
     const { error } = await supabase.auth.signInWithPassword({
       email: String(form.get('email')),
       password: String(form.get('password')),
+      options: { captchaToken },
     });
     setPending(false);
+    setAttempt((n) => n + 1);
     if (error) setError(signInErrorMessage(error));
   }
 
@@ -74,7 +79,10 @@ export function SignIn() {
           autoComplete="current-password"
         />
         {error && <ErrorMessage>{error}</ErrorMessage>}
-        <Button disabled={cannotSubmit(pending, fieldsValid)}>Sign in</Button>
+        <Captcha key={attempt} onToken={setCaptchaToken} />
+        <Button disabled={cannotSubmit(pending, fieldsValid) || !captchaToken}>
+          Sign in
+        </Button>
       </form>
       <Link to={FORGOT_PASSWORD_ROUTE_PATH} className="sign-in-link">
         Forgot password?

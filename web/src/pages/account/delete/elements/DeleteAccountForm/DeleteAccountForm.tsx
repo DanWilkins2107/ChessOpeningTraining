@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SIGN_IN_ROUTE_PATH } from '../../../../(auth)/sign-in/router.constants';
 import { Button } from '../../../../../shared/Button/Button';
+import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
 import {
   SIGNED_OUT_ACCOUNT_DELETED,
@@ -16,11 +17,14 @@ import './DeleteAccountForm.css';
 export function DeleteAccountForm() {
   const navigate = useNavigate();
   const [pending, setPending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string>();
   const [password, setPassword] = useState('');
 
   function fail(error: { code?: string }) {
     setPending(false);
+    setAttempt((n) => n + 1);
     setError(deleteAccountErrorMessage(error));
   }
 
@@ -33,6 +37,7 @@ export function DeleteAccountForm() {
     const confirmed = await supabase.auth.signInWithPassword({
       email: data.session!.user.email!,
       password,
+      options: { captchaToken },
     });
     if (confirmed.error) return fail(confirmed.error);
     const deleted = await supabase.rpc('delete_own_account');
@@ -58,7 +63,8 @@ export function DeleteAccountForm() {
         onChange={setPassword}
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
-      <Button variant="danger" disabled={pending || !password}>
+      <Captcha key={attempt} onToken={setCaptchaToken} />
+      <Button variant="danger" disabled={pending || !captchaToken || !password}>
         Delete account
       </Button>
     </form>
