@@ -15,7 +15,12 @@
   flex-basis: 0;
   overflow: hidden;
   text-align: center;
-  white-space: nowrap;
+}
+
+/* Lets a label too wide for its slice wrap out of sight, instead of being cut. */
+.result-bar > span::before {
+  content: '';
+  display: inline-block;
 }
 
 .result-bar-white {
