@@ -1,6 +1,7 @@
 import { useMemo, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { BoardWithEvalBar } from './elements/BoardWithEvalBar/BoardWithEvalBar';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
@@ -60,13 +61,15 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <Board
-            position={position}
-            orientation={side}
-            animatePieces
-            showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
-          />
+          <BoardWithEvalBar engine={engine} orientation={side}>
+            <Board
+              position={position}
+              orientation={side}
+              animatePieces
+              showMoveHints
+              onMove={(move) => dispatch({ type: 'play', move })}
+            />
+          </BoardWithEvalBar>
           <MoveNav
             canBack={state.ply > 0}
             canForward={editorReducer(state, { type: 'forward' }) !== state}
