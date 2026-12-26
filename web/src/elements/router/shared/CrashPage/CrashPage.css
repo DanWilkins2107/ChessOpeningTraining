@@ -1,0 +1,46 @@
+.crash-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--gap-lg);
+  text-align: center;
+}
+
+/* Four squares of a board, with the king toppled across them. */
+.crash-page-board {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+  margin-bottom: var(--gap-lg);
+  border-radius: var(--radius-md);
+  background: repeating-conic-gradient(
+    var(--border) 0% 25%,
+    var(--surface-muted) 0% 50%
+  );
+}
+
+.crash-page-king {
+  width: 6.5rem;
+  height: 6.5rem;
+  transform: rotate(80deg);
+}
+
+.crash-page-heading {
+  line-height: 1.2;
+}
+
+.crash-page-message {
+  max-width: 26rem;
+  margin-top: var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.crash-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-lg);
+}
