@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingStats > matches snapshot 1`] = `
+<div>
+  <dl
+    class="training-stats"
+  >
+    <div>
+      <dt>
+        Total moves trained
+      </dt>
+      <dd>
+        85
+      </dd>
+    </div>
+    <div>
+      <dt>
+        Average score
+      </dt>
+      <dd>
+        75%
+      </dd>
+    </div>
+  </dl>
+</div>
+`;
