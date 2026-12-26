@@ -6,22 +6,36 @@ import { lineMoveName } from '../../elements/NewTreeForm/elements/lineMoveName/l
 const countMoves = (moves: MoveNode[]): number =>
   moves.reduce((total, move) => total + 1 + countMoves(move.children), 0);
 
-// What removing the line would take out: only the moves no other line uses.
-export function lineRemoval({ moves, line }: SourceTree) {
+// What removing the line would take out. Everything removed is in the new tree.
+export function lineRemoval({ moves, line }: SourceTree, keepEarlier: boolean) {
+  const later = findMoveNode(moves, line)?.children ?? [];
+  const movesAfter = countMoves(later);
+  const last = lineMoveName(line);
+  const laterText = movesAfter === 1 ? 'move' : `${movesAfter} moves`;
+
+  // The new tree starts after the current move, so that move stays here.
+  if (!keepEarlier)
+    return {
+      lines: later.map(({ san }) => [...line, san]),
+      movesAfter,
+      removed: `the ${laterText} after ${last}`,
+      emptiesTree: false,
+    };
+
   let first = line.length - 1;
   while (
     first > 0 &&
     findMoveNode(moves, line.slice(0, first))?.children.length === 1
   )
     first--;
-  // The line up to the first removed move
+  // The line up to the first move no other line uses
   const from = line.slice(0, first + 1);
-  const last = lineMoveName(line);
+  const range =
+    first === line.length - 1 ? last : `${lineMoveName(from)} to ${last}`;
   return {
-    from,
-    removed:
-      first === line.length - 1 ? last : `${lineMoveName(from)} to ${last}`,
-    movesAfter: countMoves(findMoveNode(moves, line)?.children ?? []),
+    lines: [from],
+    movesAfter,
+    removed: movesAfter > 0 ? `${range} and the ${laterText} after` : range,
     emptiesTree: first === 0 && moves.length === 1,
   };
 }

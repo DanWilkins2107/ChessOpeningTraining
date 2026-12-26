@@ -6,10 +6,10 @@ import type { SourceTree } from './shared/SourceTree/SourceTree';
 
 type NewTreeToolProps = {
   source: SourceTree;
-  onRemoveLine: (from: string[]) => void;
+  onRemoveLines: (lines: string[][]) => void;
 };
 
-export function NewTreeTool({ source, onRemoveLine }: NewTreeToolProps) {
+export function NewTreeTool({ source, onRemoveLines }: NewTreeToolProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -24,7 +24,7 @@ export function NewTreeTool({ source, onRemoveLine }: NewTreeToolProps) {
       {open && (
         <NewTreeDialog
           source={source}
-          onRemoveLine={onRemoveLine}
+          onRemoveLines={onRemoveLines}
           onClose={() => setOpen(false)}
         />
       )}

@@ -9,26 +9,28 @@ import './NewTreeDialog.css';
 
 type NewTreeDialogProps = {
   source: SourceTree;
-  onRemoveLine: (from: string[]) => void;
+  onRemoveLines: (lines: string[][]) => void;
   onClose: () => void;
 };
 
 export function NewTreeDialog({
   source,
-  onRemoveLine,
+  onRemoveLines,
   onClose,
 }: NewTreeDialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [created, setCreated] = useState<{ id: string; name: string }>();
+  const [keepEarlier, setKeepEarlier] = useState(true);
   const [removeLine, setRemoveLine] = useState(false);
   const [removed, setRemoved] = useState<string>();
   const { createMoveTree, pending, error } = useCreateMoveTree((tree) => {
     setCreated(tree);
     if (!removeLine) return;
-    const removal = lineRemoval(source);
+    const removal = lineRemoval(source, keepEarlier);
+    if (removal.lines.length === 0) return;
     setRemoved(removal.removed);
-    onRemoveLine(removal.from);
+    onRemoveLines(removal.lines);
   });
 
   // Closed rather than just unmounted, so focus returns to the New tree tool.
@@ -52,6 +54,8 @@ export function NewTreeDialog({
           createMoveTree={createMoveTree}
           pending={pending}
           error={error}
+          keepEarlier={keepEarlier}
+          onKeepEarlierChange={setKeepEarlier}
           removeLine={removeLine}
           onRemoveLineChange={setRemoveLine}
           onCancel={close}

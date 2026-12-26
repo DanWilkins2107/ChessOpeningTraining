@@ -14,7 +14,6 @@
 .side-picker-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
@@ -27,6 +26,14 @@
   gap: var(--gap-sm);
   padding: var(--gap-sm);
   cursor: pointer;
+}
+
+.side-picker-option:first-child {
+  border-radius: calc(var(--radius-sm) - 1px) 0 0 calc(var(--radius-sm) - 1px);
+}
+
+.side-picker-option:last-child {
+  border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0;
 }
 
 .side-picker-option + .side-picker-option {

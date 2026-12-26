@@ -78,13 +78,13 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
-              onRemoveLine={(from) =>
+              onRemoveLines={(lines) =>
                 setState((current) =>
-                  deleteCurrentMove({
-                    ...current,
-                    path: from,
-                    ply: from.length,
-                  }),
+                  lines.reduce(
+                    (edited, path) =>
+                      deleteCurrentMove({ ...edited, path, ply: path.length }),
+                    current,
+                  ),
                 )
               }
             />

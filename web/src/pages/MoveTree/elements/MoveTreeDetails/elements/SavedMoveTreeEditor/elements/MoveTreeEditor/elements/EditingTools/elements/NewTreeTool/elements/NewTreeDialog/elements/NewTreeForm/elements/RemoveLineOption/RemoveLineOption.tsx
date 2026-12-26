@@ -1,37 +1,34 @@
-import { useId } from 'react';
-import { ToggleSwitch } from '../../../../../../../../../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
 import type { SourceTree } from '../../../../../../shared/SourceTree/SourceTree';
-import { lineMoveName } from '../lineMoveName/lineMoveName';
 import { lineRemoval } from '../../../../shared/lineRemoval/lineRemoval';
-import './RemoveLineOption.css';
+import { SwitchOption } from '../SwitchOption/SwitchOption';
 
 type RemoveLineOptionProps = {
   source: SourceTree;
+  keepEarlier: boolean;
   checked: boolean;
   onChange: (checked: boolean) => void;
 };
 
 export function RemoveLineOption({
   source,
+  keepEarlier,
   checked,
   onChange,
 }: RemoveLineOptionProps) {
-  const id = useId();
-  const { movesAfter, removed, emptiesTree } = lineRemoval(source);
-  const blocked = movesAfter > 0;
+  const { movesAfter, removed, emptiesTree } = lineRemoval(source, keepEarlier);
+  // Nothing to move: the existing tree keeps the earlier moves.
+  if (!keepEarlier && movesAfter === 0) return null;
 
-  let hint = `Removes ${removed}. Moves used by other lines stay.`;
-  if (emptiesTree) hint = "It's the only line, so the tree will be empty.";
-  if (blocked)
-    hint = `Not available: the ${movesAfter === 1 ? 'move' : `${movesAfter} moves`} after ${lineMoveName(source.line)} would be lost.`;
+  let hint = `Removes ${removed}.`;
+  if (movesAfter > 0) hint = `Moves ${removed} to the new tree.`;
+  if (emptiesTree) hint += ' The existing tree will be empty.';
 
   return (
-    <fieldset className="remove-line-option" disabled={blocked}>
-      <label htmlFor={id} className="remove-line-option-label">
-        Remove this line from {source.name}
-      </label>
-      <ToggleSwitch id={id} checked={checked} onChange={onChange} />
-      <p className="remove-line-option-hint">{hint}</p>
-    </fieldset>
+    <SwitchOption
+      label={`Remove ${keepEarlier ? 'this line' : 'later moves'} from existing move tree`}
+      hint={hint}
+      checked={checked}
+      onChange={onChange}
+    />
   );
 }

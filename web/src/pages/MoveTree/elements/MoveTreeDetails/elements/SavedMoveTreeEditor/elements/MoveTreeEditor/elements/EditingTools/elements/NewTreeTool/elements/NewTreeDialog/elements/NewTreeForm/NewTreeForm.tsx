@@ -4,18 +4,22 @@ import { Button } from '../../../../../../../../../../../../../../../../shared/B
 import { ErrorMessage } from '../../../../../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
+import { linePosition } from '../../../../../../../../../../../../../../../../shared/linePosition/linePosition';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
 import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
+import { SwitchOption } from './elements/SwitchOption/SwitchOption';
 import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from './elements/lineMoveName/lineMoveName';
-import { lineMoves } from './elements/lineMoves/lineMoves';
+import { newTreeMoves } from './elements/newTreeMoves/newTreeMoves';
 import { newTreeName } from './elements/newTreeName/newTreeName';
 import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
 import './NewTreeForm.css';
 
 type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   source: SourceTree;
+  keepEarlier: boolean;
+  onKeepEarlierChange: (keepEarlier: boolean) => void;
   removeLine: boolean;
   onRemoveLineChange: (removeLine: boolean) => void;
   onCancel: () => void;
@@ -26,6 +30,8 @@ export function NewTreeForm({
   createMoveTree,
   pending,
   error,
+  keepEarlier,
+  onKeepEarlierChange,
   removeLine,
   onRemoveLineChange,
   onCancel,
@@ -40,15 +46,15 @@ export function NewTreeForm({
       folderId: source.folderId,
       name,
       side,
-      startFen: source.startFen,
-      moves: lineMoves(source.moves, source.line),
+      startFen: keepEarlier ? source.startFen : linePosition(source.line).value,
+      moves: newTreeMoves(source, keepEarlier, removeLine),
     });
   }
 
   return (
     <form className="new-tree-form" onSubmit={submit}>
       <p className="new-tree-form-start">
-        Starts from <strong>{moveName}</strong>
+        From <strong>{moveName}</strong>
       </p>
       <TextInput
         label="Name"
@@ -60,8 +66,19 @@ export function NewTreeForm({
         onChange={setName}
       />
       <SidePicker side={side} onChange={setSide} />
+      <SwitchOption
+        label="Include earlier moves"
+        hint={
+          keepEarlier
+            ? `Starts at move 1 and includes the moves to ${moveName}.`
+            : `Starts from the position after ${moveName}.`
+        }
+        checked={keepEarlier}
+        onChange={onKeepEarlierChange}
+      />
       <RemoveLineOption
         source={source}
+        keepEarlier={keepEarlier}
         checked={removeLine}
         onChange={onRemoveLineChange}
       />
