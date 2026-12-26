@@ -38,6 +38,7 @@ export function TreeDragProvider({
       delete document.body.dataset.treeDragging;
       document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
     },
+    // Stryker disable next-line ArrayDeclaration: any constant dependency runs this once.
     [],
   );
 
@@ -90,7 +91,7 @@ export function TreeDragProvider({
       event.preventDefault();
       event.stopPropagation();
       // Not the handle: its row can move mid-drag, which would end the capture.
-      area.current?.setPointerCapture(event.pointerId);
+      area.current!.setPointerCapture(event.pointerId);
       lift.current = {
         pointerId: event.pointerId,
         drag: item,
