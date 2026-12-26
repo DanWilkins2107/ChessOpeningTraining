@@ -23,6 +23,7 @@ exports[`PromptTitle > matches snapshot 1`] = `
       </h2>
       <p
         class="prompt-title-detail"
+        title="Caro-Kann"
       >
         Caro-Kann
       </p>
