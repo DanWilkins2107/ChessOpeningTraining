@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <g id="38-heads-brown-s"><circle cy="6.4" r="4"/><path d="M0 8.5C7 13 12 19 12 26.5C12 31.5 9.5 35 7 37H-7C-9.5 35 -12 31.5 -12 26.5C-12 19 -7 13 0 8.5Z"/><rect x="-11" y="38.5" width="22" height="6.5" rx="3"/></g>
+    <mask id="38-heads-brown-m" maskUnits="userSpaceOnUse" x="-20" y="-5" width="40" height="60"><path fill="#fff" d="M-20 -5H20V55H-20Z"/><path d="M-13 12L-1.5 23.5" stroke="#000" stroke-width="4" stroke-linecap="round"/></mask>
+    <g id="38-heads-brown-b" mask="url(#38-heads-brown-m)"><use href="#38-heads-brown-s"/></g>
+    <mask id="38-heads-brown-g" maskUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="70"><path fill="#fff" d="M-10 -10H60V60H-10Z"/><use href="#38-heads-brown-s" x="14" stroke="#000" stroke-width="3.6"/></mask>
+  </defs>
+  <g mask="url(#38-heads-brown-g)"><use href="#38-heads-brown-b" x="34" fill="#2f7a57"/></g>
+  <use href="#38-heads-brown-b" x="14" fill="#b0703a"/>
+</svg>

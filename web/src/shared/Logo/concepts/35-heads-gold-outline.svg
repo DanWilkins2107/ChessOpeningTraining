@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <g id="35-heads-gold-outline-s"><circle cy="6.4" r="4"/><path d="M0 8.5C7 13 12 19 12 26.5C12 31.5 9.5 35 7 37H-7C-9.5 35 -12 31.5 -12 26.5C-12 19 -7 13 0 8.5Z"/><rect x="-11" y="38.5" width="22" height="6.5" rx="3"/></g>
+    <clipPath id="35-heads-gold-outline-c"><circle cy="6.4" r="4"/><path d="M0 8.5C7 13 12 19 12 26.5C12 31.5 9.5 35 7 37H-7C-9.5 35 -12 31.5 -12 26.5C-12 19 -7 13 0 8.5Z"/><rect x="-11" y="38.5" width="22" height="6.5" rx="3"/></clipPath>
+  </defs>
+  <g transform="translate(2.200 1.900) scale(.91)">
+    <g transform="translate(34.5 0)"><use href="#35-heads-gold-outline-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#35-heads-gold-outline-s" fill="#2f7a57"/><path d="M-13 12L-1.5 23.5" clip-path="url(#35-heads-gold-outline-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(13.5 0)"><use href="#35-heads-gold-outline-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#35-heads-gold-outline-s" fill="#ffbf1f"/><path d="M-13 12L-1.5 23.5" clip-path="url(#35-heads-gold-outline-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+</svg>
