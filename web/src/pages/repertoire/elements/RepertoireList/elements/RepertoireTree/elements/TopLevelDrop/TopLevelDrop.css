@@ -1,4 +1,4 @@
 .top-level-drop {
-  padding: var(--gap-sm) 0.75rem;
+  padding: var(--gap-sm);
   color: var(--ink-muted);
 }

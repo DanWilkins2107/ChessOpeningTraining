@@ -1,8 +1,8 @@
 .folder-item-row {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding-right: 0.75rem;
+  gap: var(--gap-xs);
+  padding-right: var(--gap-sm);
   border-radius: var(--radius-sm);
 }
 
