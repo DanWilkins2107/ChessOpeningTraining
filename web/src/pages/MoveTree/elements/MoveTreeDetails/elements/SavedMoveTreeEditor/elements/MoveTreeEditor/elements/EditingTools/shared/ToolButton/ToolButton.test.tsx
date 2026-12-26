@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { DeleteIcon } from '../DeleteIcon/DeleteIcon';
+import { DeleteIcon } from '../../elements/DeleteIcon/DeleteIcon';
 import { ToolButton } from './ToolButton';
 
 it('is styled as dangerous only when asked', () => {

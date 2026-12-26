@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
@@ -18,23 +17,26 @@ import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
-  title: ComponentProps<typeof MoveTreeTitle>;
-  side: Side;
+  id: string;
+  moveTree: MoveTree;
   saved: SavedMoves;
   save: (edited: SavedMoves) => Promise<number>;
+  refetch: () => Promise<unknown>;
 };
 
 export function MoveTreeEditor({
-  title,
-  side,
+  id,
+  moveTree,
   saved,
   save,
+  refetch,
 }: MoveTreeEditorProps) {
+  const { name, side } = moveTree;
   const [state, setState] = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
@@ -61,11 +63,7 @@ export function MoveTreeEditor({
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
-          <MoveTreeTitle
-            id={title.id}
-            name={title.name}
-            refetch={title.refetch}
-          />
+          <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow>
             <Board
               position={position}
@@ -88,6 +86,7 @@ export function MoveTreeEditor({
                 setState={setState}
                 open={toolsOpen}
                 onToggle={() => setToolsOpen(!toolsOpen)}
+                moveTree={moveTree}
                 commentInput={commentInput}
               />
               <MoveList
