@@ -6,6 +6,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
+  /* Breaks a long email address, which would spill out of the card. */
+  overflow-wrap: anywhere;
 }
 
 .check-email-heading {
