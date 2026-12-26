@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import rook from '../../../../../../shared/pieces/bR.svg';
+import rook from '../pieces/bR.svg';
 import { HomeCard } from './HomeCard';
 
 it.each([
