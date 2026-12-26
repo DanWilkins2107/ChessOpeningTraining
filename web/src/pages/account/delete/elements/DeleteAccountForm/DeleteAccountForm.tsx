@@ -43,9 +43,10 @@ export function DeleteAccountForm() {
     if (deleted.error) return fail(deleted.error);
 
     // Leaving first, as Sign out does, so ProtectedLayout's redirect can't win.
+    // flushSync, or signing out can overtake the sign-in page's render.
     await navigate(
       `${SIGN_IN_ROUTE_PATH}?${SIGNED_OUT_PARAM}=${SIGNED_OUT_ACCOUNT_DELETED}`,
-      { replace: true },
+      { replace: true, flushSync: true },
     );
     // The account's sessions went with it, so no scope is needed, unlike Sign out.
     await supabase.auth.signOut();
