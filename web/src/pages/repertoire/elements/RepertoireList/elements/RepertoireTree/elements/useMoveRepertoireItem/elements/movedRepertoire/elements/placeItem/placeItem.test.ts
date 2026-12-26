@@ -107,7 +107,7 @@ it('changes nothing when an item lands where it already is', () => {
 
 it('changes nothing when the item or its target row is gone', () => {
   // Given rows that no longer hold z
-  // When z is dropped, or a is dropped beside z
+  // When z is dropped, or c is dropped beside z
   // Then nothing moves
   expect(
     placeItem(
@@ -120,8 +120,8 @@ it('changes nothing when the item or its target row is gone', () => {
   expect(
     placeItem(
       rows,
-      'a',
-      { mode: 'before', targetId: 'z', parentId: null },
+      'c',
+      { mode: 'after', targetId: 'z', parentId: null },
       parentage,
     ),
   ).toBeNull();

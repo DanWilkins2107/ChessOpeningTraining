@@ -45,10 +45,11 @@ it('says so when there are no top-level folders or move trees', () => {
   // When the list renders
   renderWith({ folders: [], move_trees: [] });
 
-  // Then it shows the empty state
+  // Then it shows the empty state, without taking focus
   expect(
     screen.getByRole('heading', { name: 'Nothing here yet' }),
   ).toBeInTheDocument();
+  expect(document.body).toHaveFocus();
 });
 
 it('lists a folder when there are no move trees', () => {
@@ -169,9 +170,10 @@ it('closes the move tree form when New move tree is pressed again', () => {
   // When the user presses New move tree again
   fireEvent.click(button('New move tree'));
 
-  // Then the form closes
+  // Then the form closes, with focus back on New move tree
   expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument();
   expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
+  expect(button('New move tree')).toHaveFocus();
 });
 
 it('returns focus to New move tree when the form is cancelled', () => {
