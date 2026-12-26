@@ -1,6 +1,10 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
+import {
+  holdCaptcha,
+  passCaptchaWith,
+} from '../../../tests-shared/captchaChecks';
 import {
   fillCredentials,
   submitCredentials,
@@ -14,8 +18,13 @@ import {
   createTestUser,
   registerTestUser,
 } from '../../../tests-shared/testUser';
+import { supabase } from '../../../supabase';
 
 const confirmed = registerTestUser();
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const signInButton = () => screen.getByRole('button', { name: 'Sign in' });
 
@@ -129,7 +138,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(signInButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(signInButton()).toBeEnabled();
+  await vi.waitFor(() => expect(signInButton()).toBeEnabled());
 });
 
 it.each([
@@ -181,4 +190,39 @@ it('asks for email confirmation when the password matches', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'Confirm your email first',
   );
+});
+
+it('keeps sign in disabled until the captcha passes', async () => {
+  // Given a signed-out visitor on sign in, with the captcha still checking
+  holdCaptcha();
+  await renderSettledAt('/sign-in');
+
+  // When they enter a valid email and a password
+  fillCredentials(confirmed.credentials);
+
+  // Then they cannot sign in yet
+  expect(signInButton()).toBeDisabled();
+});
+
+it('sends a new captcha token with each attempt', async () => {
+  // Given a visitor whose first attempt was refused
+  passCaptchaWith('first-token', 'second-token');
+  await renderSettledAt('/sign-in');
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const signIn = vi.spyOn(supabase.auth, 'signInWithPassword');
+  submitCredentials(signInButton(), {
+    ...confirmed.credentials,
+    password: crypto.randomUUID(),
+  });
+  await vi.waitFor(() => expect(signInButton()).toBeEnabled());
+
+  // When they try again
+  fireEvent.click(signInButton());
+
+  // Then each attempt sent its own token
+  expect(
+    signIn.mock.calls.map(([{ options }]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
+  await vi.waitFor(() => expect(signIn).toHaveResolvedTimes(2));
 });

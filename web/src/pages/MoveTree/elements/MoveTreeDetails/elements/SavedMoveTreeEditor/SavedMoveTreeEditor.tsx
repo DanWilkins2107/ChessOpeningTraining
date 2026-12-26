@@ -1,4 +1,5 @@
 import { useMoves } from './shared/useMoves/useMoves';
+import { useSaveMoves } from './elements/useSaveMoves/useSaveMoves';
 import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeLoading } from '../../../../shared/MoveTreeLoading/MoveTreeLoading';
 import type { Side } from '../../../../../../shared/Side/Side';
@@ -16,11 +17,16 @@ export function SavedMoveTreeEditor({
   side,
   refetch,
 }: SavedMoveTreeEditorProps) {
-  const moves = useMoves(id);
-  if (moves === undefined) return <MoveTreeLoading />;
+  const saved = useMoves(id);
+  const save = useSaveMoves(id);
+  if (saved === undefined) return <MoveTreeLoading />;
 
-  // TODO eda2ad16 2027-02-20: save edits. For now they're lost on leaving.
   return (
-    <MoveTreeEditor title={{ id, name, refetch }} side={side} moves={moves} />
+    <MoveTreeEditor
+      title={{ id, name, refetch }}
+      side={side}
+      saved={saved}
+      save={save}
+    />
   );
 }

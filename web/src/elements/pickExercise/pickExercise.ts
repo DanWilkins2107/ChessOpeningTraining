@@ -1,18 +1,16 @@
 // fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import type { Exercise } from '../../shared/Exercise/Exercise';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import { nextPool } from './elements/nextPool/nextPool';
 import { recencyWeight } from './shared/recencyWeight/recencyWeight';
-import type { Side } from '../../shared/Side/Side';
 import type { TrainingSession } from './shared/TrainingSession/TrainingSession';
 import { weighExercises } from './elements/weighExercises/weighExercises';
 
-type Trees = Record<Side, MoveNode[]>;
 type Candidate = ReturnType<typeof weighExercises>[number];
 type Pick = { exercise: Exercise; session: TrainingSession };
 
 export const pickExercise = (
-  trees: Trees,
+  trees: CombinedMoveTrees[],
   session: TrainingSession,
   random: () => number = Math.random,
 ): Pick | undefined => {
@@ -32,7 +30,7 @@ export const pickExercise = (
 const weighFinished = ({ exercises, history }: TrainingSession): Candidate[] =>
   exercises
     .filter((exercise) => exercise.status === 'finished')
-    .map(({ type, side, path }) => ({ type, side, path }))
+    .map(({ type, side, startFen, path }) => ({ type, side, startFen, path }))
     .map((exercise) => ({
       exercise,
       weight: recencyWeight(exercise, history),
