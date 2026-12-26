@@ -1,0 +1,22 @@
+.page-card {
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: var(--gap-xl);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.page-card-wide {
+  max-width: 28rem;
+}
+
+.page-card-heading {
+  margin-bottom: var(--gap-md);
+  font-size: var(--text-lg);
+}
+
+.page-card-heading-danger {
+  color: var(--danger);
+}
