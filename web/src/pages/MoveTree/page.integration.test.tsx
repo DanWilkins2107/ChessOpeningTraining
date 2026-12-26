@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { move } from '../../tests-shared/moveNode';
 import { renameMoveTree } from '../../tests-shared/renameMoveTree';
 import { renderAt } from '../../tests-shared/renderAt';
@@ -97,17 +98,6 @@ function stallMoveTreeRequests() {
   // in between. Other requests are sent for real.
   vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
     isMoveTreeRequest(input) ? new Promise(() => {}) : realFetch(input, init),
-  );
-}
-
-function failRequests(isFailing: (input: RequestInfo | URL) => boolean) {
-  const realFetch = window.fetch;
-  // mock-reason: the local server has no way to make these requests fail.
-  // Other requests are sent for real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isFailing(input)
-      ? Promise.resolve(new Response('{}', { status: 500 }))
-      : realFetch(input, init),
   );
 }
 
@@ -257,7 +247,7 @@ it.each([
 it('shows a load error when the request fails', async () => {
   // Given a signed-in owner, and move tree requests failing on the server
   await moveTreeOwner.signIn();
-  failRequests(isMoveTreeRequest);
+  failRequestsTo('/rest/v1/move_trees');
 
   // When their move tree page renders
   await renderPageAt(`/tree/${mainLineId}`);
