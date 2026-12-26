@@ -1,14 +1,20 @@
 .training-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-xl);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap-md);
   margin: 0;
+  padding: var(--gap-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
 }
 
 /* The number reads first, with its label beneath. */
 .training-stats div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
 }
 
 .training-stats dt {
@@ -24,6 +30,11 @@
 
 @media (max-width: 760px) {
   .training-stats {
-    gap: var(--gap-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Five stats in two columns: the first takes a row to itself. */
+  .training-stats div:first-child {
+    grid-column: 1 / -1;
   }
 }

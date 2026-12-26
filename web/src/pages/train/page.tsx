@@ -4,9 +4,11 @@ import { TRAIN_SESSION_ROUTE_PATH } from '../train-session/router.constants';
 import { BarChart } from './elements/BarChart/BarChart';
 import { DailyTestPanel } from './elements/DailyTestPanel/DailyTestPanel';
 import {
+  STUB_ACCURACY,
   STUB_DAILY_TEST,
   STUB_MOVES,
   STUB_SCORES,
+  STUB_STREAK_DAYS,
 } from './elements/stubProgress/stubProgress.constants';
 import { TrainingStats } from './elements/TrainingStats/TrainingStats';
 import './page.css';
@@ -37,7 +39,12 @@ export function Training() {
           unit="%"
         />
       </div>
-      <TrainingStats moves={STUB_MOVES} scores={STUB_SCORES} />
+      <TrainingStats
+        moves={STUB_MOVES}
+        accuracy={STUB_ACCURACY}
+        streakDays={STUB_STREAK_DAYS}
+        scores={STUB_SCORES}
+      />
     </div>
   );
 }

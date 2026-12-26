@@ -2,19 +2,34 @@ import './TrainingStats.css';
 
 type TrainingStatsProps = {
   moves: number[];
+  accuracy: number;
+  streakDays: number;
   // null: no test finished that day.
   scores: (number | null)[];
 };
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
-export function TrainingStats({ moves, scores }: TrainingStatsProps) {
+export function TrainingStats({
+  moves,
+  accuracy,
+  streakDays,
+  scores,
+}: TrainingStatsProps) {
   const finished = scores.filter((score) => score !== null);
   return (
     <dl className="training-stats">
       <div>
-        <dt>Total moves trained</dt>
+        <dt>Moves trained</dt>
         <dd>{sum(moves)}</dd>
+      </div>
+      <div>
+        <dt>Move accuracy</dt>
+        <dd>{`${accuracy}%`}</dd>
+      </div>
+      <div>
+        <dt>Training streak</dt>
+        <dd>{streakDays === 1 ? '1 day' : `${streakDays} days`}</dd>
       </div>
       <div>
         <dt>Average score</dt>
@@ -23,6 +38,10 @@ export function TrainingStats({ moves, scores }: TrainingStatsProps) {
             ? '–'
             : `${Math.round(sum(finished) / finished.length)}%`}
         </dd>
+      </div>
+      <div>
+        <dt>Tests completed</dt>
+        <dd>{finished.length}</dd>
       </div>
     </dl>
   );

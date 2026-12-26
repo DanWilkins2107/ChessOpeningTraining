@@ -571,10 +571,26 @@ exports[`Training > matches snapshot 1`] = `
     >
       <div>
         <dt>
-          Total moves trained
+          Moves trained
         </dt>
         <dd>
           257
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Move accuracy
+        </dt>
+        <dd>
+          84%
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Training streak
+        </dt>
+        <dd>
+          4 days
         </dd>
       </div>
       <div>
@@ -583,6 +599,14 @@ exports[`Training > matches snapshot 1`] = `
         </dt>
         <dd>
           76%
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Tests completed
+        </dt>
+        <dd>
+          5
         </dd>
       </div>
     </dl>
