@@ -1,4 +1,3 @@
-import rook from '../pieces/bR.svg';
 import './PlayProgress.css';
 
 type PlayProgressProps = {
@@ -21,7 +20,6 @@ const segmentState = (index: number, done: number) => {
 export function PlayProgress({ tone, heading, count, bar }: PlayProgressProps) {
   return (
     <section className="play-progress" data-tone={tone}>
-      <img src={rook} alt="" className="play-progress-piece" />
       <h1 className="play-progress-heading">{heading}</h1>
       <p className="play-progress-count">{count}</p>
       {bar && (

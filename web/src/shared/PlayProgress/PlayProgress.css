@@ -1,5 +1,4 @@
 .play-progress {
-  position: relative;
   padding: 20px 24px 24px;
   color: var(--surface-raised);
 }
@@ -10,17 +9,6 @@
 
 .play-progress[data-tone='accent'] {
   background: var(--accent);
-}
-
-.play-progress-piece {
-  position: absolute;
-  inset-block: 0;
-  right: 16px;
-  margin-block: auto;
-  width: 48px;
-  height: 48px;
-  filter: brightness(0) invert(1);
-  opacity: 0.3;
 }
 
 .play-progress-heading {
@@ -37,7 +25,6 @@
 }
 
 .play-progress-segments {
-  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -82,14 +69,6 @@
   .play-progress-segments {
     margin-top: 8px;
   }
-
-  /* Centred above the bar, which it would otherwise touch. */
-  .play-progress-piece {
-    bottom: 22px;
-    right: 12px;
-    width: 30px;
-    height: 30px;
-  }
 }
 
 @media (max-width: 760px) and (max-height: 780px) {
@@ -103,11 +82,5 @@
 
   .play-progress-segments {
     margin-top: 4px;
-  }
-
-  .play-progress-piece {
-    bottom: 18px;
-    width: 24px;
-    height: 24px;
   }
 }

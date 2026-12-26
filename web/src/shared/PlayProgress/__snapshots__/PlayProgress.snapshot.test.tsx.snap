@@ -6,11 +6,6 @@ exports[`PlayProgress > matches snapshot with a bar 1`] = `
     class="play-progress"
     data-tone="ink"
   >
-    <img
-      alt=""
-      class="play-progress-piece"
-      src="/src/shared/pieces/bR.svg"
-    />
     <h1
       class="play-progress-heading"
     >
@@ -52,11 +47,6 @@ exports[`PlayProgress > matches snapshot without a bar 1`] = `
     class="play-progress"
     data-tone="accent"
   >
-    <img
-      alt=""
-      class="play-progress-piece"
-      src="/src/shared/pieces/bR.svg"
-    />
     <h1
       class="play-progress-heading"
     >
