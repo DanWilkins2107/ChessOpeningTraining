@@ -23,9 +23,7 @@ export function placeItem<T extends Item>(
   const siblingsOf = (list: T[]) =>
     list.filter((candidate) => parentOf(candidate) === drop.parentId);
   const position = siblingsOf(placed).indexOf(moved);
-  const unchanged =
-    parentOf(item) === drop.parentId &&
-    siblingsOf(items).indexOf(item) === position;
+  const unchanged = siblingsOf(items).indexOf(item) === position;
   return unchanged ? null : { items: placed, position };
 }
 

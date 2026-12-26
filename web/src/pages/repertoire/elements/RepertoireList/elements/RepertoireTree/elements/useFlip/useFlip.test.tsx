@@ -9,14 +9,15 @@ const flipScotch = buildRepertoireMoveTree({ id: 't2', name: 'Scotch' });
 const flipSicilian = buildRepertoireMoveTree({ id: 't3', name: 'Sicilian' });
 
 let reducedMotion = false;
+let rowLeft = 10;
 
 beforeEach(() => {
-  // mock-reason: jsdom lays nothing out; each row is 40px tall, 10px in, and
+  // mock-reason: jsdom lays nothing out; each row is 40px tall, rowLeft in, and
   // stacked in document order.
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
     function (this: HTMLElement) {
       const index = [...(this.parentElement?.children ?? [])].indexOf(this);
-      return new DOMRect(10, index * 40, 300, 40);
+      return new DOMRect(rowLeft, index * 40, 300, 40);
     },
   );
   // jsdom has no media queries or Web Animations.
@@ -29,6 +30,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   reducedMotion = false;
+  rowLeft = 10;
 });
 
 function FlipList({ moveTrees }: { moveTrees: RepertoireMoveTree[] }) {
@@ -65,6 +67,26 @@ it('slides rows that moved from where they were noted', () => {
   expect(Element.prototype.animate).toHaveBeenCalledWith(
     [{ transform: 'translate(0px, 80px)' }, { transform: 'none' }],
     { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+  );
+  expect(Element.prototype.animate).toHaveBeenCalledWith(
+    [{ transform: 'translate(0px, -40px)' }, { transform: 'none' }],
+    expect.anything(),
+  );
+});
+
+it('slides rows that only moved sideways', () => {
+  // Given Jobava, with its row noted
+  const { rerender } = render(<FlipList moveTrees={[flipJobava]} />);
+  fireEvent.click(screen.getByRole('list'));
+
+  // When it moves 20px right at the same height
+  rowLeft = 30;
+  rerender(<FlipList moveTrees={[flipJobava]} />);
+
+  // Then it slides across
+  expect(Element.prototype.animate).toHaveBeenCalledWith(
+    [{ transform: 'translate(-20px, 0px)' }, { transform: 'none' }],
+    expect.anything(),
   );
 });
 

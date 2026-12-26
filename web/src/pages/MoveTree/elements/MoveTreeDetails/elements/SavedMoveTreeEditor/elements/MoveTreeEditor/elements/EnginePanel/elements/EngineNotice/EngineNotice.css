@@ -1,5 +1,5 @@
 .engine-notice {
-  padding: var(--gap-lg) var(--gap-md);
+  padding: var(--gap-xl) var(--gap-md);
   color: var(--ink-muted);
   text-align: center;
 }
