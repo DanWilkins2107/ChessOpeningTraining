@@ -17,6 +17,12 @@
   text-decoration: none;
   /* On narrow screens the wordmark gives way to the nav, cut short with an ellipsis. */
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.root-layout-name {
   overflow: hidden;
   text-overflow: ellipsis;
 }
