@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest';
+import { fakeCloudflare } from './fakeCloudflare';
 
 // jsdom doesn't lay pages out, so it has no scrollIntoView.
 Element.prototype.scrollIntoView = () => {};
@@ -14,3 +15,6 @@ HTMLDialogElement.prototype.close = function () {
 
 // jsdom loads no fonts, so it has no document.fonts.
 Object.defineProperty(document, 'fonts', { value: new EventTarget() });
+
+// jsdom loads no scripts, so Cloudflare's captcha never arrives.
+window.turnstile = fakeCloudflare.turnstile;
