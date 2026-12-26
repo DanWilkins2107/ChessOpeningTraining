@@ -14,7 +14,7 @@ const showToken = (token: InlineToken) => {
   if (token.kind === 'number') return token.text;
   if (token.kind === 'move') return token.move.san;
   if (token.kind === 'comment') return `{${token.move.comment}}`;
-  return { open: '(', close: ')' }[token.kind];
+  return { openBracket: '(', closeBracket: ')' }[token.kind];
 };
 
 const showRow = ({ number, white, black }: MoveRow) =>
