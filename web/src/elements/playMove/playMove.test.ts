@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
 import { playMove } from './playMove';
+import { START_FEN } from '../../tests-shared/startPosition';
 
 const linePlay = {
   type: 'line' as const,
   side: 'white' as const,
+  startFen: START_FEN,
   toPlay: [['e4'], ['e4', 'e5', 'Nf3']],
   done: [],
   missed: false,
@@ -12,6 +14,7 @@ const linePlay = {
 const splitPlay = {
   type: 'split' as const,
   side: 'white' as const,
+  startFen: START_FEN,
   toPlay: [
     ['e4', 'e5'],
     ['e4', 'c5'],
@@ -28,7 +31,9 @@ it('scores a first try as right and moves on', () => {
 
   // Then it scores as right and 2.Nf3 is next
   expect(answer).toBe('right');
-  expect(scored).toEqual([{ side: 'white', path: ['e4'], correct: true }]);
+  expect(scored).toEqual([
+    { side: 'white', startFen: START_FEN, path: ['e4'], correct: true },
+  ]);
   expect(play.toPlay).toEqual([['e4', 'e5', 'Nf3']]);
 });
 
@@ -54,10 +59,10 @@ it('scores a second try as wrong, but not the move after it', () => {
 
   // Then only the first of them scores as wrong, and the split is over
   expect(first.scored).toEqual([
-    { side: 'white', path: ['e4', 'c5'], correct: false },
+    { side: 'white', startFen: START_FEN, path: ['e4', 'c5'], correct: false },
   ]);
   expect(second.scored).toEqual([
-    { side: 'white', path: ['e4', 'e5'], correct: true },
+    { side: 'white', startFen: START_FEN, path: ['e4', 'e5'], correct: true },
   ]);
   expect(second.play.toPlay).toEqual([]);
 });
