@@ -71,6 +71,14 @@
     margin: 0 10px 0 0;
   }
 
+  .play-progress[data-tone='accent'] .play-progress-heading {
+    margin-right: var(--gap-md);
+  }
+
+  .play-progress[data-tone='accent'] .play-progress-count {
+    margin-top: 0;
+  }
+
   .play-progress-segments {
     margin-top: 8px;
   }
@@ -101,30 +109,5 @@
     bottom: 18px;
     width: 24px;
     height: 24px;
-  }
-}
-
-/* On phones, training is just a heading. */
-@media (max-width: 760px) {
-  .play-progress[data-tone='accent'] {
-    padding: 0;
-    background: none;
-    color: inherit;
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-heading {
-    margin: 0;
-    font-size: var(--text-xl);
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-count,
-  .play-progress[data-tone='accent'] .play-progress-piece {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) and (max-height: 780px) {
-  .play-progress[data-tone='accent'] .play-progress-heading {
-    font-size: var(--text-lg);
   }
 }
