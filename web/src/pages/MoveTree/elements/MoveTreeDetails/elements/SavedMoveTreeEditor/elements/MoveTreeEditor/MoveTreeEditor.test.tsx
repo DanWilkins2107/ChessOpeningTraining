@@ -31,11 +31,13 @@ const renderEditor = async (moves: MoveNode[] = []) => {
   render(
     withQueryClient(
       <MoveTreeEditor
-        id="e5f6"
-        name="Italian"
+        title={{
+          id: 'e5f6',
+          name: 'Italian',
+          refetch: () => Promise.resolve(),
+        }}
         side="white"
         moves={moves}
-        refetch={() => Promise.resolve()}
       />,
     ),
   );

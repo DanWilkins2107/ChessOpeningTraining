@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useRef, useState } from 'react';
+import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
@@ -18,20 +19,12 @@ import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
-  id: string;
-  name: string;
+  title: ComponentProps<typeof MoveTreeTitle>;
   side: Side;
   moves: MoveNode[];
-  refetch: () => Promise<unknown>;
 };
 
-export function MoveTreeEditor({
-  id,
-  name,
-  side,
-  moves,
-  refetch,
-}: MoveTreeEditorProps) {
+export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
     tree: moves,
     path: [],
@@ -62,7 +55,11 @@ export function MoveTreeEditor({
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
-          <MoveTreeTitle id={id} name={name} refetch={refetch} />
+          <MoveTreeTitle
+            id={title.id}
+            name={title.name}
+            refetch={title.refetch}
+          />
           <Board
             position={position}
             orientation={side}

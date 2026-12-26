@@ -21,12 +21,6 @@ export function SavedMoveTreeEditor({
 
   // TODO eda2ad16 2027-02-20: save edits. For now they're lost on leaving.
   return (
-    <MoveTreeEditor
-      id={id}
-      name={name}
-      side={side}
-      moves={moves}
-      refetch={refetch}
-    />
+    <MoveTreeEditor title={{ id, name, refetch }} side={side} moves={moves} />
   );
 }
