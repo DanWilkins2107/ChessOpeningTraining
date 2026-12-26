@@ -3,6 +3,10 @@ import { expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import { deepSidelines } from '../../../../../../../../tests-shared/deepSidelines';
+import {
+  editorState,
+  heldEditorState,
+} from '../../../../../../../../tests-shared/editorState';
 import { MoveList } from './MoveList';
 
 // 1. e4 e5 (1... c5 2. Nf3) 2. Nf3
@@ -14,9 +18,8 @@ const listedSans = () =>
 it('lists the main line and its sidelines in order', () => {
   render(
     <MoveList
-      tree={TREE}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(TREE, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -27,9 +30,8 @@ it('lists the main line and its sidelines in order', () => {
 it('marks the current move', () => {
   render(
     <MoveList
-      tree={TREE}
-      current={['e4', 'c5', 'Nf3']}
-      onJump={() => {}}
+      state={editorState(TREE, ['e4', 'c5', 'Nf3'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -43,27 +45,25 @@ it('marks the current move', () => {
 });
 
 it('jumps to a move when it is clicked', () => {
-  const onJump = vi.fn();
+  const { held, setState } = heldEditorState(editorState(TREE, []));
   render(
     <MoveList
-      tree={TREE}
-      current={[]}
-      onJump={onJump}
+      state={held.state}
+      setState={setState}
       onEditComment={() => {}}
     />,
   );
 
   fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
-  expect(onJump).toHaveBeenCalledWith(['e4', 'c5']);
+  expect(held.state).toEqual(editorState(TREE, ['e4', 'c5']));
 });
 
 it('names each move with its number and side', () => {
   render(
     <MoveList
-      tree={TREE}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(TREE, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -78,9 +78,8 @@ it('names each move with its number and side', () => {
 it('marks a missing white move with an ellipsis', () => {
   render(
     <MoveList
-      tree={TREE}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(TREE, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -94,9 +93,8 @@ it('marks a missing white move with an ellipsis', () => {
 it('writes deep sidelines inline, in brackets', () => {
   render(
     <MoveList
-      tree={deepSidelines}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(deepSidelines, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -113,18 +111,16 @@ it('scrolls the current move into view when it changes', () => {
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
     <MoveList
-      tree={TREE}
-      current={['e4']}
-      onJump={() => {}}
+      state={editorState(TREE, ['e4'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
 
   rerender(
     <MoveList
-      tree={TREE}
-      current={['e4', 'c5']}
-      onJump={() => {}}
+      state={editorState(TREE, ['e4', 'c5'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -138,9 +134,8 @@ it('scrolls the current move into view when the tree is reordered', () => {
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
     <MoveList
-      tree={TREE}
-      current={['e4', 'c5']}
-      onJump={() => {}}
+      state={editorState(TREE, ['e4', 'c5'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -151,9 +146,8 @@ it('scrolls the current move into view when the tree is reordered', () => {
   ];
   rerender(
     <MoveList
-      tree={reordered}
-      current={['e4', 'c5']}
-      onJump={() => {}}
+      state={editorState(reordered, ['e4', 'c5'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -169,9 +163,8 @@ it('shows a comment under its move, breaking the row', () => {
   // When it is listed
   render(
     <MoveList
-      tree={tree}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(tree, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -188,9 +181,8 @@ it('asks to edit the comment that is clicked', () => {
   ];
   render(
     <MoveList
-      tree={tree}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(tree, [])}
+      setState={() => {}}
       onEditComment={onEditComment}
     />,
   );
@@ -230,9 +222,8 @@ it('writes a comment in a deep sideline inline', () => {
   // When it is listed
   render(
     <MoveList
-      tree={tree}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(tree, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -250,9 +241,8 @@ it('stays put while a comment is typed', () => {
   // Given the current move, already scrolled to
   const { rerender } = render(
     <MoveList
-      tree={[move('e4')]}
-      current={['e4']}
-      onJump={() => {}}
+      state={editorState([move('e4')], ['e4'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -261,9 +251,8 @@ it('stays put while a comment is typed', () => {
   // When its comment changes
   rerender(
     <MoveList
-      tree={[{ ...move('e4'), comment: 'B' }]}
-      current={['e4']}
-      onJump={() => {}}
+      state={editorState([{ ...move('e4'), comment: 'B' }], ['e4'])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
