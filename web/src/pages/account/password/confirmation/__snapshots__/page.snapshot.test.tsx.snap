@@ -3,7 +3,7 @@
 exports[`ChangePasswordConfirmation > matches snapshot 1`] = `
 <div>
   <form
-    class="reauthentication-code-form"
+    class="form-column"
   >
     <p>
       We've emailed you a code to confirm it's you

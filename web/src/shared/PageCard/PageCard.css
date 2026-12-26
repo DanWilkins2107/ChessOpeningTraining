@@ -1,4 +1,4 @@
-.set-new-password-card {
+.page-card {
   max-width: 24rem;
   margin-inline: auto;
   padding: var(--gap-xl);
@@ -8,13 +8,15 @@
   box-shadow: var(--shadow);
 }
 
-.set-new-password-heading {
+.page-card-wide {
+  max-width: 28rem;
+}
+
+.page-card-heading {
   margin-bottom: var(--gap-md);
   font-size: var(--text-lg);
 }
 
-.set-new-password-link {
-  display: block;
-  margin-top: var(--gap-md);
-  font-size: var(--text-sm);
+.page-card-heading-danger {
+  color: var(--danger);
 }

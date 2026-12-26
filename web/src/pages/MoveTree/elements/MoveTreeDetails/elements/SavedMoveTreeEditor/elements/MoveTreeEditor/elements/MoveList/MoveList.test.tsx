@@ -264,9 +264,8 @@ it('stays put while a comment is typed', () => {
 it('writes only the deep sidelines inline', () => {
   render(
     <MoveList
-      tree={deepSidelines}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(deepSidelines, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -314,9 +313,8 @@ it.each([
   // Given a listed move
   const list = (tree: MoveNode[]) => (
     <MoveList
-      tree={tree}
-      current={[]}
-      onJump={() => {}}
+      state={editorState(tree, [])}
+      setState={() => {}}
       onEditComment={() => {}}
     />
   );

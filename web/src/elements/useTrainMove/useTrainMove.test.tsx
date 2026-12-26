@@ -7,6 +7,7 @@ import { Side } from '../../shared/Side/Side';
 import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
 import { buildUser } from '../../tests-shared/buildUser';
 import { chosenTree, move } from '../../tests-shared/moveNode';
+import { neverSettles } from '../../tests-shared/neverSettles';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
 import { START_FEN } from '../../tests-shared/startPosition';
 import { useTrainMove } from './useTrainMove';
@@ -14,8 +15,6 @@ import { useTrainMove } from './useTrainMove';
 afterEach(() => {
   vi.restoreAllMocks();
 });
-
-const neverSettles = () => new Promise<never>(() => {});
 
 it('leaves other queries loading', async () => {
   // Given loaded confidences and another query still loading

@@ -1,4 +1,4 @@
-.reauthentication-code-form {
+.form-column {
   display: flex;
   flex-direction: column;
   gap: var(--gap-md);

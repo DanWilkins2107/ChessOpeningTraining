@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormColumn > matches snapshot 1`] = `
+<div>
+  <form
+    class="form-column"
+  >
+    Fields
+  </form>
+</div>
+`;

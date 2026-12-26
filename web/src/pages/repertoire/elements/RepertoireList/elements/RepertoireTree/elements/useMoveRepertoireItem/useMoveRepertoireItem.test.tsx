@@ -7,6 +7,7 @@ import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../../../../../elements/c
 import { authUserQuery } from '../../../../../../../../shared/authUserQuery/authUserQuery';
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildUser } from '../../../../../../../../tests-shared/buildUser';
+import { neverSettles } from '../../../../../../../../tests-shared/neverSettles';
 import { useRepertoire } from '../../../../../../../../shared/useRepertoire/useRepertoire';
 import { REPERTOIRE_QUERY_KEY } from '../../../../../../../../shared/useRepertoire/useRepertoire.constants';
 import { useMoveRepertoireItem } from './useMoveRepertoireItem';
@@ -14,8 +15,6 @@ import { useMoveRepertoireItem } from './useMoveRepertoireItem';
 afterEach(() => {
   vi.restoreAllMocks();
 });
-
-const neverSettles = () => new Promise<void>(() => {});
 
 // London, Caro-Kann and Slav, in that order, with every request held until the
 // test answers it.
