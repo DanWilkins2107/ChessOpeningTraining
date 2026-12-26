@@ -17,6 +17,6 @@
 
 @media (max-width: 360px) {
   .book-table-head th {
-    padding-inline: 0.25rem;
+    padding-inline: var(--gap-xs);
   }
 }
