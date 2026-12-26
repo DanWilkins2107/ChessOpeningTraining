@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../elements/createQueryClient/createQueryClient';
 import { LoadBoundary } from '../LoadBoundary/LoadBoundary';
 import { buildConfidence } from '../Confidence/Confidence.builder.test';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
@@ -28,19 +29,6 @@ function renderConfidences() {
     </QueryClientProvider>,
   );
   return client;
-}
-
-function failTheConfidencesRequest() {
-  const realFetch = window.fetch;
-  // mock-reason: the local database cannot be made to fail on demand. Only the
-  // confidences request is failed; everything else is real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/rest/v1/rpc/get_confidences')
-      ? Promise.resolve(
-          Response.json({ message: 'Server down' }, { status: 500 }),
-        )
-      : realFetch(input, init),
-  );
 }
 
 it("loads the user's confidences folded from their training", async () => {
@@ -73,7 +61,7 @@ it("fails with the server's error when the request fails", async () => {
   // Given a signed-in user, and a server that fails to load confidences
   const trainer = await createTestUser();
   await trainer.signIn();
-  failTheConfidencesRequest();
+  failRequestsTo('/rest/v1/rpc/get_confidences');
 
   // When their confidences load
   const client = renderConfidences();

@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ToggleSwitch > matches snapshot 1`] = `
+<div>
+  <button
+    aria-checked="false"
+    class="toggle-switch"
+    id="hints"
+    role="switch"
+    type="button"
+  />
+</div>
+`;
+
+exports[`ToggleSwitch > matches snapshot when small and on 1`] = `
+<div>
+  <button
+    aria-checked="true"
+    aria-label="Engine"
+    class="toggle-switch toggle-switch-small"
+    role="switch"
+    type="button"
+  />
+</div>
+`;
