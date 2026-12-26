@@ -8,6 +8,7 @@ import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
+import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
@@ -35,7 +36,10 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useEditorState(saved, save);
+  const [state, setState, capError, closeCapError] = useEditorState(
+    saved,
+    save,
+  );
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
@@ -76,6 +80,9 @@ export function MoveTreeEditor({
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
+          {capError && (
+            <CapErrorNotice message={capError} onClose={closeCapError} />
+          )}
         </div>
       }
     >

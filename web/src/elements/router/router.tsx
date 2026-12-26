@@ -38,6 +38,7 @@ import { DailyTestPage } from '../../pages/daily-test/page';
 import { DAILY_TEST_ROUTE_PATH } from '../../pages/daily-test/router.constants';
 import { TrainSession } from '../../pages/train-session/page';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../pages/train-session/router.constants';
+import { PrototypeDemo } from '../../pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/PrototypeDemo';
 
 export const router = createBrowserRouter([
   {
@@ -45,6 +46,8 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <AppCrash />,
     children: [
+      // PROTOTYPE: for screenshots
+      { path: 'cap-demo', element: <PrototypeDemo /> },
       {
         errorElement: <CrashPage />,
         children: [

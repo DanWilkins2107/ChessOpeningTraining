@@ -10,7 +10,15 @@ import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
-function createAutosave(loadedVersion: number, save: Save) {
+type OnSaved = (moves: MoveNode[]) => void;
+type OnCapError = (message: string) => void;
+
+function createAutosave(
+  loadedVersion: number,
+  save: Save,
+  onSaved: OnSaved,
+  onCapError: OnCapError,
+) {
   let version = loadedVersion;
   let unconfirmed: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
@@ -29,6 +37,7 @@ function createAutosave(loadedVersion: number, save: Save) {
       throw error;
     });
     unconfirmed = undefined;
+    onSaved(moves);
   };
 
   const saveInOrder = async (moves: MoveNode[]) => {
@@ -46,8 +55,13 @@ function createAutosave(loadedVersion: number, save: Save) {
     }
     saving = true;
     void saveInOrder(moves)
-      .catch(({ code }: PostgrestError) => {
+      .catch(({ code, message }: PostgrestError) => {
         refused = code === CONFLICT;
+        if (code !== CHECK_VIOLATION) return;
+        // Later edits were built on the refused ones, so they go too.
+        cancel();
+        queued = undefined;
+        onCapError(message);
       })
       .finally(() => {
         saving = false;
@@ -68,9 +82,14 @@ function createAutosave(loadedVersion: number, save: Save) {
   return { autosave, cancel };
 }
 
-export function useAutosave(loadedVersion: number, save: Save) {
+export function useAutosave(
+  loadedVersion: number,
+  save: Save,
+  onSaved: OnSaved,
+  onCapError: OnCapError,
+) {
   const [{ autosave, cancel }] = useState(() =>
-    createAutosave(loadedVersion, save),
+    createAutosave(loadedVersion, save, onSaved, onCapError),
   );
 
   // A save starting after the editor closes could land after the tree is

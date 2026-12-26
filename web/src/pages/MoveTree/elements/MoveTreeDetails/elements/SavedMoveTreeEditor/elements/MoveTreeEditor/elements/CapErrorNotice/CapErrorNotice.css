@@ -1,0 +1,41 @@
+/* Floats over the page, so it's seen at any scroll position and the board
+   doesn't move when it appears. */
+.cap-error-notice {
+  position: fixed;
+  z-index: 10;
+  bottom: var(--gap-lg);
+  left: 50%;
+  translate: -50% 0;
+  width: min(32rem, 100vw - 2 * var(--gap-md));
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-md);
+  padding: var(--gap-md) var(--gap-lg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  background: var(--danger-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.cap-error-notice-text {
+  flex: 1;
+}
+
+.cap-error-notice-title {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.cap-error-notice-close {
+  padding: 0 var(--gap-xs);
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cap-error-notice-close:hover {
+  color: var(--danger);
+}
