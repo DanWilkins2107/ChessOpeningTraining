@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
+import { passCaptchaWith } from '../../../tests-shared/captchaChecks';
 import { pathOf, renderAt } from '../../../tests-shared/renderAt';
 import { supabase } from '../../../supabase';
 
@@ -74,6 +75,7 @@ it('links the reset email to set new password', async () => {
 
   // Then the reset link points at set new password
   expect(sendReset).toHaveBeenCalledWith(email, {
+    captchaToken: 'stub-token',
     redirectTo: `${window.location.origin}/set-new-password`,
   });
   await screen.findByText(
@@ -107,7 +109,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(sendButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(sendButton()).toBeEnabled();
+  await vi.waitFor(() => expect(sendButton()).toBeEnabled());
 });
 
 it('links back to sign in', async () => {
@@ -120,4 +122,26 @@ it('links back to sign in', async () => {
 
   // Then they are at sign in
   expect(pathOf(memoryRouter)).toBe('/sign-in');
+});
+
+it('sends a new captcha token with each attempt', async () => {
+  // Given a visitor whose first attempt failed, for want of a valid email
+  passCaptchaWith('first-token', 'second-token');
+  renderAt('/forgot-password');
+  await authSettled();
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const sendReset = vi.spyOn(supabase.auth, 'resetPasswordForEmail');
+  const form = sendButton().closest('form')!;
+  fireEvent.submit(form);
+  await vi.waitFor(() => expect(sendButton()).toBeEnabled());
+
+  // When they try again
+  fireEvent.submit(form);
+
+  // Then each attempt sent its own token
+  expect(
+    sendReset.mock.calls.map(([, options]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
+  await vi.waitFor(() => expect(sendReset).toHaveResolvedTimes(2));
 });
