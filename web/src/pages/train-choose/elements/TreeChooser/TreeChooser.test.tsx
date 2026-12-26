@@ -11,18 +11,18 @@ import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepert
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { TreeChooser } from './TreeChooser';
 
-const sicilian = buildRepertoireFolder({ id: 'sicilian', name: 'Sicilian' });
-const najdorf = buildRepertoireMoveTree({
+const filedFolder = buildRepertoireFolder({ id: 'sicilian', name: 'Sicilian' });
+const filedTree = buildRepertoireMoveTree({
   id: 'najdorf',
   name: 'Najdorf',
   folder_id: 'sicilian',
 });
-const london = buildRepertoireMoveTree({ id: 'london', name: 'London' });
+const looseTree = buildRepertoireMoveTree({ id: 'london', name: 'London' });
 const scotch = buildRepertoireMoveTree({ id: 'scotch', name: 'Scotch' });
 
 const REPERTOIRE: Repertoire = {
-  folders: [sicilian],
-  move_trees: [najdorf, london, scotch],
+  folders: [filedFolder],
+  move_trees: [filedTree, looseTree, scotch],
 };
 
 const renderChooser = (repertoire = REPERTOIRE) => {
@@ -49,7 +49,8 @@ const renderChooser = (repertoire = REPERTOIRE) => {
 };
 
 const pageButton = (name: string) => screen.getByRole('button', { name });
-const box = (name: string | RegExp) => screen.getByRole('checkbox', { name });
+const chooserBox = (name: string | RegExp) =>
+  screen.getByRole('checkbox', { name });
 const everyBox = () => screen.getAllByRole('checkbox', { hidden: true });
 
 it('opens with nothing chosen, so training cannot start', () => {
@@ -84,8 +85,8 @@ it('selects everything, then clears it', () => {
 it('starts training with only the ticked move trees', () => {
   // Given a ticked folder and a ticked move tree
   const { router } = renderChooser();
-  fireEvent.click(box(/Scotch/));
-  fireEvent.click(box('All of Sicilian'));
+  fireEvent.click(chooserBox(/Scotch/));
+  fireEvent.click(chooserBox('All of Sicilian'));
 
   // When training is started
   fireEvent.click(pageButton('Start training'));
@@ -100,13 +101,13 @@ it('starts training with only the ticked move trees', () => {
 it('drops a ticked move tree that has since been deleted', async () => {
   // Given London is the only ticked move tree
   const { client } = renderChooser();
-  fireEvent.click(box(/London/));
+  fireEvent.click(chooserBox(/London/));
   expect(pageButton('Start training')).toBeEnabled();
 
   // When the repertoire reloads without it
   client.setQueryData([REPERTOIRE_QUERY_KEY, 'user'], {
     ...REPERTOIRE,
-    move_trees: [najdorf, scotch],
+    move_trees: [filedTree, scotch],
   });
 
   // Then nothing is chosen, so training cannot start
@@ -116,7 +117,7 @@ it('drops a ticked move tree that has since been deleted', async () => {
 
 it('sends a user with no move trees to their repertoire', () => {
   // Given a repertoire with a folder but no move trees
-  const { router } = renderChooser({ folders: [sicilian], move_trees: [] });
+  const { router } = renderChooser({ folders: [filedFolder], move_trees: [] });
 
   // Then there is nothing to select or start
   expect(
