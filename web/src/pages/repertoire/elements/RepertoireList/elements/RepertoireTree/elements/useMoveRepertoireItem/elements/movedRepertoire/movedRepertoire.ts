@@ -32,24 +32,35 @@ export function movedRepertoire(
   drag: TreeDrag,
   drop: TreeDrop,
 ): RepertoireMove | null {
-  const placed =
-    drag.kind === 'folder'
-      ? rebuilt(
-          placeItem(repertoire.folders, drag.id, drop, folderParentage),
-          (folders) => ({ ...repertoire, folders }),
-        )
-      : rebuilt(
-          placeItem(repertoire.move_trees, drag.id, drop, moveTreeParentage),
-          (move_trees) => ({ ...repertoire, move_trees }),
-        );
-  return placed && { ...placed, parentId: drop.parentId };
+  return drag.kind === 'folder'
+    ? moveFolder(repertoire, drag.id, drop)
+    : moveMoveTree(repertoire, drag.id, drop);
 }
 
-function rebuilt<T>(
-  placed: { items: T[]; position: number } | null,
-  rebuild: (items: T[]) => Repertoire,
-) {
-  return (
-    placed && { repertoire: rebuild(placed.items), position: placed.position }
-  );
+function moveFolder(
+  repertoire: Repertoire,
+  id: string,
+  drop: TreeDrop,
+): RepertoireMove | null {
+  const placed = placeItem(repertoire.folders, id, drop, folderParentage);
+  if (placed === null) return null;
+  return {
+    repertoire: { ...repertoire, folders: placed.items },
+    parentId: drop.parentId,
+    position: placed.position,
+  };
+}
+
+function moveMoveTree(
+  repertoire: Repertoire,
+  id: string,
+  drop: TreeDrop,
+): RepertoireMove | null {
+  const placed = placeItem(repertoire.move_trees, id, drop, moveTreeParentage);
+  if (placed === null) return null;
+  return {
+    repertoire: { ...repertoire, move_trees: placed.items },
+    parentId: drop.parentId,
+    position: placed.position,
+  };
 }
