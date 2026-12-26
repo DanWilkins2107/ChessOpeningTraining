@@ -231,6 +231,7 @@ it('keeps the engine off until it is switched on', async () => {
 });
 
 it('shows the eval bar only while the engine is on', async () => {
+  fakeStockfish();
   const evalBar = () => screen.queryByRole('meter', { name: 'Evaluation' });
   await renderEditor();
   openEngineTab();
