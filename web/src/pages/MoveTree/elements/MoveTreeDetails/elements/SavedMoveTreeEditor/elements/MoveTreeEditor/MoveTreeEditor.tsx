@@ -1,6 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo } from 'react';
 import type { ComponentProps } from 'react';
-import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
@@ -15,7 +14,8 @@ import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
-import { goToLine } from './shared/goToLine/goToLine';
+import { useCommentEditing } from './elements/useCommentEditing/useCommentEditing';
+import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
@@ -27,6 +27,7 @@ type MoveTreeEditorProps = {
   side: Side;
   saved: SavedMoves;
   save: (edited: SavedMoves) => Promise<number>;
+  fetchVersion: () => Promise<number>;
 };
 
 export function MoveTreeEditor({
@@ -34,27 +35,19 @@ export function MoveTreeEditor({
   side,
   saved,
   save,
+  fetchVersion,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useEditorState(saved, save);
+  const { state, setState, lock, retrySave, overwriteSaved, revertToSaved } =
+    useEditorState(saved, save, fetchVersion);
+  const locked = lock !== undefined;
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move));
   const engine = useStockfish(position.value);
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const commentInput = useRef<HTMLTextAreaElement>(null);
-
-  const editComment = (to: string[]) => {
-    // The box has to be on the page before it can take the focus.
-    flushSync(() => {
-      setState((current) => goToLine(current, to));
-      setToolsOpen(true);
-    });
-    const input = commentInput.current!;
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-  };
+  const { toolsOpen, toggleTools, commentInput, editComment } =
+    useCommentEditing(setState, locked);
 
   return (
     <MoveTreeLayout
@@ -72,7 +65,13 @@ export function MoveTreeEditor({
               orientation={side}
               animatePieces
               showMoveHints
-              onMove={play}
+              onMove={locked ? undefined : play}
+            />
+            <SaveLockCard
+              lock={lock}
+              onRetry={retrySave}
+              onRevert={revertToSaved}
+              onOverwrite={overwriteSaved}
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
@@ -86,8 +85,9 @@ export function MoveTreeEditor({
               <EditingTools
                 state={state}
                 setState={setState}
+                locked={locked}
                 open={toolsOpen}
-                onToggle={() => setToolsOpen(!toolsOpen)}
+                onToggle={toggleTools}
                 commentInput={commentInput}
               />
               <MoveList

@@ -1,3 +1,4 @@
+import { PostgrestError } from '@supabase/supabase-js';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
@@ -9,7 +10,12 @@ import {
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import { AUTOSAVE_DELAY_MS } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
+import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  AUTOSAVE_DELAY_MS,
+  FIRST_RETRY_DELAY_MS,
+  MAX_FAILURES,
+} from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
@@ -45,6 +51,7 @@ const renderEditor = async (moves: MoveNode[] = []) => {
         side="white"
         saved={{ moves, version: 0 }}
         save={save}
+        fetchVersion={async () => 8}
       />,
     ),
   );
@@ -537,4 +544,76 @@ it("doesn't save when only stepping through the moves", async () => {
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+const SAVED = { ...move('e4', move('e5')), comment: 'Best by test' };
+const MOVES_WITH_D4 = [SAVED, move('d4')];
+
+async function renderLockedEditor(code: string) {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([SAVED]);
+  save.mockRejectedValue(
+    new PostgrestError({ code, message: 'Failed', details: '', hint: '' }),
+  );
+  await play('d2', 'd4');
+  await act(() =>
+    vi.advanceTimersByTimeAsync(
+      AUTOSAVE_DELAY_MS + FIRST_RETRY_DELAY_MS * 2 ** (MAX_FAILURES - 1),
+    ),
+  );
+  save.mockReset().mockResolvedValue(9);
+  return save;
+}
+
+const press = (name: string) =>
+  act(async () => {
+    fireEvent.click(nav(name));
+  });
+
+it('turns editing off when saving keeps failing, but not browsing', async () => {
+  // Given saves that keep failing
+  await renderLockedEditor('57014');
+  expect(screen.getByRole('alert')).toHaveTextContent("Can't save right now");
+
+  // When going to e4, and trying to edit there
+  fireEvent.click(moveButtons()[0]!);
+  expect(currentMove()).toBe('e4');
+  await play('c7', 'c5');
+  fireEvent.click(listedComment(/^Edit comment on 1\. e4/)!);
+
+  // Then nothing changes, and the editing tools are gone
+  expect(listedMoves()).toEqual(['e4', 'd4', 'e5']);
+  expect(
+    screen.queryByRole('region', { name: 'Editing tools' }),
+  ).not.toBeInTheDocument();
+});
+
+it('carries on editing once trying again saves', async () => {
+  const save = await renderLockedEditor('57014');
+
+  await press('Try again');
+
+  expect(save.mock.calls).toEqual([[{ moves: MOVES_WITH_D4, version: 0 }]]);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  await play('d7', 'd5');
+  expect(currentMove()).toBe('d5');
+});
+
+it('goes back to the last saved moves on reverting', async () => {
+  await renderLockedEditor('57014');
+
+  await press('Revert to last saved');
+
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('keeps this version after a change in another tab', async () => {
+  const save = await renderLockedEditor(CONFLICT);
+  expect(screen.getByRole('alert')).toHaveTextContent('Edited somewhere else');
+
+  await press('Keep my version');
+
+  expect(save.mock.calls).toEqual([[{ moves: MOVES_WITH_D4, version: 8 }]]);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });

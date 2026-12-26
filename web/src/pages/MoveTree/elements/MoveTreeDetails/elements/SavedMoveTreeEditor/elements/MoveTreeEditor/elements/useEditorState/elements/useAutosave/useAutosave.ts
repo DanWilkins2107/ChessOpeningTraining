@@ -6,16 +6,30 @@ import {
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
-import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
+import type { SaveLock } from '../../../../shared/SaveLock/SaveLock';
+import {
+  AUTOSAVE_DELAY_MS,
+  FIRST_RETRY_DELAY_MS,
+  MAX_FAILURES,
+} from './useAutosave.constants';
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
-function createAutosave(loadedVersion: number, save: Save) {
-  let version = loadedVersion;
+function createAutosave(
+  loaded: SavedMoves,
+  save: Save,
+  fetchVersion: () => Promise<number>,
+  showLock: (lock: SaveLock | undefined) => void,
+) {
+  let lastSaved = loaded;
+  let version = loaded.version;
   let unconfirmed: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
   let saving = false;
-  let refused = false;
+  let failures = 0;
+  let locked = false;
+  let overwriting = false;
+  let closed = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const saveVersion = async (moves: MoveNode[]) => {
@@ -29,53 +43,131 @@ function createAutosave(loadedVersion: number, save: Save) {
       throw error;
     });
     unconfirmed = undefined;
+    lastSaved = { moves, version };
+    failures = 0;
   };
 
   const saveInOrder = async (moves: MoveNode[]) => {
+    if (overwriting) {
+      version = await fetchVersion();
+      overwriting = false;
+    }
     // These may have been stored without us hearing back. Repeating them gets
     // the current version, so the newer moves don't conflict with them.
-    if (unconfirmed) await saveVersion(unconfirmed);
+    if (unconfirmed && unconfirmed !== moves) await saveVersion(unconfirmed);
     await saveVersion(moves);
   };
 
+  const cancel = () => {
+    clearTimeout(timer);
+    timer = undefined;
+  };
+
+  const sendAfter = (moves: MoveNode[], delay: number) => {
+    timer = setTimeout(() => {
+      timer = undefined;
+      send(moves);
+    }, delay);
+  };
+
+  const lock = (reason: SaveLock['reason']) => {
+    locked = true;
+    cancel();
+    showLock({ reason, busy: false });
+  };
+
+  const unlock = () => {
+    failures = 0;
+    locked = false;
+    showLock(undefined);
+  };
+
+  const retryLater = (moves: MoveNode[]) => {
+    // A newer edit has its own save coming. Once the editor closes, a retry
+    // could land after the tree is reopened.
+    if (queued || timer || closed) return;
+    sendAfter(moves, FIRST_RETRY_DELAY_MS * 2 ** (failures - 1));
+  };
+
+  const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
+    if (code === CONFLICT) return lock('conflict');
+    // Only an edit can fix moves that break a cap, so let the user make one.
+    if (code === CHECK_VIOLATION) return unlock();
+    failures += 1;
+    if (locked || failures >= MAX_FAILURES) return lock('failed');
+    retryLater(moves);
+  };
+
   const send = (moves: MoveNode[]) => {
-    if (refused) return;
     if (saving) {
       queued = moves;
       return;
     }
     saving = true;
     void saveInOrder(moves)
-      .catch(({ code }: PostgrestError) => {
-        refused = code === CONFLICT;
-      })
+      .then(unlock, (error: PostgrestError) => onFailed(moves, error))
       .finally(() => {
         saving = false;
         const next = queued;
         queued = undefined;
-        if (next) send(next);
+        if (next && !locked) send(next);
       });
   };
 
-  const cancel = () => clearTimeout(timer);
-
   const autosave = (moves: MoveNode[]) => {
+    // Retrying or overwriting sends the latest moves, so this edit is kept.
+    if (locked) return;
     cancel();
     queued = undefined;
-    timer = setTimeout(() => send(moves), AUTOSAVE_DELAY_MS);
+    sendAfter(moves, AUTOSAVE_DELAY_MS);
   };
 
-  return { autosave, cancel };
+  const retry = (moves: MoveNode[]) => {
+    showLock({ reason: 'failed', busy: true });
+    send(moves);
+  };
+
+  // Saves over whatever the other tab or device stored.
+  const overwrite = (moves: MoveNode[]) => {
+    showLock({ reason: 'conflict', busy: true });
+    overwriting = true;
+    unconfirmed = undefined;
+    send(moves);
+  };
+
+  const revert = () => {
+    // Back to the version these moves were saved as, so that editing them
+    // can't overwrite another tab's changes unasked.
+    version = lastSaved.version;
+    overwriting = false;
+    unlock();
+    return lastSaved.moves;
+  };
+
+  const open = () => {
+    closed = false;
+    return () => {
+      closed = true;
+      cancel();
+    };
+  };
+
+  return { autosave, retry, overwrite, revert, open };
 }
 
-export function useAutosave(loadedVersion: number, save: Save) {
-  const [{ autosave, cancel }] = useState(() =>
-    createAutosave(loadedVersion, save),
+export function useAutosave(
+  loaded: SavedMoves,
+  save: Save,
+  fetchVersion: () => Promise<number>,
+) {
+  const [lock, setLock] = useState<SaveLock>();
+  const [{ open, ...actions }] = useState(() =>
+    createAutosave(loaded, save, fetchVersion, setLock),
   );
 
   // A save starting after the editor closes could land after the tree is
   // reopened, making the reopened editor out of date.
-  useEffect(() => cancel, [cancel]);
+  useEffect(() => open(), [open]);
 
-  return autosave;
+  return { lock, ...actions };
 }

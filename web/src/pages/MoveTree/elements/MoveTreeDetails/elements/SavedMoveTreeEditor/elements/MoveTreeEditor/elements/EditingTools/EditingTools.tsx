@@ -19,6 +19,7 @@ import './EditingTools.css';
 type EditingToolsProps = {
   state: EditorState;
   setState: SetEditorState;
+  locked?: boolean;
   open: boolean;
   onToggle: () => void;
   commentInput?: RefObject<HTMLTextAreaElement | null>;
@@ -27,11 +28,14 @@ type EditingToolsProps = {
 export function EditingTools({
   state,
   setState,
+  locked = false,
   open,
   onToggle,
   commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
+  if (locked) return null;
+
   const { tree, ply } = state;
   const line = currentLine(state);
 
