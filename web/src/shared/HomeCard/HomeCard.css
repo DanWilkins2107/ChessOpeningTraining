@@ -1,0 +1,37 @@
+.home-card-piece {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+}
+
+.home-card-stat {
+  margin-top: var(--gap-xs);
+  opacity: 0.85;
+}
+
+.home-card-action {
+  align-self: flex-start;
+  margin-top: var(--gap-md);
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--highlight);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.home-card-action:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.home-card-action:focus-visible {
+  outline-color: var(--surface-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card-action {
+    transition: none;
+  }
+}

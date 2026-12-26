@@ -3,15 +3,15 @@
 exports[`DeleteAccount > matches snapshot 1`] = `
 <div>
   <section
-    class="delete-account-card"
+    class="page-card"
   >
     <h1
-      class="delete-account-heading"
+      class="page-card-heading page-card-heading-danger"
     >
       Delete account
     </h1>
     <form
-      class="delete-account-form"
+      class="form-column"
     >
       <p>
         This permanently deletes your account and all your folders.
@@ -53,7 +53,7 @@ exports[`DeleteAccount > matches snapshot 1`] = `
       </button>
     </form>
     <a
-      class="delete-account-back"
+      class="page-card-link"
       data-discover="true"
       href="/account"
     >

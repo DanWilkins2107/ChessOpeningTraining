@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
@@ -18,24 +19,19 @@ import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import type { EditorState } from './shared/EditorState/EditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
-  id: string;
-  name: string;
+  title: ComponentProps<typeof MoveTreeTitle>;
   side: Side;
-  refetch: () => Promise<unknown>;
+  moves: MoveNode[];
 };
 
-export function MoveTreeEditor({
-  id,
-  name,
-  side,
-  refetch,
-}: MoveTreeEditorProps) {
+export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
   const [state, setState] = useState<EditorState>({
-    tree: [],
+    tree: moves,
     path: [],
     ply: 0,
   });
@@ -66,7 +62,11 @@ export function MoveTreeEditor({
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
-          <MoveTreeTitle id={id} name={name} refetch={refetch} />
+          <MoveTreeTitle
+            id={title.id}
+            name={title.name}
+            refetch={title.refetch}
+          />
           <div className="move-tree-editor-board-squares">
             <Board
               position={position}

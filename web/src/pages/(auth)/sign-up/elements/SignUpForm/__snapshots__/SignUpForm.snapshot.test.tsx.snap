@@ -3,7 +3,7 @@
 exports[`SignUpForm > matches snapshot 1`] = `
 <div>
   <form
-    class="sign-up-form"
+    class="form-column"
   >
     <div
       class="text-input"

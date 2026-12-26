@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { SET_NEW_PASSWORD_ROUTE_PATH } from '../set-new-password/router.constants';
 import { SIGN_IN_ROUTE_PATH } from '../sign-in/router.constants';
 import { Button } from '../../../shared/Button/Button';
 import { ErrorMessage } from '../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../shared/FormColumn/FormColumn';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { TextInput } from '../../../shared/TextInput/TextInput';
 import { supabase } from '../../../supabase';
 import { resetOutcome } from './elements/resetOutcome/resetOutcome';
 import type { ResetOutcome } from './elements/resetOutcome/resetOutcome';
-import './page.css';
 
 export function ForgotPassword() {
   const [pending, setPending] = useState(false);
@@ -28,12 +29,11 @@ export function ForgotPassword() {
   }
 
   return (
-    <section className="forgot-password-card">
-      <h1 className="forgot-password-heading">Forgot password</h1>
+    <PageCard heading="Forgot password">
       {outcome === 'sent' ? (
         <p>If an account exists for that email, we've sent a reset link</p>
       ) : (
-        <form className="forgot-password-form" onSubmit={sendResetEmail}>
+        <FormColumn onSubmit={sendResetEmail}>
           <TextInput
             label="Email"
             name="email"
@@ -44,11 +44,9 @@ export function ForgotPassword() {
             <ErrorMessage>Couldn't send reset email, try again</ErrorMessage>
           )}
           <Button disabled={pending}>Send reset link</Button>
-        </form>
+        </FormColumn>
       )}
-      <Link to={SIGN_IN_ROUTE_PATH} className="forgot-password-link">
-        Back to sign in
-      </Link>
-    </section>
+      <PageCardLink to={SIGN_IN_ROUTE_PATH}>Back to sign in</PageCardLink>
+    </PageCard>
   );
 }
