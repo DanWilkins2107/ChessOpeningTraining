@@ -1,0 +1,5 @@
+.page-card-link {
+  display: block;
+  margin-top: var(--gap-md);
+  font-size: var(--text-sm);
+}

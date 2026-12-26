@@ -3,10 +3,10 @@ import type { FormEvent } from 'react';
 import { Button } from '../Button/Button';
 import { ConfirmPasswordInput } from './elements/ConfirmPasswordInput/ConfirmPasswordInput';
 import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
+import { FormColumn } from '../FormColumn/FormColumn';
 import { meetsEveryRule } from '../meetsEveryRule/meetsEveryRule';
 import { PasswordChecklist } from '../PasswordChecklist/PasswordChecklist';
 import { TextInput } from '../TextInput/TextInput';
-import './NewPasswordForm.css';
 
 type NewPasswordFormProps = {
   save: (password: string) => Promise<string | undefined>;
@@ -32,7 +32,7 @@ export function NewPasswordForm({ save }: NewPasswordFormProps) {
   }
 
   return (
-    <form className="new-password-form" onSubmit={submit}>
+    <FormColumn onSubmit={submit}>
       <TextInput
         label="New password"
         name="password"
@@ -54,6 +54,6 @@ export function NewPasswordForm({ save }: NewPasswordFormProps) {
       >
         Save password
       </Button>
-    </form>
+    </FormColumn>
   );
 }
