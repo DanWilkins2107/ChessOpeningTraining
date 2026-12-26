@@ -1,7 +1,7 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { repoRoot } from '../shared/repoPaths/repoPaths';
+import { trackedFiles } from '../shared/trackedFiles/trackedFiles';
 
 export type TestSources = Record<string, string>;
 
@@ -46,12 +46,7 @@ function declaredNames(text: string): Set<string> {
 }
 
 function scannedFiles(): string[] {
-  return execFileSync('git', ['ls-files', '-z', ...SCANNED_FOLDERS], {
-    cwd: repoRoot,
-  })
-    .toString('utf8')
-    .split('\0')
-    .filter(isScanned);
+  return trackedFiles(repoRoot, ...SCANNED_FOLDERS).filter(isScanned);
 }
 
 const isScanned = (file: string) =>

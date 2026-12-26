@@ -1,9 +1,9 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { startOfTodayUtc } from '../shared/expiry/expiry';
 import { gateFilePrefix, repoRoot } from '../shared/repoPaths/repoPaths';
+import { trackedFiles } from '../shared/trackedFiles/trackedFiles';
 import { lineProblems } from './todoGate';
 
 const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|[^/]*\.lock)$/;
@@ -35,13 +35,9 @@ function rottenTodos(): string[] {
 }
 
 function scannedFiles(): string[] {
-  return execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter(
-      (file) =>
-        file !== '' && !file.startsWith(ownFiles) && !LOCKFILE.test(file),
-    );
+  return trackedFiles(repoRoot).filter(
+    (file) => !file.startsWith(ownFiles) && !LOCKFILE.test(file),
+  );
 }
 
 function readTextFile(file: string): string | null {

@@ -1,19 +1,11 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
+import { PageFrame } from '../../shared/PageFrame/PageFrame';
 import { HeaderNav } from './elements/HeaderNav/HeaderNav';
-import './RootLayout.css';
 
 export function RootLayout() {
   return (
-    <>
-      <header className="root-layout-header">
-        <Link to="/" className="root-layout-wordmark">
-          Chess Opening Training
-        </Link>
-        <HeaderNav />
-      </header>
-      <main className="root-layout-main">
-        <Outlet />
-      </main>
-    </>
+    <PageFrame nav={<HeaderNav />}>
+      <Outlet />
+    </PageFrame>
   );
 }
