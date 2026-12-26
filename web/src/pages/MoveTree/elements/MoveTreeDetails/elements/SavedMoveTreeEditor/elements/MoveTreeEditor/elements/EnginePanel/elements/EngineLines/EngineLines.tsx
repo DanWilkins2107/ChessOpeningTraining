@@ -1,6 +1,6 @@
 import { Fragment, useEffect } from 'react';
 import type { EngineLine } from '../../../../shared/EngineLine/EngineLine';
-import { formatScore } from '../../shared/formatScore/formatScore';
+import { formatScore } from '../../../../shared/formatScore/formatScore';
 import { numberedMoves } from './elements/numberedMoves/numberedMoves';
 import './EngineLines.css';
 

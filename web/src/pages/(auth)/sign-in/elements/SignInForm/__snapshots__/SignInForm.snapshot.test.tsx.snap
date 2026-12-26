@@ -72,6 +72,10 @@ exports[`SignInForm > matches snapshot 1`] = `
           class="skeleton captcha-loading"
         />
       </div>
+      <div
+        id="cf-turnstile"
+        style="min-width: 300px; width: 100%; height: 65px;"
+      />
     </div>
     <button
       class="button"
