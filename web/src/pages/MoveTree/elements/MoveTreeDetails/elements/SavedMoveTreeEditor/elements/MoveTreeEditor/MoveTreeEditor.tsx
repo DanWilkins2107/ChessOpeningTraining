@@ -27,7 +27,6 @@ type MoveTreeEditorProps = {
   moveTree: MoveTree;
   saved: SavedMoves;
   save: (edited: SavedMoves) => Promise<number>;
-  openAtLastMove: boolean;
   refetch: () => Promise<unknown>;
 };
 
@@ -36,11 +35,10 @@ export function MoveTreeEditor({
   moveTree,
   saved,
   save,
-  openAtLastMove,
   refetch,
 }: MoveTreeEditorProps) {
   const { name, side } = moveTree;
-  const [state, setState] = useEditorState(saved, save, openAtLastMove);
+  const [state, setState] = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);

@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
@@ -22,8 +23,9 @@ const add = (san: string) => (current: EditorState) => ({
 it('builds each edit on the one before, even between renders', async () => {
   // Given an editor on 1. e4
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  const { result } = renderHook(() =>
-    useEditorState({ moves: [move('e4')], version: 3 }, save, false),
+  const { result } = renderHook(
+    () => useEditorState({ moves: [move('e4')], version: 3 }, save),
+    { wrapper: MemoryRouter },
   );
 
   // When two edits are made before it renders again
