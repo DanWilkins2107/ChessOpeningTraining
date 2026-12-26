@@ -83,7 +83,7 @@ it('goes back to the last saved moves when a save is over a cap', async () => {
     path: ['e4', 'e5'],
     ply: 2,
   });
-  expect(editor()[2].message).toBe(CAP_MESSAGE);
+  expect(editor()[2].current?.message).toBe(CAP_MESSAGE);
 });
 
 it('leaves the board where it is if its line was not undone', async () => {
@@ -105,7 +105,7 @@ it('saves the next edit without the undone one, then drops the message', async (
 
   // When another edit is made
   update(add('c4'));
-  expect(editor()[2].message).toBe(CAP_MESSAGE);
+  expect(editor()[2].current?.message).toBe(CAP_MESSAGE);
   await settle();
 
   // Then it alone is saved, and the message has gone
@@ -113,5 +113,5 @@ it('saves the next edit without the undone one, then drops the message', async (
     moves: [move('e4', move('e5')), move('c4')],
     version: 3,
   });
-  expect(editor()[2].message).toBeUndefined();
+  expect(editor()[2].current).toBeUndefined();
 });

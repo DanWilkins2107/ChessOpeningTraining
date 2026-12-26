@@ -5,7 +5,11 @@ import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState'
 import { pathInTree } from './elements/pathInTree/pathInTree';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 
-type CapError = { message: string | undefined; dismiss: () => void };
+type CapError = {
+  // A new id for each error, so a repeat of the same message can be told apart.
+  current: { id: number; message: string } | undefined;
+  dismiss: () => void;
+};
 
 export function useEditorState(
   saved: SavedMoves,
@@ -19,12 +23,12 @@ export function useEditorState(
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
   const lastSaved = useRef(saved.moves);
-  const [capMessage, setCapMessage] = useState<string>();
+  const [current, setCurrent] = useState<CapError['current']>();
 
   const autosave = useAutosave(saved.version, save, {
     onSaved: (moves) => {
       lastSaved.current = moves;
-      setCapMessage(undefined);
+      setCurrent(undefined);
     },
     onCapError: (message) => {
       const tree = lastSaved.current;
@@ -32,7 +36,7 @@ export function useEditorState(
       const ply = Math.min(latest.current.ply, path.length);
       latest.current = { tree, path, ply };
       setShownState(latest.current);
-      setCapMessage(message);
+      setCurrent((previous) => ({ id: (previous?.id ?? 0) + 1, message }));
     },
   });
 
@@ -43,9 +47,6 @@ export function useEditorState(
     setShownState(next);
   };
 
-  const capError = {
-    message: capMessage,
-    dismiss: () => setCapMessage(undefined),
-  };
+  const capError = { current, dismiss: () => setCurrent(undefined) };
   return [state, setState, capError];
 }

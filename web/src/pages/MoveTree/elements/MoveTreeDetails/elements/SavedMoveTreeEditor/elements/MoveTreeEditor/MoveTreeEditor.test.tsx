@@ -540,18 +540,19 @@ it("doesn't save when only stepping through the moves", async () => {
   expect(save).not.toHaveBeenCalled();
 });
 
+const tooManyLines = () =>
+  new PostgrestError({
+    code: '23514',
+    message: 'Moves can have at most 1000 lines',
+    details: '',
+    hint: '',
+  });
+
 it('undoes a move over a cap and says why, until dismissed', async () => {
   // Given 1. e4, where the next save is over a cap
   vi.useFakeTimers({ shouldAdvanceTime: true });
   const save = await renderEditor([move('e4')]);
-  save.mockRejectedValueOnce(
-    new PostgrestError({
-      code: '23514',
-      message: 'Moves can have at most 1000 lines',
-      details: '',
-      hint: '',
-    }),
-  );
+  save.mockRejectedValueOnce(tooManyLines());
 
   // When a move is played
   await play('d2', 'd4');
@@ -569,4 +570,24 @@ it('undoes a move over a cap and says why, until dismissed', async () => {
   expect(listedMoves()).toEqual(['e4', 'c4']);
   fireEvent.click(nav('Dismiss'));
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('gives a new alert when a second move in a row is over a cap', async () => {
+  // Given a move undone for being over a cap, with its notice still open
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([move('e4')]);
+  save.mockRejectedValueOnce(tooManyLines());
+  save.mockRejectedValueOnce(tooManyLines());
+  await play('d2', 'd4');
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  const firstAlert = screen.getByRole('alert');
+
+  // When another move is over the cap
+  await play('c2', 'c4');
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+
+  // Then it is undone too, and a new alert replaces the first
+  expect(listedMoves()).toEqual(['e4']);
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
 });
