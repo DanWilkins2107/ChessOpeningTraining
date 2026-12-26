@@ -5,18 +5,24 @@ import { NewTreeIcon } from './elements/NewTreeIcon/NewTreeIcon';
 import type { SourceTree } from './shared/SourceTree/SourceTree';
 
 export function NewTreeTool({ source }: { source: SourceTree }) {
-  const [open, setOpen] = useState(false);
+  // Kept from when the dialog opened, as an undone save can change the line.
+  const [openedFrom, setOpenedFrom] = useState<SourceTree>();
 
   return (
     <>
       <ToolButton
         icon={NewTreeIcon}
         disabled={source.line.length === 0}
-        onClick={() => setOpen(true)}
+        onClick={() => setOpenedFrom(source)}
       >
         New tree
       </ToolButton>
-      {open && <NewTreeDialog source={source} onClose={() => setOpen(false)} />}
+      {openedFrom && (
+        <NewTreeDialog
+          source={openedFrom}
+          onClose={() => setOpenedFrom(undefined)}
+        />
+      )}
     </>
   );
 }

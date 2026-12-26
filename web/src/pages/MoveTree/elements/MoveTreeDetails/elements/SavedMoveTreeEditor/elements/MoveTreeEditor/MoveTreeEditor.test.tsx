@@ -727,3 +727,21 @@ it('gives a new alert when a second move in a row is over a cap', async () => {
   expect(save).toHaveBeenCalledTimes(2);
   expect(screen.getByRole('alert')).not.toBe(firstAlert);
 });
+
+it('keeps the new tree dialog on its line when a move in it is undone', async () => {
+  // Given 1. d4 over a cap, with the new tree dialog opened on it before the save
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([move('e4')]);
+  save.mockRejectedValueOnce(tooManyLines());
+  await play('d2', 'd4');
+  fireEvent.click(nav('Editing tools'));
+  fireEvent.click(nav('New tree'));
+
+  // When the save fails and the move is undone
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(listedMoves()).toEqual(['e4']);
+
+  // Then the dialog still starts from d4
+  const dialog = screen.getByRole('dialog', { name: 'New move tree' });
+  expect(dialog).toHaveTextContent('Starts from 1. d4');
+});
