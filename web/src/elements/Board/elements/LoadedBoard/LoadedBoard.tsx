@@ -1,6 +1,7 @@
 import './LoadedBoard.css';
 import type { Move, PartialMove } from 'chess.ts';
 import { use } from 'react';
+import type { ReactNode } from 'react';
 import { BoardPieces } from './elements/BoardPieces/BoardPieces';
 import { BoardSquares } from './elements/BoardSquares/BoardSquares';
 import { PromotionPicker } from './elements/PromotionPicker/PromotionPicker';
@@ -23,12 +24,17 @@ const shownFen = (fen: string, promoting?: { shown: string }) =>
 const targetSquares = (selected?: { moves: Move[] }) =>
   selected?.moves.map((move) => move.to);
 
+const boardClass = (interactive: boolean) =>
+  interactive ? 'board board-interactive' : 'board';
+
 type LoadedBoardProps = {
   position: Promise<string>;
   orientation: Side;
   animatePieces: boolean;
   showMoveHints: boolean;
   onMove?: (move: PartialMove) => void;
+  // Painted over the squares, but under the pieces.
+  children?: ReactNode;
 };
 
 export function LoadedBoard({
@@ -37,6 +43,7 @@ export function LoadedBoard({
   animatePieces,
   showMoveHints,
   onMove,
+  children,
 }: LoadedBoardProps) {
   const fen = use(position);
   const { files, ranks } = axesFor(orientation);
@@ -53,7 +60,7 @@ export function LoadedBoard({
 
   return (
     <div
-      className={onMove ? 'board board-interactive' : 'board'}
+      className={boardClass(onMove !== undefined)}
       onPointerDown={pointers.onPointerDown}
       onPointerMove={pointers.onPointerMove}
       onPointerUp={pointers.onPointerUp}
@@ -68,6 +75,7 @@ export function LoadedBoard({
         showHints={showMoveHints}
         onSquareClick={onMove && choose}
       />
+      {children}
       <BoardPieces
         files={files}
         ranks={ranks}

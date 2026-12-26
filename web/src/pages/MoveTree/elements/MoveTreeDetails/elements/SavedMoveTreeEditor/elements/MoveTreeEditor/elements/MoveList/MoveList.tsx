@@ -32,10 +32,10 @@ const firstMoveOf = (item: MoveListItem): ListedMove => {
 const itemKey = (item: MoveListItem) =>
   `${item.kind}:${lineKey(firstMoveOf(item).line)}`;
 
-const PUNCTUATION = { open: '(', close: ')' };
+const PUNCTUATION = { openBracket: '(', closeBracket: ')' };
 const PAREN_CLASS = {
-  open: 'move-list-paren move-list-paren-open',
-  close: 'move-list-paren move-list-paren-close',
+  openBracket: 'move-list-paren move-list-paren-open',
+  closeBracket: 'move-list-paren move-list-paren-close',
 };
 
 export function MoveList({ state, setState, onEditComment }: MoveListProps) {
