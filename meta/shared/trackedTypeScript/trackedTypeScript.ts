@@ -1,15 +1,12 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { repoRoot } from '../repoPaths/repoPaths';
+import { trackedFiles } from '../trackedFiles/trackedFiles';
 
 const TYPESCRIPT = /\.tsx?$/;
 
 export function trackedTypeScript(): string[] {
-  return execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter((file) => TYPESCRIPT.test(file));
+  return trackedFiles(repoRoot).filter((file) => TYPESCRIPT.test(file));
 }
 
 export function problemsIn(
