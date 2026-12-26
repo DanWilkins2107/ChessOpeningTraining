@@ -28,3 +28,13 @@ it('sizes each slice by its games', () => {
   expect(draw).toHaveStyle({ flexGrow: 20 });
   expect(black).toHaveStyle({ flexGrow: 80 });
 });
+
+it('colours each slice by its result', () => {
+  render(<ResultBar move={{ san: 'e4', white: 100, draws: 20, black: 80 }} />);
+
+  expect([...bar().children].map((slice) => slice.className)).toEqual([
+    'result-bar-white',
+    'result-bar-draw',
+    'result-bar-black',
+  ]);
+});
