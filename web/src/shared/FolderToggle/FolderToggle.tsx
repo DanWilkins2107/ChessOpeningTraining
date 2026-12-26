@@ -23,7 +23,9 @@ export function FolderToggle({
     >
       <FolderChevron open={expanded} />
       <FolderTile />
-      <span className="folder-toggle-name">{name}</span>
+      <span className="folder-toggle-name" title={name}>
+        {name}
+      </span>
     </button>
   );
 }

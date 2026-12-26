@@ -6,7 +6,9 @@ export function MoveTreeName({ name, side }: { name: string; side: Side }) {
   return (
     <>
       <PawnTile side={side} />
-      <span className="move-tree-name">{name}</span>
+      <span className="move-tree-name" title={name}>
+        {name}
+      </span>
     </>
   );
 }
