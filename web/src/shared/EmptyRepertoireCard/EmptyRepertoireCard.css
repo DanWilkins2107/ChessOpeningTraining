@@ -1,0 +1,27 @@
+.empty-repertoire-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-md);
+  padding: 3rem var(--gap-md);
+  text-align: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.empty-repertoire-card-tiles {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.empty-repertoire-card-title {
+  font-size: var(--text-lg);
+}
+
+.empty-repertoire-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  width: min(100%, 16rem);
+}

@@ -1,0 +1,146 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TreeChooser > matches snapshot 1`] = `
+<div>
+  <header
+    class="train-choose-header"
+  >
+    <h1>
+      Select training content
+    </h1>
+    <button
+      class="button button-secondary"
+      type="button"
+    >
+      Select all
+    </button>
+  </header>
+  <div
+    class="repertoire-card"
+  >
+    <ul
+      class="tree-list"
+    >
+      <li>
+        <div
+          class="folder-option"
+        >
+          <button
+            aria-controls="_r_0_"
+            aria-expanded="false"
+            class="folder-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="folder-chevron"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 6l6 6-6 6"
+              />
+            </svg>
+            <span
+              class="folder-tile"
+            >
+              <svg
+                aria-hidden="true"
+                class="folder-icon"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"
+                />
+              </svg>
+            </span>
+            <span
+              class="folder-toggle-name"
+            >
+              Sicilian
+            </span>
+          </button>
+          <label
+            class="folder-option-tick"
+          >
+            <input
+              aria-label="All of Sicilian"
+              class="tick"
+              type="checkbox"
+            />
+          </label>
+        </div>
+        <div
+          aria-hidden="true"
+          class="folder-reveal"
+          inert=""
+        >
+          <ul
+            class="folder-children"
+            id="_r_0_"
+          >
+            <li>
+              <label
+                class="tree-option"
+              >
+                <span
+                  class="pawn-tile"
+                >
+                  <img
+                    alt="black pawn"
+                    class="pawn-tile-icon"
+                    src="/src/shared/pieces/bP.svg"
+                  />
+                </span>
+                <span
+                  class="move-tree-name"
+                >
+                  Najdorf
+                </span>
+                <input
+                  class="tick"
+                  type="checkbox"
+                />
+              </label>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <label
+          class="tree-option"
+        >
+          <span
+            class="pawn-tile"
+          >
+            <img
+              alt="white pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/wP.svg"
+            />
+          </span>
+          <span
+            class="move-tree-name"
+          >
+            London
+          </span>
+          <input
+            class="tick"
+            type="checkbox"
+          />
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div
+    class="tree-chooser-start"
+  >
+    <button
+      class="button"
+      disabled=""
+      type="button"
+    >
+      Start training
+    </button>
+  </div>
+</div>
+`;
