@@ -1,6 +1,7 @@
 import './LoadedBoard.css';
 import type { Move, PartialMove } from 'chess.ts';
 import { use } from 'react';
+import type { ReactNode } from 'react';
 import { BoardPieces } from './elements/BoardPieces/BoardPieces';
 import { BoardSquares } from './elements/BoardSquares/BoardSquares';
 import { PromotionPicker } from './elements/PromotionPicker/PromotionPicker';
@@ -29,6 +30,8 @@ type LoadedBoardProps = {
   animatePieces: boolean;
   showMoveHints: boolean;
   onMove?: (move: PartialMove) => void;
+  // Painted over the squares, but under the pieces.
+  children?: ReactNode;
 };
 
 export function LoadedBoard({
@@ -37,6 +40,7 @@ export function LoadedBoard({
   animatePieces,
   showMoveHints,
   onMove,
+  children,
 }: LoadedBoardProps) {
   const fen = use(position);
   const { files, ranks } = axesFor(orientation);
@@ -68,6 +72,7 @@ export function LoadedBoard({
         showHints={showMoveHints}
         onSquareClick={onMove && choose}
       />
+      {children}
       <BoardPieces
         files={files}
         ranks={ranks}
