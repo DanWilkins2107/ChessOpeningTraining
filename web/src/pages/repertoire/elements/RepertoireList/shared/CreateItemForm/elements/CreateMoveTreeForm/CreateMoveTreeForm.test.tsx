@@ -8,9 +8,10 @@ afterEach(() => {
 });
 
 it('saves without reloading the page', () => {
-  // Given the form with a name typed in
   // mock-reason: unit tests have no server, and the save's result isn't used.
   vi.spyOn(window, 'fetch').mockReturnValue(new Promise(() => {}));
+
+  // Given the form with a name typed in
   render(
     <QueryClientProvider client={new QueryClient()}>
       <CreateMoveTreeForm
