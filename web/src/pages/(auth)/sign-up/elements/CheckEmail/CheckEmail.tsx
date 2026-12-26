@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../shared/FormColumn/FormColumn';
+import { PageCard } from '../../../../../shared/PageCard/PageCard';
 import { SuccessMessage } from '../../../../../shared/SuccessMessage/SuccessMessage';
 import { supabase } from '../../../../../supabase';
 import './CheckEmail.css';
@@ -27,16 +29,17 @@ export function CheckEmail({ email }: CheckEmailProps) {
   }
 
   return (
-    <section className="check-email-card">
-      <h1 className="check-email-heading">Check your email</h1>
-      <p>Follow the link we sent to {email} to finish signing up.</p>
-      <form className="check-email-form" onSubmit={resend}>
+    <PageCard heading="Check your email">
+      <p className="check-email-message">
+        Follow the link we sent to {email} to finish signing up.
+      </p>
+      <FormColumn onSubmit={resend}>
         {resent === false && (
           <ErrorMessage>Couldn&apos;t resend, try again</ErrorMessage>
         )}
         {resent && <SuccessMessage>Sent again</SuccessMessage>}
         <Button disabled={pending}>Resend email</Button>
-      </form>
-    </section>
+      </FormColumn>
+    </PageCard>
   );
 }

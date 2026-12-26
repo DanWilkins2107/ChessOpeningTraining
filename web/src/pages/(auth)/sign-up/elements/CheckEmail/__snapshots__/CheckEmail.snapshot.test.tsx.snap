@@ -3,20 +3,22 @@
 exports[`CheckEmail > matches snapshot 1`] = `
 <div>
   <section
-    class="check-email-card"
+    class="page-card"
   >
     <h1
-      class="check-email-heading"
+      class="page-card-heading"
     >
       Check your email
     </h1>
-    <p>
+    <p
+      class="check-email-message"
+    >
       Follow the link we sent to 
       player@example.test
        to finish signing up.
     </p>
     <form
-      class="check-email-form"
+      class="form-column"
     >
       <button
         class="button"

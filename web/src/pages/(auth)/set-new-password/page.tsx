@@ -1,10 +1,11 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../forgot-password/router.constants';
 import { newPasswordErrorMessage } from '../../../shared/newPasswordErrorMessage/newPasswordErrorMessage';
 import { NewPasswordForm } from '../../../shared/NewPasswordForm/NewPasswordForm';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { useUser } from '../../../shared/useUser/useUser';
 import { supabase } from '../../../supabase';
-import './page.css';
 
 export function SetNewPassword() {
   const user = useUser();
@@ -17,21 +18,17 @@ export function SetNewPassword() {
   }
 
   return (
-    <section className="set-new-password-card">
-      <h1 className="set-new-password-heading">Set new password</h1>
+    <PageCard heading="Set new password">
       {user === undefined && <p>Checking your reset link</p>}
       {user === null && (
         <>
           <p>That reset link is invalid or has expired</p>
-          <Link
-            to={FORGOT_PASSWORD_ROUTE_PATH}
-            className="set-new-password-link"
-          >
+          <PageCardLink to={FORGOT_PASSWORD_ROUTE_PATH}>
             Request a new link
-          </Link>
+          </PageCardLink>
         </>
       )}
       {user && <NewPasswordForm save={save} />}
-    </section>
+    </PageCard>
   );
 }
