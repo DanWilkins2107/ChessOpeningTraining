@@ -1,0 +1,60 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SidePicker > matches snapshot 1`] = `
+<div>
+  <fieldset
+    class="side-picker"
+  >
+    <legend
+      class="side-picker-legend"
+    >
+      Side
+    </legend>
+    <div
+      class="side-picker-options"
+    >
+      <label
+        class="side-picker-option"
+      >
+        <input
+          aria-label="White"
+          checked=""
+          class="side-picker-radio"
+          name="_r_0_"
+          type="radio"
+        />
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="white pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/wP.svg"
+          />
+        </span>
+        White
+      </label>
+      <label
+        class="side-picker-option"
+      >
+        <input
+          aria-label="Black"
+          class="side-picker-radio"
+          name="_r_0_"
+          type="radio"
+        />
+        <span
+          class="pawn-tile"
+        >
+          <img
+            alt="black pawn"
+            class="pawn-tile-icon"
+            src="/src/shared/pieces/bP.svg"
+          />
+        </span>
+        Black
+      </label>
+    </div>
+  </fieldset>
+</div>
+`;

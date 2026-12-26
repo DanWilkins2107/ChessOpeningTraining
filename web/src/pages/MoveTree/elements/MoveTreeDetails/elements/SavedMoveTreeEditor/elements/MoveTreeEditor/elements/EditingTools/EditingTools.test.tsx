@@ -21,6 +21,12 @@ function Tools({ state, setState }: ToolsProps) {
       setState={setState}
       open={open}
       onToggle={() => setOpen(!open)}
+      moveTree={{
+        name: 'Italian',
+        side: 'white',
+        start_fen: null,
+        folder_id: null,
+      }}
     />
   );
 }
@@ -40,7 +46,7 @@ it('starts shut, showing only its heading', () => {
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
 });
 
-it.each(['Make main line', 'Promote', 'Delete'])(
+it.each(['Make main line', 'Promote', 'New tree', 'Delete'])(
   'opens with %s greyed out',
   (name) => {
     renderTools();
@@ -75,13 +81,14 @@ it('shuts again when its heading is clicked', () => {
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
 });
 
-it('leaves only Delete available on the main line', () => {
+it('leaves only New tree and Delete available on the main line', () => {
   renderTools(editorState(ITALIAN, ['e4', 'e5']));
 
   fireEvent.click(toolsToggle());
 
   expect(screen.getByRole('button', { name: 'Make main line' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Promote' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'New tree' })).toBeEnabled();
   expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled();
 });
 
@@ -153,7 +160,7 @@ it('comments on the current move, keeping the line to come back along', () => {
   );
 });
 
-it.each(['Editing tools', 'Make main line', 'Promote', 'Delete'])(
+it.each(['Editing tools', 'Make main line', 'Promote', 'New tree', 'Delete'])(
   'draws an icon on %s',
   (name) => {
     renderTools();

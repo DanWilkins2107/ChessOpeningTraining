@@ -60,6 +60,23 @@ const clickSquares = (...names: string[]) => {
   }
 };
 
+it('puts its children over the squares and under the pieces', () => {
+  render(
+    <LoadedBoard
+      position={settled(KING_ON_E1)}
+      orientation="white"
+      animatePieces={false}
+      showMoveHints={false}
+    >
+      <p>Overlay</p>
+    </LoadedBoard>,
+  );
+
+  const overlay = screen.getByText('Overlay');
+  expect(overlay.previousElementSibling).toBe(screen.getByRole('grid'));
+  expect(overlay.nextElementSibling).toBe(pieceImages()[0]);
+});
+
 it('lays out rank 8 at the top from white', () => {
   // Given the board faces white
 
