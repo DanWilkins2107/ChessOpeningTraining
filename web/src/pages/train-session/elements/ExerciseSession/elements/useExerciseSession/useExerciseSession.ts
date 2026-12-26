@@ -7,6 +7,7 @@ import { currentQuestion } from '../../../../../../shared/currentQuestion/curren
 import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { isSplit } from '../../shared/isSplit/isSplit';
 
 const PLAYED_PAUSE_MS = 700;
 // Longer, to leave time to read the move.
@@ -47,27 +48,32 @@ export function useExerciseSession(exercises: ExercisePlay[]) {
     if (state !== 'asking') return;
     const san = sanFor(play.startFen, moves, move);
     const answer = playMove(play, san);
-    if (answer.answer === 'right') {
-      score(
-        answer,
-        [...moves, san],
-        { tone: 'right', text: 'Correct' },
-        PLAYED_PAUSE_MS,
-      );
-    } else {
-      setPlay(answer.play);
-      setFeedback({ tone: 'wrong', text: 'Wrong move, try again' });
+    switch (answer.answer) {
+      case 'right':
+        score(
+          answer,
+          [...moves, san],
+          { tone: 'right', text: 'Correct' },
+          PLAYED_PAUSE_MS,
+        );
+        break;
+      case 'wrong':
+        setPlay(answer.play);
+        setFeedback({ tone: 'wrong', text: 'Wrong move, try again' });
+        break;
+      case 'repeat':
+        setFeedback({ tone: 'idle', text: `You've already found ${san}` });
+        break;
     }
   };
 
   const onShowMove = () => {
     if (state !== 'asking') return;
     const shown = showMove(play);
-    const { path } = shown.scored[0];
     score(
       shown,
-      path,
-      { tone: 'revealed', text: `The move was ${path.at(-1)}` },
+      isSplit(play) ? moves : shown.scored[0].path,
+      { tone: 'revealed', text: shownText(shown.scored) },
       SHOWN_PAUSE_MS,
     );
   };
@@ -102,5 +108,16 @@ const sanFor = (startFen: string, moves: string[], move: PartialMove) => {
   return chess.move(move)!.san;
 };
 
-const movesOnBoard = (play: ExercisePlay) =>
-  currentQuestion(play)?.position ?? play.done[play.done.length - 1];
+const shownText = (shown: TrainedMove[]) => {
+  const names = shown.map(({ path }) => path.at(-1)).join(', ');
+  return shown.length === 1
+    ? `The move was ${names}`
+    : `The moves were ${names}`;
+};
+
+const movesOnBoard = (play: ExercisePlay) => {
+  const question = currentQuestion(play);
+  if (question) return question.position;
+  const last = play.done[play.done.length - 1];
+  return isSplit(play) ? last.slice(0, -1) : last;
+};
