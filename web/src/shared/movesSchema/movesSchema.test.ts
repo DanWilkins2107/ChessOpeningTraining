@@ -25,6 +25,7 @@ it.each([
     'a comment deep in a sideline',
     [move('e4', move('c6', { ...move('d4'), comment: 'Advance' }))],
   ],
+  ['a one-character comment', [{ ...move('e4'), comment: '!' }]],
   ['a 1000-character comment', [{ ...move('e4'), comment: 'a'.repeat(1000) }]],
   [
     // Each emoji is one character but two UTF-16 units, as the database counts.
@@ -87,6 +88,11 @@ it.each([
     '1001 lines ending at different plies',
     [...leaves(600), move('d4', ...leaves(401))],
     'Moves can have at most 1000 lines',
+  ],
+  [
+    'a comment over 1000 characters',
+    [{ ...move('e4'), comment: 'a'.repeat(1001) }],
+    'A move comment must be 1 to 1000 characters',
   ],
 ])('refuses to load stored moves with %s', (_, stored, message) => {
   // Given a stored tree over a cap
