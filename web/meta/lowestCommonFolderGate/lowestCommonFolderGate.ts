@@ -1,10 +1,10 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   expiryProblem,
   startOfTodayUtc,
 } from '../../../meta/shared/expiry/expiry';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 export type TemporaryExclude = {
   path: string;
@@ -200,8 +200,5 @@ const collapsePages = (folder: string) =>
   folder === 'src/pages' ? 'src' : folder;
 
 function trackedModules(): string[] {
-  return execFileSync('git', ['ls-files', '-z', 'src'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter((file) => SOURCE.test(file));
+  return trackedFiles(repoRoot, 'src').filter((file) => SOURCE.test(file));
 }
