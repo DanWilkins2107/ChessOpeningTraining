@@ -26,15 +26,15 @@ it('hands over a token once the check passes', async () => {
   expect(onToken).toHaveBeenCalledWith('stub-token');
 });
 
-it('shows the check has passed while the token is unused', () => {
+it('shows the placeholder while the token is unused', () => {
   // Given a form holding a token
   const request = mockRequest();
 
   // When the captcha renders
   render(<Captcha token="token" onToken={() => {}} />);
 
-  // Then it shows a pass, without asking for another token
-  expect(screen.getByText('Success!')).toBeInTheDocument();
+  // Then it shows the placeholder, without asking for another token
+  expect(screen.getByText('Captcha placeholder')).toBeInTheDocument();
   expect(checkRunning()).not.toBeInTheDocument();
   expect(request).not.toHaveBeenCalled();
 });
@@ -48,7 +48,7 @@ it('gets another token once the last one is used', async () => {
   rerender(<Captcha token={undefined} onToken={onToken} />);
 
   // Then it hands over another
-  expect(screen.queryByText('Success!')).not.toBeInTheDocument();
+  expect(screen.queryByText('Captcha placeholder')).not.toBeInTheDocument();
   await vi.waitFor(() => expect(onToken).toHaveBeenCalledOnce());
 });
 

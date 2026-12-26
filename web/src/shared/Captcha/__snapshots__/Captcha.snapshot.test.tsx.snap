@@ -7,26 +7,15 @@ exports[`Captcha > matches snapshot once passed 1`] = `
     tabindex="-1"
   >
     <div
-      class="captcha-passed"
+      class="captcha-placeholder"
     >
-      <span
-        aria-hidden="true"
-        class="captcha-tick"
-      >
-        ✓
-      </span>
       <p>
-        Success!
-      </p>
-      <p
-        class="captcha-brand"
-      >
         <strong>
-          CLOUDFLARE
+          Captcha placeholder
         </strong>
-        <span>
-          Privacy · Help
-        </span>
+      </p>
+      <p>
+        Nothing is checked yet
       </p>
     </div>
   </div>

@@ -49,15 +49,12 @@ export function Captcha({ token, onToken }: CaptchaProps) {
         </div>
       )}
       {token !== undefined && (
-        <div className="captcha-passed">
-          <span className="captcha-tick" aria-hidden="true">
-            ✓
-          </span>
-          <p>Success!</p>
-          <p className="captcha-brand">
-            <strong>CLOUDFLARE</strong>
-            <span>Privacy · Help</span>
+        // TODO 59f94dfb 2027-02-24: replace with the real Cloudflare Turnstile widget.
+        <div className="captcha-placeholder">
+          <p>
+            <strong>Captcha placeholder</strong>
           </p>
+          <p>Nothing is checked yet</p>
         </div>
       )}
     </div>

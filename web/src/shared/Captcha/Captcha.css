@@ -9,23 +9,18 @@
 
 .captcha-loading,
 .captcha-failed,
-.captcha-passed {
+.captcha-placeholder {
   height: 65px;
   border-radius: var(--radius-sm);
 }
 
-.captcha-failed,
-.captcha-passed {
+.captcha-failed {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--gap-sm);
   padding: var(--gap-sm) var(--gap-md);
-  border: 1px solid var(--border);
-}
-
-.captcha-failed {
-  justify-content: space-between;
-  border-color: var(--danger);
+  border: 1px solid var(--danger);
   background: var(--danger-surface);
   color: var(--danger);
 }
@@ -34,27 +29,13 @@
   flex-shrink: 0;
 }
 
-.captcha-passed {
-  background: var(--surface-page);
-  font-size: var(--text-sm);
-}
-
-.captcha-tick {
-  display: grid;
-  place-items: center;
-  width: var(--size-sm);
-  height: var(--size-sm);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--surface-raised);
-  font-weight: 600;
-}
-
-.captcha-brand {
+.captcha-placeholder {
   display: flex;
   flex-direction: column;
-  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ink-muted);
+  background: var(--surface-muted);
   color: var(--ink-muted);
-  font-size: var(--text-xs);
-  text-align: right;
+  font-size: var(--text-md);
 }
