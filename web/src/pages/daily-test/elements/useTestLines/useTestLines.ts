@@ -7,7 +7,7 @@ import type { TestLine } from '../../shared/TestLine/TestLine';
 
 const IDLE: LineFeedbackProps = {
   tone: 'idle',
-  text: 'Play the move from your repertoire.',
+  text: 'Play the move from your move tree.',
 };
 
 const REPLY_DELAY_MS = 600;

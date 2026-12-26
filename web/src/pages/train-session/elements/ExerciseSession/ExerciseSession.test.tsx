@@ -54,7 +54,7 @@ describe('a line', () => {
       screen.getByRole('heading', { name: 'Your move' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(screen.getByText('0 moves trained')).toBeInTheDocument();
   });
 
@@ -76,7 +76,7 @@ describe('a line', () => {
     expect(status()).toHaveTextContent('Correct');
     wait(1);
     expect(testSquare('c5')).toHaveAccessibleName('c5, black bishop');
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(sessionButton('Show move')).toHaveAttribute(
       'aria-disabled',
       'false',
@@ -181,7 +181,7 @@ it('goes on to the next exercise, and round to the first again', () => {
 
   // Then the next line opens, with the count carried over and focus kept
   expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-  expect(status()).toHaveTextContent('Play the move from your repertoire.');
+  expect(status()).toHaveTextContent('Play the move from your move tree.');
   expect(screen.getByText('2 moves trained')).toBeInTheDocument();
   expect(sessionButton('Show move')).toHaveFocus();
 

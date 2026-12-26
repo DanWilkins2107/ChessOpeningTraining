@@ -31,7 +31,7 @@ export function ExercisePrompt({
     ? resultFeedback(results)
     : (feedback ?? {
         tone: 'idle',
-        text: 'Play the move from your repertoire.',
+        text: 'Play the move from your move tree.',
       });
 
   return (
