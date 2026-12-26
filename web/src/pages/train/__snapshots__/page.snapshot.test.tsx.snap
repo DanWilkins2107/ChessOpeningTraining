@@ -43,13 +43,17 @@ exports[`Training > matches snapshot 1`] = `
           max="10"
           value="4"
         />
-        <a
-          class="home-card-action"
-          data-discover="true"
-          href="/daily-test"
+        <div
+          class="home-card-actions"
         >
-          Resume test
-        </a>
+          <a
+            class="home-card-action"
+            data-discover="true"
+            href="/daily-test"
+          >
+            Resume test
+          </a>
+        </div>
       </section>
     </div>
     <section
@@ -76,13 +80,17 @@ exports[`Training > matches snapshot 1`] = `
       >
         38 moves trained today
       </p>
-      <a
-        class="home-card-action"
-        data-discover="true"
-        href="/train/choose"
+      <div
+        class="home-card-actions"
       >
-        Choose what to train
-      </a>
+        <a
+          class="home-card-action"
+          data-discover="true"
+          href="/train/choose"
+        >
+          Choose what to train
+        </a>
+      </div>
     </section>
   </div>
 </div>

@@ -26,13 +26,17 @@ exports[`TrainCard > matches snapshot 1`] = `
     >
       Last trained 2 days ago
     </p>
-    <a
-      class="home-card-action"
-      data-discover="true"
-      href="/train"
+    <div
+      class="home-card-actions"
     >
-      Start training
-    </a>
+      <a
+        class="home-card-action"
+        data-discover="true"
+        href="/train"
+      >
+        Start training
+      </a>
+    </div>
   </section>
 </div>
 `;
