@@ -21,21 +21,6 @@
   text-align: center;
 }
 
-.test-complete-king {
-  display: grid;
-  align-self: center;
-  place-items: center;
-  width: var(--size-2xl);
-  height: var(--size-2xl);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-}
-
-.test-complete-king img {
-  width: 85%;
-  height: 85%;
-}
-
 .test-complete-detail {
   margin-bottom: var(--gap-md);
   color: var(--ink-muted);

@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
@@ -67,19 +68,21 @@ export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
             name={title.name}
             refetch={title.refetch}
           />
-          <Board
-            position={position}
-            orientation={side}
-            animatePieces
-            showMoveHints
-            onMove={play}
-          >
-            <MoveArrows
-              fen={fen}
-              moves={arrowMoves(engine.lines, hoveredLine)}
+          <EditorBoardRow>
+            <Board
+              position={position}
               orientation={side}
-            />
-          </Board>
+              animatePieces
+              showMoveHints
+              onMove={play}
+            >
+              <MoveArrows
+                fen={fen}
+                moves={arrowMoves(engine.lines, hoveredLine)}
+                orientation={side}
+              />
+            </Board>
+          </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
       }

@@ -11,7 +11,7 @@ exports[`EnginePanel > matches snapshot 1`] = `
       <button
         aria-checked="true"
         aria-label="Engine"
-        class="engine-panel-switch"
+        class="toggle-switch toggle-switch-small"
         role="switch"
         type="button"
       />
@@ -23,7 +23,7 @@ exports[`EnginePanel > matches snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-label="Engine settings"
-        class="engine-panel-gear"
+        class="icon-button"
         type="button"
       >
         <svg
