@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
+import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
+import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import './EnginePanel.css';
 
 export function EnginePanel({ engine }: { engine: Engine }) {
   const [showOptions, setShowOptions] = useState(false);
-  const { settings, changeSettings, depth, searching, lines } = engine;
+  const { settings, changeSettings, failed, depth, searching, lines } = engine;
 
   return (
     <div className="engine-panel">
@@ -22,7 +24,7 @@ export function EnginePanel({ engine }: { engine: Engine }) {
           aria-checked={settings.on}
           onClick={() => changeSettings({ on: !settings.on })}
         />
-        <span className="engine-panel-name">Stockfish 17.1</span>
+        <span className="engine-panel-name">Stockfish 19</span>
         <button
           type="button"
           className="engine-panel-gear"
@@ -44,12 +46,10 @@ export function EnginePanel({ engine }: { engine: Engine }) {
             maxDepth={settings.maxDepth}
             searching={searching}
           />
+        ) : searching ? (
+          <EngineStatusLoading />
         ) : (
-          !searching && (
-            <p className="engine-panel-empty">
-              No legal moves: the game is over.
-            </p>
-          )
+          <EngineNotice failed={failed} />
         ))}
     </div>
   );

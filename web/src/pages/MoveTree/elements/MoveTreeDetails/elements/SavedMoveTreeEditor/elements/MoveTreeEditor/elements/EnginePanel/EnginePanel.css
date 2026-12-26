@@ -70,12 +70,6 @@
   color: var(--ink);
 }
 
-.engine-panel-empty {
-  padding: var(--gap-xl) var(--gap-md);
-  color: var(--ink-muted);
-  text-align: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .engine-panel-switch,
   .engine-panel-switch::before {
