@@ -86,3 +86,15 @@ it('deletes when Delete is clicked', () => {
   // Then it asks for the delete once
   expect(onDelete).toHaveBeenCalledOnce();
 });
+
+it.each(['Editing tools', 'Make main line', 'Promote', 'Delete'])(
+  'draws an icon on %s',
+  (name) => {
+    renderTools();
+    fireEvent.click(toolsToggle());
+
+    expect(
+      screen.getByRole('button', { name }).querySelector('svg path'),
+    ).toBeInTheDocument();
+  },
+);
