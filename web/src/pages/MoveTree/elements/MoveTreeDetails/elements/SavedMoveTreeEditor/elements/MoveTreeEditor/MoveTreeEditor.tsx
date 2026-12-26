@@ -13,26 +13,17 @@ import { editorReducer } from './elements/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { useStockfish } from './elements/useStockfish/useStockfish';
-import type { Side } from '../../../../../../../../shared/Side/Side';
+import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
-  name: string;
-  side: Side;
-  startFen: string | null;
-  folderId: string | null;
+  moveTree: MoveTree;
   refetch: () => Promise<unknown>;
 };
 
-export function MoveTreeEditor({
-  id,
-  name,
-  side,
-  startFen,
-  folderId,
-  refetch,
-}: MoveTreeEditorProps) {
+export function MoveTreeEditor({ id, moveTree, refetch }: MoveTreeEditorProps) {
+  const { name, side } = moveTree;
   const [state, dispatch] = useReducer(editorReducer, {
     tree: [],
     path: [],
@@ -100,8 +91,8 @@ export function MoveTreeEditor({
                 newTree={{
                   name,
                   side,
-                  startFen,
-                  folderId,
+                  startFen: moveTree.start_fen,
+                  folderId: moveTree.folder_id,
                   moves: state.tree,
                   line,
                 }}

@@ -9,10 +9,12 @@ describe('SavedMoveTreeEditor', () => {
       withQueryClient(
         <SavedMoveTreeEditor
           id="e5f6"
-          name="Italian"
-          side="white"
-          startFen={null}
-          folderId={null}
+          moveTree={{
+            name: 'Italian',
+            side: 'white',
+            start_fen: null,
+            folder_id: null,
+          }}
           refetch={() => Promise.resolve()}
         />,
       ),

@@ -9,10 +9,7 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
   return (
     <SavedMoveTreeEditor
       id={moveTreeId}
-      name={moveTree.name}
-      side={moveTree.side}
-      startFen={moveTree.start_fen}
-      folderId={moveTree.folder_id}
+      moveTree={moveTree}
       refetch={refetch}
     />
   );
