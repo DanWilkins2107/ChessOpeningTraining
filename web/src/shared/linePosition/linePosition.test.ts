@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BLACK_MOVE_4_FEN } from '../../tests-shared/startPosition';
+import { BLACK_FIRST_FEN } from '../../tests-shared/startPosition';
 import { linePosition } from './linePosition';
 
 it('gives the start position for an empty line', async () => {
@@ -22,7 +22,7 @@ it('is already settled, so the board reads it without suspending', () => {
 });
 
 it('plays the line from the start FEN when there is one', async () => {
-  expect(await linePosition(['Nf6'], BLACK_MOVE_4_FEN)).toBe(
-    'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5',
+  expect(await linePosition(['c5'], BLACK_FIRST_FEN)).toBe(
+    'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2',
   );
 });
