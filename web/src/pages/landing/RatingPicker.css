@@ -1,0 +1,165 @@
+/* The question, in the page */
+.rating-ask {
+  margin-top: 4.5rem;
+  padding-inline: var(--gap-md);
+  text-align: center;
+}
+.rating-ask h2 {
+  font-size: var(--text-lg);
+}
+.rating-ask p {
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+.rating-ask ul,
+.rating-side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rating-ask ul {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap-xl);
+  margin-top: var(--gap-md);
+}
+.rating-ask li a,
+.rating-side li a {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rating-ask li a {
+  flex-direction: column;
+  min-width: 5rem;
+}
+.rating-piece {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+.rating-piece img {
+  width: 65%;
+}
+.rating-ask a:hover .rating-piece {
+  transform: translateY(-0.25rem);
+}
+.rating-side .rating-piece {
+  width: var(--size-lg);
+  background: var(--wash);
+}
+.rating-ask [aria-current] .rating-piece,
+.rating-side [aria-current] .rating-piece {
+  background: var(--band);
+  box-shadow: 0 0 0 2px var(--deep);
+}
+
+/* The circle at the side */
+.rating-side {
+  position: fixed;
+  z-index: 3;
+  top: 50%;
+  right: var(--gap-lg);
+  transform: translateY(-50%);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+.rating-side[inert] {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+}
+.rating-side > button {
+  display: grid;
+  place-items: center;
+  width: var(--size-2xl);
+  height: var(--size-2xl);
+  padding: 0;
+  border: 2px solid var(--deep);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  color: var(--deep);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 600ms ease;
+}
+.rating-side > button img {
+  width: 70%;
+}
+.rating-side-panel {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 11.5rem;
+  padding: var(--gap-md);
+  border: 2px solid var(--deep);
+  border-radius: 1.625rem;
+  background: var(--surface-raised);
+  /* Grows out of the circle it covers. */
+  clip-path: circle(1.625rem at calc(100% - 1.625rem) 50%);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    clip-path 250ms ease,
+    opacity 150ms ease;
+}
+.rating-side[data-open='true'] .rating-side-panel {
+  clip-path: circle(150% at calc(100% - 1.625rem) 50%);
+  opacity: 1;
+}
+.rating-side-panel p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--gap-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+.rating-side li a {
+  padding: var(--gap-xs);
+  border-radius: var(--radius-pill);
+}
+.rating-side li a:hover {
+  background: var(--wash);
+}
+
+@media (width <= 760px) {
+  .rating-ask ul {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .rating-ask li a {
+    font-size: var(--text-md);
+  }
+  .rating-ask .rating-piece {
+    width: 3.5rem;
+  }
+  .rating-side,
+  .rating-side[inert] {
+    top: auto;
+    right: var(--gap-md);
+    bottom: var(--gap-md);
+    transform: none;
+  }
+  .rating-side-panel {
+    top: auto;
+    bottom: 0;
+    clip-path: circle(1.625rem at calc(100% - 1.625rem) calc(100% - 1.625rem));
+    transform: none;
+  }
+  .rating-side[data-open='true'] .rating-side-panel {
+    clip-path: circle(150% at calc(100% - 1.625rem) calc(100% - 1.625rem));
+  }
+}

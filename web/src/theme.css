@@ -28,6 +28,23 @@
   --result-black: #3a3a3a;
   --result-black-ink: #ffffff;
 
+  /* Landing page: each rating's wash, band and deep colour. */
+  --level-any-wash: #edf2f8;
+  --level-any-band: #dbe5f0;
+  --level-any-deep: #38526e;
+  --level-pawn-wash: #fff6df;
+  --level-pawn-band: #ffe7ad;
+  --level-pawn-deep: #805300;
+  --level-knight-wash: #e9f6ee;
+  --level-knight-band: #c8e8d5;
+  --level-knight-deep: #256247;
+  --level-rook-wash: #e6f2fb;
+  --level-rook-band: #bfdff5;
+  --level-rook-deep: #1d567f;
+  --level-queen-wash: #f3ecfa;
+  --level-queen-band: #dfcef2;
+  --level-queen-deep: #59377f;
+
   --gap-2xs: 0.125rem;
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
