@@ -1,0 +1,64 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AppCrash > matches snapshot 1`] = `
+<div>
+  <header
+    class="page-frame-header"
+  >
+    <a
+      class="page-frame-wordmark"
+      data-discover="true"
+      href="/"
+    >
+      Chess Opening Training
+    </a>
+  </header>
+  <main
+    class="page-frame-main"
+  >
+    <section
+      class="crash-page"
+    >
+      <div
+        aria-hidden="true"
+        class="crash-page-board"
+      >
+        <img
+          alt=""
+          class="crash-page-king"
+          src="/src/shared/pieces/wK.svg"
+        />
+      </div>
+      <div
+        role="alert"
+      >
+        <h1
+          class="crash-page-heading"
+        >
+          Something went wrong
+        </h1>
+        <p
+          class="crash-page-message"
+        >
+          This page stopped working. Reloading usually fixes it.
+        </p>
+      </div>
+      <div
+        class="crash-page-actions"
+      >
+        <button
+          class="button"
+          type="button"
+        >
+          Reload page
+        </button>
+        <a
+          href="/"
+        >
+          Go to Home
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+`;

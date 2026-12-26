@@ -48,7 +48,14 @@
     display: flex;
     align-items: center;
     gap: var(--gap-md);
-    padding: var(--gap-md);
+    min-height: var(--size-2xl);
+    padding: var(--gap-sm) var(--gap-md);
+  }
+
+  /* Trims the font's own uneven spacing, so both sizes centre on their letters. */
+  .play-progress-heading,
+  .play-progress-count {
+    text-box: trim-both cap alphabetic;
   }
 
   .play-progress-count {
@@ -63,6 +70,7 @@
 
 @media (max-width: 760px) and (max-height: 780px) {
   .play-progress {
+    min-height: var(--size-lg);
     padding: var(--gap-sm);
   }
 
