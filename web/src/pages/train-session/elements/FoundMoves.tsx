@@ -7,7 +7,7 @@ type FoundMovesProps = {
 
 export function FoundMoves({ results, left }: FoundMovesProps) {
   return (
-    <ul className="found-moves" aria-label="Replies found">
+    <ul className="found-moves" aria-label="Moves found">
       {results.map(({ path, correct }) => (
         <li
           key={path.join(' ')}

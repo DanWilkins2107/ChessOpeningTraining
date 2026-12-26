@@ -19,7 +19,7 @@ import type { StubName } from './elements/stubExercises';
 import { useStubSession } from './elements/useStubSession';
 import './page.css';
 
-// Prototype: ?exercise=line|split|other|none picks the stub to open on.
+// Prototype: ?exercise=line|split|own|other|none picks the stub to open on.
 export function TrainSession() {
   const [params] = useSearchParams();
   const asked = params.get('exercise');
@@ -30,16 +30,23 @@ export function TrainSession() {
 }
 
 const promptFor = ({ type, side }: ExercisePlay, total: number) => {
-  const asked = type === 'line' ? side : otherSide(side);
+  const asked = type === 'line' || type === 'ownSplit' ? side : otherSide(side);
   const name = asked === Side.White ? 'White' : 'Black';
   switch (type) {
     case 'split':
-    case 'ownSplit':
       return {
         side: asked,
         heading: `Find ${total} replies`,
         detail: `${name}'s moves in your repertoire`,
         idle: `What can ${name} play here?`,
+        done: 'Split complete',
+      };
+    case 'ownSplit':
+      return {
+        side: asked,
+        heading: `Find your ${total} moves`,
+        detail: `Your moves as ${name} here`,
+        idle: 'Which moves do you play here?',
         done: 'Split complete',
       };
     case 'otherColour':
@@ -65,7 +72,7 @@ function Session({ first }: { first: StubName }) {
   const session = useStubSession(first);
   const { play, results, moves, complete, trained } = session;
   const position = useMemo(() => linePosition(moves), [moves]);
-  const isSplit = play.type === 'split';
+  const isSplit = play.type === 'split' || play.type === 'ownSplit';
   const prompt = promptFor(play, play.toPlay.length + play.done.length);
   const right = results.filter(({ correct }) => correct).length;
   const feedback: LineFeedbackProps = complete

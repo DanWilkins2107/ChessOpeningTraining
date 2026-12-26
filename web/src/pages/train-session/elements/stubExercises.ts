@@ -21,6 +21,11 @@ export const STUB_EXERCISES = {
     Side.White,
     ['Nc6', 'Nf6', 'd6'].map((reply) => ['e4', 'e5', 'Nf3', reply]),
   ),
+  own: stub(
+    'ownSplit',
+    Side.White,
+    ['Bb5', 'Bc4', 'd4'].map((move) => ['e4', 'e5', 'Nf3', 'Nc6', move]),
+  ),
   // The repertoire is Black's, so the user plays White.
   other: stub(
     'otherColour',
@@ -29,4 +34,4 @@ export const STUB_EXERCISES = {
   ),
 };
 export type StubName = keyof typeof STUB_EXERCISES;
-export const STUB_NAMES: StubName[] = ['line', 'split', 'other'];
+export const STUB_NAMES: StubName[] = ['line', 'split', 'own', 'other'];

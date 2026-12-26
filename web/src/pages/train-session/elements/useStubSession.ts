@@ -23,7 +23,7 @@ export function useStubSession(first: StubName) {
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
   const [trained, setTrained] = useState(0);
 
-  const isSplit = play.type === 'split';
+  const isSplit = play.type === 'split' || play.type === 'ownSplit';
   const question = currentQuestion(play);
   const atEnd = isSplit
     ? STUB_EXERCISES[name].toPlay[0].slice(0, -1)
