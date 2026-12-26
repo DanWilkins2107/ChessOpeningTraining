@@ -3,15 +3,15 @@
 exports[`SignIn > matches snapshot 1`] = `
 <div>
   <section
-    class="sign-in-card"
+    class="page-card"
   >
     <h1
-      class="sign-in-heading"
+      class="page-card-heading"
     >
       Sign in
     </h1>
     <form
-      class="sign-in-form"
+      class="form-column"
     >
       <div
         class="text-input"
@@ -84,7 +84,7 @@ exports[`SignIn > matches snapshot 1`] = `
       </button>
     </form>
     <a
-      class="sign-in-link"
+      class="page-card-link"
       data-discover="true"
       href="/forgot-password"
     >

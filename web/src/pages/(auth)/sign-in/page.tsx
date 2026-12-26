@@ -1,6 +1,8 @@
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../forgot-password/router.constants';
 import { SIGN_UP_ROUTE_PATH } from '../sign-up/router.constants';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { useUser } from '../../../shared/useUser/useUser';
 import { safeReturnPath } from './elements/safeReturnPath/safeReturnPath';
 import { SignInForm } from './elements/SignInForm/SignInForm';
@@ -22,15 +24,14 @@ export function SignIn() {
   }
 
   return (
-    <section className="sign-in-card">
-      <h1 className="sign-in-heading">Sign in</h1>
+    <PageCard heading="Sign in">
       <SignInForm notice={notice} />
-      <Link to={FORGOT_PASSWORD_ROUTE_PATH} className="sign-in-link">
+      <PageCardLink to={FORGOT_PASSWORD_ROUTE_PATH}>
         Forgot password?
-      </Link>
+      </PageCardLink>
       <p className="sign-in-switch">
         No account? <Link to={SIGN_UP_ROUTE_PATH}>Sign up</Link>
       </p>
-    </section>
+    </PageCard>
   );
 }

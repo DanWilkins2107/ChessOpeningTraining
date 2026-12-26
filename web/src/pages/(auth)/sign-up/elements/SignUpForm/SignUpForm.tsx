@@ -3,12 +3,12 @@ import type { FormEvent } from 'react';
 import { Button } from '../../../../../shared/Button/Button';
 import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../shared/FormColumn/FormColumn';
 import { meetsEveryRule } from '../../../../../shared/meetsEveryRule/meetsEveryRule';
 import { PasswordChecklist } from '../../../../../shared/PasswordChecklist/PasswordChecklist';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
 import { signUpErrorMessage } from './elements/signUpErrorMessage/signUpErrorMessage';
-import './SignUpForm.css';
 
 type SignUpFormProps = {
   onSignedUp: (email: string) => void;
@@ -38,8 +38,7 @@ export function SignUpForm({ onSignedUp }: SignUpFormProps) {
   }
 
   return (
-    <form
-      className="sign-up-form"
+    <FormColumn
       onSubmit={signUp}
       onChange={(event) => setFieldsValid(event.currentTarget.checkValidity())}
     >
@@ -61,6 +60,6 @@ export function SignUpForm({ onSignedUp }: SignUpFormProps) {
       >
         Sign up
       </Button>
-    </form>
+    </FormColumn>
   );
 }

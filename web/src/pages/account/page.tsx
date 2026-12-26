@@ -2,12 +2,11 @@ import { AccountActions } from './elements/AccountActions/AccountActions';
 import { AccountDetails } from './elements/AccountDetails/AccountDetails';
 import { AccountSection } from './elements/AccountSection/AccountSection';
 import { ProfileSettings } from './elements/ProfileSettings/ProfileSettings';
-import './page.css';
+import { PageCard } from '../../shared/PageCard/PageCard';
 
 export function Account() {
   return (
-    <section className="account-card">
-      <h1 className="account-heading">Account</h1>
+    <PageCard heading="Account" wide>
       <AccountSection heading="Preferences">
         <ProfileSettings />
       </AccountSection>
@@ -17,6 +16,6 @@ export function Account() {
       <AccountSection>
         <AccountActions />
       </AccountSection>
-    </section>
+    </PageCard>
   );
 }

@@ -3,7 +3,7 @@
 exports[`DeleteAccountForm > matches snapshot 1`] = `
 <div>
   <form
-    class="delete-account-form"
+    class="form-column"
   >
     <p>
       This permanently deletes your account and all your folders.

@@ -4,6 +4,7 @@ import { SIGN_IN_ROUTE_PATH } from '../sign-in/router.constants';
 import { useUser } from '../../../shared/useUser/useUser';
 import { CheckEmail } from './elements/CheckEmail/CheckEmail';
 import { SignUpForm } from './elements/SignUpForm/SignUpForm';
+import { PageCard } from '../../../shared/PageCard/PageCard';
 import './page.css';
 
 export function SignUp() {
@@ -14,12 +15,11 @@ export function SignUp() {
   if (signedUpEmail) return <CheckEmail email={signedUpEmail} />;
 
   return (
-    <section className="sign-up-card">
-      <h1 className="sign-up-heading">Sign up</h1>
+    <PageCard heading="Sign up">
       <SignUpForm onSignedUp={setSignedUpEmail} />
       <p className="sign-up-switch">
         Have an account? <Link to={SIGN_IN_ROUTE_PATH}>Sign in</Link>
       </p>
-    </section>
+    </PageCard>
   );
 }

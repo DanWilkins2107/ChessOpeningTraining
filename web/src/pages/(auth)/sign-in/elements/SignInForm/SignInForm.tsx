@@ -4,12 +4,12 @@ import { useSearchParams } from 'react-router-dom';
 import { Button } from '../../../../../shared/Button/Button';
 import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../shared/FormColumn/FormColumn';
 import { SuccessMessage } from '../../../../../shared/SuccessMessage/SuccessMessage';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
 import { signInErrorMessage } from './elements/signInErrorMessage/signInErrorMessage';
 import { withoutSignOutNotice } from './elements/withoutSignOutNotice/withoutSignOutNotice';
-import './SignInForm.css';
 
 type SignInFormProps = {
   notice: string | undefined;
@@ -38,8 +38,7 @@ export function SignInForm({ notice }: SignInFormProps) {
   }
 
   return (
-    <form
-      className="sign-in-form"
+    <FormColumn
       onSubmit={signIn}
       onChange={(event) => setFieldsValid(event.currentTarget.checkValidity())}
     >
@@ -57,6 +56,6 @@ export function SignInForm({ notice }: SignInFormProps) {
       <Button disabled={pending || !fieldsValid || !captchaToken}>
         Sign in
       </Button>
-    </form>
+    </FormColumn>
   );
 }

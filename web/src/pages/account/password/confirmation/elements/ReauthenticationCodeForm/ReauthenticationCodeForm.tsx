@@ -1,8 +1,8 @@
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../../shared/FormColumn/FormColumn';
 import { ReauthenticationCodeInput } from './elements/ReauthenticationCodeInput/ReauthenticationCodeInput';
-import './ReauthenticationCodeForm.css';
 
 type ReauthenticationCodeFormProps = {
   pending: boolean;
@@ -16,10 +16,10 @@ export function ReauthenticationCodeForm({
   onSubmit,
 }: ReauthenticationCodeFormProps) {
   return (
-    <form className="reauthentication-code-form" onSubmit={onSubmit}>
+    <FormColumn onSubmit={onSubmit}>
       <ReauthenticationCodeInput />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <Button disabled={pending}>Confirm</Button>
-    </form>
+    </FormColumn>
   );
 }

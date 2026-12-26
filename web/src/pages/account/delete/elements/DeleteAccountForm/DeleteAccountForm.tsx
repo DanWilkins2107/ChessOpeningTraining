@@ -5,6 +5,7 @@ import { SIGN_IN_ROUTE_PATH } from '../../../../(auth)/sign-in/router.constants'
 import { Button } from '../../../../../shared/Button/Button';
 import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../shared/FormColumn/FormColumn';
 import {
   SIGNED_OUT_ACCOUNT_DELETED,
   SIGNED_OUT_PARAM,
@@ -12,7 +13,6 @@ import {
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
 import { deleteAccountErrorMessage } from './elements/deleteAccountErrorMessage/deleteAccountErrorMessage';
-import './DeleteAccountForm.css';
 
 export function DeleteAccountForm() {
   const navigate = useNavigate();
@@ -52,7 +52,7 @@ export function DeleteAccountForm() {
   }
 
   return (
-    <form className="delete-account-form" onSubmit={deleteAccount}>
+    <FormColumn onSubmit={deleteAccount}>
       <p>This permanently deletes your account and all your folders.</p>
       <TextInput
         label="Password"
@@ -66,6 +66,6 @@ export function DeleteAccountForm() {
       <Button variant="danger" disabled={pending || !captchaToken || !password}>
         Delete account
       </Button>
-    </form>
+    </FormColumn>
   );
 }

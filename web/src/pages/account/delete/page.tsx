@@ -1,16 +1,13 @@
-import { Link } from 'react-router-dom';
 import { ACCOUNT_ROUTE_PATH } from '../router.constants';
 import { DeleteAccountForm } from './elements/DeleteAccountForm/DeleteAccountForm';
-import './page.css';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 
 export function DeleteAccount() {
   return (
-    <section className="delete-account-card">
-      <h1 className="delete-account-heading">Delete account</h1>
+    <PageCard heading="Delete account" danger>
       <DeleteAccountForm />
-      <Link to={ACCOUNT_ROUTE_PATH} className="delete-account-back">
-        Back to account
-      </Link>
-    </section>
+      <PageCardLink to={ACCOUNT_ROUTE_PATH}>Back to account</PageCardLink>
+    </PageCard>
   );
 }
