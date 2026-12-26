@@ -26,13 +26,17 @@ exports[`DailyTestCard > matches snapshot 1`] = `
     >
       Done · 80%
     </p>
-    <a
-      class="home-card-action"
-      data-discover="true"
-      href="/daily-test"
+    <div
+      class="home-card-actions"
     >
-      View result
-    </a>
+      <a
+        class="home-card-action"
+        data-discover="true"
+        href="/daily-test"
+      >
+        View result
+      </a>
+    </div>
   </section>
 </div>
 `;

@@ -13,12 +13,15 @@ const PIECES = {
   rook: { src: rook, className: 'home-card-piece home-card-rook' },
 };
 
+type Action = { to: string; label: string };
+
 type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
   piece: keyof typeof PIECES;
   heading: string;
   stats: string[];
-  action: { to: string; label: string };
+  action: Action;
+  secondaryAction?: Action;
   children?: ReactNode;
 };
 
@@ -28,6 +31,7 @@ export function HomeCard({
   heading,
   stats,
   action,
+  secondaryAction,
   children,
 }: HomeCardProps) {
   const { src, className } = PIECES[piece];
@@ -43,9 +47,16 @@ export function HomeCard({
         </p>
       ))}
       {children}
-      <Link to={action.to} className="home-card-action">
-        {action.label}
-      </Link>
+      <div className="home-card-actions">
+        <Link to={action.to} className="home-card-action">
+          {action.label}
+        </Link>
+        {secondaryAction && (
+          <Link to={secondaryAction.to} className="home-card-secondary-action">
+            {secondaryAction.label}
+          </Link>
+        )}
+      </div>
     </HomeCardFrame>
   );
 }

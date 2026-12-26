@@ -57,3 +57,30 @@ it('shows each stat and then its extra content above the action', () => {
     '/daily-test',
   );
 });
+
+it('links to its secondary action after the main one', () => {
+  // Given a card with a secondary action
+  render(
+    <HomeCard
+      tone="accent"
+      piece="rook"
+      heading="Train"
+      stats={[]}
+      action={{ to: '/first', label: 'First' }}
+      secondaryAction={{ to: '/second', label: 'Second' }}
+    />,
+    { wrapper: MemoryRouter },
+  );
+
+  // When it renders
+
+  // Then both links appear in order, each to its own page
+  expect(
+    screen
+      .getAllByRole('link')
+      .map((link) => [link.textContent, link.getAttribute('href')]),
+  ).toEqual([
+    ['First', '/first'],
+    ['Second', '/second'],
+  ]);
+});
