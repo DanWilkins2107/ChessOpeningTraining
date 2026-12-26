@@ -4,7 +4,6 @@ exports[`CrashPage > matches snapshot 1`] = `
 <div>
   <section
     class="crash-page"
-    role="alert"
   >
     <div
       aria-hidden="true"
@@ -16,16 +15,20 @@ exports[`CrashPage > matches snapshot 1`] = `
         src="/src/shared/pieces/wK.svg"
       />
     </div>
-    <h1
-      class="crash-page-heading"
+    <div
+      role="alert"
     >
-      Something went wrong
-    </h1>
-    <p
-      class="crash-page-message"
-    >
-      This page stopped working. Reloading usually fixes it.
-    </p>
+      <h1
+        class="crash-page-heading"
+      >
+        Something went wrong
+      </h1>
+      <p
+        class="crash-page-message"
+      >
+        This page stopped working. Reloading usually fixes it.
+      </p>
+    </div>
     <div
       class="crash-page-actions"
     >
