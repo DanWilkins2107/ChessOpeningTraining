@@ -1,8 +1,14 @@
 import type { MoveNode } from '../../../../../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
-import { findMoveNode } from '../../../../../../../../../../../../../../../../../../shared/findMoveNode/findMoveNode';
 
-export const lineMoves = (tree: MoveNode[], line: string[]): MoveNode[] =>
-  line.reduceRight<MoveNode[]>((children, san, ply) => {
-    const comment = findMoveNode(tree, line.slice(0, ply + 1))?.comment;
-    return [comment ? { san, comment, children } : { san, children }];
-  }, []);
+export function lineMoves(tree: MoveNode[], line: string[]): MoveNode[] {
+  const [san, ...laterMoves] = line;
+  const node = tree.find((candidate) => candidate.san === san);
+  if (node === undefined) return [];
+
+  const copy: MoveNode = {
+    san: node.san,
+    children: lineMoves(node.children, laterMoves),
+  };
+  if (node.comment) copy.comment = node.comment;
+  return [copy];
+}
