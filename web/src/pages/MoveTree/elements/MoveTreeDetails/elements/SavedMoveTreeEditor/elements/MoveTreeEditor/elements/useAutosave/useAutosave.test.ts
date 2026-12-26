@@ -25,6 +25,7 @@ const failedWith = (code: string) =>
   new PostgrestError({ code, message: 'Failed', details: '', hint: '' });
 const LOST_RESPONSE = failedWith('');
 const OVER_A_CAP = failedWith('23514');
+const TIMED_OUT = failedWith('57014');
 const CHANGED_ELSEWHERE = failedWith('PT409');
 
 type Save = (edited: SavedMoves) => Promise<number>;
@@ -67,6 +68,16 @@ async function renderMidSave() {
     fail: (error: PostgrestError) =>
       act(async () => pending.shift()!.reject(error)),
   };
+}
+
+async function saveThreeEdits(...failures: PostgrestError[]) {
+  const save = vi.fn(nextVersion);
+  failures.forEach((failure) => save.mockRejectedValueOnce(failure));
+  const { settle } = renderAutosave(save);
+  await settle(FIRST_EDIT);
+  await settle(SECOND_EDIT);
+  await settle(THIRD_EDIT);
+  return save;
 }
 
 it('does not save the moves it starts with', async () => {
@@ -180,14 +191,8 @@ it('saves only the newer moves after a save the database turned down', async () 
 });
 
 it('repeats a save whose response was lost before saving newer moves', async () => {
-  // Given a save whose response was lost
-  const save = vi.fn(nextVersion).mockRejectedValueOnce(LOST_RESPONSE);
-  const { settle } = renderAutosave(save);
-  await settle(FIRST_EDIT);
-
-  // When the moves are edited twice more
-  await settle(SECOND_EDIT);
-  await settle(THIRD_EDIT);
+  // When a save's response is lost, and the moves are edited twice more
+  const save = await saveThreeEdits(LOST_RESPONSE);
 
   // Then it is repeated, once, to get the version the newer moves go on
   expect(save.mock.calls).toEqual([
@@ -195,6 +200,31 @@ it('repeats a save whose response was lost before saving newer moves', async () 
     [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
     [{ moves: SECOND_EDIT, version: LOADED_VERSION + 1 }],
     [{ moves: THIRD_EDIT, version: LOADED_VERSION + 2 }],
+  ]);
+});
+
+it('repeats it again after a repeat the database turned down', async () => {
+  // When a save's response is lost, then its repeat times out
+  const save = await saveThreeEdits(LOST_RESPONSE, TIMED_OUT);
+
+  // Then the next edit repeats it again before saving the newer moves
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: THIRD_EDIT, version: LOADED_VERSION + 1 }],
+  ]);
+});
+
+it('stops repeating it once a repeat is over a cap', async () => {
+  // When a save's response is lost, then its repeat is over a cap
+  const save = await saveThreeEdits(LOST_RESPONSE, OVER_A_CAP);
+
+  // Then the next edit saves the newer moves without repeating it
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: THIRD_EDIT, version: LOADED_VERSION }],
   ]);
 });
 

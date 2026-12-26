@@ -1,7 +1,10 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useEffect, useRef } from 'react';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
-import { CONFLICT } from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  CHECK_VIOLATION,
+  CONFLICT,
+} from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
@@ -22,8 +25,20 @@ export function useAutosave(
     if (moves === lastSent.current) return;
 
     const saveVersion = async (edited: MoveNode[]) => {
+      const isRepeat = edited === unconfirmed.current;
       unconfirmed.current = edited;
-      version.current = await save({ moves: edited, version: version.current });
+      version.current = await save({
+        moves: edited,
+        version: version.current,
+      }).catch((error: PostgrestError) => {
+        // A code means the database turned this attempt down. A repeat's first
+        // attempt may still have been stored, unless the moves break a check.
+        const notStored = isRepeat
+          ? error.code === CHECK_VIOLATION
+          : error.code;
+        if (notStored) unconfirmed.current = undefined;
+        throw error;
+      });
       unconfirmed.current = undefined;
     };
 
@@ -45,8 +60,6 @@ export function useAutosave(
       void saveInOrder()
         .catch(({ code }: PostgrestError) => {
           refused.current = code === CONFLICT;
-          // A code means the database answered, so nothing was stored.
-          if (code) unconfirmed.current = undefined;
         })
         .finally(() => {
           saving.current = false;
