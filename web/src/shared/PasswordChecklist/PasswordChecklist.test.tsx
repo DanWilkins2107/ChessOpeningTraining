@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { TextInput } from '../TextInput/TextInput';
 import { PasswordChecklist } from './PasswordChecklist';
@@ -56,7 +56,7 @@ it('marks the rules a password meets as done', () => {
   ]);
 });
 
-it('hides the rules once the password loses focus', () => {
+it('hides the rules once the password loses focus', async () => {
   // Given a focused password field
   renderFocused('');
 
@@ -64,5 +64,7 @@ it('hides the rules once the password loses focus', () => {
   act(() => screen.getByLabelText('Password').blur());
 
   // Then the rules are closed, for screen readers too
-  expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  await waitFor(() =>
+    expect(screen.queryByRole('list')).not.toBeInTheDocument(),
+  );
 });

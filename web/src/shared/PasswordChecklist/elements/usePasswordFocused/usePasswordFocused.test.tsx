@@ -9,7 +9,7 @@ import { expect, it } from 'vitest';
 import { TextInput } from '../../../TextInput/TextInput';
 import { usePasswordFocused } from './usePasswordFocused';
 
-function Form() {
+function PasswordForm() {
   const focused = usePasswordFocused();
   return (
     <form>
@@ -35,7 +35,7 @@ const pressTarget = () => screen.getByRole('button', { name: 'Submit' });
 const focus = (element: HTMLElement) => act(() => element.focus());
 
 function renderWithPasswordFocused() {
-  render(<Form />);
+  render(<PasswordForm />);
   focus(newPasswordField());
 }
 
@@ -43,7 +43,7 @@ it('starts not focused', () => {
   // Given nothing focused
 
   // When the form renders
-  render(<Form />);
+  render(<PasswordForm />);
 
   // Then no password field is focused
   expect(state()).toBe('not focused');
@@ -51,7 +51,7 @@ it('starts not focused', () => {
 
 it('is focused while a new password field is', () => {
   // Given the form
-  render(<Form />);
+  render(<PasswordForm />);
 
   // When the password is focused
   focus(newPasswordField());
@@ -133,7 +133,7 @@ it.each([
   'stays $expected when the captcha takes the focus from $from',
   async ({ from, expected }) => {
     // Given a focused field
-    render(<Form />);
+    render(<PasswordForm />);
     focus(screen.getByLabelText(from));
 
     // When the captcha takes the focus
