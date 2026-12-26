@@ -24,6 +24,7 @@ body:not([data-tree-dragging]) .move-tree-item-row:has(:focus-visible) {
 }
 
 .move-tree-item-actions {
+  display: flex;
   flex: none;
   opacity: 0;
 }

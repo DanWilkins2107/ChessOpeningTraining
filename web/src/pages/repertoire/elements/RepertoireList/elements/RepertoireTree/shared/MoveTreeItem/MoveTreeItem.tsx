@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
+import {
+  ConfirmDeleteMoveTree,
+  DeleteButton,
+} from '../../../../../../../../shared/DeleteMoveTree/DeleteMoveTree';
 import { DragHandle } from '../DragHandle/DragHandle';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
 import { RenameButton } from '../../../../../../../../shared/RenameButton/RenameButton';
@@ -20,6 +24,7 @@ export function MoveTreeItem({
   const treeDrag = useTreeDrag();
   // Undefined until first opened, so the pencil only takes focus on closing.
   const [renaming, setRenaming] = useState<boolean>();
+  const [deleting, setDeleting] = useState<boolean>();
 
   return (
     <li
@@ -36,6 +41,13 @@ export function MoveTreeItem({
           onRenamed={refetch}
           onClose={() => setRenaming(false)}
         />
+      ) : deleting ? (
+        <ConfirmDeleteMoveTree
+          id={id}
+          name={name}
+          onDeleted={refetch}
+          onClose={() => setDeleting(false)}
+        />
       ) : (
         <div className="move-tree-item-row">
           {/* Not natively draggable: only the handle moves a row. */}
@@ -51,6 +63,11 @@ export function MoveTreeItem({
               name={name}
               focus={renaming === false}
               onClick={() => setRenaming(true)}
+            />
+            <DeleteButton
+              name={name}
+              focus={deleting === false}
+              onClick={() => setDeleting(true)}
             />
           </div>
           <DragHandle item={{ id, kind: 'move_tree' }} />
