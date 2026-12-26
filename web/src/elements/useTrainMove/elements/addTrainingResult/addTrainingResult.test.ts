@@ -7,6 +7,9 @@ import { addTrainingResult } from './addTrainingResult';
 
 const AFTER_E4_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
 
+const AFTER_KNIGHTS_OUT_KEY =
+  'rnbqkb1r/pppppppp/5n2/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq -';
+
 const e4 = (correct: boolean): TrainingEvent => ({
   moveTreeId: 'tree',
   side: Side.White,
@@ -75,10 +78,12 @@ it.each([
 });
 
 it('leaves the other moves alone', () => {
-  // Given black's 1. e4 and white's 1. e4 c6
+  // Given black's 1. e4, and white's 1. e4 c6, 1. d4 and 1. Nf3 Nf6 2. e4
   const others = [
     buildConfidence({ side: Side.Black, confidence: 1 }),
     buildConfidence({ position: AFTER_E4_KEY, san: 'c6', confidence: 2 }),
+    buildConfidence({ san: 'd4', confidence: 3 }),
+    buildConfidence({ position: AFTER_KNIGHTS_OUT_KEY, confidence: 4 }),
   ];
 
   // When white's 1. e4 is answered right

@@ -70,13 +70,41 @@ it('draws the next exercise for a roll on the boundary', () => {
 });
 
 it('draws the last exercise for a roll at the very top', () => {
-  // Given two finished lines of equal weight
+  // Given three finished lines of equal weight
+  const trees = {
+    white: [
+      ...finishedLines.white,
+      rated(5, 'c4', move('c5', rated(5, 'Nc3'))),
+    ],
+    black: [],
+  };
 
   // When an exercise is picked with a roll of one
-  const picked = pickFrom(finishedLines, 1);
+  const picked = pickFrom(trees, 1);
 
-  // Then the second line is picked
-  expect(picked?.exercise).toEqual(queenPawnLine);
+  // Then the third line is picked
+  expect(picked?.exercise).toEqual(
+    buildExercise({ path: ['c4', 'c5', 'Nc3'] }),
+  );
+});
+
+it('revises only finished exercises', () => {
+  // Given an unseen split ahead of a finished line
+  const split = buildExercise({ type: 'split', path: ['e4'] });
+  const session = {
+    exercises: [
+      { ...split, status: 'unseen' as const },
+      { ...kingPawnLine, status: 'finished' as const },
+    ],
+    pool: [],
+    history: [],
+  };
+
+  // When an exercise is picked with the lowest roll
+  const picked = pickExercise(finishedLines, session, always(0));
+
+  // Then the finished line is picked
+  expect(picked?.exercise).toEqual(kingPawnLine);
 });
 
 it('revises finished exercises evenly but holds back recent ones', () => {
