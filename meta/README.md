@@ -12,9 +12,11 @@ after it:
 - `<gate>.test.ts` — the unit tests, driving the pure rule with inline
   cases rather than the real repo.
 
-Each meta folder stands alone and never imports from another. Within one,
-helpers used by more than one gate live in `shared/<name>/` and test-only
-helpers in `tests-shared/`.
+Within a meta folder, helpers used by more than one gate live in
+`shared/<name>/` and test-only helpers in `tests-shared/`. `web/meta/` and
+`supabase/meta/` may import from `meta/shared/`; there are no other imports
+between meta folders. A gate that lists tracked files uses
+`meta/shared/trackedFiles/`.
 
 A violation is a string naming the file and what is wrong with it, so a failing
 gate reads as a fix list.
