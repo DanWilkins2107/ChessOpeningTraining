@@ -63,39 +63,46 @@ exports[`SignUp > matches snapshot 1`] = `
         </div>
       </div>
       <div
-        aria-hidden="true"
         class="password-checklist-reveal"
       >
-        <ul
-          aria-label="Password needs"
-          class="password-checklist"
+        <div
+          aria-hidden="true"
+          class="reveal"
+          inert=""
         >
-          <li
-            class="password-rule"
-          >
-            At least 8 characters
-          </li>
-          <li
-            class="password-rule"
-          >
-            A lowercase letter
-          </li>
-          <li
-            class="password-rule"
-          >
-            An uppercase letter
-          </li>
-          <li
-            class="password-rule"
-          >
-            A number
-          </li>
-          <li
-            class="password-rule"
-          >
-            A symbol
-          </li>
-        </ul>
+          <div>
+            <ul
+              aria-label="Password needs"
+              class="password-checklist"
+            >
+              <li
+                class="password-rule"
+              >
+                At least 8 characters
+              </li>
+              <li
+                class="password-rule"
+              >
+                A lowercase letter
+              </li>
+              <li
+                class="password-rule"
+              >
+                An uppercase letter
+              </li>
+              <li
+                class="password-rule"
+              >
+                A number
+              </li>
+              <li
+                class="password-rule"
+              >
+                A symbol
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
       <button
         class="button"

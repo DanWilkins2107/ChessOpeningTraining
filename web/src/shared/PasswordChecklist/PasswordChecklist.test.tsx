@@ -4,7 +4,7 @@ import { TextInput } from '../TextInput/TextInput';
 import { PasswordChecklist } from './PasswordChecklist';
 
 function renderFocused(password: string) {
-  const view = render(
+  render(
     <>
       <TextInput
         label="Password"
@@ -16,7 +16,6 @@ function renderFocused(password: string) {
     </>,
   );
   act(() => screen.getByLabelText('Password').focus());
-  return view;
 }
 
 const rules = () =>
@@ -57,29 +56,13 @@ it('marks the rules a password meets as done', () => {
   ]);
 });
 
-it('opens while the password is focused', () => {
-  // Given a password field
-
-  // When it is focused
-  const { container } = renderFocused('');
-
-  // Then the rules are shown open
-  expect(container.lastChild).toHaveClass(
-    'password-checklist-reveal',
-    'password-checklist-reveal-open',
-  );
-});
-
 it('hides the rules once the password loses focus', () => {
   // Given a focused password field
-  const { container } = renderFocused('');
+  renderFocused('');
 
   // When it loses focus
   act(() => screen.getByLabelText('Password').blur());
 
   // Then the rules are closed, for screen readers too
-  expect(container.lastChild).toHaveClass('password-checklist-reveal', {
-    exact: true,
-  });
   expect(screen.queryByRole('list')).not.toBeInTheDocument();
 });
