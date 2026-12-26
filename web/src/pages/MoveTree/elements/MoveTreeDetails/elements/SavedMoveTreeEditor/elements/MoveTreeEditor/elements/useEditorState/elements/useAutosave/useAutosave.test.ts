@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
+import { advance } from '../../../../../../../../../../tests-shared/advance';
 import { useAutosave } from './useAutosave';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
@@ -30,8 +31,6 @@ const CHANGED_ELSEWHERE = failedWith('PT409');
 type Save = (edited: SavedMoves) => Promise<number>;
 
 const nextVersion: Save = async ({ version }) => version + 1;
-
-const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 function renderAutosave(save: Save) {
   const { result, unmount } = renderHook(() =>

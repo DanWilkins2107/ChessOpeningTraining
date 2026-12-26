@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { advance } from '../../../../../../../../../../tests-shared/advance';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import { LeaveDialog } from './LeaveDialog';
 import { MIN_SAVING_MS } from './LeaveDialog.constants';
@@ -12,8 +13,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
-const button = (name: string) => screen.getByRole('button', { name });
+const dialogButton = (name: string) => screen.getByRole('button', { name });
 const buttons = () =>
   screen.getAllByRole('button').map(({ textContent }) => textContent);
 
@@ -40,7 +40,7 @@ it('shows a quick save for half a second, then leaves', async () => {
     'Saving your changes…',
   );
   expect(buttons()).toEqual(['Leave anyway', 'Keep editing']);
-  expect(button('Keep editing')).toHaveFocus();
+  expect(dialogButton('Keep editing')).toHaveFocus();
   expect(onLeave).not.toHaveBeenCalled();
 
   // And it leaves once the half second is up
@@ -56,11 +56,11 @@ it('offers a retry when the save fails, and leaves once one works', async () => 
     "Couldn't save your changes",
   );
   expect(buttons()).toEqual(['Retry', 'Leave anyway', 'Keep editing']);
-  expect(button('Retry')).toHaveFocus();
+  expect(dialogButton('Retry')).toHaveFocus();
   expect(onLeave).not.toHaveBeenCalled();
 
   // When it is retried
-  fireEvent.click(button('Retry'));
+  fireEvent.click(dialogButton('Retry'));
 
   // Then it saves again, and leaves
   expect(screen.getByRole('dialog')).toHaveAccessibleName(
@@ -80,14 +80,14 @@ it('offers no retry when the moves were changed elsewhere', async () => {
     'Edited somewhere else',
   );
   expect(buttons()).toEqual(['Leave anyway', 'Keep editing']);
-  expect(button('Keep editing')).toHaveFocus();
+  expect(dialogButton('Keep editing')).toHaveFocus();
   expect(onLeave).not.toHaveBeenCalled();
 });
 
 it('leaves without saving when asked to', () => {
   const { onLeave } = renderDialog('failed');
 
-  fireEvent.click(button('Leave anyway'));
+  fireEvent.click(dialogButton('Leave anyway'));
 
   expect(onLeave).toHaveBeenCalledOnce();
 });
@@ -120,7 +120,7 @@ it('keeps key presses from the page behind', () => {
   renderDialog('failed');
 
   // When an arrow key is pressed in the dialog
-  fireEvent.keyDown(button('Keep editing'), { key: 'ArrowLeft' });
+  fireEvent.keyDown(dialogButton('Keep editing'), { key: 'ArrowLeft' });
 
   // Then the page doesn't hear it
   window.removeEventListener('keydown', onKeyDown);
