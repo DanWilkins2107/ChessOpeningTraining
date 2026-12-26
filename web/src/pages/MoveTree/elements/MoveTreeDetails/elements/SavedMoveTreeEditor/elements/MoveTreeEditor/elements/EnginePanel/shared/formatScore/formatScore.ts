@@ -1,4 +1,4 @@
-import type { EngineScore } from '../../../../../../shared/EngineScore/EngineScore';
+import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
 
 export function formatScore(score: EngineScore): string {
   if ('mate' in score) {

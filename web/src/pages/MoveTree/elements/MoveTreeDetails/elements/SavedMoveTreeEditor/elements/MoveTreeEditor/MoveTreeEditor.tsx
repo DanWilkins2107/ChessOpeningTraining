@@ -6,6 +6,7 @@ import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { MoveArrows } from './elements/MoveArrows/MoveArrows';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -43,7 +44,9 @@ export function MoveTreeEditor({
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move));
-  const engine = useStockfish(position.value);
+  const fen = position.value;
+  const engine = useStockfish(fen);
+  const [hoveredLine, setHoveredLine] = useState<number>();
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -71,7 +74,14 @@ export function MoveTreeEditor({
               animatePieces
               showMoveHints
               onMove={play}
-            />
+            >
+              <MoveArrows
+                fen={fen}
+                lines={engine.lines}
+                hoveredLine={hoveredLine}
+                orientation={side}
+              />
+            </Board>
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
@@ -98,7 +108,9 @@ export function MoveTreeEditor({
           ) : undefined
         }
         book={<BookPanel line={line} onPlay={play} />}
-        engine={<EnginePanel engine={engine} />}
+        engine={
+          <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
+        }
       />
     </MoveTreeLayout>
   );
