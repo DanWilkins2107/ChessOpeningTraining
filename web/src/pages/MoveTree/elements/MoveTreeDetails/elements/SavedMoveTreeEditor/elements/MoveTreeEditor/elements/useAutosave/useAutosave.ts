@@ -1,5 +1,5 @@
 import type { PostgrestError } from '@supabase/supabase-js';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import {
   CHECK_VIOLATION,
@@ -8,68 +8,74 @@ import {
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
-export function useAutosave(
-  moves: MoveNode[],
-  loadedVersion: number,
-  save: (edited: SavedMoves) => Promise<number>,
-) {
-  const version = useRef(loadedVersion);
-  const lastSent = useRef(moves);
-  const unconfirmed = useRef<MoveNode[]>(undefined);
-  const queued = useRef<() => void>(undefined);
-  const saving = useRef(false);
-  const refused = useRef(false);
+type Save = (edited: SavedMoves) => Promise<number>;
 
-  useEffect(() => {
-    queued.current = undefined;
-    if (moves === lastSent.current) return;
+function createAutosave(loadedVersion: number, save: Save) {
+  let version = loadedVersion;
+  let unconfirmed: MoveNode[] | undefined;
+  let queued: MoveNode[] | undefined;
+  let saving = false;
+  let refused = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const saveVersion = async (edited: MoveNode[]) => {
-      const isRepeat = edited === unconfirmed.current;
-      unconfirmed.current = edited;
-      version.current = await save({
-        moves: edited,
-        version: version.current,
-      }).catch((error: PostgrestError) => {
-        // A code means the database turned this attempt down. A repeat's first
-        // attempt may still have been stored, unless the moves break a check.
-        const notStored = isRepeat
-          ? error.code === CHECK_VIOLATION
-          : error.code;
-        if (notStored) unconfirmed.current = undefined;
-        throw error;
+  const saveVersion = async (moves: MoveNode[]) => {
+    const isRepeat = moves === unconfirmed;
+    unconfirmed = moves;
+    version = await save({ moves, version }).catch((error: PostgrestError) => {
+      // A code means the database turned this attempt down. A repeat's first
+      // attempt may still have been stored, unless the moves break a check.
+      const notStored = isRepeat ? error.code === CHECK_VIOLATION : error.code;
+      if (notStored) unconfirmed = undefined;
+      throw error;
+    });
+    unconfirmed = undefined;
+  };
+
+  const saveInOrder = async (moves: MoveNode[]) => {
+    // These may have been stored without us hearing back. Repeating them gets
+    // the current version, so the newer moves don't conflict with them.
+    if (unconfirmed) await saveVersion(unconfirmed);
+    await saveVersion(moves);
+  };
+
+  const send = (moves: MoveNode[]) => {
+    if (refused) return;
+    if (saving) {
+      queued = moves;
+      return;
+    }
+    saving = true;
+    void saveInOrder(moves)
+      .catch(({ code }: PostgrestError) => {
+        refused = code === CONFLICT;
+      })
+      .finally(() => {
+        saving = false;
+        const next = queued;
+        queued = undefined;
+        if (next) send(next);
       });
-      unconfirmed.current = undefined;
-    };
+  };
 
-    const saveInOrder = async () => {
-      // These may have been stored without us hearing back. Repeating them gets
-      // the current version, so the newer moves don't conflict with them.
-      if (unconfirmed.current) await saveVersion(unconfirmed.current);
-      await saveVersion(moves);
-    };
+  const cancel = () => clearTimeout(timer);
 
-    const send = () => {
-      if (refused.current) return;
-      if (saving.current) {
-        queued.current = send;
-        return;
-      }
-      lastSent.current = moves;
-      saving.current = true;
-      void saveInOrder()
-        .catch(({ code }: PostgrestError) => {
-          refused.current = code === CONFLICT;
-        })
-        .finally(() => {
-          saving.current = false;
-          const next = queued.current;
-          queued.current = undefined;
-          next?.();
-        });
-    };
+  const autosave = (moves: MoveNode[]) => {
+    cancel();
+    queued = undefined;
+    timer = setTimeout(() => send(moves), AUTOSAVE_DELAY_MS);
+  };
 
-    const timer = setTimeout(send, AUTOSAVE_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [moves, save]);
+  return { autosave, cancel };
+}
+
+export function useAutosave(loadedVersion: number, save: Save) {
+  const [{ autosave, cancel }] = useState(() =>
+    createAutosave(loadedVersion, save),
+  );
+
+  // A save starting after the editor closes could land after the tree is
+  // reopened, making the reopened editor out of date.
+  useEffect(() => cancel, [cancel]);
+
+  return autosave;
 }

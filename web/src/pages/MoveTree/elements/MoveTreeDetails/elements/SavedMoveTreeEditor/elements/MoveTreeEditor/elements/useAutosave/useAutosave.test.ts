@@ -16,7 +16,6 @@ afterEach(() => {
 });
 
 const LOADED_VERSION = 4;
-const LOADED = [move('d4')];
 const FIRST_EDIT = [move('e4')];
 const SECOND_EDIT = [move('e4', move('e5'))];
 const THIRD_EDIT = [move('e4', move('e5', move('Nf3')))];
@@ -35,11 +34,10 @@ const nextVersion: Save = async ({ version }) => version + 1;
 const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 function renderAutosave(save: Save) {
-  const { rerender, unmount } = renderHook(
-    ({ moves }) => useAutosave(moves, LOADED_VERSION, save),
-    { initialProps: { moves: LOADED } },
+  const { result, unmount } = renderHook(() =>
+    useAutosave(LOADED_VERSION, save),
   );
-  const edit = (moves: MoveNode[]) => rerender({ moves });
+  const edit = (moves: MoveNode[]) => result.current(moves);
   const settle = async (moves: MoveNode[]) => {
     edit(moves);
     await advance(AUTOSAVE_DELAY_MS);
@@ -80,7 +78,7 @@ async function saveThreeEdits(...failures: PostgrestError[]) {
   return save;
 }
 
-it('does not save the moves it starts with', async () => {
+it('saves nothing until there is an edit', async () => {
   const save = vi.fn(nextVersion);
   renderAutosave(save);
 
@@ -157,6 +155,20 @@ it('waits for the second after an edit made while a save runs', async () => {
   await advance(AUTOSAVE_DELAY_MS);
   expect(save).toHaveBeenCalledTimes(2);
   expect(save).toHaveBeenLastCalledWith({ moves: THIRD_EDIT, version: 5 });
+});
+
+it('does not start a save after unmounting', async () => {
+  // Given an edit made less than a second ago
+  const save = vi.fn(nextVersion);
+  const { edit, unmount } = renderAutosave(save);
+  edit(FIRST_EDIT);
+
+  // When it unmounts
+  unmount();
+
+  // Then the edit is not saved
+  await advance(AUTOSAVE_DELAY_MS * 5);
+  expect(save).not.toHaveBeenCalled();
 });
 
 it('still saves a settled edit after unmounting mid-save', async () => {

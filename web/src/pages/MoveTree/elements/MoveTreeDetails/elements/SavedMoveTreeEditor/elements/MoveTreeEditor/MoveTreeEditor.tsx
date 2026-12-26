@@ -16,6 +16,7 @@ import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import type { EditorState } from './shared/EditorState/EditorState';
+import type { SetEditorState } from './shared/SetEditorState/SetEditorState';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
@@ -35,13 +36,21 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useState<EditorState>({
+  const [state, setShownState] = useState<EditorState>({
     tree: saved.moves,
     path: [],
     ply: 0,
   });
   const { tree, path, ply } = state;
-  useAutosave(tree, saved.version, save);
+  const autosave = useAutosave(saved.version, save);
+  // Up to date even between renders, so no edit is worked out from old moves.
+  const latest = useRef(state);
+  const setState: SetEditorState = (update) => {
+    const next = update(latest.current);
+    if (next.tree !== latest.current.tree) autosave(next.tree);
+    latest.current = next;
+    setShownState(next);
+  };
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
