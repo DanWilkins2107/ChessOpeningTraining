@@ -3,10 +3,10 @@
 exports[`RootLayout > matches snapshot 1`] = `
 <div>
   <header
-    class="root-layout-header"
+    class="page-frame-header"
   >
     <a
-      class="root-layout-wordmark"
+      class="page-frame-wordmark"
       data-discover="true"
       href="/"
     >
@@ -17,7 +17,7 @@ exports[`RootLayout > matches snapshot 1`] = `
     />
   </header>
   <main
-    class="root-layout-main"
+    class="page-frame-main"
   />
 </div>
 `;
