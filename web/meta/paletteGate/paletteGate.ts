@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 const SCANNED = /\.(tsx?|css)$/;
 
@@ -45,10 +45,9 @@ function valueSide(line: string): string {
 }
 
 function scannedFiles(): string[] {
-  return execFileSync('git', ['ls-files', '-z', 'src'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter((file) => SCANNED.test(file) && file !== EXEMPT_TOKEN_FILE);
+  return trackedFiles(repoRoot, 'src').filter(
+    (file) => SCANNED.test(file) && file !== EXEMPT_TOKEN_FILE,
+  );
 }
 
 function readTextFile(file: string): string {

@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 const ENTRY = 'src/main.tsx';
 const SCANNED = /\.(tsx?|css)$/;
@@ -35,9 +35,7 @@ export function stylesheetHygieneProblems(): string[] {
 }
 
 function scannedFiles(): SourceFile[] {
-  return execFileSync('git', ['ls-files', '-z', 'src'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
+  return trackedFiles(repoRoot, 'src')
     .filter((file) => SCANNED.test(file))
     .map((file) => ({
       path: file,
