@@ -100,3 +100,19 @@ it.each(['pointerUp', 'pointerCancel'] as const)(
     expect(state()).toBe('not focused');
   },
 );
+
+it('waits for a tap to end, though its focus moves after pointerup', () => {
+  // Given the password focused
+  renderWithPasswordFocused();
+
+  // When a tap on the submit button takes the focus
+  fireEvent.pointerDown(pressTarget());
+  fireEvent.pointerUp(pressTarget());
+  fireEvent.mouseDown(pressTarget());
+  focus(pressTarget());
+
+  // Then nothing changes until the tap ends
+  expect(state()).toBe('focused');
+  fireEvent.mouseUp(pressTarget());
+  expect(state()).toBe('not focused');
+});

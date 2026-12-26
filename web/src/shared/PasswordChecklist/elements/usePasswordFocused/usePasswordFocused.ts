@@ -31,10 +31,13 @@ export function usePasswordFocused() {
     }
 
     // Focus moves as a press starts. Waiting for its end keeps the form still,
-    // so the click lands on what was pressed.
+    // so the click lands on what was pressed. A tap only moves focus on the
+    // mousedown that follows its pointerup, so mouse events count too.
     document.addEventListener('pointerdown', press, options);
     document.addEventListener('pointerup', release, options);
     document.addEventListener('pointercancel', release, options);
+    document.addEventListener('mousedown', press, options);
+    document.addEventListener('mouseup', release, options);
     document.addEventListener('focusin', update, options);
     document.addEventListener('focusout', update, options);
     return () => listeners.abort();
