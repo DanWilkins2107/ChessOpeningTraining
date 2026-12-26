@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { dayLabels } from './dayLabels';
-import { registerToday } from '../../../../tests-shared/registerToday';
+import { registerToday } from '../../../../../../tests-shared/registerToday';
 
 registerToday(2026, 12, 1);
 
