@@ -4,4 +4,6 @@
   border-radius: var(--radius-sm);
   background: var(--accent-surface);
   color: var(--accent-hover);
+  /* Breaks a long email address, which would spill out of the box. */
+  overflow-wrap: anywhere;
 }
