@@ -112,18 +112,18 @@ it('drops a line from the previous pool once it is finished', () => {
 });
 
 it('draws no more once the work is exactly 15', () => {
-  // Given active lines worth 2 and 1, and four new lines worth 4 each
+  // Given four new lines worth 4 each, and active lines worth 2 and 1
   const trees = blackTree(
-    blackLine('a3', 1),
-    blackLine('b3', 2),
-    ...['c3', 'd3', 'e3', 'f3'].map((san) => blackLine(san)),
+    ...['a3', 'b3', 'c3', 'd3'].map((san) => blackLine(san)),
+    blackLine('e3', 1),
+    blackLine('f3', 2),
   );
 
   // When the pool is drawn
   const pool = nextPool(trees, sessionOn(trees), always(0));
 
   // Then three new lines join, taking the work to 15
-  expect(pool).toEqual(['a3', 'b3', 'c3', 'd3', 'e3'].map(lineAt));
+  expect(pool).toEqual(['e3', 'f3', 'a3', 'b3', 'c3'].map(lineAt));
 });
 
 it('draws only lines, not the splits on them', () => {
