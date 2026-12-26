@@ -1,4 +1,4 @@
-.root-layout-header {
+.page-frame-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -11,7 +11,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-.root-layout-wordmark {
+.page-frame-wordmark {
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
@@ -21,7 +21,7 @@
   text-overflow: ellipsis;
 }
 
-.root-layout-main {
+.page-frame-main {
   max-width: var(--content-width);
   margin-inline: auto;
   padding: var(--gap-lg) var(--gap-md);

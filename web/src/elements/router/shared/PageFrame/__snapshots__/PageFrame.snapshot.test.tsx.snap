@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageFrame > matches snapshot 1`] = `
+<div>
+  <header
+    class="page-frame-header"
+  >
+    <a
+      class="page-frame-wordmark"
+      data-discover="true"
+      href="/"
+    >
+      Chess Opening Training
+    </a>
+    <nav>
+      Links
+    </nav>
+  </header>
+  <main
+    class="page-frame-main"
+  >
+    Page
+  </main>
+</div>
+`;
