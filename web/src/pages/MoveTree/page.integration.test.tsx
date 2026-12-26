@@ -33,7 +33,8 @@ const selectOf = (input: RequestInfo | URL) =>
   new URL(String(input)).searchParams.get('select');
 
 const isDetailsRequest = (input: RequestInfo | URL) =>
-  isMoveTreeRequest(input) && selectOf(input) === 'name,side,start_fen';
+  isMoveTreeRequest(input) &&
+  selectOf(input) === 'name,side,start_fen,folder_id';
 
 const moveTreeLayout = () =>
   screen.queryByRole('region', { name: 'Move tree' });
@@ -134,7 +135,7 @@ it('shows the move tree name, its start position from its side, and the panel ta
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
-it('requests the name, side and start FEN, then the moves, once each', async () => {
+it('requests the name, side, start FEN and folder, then the moves, once each', async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
   const moveTreeRequests = spyOnMoveTreeRequests();
@@ -144,7 +145,7 @@ it('requests the name, side and start FEN, then the moves, once each', async () 
   await screen.findByRole('grid', { name: 'Chess board' });
   await moveTreeRequests.answered();
 
-  // Then it requested the name, side and start FEN, and then the moves, apart
+  // Then it requested the name, side, start FEN and folder, and then the moves, apart
   expect(
     moveTreeRequests
       .requests()
@@ -152,7 +153,7 @@ it('requests the name, side and start FEN, then the moves, once each', async () 
         Object.fromEntries(new URL(String(input)).searchParams),
       ),
   ).toEqual([
-    { select: 'name,side,start_fen', id: `eq.${mainLineId}` },
+    { select: 'name,side,start_fen,folder_id', id: `eq.${mainLineId}` },
     { select: 'moves,moves_version', id: `eq.${mainLineId}` },
   ]);
 });
