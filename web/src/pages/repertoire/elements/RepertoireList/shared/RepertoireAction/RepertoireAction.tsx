@@ -25,7 +25,7 @@ export function RepertoireAction({
     // Closing a row drops its focus to the body. Focus anywhere else means the
     // user has moved on, so it is left alone.
     if (focus && document.activeElement === document.body)
-      button.current?.focus();
+      button.current!.focus();
   }, [focus]);
 
   return (

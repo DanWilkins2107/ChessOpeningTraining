@@ -9,6 +9,7 @@ import type { TreeDrop } from '../../shared/TreeDrop/TreeDrop';
 import { movedRepertoire } from './elements/movedRepertoire/movedRepertoire';
 import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
+import { MOVE_REPERTOIRE_ITEM } from './useMoveRepertoireItem.constants';
 
 type SavedMove = {
   drag: TreeDrag;
@@ -18,7 +19,7 @@ type SavedMove = {
   failureBefore: PostgrestError | null;
 };
 
-const mutationKey = ['move_repertoire_item'];
+const mutationKey = [MOVE_REPERTOIRE_ITEM];
 
 async function saveMove({ drag, parentId, position }: SavedMove) {
   // as-reason: null means the top level, but the generated types never mark a
@@ -47,12 +48,12 @@ export function useMoveRepertoireItem(beforeMove: () => void) {
   const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
     mutationKey,
     // One at a time: each position counts on the moves before it being saved.
-    scope: { id: 'move_repertoire_item' },
+    scope: { id: MOVE_REPERTOIRE_ITEM },
     mutationFn: async (move) => {
       // A move queued behind one that failed was placed in an order that never
       // saved, so it fails too.
       const failure = lastFailure.current;
-      if (failure !== null && failure !== move.failureBefore) throw failure;
+      if (failure !== move.failureBefore) throw failure;
       await saveMove(move);
     },
     onError: (error, { previous }) => {

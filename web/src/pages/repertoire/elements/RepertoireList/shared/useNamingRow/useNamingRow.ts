@@ -15,7 +15,8 @@ export function useNamingRow() {
       setRow((row) =>
         row.naming === item
           ? { closed: item, opening: row.opening }
-          : { naming: item, opening: row.opening + 1 },
+          : // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
+            { naming: item, opening: row.opening + 1 },
       ),
     // A save can finish after its row was closed and another opened, even one
     // of the same type, so this only closes the opening it was rendered with.
