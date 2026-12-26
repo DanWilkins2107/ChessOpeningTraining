@@ -2,27 +2,46 @@ import { useRef, useState } from 'react';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { useAutosave } from './elements/useAutosave/useAutosave';
+import { useAutosave, type SaveLock } from './elements/useAutosave/useAutosave';
+
+type SaveLockControls = {
+  lock?: SaveLock;
+  retry: () => void;
+  revert: () => void;
+};
 
 export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
-): [EditorState, SetEditorState] {
+): [EditorState, SetEditorState, SaveLockControls] {
   const [state, setShownState] = useState<EditorState>({
     tree: saved.moves,
     path: [],
     ply: 0,
   });
-  const autosave = useAutosave(saved.version, save);
+  const { autosave, lock, retry, revert } = useAutosave(saved, save);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
 
   const setState: SetEditorState = (update) => {
     const next = update(latest.current);
-    if (next.tree !== latest.current.tree) autosave(next.tree);
+    if (next.tree !== latest.current.tree) {
+      if (lock) return;
+      autosave(next.tree);
+    }
     latest.current = next;
     setShownState(next);
   };
 
-  return [state, setState];
+  const controls: SaveLockControls = {
+    lock,
+    retry: () => retry(latest.current.tree),
+    revert: () => {
+      const reverted = { tree: revert(), path: [], ply: 0 };
+      latest.current = reverted;
+      setShownState(reverted);
+    },
+  };
+
+  return [state, setState, controls];
 }

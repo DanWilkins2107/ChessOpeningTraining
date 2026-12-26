@@ -1,0 +1,77 @@
+.save-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: var(--gap-md);
+  background: var(--scrim);
+}
+
+.save-lock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--gap-lg);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  text-align: center;
+}
+
+.save-lock-icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-xl);
+  height: var(--size-xl);
+  margin-bottom: var(--gap-sm);
+  border-radius: var(--radius-pill);
+  background: var(--danger-surface);
+  color: var(--danger);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.save-lock-heading {
+  color: var(--danger);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.save-lock-message {
+  margin-top: var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.save-lock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm) var(--gap-md);
+  margin-top: var(--gap-lg);
+}
+
+.save-lock-revert {
+  padding: var(--gap-sm);
+  border: 0;
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-lock-revert:hover {
+  color: var(--danger-hover);
+  text-decoration: underline;
+}
+
+.save-lock-revert:disabled {
+  opacity: 0.5;
+  cursor: default;
+  text-decoration: none;
+}

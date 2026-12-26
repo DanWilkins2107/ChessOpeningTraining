@@ -6,16 +6,28 @@ import {
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
-import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
+import {
+  AUTOSAVE_DELAY_MS,
+  MAX_FAILURES,
+  RETRY_DELAY_MS,
+} from './useAutosave.constants';
+
+export type SaveLock = 'failed' | 'retrying' | 'conflict';
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
-function createAutosave(loadedVersion: number, save: Save) {
-  let version = loadedVersion;
+function createAutosave(
+  loaded: SavedMoves,
+  save: Save,
+  setLock: (lock: SaveLock | undefined) => void,
+) {
+  let version = loaded.version;
+  let lastSaved = loaded.moves;
+  let failures = 0;
+  let locked = false;
   let unconfirmed: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
   let saving = false;
-  let refused = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const saveVersion = async (moves: MoveNode[]) => {
@@ -29,6 +41,7 @@ function createAutosave(loadedVersion: number, save: Save) {
       throw error;
     });
     unconfirmed = undefined;
+    lastSaved = moves;
   };
 
   const saveInOrder = async (moves: MoveNode[]) => {
@@ -38,44 +51,85 @@ function createAutosave(loadedVersion: number, save: Save) {
     await saveVersion(moves);
   };
 
+  const cancel = () => {
+    clearTimeout(timer);
+    timer = undefined;
+  };
+
+  const sendAfter = (moves: MoveNode[], delay: number) => {
+    timer = setTimeout(() => {
+      timer = undefined;
+      send(moves);
+    }, delay);
+  };
+
+  const lock = (kind: SaveLock) => {
+    locked = true;
+    cancel();
+    setLock(kind);
+  };
+
+  const onSaved = () => {
+    failures = 0;
+    locked = false;
+    setLock(undefined);
+  };
+
+  const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
+    if (code === CONFLICT) return lock('conflict');
+    // Repeating moves that break a cap can't help.
+    if (code === CHECK_VIOLATION) return;
+    failures += 1;
+    if (failures >= MAX_FAILURES) return lock('failed');
+    // An edit made meanwhile has its own save coming.
+    if (!queued && !timer)
+      sendAfter(moves, RETRY_DELAY_MS * 2 ** (failures - 1));
+  };
+
   const send = (moves: MoveNode[]) => {
-    if (refused) return;
     if (saving) {
       queued = moves;
       return;
     }
     saving = true;
     void saveInOrder(moves)
-      .catch(({ code }: PostgrestError) => {
-        refused = code === CONFLICT;
-      })
+      .then(onSaved, (error: PostgrestError) => onFailed(moves, error))
       .finally(() => {
         saving = false;
         const next = queued;
         queued = undefined;
-        if (next) send(next);
+        if (next && !locked) send(next);
       });
   };
-
-  const cancel = () => clearTimeout(timer);
 
   const autosave = (moves: MoveNode[]) => {
     cancel();
     queued = undefined;
-    timer = setTimeout(() => send(moves), AUTOSAVE_DELAY_MS);
+    sendAfter(moves, AUTOSAVE_DELAY_MS);
   };
 
-  return { autosave, cancel };
+  const retry = (moves: MoveNode[]) => {
+    setLock('retrying');
+    send(moves);
+  };
+
+  const revert = () => {
+    onSaved();
+    return lastSaved;
+  };
+
+  return { autosave, cancel, retry, revert };
 }
 
-export function useAutosave(loadedVersion: number, save: Save) {
-  const [{ autosave, cancel }] = useState(() =>
-    createAutosave(loadedVersion, save),
+export function useAutosave(loaded: SavedMoves, save: Save) {
+  const [lock, setLock] = useState<SaveLock>();
+  const [{ autosave, cancel, retry, revert }] = useState(() =>
+    createAutosave(loaded, save, setLock),
   );
 
   // A save starting after the editor closes could land after the tree is
   // reopened, making the reopened editor out of date.
   useEffect(() => cancel, [cancel]);
 
-  return autosave;
+  return { autosave, lock, retry, revert };
 }

@@ -6,6 +6,7 @@ import { Board } from '../../../../../../../../elements/Board/Board';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
+import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -35,7 +36,7 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useEditorState(saved, save);
+  const [state, setState, saveLock] = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
@@ -46,6 +47,7 @@ export function MoveTreeEditor({
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
   const editComment = (to: string[]) => {
+    if (saveLock.lock) return;
     // The box has to be on the page before it can take the focus.
     flushSync(() => {
       setState((current) => goToLine(current, to));
@@ -72,8 +74,15 @@ export function MoveTreeEditor({
               orientation={side}
               animatePieces
               showMoveHints
-              onMove={play}
+              onMove={saveLock.lock ? undefined : play}
             />
+            {saveLock.lock && (
+              <SaveLockCard
+                lock={saveLock.lock}
+                onRetry={saveLock.retry}
+                onRevert={saveLock.revert}
+              />
+            )}
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
@@ -83,13 +92,15 @@ export function MoveTreeEditor({
         moves={
           tree.length > 0 ? (
             <>
-              <EditingTools
-                state={state}
-                setState={setState}
-                open={toolsOpen}
-                onToggle={() => setToolsOpen(!toolsOpen)}
-                commentInput={commentInput}
-              />
+              {!saveLock.lock && (
+                <EditingTools
+                  state={state}
+                  setState={setState}
+                  open={toolsOpen}
+                  onToggle={() => setToolsOpen(!toolsOpen)}
+                  commentInput={commentInput}
+                />
+              )}
               <MoveList
                 state={state}
                 setState={setState}
