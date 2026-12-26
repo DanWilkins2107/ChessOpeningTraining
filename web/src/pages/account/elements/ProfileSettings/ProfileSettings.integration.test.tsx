@@ -13,17 +13,16 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const toggle = () =>
-  screen.getByRole<HTMLInputElement>('switch', { name: 'Animate pieces' });
+const toggle = () => screen.getByRole('switch', { name: 'Animate pieces' });
 
 const hintsToggle = () =>
-  screen.getByRole<HTMLInputElement>('switch', { name: 'Show move hints' });
+  screen.getByRole('switch', { name: 'Show move hints' });
 
 const loadedToggle = () =>
-  screen.findByRole<HTMLInputElement>('switch', { name: 'Animate pieces' });
+  screen.findByRole('switch', { name: 'Animate pieces' });
 
 const loadedHintsToggle = () =>
-  screen.findByRole<HTMLInputElement>('switch', { name: 'Show move hints' });
+  screen.findByRole('switch', { name: 'Show move hints' });
 
 const SUSPENSE_MIN_STALE_MS = 1000;
 
