@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import knight from '../pieces/bN.svg';
 import { HomeCard } from './HomeCard';
 
 describe('HomeCard', () => {
@@ -9,7 +8,7 @@ describe('HomeCard', () => {
     const { container } = render(
       <HomeCard
         tone="accent"
-        piece={knight}
+        piece="knight"
         heading="Train"
         stats={['Last trained today', '7 moves trained today']}
         action={{ to: '/train', label: 'Start training' }}

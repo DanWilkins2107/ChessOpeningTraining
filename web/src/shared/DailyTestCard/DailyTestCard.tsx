@@ -1,6 +1,5 @@
 import type { DailyTestState } from '../DailyTestState/DailyTestState';
 import { HomeCard } from '../HomeCard/HomeCard';
-import rook from '../pieces/bR.svg';
 import {
   DAILY_TEST_CARD_HEADING,
   DAILY_TEST_LINES,
@@ -25,7 +24,7 @@ export function DailyTestCard({ test }: { test: DailyTestState }) {
   return (
     <HomeCard
       tone="ink"
-      piece={rook}
+      piece="rook"
       heading={DAILY_TEST_CARD_HEADING}
       stats={[statusText(test)]}
       action={{ to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[test.status] }}
