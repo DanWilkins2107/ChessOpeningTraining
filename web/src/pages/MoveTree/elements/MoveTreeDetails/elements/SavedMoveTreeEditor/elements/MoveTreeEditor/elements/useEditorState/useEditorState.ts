@@ -8,9 +8,11 @@ type SaveLockControls = {
   lock?: SaveLock;
   retry: () => void;
   revert: () => void;
+  overwrite: () => void;
 };
 
 export function useEditorState(
+  id: string,
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
 ): [EditorState, SetEditorState, SaveLockControls] {
@@ -19,7 +21,11 @@ export function useEditorState(
     path: [],
     ply: 0,
   });
-  const { autosave, lock, retry, revert } = useAutosave(saved, save);
+  const { autosave, lock, retry, revert, overwrite } = useAutosave(
+    id,
+    saved,
+    save,
+  );
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
 
@@ -36,6 +42,7 @@ export function useEditorState(
   const controls: SaveLockControls = {
     lock,
     retry: () => retry(latest.current.tree),
+    overwrite: () => void overwrite(latest.current.tree),
     revert: () => {
       const reverted = { tree: revert(), path: [], ply: 0 };
       latest.current = reverted;

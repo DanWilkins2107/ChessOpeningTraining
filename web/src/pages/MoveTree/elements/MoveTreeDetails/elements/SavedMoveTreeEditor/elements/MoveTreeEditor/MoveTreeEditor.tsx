@@ -36,7 +36,7 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState, saveLock] = useEditorState(saved, save);
+  const [state, setState, saveLock] = useEditorState(title.id, saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
@@ -81,6 +81,7 @@ export function MoveTreeEditor({
                 lock={saveLock.lock}
                 onRetry={saveLock.retry}
                 onRevert={saveLock.revert}
+                onOverwrite={saveLock.overwrite}
               />
             )}
           </EditorBoardRow>

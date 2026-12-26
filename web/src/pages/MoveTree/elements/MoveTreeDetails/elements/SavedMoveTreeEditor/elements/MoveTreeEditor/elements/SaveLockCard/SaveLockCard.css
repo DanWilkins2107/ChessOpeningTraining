@@ -13,30 +13,37 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 24rem;
+  max-width: 26rem;
   padding: var(--gap-lg);
-  border: 2px solid var(--danger);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   box-shadow: var(--shadow-raised);
   text-align: center;
 }
 
-.save-lock-icon {
+.save-lock-badge {
   display: grid;
   place-items: center;
-  width: var(--size-xl);
-  height: var(--size-xl);
+  width: var(--size-2xl);
+  height: var(--size-2xl);
   margin-bottom: var(--gap-sm);
   border-radius: var(--radius-pill);
-  background: var(--danger-surface);
-  color: var(--danger);
-  font-size: var(--text-lg);
-  font-weight: 800;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.save-lock-icon {
+  width: var(--size-md);
+  height: var(--size-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .save-lock-heading {
-  color: var(--danger);
   font-size: var(--text-lg);
   line-height: 1.2;
 }
@@ -49,29 +56,7 @@
 .save-lock-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: var(--gap-sm) var(--gap-md);
+  gap: var(--gap-sm);
   margin-top: var(--gap-lg);
-}
-
-.save-lock-revert {
-  padding: var(--gap-sm);
-  border: 0;
-  background: none;
-  color: var(--danger);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.save-lock-revert:hover {
-  color: var(--danger-hover);
-  text-decoration: underline;
-}
-
-.save-lock-revert:disabled {
-  opacity: 0.5;
-  cursor: default;
-  text-decoration: none;
 }

@@ -5,6 +5,7 @@ import {
   CHECK_VIOLATION,
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import { supabase } from '../../../../../../../../../../../../supabase';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
 import {
   AUTOSAVE_DELAY_MS,
@@ -12,11 +13,22 @@ import {
   RETRY_DELAY_MS,
 } from './useAutosave.constants';
 
-export type SaveLock = 'failed' | 'retrying' | 'conflict';
+export type SaveLock = 'failed' | 'retrying' | 'conflict' | 'overwriting';
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
+async function fetchVersion(id: string) {
+  const { data, error } = await supabase
+    .from('move_trees')
+    .select('moves_version')
+    .eq('id', id)
+    .single();
+  if (error) throw error;
+  return data.moves_version;
+}
+
 function createAutosave(
+  id: string,
   loaded: SavedMoves,
   save: Save,
   setLock: (lock: SaveLock | undefined) => void,
@@ -113,23 +125,36 @@ function createAutosave(
     send(moves);
   };
 
+  // Saves over whatever the other tab or device stored.
+  const overwrite = async (moves: MoveNode[]) => {
+    setLock('overwriting');
+    try {
+      version = await fetchVersion(id);
+    } catch {
+      return lock('failed');
+    }
+    unconfirmed = undefined;
+    failures = 0;
+    send(moves);
+  };
+
   const revert = () => {
     onSaved();
     return lastSaved;
   };
 
-  return { autosave, cancel, retry, revert };
+  return { autosave, cancel, retry, revert, overwrite };
 }
 
-export function useAutosave(loaded: SavedMoves, save: Save) {
+export function useAutosave(id: string, loaded: SavedMoves, save: Save) {
   const [lock, setLock] = useState<SaveLock>();
-  const [{ autosave, cancel, retry, revert }] = useState(() =>
-    createAutosave(loaded, save, setLock),
+  const [{ autosave, cancel, retry, revert, overwrite }] = useState(() =>
+    createAutosave(id, loaded, save, setLock),
   );
 
   // A save starting after the editor closes could land after the tree is
   // reopened, making the reopened editor out of date.
   useEffect(() => cancel, [cancel]);
 
-  return { autosave, lock, retry, revert };
+  return { autosave, lock, retry, revert, overwrite };
 }
