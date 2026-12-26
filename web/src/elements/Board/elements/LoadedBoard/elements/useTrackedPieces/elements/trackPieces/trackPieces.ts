@@ -11,14 +11,16 @@ export function trackPieces(
   const stayed = previous.filter(
     (placed) => arriving.get(placed.square)?.name === placed.piece.name,
   );
-  const settled = new Set(stayed.map((placed) => placed.square));
-  const freed = previous.filter((placed) => !settled.has(placed.square));
-  const taken = new Set(previous.map((placed) => placed.id));
+  const unchangedSquares = new Set(stayed.map((placed) => placed.square));
+  const piecesOffTheirSquare = previous.filter(
+    (placed) => !unchangedSquares.has(placed.square),
+  );
+  const usedIds = new Set(previous.map((placed) => placed.id));
 
   const arrived = [...arriving]
-    .filter(([square]) => !settled.has(square))
+    .filter(([square]) => !unchangedSquares.has(square))
     .map(([square, piece]) => ({
-      id: adoptId(freed, taken, piece),
+      id: reuseOrCreateId(piecesOffTheirSquare, usedIds, piece),
       square,
       piece,
     }));
@@ -28,19 +30,24 @@ export function trackPieces(
   return [...stayed, ...arrived].sort((left, right) => left.id - right.id);
 }
 
-function adoptId(
-  freed: PlacedPiece[],
-  taken: Set<number>,
+function reuseOrCreateId(
+  piecesOffTheirSquare: PlacedPiece[],
+  usedIds: Set<number>,
   piece: Piece,
 ): number {
-  const index = freed.findIndex((placed) => placed.piece.name === piece.name);
-  const id = index === -1 ? unusedId(taken) : freed.splice(index, 1)[0].id;
-  taken.add(id);
+  const index = piecesOffTheirSquare.findIndex(
+    (placed) => placed.piece.name === piece.name,
+  );
+  const id =
+    index === -1
+      ? unusedId(usedIds)
+      : piecesOffTheirSquare.splice(index, 1)[0].id;
+  usedIds.add(id);
   return id;
 }
 
-function unusedId(taken: Set<number>): number {
+function unusedId(usedIds: Set<number>): number {
   let id = 0;
-  while (taken.has(id)) id += 1;
+  while (usedIds.has(id)) id += 1;
   return id;
 }

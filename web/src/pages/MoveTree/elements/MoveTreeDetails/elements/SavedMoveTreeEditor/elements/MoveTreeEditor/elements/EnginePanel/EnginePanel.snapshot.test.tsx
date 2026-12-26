@@ -5,7 +5,13 @@ import { EnginePanel } from './EnginePanel';
 
 describe('EnginePanel', () => {
   it('matches snapshot', () => {
-    const { container } = render(<EnginePanel engine={buildEngine()} />);
+    const { container } = render(
+      <EnginePanel
+        fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        engine={buildEngine()}
+        onHoverLine={() => {}}
+      />,
+    );
     expect(container).toMatchSnapshot();
   });
 });

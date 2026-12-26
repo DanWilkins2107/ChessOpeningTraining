@@ -21,8 +21,8 @@ type InlineToken =
   | { kind: 'number'; text: string }
   | { kind: 'move'; move: ListedMove }
   | CommentItem
-  | { kind: 'open' }
-  | { kind: 'close' };
+  | { kind: 'openBracket' }
+  | { kind: 'closeBracket' };
 
 type MoveListItem =
   | MoveRow
@@ -67,9 +67,9 @@ function inlineTokens(
     { kind: 'move', move },
     ...comment,
     ...sides.flatMap((side): InlineToken[] => [
-      { kind: 'open' },
+      { kind: 'openBracket' },
       ...inlineTokens([side], line),
-      { kind: 'close' },
+      { kind: 'closeBracket' },
     ]),
     ...inlineTokens(main.children, next, comment.length + sides.length > 0),
   ];
@@ -89,26 +89,35 @@ function lineRows(
   nodes: MoveNode[],
   line: string[],
   depth: number,
-  open?: MoveRow,
+  rowAwaitingBlack?: MoveRow,
 ): MoveListItem[] {
   const [main, ...sides] = nodes;
-  if (!main) return open ? [open] : [];
+  if (!main) return rowAwaitingBlack ? [rowAwaitingBlack] : [];
   const ply = line.length;
   const next = [...line, main.san];
   const move = listedMove(main, line);
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
-    : { kind: 'row', number: moveNumber(ply), ...open, black: move };
+    : {
+        kind: 'row',
+        number: moveNumber(ply),
+        ...rowAwaitingBlack,
+        black: move,
+      };
   // Where the line branches, or the move has a comment, the row ends early and
   // what it carries goes underneath.
-  const under = [
+  const commentsAndSidelines = [
     ...commentOn(move),
     ...sides.map((side) => sideline([side], line, depth + 1)),
   ];
-  if (isWhite(ply) && under.length === 0) {
+  if (isWhite(ply) && commentsAndSidelines.length === 0) {
     return lineRows(main.children, next, depth, row);
   }
-  return [row, ...under, ...lineRows(main.children, next, depth)];
+  return [
+    row,
+    ...commentsAndSidelines,
+    ...lineRows(main.children, next, depth),
+  ];
 }
 
 export const moveListItems = (tree: MoveNode[]) => lineRows(tree, [], 0);
