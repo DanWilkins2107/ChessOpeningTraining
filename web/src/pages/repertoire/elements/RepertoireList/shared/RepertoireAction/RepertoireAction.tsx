@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useRefocus } from '../../../../../../shared/useRefocus/useRefocus';
 import './RepertoireAction.css';
 
 type RepertoireActionProps = {
@@ -19,14 +19,7 @@ export function RepertoireAction({
   onClick,
   children,
 }: RepertoireActionProps) {
-  const button = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    // Closing a row drops its focus to the body. Focus anywhere else means the
-    // user has moved on, so it is left alone.
-    if (focus && document.activeElement === document.body)
-      button.current!.focus();
-  }, [focus]);
+  const button = useRefocus(focus);
 
   return (
     <button

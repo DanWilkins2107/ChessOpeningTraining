@@ -7,6 +7,8 @@ export const CSP_COMMAND = 'build';
 const CSP_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
+  // Stockfish. web/public/_headers lets it, and nothing else, run WebAssembly.
+  "worker-src 'self'",
   "style-src 'self' https://fonts.googleapis.com",
   'font-src https://fonts.gstatic.com',
   'connect-src %VITE_SUPABASE_URL% https://explorer.lichess.org',

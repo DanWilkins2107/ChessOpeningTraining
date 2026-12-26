@@ -4,8 +4,8 @@ import { Button } from '../../../../../../../../shared/Button/Button';
 import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
 import { FolderTile } from '../../../../../../../../shared/FolderTile/FolderTile';
-import { NameInput } from '../../shared/NameInput/NameInput';
-import { NamingRow } from '../../shared/NamingRow/NamingRow';
+import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
+import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
 
 type CreateFolderFormProps = {
   parentId: string | null;
