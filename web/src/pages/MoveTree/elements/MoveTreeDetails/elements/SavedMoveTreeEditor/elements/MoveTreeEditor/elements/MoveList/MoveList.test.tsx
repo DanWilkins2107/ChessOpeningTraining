@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
+import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import { deepSidelines } from '../../../../../../../../tests-shared/deepSidelines';
 import { MoveList } from './MoveList';
@@ -269,4 +270,73 @@ it('stays put while a comment is typed', () => {
 
   // Then nothing scrolls
   expect(scroll).not.toHaveBeenCalled();
+});
+
+it('writes only the deep sidelines inline', () => {
+  render(
+    <MoveList
+      tree={deepSidelines}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+
+  const variationOf = (name: string) =>
+    screen.getByRole('button', { name }).closest('.move-list-variation');
+  expect(variationOf('1... c5')).not.toHaveClass('move-list-inline');
+  expect(variationOf('3. Nc3')).toHaveClass('move-list-inline');
+});
+
+// 1. e4 e5 (1... c5 2. Nf3 (2. c3 d5 (2... Nf6 3. e5, then the sidelines)))
+const withInlineSidelines = (...sidelines: MoveNode[]) => [
+  move(
+    'e4',
+    move('e5'),
+    move(
+      'c5',
+      move('Nf3'),
+      move('c3', move('d5'), move('Nf6', move('e5'), ...sidelines)),
+    ),
+  ),
+];
+
+// A button swapped for another loses the keyboard focus.
+it.each([
+  {
+    edit: 'the sideline before it is deleted',
+    name: '1. c4',
+    before: [move('e4'), move('d4'), move('c4')],
+    after: [move('e4'), move('c4')],
+  },
+  {
+    edit: 'the inline sideline before it is deleted',
+    name: '3. d3',
+    before: withInlineSidelines(move('Nc3'), move('d3')),
+    after: withInlineSidelines(move('d3')),
+  },
+  {
+    edit: 'a comment splits its row',
+    name: '1. e4',
+    before: [move('e4', move('e5'))],
+    after: [{ ...move('e4', move('e5')), comment: 'Best by test' }],
+  },
+])("keeps a move's button when $edit", ({ name, before, after }) => {
+  // Given a listed move
+  const list = (tree: MoveNode[]) => (
+    <MoveList
+      tree={tree}
+      current={[]}
+      onJump={() => {}}
+      onEditComment={() => {}}
+    />
+  );
+  const { rerender } = render(list(before));
+  const button = screen.getByRole('button', { name });
+
+  // When the tree around it is edited
+  rerender(list(after));
+
+  // Then it is still the same button
+  expect(screen.getByRole('button', { name })).toBe(button);
 });

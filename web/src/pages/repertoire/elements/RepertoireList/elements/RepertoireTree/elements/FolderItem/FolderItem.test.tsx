@@ -7,6 +7,7 @@ import { buildRepertoireFolder } from '../../../../../../../../shared/Repertoire
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
+import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
@@ -158,8 +159,9 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
     fireEvent.change(screen.getByLabelText('Folder name'), {
       target: { value: 'Side' },
     });
-    fireEvent.click(row);
     row.focus();
+    fireEvent.click(row);
+    expect(row).toHaveFocus();
     expect(opener).toHaveAttribute('aria-expanded', 'false');
 
     // When the folder is opened again
@@ -172,16 +174,9 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
   },
 );
 
-it('marks a drop after it below its contents while open', () => {
-  // Given a closed folder that a dragged folder would land after
+function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(
-    <TreeDragContext
-      value={{
-        drag: { id: 'c9d0', kind: 'folder' },
-        drop: { mode: 'after', targetId: 'a4f1', parentId: null },
-        handleProps: () => ({}),
-      }}
-    >
+    <TreeDragContext value={{ ...dragState, handleProps: () => ({}) }}>
       <ul>
         <FolderItem
           folder={londonFolder}
@@ -193,8 +188,19 @@ it('marks a drop after it below its contents while open', () => {
     </TreeDragContext>,
   );
   const toggle = screen.getByRole('button', { name: 'London' });
-  const row = toggle.closest('[data-tree-row]');
-  const item = toggle.closest('li');
+  return {
+    toggle,
+    row: toggle.closest('[data-tree-row]'),
+    item: toggle.closest('li'),
+  };
+}
+
+it('marks a drop after it below its contents while open', () => {
+  // Given a closed folder that a dragged folder would land after
+  const { toggle, row, item } = renderFolderDuring({
+    drag: { id: 'c9d0', kind: 'folder' },
+    drop: { mode: 'after', targetId: 'a4f1', parentId: null },
+  });
   expect(row).toHaveClass('tree-drop-after');
   expect(item).not.toHaveClass('tree-drop-after');
 
@@ -204,4 +210,32 @@ it('marks a drop after it below its contents while open', () => {
   // Then the whole item is marked, not its row
   expect(item).toHaveClass('tree-drop-after');
   expect(row).not.toHaveClass('tree-drop-after');
+});
+
+it('leaves an open folder unmarked when the drop is after another', () => {
+  // Given a dragged folder that would land after another folder
+  const { toggle, item } = renderFolderDuring({
+    drag: { id: 'c9d0', kind: 'folder' },
+    drop: { mode: 'after', targetId: 'f0f0', parentId: null },
+  });
+
+  // When this folder is opened
+  fireEvent.click(toggle);
+
+  // Then it is not marked
+  expect(item).not.toHaveClass('tree-drop-after');
+});
+
+it('stays faded as the lifted folder while open and marked', () => {
+  // Given a lifted folder that is also the one to land after
+  const { toggle, row } = renderFolderDuring({
+    drag: { id: 'a4f1', kind: 'folder' },
+    drop: { mode: 'after', targetId: 'a4f1', parentId: null },
+  });
+
+  // When it is opened
+  fireEvent.click(toggle);
+
+  // Then its row is still faded
+  expect(row).toHaveClass('tree-row-lifted');
 });
