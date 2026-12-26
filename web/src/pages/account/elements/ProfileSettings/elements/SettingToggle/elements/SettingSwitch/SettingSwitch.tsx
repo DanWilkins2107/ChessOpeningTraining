@@ -1,6 +1,6 @@
 import { useProfileSettings } from '../../../../shared/useProfileSettings/useProfileSettings';
 import type { ProfileSetting } from '../../../../shared/useProfileSettings/useProfileSettings.constants';
-import './SettingSwitch.css';
+import { ToggleSwitch } from '../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
 
 type SettingSwitchProps = {
   setting: ProfileSetting;
@@ -12,13 +12,10 @@ export function SettingSwitch({ setting, chosen, choose }: SettingSwitchProps) {
   const loaded = useProfileSettings().data[setting];
 
   return (
-    <input
+    <ToggleSwitch
       id={setting}
-      type="checkbox"
-      role="switch"
-      className="setting-switch"
       checked={chosen ?? loaded}
-      onChange={(event) => choose(event.target.checked, loaded)}
+      onChange={(checked) => choose(checked, loaded)}
     />
   );
 }

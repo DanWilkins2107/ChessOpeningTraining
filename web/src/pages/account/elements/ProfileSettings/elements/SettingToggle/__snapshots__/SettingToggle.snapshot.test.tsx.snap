@@ -11,11 +11,12 @@ exports[`SettingToggle > matches snapshot 1`] = `
     >
       Show move hints
     </label>
-    <input
-      class="setting-switch"
+    <button
+      aria-checked="false"
+      class="toggle-switch"
       id="show_move_hints"
       role="switch"
-      type="checkbox"
+      type="button"
     />
   </div>
 </div>

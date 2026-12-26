@@ -1,0 +1,47 @@
+.toggle-switch {
+  --toggle-width: var(--size-xl);
+  --toggle-height: var(--size-sm);
+  position: relative;
+  flex: none;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.toggle-switch-small {
+  --toggle-width: var(--size-lg);
+  --toggle-height: var(--size-xs);
+}
+
+.toggle-switch::before {
+  content: '';
+  position: absolute;
+  top: var(--gap-2xs);
+  left: var(--gap-2xs);
+  width: calc(var(--toggle-height) - 2 * var(--gap-2xs));
+  height: calc(var(--toggle-height) - 2 * var(--gap-2xs));
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  transition: transform 150ms ease;
+}
+
+.toggle-switch[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.toggle-switch[aria-checked='true']::before {
+  transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-switch,
+  .toggle-switch::before {
+    transition: none;
+  }
+}

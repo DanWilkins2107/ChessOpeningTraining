@@ -5,7 +5,8 @@ import {
   useNavigationType,
 } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
-import whiteKing from '../../../../shared/pieces/wK.svg';
+import { KingTile } from '../../../../shared/KingTile/KingTile';
+import { Side } from '../../../../shared/Side/Side';
 import { REPERTOIRE_ROUTE_PATH } from '../../../repertoire/router.constants';
 import './TestComplete.css';
 
@@ -35,9 +36,7 @@ export function TestComplete() {
       }}
     >
       <div className="test-complete-content">
-        <span className="test-complete-king">
-          <img src={whiteKing} alt="" />
-        </span>
+        <KingTile side={Side.White} />
         <h2 id="test-complete-heading">Test complete</h2>
         <p id="test-complete-detail" className="test-complete-detail">
           Come back tomorrow for a new test

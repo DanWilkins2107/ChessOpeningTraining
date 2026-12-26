@@ -9,7 +9,7 @@ exports[`MoveTreeItem > matches snapshot 1`] = `
       data-tree-row="move_tree"
     >
       <div
-        class="move-tree-item-row"
+        class="repertoire-row"
       >
         <a
           class="move-tree-item"
@@ -34,7 +34,7 @@ exports[`MoveTreeItem > matches snapshot 1`] = `
           </span>
         </a>
         <div
-          class="move-tree-item-actions"
+          class="repertoire-row-actions"
         >
           <button
             aria-label="Rename Sicilian"
