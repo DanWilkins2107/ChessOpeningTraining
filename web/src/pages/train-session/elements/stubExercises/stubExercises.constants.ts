@@ -1,0 +1,38 @@
+import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
+import { Side } from '../../../../shared/Side/Side';
+
+const exercise = (
+  type: ExercisePlay['type'],
+  side: Side,
+  toPlay: string[],
+): ExercisePlay => ({
+  type,
+  side,
+  toPlay: toPlay.map((path) => path.split(' ')),
+  done: [],
+  missed: false,
+});
+
+// Stands in, one of each type, until training sessions pick exercises.
+export const STUB_EXERCISES: ExercisePlay[] = [
+  exercise('line', Side.White, [
+    'e4 e5 Nf3 Nc6 Bc4',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 c3',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3',
+  ]),
+  exercise('split', Side.White, [
+    'e4 e5 Nf3 Nc6',
+    'e4 e5 Nf3 Nf6',
+    'e4 e5 Nf3 d6',
+  ]),
+  exercise('ownSplit', Side.White, [
+    'e4 e5 Nf3 Nc6 Bb5',
+    'e4 e5 Nf3 Nc6 Bc4',
+    'e4 e5 Nf3 Nc6 d4',
+  ]),
+  exercise('otherColour', Side.Black, [
+    'e4 c6 d4 d5 e5',
+    'e4 c6 d4 d5 e5 Bf5 Nf3',
+    'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2',
+  ]),
+];
