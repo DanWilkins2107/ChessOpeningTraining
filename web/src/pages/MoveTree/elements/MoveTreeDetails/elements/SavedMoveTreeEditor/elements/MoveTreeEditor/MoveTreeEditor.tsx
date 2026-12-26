@@ -16,24 +16,32 @@ import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import type { EditorState } from './shared/EditorState/EditorState';
+import { useAutosave } from './elements/useAutosave/useAutosave';
 import { useStockfish } from './elements/useStockfish/useStockfish';
-import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   title: ComponentProps<typeof MoveTreeTitle>;
   side: Side;
-  moves: MoveNode[];
+  saved: SavedMoves;
+  save: (edited: SavedMoves) => Promise<number>;
 };
 
-export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  title,
+  side,
+  saved,
+  save,
+}: MoveTreeEditorProps) {
   const [state, setState] = useState<EditorState>({
-    tree: moves,
+    tree: saved.moves,
     path: [],
     ply: 0,
   });
   const { tree, path, ply } = state;
+  useAutosave(tree, saved.version, save);
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
