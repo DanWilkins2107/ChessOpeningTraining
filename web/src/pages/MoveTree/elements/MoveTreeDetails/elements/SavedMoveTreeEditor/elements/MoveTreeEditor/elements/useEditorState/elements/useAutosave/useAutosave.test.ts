@@ -37,12 +37,18 @@ function renderAutosave(save: Save) {
   const { result, unmount } = renderHook(() =>
     useAutosave(LOADED_VERSION, save),
   );
-  const edit = (moves: MoveNode[]) => result.current(moves);
+  const edit = (moves: MoveNode[]) => result.current.autosave(moves);
   const settle = async (moves: MoveNode[]) => {
     edit(moves);
     await advance(AUTOSAVE_DELAY_MS);
   };
-  return { edit, settle, unmount };
+  return {
+    edit,
+    settle,
+    unmount,
+    isUnsaved: () => result.current.isUnsaved(),
+    saveNow: () => result.current.saveNow(),
+  };
 }
 
 async function renderMidSave() {
@@ -250,5 +256,122 @@ it('stops saving once a save is refused as out of date', async () => {
   await settle(THIRD_EDIT);
 
   // Then neither edit is sent
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('counts an edit as unsaved until its save finishes', async () => {
+  // Given nothing edited, then an edit
+  const { edit, isUnsaved } = renderAutosave(nextVersion);
+  expect(isUnsaved()).toBe(false);
+  edit(FIRST_EDIT);
+  expect(isUnsaved()).toBe(true);
+
+  // When it is saved
+  await advance(AUTOSAVE_DELAY_MS);
+
+  // Then nothing is unsaved
+  expect(isUnsaved()).toBe(false);
+});
+
+it('stays unsaved when an edit is made during a save', async () => {
+  // Given an edit made while the one before is being saved
+  const { edit, finish, isUnsaved } = await renderMidSave();
+  edit(SECOND_EDIT);
+
+  // When that save finishes
+  await finish(5);
+
+  // Then the newer edit is still unsaved
+  expect(isUnsaved()).toBe(true);
+});
+
+it('saves now without waiting the second, and only once', async () => {
+  // Given an edit just made
+  const save = vi.fn(nextVersion);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+
+  // When it is saved now
+  const result = await saveNow();
+
+  // Then it is stored, and not saved again when the second is up
+  expect(result).toBe('saved');
+  expect(isUnsaved()).toBe(false);
+  await advance(AUTOSAVE_DELAY_MS);
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+  ]);
+});
+
+it('has nothing to save now when nothing is unsaved', async () => {
+  const save = vi.fn(nextVersion);
+  const { saveNow } = renderAutosave(save);
+
+  expect(await saveNow()).toBe('saved');
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('waits for a save already sending the newest edit', async () => {
+  // Given the newest edit being saved
+  const { save, saveNow, finish } = await renderMidSave();
+
+  // When it is saved now, and the save finishes
+  const result = saveNow();
+  await finish(5);
+
+  // Then it isn't sent twice
+  expect(await result).toBe('saved');
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('waits for the newest edit to be saved after an older one', async () => {
+  // Given a newer edit made while the one before is being saved
+  const { save, edit, saveNow, finish } = await renderMidSave();
+  edit(SECOND_EDIT);
+
+  // When it is saved now
+  let result: string | undefined;
+  void saveNow().then((value) => (result = value));
+  await finish(5);
+
+  // Then it waits for the newer edit too
+  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
+  expect(result).toBeUndefined();
+  await finish(6);
+  expect(result).toBe('saved');
+});
+
+it('repeats a failed save once when saved now', async () => {
+  // Given a save whose response was lost
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(LOST_RESPONSE);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('failed');
+  expect(isUnsaved()).toBe(true);
+
+  // When it is saved now again
+  const result = await saveNow();
+
+  // Then the same moves are sent once more
+  expect(result).toBe('saved');
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+  ]);
+});
+
+it('reports a conflict, without sending the moves again', async () => {
+  // Given a save refused as out of date
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(CHANGED_ELSEWHERE);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('conflict');
+
+  // When it is saved now again
+  const result = await saveNow();
+
+  // Then it is still a conflict, and still unsaved
+  expect(result).toBe('conflict');
+  expect(isUnsaved()).toBe(true);
   expect(save).toHaveBeenCalledTimes(1);
 });

@@ -6,6 +6,7 @@ import {
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
+import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
 type Save = (edited: SavedMoves) => Promise<number>;
@@ -13,8 +14,11 @@ type Save = (edited: SavedMoves) => Promise<number>;
 function createAutosave(loadedVersion: number, save: Save) {
   let version = loadedVersion;
   let unconfirmed: MoveNode[] | undefined;
+  // The newest edit, until it's stored.
+  let unsaved: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
-  let saving = false;
+  let saving: MoveNode[] | undefined;
+  let saves = Promise.resolve();
   let refused = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -34,7 +38,7 @@ function createAutosave(loadedVersion: number, save: Save) {
   const saveInOrder = async (moves: MoveNode[]) => {
     // These may have been stored without us hearing back. Repeating them gets
     // the current version, so the newer moves don't conflict with them.
-    if (unconfirmed) await saveVersion(unconfirmed);
+    if (unconfirmed && unconfirmed !== moves) await saveVersion(unconfirmed);
     await saveVersion(moves);
   };
 
@@ -44,13 +48,16 @@ function createAutosave(loadedVersion: number, save: Save) {
       queued = moves;
       return;
     }
-    saving = true;
-    void saveInOrder(moves)
+    saving = moves;
+    saves = saveInOrder(moves)
+      .then(() => {
+        if (unsaved === moves) unsaved = undefined;
+      })
       .catch(({ code }: PostgrestError) => {
         refused = code === CONFLICT;
       })
       .finally(() => {
-        saving = false;
+        saving = undefined;
         const next = queued;
         queued = undefined;
         if (next) send(next);
@@ -62,14 +69,26 @@ function createAutosave(loadedVersion: number, save: Save) {
   const autosave = (moves: MoveNode[]) => {
     cancel();
     queued = undefined;
+    unsaved = moves;
     timer = setTimeout(() => send(moves), AUTOSAVE_DELAY_MS);
   };
 
-  return { autosave, cancel };
+  const isUnsaved = () => unsaved !== undefined;
+
+  // Saves the newest edit without waiting out the delay.
+  const saveNow = async (): Promise<SaveResult> => {
+    cancel();
+    if (unsaved && unsaved !== saving) send(unsaved);
+    while (saving) await saves;
+    if (!isUnsaved()) return 'saved';
+    return refused ? 'conflict' : 'failed';
+  };
+
+  return { autosave, cancel, isUnsaved, saveNow };
 }
 
 export function useAutosave(loadedVersion: number, save: Save) {
-  const [{ autosave, cancel }] = useState(() =>
+  const [{ cancel, ...autosaver }] = useState(() =>
     createAutosave(loadedVersion, save),
   );
 
@@ -77,5 +96,5 @@ export function useAutosave(loadedVersion: number, save: Save) {
   // reopened, making the reopened editor out of date.
   useEffect(() => cancel, [cancel]);
 
-  return autosave;
+  return autosaver;
 }

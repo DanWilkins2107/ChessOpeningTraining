@@ -7,13 +7,13 @@ import { useAutosave } from './elements/useAutosave/useAutosave';
 export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
-): [EditorState, SetEditorState] {
+) {
   const [state, setShownState] = useState<EditorState>({
     tree: saved.moves,
     path: [],
     ply: 0,
   });
-  const autosave = useAutosave(saved.version, save);
+  const { autosave, isUnsaved, saveNow } = useAutosave(saved.version, save);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
 
@@ -24,5 +24,5 @@ export function useEditorState(
     setShownState(next);
   };
 
-  return [state, setState];
+  return { state, setState, isUnsaved, saveNow };
 }

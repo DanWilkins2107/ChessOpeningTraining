@@ -28,14 +28,14 @@ it('builds each edit on the one before, even between renders', async () => {
 
   // When two edits are made before it renders again
   act(() => {
-    const [, setState] = result.current;
+    const { setState } = result.current;
     setState(add('d4'));
     setState(add('c4'));
   });
 
   // Then both are shown, and saved together
   const edited = [move('e4'), move('d4'), move('c4')];
-  expect(result.current[0].tree).toEqual(edited);
+  expect(result.current.state.tree).toEqual(edited);
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
   expect(save.mock.calls).toEqual([[{ moves: edited, version: 3 }]]);
 });
