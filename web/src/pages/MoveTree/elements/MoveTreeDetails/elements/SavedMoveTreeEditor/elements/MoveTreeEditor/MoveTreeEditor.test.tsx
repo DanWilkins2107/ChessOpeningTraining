@@ -1,8 +1,8 @@
-import { PostgrestError } from '@supabase/supabase-js';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
@@ -690,75 +690,22 @@ it("doesn't save when only stepping through the moves", async () => {
   expect(save).not.toHaveBeenCalled();
 });
 
-const tooManyLines = () =>
-  new PostgrestError({
-    code: '23514',
-    message: 'Moves can have at most 1000 lines',
-    details: '',
-    hint: '',
-  });
+it('refuses a move over a cap and says why, until dismissed', async () => {
+  // Given a tree with no room for another move
+  const comment = 'a'.repeat(MAX_MOVES_BYTES - 60);
+  await renderEditor([{ ...move('e4'), comment }]);
 
-// Plays 1. d4 beside the saved 1. e4, which the next save finds is over a cap.
-const playOverCap = async () => {
-  vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([move('e4')]);
-  save.mockRejectedValueOnce(tooManyLines());
+  // When one is played
   await play('d2', 'd4');
-  expect(listedMoves()).toEqual(['e4', 'd4']);
-  return save;
-};
 
-const settleSave = () =>
-  act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
-
-it('undoes a move over a cap and says why, until dismissed', async () => {
-  // Given a move that is over a cap
-  await playOverCap();
-
-  // When it is saved
-  await settleSave();
-
-  // Then it is undone, and the notice says why
+  // Then it isn't added, and the notice says why
   expect(listedMoves()).toEqual(['e4']);
-  expect(screen.getByRole('alert')).toHaveTextContent(
-    'A move tree can have at most 1000 lines',
-  );
+  const firstAlert = screen.getByRole('alert');
+  expect(firstAlert).toHaveTextContent('This move tree is full');
 
-  // And moves can still be played, with the notice there until dismissed
+  // And a second refusal gives a new alert, there until dismissed
   await play('c2', 'c4');
-  expect(listedMoves()).toEqual(['e4', 'c4']);
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
   fireEvent.click(nav('Dismiss'));
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-});
-
-it('gives a new alert when a second move in a row is over a cap', async () => {
-  // Given a move undone for being over a cap, with its notice still open
-  const save = await playOverCap();
-  save.mockRejectedValueOnce(tooManyLines());
-  await settleSave();
-  const firstAlert = screen.getByRole('alert');
-
-  // When another move is over the cap
-  await play('c2', 'c4');
-  await settleSave();
-
-  // Then it is undone too, and a new alert replaces the first
-  expect(listedMoves()).toEqual(['e4']);
-  expect(save).toHaveBeenCalledTimes(2);
-  expect(screen.getByRole('alert')).not.toBe(firstAlert);
-});
-
-it('keeps the new tree dialog on its line when a move in it is undone', async () => {
-  // Given 1. d4 over a cap, with the new tree dialog opened on it before the save
-  await playOverCap();
-  fireEvent.click(nav('Editing tools'));
-  fireEvent.click(nav('New tree'));
-
-  // When the save fails and the move is undone
-  await settleSave();
-  expect(listedMoves()).toEqual(['e4']);
-
-  // Then the dialog still starts from d4
-  const dialog = screen.getByRole('dialog', { name: 'New move tree' });
-  expect(dialog).toHaveTextContent('Starts from 1. d4');
 });

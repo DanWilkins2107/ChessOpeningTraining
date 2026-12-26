@@ -15,7 +15,7 @@ exports[`CapErrorNotice > matches snapshot 1`] = `
         A move tree can have at most 1000 lines
       </p>
       <p>
-        We've undone your latest changes. 
+        We haven't added your last change. 
         Create a new move tree to add more.
       </p>
     </div>

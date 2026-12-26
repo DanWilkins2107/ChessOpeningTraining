@@ -5,10 +5,7 @@ import { CapErrorNotice } from './CapErrorNotice';
 describe('CapErrorNotice', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <CapErrorNotice
-        error={{ id: 1, message: 'Moves can have at most 1000 lines' }}
-        onDismiss={() => {}}
-      />,
+      <CapErrorNotice error={{ id: 1, cap: 'lines' }} onDismiss={() => {}} />,
     );
     expect(container).toMatchSnapshot();
   });

@@ -1,14 +1,15 @@
-import { useId, type RefObject } from 'react';
+import { useId, useState, type RefObject } from 'react';
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { maxCommentLength } from '../../../../../../../../../../../../shared/maxCommentLength/maxCommentLength';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
-import { useCommentText } from './elements/useCommentText/useCommentText';
+import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
 import './CommentBox.css';
 
 type CommentBoxProps = {
   line: string[];
   comment: string;
-  onComment: (text: string) => void;
+  // Returns the cap the comment would break, if it was refused.
+  onComment: (text: string) => MovesCap | void;
   inputRef?: RefObject<HTMLTextAreaElement | null>;
 };
 
@@ -19,7 +20,7 @@ export function CommentBox({
   inputRef,
 }: CommentBoxProps) {
   const id = useId();
-  const [text, setText] = useCommentText(comment);
+  const [text, setText] = useState(comment);
   const san = line.at(-1);
 
   return (
@@ -39,8 +40,8 @@ export function CommentBox({
         placeholder={san ? 'Add a comment…' : 'Pick a move to comment on it'}
         value={text}
         onChange={(event) => {
-          setText(event.target.value);
-          onComment(event.target.value);
+          const refused = onComment(event.target.value);
+          if (!refused) setText(event.target.value);
         }}
       />
       {text.length >= maxCommentLength && (

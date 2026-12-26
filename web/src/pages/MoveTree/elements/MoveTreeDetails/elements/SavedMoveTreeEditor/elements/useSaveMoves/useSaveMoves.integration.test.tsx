@@ -8,8 +8,10 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { MOVES_QUERY_KEY } from '../../shared/useMoves/useMoves.constants';
-import { isMovesCapError } from '../MoveTreeEditor/elements/useEditorState/elements/useAutosave/elements/isMovesCapError/isMovesCapError';
-import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  CHECK_VIOLATION,
+  CONFLICT,
+} from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import { leaves, move } from '../../../../../../../../tests-shared/moveNode';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { useSaveMoves } from './useSaveMoves';
@@ -142,7 +144,7 @@ it('fails as a cap error with the database message over a cap', async () => {
   const failure = await failedSave(save, leaves(1001));
 
   // Then it fails as a cap error naming the cap, and the query is untouched
-  expect(isMovesCapError(failure)).toBe(true);
+  expect(failure.code).toBe(CHECK_VIOLATION);
   expect(failure.message).toBe('Moves can have at most 1000 lines');
   expect(savedMovesQuery(client, tree)).toBeUndefined();
 });
@@ -159,6 +161,6 @@ it("fails, but not as a cap error, on someone else's tree", async () => {
   const failure = await failedSave(save, [move('f4')]);
 
   // Then it fails as another error and the tree is unchanged
-  expect(isMovesCapError(failure)).toBe(false);
+  expect(failure.code).not.toBe(CHECK_VIOLATION);
   expect(await storedTree(tree)).toEqual(before);
 });

@@ -1,23 +1,16 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
-import { CONFLICT } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  CHECK_VIOLATION,
+  CONFLICT,
+} from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
-import { isMovesCapError } from './elements/isMovesCapError/isMovesCapError';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
-type AutosaveEvents = {
-  onSaved: (moves: MoveNode[]) => void;
-  onCapError: (message: string) => void;
-};
-
-function createAutosave(
-  loadedVersion: number,
-  save: Save,
-  { onSaved, onCapError }: AutosaveEvents,
-) {
+function createAutosave(loadedVersion: number, save: Save) {
   let version = loadedVersion;
   let unconfirmed: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
@@ -31,12 +24,11 @@ function createAutosave(
     version = await save({ moves, version }).catch((error: PostgrestError) => {
       // A code means the database turned this attempt down. A repeat's first
       // attempt may still have been stored, unless the moves break a check.
-      const notStored = isRepeat ? isMovesCapError(error) : error.code;
+      const notStored = isRepeat ? error.code === CHECK_VIOLATION : error.code;
       if (notStored) unconfirmed = undefined;
       throw error;
     });
     unconfirmed = undefined;
-    onSaved(moves);
   };
 
   const saveInOrder = async (moves: MoveNode[]) => {
@@ -54,13 +46,8 @@ function createAutosave(
     }
     saving = true;
     void saveInOrder(moves)
-      .catch((error: PostgrestError) => {
-        refused = error.code === CONFLICT;
-        if (!isMovesCapError(error)) return;
-        // Later edits were built on the refused ones, so they go too.
-        cancel();
-        queued = undefined;
-        onCapError(error.message);
+      .catch(({ code }: PostgrestError) => {
+        refused = code === CONFLICT;
       })
       .finally(() => {
         saving = false;
@@ -81,14 +68,9 @@ function createAutosave(
   return { autosave, cancel };
 }
 
-// Keeps the first render's `save` and `events`.
-export function useAutosave(
-  loadedVersion: number,
-  save: Save,
-  events: AutosaveEvents,
-) {
+export function useAutosave(loadedVersion: number, save: Save) {
   const [{ autosave, cancel }] = useState(() =>
-    createAutosave(loadedVersion, save, events),
+    createAutosave(loadedVersion, save),
   );
 
   // A save starting after the editor closes could land after the tree is

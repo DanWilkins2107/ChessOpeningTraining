@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { MovesCap } from '../../shared/MovesCap/MovesCap';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { pathInTree } from './elements/pathInTree/pathInTree';
+import { brokenCap } from './elements/brokenCap/brokenCap';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 
 type CapError = {
-  // A new id for each error, so a repeat of the same message can be told apart.
-  current: { id: number; message: string } | undefined;
+  // A new id for each error, so a repeat of the same cap can be told apart.
+  current: { id: number; cap: MovesCap } | undefined;
   dismiss: () => void;
 };
 
@@ -20,29 +21,22 @@ export function useEditorState(
     path: [],
     ply: 0,
   });
+  const autosave = useAutosave(saved.version, save);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
-  const lastSaved = useRef(saved.moves);
   const [current, setCurrent] = useState<CapError['current']>();
-
-  const autosave = useAutosave(saved.version, save, {
-    onSaved: (moves) => {
-      lastSaved.current = moves;
-      setCurrent(undefined);
-    },
-    onCapError: (message) => {
-      const tree = lastSaved.current;
-      const path = pathInTree(tree, latest.current.path);
-      const ply = Math.min(latest.current.ply, path.length);
-      latest.current = { tree, path, ply };
-      setShownState(latest.current);
-      setCurrent((previous) => ({ id: (previous?.id ?? 0) + 1, message }));
-    },
-  });
 
   const setState: SetEditorState = (update) => {
     const next = update(latest.current);
-    if (next.tree !== latest.current.tree) autosave(next.tree);
+    if (next.tree !== latest.current.tree) {
+      const cap = brokenCap(next.tree);
+      if (cap) {
+        setCurrent((previous) => ({ id: (previous?.id ?? 0) + 1, cap }));
+        return cap;
+      }
+      setCurrent(undefined);
+      autosave(next.tree);
+    }
     latest.current = next;
     setShownState(next);
   };
