@@ -99,7 +99,11 @@ export function FolderItem({
           {moveTrees
             .filter((moveTree) => moveTree.folder_id === id)
             .map((moveTree) => (
-              <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
+              <MoveTreeItem
+                key={moveTree.id}
+                moveTree={moveTree}
+                refetch={refetch}
+              />
             ))}
         </FolderChildren>
       </FolderReveal>

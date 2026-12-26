@@ -38,7 +38,11 @@ export function RepertoireTree({ children }: { children: ReactNode }) {
               />
             ))}
             {moveTrees.map((moveTree) => (
-              <MoveTreeItem key={moveTree.id} moveTree={moveTree} />
+              <MoveTreeItem
+                key={moveTree.id}
+                moveTree={moveTree}
+                refetch={repertoire.refetch}
+              />
             ))}
             {moveTrees.length === 0 && <TopLevelDrop />}
           </TreeList>
