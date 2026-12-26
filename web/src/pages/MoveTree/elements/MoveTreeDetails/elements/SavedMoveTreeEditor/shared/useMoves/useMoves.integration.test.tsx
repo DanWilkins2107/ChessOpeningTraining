@@ -1,5 +1,12 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import {
+  act,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react';
+import { Suspense } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { LoadBoundary } from '../../../../../../../../shared/LoadBoundary/LoadBoundary';
@@ -10,12 +17,19 @@ import {
   Loading,
 } from '../../../../../../../../tests-shared/loadStates';
 import { move } from '../../../../../../../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../../../../../tests-shared/moveTreesRequests';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
+import { useSaveMoves } from '../../elements/useSaveMoves/useSaveMoves';
 import { useMoves } from './useMoves';
 import { MOVES_QUERY_KEY } from './useMoves.constants';
 
 const moves = [move('e4', move('c6', move('d4'), move('Nc3')))];
+const STORED = JSON.stringify({ moves, version: 0 });
+
+const isMoveTreesRequest = (input: RequestInfo | URL) =>
+  String(input).includes('/rest/v1/move_trees');
+
+const isSaveMovesRequest = (input: RequestInfo | URL) =>
+  String(input).includes('/rest/v1/rpc/save_moves');
 
 async function treeOwnerWithMoves() {
   const treeOwner = await createTestUser();
@@ -34,8 +48,8 @@ afterEach(() => {
 });
 
 function Moves({ moveTreeId }: { moveTreeId: string }) {
-  const moves = useMoves(moveTreeId);
-  return moves ? JSON.stringify(moves) : LOADING;
+  const saved = useMoves(moveTreeId);
+  return saved ? JSON.stringify(saved) : LOADING;
 }
 
 const movesQueryKey = (userId: string, moveTreeId: string) => [
@@ -68,7 +82,7 @@ it('is loading while the moves load', () => {
   expect(screen.getByText(LOADING)).toBeInTheDocument();
 });
 
-it("loads the treeOwner's moves", async () => {
+it("loads the treeOwner's moves and their version", async () => {
   // Given a signed-in treeOwner of a tree with moves
   const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
   await treeOwner.signIn();
@@ -77,7 +91,7 @@ it("loads the treeOwner's moves", async () => {
   renderMovesTestingHarness(moveTreeId);
 
   // Then they come back as stored
-  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
+  expect(await screen.findByText(STORED)).toBeInTheDocument();
 });
 
 it('loads the stored moves over older ones in the cache', async () => {
@@ -85,19 +99,72 @@ it('loads the stored moves over older ones in the cache', async () => {
   const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
   await treeOwner.signIn();
   const client = createQueryClient();
-  client.setQueryData(movesQueryKey(treeOwner.user.id, moveTreeId), [
-    move('e4'),
-  ]);
+  client.setQueryData(movesQueryKey(treeOwner.user.id, moveTreeId), {
+    moves: [move('e4')],
+    version: 0,
+  });
 
   // When the moves load
   renderMovesTestingHarness(moveTreeId, client);
 
   // Then it is loading, not showing the older moves, until the stored ones come
   expect(await screen.findByText(LOADING)).toBeInTheDocument();
-  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
+  expect(await screen.findByText(STORED)).toBeInTheDocument();
 });
 
-it('asks for the moves column only', async () => {
+it('waits for running saves, and ones queued behind them', async () => {
+  // Given a save held on its way to the server, with another to follow it
+  const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
+  await treeOwner.signIn();
+  const client = createQueryClient();
+  const { result, unmount } = renderHook(() => useSaveMoves(moveTreeId), {
+    wrapper: ({ children }) => (
+      <QueryClientProvider client={client}>
+        <Suspense>{children}</Suspense>
+      </QueryClientProvider>
+    ),
+  });
+  await waitFor(() => expect(result.current).toBeTypeOf('function'));
+  const requests: string[] = [];
+  let release!: () => void;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const realFetch = window.fetch;
+  // mock-reason: the local server answers too fast to load during a save, so
+  // the first one is held. Every request is then sent for real.
+  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
+    if (isMoveTreesRequest(input)) requests.push('load');
+    if (isSaveMovesRequest(input)) {
+      requests.push('save');
+      if (requests.length === 1) await released;
+    }
+    return realFetch(input, init);
+  });
+  const save = result.current;
+  const latest = [move('d4', move('d5'))];
+  const saves = save({ moves: [move('d4')], version: 0 }).then((version) =>
+    save({ moves: latest, version }),
+  );
+  await waitFor(() => expect(requests).toEqual(['save']));
+  unmount();
+
+  // When the moves load, and the saves then go through
+  renderMovesTestingHarness(moveTreeId, client);
+  expect(await screen.findByText(LOADING)).toBeInTheDocument();
+  await act(async () => {
+    release();
+    await saves;
+  });
+
+  // Then they were asked for after both saves, and are the last ones saved
+  expect(
+    await screen.findByText(JSON.stringify({ moves: latest, version: 2 })),
+  ).toBeInTheDocument();
+  expect(requests).toEqual(['save', 'save', 'load']);
+});
+
+it('asks for the moves and their version only', async () => {
   // Given a signed-in treeOwner
   const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
   await treeOwner.signIn();
@@ -106,11 +173,13 @@ it('asks for the moves column only', async () => {
 
   // When the moves load
   renderMovesTestingHarness(moveTreeId);
-  await screen.findByText(JSON.stringify(moves));
+  await screen.findByText(STORED);
 
-  // Then the request selects only moves
+  // Then the request selects only those
   const [input] = fetchSpy.mock.calls.find(([url]) => isMoveTreesRequest(url))!;
-  expect(new URL(String(input)).searchParams.get('select')).toBe('moves');
+  expect(new URL(String(input)).searchParams.get('select')).toBe(
+    'moves,moves_version',
+  );
 });
 
 it("fails for someone else's tree", async () => {
@@ -155,7 +224,7 @@ it('loads the moves on reopening after a failed load', async () => {
   renderMovesTestingHarness(moveTreeId, client);
 
   // Then they load
-  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
+  expect(await screen.findByText(STORED)).toBeInTheDocument();
 });
 
 it('fails without asking for moves while signed out', async () => {

@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest';
-import { START_KEY } from '../../../../../../tests-shared/startPosition';
+import {
+  START_KEY,
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../../../tests-shared/startPosition';
 import { move } from '../../../../../../tests-shared/moveNode';
 import { keyMoveTree } from './keyMoveTree';
 
@@ -8,7 +12,7 @@ it('keys each move by the position it is played from', () => {
   const tree = [move('e4', move('e5')), move('d4')];
 
   // When the tree is keyed
-  const keyed = keyMoveTree(tree);
+  const keyed = keyMoveTree(tree, START_FEN);
 
   // Then e4 and d4 share the start, and e5 is keyed after 1. e4
   expect(keyed).toEqual([
@@ -32,7 +36,7 @@ it('takes each move back before trying its sibling', () => {
   const tree = [move('e4'), move('d4')];
 
   // When the tree is keyed
-  const keyed = keyMoveTree(tree);
+  const keyed = keyMoveTree(tree, START_FEN);
 
   // Then both are played from the start
   expect(keyed).toEqual([
@@ -45,7 +49,7 @@ it('keys an empty tree as empty', () => {
   // Given no moves
   // When the tree is keyed
   // Then nothing comes back
-  expect(keyMoveTree([])).toEqual([]);
+  expect(keyMoveTree([], START_FEN)).toEqual([]);
 });
 
 it('rejects an illegal move in the tree', () => {
@@ -54,7 +58,19 @@ it('rejects an illegal move in the tree', () => {
 
   // When the tree is keyed
   // Then it names the move and where it was tried
-  expect(() => keyMoveTree(tree)).toThrow(
+  expect(() => keyMoveTree(tree, START_FEN)).toThrow(
     'e4 is illegal from rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -',
+  );
+});
+
+it('keys the first moves by a custom start', () => {
+  // Given 1... e5 from after 1. e4
+
+  // When the tree is keyed
+  const [keyed] = keyMoveTree([move('e5')], BLACK_FIRST_FEN);
+
+  // Then it is played from there
+  expect(keyed.position).toBe(
+    'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -',
   );
 });

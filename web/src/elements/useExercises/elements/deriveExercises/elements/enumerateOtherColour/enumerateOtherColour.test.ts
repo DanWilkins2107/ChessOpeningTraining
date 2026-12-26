@@ -2,12 +2,16 @@ import { expect, it } from 'vitest';
 import { enumerateOtherColour } from './enumerateOtherColour';
 import { move } from '../../../../../../tests-shared/moveNode';
 import { buildExercise } from '../../../../../../shared/Exercise/Exercise.builder.test';
+import {
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../../../tests-shared/startPosition';
 
 it('has no exercises for an empty tree', () => {
   // Given an empty tree
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', []);
+  const found = enumerateOtherColour('white', [], START_FEN);
 
   // Then there are none
   expect(found).toEqual([]);
@@ -18,7 +22,7 @@ it('keeps a white line with a lone black reply', () => {
   const tree = [move('e4', move('e5', move('Nf3')))];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', tree);
+  const found = enumerateOtherColour('white', tree, START_FEN);
 
   // Then the line is an other-colour exercise of the white tree
   expect(found).toEqual([
@@ -31,7 +35,7 @@ it('drops white lines whose black replies all have alternatives', () => {
   const tree = [move('e4', move('e5', move('Nf3')), move('c5', move('Nf3')))];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', tree);
+  const found = enumerateOtherColour('white', tree, START_FEN);
 
   // Then neither line has a reply to quiz
   expect(found).toEqual([]);
@@ -44,7 +48,7 @@ it('keeps a line once any reply on it has no alternative', () => {
   ];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', tree);
+  const found = enumerateOtherColour('white', tree, START_FEN);
 
   // Then only the line with the lone later reply is kept
   expect(found).toEqual([
@@ -57,7 +61,7 @@ it('ignores white moves without alternatives in a white tree', () => {
   const tree = [move('e4')];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', tree);
+  const found = enumerateOtherColour('white', tree, START_FEN);
 
   // Then there is nothing for black to play
   expect(found).toEqual([]);
@@ -68,7 +72,7 @@ it('counts a lone first move in a black tree', () => {
   const tree = [move('e4', move('c5'), move('e5'))];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('black', tree);
+  const found = enumerateOtherColour('black', tree, START_FEN);
 
   // Then both lines quiz that first white move
   expect(found).toEqual([
@@ -85,7 +89,7 @@ it('does not count a branching root in a black tree', () => {
   ];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('black', tree);
+  const found = enumerateOtherColour('black', tree, START_FEN);
 
   // Then only the line with a lone white move is kept
   expect(found).toEqual([
@@ -102,11 +106,30 @@ it('keeps every branch below a lone reply', () => {
   const tree = [move('e4', move('e5', move('Nf3', move('Nc6'), move('d6'))))];
 
   // When its other-colour lines are enumerated
-  const found = enumerateOtherColour('white', tree);
+  const found = enumerateOtherColour('white', tree, START_FEN);
 
   // Then both branches quiz the lone first reply
   expect(found).toEqual([
     buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3', 'Nc6'] }),
     buildExercise({ type: 'otherColour', path: ['e4', 'e5', 'Nf3', 'd6'] }),
   ]);
+});
+
+it('counts a lone first move the opponent plays from a custom start', () => {
+  // Given a white tree from after 1. e4, with a lone 1... e5
+  const tree = [move('e5', move('Nf3'), move('Bc4'))];
+
+  // When its other-colour lines are enumerated
+  const found = enumerateOtherColour('white', tree, BLACK_FIRST_FEN);
+
+  // Then both lines quiz it
+  expect(found).toEqual(
+    ['Nf3', 'Bc4'].map((san) =>
+      buildExercise({
+        type: 'otherColour',
+        startFen: BLACK_FIRST_FEN,
+        path: ['e5', san],
+      }),
+    ),
+  );
 });

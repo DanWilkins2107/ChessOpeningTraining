@@ -11,7 +11,7 @@ exports[`DailyTest > matches snapshot 1`] = `
     >
       <img
         alt=""
-        class="home-card-piece"
+        class="home-card-piece home-card-rook"
         src="/src/shared/pieces/bR.svg"
       />
     </div>
