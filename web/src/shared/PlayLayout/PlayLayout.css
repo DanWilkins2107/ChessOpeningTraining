@@ -1,0 +1,79 @@
+.play-layout {
+  display: grid;
+  grid-template-areas:
+    'board progress'
+    'board prompt';
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gap-lg);
+}
+
+.play-layout-progress {
+  grid-area: progress;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.play-layout-board {
+  grid-area: board;
+  /* Never taller than the screen below the header. */
+  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+}
+
+/* Joins the progress above it into one panel, as tall as the board. */
+.play-layout-prompt {
+  grid-area: prompt;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--surface-raised);
+}
+
+@media (max-width: 760px) {
+  .play-layout {
+    grid-template-areas: 'progress' 'board' 'prompt';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 12px;
+  }
+
+  /* The board splits the panel in two, so each part is rounded. */
+  .play-layout-progress {
+    border-radius: var(--radius-md);
+  }
+
+  .play-layout-board {
+    max-width: none;
+  }
+
+  .play-layout-prompt {
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Short phones: tighter, with a smaller board if need be, so that the
+   buttons stay on screen. */
+@media (max-width: 760px) and (max-height: 780px) {
+  .play-layout {
+    row-gap: var(--gap-sm);
+  }
+
+  .play-layout-board {
+    justify-self: center;
+    width: 100%;
+    /* 21rem is everything on screen but the board. */
+    max-width: max(14rem, 100dvh - 21rem);
+  }
+
+  .play-layout-prompt {
+    gap: var(--gap-sm);
+    padding: 10px 12px;
+  }
+}

@@ -13,7 +13,3 @@
   flex: 1;
   min-width: 0;
 }
-
-.move-tree-editor-title {
-  font-size: var(--text-lg);
-}

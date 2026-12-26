@@ -1,5 +1,6 @@
 import { act, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
+import { renameMoveTree } from '../../tests-shared/renameMoveTree';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
@@ -222,4 +223,25 @@ it('asks again when the move tree changes', async () => {
   await vi.waitFor(() =>
     expect(screen.getByRole('alert')).toHaveTextContent('Move tree not found'),
   );
+});
+
+it('shows the new name once the move tree is renamed', async () => {
+  // Given a signed-in owner on a move tree of theirs
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({ name: 'Slav', side: 'black' })
+    .select('id')
+    .single();
+  if (error) throw error;
+  await moveTreeOwner.signIn();
+  await renderPageAt(`/tree/${data.id}`);
+
+  // When they rename it
+  await renameMoveTree('Slav', 'Semi-Slav');
+
+  // Then the title changes
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Semi-Slav' }),
+  ).toBeInTheDocument();
 });

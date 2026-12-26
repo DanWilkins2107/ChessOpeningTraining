@@ -1,0 +1,5 @@
+// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
+import type { Side } from '../Side/Side';
+
+// A move the user answered in training. path runs from the start up to and including the move.
+export type TrainedMove = { side: Side; path: string[]; correct: boolean };
