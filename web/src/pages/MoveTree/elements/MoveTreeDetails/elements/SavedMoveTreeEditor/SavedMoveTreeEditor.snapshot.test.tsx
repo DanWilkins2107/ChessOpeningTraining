@@ -1,20 +1,18 @@
-import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { withQueryClient } from '../../../../../../tests-shared/withQueryClient';
+import { renderSignedIn } from '../../../../tests-shared/renderSignedIn';
 import { SavedMoveTreeEditor } from './SavedMoveTreeEditor';
 
 describe('SavedMoveTreeEditor', () => {
-  it('matches snapshot', () => {
-    const { container } = render(
-      withQueryClient(
-        <SavedMoveTreeEditor
-          id="e5f6"
-          name="Italian"
-          side="white"
-          refetch={() => Promise.resolve()}
-        />,
-      ),
+  it('matches snapshot', async () => {
+    const { container } = await renderSignedIn(
+      <SavedMoveTreeEditor
+        id="tree"
+        name="Italian"
+        side="white"
+        refetch={() => Promise.resolve()}
+      />,
     );
+    // Loading, not the editor: its hidden tabs render at no set time.
     expect(container).toMatchSnapshot();
   });
 });

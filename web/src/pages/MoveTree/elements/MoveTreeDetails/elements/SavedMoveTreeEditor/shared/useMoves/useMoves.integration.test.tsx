@@ -1,17 +1,17 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createQueryClient } from '../../../../../../../../../../elements/createQueryClient/createQueryClient';
-import { LoadBoundary } from '../../../../../../../../../../shared/LoadBoundary/LoadBoundary';
+import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
+import { LoadBoundary } from '../../../../../../../../shared/LoadBoundary/LoadBoundary';
 import {
   ERROR,
   LOADING,
   LoadError,
   Loading,
-} from '../../../../../../../../../../tests-shared/loadStates';
-import { move } from '../../../../../../../../../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../../../../../../../tests-shared/moveTreesRequests';
-import { createTestUser } from '../../../../../../../../../../tests-shared/testUser';
+} from '../../../../../../../../tests-shared/loadStates';
+import { move } from '../../../../../../../../tests-shared/moveNode';
+import { isMoveTreesRequest } from '../../../../../../tests-shared/moveTreesRequests';
+import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { useMoves } from './useMoves';
 import { MOVES_QUERY_KEY } from './useMoves.constants';
 
@@ -34,7 +34,8 @@ afterEach(() => {
 });
 
 function Moves({ moveTreeId }: { moveTreeId: string }) {
-  return JSON.stringify(useMoves(moveTreeId));
+  const moves = useMoves(moveTreeId);
+  return moves ? JSON.stringify(moves) : LOADING;
 }
 
 const movesQueryKey = (userId: string, moveTreeId: string) => [
@@ -47,23 +48,23 @@ function renderMovesTestingHarness(
   moveTreeId: string,
   client = createQueryClient(),
 ) {
-  render(
+  const { unmount } = render(
     <QueryClientProvider client={client}>
       <LoadBoundary Loading={Loading} LoadError={LoadError}>
         <Moves moveTreeId={moveTreeId} />
       </LoadBoundary>
     </QueryClientProvider>,
   );
-  return client;
+  return { client, unmount };
 }
 
-it('suspends while the moves load', () => {
+it('is loading while the moves load', () => {
   // Given nothing rendered yet
 
   // When the harness renders
   renderMovesTestingHarness(crypto.randomUUID());
 
-  // Then it shows the loading fallback
+  // Then it shows as loading
   expect(screen.getByText(LOADING)).toBeInTheDocument();
 });
 
@@ -79,19 +80,21 @@ it("loads the treeOwner's moves", async () => {
   expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
 });
 
-it('shows moves already in the moves query', async () => {
-  // Given a signed-in treeOwner whose moves query already holds other moves
+it('loads the stored moves over older ones in the cache', async () => {
+  // Given a signed-in treeOwner whose cache holds older moves
   const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
   await treeOwner.signIn();
   const client = createQueryClient();
-  const cached = [move('c4')];
-  client.setQueryData(movesQueryKey(treeOwner.user.id, moveTreeId), cached);
+  client.setQueryData(movesQueryKey(treeOwner.user.id, moveTreeId), [
+    move('e4'),
+  ]);
 
   // When the moves load
   renderMovesTestingHarness(moveTreeId, client);
 
-  // Then those moves are shown
-  expect(await screen.findByText(JSON.stringify(cached))).toBeInTheDocument();
+  // Then it is loading, not showing the older moves, until the stored ones come
+  expect(await screen.findByText(LOADING)).toBeInTheDocument();
+  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
 });
 
 it('asks for the moves column only', async () => {
@@ -117,7 +120,7 @@ it("fails for someone else's tree", async () => {
   await nonOwner.signIn();
 
   // When the moves load
-  const client = renderMovesTestingHarness(moveTreeId);
+  const { client } = renderMovesTestingHarness(moveTreeId);
 
   // Then loading fails with the database's no-row error
   expect(await screen.findByText(ERROR)).toBeInTheDocument();
@@ -126,6 +129,33 @@ it("fails for someone else's tree", async () => {
   ).toMatchObject({
     code: 'PGRST116',
   });
+});
+
+it('loads the moves on reopening after a failed load', async () => {
+  // Given a signed-in treeOwner whose moves failed to load
+  const { treeOwner, moveTreeId } = await treeOwnerWithMoves();
+  await treeOwner.signIn();
+  const realFetch = window.fetch;
+  // mock-reason: the local server can't be made to fail on demand. Requests
+  // after the failed load are sent for real.
+  const fetchSpy = vi
+    .spyOn(window, 'fetch')
+    .mockImplementation(async (input, init) =>
+      isMoveTreesRequest(input)
+        ? Response.json({ message: 'Failed' }, { status: 400 })
+        : realFetch(input, init),
+    );
+  const client = createQueryClient();
+  const { unmount } = renderMovesTestingHarness(moveTreeId, client);
+  await screen.findByText(ERROR);
+  unmount();
+  fetchSpy.mockRestore();
+
+  // When the moves are opened again
+  renderMovesTestingHarness(moveTreeId, client);
+
+  // Then they load
+  expect(await screen.findByText(JSON.stringify(moves))).toBeInTheDocument();
 });
 
 it('fails without asking for moves while signed out', async () => {

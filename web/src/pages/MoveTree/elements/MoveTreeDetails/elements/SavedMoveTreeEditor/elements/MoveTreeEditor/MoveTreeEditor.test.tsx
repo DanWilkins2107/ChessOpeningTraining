@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
 import {
@@ -27,14 +29,17 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async () => {
+const renderEditor = async (moves: MoveNode[] = []) => {
   render(
     withQueryClient(
       <MoveTreeEditor
-        id="e5f6"
-        name="Italian"
+        title={{
+          id: 'e5f6',
+          name: 'Italian',
+          refetch: () => Promise.resolve(),
+        }}
         side="white"
-        refetch={() => Promise.resolve()}
+        moves={moves}
       />,
     ),
   );
@@ -80,6 +85,14 @@ it('shows the empty state until a move is played', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
   expect(nav('Back')).toBeDisabled();
   expect(nav('Forward')).toBeDisabled();
+});
+
+it('starts from the saved moves, at the start position', async () => {
+  await renderEditor([move('e4', move('e5'), move('c5'))]);
+
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c5']);
+  expect(currentMove()).toBeUndefined();
+  expect(editorSquare('e2')).toHaveAccessibleName('e2, white pawn');
 });
 
 it('shows the editing tools above the moves once a move is played', async () => {
