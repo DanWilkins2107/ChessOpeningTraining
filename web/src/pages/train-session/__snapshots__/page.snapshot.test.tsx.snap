@@ -20,7 +20,7 @@ exports[`TrainSession > matches snapshot 1`] = `
         <p
           class="play-progress-count"
         >
-          3 moves trained
+          0 moves trained
         </p>
       </section>
     </div>
@@ -28,7 +28,7 @@ exports[`TrainSession > matches snapshot 1`] = `
       class="play-layout-board"
     >
       <div
-        class="board"
+        class="board board-interactive"
       >
         <div
           aria-label="Chess board"
@@ -41,8 +41,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a8, black rook"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="0"
             >
               <span
                 aria-hidden="true"
@@ -53,38 +55,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b8"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="c8, black bishop"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d8, black queen"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e8, black king"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
-              aria-label="f8"
+              aria-label="f8, black bishop"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g8, black knight"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h8, black rook"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -93,8 +109,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a7, black pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -105,38 +123,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b7, black pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="c7, black pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d7, black pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e7"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f7, black pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g7, black pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h7, black pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -145,8 +177,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a6"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -157,38 +191,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b6"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="c6, black knight"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d6"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e6"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f6"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g6"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h6"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -197,8 +245,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a5"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -209,38 +259,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b5"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
-              aria-label="c5, black bishop"
+              aria-label="c5"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d5"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e5, black pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f5"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g5"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h5"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -249,8 +313,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a4"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -261,38 +327,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b4"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
-              aria-label="c4, white bishop"
+              aria-label="c4"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d4"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e4, white pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f4"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g4"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h4"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -301,8 +381,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a3"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -313,38 +395,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b3"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="c3"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d3"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e3"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f3, white knight"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g3"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h3"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -353,8 +449,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a2, white pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -365,38 +463,52 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b2, white pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="c2, white pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="d2, white pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="e2"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="f2, white pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="g2, white pawn"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             />
             <div
               aria-label="h2, white pawn"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             />
           </div>
           <div
@@ -405,8 +517,10 @@ exports[`TrainSession > matches snapshot 1`] = `
           >
             <div
               aria-label="a1, white rook"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -423,8 +537,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="b1, white knight"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -435,8 +551,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="c1, white bishop"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -447,8 +565,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="d1, white queen"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -459,8 +579,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="e1, white king"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -470,9 +592,11 @@ exports[`TrainSession > matches snapshot 1`] = `
               </span>
             </div>
             <div
-              aria-label="f1"
+              aria-label="f1, white bishop"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -483,8 +607,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="g1"
+              aria-selected="false"
               class="board-square board-square-dark"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -495,8 +621,10 @@ exports[`TrainSession > matches snapshot 1`] = `
             </div>
             <div
               aria-label="h1, white rook"
+              aria-selected="false"
               class="board-square board-square-light"
               role="gridcell"
+              tabindex="-1"
             >
               <span
                 aria-hidden="true"
@@ -530,6 +658,12 @@ exports[`TrainSession > matches snapshot 1`] = `
           class="board-piece"
           src="/src/shared/pieces/bK.svg"
           style="transform: translate(400%, 0%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/bB.svg"
+          style="transform: translate(500%, 0%);"
         />
         <img
           alt=""
@@ -594,20 +728,8 @@ exports[`TrainSession > matches snapshot 1`] = `
         <img
           alt=""
           class="board-piece"
-          src="/src/shared/pieces/bB.svg"
-          style="transform: translate(200%, 300%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
           src="/src/shared/pieces/bP.svg"
           style="transform: translate(400%, 300%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/wB.svg"
-          style="transform: translate(200%, 400%);"
         />
         <img
           alt=""
@@ -692,6 +814,12 @@ exports[`TrainSession > matches snapshot 1`] = `
           class="board-piece"
           src="/src/shared/pieces/wK.svg"
           style="transform: translate(400%, 700%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/wB.svg"
+          style="transform: translate(500%, 700%);"
         />
         <img
           alt=""
@@ -795,28 +923,6 @@ exports[`TrainSession > matches snapshot 1`] = `
             </span>
             <span
               class="moves-so-far-move"
-              data-asked="false"
-            >
-              Bc4
-            </span>
-            <span
-              class="moves-so-far-move"
-              data-asked="false"
-            >
-              Bc5
-            </span>
-          </li>
-          <li
-            class="moves-so-far-row"
-          >
-            <span
-              class="moves-so-far-number"
-            >
-              4
-              .
-            </span>
-            <span
-              class="moves-so-far-move"
               data-asked="true"
             >
               ?
@@ -831,24 +937,13 @@ exports[`TrainSession > matches snapshot 1`] = `
       >
         Play the move from your repertoire.
       </p>
-      <div
-        class="train-session-actions"
+      <button
+        aria-disabled="false"
+        class="button button-secondary"
+        type="button"
       >
-        <button
-          class="button button-secondary"
-          disabled=""
-          type="submit"
-        >
-          Hint
-        </button>
-        <button
-          class="button button-secondary"
-          disabled=""
-          type="submit"
-        >
-          Show move
-        </button>
-      </div>
+        Show move
+      </button>
     </section>
   </div>
 </div>
