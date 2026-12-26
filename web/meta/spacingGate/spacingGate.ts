@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
 const DECLARATION =
@@ -37,8 +37,5 @@ function hasHardCodedSize(property: string, value: string): boolean {
 }
 
 function stylesheets(): string[] {
-  return execFileSync('git', ['ls-files', '-z', 'src'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter((file) => file.endsWith('.css'));
+  return trackedFiles(repoRoot, 'src').filter((file) => file.endsWith('.css'));
 }

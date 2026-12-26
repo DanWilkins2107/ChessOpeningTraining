@@ -5,6 +5,9 @@ import { FORGOT_PASSWORD_ROUTE_PATH } from '../forgot-password/router.constants'
 import { SIGN_UP_ROUTE_PATH } from '../sign-up/router.constants';
 import { Button } from '../../../shared/Button/Button';
 import { ErrorMessage } from '../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../shared/FormColumn/FormColumn';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { useUser } from '../../../shared/useUser/useUser';
 import { SuccessMessage } from '../../../shared/SuccessMessage/SuccessMessage';
 import { TextInput } from '../../../shared/TextInput/TextInput';
@@ -50,10 +53,8 @@ export function SignIn() {
   }
 
   return (
-    <section className="sign-in-card">
-      <h1 className="sign-in-heading">Sign in</h1>
-      <form
-        className="sign-in-form"
+    <PageCard heading="Sign in">
+      <FormColumn
         onSubmit={signIn}
         onChange={(event) =>
           setFieldsValid(event.currentTarget.checkValidity())
@@ -75,13 +76,13 @@ export function SignIn() {
         />
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <Button disabled={cannotSubmit(pending, fieldsValid)}>Sign in</Button>
-      </form>
-      <Link to={FORGOT_PASSWORD_ROUTE_PATH} className="sign-in-link">
+      </FormColumn>
+      <PageCardLink to={FORGOT_PASSWORD_ROUTE_PATH}>
         Forgot password?
-      </Link>
+      </PageCardLink>
       <p className="sign-in-switch">
         No account? <Link to={SIGN_UP_ROUTE_PATH}>Sign up</Link>
       </p>
-    </section>
+    </PageCard>
   );
 }

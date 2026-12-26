@@ -1,5 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
+import { move } from '../../tests-shared/moveNode';
 import { renameMoveTree } from '../../tests-shared/renameMoveTree';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
@@ -86,17 +88,6 @@ function stallMoveTreeRequests() {
   );
 }
 
-function failRequests(isFailing: (input: RequestInfo | URL) => boolean) {
-  const realFetch = window.fetch;
-  // mock-reason: the local server has no way to make these requests fail.
-  // Other requests are sent for real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isFailing(input)
-      ? Promise.resolve(new Response('{}', { status: 500 }))
-      : realFetch(input, init),
-  );
-}
-
 it('shows the layout with a placeholder board and the panel tabs while the move tree loads', async () => {
   // Given a signed-in owner, and move tree requests left unanswered
   await moveTreeOwner.signIn();
@@ -130,22 +121,58 @@ it('shows the move tree name, its start position from its side, and the panel ta
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
-it('requests the name, side and start FEN once, never the moves', async () => {
+it('requests the name, side and start FEN, then the moves, once each', async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
   const moveTreeRequests = spyOnMoveTreeRequests();
 
   // When their move tree page renders and loads
   await renderPageAt(`/tree/${mainLineId}`);
+  await screen.findByRole('grid', { name: 'Chess board' });
   await moveTreeRequests.answered();
 
-  // Then it requested the move tree once, for its name, side and start FEN alone
-  const [{ input }, ...later] = moveTreeRequests.requests();
-  expect(later).toEqual([]);
-  expect(Object.fromEntries(new URL(String(input)).searchParams)).toEqual({
-    select: 'name,side,start_fen',
-    id: `eq.${mainLineId}`,
-  });
+  // Then it requested the name, side and start FEN, and then the moves, apart
+  expect(
+    moveTreeRequests
+      .requests()
+      .map(({ input }) =>
+        Object.fromEntries(new URL(String(input)).searchParams),
+      ),
+  ).toEqual([
+    { select: 'name,side,start_fen', id: `eq.${mainLineId}` },
+    { select: 'moves', id: `eq.${mainLineId}` },
+  ]);
+});
+
+it('reopens with moves saved elsewhere since it was last open', async () => {
+  // Given a move tree opened, then left
+  await moveTreeOwner.signIn();
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({ name: 'Two tabs', side: 'white', moves: [move('e4')] })
+    .select('id')
+    .single();
+  if (error) throw error;
+  const memoryRouter = await renderPageAt(`/tree/${data.id}`);
+  await screen.findByRole('button', { name: '1. e4' });
+  await act(() => memoryRouter.navigate('/tree/ab12'));
+
+  // When newer moves are saved in another tab, and it is opened again
+  const saved = await client
+    .from('move_trees')
+    .update({ moves: [move('d4')] })
+    .eq('id', data.id);
+  if (saved.error) throw saved.error;
+  await act(() => memoryRouter.navigate(`/tree/${data.id}`));
+
+  // Then the editor starts from the newer moves
+  expect(
+    await screen.findByRole('button', { name: '1. d4' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: '1. e4' }),
+  ).not.toBeInTheDocument();
 });
 
 it.each([
@@ -170,7 +197,7 @@ it.each([
 it('shows a load error when the request fails', async () => {
   // Given a signed-in owner, and move tree requests failing on the server
   await moveTreeOwner.signIn();
-  failRequests(isMoveTreeRequest);
+  failRequestsTo('/rest/v1/move_trees');
 
   // When their move tree page renders
   await renderPageAt(`/tree/${mainLineId}`);

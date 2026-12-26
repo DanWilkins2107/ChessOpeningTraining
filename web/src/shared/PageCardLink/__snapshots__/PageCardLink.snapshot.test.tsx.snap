@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageCardLink > matches snapshot 1`] = `
+<div>
+  <a
+    class="page-card-link"
+    data-discover="true"
+    href="/account"
+  >
+    Back to account
+  </a>
+</div>
+`;

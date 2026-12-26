@@ -3,10 +3,10 @@
 exports[`Account > matches snapshot 1`] = `
 <div>
   <section
-    class="account-card"
+    class="page-card page-card-wide"
   >
     <h1
-      class="account-heading"
+      class="page-card-heading"
     >
       Account
     </h1>
@@ -33,12 +33,12 @@ exports[`Account > matches snapshot 1`] = `
             >
               Animate pieces
             </label>
-            <input
-              checked=""
-              class="setting-switch"
+            <button
+              aria-checked="true"
+              class="toggle-switch"
               id="animate_pieces"
               role="switch"
-              type="checkbox"
+              type="button"
             />
           </div>
           <div
@@ -50,11 +50,12 @@ exports[`Account > matches snapshot 1`] = `
             >
               Show move hints
             </label>
-            <input
-              class="setting-switch"
+            <button
+              aria-checked="false"
+              class="toggle-switch"
               id="show_move_hints"
               role="switch"
-              type="checkbox"
+              type="button"
             />
           </div>
         </div>

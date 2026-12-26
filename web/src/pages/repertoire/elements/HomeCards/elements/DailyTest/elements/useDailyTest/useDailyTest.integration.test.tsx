@@ -127,5 +127,5 @@ it("throws the server's error when today's test fails to load", async () => {
   await authSettled();
 
   // Then the boundary catches the server's error
-  expect(await screen.findByText(/permission denied/)).toBeInTheDocument();
+  expect(await screen.findByText(/Server down/)).toBeInTheDocument();
 });

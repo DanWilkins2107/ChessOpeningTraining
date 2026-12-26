@@ -5,6 +5,8 @@ import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
 import { REPERTOIRE_ROUTE_PATH } from '../../pages/repertoire/router.constants';
 import { MOVE_TREE_ROUTE_PATH } from '../../pages/MoveTree/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../pages/account/router.constants';
+import { AppCrash } from './elements/AppCrash/AppCrash';
+import { CrashPage } from './shared/CrashPage/CrashPage';
 import { RootLayout } from './elements/RootLayout/RootLayout';
 import { Account } from '../../pages/account/page';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../../pages/(auth)/forgot-password/router.constants';
@@ -28,6 +30,8 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
+import { Training } from '../../pages/train/page';
+import { TRAIN_ROUTE_PATH } from '../../pages/train/router.constants';
 import { TrainChoose } from '../../pages/train-choose/page';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../../pages/train-choose/router.constants';
 import { DailyTestPage } from '../../pages/daily-test/page';
@@ -40,33 +44,45 @@ export const router = createBrowserRouter([
   {
     path: ROOT_ROUTE_PATH,
     element: <RootLayout />,
+    errorElement: <AppCrash />,
     children: [
       {
-        element: <ProtectedLayout />,
-        handle: PROTECTED_ROUTE_HANDLE,
+        errorElement: <CrashPage />,
         children: [
           {
-            index: true,
-            element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
-          },
-          { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
-          { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
-          {
-            path: CHANGE_PASSWORD_ROUTE_PATH,
-            element: <ChangePassword />,
+            element: <ProtectedLayout />,
+            handle: PROTECTED_ROUTE_HANDLE,
             children: [
               {
-                path: CHANGE_PASSWORD_CONFIRMATION_ROUTE_PATH,
-                element: <ChangePasswordConfirmation />,
+                index: true,
+                element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
               },
+              { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
+              { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
+              {
+                path: CHANGE_PASSWORD_ROUTE_PATH,
+                element: <ChangePassword />,
+                children: [
+                  {
+                    path: CHANGE_PASSWORD_CONFIRMATION_ROUTE_PATH,
+                    element: <ChangePasswordConfirmation />,
+                  },
+                ],
+              },
+              { path: DELETE_ACCOUNT_ROUTE_PATH, element: <DeleteAccount /> },
+              { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
+              { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
+              { path: TRAIN_ROUTE_PATH, element: <Training /> },
+              { path: TRAIN_CHOOSE_ROUTE_PATH, element: <TrainChoose /> },
+              { path: DAILY_TEST_ROUTE_PATH, element: <DailyTestPage /> },
+              { path: TRAIN_SESSION_ROUTE_PATH, element: <TrainSession /> },
             ],
           },
-          { path: DELETE_ACCOUNT_ROUTE_PATH, element: <DeleteAccount /> },
-          { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
-          { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
-          { path: TRAIN_CHOOSE_ROUTE_PATH, element: <TrainChoose /> },
-          { path: DAILY_TEST_ROUTE_PATH, element: <DailyTestPage /> },
-          { path: TRAIN_SESSION_ROUTE_PATH, element: <TrainSession /> },
+          { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
+          { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },
+          { path: FORGOT_PASSWORD_ROUTE_PATH, element: <ForgotPassword /> },
+          { path: SET_NEW_PASSWORD_ROUTE_PATH, element: <SetNewPassword /> },
+          { path: '*', element: <NotFound /> },
         ],
       },
       {
@@ -74,11 +90,6 @@ export const router = createBrowserRouter([
         element: <LogoConcepts />,
         handle: PROTECTED_ROUTE_HANDLE,
       },
-      { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
-      { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },
-      { path: FORGOT_PASSWORD_ROUTE_PATH, element: <ForgotPassword /> },
-      { path: SET_NEW_PASSWORD_ROUTE_PATH, element: <SetNewPassword /> },
-      { path: '*', element: <NotFound /> },
     ],
   },
 ]);

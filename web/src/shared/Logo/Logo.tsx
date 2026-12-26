@@ -126,6 +126,13 @@ const files = import.meta.glob<string>('./concepts/*.svg', {
 });
 const svgFor = (id: string) => files[`./concepts/${id}.svg`];
 
+const urls = import.meta.glob<string>('./concepts/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+export const logoUrl = (id: string) => urls[`./concepts/${id}.svg`];
+
 export function Logo({ id, size }: { id: string; size: number }) {
   const file = svgFor(id);
   if (file) {

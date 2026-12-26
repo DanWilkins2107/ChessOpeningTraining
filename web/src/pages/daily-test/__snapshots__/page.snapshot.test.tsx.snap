@@ -12,11 +12,6 @@ exports[`DailyTestPage > matches snapshot 1`] = `
         class="play-progress"
         data-tone="ink"
       >
-        <img
-          alt=""
-          class="play-progress-piece"
-          src="/src/shared/pieces/bR.svg"
-        />
         <h1
           class="play-progress-heading"
         >
@@ -890,7 +885,7 @@ exports[`DailyTestPage > matches snapshot 1`] = `
         class="prompt-title"
       >
         <span
-          class="prompt-title-king"
+          class="king-tile"
         >
           <img
             alt=""
@@ -907,6 +902,7 @@ exports[`DailyTestPage > matches snapshot 1`] = `
           </h2>
           <p
             class="prompt-title-detail"
+            title="Scotch Game"
           >
             Scotch Game
           </p>

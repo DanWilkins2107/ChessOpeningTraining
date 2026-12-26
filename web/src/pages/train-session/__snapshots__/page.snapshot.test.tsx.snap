@@ -12,49 +12,16 @@ exports[`TrainSession > matches snapshot 1`] = `
         class="play-progress"
         data-tone="accent"
       >
-        <img
-          alt=""
-          class="play-progress-piece"
-          src="/src/shared/pieces/bR.svg"
-        />
         <h1
           class="play-progress-heading"
         >
           Training
         </h1>
-        <div
-          aria-label="Your moves played"
-          aria-valuemax="6"
-          aria-valuemin="0"
-          aria-valuenow="3"
-          class="play-progress-segments"
-          role="progressbar"
+        <p
+          class="play-progress-count"
         >
-          <span
-            class="play-progress-segment"
-            data-state="done"
-          />
-          <span
-            class="play-progress-segment"
-            data-state="done"
-          />
-          <span
-            class="play-progress-segment"
-            data-state="done"
-          />
-          <span
-            class="play-progress-segment"
-            data-state="current"
-          />
-          <span
-            class="play-progress-segment"
-            data-state="upcoming"
-          />
-          <span
-            class="play-progress-segment"
-            data-state="upcoming"
-          />
-        </div>
+          3 moves trained
+        </p>
       </section>
     </div>
     <div
@@ -741,7 +708,7 @@ exports[`TrainSession > matches snapshot 1`] = `
         class="prompt-title"
       >
         <span
-          class="prompt-title-king"
+          class="king-tile"
         >
           <img
             alt=""
@@ -758,6 +725,7 @@ exports[`TrainSession > matches snapshot 1`] = `
           </h2>
           <p
             class="prompt-title-detail"
+            title="Play the line as White"
           >
             Play the line as White
           </p>

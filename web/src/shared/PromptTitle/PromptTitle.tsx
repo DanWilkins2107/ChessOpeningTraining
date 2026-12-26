@@ -1,6 +1,5 @@
-import blackKing from '../pieces/bK.svg';
-import whiteKing from '../pieces/wK.svg';
-import { Side } from '../Side/Side';
+import { KingTile } from '../KingTile/KingTile';
+import type { Side } from '../Side/Side';
 import './PromptTitle.css';
 
 type PromptTitleProps = {
@@ -12,12 +11,12 @@ type PromptTitleProps = {
 export function PromptTitle({ side, heading, detail }: PromptTitleProps) {
   return (
     <div className="prompt-title">
-      <span className="prompt-title-king">
-        <img src={side === Side.White ? whiteKing : blackKing} alt="" />
-      </span>
+      <KingTile side={side} />
       <div className="prompt-title-text">
         <h2 className="prompt-title-heading">{heading}</h2>
-        <p className="prompt-title-detail">{detail}</p>
+        <p className="prompt-title-detail" title={detail}>
+          {detail}
+        </p>
       </div>
     </div>
   );

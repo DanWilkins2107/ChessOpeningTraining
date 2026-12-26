@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <clipPath id="25-sunrise-disc"><circle cx="24" cy="24" r="20.8"/></clipPath>
-  <circle cx="24" cy="24" r="23" fill="#2f7a57"/>
-  <path fill="#ffbf1f" d="M7.75 32.5a17.5 17.5 0 1 1 32.5 0z"/>
-  <path fill="#fff" clip-path="url(#25-sunrise-disc)" d="M0 32h48v1.5H29.5L31.15 39H48v9H33.8l-2.65-9h-14.3l-2.65 9H0v-9h16.85l1.65-5.5H0z"/>
-  <path fill="#256247" d="M16 12h3.7v3h2.5v-3h3.6v3h2.5v-3H32v6.6q0 .9-.7 1.5L29 22l1 6h1q1 0 1 1v3H16v-3q0-1 1-1h1l1-6-2.3-1.9q-.7-.6-.7-1.5z"/>
-</svg>

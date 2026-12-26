@@ -7,3 +7,6 @@ Element.prototype.scrollIntoView = () => {};
 HTMLDialogElement.prototype.showModal = function () {
   this.open = true;
 };
+
+// jsdom loads no fonts, so it has no document.fonts.
+Object.defineProperty(document, 'fonts', { value: new EventTarget() });

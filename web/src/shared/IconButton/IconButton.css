@@ -1,9 +1,11 @@
+/* Set --icon-button-size to draw it larger, and --icon-button-hover where the
+   hover colour would match the background. */
 .icon-button {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--icon-button-size, 2rem);
+  height: var(--icon-button-size, 2rem);
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);
@@ -12,7 +14,8 @@
   cursor: pointer;
 }
 
-.icon-button:hover {
-  background: var(--surface-muted);
+.icon-button:hover,
+.icon-button[aria-expanded='true'] {
+  background: var(--icon-button-hover, var(--surface-muted));
   color: var(--ink);
 }
