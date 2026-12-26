@@ -1,0 +1,212 @@
+import { PostgrestError } from '@supabase/supabase-js';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
+import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
+import { useAutosave } from './useAutosave';
+import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const LOADED_VERSION = 4;
+const LOADED = [move('d4')];
+const FIRST_EDIT = [move('e4')];
+const SECOND_EDIT = [move('e4', move('e5'))];
+const THIRD_EDIT = [move('e4', move('e5', move('Nf3')))];
+
+const failedWith = (code: string) =>
+  new PostgrestError({ code, message: 'Failed', details: '', hint: '' });
+const LOST_RESPONSE = failedWith('');
+const OVER_A_CAP = failedWith('23514');
+const CHANGED_ELSEWHERE = failedWith('PT409');
+
+type Save = (edited: SavedMoves) => Promise<number>;
+
+const nextVersion: Save = async ({ version }) => version + 1;
+
+const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+function renderAutosave(save: Save) {
+  const { rerender, unmount } = renderHook(
+    ({ moves }) => useAutosave(moves, LOADED_VERSION, save),
+    { initialProps: { moves: LOADED } },
+  );
+  const edit = (moves: MoveNode[]) => rerender({ moves });
+  const settle = async (moves: MoveNode[]) => {
+    edit(moves);
+    await advance(AUTOSAVE_DELAY_MS);
+  };
+  return { edit, settle, unmount };
+}
+
+async function renderMidSave() {
+  const pending: {
+    resolve: (version: number) => void;
+    reject: (error: PostgrestError) => void;
+  }[] = [];
+  const save = vi.fn<Save>(
+    () =>
+      new Promise((resolve, reject) => {
+        pending.push({ resolve, reject });
+      }),
+  );
+  const autosave = renderAutosave(save);
+  await autosave.settle(FIRST_EDIT);
+  return {
+    ...autosave,
+    save,
+    finish: (version: number) =>
+      act(async () => pending.shift()!.resolve(version)),
+    fail: (error: PostgrestError) =>
+      act(async () => pending.shift()!.reject(error)),
+  };
+}
+
+it('does not save the moves it starts with', async () => {
+  const save = vi.fn(nextVersion);
+  renderAutosave(save);
+
+  await advance(AUTOSAVE_DELAY_MS * 5);
+
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('saves a second after the last edit, once', async () => {
+  // Given an edit, then another just under a second later
+  const save = vi.fn(nextVersion);
+  const { edit } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  await advance(AUTOSAVE_DELAY_MS - 1);
+  edit(SECOND_EDIT);
+
+  // When just under a second passes after the second edit
+  await advance(AUTOSAVE_DELAY_MS - 1);
+
+  // Then nothing is saved yet
+  expect(save).not.toHaveBeenCalled();
+
+  // And the latest moves alone are saved once the second is up
+  await advance(1);
+  expect(save.mock.calls).toEqual([
+    [{ moves: SECOND_EDIT, version: LOADED_VERSION }],
+  ]);
+});
+
+it('bases each save on the version the last one returned', async () => {
+  // Given a save that returned version 9
+  const save = vi.fn(nextVersion).mockResolvedValueOnce(9);
+  const { settle } = renderAutosave(save);
+  await settle(FIRST_EDIT);
+
+  // When the moves are edited again
+  await settle(SECOND_EDIT);
+
+  // Then that save is based on version 9
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: SECOND_EDIT, version: 9 }],
+  ]);
+});
+
+it('runs one save at a time, saving newer edits after it', async () => {
+  // Given a save in flight
+  const { save, settle, finish } = await renderMidSave();
+
+  // When two more edits settle while it runs
+  await settle(SECOND_EDIT);
+  await settle(THIRD_EDIT);
+
+  // Then no other save starts
+  expect(save).toHaveBeenCalledTimes(1);
+
+  // And the latest moves are saved once it finishes
+  await finish(5);
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(save).toHaveBeenLastCalledWith({ moves: THIRD_EDIT, version: 5 });
+});
+
+it('waits for the second after an edit made while a save runs', async () => {
+  // Given a settled edit waiting on a save, and a newer one just made
+  const { save, settle, edit, finish } = await renderMidSave();
+  await settle(SECOND_EDIT);
+  edit(THIRD_EDIT);
+
+  // When the save finishes before the newer edit settles
+  await finish(5);
+
+  // Then only the newer moves are saved, once their own second is up
+  expect(save).toHaveBeenCalledTimes(1);
+  await advance(AUTOSAVE_DELAY_MS);
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(save).toHaveBeenLastCalledWith({ moves: THIRD_EDIT, version: 5 });
+});
+
+it('still saves a settled edit after unmounting mid-save', async () => {
+  // Given a settled edit waiting on a save
+  const { save, settle, unmount, finish } = await renderMidSave();
+  await settle(SECOND_EDIT);
+
+  // When it unmounts and the save finishes
+  unmount();
+  await finish(5);
+
+  // Then the waiting edit is saved
+  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
+});
+
+it('saves only the newer moves after a save the database turned down', async () => {
+  // Given a save over a cap
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(OVER_A_CAP);
+  const { settle } = renderAutosave(save);
+  await settle(FIRST_EDIT);
+
+  // When nothing is edited, nothing is retried
+  await advance(AUTOSAVE_DELAY_MS * 5);
+  expect(save).toHaveBeenCalledTimes(1);
+
+  // And the next edit is saved, from the same version
+  await settle(SECOND_EDIT);
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: SECOND_EDIT, version: LOADED_VERSION }],
+  ]);
+});
+
+it('repeats a save whose response was lost before saving newer moves', async () => {
+  // Given a save whose response was lost
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(LOST_RESPONSE);
+  const { settle } = renderAutosave(save);
+  await settle(FIRST_EDIT);
+
+  // When the moves are edited twice more
+  await settle(SECOND_EDIT);
+  await settle(THIRD_EDIT);
+
+  // Then it is repeated, once, to get the version the newer moves go on
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: SECOND_EDIT, version: LOADED_VERSION + 1 }],
+    [{ moves: THIRD_EDIT, version: LOADED_VERSION + 2 }],
+  ]);
+});
+
+it('stops saving once a save is refused as out of date', async () => {
+  // Given a save in flight, with a settled edit waiting on it
+  const { save, settle, fail } = await renderMidSave();
+  await settle(SECOND_EDIT);
+
+  // When it is refused, and the moves are edited again
+  await fail(CHANGED_ELSEWHERE);
+  await settle(THIRD_EDIT);
+
+  // Then neither edit is sent
+  expect(save).toHaveBeenCalledTimes(1);
+});
