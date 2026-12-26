@@ -21,10 +21,16 @@ const showRow = ({ number, white, black }: MoveRow) =>
 
 const show = (items: MoveListItem[], indent = ''): string[] =>
   items.flatMap((item) => {
-    if (item.kind === 'row') return [`${indent}${showRow(item)}`];
-    if (item.kind === 'comment') return [`${indent}{${item.move.comment}}`];
-    if (item.kind === 'rows') return show(item.items, `${indent}  `);
-    return [`${indent}  ${item.tokens.map(showToken).join(' ')}`];
+    switch (item.kind) {
+      case 'row':
+        return [`${indent}${showRow(item)}`];
+      case 'comment':
+        return [`${indent}{${item.move.comment}}`];
+      case 'rows':
+        return show(item.items, `${indent}  `);
+      case 'inline':
+        return [`${indent}  ${item.tokens.map(showToken).join(' ')}`];
+    }
   });
 
 const chain = (...sans: string[]): MoveNode[] => {
@@ -85,6 +91,26 @@ it('writes sidelines past three levels deep inline', () => {
     '        3. Nc3 d5 ( 3... e6 4. Nf3 )',
     '2. Nf3',
   ]);
+});
+
+it("numbers black's move after an inline sideline", () => {
+  // The deepest sideline is 3. Nc3 d5 4. Nf3 (4. d4) 4... e6
+  const deepest = move('Nc3', move('d5', move('Nf3', move('e6')), move('d4')));
+  const tree = [
+    move(
+      'e4',
+      move('e5'),
+      move(
+        'c5',
+        move('Nf3'),
+        move('c3', move('d5'), move('Nf6', move('e5'), deepest)),
+      ),
+    ),
+  ];
+
+  expect(show(moveListItems(tree))).toContain(
+    '        3. Nc3 d5 4. Nf3 ( 4. d4 ) 4... e6',
+  );
 });
 
 it('breaks the row for a comment, which goes above the sidelines', () => {
