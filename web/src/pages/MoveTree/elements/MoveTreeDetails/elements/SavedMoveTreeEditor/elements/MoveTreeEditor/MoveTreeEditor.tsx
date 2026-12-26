@@ -13,7 +13,7 @@ import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
-import { useStubEngine } from './elements/useStubEngine/useStubEngine';
+import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -45,7 +45,7 @@ export function MoveTreeEditor({
     () => linePosition(line, startFen),
     [line, startFen],
   );
-  const engine = useStubEngine(position.value);
+  const engine = useStockfish(position.value);
   const play = (move: string | PartialMove) =>
     dispatch({ type: 'play', move, startFen });
   const [toolsOpen, setToolsOpen] = useState(false);
