@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingProgress > matches snapshot 1`] = `
+<div>
+  <section
+    class="play-progress"
+    data-tone="accent"
+  >
+    <h1
+      class="play-progress-heading"
+    >
+      Training
+    </h1>
+    <p
+      class="play-progress-count"
+    >
+      1 move trained
+    </p>
+  </section>
+</div>
+`;
