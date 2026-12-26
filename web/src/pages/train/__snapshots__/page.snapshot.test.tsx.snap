@@ -90,6 +90,13 @@ exports[`Training > matches snapshot 1`] = `
         >
           Choose what to train
         </a>
+        <a
+          class="home-card-secondary-action"
+          data-discover="true"
+          href="/train/session"
+        >
+          Train everything
+        </a>
       </div>
     </section>
   </div>
