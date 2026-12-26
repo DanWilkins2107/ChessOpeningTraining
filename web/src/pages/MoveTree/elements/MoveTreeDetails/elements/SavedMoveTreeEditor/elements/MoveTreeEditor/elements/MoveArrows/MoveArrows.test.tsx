@@ -3,11 +3,16 @@ import type { ComponentProps } from 'react';
 import { expect, it } from 'vitest';
 import { MoveArrows } from './MoveArrows';
 
-const renderArrows = (
-  props: Pick<ComponentProps<typeof MoveArrows>, 'moves' | 'orientation'>,
-) => {
+const renderArrows = ({
+  moves,
+  orientation,
+}: Pick<ComponentProps<typeof MoveArrows>, 'moves' | 'orientation'>) => {
   const { container } = render(
-    <MoveArrows fen="4k3/8/8/8/8/8/4P3/R3K3 w - - 0 1" {...props} />,
+    <MoveArrows
+      fen="4k3/8/8/8/8/8/4P3/R3K3 w - - 0 1"
+      moves={moves}
+      orientation={orientation}
+    />,
   );
   return [...container.querySelectorAll('path')];
 };

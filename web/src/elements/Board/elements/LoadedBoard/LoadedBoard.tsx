@@ -24,6 +24,9 @@ const shownFen = (fen: string, promoting?: { shown: string }) =>
 const targetSquares = (selected?: { moves: Move[] }) =>
   selected?.moves.map((move) => move.to);
 
+const boardClass = (interactive: boolean) =>
+  interactive ? 'board board-interactive' : 'board';
+
 type LoadedBoardProps = {
   position: Promise<string>;
   orientation: Side;
@@ -57,7 +60,7 @@ export function LoadedBoard({
 
   return (
     <div
-      className={onMove ? 'board board-interactive' : 'board'}
+      className={boardClass(onMove !== undefined)}
       onPointerDown={pointers.onPointerDown}
       onPointerMove={pointers.onPointerMove}
       onPointerUp={pointers.onPointerUp}
