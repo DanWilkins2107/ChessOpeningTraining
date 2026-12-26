@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../tests-shared/moveNode';
@@ -8,6 +15,7 @@ import {
   bookReply,
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
+import { withDataRouter } from '../../../../../../tests-shared/withDataRouter';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { AUTOSAVE_DELAY_MS } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
@@ -34,22 +42,21 @@ const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async (moves: MoveNode[] = []) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  render(
-    withQueryClient(
-      <MoveTreeEditor
-        title={{
-          id: 'e5f6',
-          name: 'Italian',
-          refetch: () => Promise.resolve(),
-        }}
-        side="white"
-        saved={{ moves, version: 0 }}
-        save={save}
-      />,
-    ),
+  const { router, element } = withDataRouter(
+    <MoveTreeEditor
+      title={{
+        id: 'e5f6',
+        name: 'Italian',
+        refetch: () => Promise.resolve(),
+      }}
+      side="white"
+      saved={{ moves, version: 0 }}
+      save={save}
+    />,
   );
+  render(withQueryClient(element));
   await screen.findByRole('grid', { name: 'Chess board' });
-  return save;
+  return { save, router };
 };
 
 const editorSquare = (name: string) =>
@@ -515,7 +522,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 ])('saves the moves a second after %s', async (_, edit, edited) => {
   // Given 1. e4 e5 with the sideline 1... c5, on c5
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[2]!);
 
@@ -530,11 +537,27 @@ it.each<[string, () => unknown, MoveNode[]]>([
 
 it("doesn't save when only stepping through the moves", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
 
   fireEvent.click(nav('To end'));
   fireEvent.click(nav('Back'));
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+it('saves a move just played before leaving the page', async () => {
+  // Given a move played less than a second ago
+  const { save, router } = await renderEditor();
+  await play('e2', 'e4');
+
+  // When leaving
+  await act(() => router.navigate('/repertoire'));
+
+  // Then the move is saved first, then the page is left
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
+  await waitFor(() =>
+    expect(router.state.location.pathname).toBe('/repertoire'),
+  );
 });

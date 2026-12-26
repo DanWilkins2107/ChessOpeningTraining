@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LeaveDialog > matches snapshot 1`] = `
+<div>
+  <dialog
+    aria-describedby="leave-dialog-detail"
+    aria-labelledby="leave-dialog-title"
+    class="leave-dialog"
+    open=""
+  >
+    <div
+      aria-live="polite"
+      class="leave-dialog-content"
+    >
+      <h2
+        class="leave-dialog-title"
+        id="leave-dialog-title"
+      >
+        Saving your changes…
+      </h2>
+      <p
+        class="leave-dialog-detail"
+        id="leave-dialog-detail"
+      >
+        You'll leave this page as soon as they're saved.
+      </p>
+      <div
+        class="leave-dialog-actions"
+      >
+        <button
+          class="button button-secondary-danger"
+          type="button"
+        >
+          Leave anyway
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Keep editing
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+`;

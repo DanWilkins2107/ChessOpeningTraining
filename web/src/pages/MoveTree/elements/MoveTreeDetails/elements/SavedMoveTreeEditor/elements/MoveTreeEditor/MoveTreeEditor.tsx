@@ -7,6 +7,7 @@ import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -35,7 +36,7 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useEditorState(saved, save);
+  const { state, setState, isUnsaved, saveNow } = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
@@ -76,6 +77,7 @@ export function MoveTreeEditor({
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
+          <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
         </div>
       }
     >
