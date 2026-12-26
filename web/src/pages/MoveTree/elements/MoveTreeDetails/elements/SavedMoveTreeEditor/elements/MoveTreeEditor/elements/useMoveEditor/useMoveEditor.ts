@@ -1,7 +1,7 @@
 import { useMemo, useReducer } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { linePosition } from '../../../../../../../../../../shared/linePosition/linePosition';
-import { editorReducer } from '../editorReducer/editorReducer';
+import { editorReducer } from '../../shared/editorReducer/editorReducer';
 
 export function useMoveEditor(startFen?: string) {
   const [state, dispatch] = useReducer(editorReducer, {

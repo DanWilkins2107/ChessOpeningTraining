@@ -9,7 +9,7 @@ import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
-import { editorReducer } from './elements/editorReducer/editorReducer';
+import { editorReducer } from './shared/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { useMoveEditor } from './elements/useMoveEditor/useMoveEditor';
 import { useStockfish } from './elements/useStockfish/useStockfish';
