@@ -18,8 +18,22 @@ exports[`CheckEmail > matches snapshot 1`] = `
     <form
       class="check-email-form"
     >
+      <div
+        class="captcha"
+        tabindex="-1"
+      >
+        <div
+          aria-label="Loading security check"
+          role="status"
+        >
+          <span
+            class="skeleton captcha-loading"
+          />
+        </div>
+      </div>
       <button
         class="button"
+        disabled=""
         type="submit"
       >
         Resend email

@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
 import {
   fillCredentials,
@@ -129,7 +129,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(signInButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(signInButton()).toBeEnabled();
+  await vi.waitFor(() => expect(signInButton()).toBeEnabled());
 });
 
 it.each([

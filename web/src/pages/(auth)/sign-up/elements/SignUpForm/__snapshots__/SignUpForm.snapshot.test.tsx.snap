@@ -84,6 +84,19 @@ exports[`SignUpForm > matches snapshot 1`] = `
         A symbol
       </li>
     </ul>
+    <div
+      class="captcha"
+      tabindex="-1"
+    >
+      <div
+        aria-label="Loading security check"
+        role="status"
+      >
+        <span
+          class="skeleton captcha-loading"
+        />
+      </div>
+    </div>
     <button
       class="button"
       disabled=""

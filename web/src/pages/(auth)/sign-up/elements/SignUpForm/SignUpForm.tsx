@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../shared/Button/Button';
+import { Captcha } from '../../../../../shared/Captcha/Captcha';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
 import { meetsEveryRule } from '../../../../../shared/meetsEveryRule/meetsEveryRule';
 import { PasswordChecklist } from '../../../../../shared/PasswordChecklist/PasswordChecklist';
@@ -15,6 +16,7 @@ type SignUpFormProps = {
 
 export function SignUpForm({ onSignedUp }: SignUpFormProps) {
   const [pending, setPending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string>();
   const [error, setError] = useState<string>();
   const [password, setPassword] = useState('');
   const [fieldsValid, setFieldsValid] = useState<boolean>();
@@ -27,9 +29,10 @@ export function SignUpForm({ onSignedUp }: SignUpFormProps) {
     const { error } = await supabase.auth.signUp({
       email,
       password: String(form.get('password')),
-      options: { emailRedirectTo: window.location.origin },
+      options: { captchaToken, emailRedirectTo: window.location.origin },
     });
     setPending(false);
+    setCaptchaToken(undefined);
     if (error) setError(signUpErrorMessage(error));
     else onSignedUp(email);
   }
@@ -50,7 +53,12 @@ export function SignUpForm({ onSignedUp }: SignUpFormProps) {
       />
       <PasswordChecklist password={password} />
       {error && <ErrorMessage>{error}</ErrorMessage>}
-      <Button disabled={pending || !fieldsValid || !meetsEveryRule(password)}>
+      <Captcha token={captchaToken} onToken={setCaptchaToken} />
+      <Button
+        disabled={
+          pending || !captchaToken || !fieldsValid || !meetsEveryRule(password)
+        }
+      >
         Sign up
       </Button>
     </form>

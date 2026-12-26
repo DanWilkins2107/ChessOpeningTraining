@@ -10,6 +10,8 @@ afterEach(() => {
 
 const resendButton = () => screen.getByRole('button', { name: 'Resend email' });
 
+const canResend = () => vi.waitFor(() => expect(resendButton()).toBeEnabled());
+
 it('shows the email the link was sent to', async () => {
   // Given an email that was signed up
   const signedUp = await createTestUser({ emailConfirmed: false });
@@ -27,6 +29,7 @@ it('resends the link back to this site', async () => {
   const signedUp = await createTestUser({ emailConfirmed: false });
   const { email } = signedUp.credentials;
   render(<CheckEmail email={email} />);
+  await canResend();
   // mock-reason: the redirect is the assertion, and the test stack only honours
   // redirects on its allow list, which the test origin is not on, so the email
   // cannot show it. The spy still calls the real client.
@@ -36,12 +39,15 @@ it('resends the link back to this site', async () => {
   fireEvent.click(resendButton());
 
   // Then it says it was sent again, with the link returning to this site
-  expect(await screen.findByRole('status')).toHaveTextContent('Sent again');
+  expect(await screen.findByText('Sent again')).toBeInTheDocument();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(resend).toHaveBeenCalledWith({
     type: 'signup',
     email,
-    options: { emailRedirectTo: window.location.origin },
+    options: {
+      captchaToken: 'stub-token',
+      emailRedirectTo: window.location.origin,
+    },
   });
 });
 
@@ -49,6 +55,7 @@ it('disables the button until the resend finishes', async () => {
   // Given the check email page
   const pending = await createTestUser({ emailConfirmed: false });
   render(<CheckEmail email={pending.credentials.email} />);
+  await canResend();
 
   // When the form is submitted
   const submitted = fireEvent.submit(resendButton().closest('form')!);
@@ -57,14 +64,15 @@ it('disables the button until the resend finishes', async () => {
   // until the resend finishes
   expect(submitted).toBe(false);
   expect(resendButton()).toBeDisabled();
-  await screen.findByRole('status');
-  expect(resendButton()).toBeEnabled();
+  await screen.findByText('Sent again');
+  await canResend();
 });
 
 it('asks them to retry when the resend fails', async () => {
   // Given the check email page, and a server that fails the resend
   const pending = await createTestUser({ emailConfirmed: false });
   render(<CheckEmail email={pending.credentials.email} />);
+  await canResend();
   const realFetch = window.fetch;
   // mock-reason: the local auth server cannot be made to fail a resend on
   // demand. Only the resend request is failed; everything else is real.
@@ -81,5 +89,5 @@ it('asks them to retry when the resend fails', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     "Couldn't resend, try again",
   );
-  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  expect(screen.queryByText('Sent again')).not.toBeInTheDocument();
 });

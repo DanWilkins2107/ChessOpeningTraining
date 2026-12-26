@@ -74,6 +74,7 @@ it('links the reset email to set new password', async () => {
 
   // Then the reset link points at set new password
   expect(sendReset).toHaveBeenCalledWith(email, {
+    captchaToken: 'stub-token',
     redirectTo: `${window.location.origin}/set-new-password`,
   });
   await screen.findByText(
@@ -107,7 +108,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(sendButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(sendButton()).toBeEnabled();
+  await vi.waitFor(() => expect(sendButton()).toBeEnabled());
 });
 
 it('links back to sign in', async () => {

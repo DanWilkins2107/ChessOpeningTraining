@@ -85,7 +85,10 @@ it('signs up a new email and asks them to check it', async () => {
   expect(signUp).toHaveBeenCalledWith({
     email: newEmail,
     password: strongPassword,
-    options: { emailRedirectTo: window.location.origin },
+    options: {
+      captchaToken: 'stub-token',
+      emailRedirectTo: window.location.origin,
+    },
   });
 });
 
@@ -190,7 +193,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(signUpButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(signUpButton()).toBeEnabled();
+  await vi.waitFor(() => expect(signUpButton()).toBeEnabled());
 });
 
 it('gives a generic error without the browser submitting the form', async () => {

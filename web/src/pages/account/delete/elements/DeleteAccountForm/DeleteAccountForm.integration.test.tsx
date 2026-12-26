@@ -88,7 +88,7 @@ it('disables delete until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(await deleteButton()).toBeDisabled();
   await refusal();
-  expect(await deleteButton()).toBeEnabled();
+  await vi.waitFor(async () => expect(await deleteButton()).toBeEnabled());
 });
 
 it('says so when the server fails to delete the account', async () => {
