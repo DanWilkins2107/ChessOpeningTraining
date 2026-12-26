@@ -1,13 +1,13 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { FolderReveal } from './FolderReveal';
+import { Reveal } from './Reveal';
 
-describe('FolderReveal', () => {
+describe('Reveal', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FolderReveal open>
+      <Reveal open>
         <p>Inside</p>
-      </FolderReveal>,
+      </Reveal>,
     );
     expect(container).toMatchSnapshot();
   });
