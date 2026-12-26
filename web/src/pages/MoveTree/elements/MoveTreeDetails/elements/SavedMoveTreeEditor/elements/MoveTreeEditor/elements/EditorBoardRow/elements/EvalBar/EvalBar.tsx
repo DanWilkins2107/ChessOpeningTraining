@@ -2,6 +2,7 @@ import { Side } from '../../../../../../../../../../../../shared/Side/Side';
 import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
 import { formatScore } from '../../../../shared/formatScore/formatScore';
 import { isWhiteAhead } from '../../../../shared/isWhiteAhead/isWhiteAhead';
+import { shortScore } from './elements/shortScore/shortScore';
 import { whiteShare } from './elements/whiteShare/whiteShare';
 import './EvalBar.css';
 
@@ -31,7 +32,7 @@ export function EvalBar({ score, orientation }: EvalBarProps) {
               : 'eval-bar-score eval-bar-score-black'
           }
         >
-          {formatScore(score).replace(/^[+-]/, '')}
+          {shortScore(score)}
         </span>
       )}
     </div>
