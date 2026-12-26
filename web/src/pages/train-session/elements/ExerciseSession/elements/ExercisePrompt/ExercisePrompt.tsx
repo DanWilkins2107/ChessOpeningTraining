@@ -1,13 +1,14 @@
 import { Button } from '../../../../../../shared/Button/Button';
+import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
 import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
 import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
-import { Side } from '../../../../../../shared/Side/Side';
 import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { promptText } from './elements/promptText/promptText';
 
 type ExercisePromptProps = {
-  side: Side;
+  play: ExercisePlay;
   results: TrainedMove[];
   moves: string[];
   state: 'asking' | 'paused' | 'complete';
@@ -18,7 +19,7 @@ type ExercisePromptProps = {
 };
 
 export function ExercisePrompt({
-  side,
+  play,
   results,
   moves,
   state,
@@ -26,20 +27,18 @@ export function ExercisePrompt({
   onShowMove,
   onNext,
 }: ExercisePromptProps) {
+  const text = promptText(play);
   const complete = state === 'complete';
   const message: LineFeedbackProps = complete
     ? resultFeedback(results)
-    : (feedback ?? {
-        tone: 'idle',
-        text: 'Play the move from your repertoire.',
-      });
+    : (feedback ?? { tone: 'idle', text: text.ask });
 
   return (
     <>
       <PromptTitle
-        side={side}
-        heading="Your move"
-        detail={`Play the line as ${side === Side.White ? 'White' : 'Black'}`}
+        side={text.side}
+        heading={text.heading}
+        detail={text.detail}
       />
       <MovesSoFar moves={moves} asking={state === 'asking'} />
       <LineFeedback tone={message.tone} text={message.text} />
