@@ -44,6 +44,14 @@ minimum_password_length = 8
 # Mirrored for the live checklist in web/src/shared/passwordRules/passwordRules.ts.
 password_requirements = "lower_upper_letters_digits_symbols"
 
+# Per IP address, per 5 minutes. These are Supabase's defaults, pinned so a
+# change to them can't loosen ours. Password sign-ins count towards
+# token_refresh, not sign_in_sign_ups. email_sent needs custom SMTP.
+[auth.rate_limit]
+sign_in_sign_ups = 30
+token_verifications = 30
+token_refresh = 150
+
 [auth.email]
 enable_confirmations = true
 double_confirm_changes = true
