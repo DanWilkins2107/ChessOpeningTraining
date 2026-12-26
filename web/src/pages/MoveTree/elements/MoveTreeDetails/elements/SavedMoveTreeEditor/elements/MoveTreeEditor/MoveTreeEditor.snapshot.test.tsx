@@ -15,7 +15,8 @@ describe('MoveTreeEditor', () => {
             start_fen: null,
             folder_id: null,
           }}
-          moves={[]}
+          saved={{ moves: [], version: 0 }}
+          save={() => Promise.resolve(1)}
           refetch={() => Promise.resolve()}
         />,
       ),

@@ -15,31 +15,29 @@ import { linePosition } from '../../../../../../../../shared/linePosition/linePo
 import { playInEditor } from './elements/playInEditor/playInEditor';
 import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
-import type { EditorState } from './shared/EditorState/EditorState';
+import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
-import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
+import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
   moveTree: MoveTree;
-  moves: MoveNode[];
+  saved: SavedMoves;
+  save: (edited: SavedMoves) => Promise<number>;
   refetch: () => Promise<unknown>;
 };
 
 export function MoveTreeEditor({
   id,
   moveTree,
-  moves,
+  saved,
+  save,
   refetch,
 }: MoveTreeEditorProps) {
   const { name, side } = moveTree;
-  const [state, setState] = useState<EditorState>({
-    tree: moves,
-    path: [],
-    ply: 0,
-  });
+  const [state, setState] = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
