@@ -16,9 +16,16 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           class="move-tree-title"
         >
           <h1
-            class="move-tree-title-name"
+            class="title-name"
           >
-            Italian
+            <button
+              aria-expanded="false"
+              class="title-name-button"
+              title="Italian"
+              type="button"
+            >
+              Italian
+            </button>
           </h1>
           <button
             aria-label="Rename Italian"

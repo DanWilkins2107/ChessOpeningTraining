@@ -1,11 +1,8 @@
 /* As tall as the rename form, so the board doesn't shift when it opens. */
 .move-tree-title {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
   min-height: 2.5rem;
-}
-
-.move-tree-title-name {
-  font-size: var(--text-lg);
 }
