@@ -3,11 +3,11 @@
 exports[`EmptyRepertoire > matches snapshot 1`] = `
 <div>
   <div
-    class="empty-repertoire"
+    class="empty-repertoire-card"
   >
     <div
       aria-hidden="true"
-      class="empty-repertoire-tiles"
+      class="empty-repertoire-card-tiles"
     >
       <span
         class="folder-tile folder-tile-large"
@@ -33,12 +33,12 @@ exports[`EmptyRepertoire > matches snapshot 1`] = `
       </span>
     </div>
     <h2
-      class="empty-repertoire-title"
+      class="empty-repertoire-card-title"
     >
       Nothing here yet
     </h2>
     <div
-      class="empty-repertoire-actions"
+      class="empty-repertoire-card-actions"
     >
       <button
         class="button"
