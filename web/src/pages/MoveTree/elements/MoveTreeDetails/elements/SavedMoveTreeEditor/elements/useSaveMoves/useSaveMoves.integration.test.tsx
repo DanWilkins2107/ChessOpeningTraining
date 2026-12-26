@@ -3,13 +3,14 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { MOVES_QUERY_KEY } from '../../shared/useMoves/useMoves.constants';
 import { isMovesCapError } from '../../../../../../../../elements/isMovesCapError/isMovesCapError';
+import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import { leaves, move } from '../../../../../../../../tests-shared/moveNode';
-import { isMoveTreesRequest } from '../../../../../../tests-shared/moveTreesRequests';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { useSaveMoves } from './useSaveMoves';
 
@@ -25,10 +26,6 @@ async function saverWithTree() {
   return { saver, moveTreeId: data.id };
 }
 
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
 async function renderSaveMovesTestingHarness(moveTreeId: string) {
   const client = createQueryClient();
   const wrapper = ({ children }: { children: ReactNode }) => (
@@ -41,14 +38,17 @@ async function renderSaveMovesTestingHarness(moveTreeId: string) {
   return { save: result.current, client };
 }
 
-type Save = (moves: MoveNode[]) => Promise<void>;
+type Save = (edited: SavedMoves) => Promise<number>;
 
 async function failedSave(save: Save, moves: MoveNode[]) {
   let failure: PostgrestError | undefined;
   await act(() =>
-    save(moves).catch((error: PostgrestError) => {
-      failure = error;
-    }),
+    save({ moves, version: 0 }).then(
+      () => {},
+      (error: PostgrestError) => {
+        failure = error;
+      },
+    ),
   );
   return failure!;
 }
@@ -79,7 +79,7 @@ it('stores the moves as given and leaves the rest of the tree alone', async () =
   const moves = [move('e4', move('c6', move('d4'), move('Nc3')))];
 
   // When they save moves
-  await act(() => save(moves));
+  await act(() => save({ moves, version: 0 }));
 
   // Then the tree holds exactly those moves, with its name and side unchanged
   expect(await storedTree(tree)).toEqual({
@@ -89,26 +89,36 @@ it('stores the moves as given and leaves the rest of the tree alone', async () =
   });
 });
 
-it('sends only the moves and asks back only the id', async () => {
+it('returns the version the next save goes on', async () => {
   // Given a signed-in tree owner
   const tree = await saverWithTree();
   await tree.saver.signIn();
   const { save } = await renderSaveMovesTestingHarness(tree.moveTreeId);
-  // mock-reason: the requests sent are the assertion. Every call is real.
-  const fetchSpy = vi.spyOn(window, 'fetch');
 
-  // When they save moves
-  await act(() => save([move('d4')]));
+  // When they save moves, then newer ones on the version that returned
+  const version = await act(() => save({ moves: [move('d4')], version: 0 }));
+  await act(() => save({ moves: [move('c4')], version }));
 
-  // Then the update carries the moves and nothing else, and returns only the id
-  const [input, init] = fetchSpy.mock.calls.find(([url]) =>
-    isMoveTreesRequest(url),
-  )!;
-  expect(JSON.parse(String(init?.body))).toEqual({ moves: [move('d4')] });
-  expect(new URL(String(input)).searchParams.get('select')).toBe('id');
+  // Then the newer moves are stored
+  expect(await storedTree(tree)).toMatchObject({ moves: [move('c4')] });
 });
 
-it('puts the saved moves in the moves query', async () => {
+it('fails as a conflict on an out-of-date version, overwriting nothing', async () => {
+  // Given a tree saved since version 0
+  const tree = await saverWithTree();
+  await tree.saver.signIn();
+  const { save } = await renderSaveMovesTestingHarness(tree.moveTreeId);
+  await act(() => save({ moves: [move('d4')], version: 0 }));
+
+  // When other moves are saved from version 0
+  const failure = await failedSave(save, [move('c4')]);
+
+  // Then it fails as a conflict and the first moves are still stored
+  expect(failure.code).toBe(CONFLICT);
+  expect(await storedTree(tree)).toMatchObject({ moves: [move('d4')] });
+});
+
+it('puts the saved moves and their version in the moves query', async () => {
   // Given a signed-in tree owner
   const tree = await saverWithTree();
   await tree.saver.signIn();
@@ -116,10 +126,10 @@ it('puts the saved moves in the moves query', async () => {
   const moves = [move('c4', move('e5'))];
 
   // When they save moves
-  await act(() => save(moves));
+  await act(() => save({ moves, version: 0 }));
 
   // Then the moves query for the owner's tree holds them
-  expect(savedMovesQuery(client, tree)).toEqual(moves);
+  expect(savedMovesQuery(client, tree)).toEqual({ moves, version: 1 });
 });
 
 it('fails as a cap error with the database message over a cap', async () => {
