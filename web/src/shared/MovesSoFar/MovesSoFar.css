@@ -16,7 +16,7 @@
   display: grid;
   grid-template-columns: 2.5rem 1fr 1fr;
   align-items: center;
-  padding: 3px 0;
+  padding: var(--gap-2xs) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -25,7 +25,7 @@
 }
 
 .moves-so-far-move {
-  padding: 0.25rem var(--gap-sm);
+  padding: var(--gap-xs) var(--gap-sm);
   font-weight: 600;
 }
 
@@ -49,13 +49,13 @@
 
   .moves-so-far-list {
     display: flex;
-    gap: 12px;
+    gap: var(--gap-md);
     white-space: nowrap;
   }
 
   .moves-so-far-row {
     display: flex;
-    gap: 6px;
+    gap: var(--gap-xs);
     padding: 0;
     border-bottom: none;
   }
@@ -71,7 +71,7 @@
   }
 
   .moves-so-far-move {
-    padding: 2px;
+    padding: var(--gap-2xs);
     line-height: 1.5rem;
   }
 

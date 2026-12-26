@@ -3,6 +3,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--gap-xs);
   min-height: 2.5rem;
 }
