@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Modal > matches snapshot 1`] = `
+<div>
+  <dialog
+    aria-labelledby="title"
+    class="modal"
+    closedby="closerequest"
+    open=""
+  >
+    <div
+      class="modal-content"
+    >
+      <h2
+        id="title"
+      >
+        New move tree
+      </h2>
+    </div>
+  </dialog>
+</div>
+`;

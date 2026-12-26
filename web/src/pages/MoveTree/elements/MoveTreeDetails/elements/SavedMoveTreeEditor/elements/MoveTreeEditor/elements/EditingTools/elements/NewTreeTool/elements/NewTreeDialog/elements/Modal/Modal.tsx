@@ -1,0 +1,45 @@
+import { useEffect, useRef } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import './Modal.css';
+
+type ModalProps = {
+  ref: RefObject<HTMLDialogElement | null>;
+  titleId: string;
+  // Keeps it open, whichever way the user tries to close it.
+  locked: boolean;
+  onClose: () => void;
+  children: ReactNode;
+};
+
+export function Modal({ ref, titleId, locked, onClose, children }: ModalProps) {
+  const pressedBackdrop = useRef(false);
+
+  useEffect(() => ref.current?.showModal(), [ref]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="modal"
+      aria-labelledby={titleId}
+      onClose={onClose}
+      // Chrome lets repeated Escapes past onCancel, and closedby stops that.
+      // Browsers without closedby still have onCancel.
+      closedby={locked ? 'none' : 'closerequest'}
+      onCancel={(event) => {
+        if (locked) event.preventDefault();
+      }}
+      // Keeps the arrow keys from stepping through the moves behind.
+      onKeyDown={(event) => event.stopPropagation()}
+      // A press that starts inside, such as selecting the name, isn't a click
+      // on the backdrop even if it ends there.
+      onMouseDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
+      }}
+      onClick={() => {
+        if (pressedBackdrop.current && !locked) ref.current?.close();
+      }}
+    >
+      <div className="modal-content">{children}</div>
+    </dialog>
+  );
+}
