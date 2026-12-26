@@ -19,10 +19,14 @@ export function hardCodedSizesIn(css: string): string[] {
 
 export function straySizes(): string[] {
   return stylesheets().flatMap((file) =>
-    hardCodedSizesIn(readFileSync(path.join(repoRoot, file), 'utf8')).map(
-      (declaration) =>
-        `${file}: ${declaration} (use a --gap-* or --text-* variable from theme.css)`,
-    ),
+    problemsIn(file, readFileSync(path.join(repoRoot, file), 'utf8')),
+  );
+}
+
+export function problemsIn(file: string, css: string): string[] {
+  return hardCodedSizesIn(css).map(
+    (declaration) =>
+      `${file}: ${declaration} (use a --gap-* or --text-* variable from theme.css)`,
   );
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hardCodedSizesIn } from './spacingGate';
+import { hardCodedSizesIn, problemsIn } from './spacingGate';
 
 const inRule = (declaration: string) =>
   hardCodedSizesIn(`.a { ${declaration}; }`);
@@ -53,5 +53,11 @@ describe('spacing gate', () => {
         }
       `),
     ).toHaveLength(2);
+  });
+
+  it('names the file and the fix', () => {
+    expect(problemsIn('src/a.css', '.a { gap: 2px; }')).toEqual([
+      'src/a.css: gap: 2px (use a --gap-* or --text-* variable from theme.css)',
+    ]);
   });
 });
