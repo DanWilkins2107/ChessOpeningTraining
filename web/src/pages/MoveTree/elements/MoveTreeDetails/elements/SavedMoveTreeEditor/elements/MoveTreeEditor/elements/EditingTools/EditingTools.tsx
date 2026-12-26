@@ -66,6 +66,7 @@ export function EditingTools({
           <CommentBox
             key={commentBox.line.join(' ')}
             line={commentBox.line}
+            startFen={commentBox.startFen}
             comment={commentBox.comment}
             onComment={commentBox.onComment}
             inputRef={commentBox.inputRef}

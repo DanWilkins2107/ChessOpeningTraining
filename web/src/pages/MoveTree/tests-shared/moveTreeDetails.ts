@@ -11,7 +11,7 @@ import type { Side } from '../../../shared/Side/Side';
 const MOVE_TREE_ID = '7c3e1d2a-5b4f-4e6a-9c8d-1f2e3a4b5c6d';
 
 export function renderMoveTreeDetails(
-  moveTree: { name: string; side: Side } | null,
+  moveTree: { name: string; side: Side; start_fen?: string } | null,
 ) {
   const client = createQueryClient();
   const user: User = {
@@ -22,7 +22,10 @@ export function renderMoveTreeDetails(
     created_at: '2026-01-01T00:00:00Z',
   };
   client.setQueryData(authUserQuery.queryKey, user);
-  client.setQueryData([MOVE_TREE_QUERY_KEY, 'user', MOVE_TREE_ID], moveTree);
+  client.setQueryData(
+    [MOVE_TREE_QUERY_KEY, 'user', MOVE_TREE_ID],
+    moveTree && { start_fen: null, ...moveTree },
+  );
   return render(
     createElement(
       QueryClientProvider,

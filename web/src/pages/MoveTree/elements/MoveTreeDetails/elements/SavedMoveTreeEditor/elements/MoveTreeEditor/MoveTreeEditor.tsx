@@ -1,4 +1,4 @@
-import { useMemo, useReducer, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
@@ -9,9 +9,9 @@ import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
-import { editorReducer } from './elements/editorReducer/editorReducer';
+import { editorReducer } from './shared/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
-import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
+import { useMoveEditor } from './elements/useMoveEditor/useMoveEditor';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
@@ -20,6 +20,7 @@ type MoveTreeEditorProps = {
   id: string;
   name: string;
   side: Side;
+  startFen?: string;
   refetch: () => Promise<unknown>;
 };
 
@@ -27,18 +28,10 @@ export function MoveTreeEditor({
   id,
   name,
   side,
+  startFen,
   refetch,
 }: MoveTreeEditorProps) {
-  const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
-    path: [],
-    ply: 0,
-  });
-  const line = useMemo(
-    () => state.path.slice(0, state.ply),
-    [state.path, state.ply],
-  );
-  const position = useMemo(() => linePosition(line), [line]);
+  const { state, dispatch, line, position, play } = useMoveEditor(startFen);
   const engine = useStockfish(position.value);
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
@@ -65,7 +58,7 @@ export function MoveTreeEditor({
             orientation={side}
             animatePieces
             showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
+            onMove={play}
           />
           <MoveNav
             canBack={state.ply > 0}
@@ -95,6 +88,7 @@ export function MoveTreeEditor({
                 onDelete={() => dispatch({ type: 'delete' })}
                 commentBox={{
                   line,
+                  startFen,
                   comment: findMoveNode(state.tree, line)?.comment ?? '',
                   onComment: (text) => dispatch({ type: 'comment', text }),
                   inputRef: commentInput,
@@ -103,18 +97,14 @@ export function MoveTreeEditor({
               <MoveList
                 tree={state.tree}
                 current={line}
+                startFen={startFen}
                 onJump={(to) => dispatch({ type: 'jump', line: to })}
                 onEditComment={editComment}
               />
             </>
           ) : undefined
         }
-        book={
-          <BookPanel
-            line={line}
-            onPlay={(san) => dispatch({ type: 'play', move: san })}
-          />
-        }
+        book={<BookPanel line={line} startFen={startFen} onPlay={play} />}
         engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>

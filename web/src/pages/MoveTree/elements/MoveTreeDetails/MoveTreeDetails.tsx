@@ -11,6 +11,7 @@ export function MoveTreeDetails({ moveTreeId }: { moveTreeId: string }) {
       id={moveTreeId}
       name={moveTree.name}
       side={moveTree.side}
+      startFen={moveTree.start_fen ?? undefined}
       refetch={refetch}
     />
   );

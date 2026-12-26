@@ -1,4 +1,5 @@
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import { firstPly } from '../../../../shared/firstPly/firstPly';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
 
 // label names the move with its number, "2. Nf3" or "1... c5", for screen
@@ -41,11 +42,12 @@ const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
 const listedMove = (
   { san, comment }: MoveNode,
   line: string[],
+  ply: number,
 ): ListedMove => ({
   san,
   comment,
   line: [...line, san],
-  label: `${moveNumberText(line.length)} ${san}`,
+  label: `${moveNumberText(ply)} ${san}`,
 });
 
 const commentOn = (move: ListedMove): CommentItem[] =>
@@ -54,13 +56,13 @@ const commentOn = (move: ListedMove): CommentItem[] =>
 function inlineTokens(
   nodes: MoveNode[],
   line: string[],
+  ply: number,
   numbered = true,
 ): InlineToken[] {
   const [main, ...sides] = nodes;
   if (!main) return [];
-  const ply = line.length;
   const next = [...line, main.san];
-  const move = listedMove(main, line);
+  const move = listedMove(main, line, ply);
   const comment = commentOn(move);
   return [
     ...(numbered || isWhite(ply)
@@ -70,34 +72,40 @@ function inlineTokens(
     ...comment,
     ...sides.flatMap((side): InlineToken[] => [
       { kind: 'open' },
-      ...inlineTokens([side], line),
+      ...inlineTokens([side], line, ply),
       { kind: 'close' },
     ]),
-    ...inlineTokens(main.children, next, comment.length + sides.length > 0),
+    ...inlineTokens(
+      main.children,
+      next,
+      ply + 1,
+      comment.length + sides.length > 0,
+    ),
   ];
 }
 
 function sideline(
   nodes: MoveNode[],
   line: string[],
+  ply: number,
   depth: number,
 ): MoveListItem {
   return depth > ROW_DEPTH
-    ? { kind: 'inline', tokens: inlineTokens(nodes, line) }
-    : { kind: 'rows', items: lineRows(nodes, line, depth) };
+    ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
+    : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
 }
 
 function lineRows(
   nodes: MoveNode[],
   line: string[],
+  ply: number,
   depth: number,
   open?: MoveRow,
 ): MoveListItem[] {
   const [main, ...sides] = nodes;
   if (!main) return open ? [open] : [];
-  const ply = line.length;
   const next = [...line, main.san];
-  const move = listedMove(main, line);
+  const move = listedMove(main, line, ply);
   const row: MoveRow = isWhite(ply)
     ? { kind: 'row', number: moveNumber(ply), white: move }
     : { kind: 'row', number: moveNumber(ply), ...open, black: move };
@@ -105,12 +113,13 @@ function lineRows(
   // what it carries goes underneath.
   const under = [
     ...commentOn(move),
-    ...sides.map((side) => sideline([side], line, depth + 1)),
+    ...sides.map((side) => sideline([side], line, ply, depth + 1)),
   ];
   if (isWhite(ply) && under.length === 0) {
-    return lineRows(main.children, next, depth, row);
+    return lineRows(main.children, next, ply + 1, depth, row);
   }
-  return [row, ...under, ...lineRows(main.children, next, depth)];
+  return [row, ...under, ...lineRows(main.children, next, ply + 1, depth)];
 }
 
-export const moveListItems = (tree: MoveNode[]) => lineRows(tree, [], 0);
+export const moveListItems = (tree: MoveNode[], startFen?: string) =>
+  lineRows(tree, [], firstPly(startFen), 0);
