@@ -1,20 +1,18 @@
 import { useState } from 'react';
-import { Link, useOutlet } from 'react-router-dom';
+import { useOutlet } from 'react-router-dom';
 import { ACCOUNT_ROUTE_PATH } from '../router.constants';
 import { ChangePasswordForm } from './elements/ChangePasswordForm/ChangePasswordForm';
-import './page.css';
+import { PageCard } from '../../../shared/PageCard/PageCard';
+import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 
 export function ChangePassword() {
   const [pendingPassword, setPendingPassword] = useState<string>();
   const confirmation = useOutlet(pendingPassword);
 
   return (
-    <section className="change-password-card">
-      <h1 className="change-password-heading">Change password</h1>
+    <PageCard heading="Change password">
       {confirmation ?? <ChangePasswordForm onCodeSent={setPendingPassword} />}
-      <Link to={ACCOUNT_ROUTE_PATH} className="change-password-back">
-        Back to account
-      </Link>
-    </section>
+      <PageCardLink to={ACCOUNT_ROUTE_PATH}>Back to account</PageCardLink>
+    </PageCard>
   );
 }
