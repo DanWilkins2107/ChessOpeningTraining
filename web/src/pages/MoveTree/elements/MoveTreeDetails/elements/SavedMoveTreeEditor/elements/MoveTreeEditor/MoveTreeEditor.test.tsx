@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { BLACK_FIRST_FEN } from '../../../../../../../../tests-shared/blackFirstPosition';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
@@ -28,15 +30,18 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async (startFen?: string) => {
+const renderEditor = async (moves: MoveNode[] = [], startFen?: string) => {
   render(
     withQueryClient(
       <MoveTreeEditor
-        id="e5f6"
-        name="Italian"
+        title={{
+          id: 'e5f6',
+          name: 'Italian',
+          refetch: () => Promise.resolve(),
+        }}
         side="white"
         startFen={startFen}
-        refetch={() => Promise.resolve()}
+        moves={moves}
       />,
     ),
   );
@@ -82,6 +87,14 @@ it('shows the empty state until a move is played', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
   expect(nav('Back')).toBeDisabled();
   expect(nav('Forward')).toBeDisabled();
+});
+
+it('starts from the saved moves, at the start position', async () => {
+  await renderEditor([move('e4', move('e5'), move('c5'))]);
+
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c5']);
+  expect(currentMove()).toBeUndefined();
+  expect(editorSquare('e2')).toHaveAccessibleName('e2, white pawn');
 });
 
 it('shows the editing tools above the moves once a move is played', async () => {
@@ -410,7 +423,7 @@ it('plays from the start FEN on the board and in the book', async () => {
       ? bookReply(['d4', 2, 1, 1])
       : bookReply(),
   );
-  await renderEditor(BLACK_FIRST_FEN);
+  await renderEditor([], BLACK_FIRST_FEN);
   expect(editorSquare('c4')).toHaveAccessibleName('c4, white bishop');
 
   // When Black plays Nf6 on the board, then White the book's d4

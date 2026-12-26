@@ -13,7 +13,7 @@ const cornerSquares = async () => {
 };
 
 it('titles the board with the move tree name', async () => {
-  renderMoveTreeDetails({ name: 'Main line', side: 'white' });
+  await renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Main line' }),
@@ -21,7 +21,7 @@ it('titles the board with the move tree name', async () => {
 });
 
 it('shows the Moves, Engine and Book tabs under the name', async () => {
-  renderMoveTreeDetails({ name: 'Main line', side: 'white' });
+  await renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
   expect(
     await screen.findByRole('tablist', { name: 'Move tree panel' }),
@@ -34,20 +34,20 @@ it.each([
 ] as const)(
   'shows the start position from the %s side',
   async (side, corners) => {
-    renderMoveTreeDetails({ name: 'Main line', side });
+    await renderMoveTreeDetails({ name: 'Main line', side });
 
     expect(await cornerSquares()).toEqual(corners);
   },
 );
 
 it('takes moves on the board', async () => {
-  renderMoveTreeDetails({ name: 'Main line', side: 'white' });
+  await renderMoveTreeDetails({ name: 'Main line', side: 'white' });
 
   expect((await board()).closest('.board')).toHaveClass('board-interactive');
 });
 
 it('starts from the start FEN when the move tree has one', async () => {
-  renderMoveTreeDetails({
+  await renderMoveTreeDetails({
     name: 'Italian',
     side: 'white',
     start_fen: BLACK_FIRST_FEN,
