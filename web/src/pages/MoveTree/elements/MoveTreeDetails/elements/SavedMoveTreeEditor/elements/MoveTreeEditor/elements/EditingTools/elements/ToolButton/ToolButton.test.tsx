@@ -1,12 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import { DeleteIcon } from '../DeleteIcon/DeleteIcon';
 import { ToolButton } from './ToolButton';
-
-const Icon = () => <svg />;
 
 it('is styled as dangerous only when asked', () => {
   const { rerender } = render(
-    <ToolButton icon={Icon} disabled={false}>
+    <ToolButton icon={DeleteIcon} disabled={false}>
       Tool
     </ToolButton>,
   );
@@ -15,7 +14,7 @@ it('is styled as dangerous only when asked', () => {
   });
 
   rerender(
-    <ToolButton icon={Icon} disabled={false} danger>
+    <ToolButton icon={DeleteIcon} disabled={false} danger>
       Tool
     </ToolButton>,
   );
