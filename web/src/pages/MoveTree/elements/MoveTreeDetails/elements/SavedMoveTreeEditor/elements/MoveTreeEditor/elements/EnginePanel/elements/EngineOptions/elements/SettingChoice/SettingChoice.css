@@ -51,3 +51,9 @@
   outline: 2px solid currentColor;
   outline-offset: -4px;
 }
+
+@media (max-width: 360px) {
+  .setting-choice-option {
+    min-width: 2rem;
+  }
+}
