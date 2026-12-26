@@ -85,14 +85,10 @@ export function MoveTreeEditor({
             </Board>
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
-          {capError.current && (
-            <CapErrorNotice
-              // Added again for each error, so screen readers announce repeats.
-              key={capError.current.id}
-              message={capError.current.message}
-              onDismiss={capError.dismiss}
-            />
-          )}
+          <CapErrorNotice
+            error={capError.current}
+            onDismiss={capError.dismiss}
+          />
         </div>
       }
     >

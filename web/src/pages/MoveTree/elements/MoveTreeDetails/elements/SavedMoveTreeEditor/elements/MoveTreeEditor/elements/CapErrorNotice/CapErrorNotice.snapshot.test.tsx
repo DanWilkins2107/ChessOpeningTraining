@@ -6,7 +6,7 @@ describe('CapErrorNotice', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <CapErrorNotice
-        message="Moves can have at most 1000 lines"
+        error={{ id: 1, message: 'Moves can have at most 1000 lines' }}
         onDismiss={() => {}}
       />,
     );

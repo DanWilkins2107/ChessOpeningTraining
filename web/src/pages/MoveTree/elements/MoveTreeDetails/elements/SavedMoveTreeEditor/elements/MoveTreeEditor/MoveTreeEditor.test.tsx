@@ -684,16 +684,25 @@ const tooManyLines = () =>
     hint: '',
   });
 
-it('undoes a move over a cap and says why, until dismissed', async () => {
-  // Given 1. e4, where the next save is over a cap
+// Plays 1. d4 beside the saved 1. e4, which the next save finds is over a cap.
+const playOverCap = async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
   const save = await renderEditor([move('e4')]);
   save.mockRejectedValueOnce(tooManyLines());
-
-  // When a move is played
   await play('d2', 'd4');
   expect(listedMoves()).toEqual(['e4', 'd4']);
-  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  return save;
+};
+
+const settleSave = () =>
+  act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+
+it('undoes a move over a cap and says why, until dismissed', async () => {
+  // Given a move that is over a cap
+  await playOverCap();
+
+  // When it is saved
+  await settleSave();
 
   // Then it is undone, and the notice says why
   expect(listedMoves()).toEqual(['e4']);
@@ -710,17 +719,14 @@ it('undoes a move over a cap and says why, until dismissed', async () => {
 
 it('gives a new alert when a second move in a row is over a cap', async () => {
   // Given a move undone for being over a cap, with its notice still open
-  vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([move('e4')]);
+  const save = await playOverCap();
   save.mockRejectedValueOnce(tooManyLines());
-  save.mockRejectedValueOnce(tooManyLines());
-  await play('d2', 'd4');
-  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  await settleSave();
   const firstAlert = screen.getByRole('alert');
 
   // When another move is over the cap
   await play('c2', 'c4');
-  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  await settleSave();
 
   // Then it is undone too, and a new alert replaces the first
   expect(listedMoves()).toEqual(['e4']);
@@ -730,15 +736,12 @@ it('gives a new alert when a second move in a row is over a cap', async () => {
 
 it('keeps the new tree dialog on its line when a move in it is undone', async () => {
   // Given 1. d4 over a cap, with the new tree dialog opened on it before the save
-  vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([move('e4')]);
-  save.mockRejectedValueOnce(tooManyLines());
-  await play('d2', 'd4');
+  await playOverCap();
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(nav('New tree'));
 
   // When the save fails and the move is undone
-  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  await settleSave();
   expect(listedMoves()).toEqual(['e4']);
 
   // Then the dialog still starts from d4
