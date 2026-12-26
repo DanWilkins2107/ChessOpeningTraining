@@ -1,4 +1,6 @@
 .move-list {
+  --move-list-number-width: 2.5rem;
+
   display: flex;
   flex-direction: column;
 }
@@ -6,7 +8,7 @@
 /* Every line is a row per move number, the number then both sides' moves */
 .move-list-row {
   display: grid;
-  grid-template-columns: 2.5rem 1fr 1fr;
+  grid-template-columns: var(--move-list-number-width) 1fr 1fr;
   align-items: center;
 }
 
@@ -22,12 +24,12 @@
 }
 
 .move-list-gap {
-  padding: 0.25rem var(--gap-sm);
+  padding: var(--gap-xs) var(--gap-sm);
   color: var(--ink-muted);
 }
 
 .move-list-move {
-  padding: 0.25rem var(--gap-sm);
+  padding: var(--gap-xs) var(--gap-sm);
   border: none;
   border-radius: 0;
   background: none;
@@ -57,7 +59,8 @@
 .move-list-comment {
   display: block;
   width: 100%;
-  padding: var(--gap-sm) var(--gap-sm) var(--gap-sm) 2.5rem;
+  padding: var(--gap-sm) var(--gap-sm) var(--gap-sm)
+    var(--move-list-number-width);
   border: none;
   background: none;
   color: var(--ink-muted);
@@ -91,7 +94,7 @@
 
 .move-list > .move-list-variation {
   margin: 0;
-  padding: 0.15rem 0 0.15rem var(--size-sm);
+  padding: var(--gap-2xs) 0 var(--gap-2xs) var(--size-sm);
   border-left: none;
 }
 
@@ -101,7 +104,7 @@
 
 .move-list-variation .move-list-move,
 .move-list-variation .move-list-gap {
-  padding-block: 0.1rem;
+  padding-block: var(--gap-2xs);
 }
 
 .move-list-variation .move-list-move {
@@ -115,22 +118,22 @@
 /* Past the deepest row level: PGN text, nested lines in brackets */
 .move-list-inline {
   display: block;
-  padding: 0.15rem var(--gap-sm);
+  padding: var(--gap-2xs) var(--gap-sm);
   line-height: 1.7;
 }
 
 .move-list-inline .move-list-number {
-  padding: 0 0.1rem 0 0.4rem;
+  padding: 0 var(--gap-2xs) 0 var(--gap-sm);
 }
 
 .move-list-inline .move-list-move {
-  padding: 0 0.2rem;
+  padding: 0 var(--gap-xs);
 }
 
 .move-list-inline .move-list-comment {
   display: inline;
   width: auto;
-  padding: 0 0.2rem;
+  padding: 0 var(--gap-xs);
 }
 
 .move-list-paren {
@@ -139,7 +142,7 @@
 
 /* "Be7 (7... Bd6", not "Be7(7... Bd6" or "( 7... Bd6" */
 .move-list-paren-open {
-  margin-left: 0.4rem;
+  margin-left: var(--gap-sm);
 }
 
 .move-list-inline .move-list-paren + .move-list-number {

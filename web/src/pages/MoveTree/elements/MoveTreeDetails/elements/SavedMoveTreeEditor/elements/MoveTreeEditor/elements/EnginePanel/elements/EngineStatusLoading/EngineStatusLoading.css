@@ -10,7 +10,7 @@
 /* The score's line of text, plus its padding and border. */
 .engine-status-loading-score {
   width: 4.75rem;
-  height: calc(1lh + 0.6rem + 2px);
+  height: calc(1lh + 2 * var(--gap-xs) + 2px);
   border-radius: var(--radius-sm);
   font-size: var(--text-lg);
 }
@@ -19,7 +19,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--gap-xs);
 }
 
 .engine-status-loading-depth {

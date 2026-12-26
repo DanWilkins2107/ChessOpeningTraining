@@ -1,6 +1,6 @@
 .move-tree-layout {
   /* The screen below the header, less main's top and bottom padding. */
-  --screen-space: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  --screen-space: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
   /* 6rem is the title above the board and the move buttons below it. */
   --board-max-size: max(14rem, var(--screen-space) - 6rem);
 
@@ -9,10 +9,10 @@
   /* The board gets three fifths of the width, or less if it would be too tall
      for the screen. The panel takes the rest. */
   grid-template-columns:
-    min(0.6 * (100% - var(--gap-lg)), var(--board-max-size))
+    min(0.6 * (100% - var(--gap-xl)), var(--board-max-size))
     minmax(0, 1fr);
   align-items: start;
-  gap: var(--gap-lg);
+  gap: var(--gap-xl);
 }
 
 .move-tree-layout-board {

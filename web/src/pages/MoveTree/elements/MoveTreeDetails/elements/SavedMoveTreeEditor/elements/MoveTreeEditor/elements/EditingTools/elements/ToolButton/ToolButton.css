@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.65rem 0.25rem;
+  gap: var(--gap-xs);
+  padding: var(--gap-sm) var(--gap-xs);
   border: none;
   background: none;
   color: var(--ink);
