@@ -47,3 +47,26 @@ it('plays the move when the row is clicked', () => {
 
   expect(onPlay.mock.calls).toEqual([['e4']]);
 });
+
+it('moves focus to its tab panel without scrolling', () => {
+  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
+  const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+
+  // Given a row in a tab panel
+  render(
+    <div role="tabpanel" tabIndex={0}>
+      <table>
+        <tbody>
+          <BookRow move={bookE4} totalGames={4_000_000} onPlay={() => {}} />
+        </tbody>
+      </table>
+    </div>,
+  );
+
+  // When its move is played
+  fireEvent.click(screen.getByRole('button', { name: 'Play e4' }));
+
+  // Then the panel is focused where it is
+  expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+  expect(screen.getByRole('tabpanel')).toHaveFocus();
+});
