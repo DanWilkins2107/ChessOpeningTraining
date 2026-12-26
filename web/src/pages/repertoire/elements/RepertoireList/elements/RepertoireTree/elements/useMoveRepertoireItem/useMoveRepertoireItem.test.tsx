@@ -7,8 +7,8 @@ import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../../../../../elements/c
 import { authUserQuery } from '../../../../../../../../shared/authUserQuery/authUserQuery';
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildUser } from '../../../../../../../../tests-shared/buildUser';
-import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
-import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
+import { useRepertoire } from '../../../../../../../../shared/useRepertoire/useRepertoire';
+import { REPERTOIRE_QUERY_KEY } from '../../../../../../../../shared/useRepertoire/useRepertoire.constants';
 import { useMoveRepertoireItem } from './useMoveRepertoireItem';
 
 afterEach(() => {

@@ -3,12 +3,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { useAuthenticatedUser } from '../../../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../../../../../supabase';
-import type { Repertoire } from '../../../../shared/Repertoire/Repertoire';
+import type { Repertoire } from '../../../../../../../../shared/Repertoire/Repertoire';
 import type { TreeDrag } from '../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../shared/TreeDrop/TreeDrop';
 import { movedRepertoire } from './elements/movedRepertoire/movedRepertoire';
-import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
-import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
+import { useRepertoire } from '../../../../../../../../shared/useRepertoire/useRepertoire';
+import { REPERTOIRE_QUERY_KEY } from '../../../../../../../../shared/useRepertoire/useRepertoire.constants';
 import { MOVE_REPERTOIRE_ITEM } from './useMoveRepertoireItem.constants';
 
 type SavedMove = {

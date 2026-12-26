@@ -8,7 +8,7 @@ import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryCl
 import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { buildUser } from '../../../../tests-shared/buildUser';
-import { REPERTOIRE_QUERY_KEY } from './shared/useRepertoire/useRepertoire.constants';
+import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
 import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';

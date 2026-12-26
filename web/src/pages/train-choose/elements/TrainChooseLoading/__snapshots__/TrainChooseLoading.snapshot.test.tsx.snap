@@ -1,0 +1,52 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainChooseLoading > matches snapshot 1`] = `
+<div>
+  <header
+    class="train-choose-header"
+  >
+    <h1>
+      Select training content
+    </h1>
+  </header>
+  <div
+    aria-label="Loading repertoire"
+    role="status"
+  >
+    <div
+      class="repertoire-card"
+    >
+      <div
+        class="repertoire-card-loading-row"
+      >
+        <span
+          class="skeleton repertoire-card-loading-tile"
+        />
+        <span
+          class="skeleton repertoire-card-loading-name"
+        />
+      </div>
+      <div
+        class="repertoire-card-loading-row"
+      >
+        <span
+          class="skeleton repertoire-card-loading-tile"
+        />
+        <span
+          class="skeleton repertoire-card-loading-name"
+        />
+      </div>
+      <div
+        class="repertoire-card-loading-row"
+      >
+        <span
+          class="skeleton repertoire-card-loading-tile"
+        />
+        <span
+          class="skeleton repertoire-card-loading-name"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+`;
