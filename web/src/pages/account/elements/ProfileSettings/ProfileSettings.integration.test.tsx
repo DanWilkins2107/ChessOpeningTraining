@@ -5,6 +5,7 @@ import {
   isProfilesRequest,
   turnOffSettingFor,
 } from '../../tests-shared/profiles';
+import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
 import { renderSettledAt } from '../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { supabase } from '../../../../supabase';
@@ -13,17 +14,16 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const toggle = () =>
-  screen.getByRole<HTMLInputElement>('switch', { name: 'Animate pieces' });
+const toggle = () => screen.getByRole('switch', { name: 'Animate pieces' });
 
 const hintsToggle = () =>
-  screen.getByRole<HTMLInputElement>('switch', { name: 'Show move hints' });
+  screen.getByRole('switch', { name: 'Show move hints' });
 
 const loadedToggle = () =>
-  screen.findByRole<HTMLInputElement>('switch', { name: 'Animate pieces' });
+  screen.findByRole('switch', { name: 'Animate pieces' });
 
 const loadedHintsToggle = () =>
-  screen.findByRole<HTMLInputElement>('switch', { name: 'Show move hints' });
+  screen.findByRole('switch', { name: 'Show move hints' });
 
 const SUSPENSE_MIN_STALE_MS = 1000;
 
@@ -38,22 +38,6 @@ const pause = (ms: number) =>
 async function renderFor(user: Awaited<ReturnType<typeof createTestUser>>) {
   await user.signIn();
   return renderSettledAt('/account');
-}
-
-function failProfilesRequests(method: 'GET' | 'POST') {
-  const realFetch = window.fetch;
-  // mock-reason: RLS lets a user read and write their own profile, so the
-  // local server cannot be made to fail on demand. Only those requests fail.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isProfilesRequest(input) && (init?.method ?? 'GET') === method
-      ? Promise.resolve(
-          Response.json(
-            { code: '42501', message: 'permission denied for table profiles' },
-            { status: 403 },
-          ),
-        )
-      : realFetch(input, init),
-  );
 }
 
 function recordSaves({ holdFirst = false } = {}) {
@@ -318,7 +302,7 @@ it('shows a saved choice straight away on coming back', async () => {
 it('says so when the setting fails to load', async () => {
   // Given a user, and a server that fails the profile request
   const failing = await createTestUser();
-  failProfilesRequests('GET');
+  failRequestsTo('/rest/v1/profiles', 'GET');
 
   // When the toggle renders
   await renderFor(failing);
@@ -339,7 +323,7 @@ it('turns back on and says so when saving fails', async () => {
   const failing = await createTestUser();
   await renderFor(failing);
   const box = await loadedToggle();
-  failProfilesRequests('POST');
+  failRequestsTo('/rest/v1/profiles', 'POST');
 
   // When they turn it off
   fireEvent.click(box);

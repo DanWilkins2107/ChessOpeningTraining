@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { DragHandle } from '../../shared/DragHandle/DragHandle';
+import { DragHandle } from '../../shared/RepertoireRow/elements/DragHandle/DragHandle';
 import { FolderItem } from '../FolderItem/FolderItem';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';

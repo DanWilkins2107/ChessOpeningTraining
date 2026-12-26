@@ -504,7 +504,7 @@ it('shows a generic message when the repertoire fails to load', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     "Couldn't load your repertoire",
   );
-  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
 });
 
 it("shows today's daily test above the repertoire", async () => {
@@ -540,7 +540,7 @@ it("shows a generic message when today's test fails to load, and the repertoire 
   expect(screen.getByRole('region', { name: 'Daily test' })).toContainElement(
     alert,
   );
-  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
   expect(await emptyHeading()).toBeInTheDocument();
 });
 
@@ -613,7 +613,7 @@ it('shows a generic message on the train card when training progress fails to lo
   expect(alert).toHaveTextContent("Couldn't load your training progress");
   expect(screen.getByRole('region', { name: 'Train' })).toContainElement(alert);
   expect(await emptyHeading()).toBeInTheDocument();
-  expect(screen.queryByText(/permission denied/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
 });
 
 it('shows the train and daily test cards together, once both have loaded', async () => {
