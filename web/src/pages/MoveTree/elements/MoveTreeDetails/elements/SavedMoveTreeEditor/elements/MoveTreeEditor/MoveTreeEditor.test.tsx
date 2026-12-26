@@ -206,6 +206,11 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
 
 const engineSwitch = () => screen.getByRole('switch', { name: 'Engine' });
 
+const pressEngineSwitch = () =>
+  act(async () => {
+    fireEvent.click(engineSwitch());
+  });
+
 const openEngineTab = () =>
   fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
 
@@ -287,7 +292,7 @@ it('says so when the moves played end the game', async () => {
 const switchOnEngine = async () => {
   const workers = fakeStockfish();
   openEngineTab();
-  fireEvent.click(engineSwitch());
+  await pressEngineSwitch();
   await sayLines(workers[0]);
   return workers;
 };
@@ -340,9 +345,9 @@ it('forgets the line hovered when the engine is switched off', async () => {
   expect(arrowPlacement()).not.toBe(best);
 
   // When the engine is switched off and on without moving the mouse
-  fireEvent.click(engineSwitch());
+  await pressEngineSwitch();
   expect(arrowPlacement()).toBeUndefined();
-  fireEvent.click(engineSwitch());
+  await pressEngineSwitch();
   await sayLines(workers[1]);
 
   // Then the arrow is back on the best line
