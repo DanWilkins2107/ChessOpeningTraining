@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
@@ -25,15 +25,19 @@ type MoveTreeEditorProps = {
   title: ComponentProps<typeof MoveTreeTitle>;
   side: Side;
   moves: MoveNode[];
+  onTree?: (tree: MoveNode[]) => void;
 };
 
-export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
+export function MoveTreeEditor({ title, side, moves, onTree }: MoveTreeEditorProps) {
   const [state, setState] = useState<EditorState>({
     tree: moves,
     path: [],
     ply: 0,
   });
   const { tree, path, ply } = state;
+  // Prototype only: tells the first-run guide what has been played.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onTree?.(tree), [tree]);
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
   const play = (move: string | PartialMove) =>
