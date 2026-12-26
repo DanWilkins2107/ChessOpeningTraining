@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FoundMoves > matches snapshot 1`] = `
+<div>
+  <ul
+    aria-label="Moves found"
+    class="found-moves"
+  >
+    <li
+      class="found-move"
+      data-state="right"
+    >
+      e5
+    </li>
+    <li
+      class="found-move"
+      data-state="missed"
+    >
+      c5
+    </li>
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+  </ul>
+</div>
+`;
