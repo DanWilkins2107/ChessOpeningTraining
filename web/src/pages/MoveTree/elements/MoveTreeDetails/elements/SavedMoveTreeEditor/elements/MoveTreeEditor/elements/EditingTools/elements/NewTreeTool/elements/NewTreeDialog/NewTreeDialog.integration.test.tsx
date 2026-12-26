@@ -68,12 +68,12 @@ it('creates a tree of the line in the same folder, then offers to stay', async (
   // its comment and its start position
   expect(
     await screen.findByRole('dialog', {
-      name: 'Italian Game: 1...e5 has been created',
+      name: 'Italian Game: 1... e5 has been created',
     }),
   ).toBeInTheDocument();
   expect(await newestMoveTree()).toEqual({
     folder_id: folder.id,
-    name: 'Italian Game: 1...e5',
+    name: 'Italian Game: 1... e5',
     side: 'black',
   });
   expect(await onlyMoveTree()).toMatchObject({
