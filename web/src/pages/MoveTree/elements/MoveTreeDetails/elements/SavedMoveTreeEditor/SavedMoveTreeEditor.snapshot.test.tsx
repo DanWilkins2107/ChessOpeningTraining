@@ -7,8 +7,12 @@ describe('SavedMoveTreeEditor', () => {
     const { container } = await renderSignedIn(
       <SavedMoveTreeEditor
         id="tree"
-        name="Italian"
-        side="white"
+        moveTree={{
+          name: 'Italian',
+          side: 'white',
+          start_fen: null,
+          folder_id: null,
+        }}
         refetch={() => Promise.resolve()}
       />,
     );

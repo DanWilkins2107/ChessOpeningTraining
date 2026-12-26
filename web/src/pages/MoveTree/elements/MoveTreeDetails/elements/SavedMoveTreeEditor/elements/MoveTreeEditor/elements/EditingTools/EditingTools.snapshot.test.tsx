@@ -15,6 +15,12 @@ describe('EditingTools', () => {
         setState={() => {}}
         open
         onToggle={() => {}}
+        moveTree={{
+          name: 'Italian',
+          side: 'white',
+          start_fen: null,
+          folder_id: null,
+        }}
       />,
     );
     expect(container).toMatchSnapshot();

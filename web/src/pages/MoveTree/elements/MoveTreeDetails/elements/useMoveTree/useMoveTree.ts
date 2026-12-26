@@ -3,18 +3,14 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../../../../../supabase';
 import { MOVE_TREE_QUERY_KEY } from './useMoveTree.constants';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { MoveTree } from '../../shared/MoveTree/MoveTree';
 
-type MoveTreeResponse = PostgrestMaybeSingleResponse<{
-  name: string;
-  side: Side;
-  start_fen: string | null;
-}>;
+type MoveTreeResponse = PostgrestMaybeSingleResponse<MoveTree>;
 
 async function fetchMoveTree(moveTreeId: string) {
   const { data, error }: MoveTreeResponse = await supabase
     .from('move_trees')
-    .select('name, side, start_fen')
+    .select('name, side, start_fen, folder_id')
     .eq('id', moveTreeId)
     .maybeSingle();
   if (error) throw error;

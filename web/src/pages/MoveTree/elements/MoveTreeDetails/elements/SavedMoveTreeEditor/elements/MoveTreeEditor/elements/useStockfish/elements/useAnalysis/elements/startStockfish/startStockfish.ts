@@ -18,41 +18,44 @@ export function startStockfish({
   onFail,
 }: StartStockfishProps) {
   const worker = new Worker(STOCKFISH_URL);
-  let wanted: EngineSearch | null = null;
-  let running: EngineSearch | null = null;
+  let wantedSearch: EngineSearch | null = null;
+  let runningSearch: EngineSearch | null = null;
   let memoryMb: number | null = null;
   let lines: UciLine[] = [];
 
-  function begin() {
-    running = wanted;
-    if (running === null) return;
+  function startWantedSearch() {
+    runningSearch = wantedSearch;
+    if (runningSearch === null) return;
     // Setting the memory also clears it, so only when it changes.
-    if (running.memoryMb !== memoryMb) {
-      memoryMb = running.memoryMb;
+    if (runningSearch.memoryMb !== memoryMb) {
+      memoryMb = runningSearch.memoryMb;
       worker.postMessage(`setoption name Hash value ${memoryMb}`);
     }
-    worker.postMessage(`setoption name MultiPV value ${running.lines}`);
-    worker.postMessage(`position fen ${running.fen}`);
+    worker.postMessage(`setoption name MultiPV value ${runningSearch.lines}`);
+    worker.postMessage(`position fen ${runningSearch.fen}`);
     worker.postMessage(
-      running.maxDepth === null
+      runningSearch.maxDepth === null
         ? 'go infinite'
-        : `go depth ${running.maxDepth}`,
+        : `go depth ${runningSearch.maxDepth}`,
     );
   }
 
-  function end() {
-    const ended = running;
-    running = null;
-    if (ended !== wanted) begin();
+  function onSearchStopped() {
+    const ended = runningSearch;
+    runningSearch = null;
+    if (ended !== wantedSearch) startWantedSearch();
     else if (ended !== null) onFinish(ended);
   }
 
   function collect(line: UciLine) {
-    if (running === null || running !== wanted) return;
+    if (runningSearch === null || runningSearch !== wantedSearch) return;
     lines = line.rank === 1 ? [line] : [...lines, line];
     // Any other length means a line was skipped, so they don't belong together.
-    if (line.rank === running.lines && lines.length === running.lines) {
-      onLines(running, lines);
+    if (
+      line.rank === runningSearch.lines &&
+      lines.length === runningSearch.lines
+    ) {
+      onLines(runningSearch, lines);
     }
   }
 
@@ -68,7 +71,7 @@ export function startStockfish({
     onFail();
   };
   worker.onmessage = ({ data }: MessageEvent<string>) => {
-    if (data.startsWith('bestmove')) return end();
+    if (data.startsWith('bestmove')) return onSearchStopped();
     const line = parseInfo(data);
     if (line !== null) collect(line);
   };
@@ -76,8 +79,8 @@ export function startStockfish({
   return {
     // null stops searching.
     search: (next: EngineSearch | null) => {
-      wanted = next;
-      if (running === null) begin();
+      wantedSearch = next;
+      if (runningSearch === null) startWantedSearch();
       else worker.postMessage('stop');
     },
     quit,
