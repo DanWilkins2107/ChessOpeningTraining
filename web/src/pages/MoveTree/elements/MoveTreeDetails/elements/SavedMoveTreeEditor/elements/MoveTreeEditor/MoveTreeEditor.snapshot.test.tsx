@@ -8,10 +8,12 @@ describe('MoveTreeEditor', () => {
     const { container } = render(
       withQueryClient(
         <MoveTreeEditor
+          id="e5f6"
           name="Italian"
           side="white"
           startFen={null}
           folderId={null}
+          refetch={() => Promise.resolve()}
         />,
       ),
     );
