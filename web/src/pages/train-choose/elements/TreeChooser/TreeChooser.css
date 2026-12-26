@@ -1,0 +1,9 @@
+/* Stays in reach however long the list is. */
+.tree-chooser-start {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--gap-md);
+  background: var(--surface-page);
+}
