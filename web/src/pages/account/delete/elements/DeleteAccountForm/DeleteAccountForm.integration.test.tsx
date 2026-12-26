@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { failRequestsTo } from '../../../../../tests-shared/failRequestsTo';
 import { pathOf, renderSettledAt } from '../../../../../tests-shared/renderAt';
 import {
   createTestUser,
@@ -45,17 +46,6 @@ async function signedInOnDeletePage(user: Pick<typeof keeping, 'signIn'>) {
   return renderSettledAt('/account/delete');
 }
 
-function failTheDeleteRequest() {
-  const realFetch = window.fetch;
-  // mock-reason: the test stack cannot be made to fail the delete on demand.
-  // Only that request is failed; everything else is real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/rpc/delete_own_account')
-      ? Promise.resolve(Response.json({ code: '500' }, { status: 500 }))
-      : realFetch(input, init),
-  );
-}
-
 it('keeps delete disabled until a password is entered', async () => {
   // Given a signed-in user
 
@@ -94,7 +84,7 @@ it('disables delete until the attempt finishes', async () => {
 it('says so when the server fails to delete the account', async () => {
   // Given a signed-in user, and a server that fails the delete
   const memoryRouter = await signedInOnDeletePage(keeping);
-  failTheDeleteRequest();
+  failRequestsTo('/rpc/delete_own_account');
 
   // When they confirm with their password
   await deleteWith(keeping.credentials.password);
