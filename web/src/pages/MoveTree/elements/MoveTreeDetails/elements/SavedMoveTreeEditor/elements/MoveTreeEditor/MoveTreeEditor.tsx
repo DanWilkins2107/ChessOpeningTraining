@@ -55,7 +55,7 @@ export function MoveTreeEditor({
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
   const { toolsOpen, toggleTools, commentInput, editComment } =
-    useCommentEditing(setState);
+    useCommentEditing(setState, locked);
 
   const board = useRef<HTMLDivElement>(null);
 
@@ -80,15 +80,13 @@ export function MoveTreeEditor({
                 orientation={side}
               />
             </Board>
-            {lock && (
-              <SaveLockCard
-                lock={lock}
-                focusAfter={board}
-                onRetry={retrySave}
-                onRevert={revertToSaved}
-                onOverwrite={overwriteSaved}
-              />
-            )}
+            <SaveLockCard
+              lock={lock}
+              focusAfter={board}
+              onRetry={retrySave}
+              onRevert={revertToSaved}
+              onOverwrite={overwriteSaved}
+            />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
@@ -110,7 +108,7 @@ export function MoveTreeEditor({
               <MoveList
                 state={state}
                 setState={setState}
-                onEditComment={locked ? undefined : editComment}
+                onEditComment={editComment}
               />
             </>
           ) : undefined

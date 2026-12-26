@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { goToLine } from '../../shared/goToLine/goToLine';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 
-export function useCommentEditing(setState: SetEditorState) {
+export function useCommentEditing(setState: SetEditorState, locked: boolean) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -22,6 +22,6 @@ export function useCommentEditing(setState: SetEditorState) {
     toolsOpen,
     toggleTools: () => setToolsOpen(!toolsOpen),
     commentInput,
-    editComment,
+    editComment: locked ? undefined : editComment,
   };
 }
