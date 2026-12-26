@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { mapMovesToLineArray } from '../../../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
-import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
+import { currentLine } from '../../shared/currentLine/currentLine';
+import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
+import { goToLine } from '../../shared/goToLine/goToLine';
 import { moveListItems } from './elements/moveListItems/moveListItems';
 import './MoveList.css';
 
 type MoveListProps = {
-  tree: MoveNode[];
-  current: string[];
-  onJump: (line: string[]) => void;
+  state: EditorState;
+  setState: SetEditorState;
   onEditComment: (line: string[]) => void;
 };
 
@@ -36,14 +38,10 @@ const PAREN_CLASS = {
   close: 'move-list-paren move-list-paren-close',
 };
 
-export function MoveList({
-  tree,
-  current,
-  onJump,
-  onEditComment,
-}: MoveListProps) {
+export function MoveList({ state, setState, onEditComment }: MoveListProps) {
+  const { tree } = state;
   const currentMove = useRef<HTMLButtonElement>(null);
-  const currentKey = lineKey(current);
+  const currentKey = lineKey(currentLine(state));
   // Changes when moves do but not when a comment does, so typing one doesn't
   // scroll the page.
   const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
@@ -61,7 +59,7 @@ export function MoveList({
         className="move-list-move"
         aria-label={label}
         aria-current={isCurrent ? 'true' : undefined}
-        onClick={() => onJump(line)}
+        onClick={() => setState((current) => goToLine(current, line))}
       >
         {san}
       </button>
