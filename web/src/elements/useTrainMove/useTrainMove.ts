@@ -18,7 +18,7 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
   const [outOfSync, setOutOfSync] = useState(false);
 
   async function trainMove(move: TrainedMove) {
-    const moveTreeId = holdingMoveTreeId(trees, move.side, move.path);
+    const moveTreeId = holdingMoveTreeId(trees, move);
     const event = trainingEvent(move, moveTreeId, localDay(new Date()));
     // Awaited last, so nothing on screen waits on the network. A failed send only loses this move's result.
     const sent = sendTrainingEvent(event);

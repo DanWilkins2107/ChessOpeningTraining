@@ -16,6 +16,11 @@ export function scoreMoves(
       done: [...play.done, ...paths],
       missed: false,
     },
-    scored: paths.map((path) => ({ side: play.side, path, correct })),
+    scored: paths.map((path) => ({
+      side: play.side,
+      startFen: play.startFen,
+      path,
+      correct,
+    })),
   };
 }
