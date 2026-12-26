@@ -1,5 +1,5 @@
 .book-table-head th {
-  padding: 0.25rem var(--gap-sm);
+  padding: var(--gap-xs) var(--gap-sm);
   border-bottom: 1px solid var(--border);
   color: var(--ink-muted);
   font-size: var(--text-sm);
