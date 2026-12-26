@@ -1,10 +1,9 @@
-import { useMemo, useRef, useState } from 'react';
-import { linePosition } from '../../../../../../../../../../shared/linePosition/linePosition';
+import { useRef, useState } from 'react';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
-import { currentLine } from '../../shared/currentLine/currentLine';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { useAutosave } from './elements/useAutosave/useAutosave';
+import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
 
 const atStart = (tree: EditorState['tree']): EditorState => ({
   tree,
@@ -18,9 +17,7 @@ export function useEditorState(
   fetchVersion: () => Promise<number>,
 ) {
   const [state, setShownState] = useState(() => atStart(saved.moves));
-  const { path, ply } = state;
-  const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
-  const position = useMemo(() => linePosition(line), [line]);
+  const { line, position } = useCurrentPosition(state);
   const { lock, autosave, retry, overwrite, revert } = useAutosave(
     saved,
     save,
