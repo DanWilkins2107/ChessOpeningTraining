@@ -2,21 +2,17 @@ import { useMoves } from './shared/useMoves/useMoves';
 import { useSaveMoves } from './elements/useSaveMoves/useSaveMoves';
 import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeLoading } from '../../../../shared/MoveTreeLoading/MoveTreeLoading';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { MoveTree } from '../../shared/MoveTree/MoveTree';
 
 type SavedMoveTreeEditorProps = {
   id: string;
-  name: string;
-  side: Side;
-  startFen?: string;
+  moveTree: MoveTree;
   refetch: () => Promise<unknown>;
 };
 
 export function SavedMoveTreeEditor({
   id,
-  name,
-  side,
-  startFen,
+  moveTree,
   refetch,
 }: SavedMoveTreeEditorProps) {
   const saved = useMoves(id);
@@ -25,11 +21,11 @@ export function SavedMoveTreeEditor({
 
   return (
     <MoveTreeEditor
-      title={{ id, name, refetch }}
-      side={side}
-      startFen={startFen}
+      id={id}
+      moveTree={moveTree}
       saved={saved}
       save={save}
+      refetch={refetch}
     />
   );
 }

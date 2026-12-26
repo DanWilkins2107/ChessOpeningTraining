@@ -12,6 +12,6 @@ export const renderMoveTreeDetails = (
   renderSignedIn(createElement(MoveTreeDetails, { moveTreeId: MOVE_TREE_ID }), [
     [
       [MOVE_TREE_QUERY_KEY, 'user', MOVE_TREE_ID],
-      moveTree && { start_fen: null, ...moveTree },
+      moveTree && { start_fen: null, folder_id: null, ...moveTree },
     ],
   ]);

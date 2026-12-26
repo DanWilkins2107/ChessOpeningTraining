@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../tests-shared/moveNode';
@@ -33,21 +34,27 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async (moves: MoveNode[] = [], startFen?: string) => {
+const renderEditor = async (
+  moves: MoveNode[] = [],
+  startFen: string | null = null,
+) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   render(
     withQueryClient(
-      <MoveTreeEditor
-        title={{
-          id: 'e5f6',
-          name: 'Italian',
-          refetch: () => Promise.resolve(),
-        }}
-        side="white"
-        startFen={startFen}
-        saved={{ moves, version: 0 }}
-        save={save}
-      />,
+      <MemoryRouter>
+        <MoveTreeEditor
+          id="e5f6"
+          moveTree={{
+            name: 'Italian',
+            side: 'white',
+            start_fen: startFen,
+            folder_id: null,
+          }}
+          saved={{ moves, version: 0 }}
+          save={save}
+          refetch={() => Promise.resolve()}
+        />
+      </MemoryRouter>,
     ),
   );
   await screen.findByRole('grid', { name: 'Chess board' });
@@ -227,8 +234,23 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
 
 const engineSwitch = () => screen.getByRole('switch', { name: 'Engine' });
 
+const pressEngineSwitch = () =>
+  act(async () => {
+    fireEvent.click(engineSwitch());
+  });
+
 const openEngineTab = () =>
   fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
+
+const sayLines = (worker: ReturnType<typeof fakeStockfish>[number]) =>
+  act(async () =>
+    worker.say(
+      ...['e2e4', 'd2d4', 'g1f3'].map(
+        (move, index) =>
+          `info depth 8 seldepth 9 multipv ${index + 1} score cp 41 nodes 1 nps 1 pv ${move}`,
+      ),
+    ),
+  );
 
 it('keeps the engine off until it is switched on', async () => {
   const workers = fakeStockfish();
@@ -238,14 +260,7 @@ it('keeps the engine off until it is switched on', async () => {
   expect(workers).toEqual([]);
 
   fireEvent.click(engineSwitch());
-  act(() =>
-    workers[0].say(
-      ...[1, 2, 3].map(
-        (rank) =>
-          `info depth 8 seldepth 9 multipv ${rank} score cp 41 nodes 1 nps 1 pv e2e4`,
-      ),
-    ),
-  );
+  await sayLines(workers[0]);
 
   expect(engineSwitch()).toBeChecked();
   expect(screen.getByRole('tabpanel')).toHaveTextContent('+0.41Depth 8/30');
@@ -286,11 +301,10 @@ it('still steps through the moves after an engine setting is chosen', async () =
 });
 
 it('says so when the moves played end the game', async () => {
-  // Given the engine on
-  fakeStockfish();
+  // Given the engine on, with its arrows on the board
   await renderEditor();
-  openEngineTab();
-  fireEvent.click(engineSwitch());
+  await switchOnEngine();
+  expect(arrowPlacements()).toHaveLength(3);
 
   // When fool's mate is played
   await play('f2', 'f3');
@@ -298,8 +312,83 @@ it('says so when the moves played end the game', async () => {
   await play('g2', 'g4');
   await play('d8', 'h4');
 
-  // Then the engine has nothing to score
+  // Then the engine has nothing to score or point at
+  expect(arrowPlacements()).toEqual([]);
   expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
+});
+
+const switchOnEngine = async () => {
+  const workers = fakeStockfish();
+  openEngineTab();
+  await pressEngineSwitch();
+  await sayLines(workers[0]);
+  return workers;
+};
+
+const bestLines = () => screen.getByRole('list', { name: 'Best lines' });
+
+const hoverSecondLine = () =>
+  act(async () => {
+    fireEvent.mouseEnter(within(bestLines()).getAllByRole('listitem')[1]);
+  });
+
+const leaveLines = () =>
+  act(async () => {
+    fireEvent.mouseLeave(bestLines());
+  });
+
+const arrowPlacements = () =>
+  [...document.querySelectorAll('.move-arrows path')].map((arrow) =>
+    arrow.getAttribute('transform'),
+  );
+
+const hoveredPlacements = () =>
+  [...document.querySelectorAll('.move-arrows-hovered')].map((arrow) =>
+    arrow.getAttribute('transform'),
+  );
+
+it('shows no arrows until the engine is switched on', async () => {
+  await renderEditor();
+  expect(arrowPlacements()).toEqual([]);
+
+  await switchOnEngine();
+
+  expect(arrowPlacements()).toHaveLength(3);
+});
+
+it('highlights the arrow of the line hovered', async () => {
+  // Given the engine on, with an arrow for each line
+  await renderEditor();
+  await switchOnEngine();
+  const all = arrowPlacements();
+  expect(hoveredPlacements()).toEqual([]);
+
+  // When the second line is hovered
+  await hoverSecondLine();
+
+  // Then its arrow stands out from the rest until the mouse leaves
+  expect(arrowPlacements()).toHaveLength(3);
+  expect(hoveredPlacements()).toEqual([all[1]]);
+  await leaveLines();
+  expect(hoveredPlacements()).toEqual([]);
+});
+
+it('forgets the line hovered when the engine is switched off', async () => {
+  // Given the second line hovered
+  await renderEditor();
+  const workers = await switchOnEngine();
+  await hoverSecondLine();
+  expect(hoveredPlacements()).toHaveLength(1);
+
+  // When the engine is switched off and on without moving the mouse
+  await pressEngineSwitch();
+  expect(arrowPlacements()).toEqual([]);
+  await pressEngineSwitch();
+  await sayLines(workers[1]);
+
+  // Then every line has its arrow again, none highlighted
+  expect(arrowPlacements()).toHaveLength(3);
+  expect(hoveredPlacements()).toEqual([]);
 });
 
 it('plays a book move onto the board and into the tree', async () => {
@@ -447,6 +536,55 @@ it('plays from the start FEN on the board and in the book', async () => {
   // And so is the comment box
   fireEvent.click(nav('Editing tools'));
   expect(screen.getByRole('textbox')).toHaveAccessibleName('Comment on 5. d4');
+});
+
+it('starts a new tree from the current move, not the last one', async () => {
+  // Given 1. e4 e5, stepped back to e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  await play('e7', 'e5');
+  fireEvent.click(nav('Back'));
+  fireEvent.click(nav('Editing tools'));
+
+  // When New tree is clicked
+  fireEvent.click(nav('New tree'));
+
+  // Then the dialog offers a tree from e4
+  const dialog = screen.getByRole('dialog', { name: 'New move tree' });
+  expect(within(dialog).getByLabelText('Name')).toHaveValue('Italian: 1. e4');
+
+  // And cancelling leaves the editor on e4
+  fireEvent.click(nav('Cancel'));
+  expect(dialog).not.toBeInTheDocument();
+  expect(currentMove()).toBe('e4');
+});
+
+it('greys out New tree at the start position', async () => {
+  // Given 1. e4, with the editing tools open
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  expect(nav('New tree')).toBeEnabled();
+
+  // When going to the start
+  fireEvent.click(nav('To start'));
+
+  // Then there is no line to start a tree from
+  expect(nav('New tree')).toBeDisabled();
+});
+
+it('leaves the moves alone when an arrow key is pressed in the new tree dialog', async () => {
+  // Given the new tree dialog open on 1. e4
+  await renderEditor();
+  await play('e2', 'e4');
+  fireEvent.click(nav('Editing tools'));
+  fireEvent.click(nav('New tree'));
+
+  // When ← is pressed on one of its buttons
+  fireEvent.keyDown(nav('Cancel'), { key: 'ArrowLeft' });
+
+  // Then the board is still on e4
+  expect(currentMove()).toBe('e4');
 });
 
 const commentBox = () => screen.getByRole('textbox', { name: /^Comment/ });

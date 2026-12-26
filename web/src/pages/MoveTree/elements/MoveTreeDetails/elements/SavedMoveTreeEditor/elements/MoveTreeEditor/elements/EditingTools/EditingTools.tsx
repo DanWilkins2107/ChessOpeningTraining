@@ -1,6 +1,7 @@
 import { useId, type RefObject } from 'react';
 import { findMoveNode } from '../../../../../../../../../../shared/findMoveNode/findMoveNode';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
+import type { MoveTree } from '../../../../../../shared/MoveTree/MoveTree';
 import { currentLine } from '../../shared/currentLine/currentLine';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
@@ -10,27 +11,28 @@ import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
 import { makeMainLine } from './elements/makeMainLine/makeMainLine';
+import { NewTreeTool } from './elements/NewTreeTool/NewTreeTool';
 import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
 import { promoteMove } from './elements/promoteMove/promoteMove';
 import { setMoveComment } from './elements/setMoveComment/setMoveComment';
-import { ToolButton } from './elements/ToolButton/ToolButton';
+import { ToolButton } from './shared/ToolButton/ToolButton';
 import './EditingTools.css';
 
 type EditingToolsProps = {
   state: EditorState;
   setState: SetEditorState;
-  startFen?: string;
   open: boolean;
   onToggle: () => void;
+  moveTree: MoveTree;
   commentInput?: RefObject<HTMLTextAreaElement | null>;
 };
 
 export function EditingTools({
   state,
   setState,
-  startFen,
   open,
   onToggle,
+  moveTree,
   commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
@@ -67,6 +69,16 @@ export function EditingTools({
             >
               Promote
             </ToolButton>
+            <NewTreeTool
+              source={{
+                name: moveTree.name,
+                side: moveTree.side,
+                startFen: moveTree.start_fen,
+                folderId: moveTree.folder_id,
+                moves: tree,
+                line,
+              }}
+            />
             <ToolButton
               icon={DeleteIcon}
               disabled={ply === 0}
@@ -79,7 +91,7 @@ export function EditingTools({
           <CommentBox
             key={line.join(' ')}
             line={line}
-            startFen={startFen}
+            startFen={moveTree.start_fen ?? undefined}
             comment={findMoveNode(tree, line)?.comment ?? ''}
             onComment={(text) =>
               changeTree((moves, to) => setMoveComment(moves, to, text))
