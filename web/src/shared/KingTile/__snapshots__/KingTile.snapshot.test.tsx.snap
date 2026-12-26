@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`KingTile > matches snapshot for black 1`] = `
+<div>
+  <span
+    class="king-tile"
+  >
+    <img
+      alt=""
+      src="/src/shared/pieces/bK.svg"
+    />
+  </span>
+</div>
+`;
+
+exports[`KingTile > matches snapshot for white 1`] = `
+<div>
+  <span
+    class="king-tile"
+  >
+    <img
+      alt=""
+      src="/src/shared/pieces/wK.svg"
+    />
+  </span>
+</div>
+`;

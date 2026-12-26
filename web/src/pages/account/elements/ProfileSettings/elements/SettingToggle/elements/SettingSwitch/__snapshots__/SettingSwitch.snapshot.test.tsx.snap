@@ -2,11 +2,12 @@
 
 exports[`SettingSwitch > matches snapshot 1`] = `
 <div>
-  <input
-    class="setting-switch"
+  <button
+    aria-checked="false"
+    class="toggle-switch"
     id="show_move_hints"
     role="switch"
-    type="checkbox"
+    type="button"
   />
 </div>
 `;

@@ -1,0 +1,16 @@
+/* Set --king-tile-size to draw it smaller. */
+.king-tile {
+  display: grid;
+  flex: none;
+  align-self: center;
+  place-items: center;
+  width: var(--king-tile-size, var(--size-2xl));
+  height: var(--king-tile-size, var(--size-2xl));
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+}
+
+.king-tile img {
+  width: 85%;
+  height: 85%;
+}

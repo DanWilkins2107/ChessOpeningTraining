@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { submitCredentials } from '../../tests-shared/credentialsForm';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { pathOf, renderSettledAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 import { supabase } from '../../supabase';
@@ -23,19 +24,6 @@ const signOutSettles = () =>
   vi.waitFor(() =>
     expect(screen.getByRole('status')).toHaveTextContent('Sign out successful'),
   );
-
-function failTheLogoutRequest() {
-  const realFetch = window.fetch;
-  // mock-reason: the local auth server cannot be made to fail a logout on
-  // demand. Only the logout request is failed; everything else is real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/logout')
-      ? Promise.resolve(
-          Response.json({ msg: 'Logout failed' }, { status: 500 }),
-        )
-      : realFetch(input, init),
-  );
-}
 
 it('signs out this device only', async () => {
   // Given the user signed in here and on another device
@@ -89,7 +77,7 @@ it('confirms a successful sign out on the sign-in page', async () => {
 it('signs out even when the server does not confirm it', async () => {
   // Given a signed-in user, and a server that fails to sign them out
   await accountPage();
-  failTheLogoutRequest();
+  failRequestsTo('/logout');
 
   // When they sign out
   pressSignOut();
