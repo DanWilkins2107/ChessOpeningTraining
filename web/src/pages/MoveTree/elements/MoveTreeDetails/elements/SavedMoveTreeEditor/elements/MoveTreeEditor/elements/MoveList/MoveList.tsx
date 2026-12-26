@@ -16,9 +16,9 @@ type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
 type InlineToken = Extract<MoveListItem, { kind: 'inline' }>['tokens'][number];
 type ListedMove = NonNullable<MoveRow['white']>;
 
-const lineKey = (line: string[]) => line.join(' ');
+const lineKey = (line: string[]) => JSON.stringify(line);
 
-const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
+const firstMoveOf = (item: MoveListItem): ListedMove => {
   if (item.kind === 'row') return item.white ?? item.black;
   if (item.kind === 'comment') return item.move;
   if (item.kind === 'rows') return firstMoveOf(item.items[0]);
@@ -28,7 +28,7 @@ const firstMoveOf = (item: MoveListItem): ListedMove | undefined => {
 };
 
 const itemKey = (item: MoveListItem) =>
-  `${item.kind}:${firstMoveOf(item)?.line.join(' ')}`;
+  `${item.kind}:${lineKey(firstMoveOf(item).line)}`;
 
 const PUNCTUATION = { open: '(', close: ')' };
 const PAREN_CLASS = {
