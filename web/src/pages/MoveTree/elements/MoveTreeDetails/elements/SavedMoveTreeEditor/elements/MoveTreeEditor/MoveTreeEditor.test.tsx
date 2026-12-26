@@ -30,7 +30,13 @@ const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 const renderEditor = async (moves: MoveNode[] = []) => {
   render(
     withQueryClient(
-      <MoveTreeEditor name="Italian" side="white" moves={moves} />,
+      <MoveTreeEditor
+        id="e5f6"
+        name="Italian"
+        side="white"
+        moves={moves}
+        refetch={() => Promise.resolve()}
+      />,
     ),
   );
   await screen.findByRole('grid', { name: 'Chess board' });

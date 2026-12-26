@@ -8,6 +8,7 @@ import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
+import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
@@ -16,9 +17,21 @@ import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode'
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
-type MoveTreeEditorProps = { name: string; side: Side; moves: MoveNode[] };
+type MoveTreeEditorProps = {
+  id: string;
+  name: string;
+  side: Side;
+  moves: MoveNode[];
+  refetch: () => Promise<unknown>;
+};
 
-export function MoveTreeEditor({ name, side, moves }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  id,
+  name,
+  side,
+  moves,
+  refetch,
+}: MoveTreeEditorProps) {
   const [state, dispatch] = useReducer(editorReducer, {
     tree: moves,
     path: [],
@@ -49,7 +62,7 @@ export function MoveTreeEditor({ name, side, moves }: MoveTreeEditorProps) {
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
-          <h1 className="move-tree-editor-title">{name}</h1>
+          <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <Board
             position={position}
             orientation={side}

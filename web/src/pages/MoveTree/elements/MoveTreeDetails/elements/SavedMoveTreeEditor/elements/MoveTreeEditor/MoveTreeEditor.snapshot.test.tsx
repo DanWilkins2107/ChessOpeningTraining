@@ -7,7 +7,13 @@ describe('MoveTreeEditor', () => {
   it('matches snapshot', () => {
     const { container } = render(
       withQueryClient(
-        <MoveTreeEditor name="Italian" side="white" moves={[]} />,
+        <MoveTreeEditor
+          id="e5f6"
+          name="Italian"
+          side="white"
+          moves={[]}
+          refetch={() => Promise.resolve()}
+        />,
       ),
     );
     expect(container).toMatchSnapshot();

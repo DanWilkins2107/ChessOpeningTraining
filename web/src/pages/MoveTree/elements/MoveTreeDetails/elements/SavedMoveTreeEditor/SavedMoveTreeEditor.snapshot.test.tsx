@@ -6,7 +6,12 @@ import { SavedMoveTreeEditor } from './SavedMoveTreeEditor';
 describe('SavedMoveTreeEditor', () => {
   it('matches snapshot', async () => {
     const { container } = await renderSignedIn(
-      <SavedMoveTreeEditor moveTreeId="tree" name="Italian" side="white" />,
+      <SavedMoveTreeEditor
+        id="tree"
+        name="Italian"
+        side="white"
+        refetch={() => Promise.resolve()}
+      />,
     );
     await screen.findByRole('heading', { name: 'Italian' });
     expect(container).toMatchSnapshot();
