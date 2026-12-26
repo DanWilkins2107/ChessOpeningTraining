@@ -44,36 +44,41 @@ exports[`ChangePassword > matches snapshot 1`] = `
             </button>
           </div>
         </div>
-        <ul
-          aria-label="Password needs"
-          class="password-checklist"
+        <div
+          aria-hidden="true"
+          class="password-checklist-reveal"
         >
-          <li
-            class="password-rule"
+          <ul
+            aria-label="Password needs"
+            class="password-checklist"
           >
-            At least 8 characters
-          </li>
-          <li
-            class="password-rule"
-          >
-            A lowercase letter
-          </li>
-          <li
-            class="password-rule"
-          >
-            An uppercase letter
-          </li>
-          <li
-            class="password-rule"
-          >
-            A number
-          </li>
-          <li
-            class="password-rule"
-          >
-            A symbol
-          </li>
-        </ul>
+            <li
+              class="password-rule"
+            >
+              At least 8 characters
+            </li>
+            <li
+              class="password-rule"
+            >
+              A lowercase letter
+            </li>
+            <li
+              class="password-rule"
+            >
+              An uppercase letter
+            </li>
+            <li
+              class="password-rule"
+            >
+              A number
+            </li>
+            <li
+              class="password-rule"
+            >
+              A symbol
+            </li>
+          </ul>
+        </div>
         <div
           class="text-input"
         >
