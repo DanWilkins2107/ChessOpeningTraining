@@ -1,5 +1,4 @@
 .play-progress {
-  position: relative;
   padding: 20px 24px 24px;
   color: var(--surface-raised);
 }
@@ -12,31 +11,16 @@
   background: var(--accent);
 }
 
-.play-progress-piece {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 48px;
-  height: 48px;
-  filter: brightness(0) invert(1);
-  opacity: 0.3;
-}
-
 .play-progress-heading {
   font-size: var(--text-lg);
   line-height: 1.2;
 }
 
 .play-progress-count {
-  margin-top: 2px;
-}
-
-.play-progress[data-tone='accent'] .play-progress-count {
   margin-top: var(--gap-sm);
 }
 
 .play-progress-segments {
-  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -61,51 +45,28 @@
 
 @media (max-width: 760px) {
   .play-progress {
-    padding: 12px 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    padding: 12px 16px;
   }
 
-  .play-progress-heading,
   .play-progress-count {
-    display: inline-block;
-    margin: 0 10px 0 0;
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-heading {
-    margin-right: var(--gap-md);
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-count {
     margin-top: 0;
   }
 
+  /* The count says the same in less room. */
   .play-progress-segments {
-    margin-top: 8px;
-  }
-
-  .play-progress-piece {
-    top: 5px;
-    right: 12px;
-    width: 30px;
-    height: 30px;
+    display: none;
   }
 }
 
 @media (max-width: 760px) and (max-height: 780px) {
   .play-progress {
-    padding: 6px 12px 10px;
+    padding: 8px 12px;
   }
 
   .play-progress-heading {
     font-size: var(--text-base);
-  }
-
-  .play-progress-segments {
-    margin-top: 4px;
-  }
-
-  .play-progress-piece {
-    top: 4px;
-    width: 24px;
-    height: 24px;
   }
 }
