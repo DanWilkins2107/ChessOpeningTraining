@@ -1,31 +1,25 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import { editorState } from '../../../../../../../../tests-shared/editorState';
 import { EditingTools } from './EditingTools';
 
 describe('EditingTools', () => {
   it('matches snapshot', () => {
+    const tree = [
+      move('e4', move('c5'), { ...move('e5'), comment: 'The classical reply' }),
+    ];
     const { container } = render(
       <EditingTools
+        state={editorState(tree, ['e4', 'e5'])}
+        setState={() => {}}
         open
         onToggle={() => {}}
-        canMakeMainLine
-        canPromote
-        canDelete
-        onMakeMainLine={() => {}}
-        onPromote={() => {}}
-        onDelete={() => {}}
-        newTree={{
+        moveTree={{
           name: 'Italian',
           side: 'white',
-          startFen: null,
-          folderId: null,
-          moves: [],
-          line: ['e4', 'e5'],
-        }}
-        commentBox={{
-          line: ['e4', 'e5'],
-          comment: 'The classical reply',
-          onComment: () => {},
+          start_fen: null,
+          folder_id: null,
         }}
       />,
     );
