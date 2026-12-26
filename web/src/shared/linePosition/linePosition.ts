@@ -2,8 +2,11 @@ import { Chess } from 'chess.ts';
 
 type SettledPosition = Promise<string> & { value: string };
 
-export function linePosition(line: string[]): SettledPosition {
-  const chess = new Chess();
+export function linePosition(
+  line: string[],
+  startFen?: string,
+): SettledPosition {
+  const chess = new Chess(startFen);
   for (const san of line) chess.move(san);
   const fen = chess.fen();
   // The board reads its position with React's `use`. A promise already marked

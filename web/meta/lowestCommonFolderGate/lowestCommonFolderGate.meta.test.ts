@@ -21,6 +21,24 @@ const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
     reason:
       'The move tree page is its only consumer until Training and Daily test (604a0091) reuse it.',
   },
+  {
+    path: 'src/elements/playMove',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test plays by the same rules.',
+  },
+  {
+    path: 'src/elements/showMove',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test plays by the same rules.',
+  },
+  {
+    path: 'src/shared/currentQuestion',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test plays by the same rules.',
+  },
 ];
 
 const sources = moduleSources();

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
 import type { TestLine } from './shared/TestLine/TestLine';
 import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
@@ -16,17 +17,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const testSquare = (name: string) =>
-  screen.getByRole('gridcell', { name: new RegExp(`^${name}`) });
-
-const playSquares = (from: string, to: string) => {
-  fireEvent.click(testSquare(from));
-  fireEvent.click(testSquare(to));
-};
-
 const giveUpButton = () => screen.getByRole('button', { name: 'Give up' });
-
-const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 const giveUpLine = ({ moves, startPly }: TestLine) => {
   // Looked up once, as finding it by role is slow beside a whole board.

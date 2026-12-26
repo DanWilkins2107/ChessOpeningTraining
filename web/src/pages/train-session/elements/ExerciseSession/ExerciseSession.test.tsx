@@ -1,0 +1,196 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
+import {
+  playSquares,
+  testSquare,
+  wait,
+} from '../../../../tests-shared/playBoard';
+import { BLACK_FIRST_FEN } from '../../../../tests-shared/startPosition';
+import { STUB_EXERCISES } from '../stubExercises/stubExercises.constants';
+import { ExerciseSession } from './ExerciseSession';
+
+const [LINE] = STUB_EXERCISES;
+
+const BLACK_LINE: ExercisePlay = {
+  type: 'line',
+  side: 'black',
+  startFen: BLACK_FIRST_FEN,
+  toPlay: [['c5'], ['c5', 'Nf3', 'd6']],
+  done: [],
+  missed: false,
+};
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const renderSession = (...exercises: ExercisePlay[]) =>
+  render(<ExerciseSession exercises={exercises} />);
+
+const sessionButton = (name: string) => screen.getByRole('button', { name });
+
+const answer = (from: string, to: string) => {
+  playSquares(from, to);
+  wait(700);
+};
+
+const showAndWait = (name: string) => {
+  fireEvent.click(sessionButton(name));
+  wait(1500);
+};
+
+const status = () => screen.getByRole('status');
+
+describe('a line', () => {
+  it('asks for your move', () => {
+    renderSession(LINE);
+
+    expect(
+      screen.getByRole('heading', { name: 'Your move' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Play the line as White')).toBeInTheDocument();
+    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(screen.getByText('0 moves trained')).toBeInTheDocument();
+  });
+
+  it('marks the right move, then plays the reply', () => {
+    // Given a line that goes on 3. Bc4 Bc5
+    renderSession(LINE);
+
+    // When Bc4 is played
+    playSquares('f1', 'c4');
+
+    // Then it is marked correct, and the board waits for the reply
+    expect(status()).toHaveTextContent('Correct');
+    expect(testSquare('c4')).toHaveAccessibleName('c4, white bishop');
+    expect(screen.getByText('1 move trained')).toBeInTheDocument();
+    expect(sessionButton('Show move')).toHaveAttribute('aria-disabled', 'true');
+
+    // And the reply comes, asking for the next move
+    wait(699);
+    expect(status()).toHaveTextContent('Correct');
+    wait(1);
+    expect(testSquare('c5')).toHaveAccessibleName('c5, black bishop');
+    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(sessionButton('Show move')).toHaveAttribute(
+      'aria-disabled',
+      'false',
+    );
+  });
+
+  it('asks again after a wrong move, leaving the board as it was', () => {
+    renderSession(LINE);
+
+    playSquares('f1', 'b5');
+
+    expect(status()).toHaveTextContent('Wrong move, try again');
+    expect(testSquare('f1')).toHaveAccessibleName('f1, white bishop');
+    expect(screen.getByText('0 moves trained')).toBeInTheDocument();
+  });
+
+  it('shows the move for long enough to read it', () => {
+    renderSession(LINE);
+
+    fireEvent.click(sessionButton('Show move'));
+
+    expect(testSquare('c4')).toHaveAccessibleName('c4, white bishop');
+    wait(1499);
+    expect(status()).toHaveTextContent('The move was Bc4');
+    wait(1);
+    expect(testSquare('c5')).toHaveAccessibleName('c5, black bishop');
+  });
+
+  it('ignores moves and Show move until the reply has come', () => {
+    // Given a move just played
+    renderSession(LINE);
+    playSquares('f1', 'c4');
+
+    // When a move is tried for Black, and Show move is clicked
+    playSquares('d7', 'd5');
+    fireEvent.click(sessionButton('Show move'));
+
+    // Then neither does anything
+    expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
+    expect(status()).toHaveTextContent('Correct');
+    expect(screen.getByText('1 move trained')).toBeInTheDocument();
+  });
+
+  it('ends on how many were right first time', () => {
+    // Given a line of three moves
+    renderSession(LINE);
+
+    // When one is played after a wrong try, one is shown and one is right
+    playSquares('f1', 'b5');
+    answer('f1', 'c4');
+    showAndWait('Show move');
+    answer('d2', 'd3');
+
+    // Then only the last counts, and the final position stays
+    expect(status()).toHaveTextContent('Line complete: 1 of 3 right');
+    expect(status()).toHaveAttribute('data-tone', 'idle');
+    expect(testSquare('d3')).toHaveAccessibleName('d3, white pawn');
+    expect(screen.getByText('3 moves trained')).toBeInTheDocument();
+  });
+
+  it('ignores moves once complete', () => {
+    renderSession(LINE);
+    showAndWait('Show move');
+    showAndWait('Show move');
+    showAndWait('Show move');
+
+    playSquares('d7', 'd6');
+
+    expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
+    expect(status()).toHaveTextContent('Line complete: 0 of 3 right');
+  });
+});
+
+it('plays a line as Black, from its own start position', () => {
+  // Given a line that starts after 1. e4
+  renderSession(BLACK_LINE);
+  expect(screen.getByText('Play the line as Black')).toBeInTheDocument();
+  expect(testSquare('e4')).toHaveAccessibleName('e4, white pawn');
+  expect(screen.getAllByRole('gridcell')[0]).toHaveAccessibleName(
+    'h1, white rook',
+  );
+
+  // When both of its moves are played
+  answer('c7', 'c5');
+  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
+  answer('d7', 'd6');
+
+  // Then both count, and the score goes green
+  expect(status()).toHaveTextContent('Line complete: 2 of 2 right');
+  expect(status()).toHaveAttribute('data-tone', 'right');
+});
+
+it('goes on to the next exercise, and round to the first again', () => {
+  // Given a finished line, with another to follow
+  renderSession(BLACK_LINE, LINE);
+  act(() => sessionButton('Show move').focus());
+  showAndWait('Show move');
+  showAndWait('Show move');
+
+  // When the user goes on
+  fireEvent.click(sessionButton('Next exercise'));
+
+  // Then the next line opens, with the count carried over and focus kept
+  expect(screen.getByText('Play the line as White')).toBeInTheDocument();
+  expect(status()).toHaveTextContent('Play the move from your repertoire.');
+  expect(screen.getByText('2 moves trained')).toBeInTheDocument();
+  expect(sessionButton('Show move')).toHaveFocus();
+
+  // And the first comes back after it, starting afresh
+  showAndWait('Show move');
+  showAndWait('Show move');
+  showAndWait('Show move');
+  fireEvent.click(sessionButton('Next exercise'));
+  answer('c7', 'c5');
+  answer('d7', 'd6');
+  expect(status()).toHaveTextContent('Line complete: 2 of 2 right');
+});
