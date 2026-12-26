@@ -1,15 +1,5 @@
-/* Prototype: round two, one entry per file in ./concepts. */
+/* Prototype: the shortlist, then the old logo and variations. One entry per file in ./concepts. */
 export const CONCEPTS = [
-  {
-    id: '07-monogram',
-    name: 'C Pawn',
-    idea: 'A bold green C with a gold pawn standing in its opening.',
-  },
-  {
-    id: '08-negative-space',
-    name: 'Hidden Pawn',
-    idea: 'Two knights meet nose to nose, and the gap between them forms a pawn.',
-  },
   {
     id: '09-one-line',
     name: 'One Line Knight',
@@ -21,24 +11,9 @@ export const CONCEPTS = [
     idea: 'A knight folded from flat green paper facets, with one gold ear.',
   },
   {
-    id: '11-open-door',
-    name: 'Open Door',
-    idea: 'A pawn stands in a glowing doorway, a play on the word opening.',
-  },
-  {
     id: '12-gym',
     name: 'Pawn Press',
     idea: 'A strong pawn lifts a gold barbell overhead, like daily training.',
-  },
-  {
-    id: '13-mascot',
-    name: 'Cheeky Horse',
-    idea: 'A chunky, wide-eyed horse with a gold mane, smiling like a study buddy.',
-  },
-  {
-    id: '14-crest',
-    name: 'Club Crest',
-    idea: 'A club shield split green and gold, with a rook swapping colours halfway.',
   },
   {
     id: '15-pixel',
@@ -51,26 +26,6 @@ export const CONCEPTS = [
     idea: "A bishop inside a daily progress ring, with today's training in gold.",
   },
   {
-    id: '17-sprout',
-    name: 'Sprouting Rook',
-    idea: 'A rook as a plant pot, sprouting leaves as your repertoire grows.',
-  },
-  {
-    id: '18-first-move',
-    name: 'First Move',
-    idea: 'A bold gold arrow pushes up a chessboard, like playing your first move.',
-  },
-  {
-    id: '19-bauhaus',
-    name: 'Bauhaus Knight',
-    idea: 'A knight built only from circles, triangles and squares on a grid.',
-  },
-  {
-    id: '20-crown-tree',
-    name: 'Crown Tree',
-    idea: "A queen's crown whose five points are branching moves, your line in gold.",
-  },
-  {
     id: '21-isometric',
     name: 'Isometric Rook',
     idea: 'A chunky isometric rook with gold tops, like a solid block on the board.',
@@ -79,11 +34,6 @@ export const CONCEPTS = [
     id: '22-flashcards',
     name: 'Rook Flashcards',
     idea: 'A fanned pair of flashcards with a rook on top, for daily repetition.',
-  },
-  {
-    id: '23-bishop-slice',
-    name: 'Bishop Slice',
-    idea: 'A bishop cut to its simplest shapes, with its diagonal slice in gold.',
   },
   {
     id: '24-speed-knight',
@@ -99,5 +49,45 @@ export const CONCEPTS = [
     id: '26-app-icon',
     name: 'Glass Queen',
     idea: "A queen's crown of three overlapping glassy shapes on a green app icon.",
+  },
+  {
+    id: '27-old-original',
+    name: 'Old Logo',
+    idea: 'Your old logo, redrawn as an SVG in its own colours.',
+  },
+  {
+    id: '28-old-app-colours',
+    name: 'Old Logo, New Colours',
+    idea: "The same drawing in this app's green, white and brown.",
+  },
+  {
+    id: '29-old-flat',
+    name: 'Flat Bishops',
+    idea: 'The overlapping pair as bold shapes with no outlines.',
+  },
+  {
+    id: '30-old-app-icon',
+    name: 'Bishops App Icon',
+    idea: 'The flat pair in white and gold on a green tile.',
+  },
+  {
+    id: '31-old-half',
+    name: 'Half and Half',
+    idea: 'Both bishops merged into one, half light and half dark.',
+  },
+  {
+    id: '32-old-heads',
+    name: 'Bishop Heads',
+    idea: 'Cropped in on the two heads, so they stay big when small.',
+  },
+  {
+    id: '33-old-back-to-back',
+    name: 'Back to Back',
+    idea: 'The pair mirrored, facing away from each other.',
+  },
+  {
+    id: '34-old-stubby',
+    name: 'Stubby Bishops',
+    idea: 'The old cartoon outline, shorter and thicker.',
   },
 ];

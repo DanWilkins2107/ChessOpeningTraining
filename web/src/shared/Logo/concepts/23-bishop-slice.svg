@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <clipPath id="23-bishop-slice-body"><path d="M24 6C31.500 12 38 18.500 38 26.500C38 31 35.500 34.500 32 37.500H16C12.500 34.500 10 31 10 26.500C10 18.500 16.500 12 24 6Z"/></clipPath>
-  <circle cx="24" cy="5.500" r="4.500" fill="#2f7a57"/>
-  <g clip-path="url(#23-bishop-slice-body)">
-    <path fill="#2f7a57" d="M0 0H48V48H0Z"/>
-    <path fill="none" stroke="#ffbf1f" stroke-width="7" d="M20.500 30.500L44 7"/>
-  </g>
-  <rect x="8" y="40.500" width="32" height="6.500" rx="2" fill="#2f7a57"/>
-</svg>
