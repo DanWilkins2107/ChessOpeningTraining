@@ -31,8 +31,13 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const [status, setStatus] = useState<keyof typeof TEXT>('saving');
   const [attempt, setAttempt] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
+  const keepEditing = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => dialog.current!.showModal(), []);
+  useEffect(() => {
+    dialog.current!.showModal();
+    // Opening focuses the first button, Leave anyway, whatever has autoFocus.
+    keepEditing.current!.focus();
+  }, []);
 
   useEffect(() => {
     let ended = false;
@@ -85,6 +90,7 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
             Leave anyway
           </Button>
           <Button
+            ref={keepEditing}
             variant={canRetry ? 'secondary' : 'primary'}
             disabled={false}
             autoFocus={!canRetry}
