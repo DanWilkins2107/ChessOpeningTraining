@@ -7,7 +7,3 @@
 .move-tree-editor-board-squares {
   position: relative;
 }
-
-.move-tree-editor-title {
-  font-size: var(--text-lg);
-}
