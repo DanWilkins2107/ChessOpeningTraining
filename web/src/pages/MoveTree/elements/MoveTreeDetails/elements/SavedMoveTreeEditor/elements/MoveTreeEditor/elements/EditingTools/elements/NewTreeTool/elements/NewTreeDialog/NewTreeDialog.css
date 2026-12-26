@@ -2,3 +2,8 @@
   overflow-wrap: anywhere;
   font-size: var(--text-lg);
 }
+
+.new-tree-dialog-removed {
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}

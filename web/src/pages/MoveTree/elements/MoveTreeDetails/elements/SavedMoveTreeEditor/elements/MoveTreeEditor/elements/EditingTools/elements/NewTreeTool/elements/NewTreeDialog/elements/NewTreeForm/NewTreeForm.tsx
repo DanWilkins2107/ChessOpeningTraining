@@ -6,6 +6,7 @@ import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../..
 import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
+import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
 import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from './elements/lineMoveName/lineMoveName';
 import { lineMoves } from './elements/lineMoves/lineMoves';
@@ -15,6 +16,8 @@ import './NewTreeForm.css';
 
 type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   source: SourceTree;
+  removeLine: boolean;
+  onRemoveLineChange: (removeLine: boolean) => void;
   onCancel: () => void;
 };
 
@@ -23,6 +26,8 @@ export function NewTreeForm({
   createMoveTree,
   pending,
   error,
+  removeLine,
+  onRemoveLineChange,
   onCancel,
 }: NewTreeFormProps) {
   const moveName = lineMoveName(source.line);
@@ -55,6 +60,11 @@ export function NewTreeForm({
         onChange={setName}
       />
       <SidePicker side={side} onChange={setSide} />
+      <RemoveLineOption
+        source={source}
+        checked={removeLine}
+        onChange={onRemoveLineChange}
+      />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>
         <Button disabled={pending} variant="secondary" onClick={onCancel}>

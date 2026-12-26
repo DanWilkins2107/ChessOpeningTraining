@@ -78,6 +78,15 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
+              onRemoveLine={(from) =>
+                setState((current) =>
+                  deleteCurrentMove({
+                    ...current,
+                    path: from,
+                    ply: from.length,
+                  }),
+                )
+              }
             />
             <ToolButton
               icon={DeleteIcon}

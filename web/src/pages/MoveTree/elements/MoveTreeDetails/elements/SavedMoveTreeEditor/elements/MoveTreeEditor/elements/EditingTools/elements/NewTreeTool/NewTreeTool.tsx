@@ -4,7 +4,12 @@ import { NewTreeDialog } from './elements/NewTreeDialog/NewTreeDialog';
 import { NewTreeIcon } from './elements/NewTreeIcon/NewTreeIcon';
 import type { SourceTree } from './shared/SourceTree/SourceTree';
 
-export function NewTreeTool({ source }: { source: SourceTree }) {
+type NewTreeToolProps = {
+  source: SourceTree;
+  onRemoveLine: (from: string[]) => void;
+};
+
+export function NewTreeTool({ source, onRemoveLine }: NewTreeToolProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -16,7 +21,13 @@ export function NewTreeTool({ source }: { source: SourceTree }) {
       >
         New tree
       </ToolButton>
-      {open && <NewTreeDialog source={source} onClose={() => setOpen(false)} />}
+      {open && (
+        <NewTreeDialog
+          source={source}
+          onRemoveLine={onRemoveLine}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </>
   );
 }
