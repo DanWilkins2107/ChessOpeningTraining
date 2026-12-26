@@ -72,3 +72,21 @@ it('keeps trees with different starts apart, ignoring move counters', () => {
     { startFen: BLACK_FIRST_FEN, white: [move('c5'), move('e6')], black: [] },
   ]);
 });
+
+it('keeps trees apart when only the side to move differs', () => {
+  // Given two trees starting from the same board, one with Black to move
+  const blackToMove = START_FEN.replace(' w ', ' b ');
+  const trees = [
+    chosenTree('a', [move('e4')]),
+    { ...chosenTree('b', [move('e5')]), startFen: blackToMove },
+  ];
+
+  // When the trees are combined
+  const found = combineMoveTrees(trees);
+
+  // Then they are not merged
+  expect(found).toEqual([
+    { startFen: START_FEN, white: [move('e4')], black: [] },
+    { startFen: blackToMove, white: [move('e5')], black: [] },
+  ]);
+});
