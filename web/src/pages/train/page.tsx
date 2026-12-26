@@ -1,11 +1,14 @@
 import { HomeCard } from '../../shared/HomeCard/HomeCard';
 import knight from '../../shared/pieces/bN.svg';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../train-choose/router.constants';
+import { BarChart } from './elements/BarChart/BarChart';
 import { DailyTestPanel } from './elements/DailyTestPanel/DailyTestPanel';
 import {
   STUB_DAILY_TEST,
-  STUB_MOVES_TODAY,
+  STUB_MOVES,
+  STUB_SCORES,
 } from './elements/stubProgress/stubProgress.constants';
+import { TrainingStats } from './elements/TrainingStats/TrainingStats';
 import './page.css';
 
 export function Training() {
@@ -17,9 +20,20 @@ export function Training() {
         tone="accent"
         piece={knight}
         heading="Train"
-        stats={[`${STUB_MOVES_TODAY} moves trained today`]}
+        stats={[`${STUB_MOVES[STUB_MOVES.length - 1]} moves trained today`]}
         action={{ to: TRAIN_CHOOSE_ROUTE_PATH, label: 'Choose what to train' }}
       />
+      <div className="training-charts">
+        <BarChart tone="accent" title="Moves trained" values={STUB_MOVES} />
+        <BarChart
+          tone="ink"
+          title="Daily test score"
+          values={STUB_SCORES}
+          max={100}
+          unit="%"
+        />
+      </div>
+      <TrainingStats moves={STUB_MOVES} scores={STUB_SCORES} />
     </div>
   );
 }
