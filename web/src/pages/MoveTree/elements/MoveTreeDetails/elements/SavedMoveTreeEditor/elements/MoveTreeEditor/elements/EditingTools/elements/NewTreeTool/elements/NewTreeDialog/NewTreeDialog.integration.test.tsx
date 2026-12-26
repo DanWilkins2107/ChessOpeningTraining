@@ -101,10 +101,11 @@ it('goes to the new tree', async () => {
   // When going to it
   fireEvent.click(goToTree);
 
-  // Then its page opens
+  // Then its page opens, at its last move
   await vi.waitFor(() =>
     expect(router.state.location.pathname).toBe(`/tree/${created?.id}`),
   );
+  expect(router.state.location.state).toEqual({ openAtLastMove: true });
 });
 
 it('says when the tree could not be created, keeping the form', async () => {

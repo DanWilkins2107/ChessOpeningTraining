@@ -23,7 +23,7 @@ it('builds each edit on the one before, even between renders', async () => {
   // Given an editor on 1. e4
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const { result } = renderHook(() =>
-    useEditorState({ moves: [move('e4')], version: 3 }, save),
+    useEditorState({ moves: [move('e4')], version: 3 }, save, false),
   );
 
   // When two edits are made before it renders again

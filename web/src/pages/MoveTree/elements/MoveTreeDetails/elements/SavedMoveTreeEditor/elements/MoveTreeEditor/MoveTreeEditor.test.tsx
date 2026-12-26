@@ -33,7 +33,7 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async (moves: MoveNode[] = []) => {
+const renderEditor = async (moves: MoveNode[] = [], openAtLastMove = false) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   render(
     withQueryClient(
@@ -48,6 +48,7 @@ const renderEditor = async (moves: MoveNode[] = []) => {
           }}
           saved={{ moves, version: 0 }}
           save={save}
+          openAtLastMove={openAtLastMove}
           refetch={() => Promise.resolve()}
         />
       </MemoryRouter>,
@@ -81,6 +82,12 @@ const currentMove = () =>
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
+
+it('opens at the last move when asked to', async () => {
+  await renderEditor([move('e4', move('e5'))], true);
+  expect(currentMove()).toBe(moveButtons()[1]!.textContent);
+  expect(editorSquare('e5')).toHaveAccessibleName(/black pawn/);
+});
 
 it('titles the board with the move tree name', async () => {
   await renderEditor();

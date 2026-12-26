@@ -2,6 +2,7 @@ import type { User } from '@supabase/supabase-js';
 import { QueryClientProvider, type QueryKey } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { createElement, type ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { onTestFinished, vi } from 'vitest';
 import { authUserQuery } from '../../../shared/authUserQuery/authUserQuery';
 import { createQueryClient } from '../../../elements/createQueryClient/createQueryClient';
@@ -29,5 +30,11 @@ export async function renderSignedIn(
       Response.json({ moves: [], moves_version: 0 }),
     );
   onTestFinished(() => fetch.mockRestore());
-  return render(createElement(QueryClientProvider, { client }, element));
+  return render(
+    createElement(
+      QueryClientProvider,
+      { client },
+      createElement(MemoryRouter, null, element),
+    ),
+  );
 }
