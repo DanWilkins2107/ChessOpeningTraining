@@ -22,7 +22,7 @@ exports[`Training > matches snapshot 1`] = `
         >
           <img
             alt=""
-            class="home-card-piece"
+            class="home-card-piece home-card-rook"
             src="/src/shared/pieces/bR.svg"
           />
         </div>
@@ -61,7 +61,7 @@ exports[`Training > matches snapshot 1`] = `
       >
         <img
           alt=""
-          class="home-card-piece"
+          class="home-card-piece home-card-knight"
           src="/src/shared/pieces/bN.svg"
         />
       </div>

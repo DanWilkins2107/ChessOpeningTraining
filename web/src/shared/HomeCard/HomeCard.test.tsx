@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import rook from '../pieces/bR.svg';
 import { HomeCard } from './HomeCard';
 
 it.each([
@@ -12,7 +11,7 @@ it.each([
   render(
     <HomeCard
       tone={tone}
-      piece={rook}
+      piece="rook"
       heading="Daily test"
       stats={[]}
       action={{ to: '/daily-test', label: 'Start test' }}
@@ -34,7 +33,7 @@ it('shows each stat and then its extra content above the action', () => {
   render(
     <HomeCard
       tone="ink"
-      piece={rook}
+      piece="rook"
       heading="Daily test"
       stats={['First', 'Second']}
       action={{ to: '/daily-test', label: 'Resume test' }}
