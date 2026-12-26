@@ -12,9 +12,7 @@ export function TestProgress({ linesDone, total }: TestProgressProps) {
           ? `Line ${linesDone + 1} of ${total}`
           : `${total} of ${total} done`
       }
-      label="Lines done"
-      done={linesDone}
-      total={total}
+      bar={{ label: 'Lines done', done: linesDone, total }}
     />
   );
 }

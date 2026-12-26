@@ -20,9 +20,7 @@ export function TrainSession() {
         <PlayProgress
           tone="accent"
           heading="Training"
-          label="Your moves played"
-          done={3}
-          total={6}
+          count="3 moves trained"
         />
       }
       board={
