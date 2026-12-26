@@ -1,86 +1,125 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { DEFAULT_SCRIPT_ID } from '@marsidev/react-turnstile';
 import { afterEach, expect, it, vi } from 'vitest';
+import { holdCaptcha, passCaptchaWith } from '../../tests-shared/captchaChecks';
+import { fakeCloudflare } from '../../../tests/fakeCloudflare';
 import { Captcha } from './Captcha';
-import * as captchaToken from './elements/requestCaptchaToken/requestCaptchaToken';
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// mock-reason: the stand-in always passes, so it can't be made to fail on demand.
-const mockRequest = () => vi.spyOn(captchaToken, 'requestCaptchaToken');
-
-const checkRunning = () =>
+const checkLoading = () =>
   screen.queryByRole('status', { name: 'Loading security check' });
+
+const captchaScript = () => document.getElementById(DEFAULT_SCRIPT_ID);
+
+/** Holds the token as the auth forms do, dropping it on submit. */
+function Form() {
+  const [token, setToken] = useState<string>();
+  return (
+    <>
+      <Captcha token={token} onToken={setToken} />
+      <output aria-label="Token">{token}</output>
+      <button onClick={() => setToken(undefined)}>Submit</button>
+    </>
+  );
+}
+
+const heldToken = () => screen.getByRole('status', { name: 'Token' });
+
+const holds = (token: string) =>
+  vi.waitFor(() => expect(heldToken()).toHaveTextContent(token));
 
 it('hands over a token once the check passes', async () => {
   // Given a form with no token
-  const onToken = vi.fn();
 
   // When the captcha renders
-  render(<Captcha token={undefined} onToken={onToken} />);
-  expect(checkRunning()).toBeInTheDocument();
+  render(<Form />);
 
   // Then it hands over a token
-  await vi.waitFor(() => expect(onToken).toHaveBeenCalledOnce());
-  expect(onToken).toHaveBeenCalledWith('stub-token');
+  await holds('stub-token');
+  expect(checkLoading()).not.toBeInTheDocument();
 });
 
-it('shows the placeholder while the token is unused', () => {
-  // Given a form holding a token
-  const request = mockRequest();
+it("shows Cloudflare's widget in place of the loading state while it checks", async () => {
+  // Given a check that takes a while
+  const check = holdCaptcha();
 
-  // When the captcha renders
-  render(<Captcha token="token" onToken={() => {}} />);
+  // When the widget has loaded
+  render(<Form />);
+  await vi.waitFor(() => expect(check).toHaveBeenCalledOnce());
 
-  // Then it shows the placeholder, without asking for another token
-  expect(screen.getByText('Captcha placeholder')).toBeInTheDocument();
-  expect(checkRunning()).not.toBeInTheDocument();
-  expect(request).not.toHaveBeenCalled();
+  // Then the loading state is gone, with no token yet
+  await vi.waitFor(() => expect(checkLoading()).not.toBeInTheDocument());
+  expect(heldToken()).toBeEmptyDOMElement();
 });
 
 it('gets another token once the last one is used', async () => {
   // Given a form holding a token
-  const onToken = vi.fn();
-  const { rerender } = render(<Captcha token="used" onToken={onToken} />);
+  const check = passCaptchaWith('first-token', 'second-token');
+  render(<Form />);
+  await holds('first-token');
 
   // When the form uses it up
-  rerender(<Captcha token={undefined} onToken={onToken} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
 
-  // Then it hands over another
-  expect(screen.queryByText('Captcha placeholder')).not.toBeInTheDocument();
-  await vi.waitFor(() => expect(onToken).toHaveBeenCalledOnce());
+  // Then it hands over another, from a single new check
+  await holds('second-token');
+  expect(check).toHaveBeenCalledTimes(2);
+});
+
+it('swaps an expired token for a new one', async () => {
+  // Given a form holding a token
+  const check = passCaptchaWith('first-token', 'second-token');
+  render(<Form />);
+  await holds('first-token');
+
+  // When it expires
+  act(() => fakeCloudflare.widget!['expired-callback']!('first-token'));
+
+  // Then it is dropped, and a single new check replaces it
+  expect(heldToken()).toBeEmptyDOMElement();
+  await holds('second-token');
+  expect(check).toHaveBeenCalledTimes(2);
 });
 
 it('checks again when asked to after failing', async () => {
   // Given a check that failed
-  const onToken = vi.fn();
-  mockRequest().mockRejectedValueOnce(new Error('Failed'));
-  render(<Captcha token={undefined} onToken={onToken} />);
+  const check = passCaptchaWith().mockRejectedValueOnce(new Error('Failed'));
+  render(<Form />);
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'Security check failed',
   );
-  expect(checkRunning()).not.toBeInTheDocument();
-  expect(onToken).not.toHaveBeenCalled();
+  expect(checkLoading()).not.toBeInTheDocument();
+  expect(heldToken()).toBeEmptyDOMElement();
 
   // When they try again
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
   // Then it checks again, keeping keyboard focus on the captcha
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  expect(checkRunning()!.parentElement).toHaveFocus();
-  await vi.waitFor(() => expect(onToken).toHaveBeenCalledOnce());
+  expect(document.activeElement).toHaveClass('captcha');
+  await holds('stub-token');
+  expect(check).toHaveBeenCalledTimes(2);
 });
 
-it('drops a token that arrives after it has gone', async () => {
-  // Given a check still running
-  const onToken = vi.fn();
-  const { unmount } = render(<Captcha token={undefined} onToken={onToken} />);
+it("loads Cloudflare's script again after it fails to load", async () => {
+  // Given a page where the script failed to load
+  captchaScript()?.remove();
+  holdCaptcha();
+  render(<Form />);
+  const failedScript = captchaScript()!;
+  fireEvent.error(failedScript);
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Security check failed',
+  );
 
-  // When the captcha goes before the check passes
-  unmount();
-  await act(async () => {});
+  // When they try again
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-  // Then the token is dropped
-  expect(onToken).not.toHaveBeenCalled();
+  // Then the script is requested afresh
+  expect(captchaScript()).toBeInTheDocument();
+  expect(captchaScript()).not.toBe(failedScript);
 });
