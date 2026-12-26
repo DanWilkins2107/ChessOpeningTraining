@@ -28,7 +28,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  padding: 0.5rem 0.75rem;
+  padding: var(--gap-sm);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   box-shadow: var(--shadow);
