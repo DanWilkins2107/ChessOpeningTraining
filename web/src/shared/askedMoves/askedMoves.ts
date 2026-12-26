@@ -2,7 +2,8 @@
 import { findMoveNode } from '../findMoveNode/findMoveNode';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { movesAfter } from '../movesAfter/movesAfter';
-import { Side } from '../Side/Side';
+import type { Side } from '../Side/Side';
+import { whoseMove } from '../whoseMove/whoseMove';
 
 type AskedMove = { path: string[]; confidence: number };
 
@@ -10,12 +11,14 @@ export function askedMoves(
   player: Side,
   tree: MoveNode[],
   path: string[],
+  startFen: string,
 ): AskedMove[] {
-  const firstIndex = player === Side.White ? 0 : 1;
   return path
     .map((_, index) => path.slice(0, index + 1))
     .filter(
-      (upTo, index) => index % 2 === firstIndex && !hasAlternatives(tree, upTo),
+      (upTo, index) =>
+        whoseMove(player, startFen, index) === 'own' &&
+        !hasAlternatives(tree, upTo),
     )
     .map((upTo) => ({
       path: upTo,

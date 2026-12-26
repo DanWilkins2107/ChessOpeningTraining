@@ -8,8 +8,9 @@ import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
 import { useExercises } from './useExercises';
+import { START_FEN } from '../../tests-shared/startPosition';
 
-const E4_TREES = { white: [move('e4')], black: [] };
+const E4_TREES = [{ startFen: START_FEN, white: [move('e4')], black: [] }];
 
 it('derives the exercises again when a confidence changes', async () => {
   // Given a signed-in user who has not trained 1. e4
