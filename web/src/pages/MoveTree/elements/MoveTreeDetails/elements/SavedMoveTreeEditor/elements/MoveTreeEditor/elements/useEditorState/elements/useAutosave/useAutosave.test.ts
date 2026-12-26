@@ -537,6 +537,64 @@ it('reverts to the last moves saved', async () => {
   });
 });
 
+async function renderRevertedAfterLostResponses() {
+  const autosave = await renderLockedAutosave(LOST_RESPONSE);
+  autosave.revert();
+  return autosave;
+}
+
+it('saves an edit made after reverting a save whose response was lost', async () => {
+  // Given a revert of moves that may have been stored
+  const { save, settle } = await renderRevertedAfterLostResponses();
+
+  // When the moves are edited
+  await settle(SECOND_EDIT);
+
+  // Then the reverted moves are repeated to get the version the edit goes on
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: SECOND_EDIT, version: LOADED_VERSION + 1 }],
+  ]);
+});
+
+it('does not bring reverted moves back on reverting again', async () => {
+  // Given a revert, then an edit whose own save keeps failing once the
+  // reverted moves have been repeated
+  const { save, settle, revert, lock } =
+    await renderRevertedAfterLostResponses();
+  save.mockResolvedValueOnce(LOADED_VERSION + 1).mockRejectedValue(TIMED_OUT);
+  await settle(SECOND_EDIT);
+  await advance(ALL_RETRIES_MS);
+  expect(lock()).toEqual(SAVE_FAILED);
+
+  // When reverting again
+  const reverted = revert();
+
+  // Then the moves first reverted to come back, and the next edit goes on the
+  // version the repeat returned
+  expect(reverted).toBe(LOADED);
+  await settle(THIRD_EDIT);
+  expect(save).toHaveBeenLastCalledWith({
+    moves: THIRD_EDIT,
+    version: LOADED_VERSION + 1,
+  });
+});
+
+it('reverts to an edit saved since the last revert', async () => {
+  // Given an edit saved after a revert, then saves that keep failing
+  const { save, settle, revert } = await renderRevertedAfterLostResponses();
+  await settle(SECOND_EDIT);
+  save.mockRejectedValue(LOST_RESPONSE);
+  await settle(THIRD_EDIT);
+  await advance(ALL_RETRIES_MS);
+
+  // When reverting again
+  const reverted = revert();
+
+  // Then that edit comes back
+  expect(reverted).toBe(SECOND_EDIT);
+});
+
 const OTHER_TABS_VERSION = 8;
 const fetchOtherTabsVersion = async () => OTHER_TABS_VERSION;
 

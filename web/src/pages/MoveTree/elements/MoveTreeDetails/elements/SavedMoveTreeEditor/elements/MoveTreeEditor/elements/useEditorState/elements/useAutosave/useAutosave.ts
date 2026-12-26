@@ -24,6 +24,7 @@ function createAutosave(
   let lastSaved = loaded;
   let version = loaded.version;
   let unconfirmed: MoveNode[] | undefined;
+  let discarded: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
   let saving = false;
   let failures = 0;
@@ -43,7 +44,12 @@ function createAutosave(
       throw error;
     });
     unconfirmed = undefined;
-    lastSaved = { moves, version };
+    // Moves the user reverted are only repeated to get the version, so another
+    // revert mustn't bring them back.
+    lastSaved = {
+      moves: moves === discarded ? lastSaved.moves : moves,
+      version,
+    };
     failures = 0;
   };
 
@@ -140,6 +146,7 @@ function createAutosave(
     // can't overwrite another tab's changes unasked.
     version = lastSaved.version;
     overwriting = false;
+    discarded = unconfirmed;
     unlock();
     return lastSaved.moves;
   };
