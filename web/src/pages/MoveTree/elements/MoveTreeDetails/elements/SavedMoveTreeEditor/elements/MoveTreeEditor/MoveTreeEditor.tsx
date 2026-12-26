@@ -14,7 +14,7 @@ import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePa
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
-import { useStubEngine } from './elements/useStubEngine/useStubEngine';
+import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -42,7 +42,7 @@ export function MoveTreeEditor({
   );
   const position = useMemo(() => linePosition(line), [line]);
   const fen = position.value;
-  const engine = useStubEngine(fen);
+  const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);

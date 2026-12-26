@@ -18,7 +18,7 @@ exports[`EnginePanel > matches snapshot 1`] = `
       <span
         class="engine-panel-name"
       >
-        Stockfish 17.1
+        Stockfish 19
       </span>
       <button
         aria-expanded="false"
