@@ -6,8 +6,8 @@ import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
-import { MoveArrow } from './elements/MoveArrow/MoveArrow';
-import { arrowMove } from './elements/arrowMove/arrowMove';
+import { MoveArrows } from './elements/MoveArrows/MoveArrows';
+import { arrowMoves } from './elements/arrowMoves/arrowMoves';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -67,20 +67,19 @@ export function MoveTreeEditor({ title, side, moves }: MoveTreeEditorProps) {
             name={title.name}
             refetch={title.refetch}
           />
-          <div className="move-tree-editor-board-squares">
-            <Board
-              position={position}
-              orientation={side}
-              animatePieces
-              showMoveHints
-              onMove={play}
-            />
-            <MoveArrow
+          <Board
+            position={position}
+            orientation={side}
+            animatePieces
+            showMoveHints
+            onMove={play}
+          >
+            <MoveArrows
               fen={fen}
-              san={arrowMove(engine.lines, hoveredLine)}
+              moves={arrowMoves(engine.lines, hoveredLine)}
               orientation={side}
             />
-          </div>
+          </Board>
           <MoveNav state={state} setState={setState} />
         </div>
       }

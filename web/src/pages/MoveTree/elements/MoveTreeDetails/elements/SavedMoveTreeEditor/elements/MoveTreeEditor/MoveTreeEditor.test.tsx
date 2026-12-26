@@ -286,10 +286,10 @@ it('still steps through the moves after an engine setting is chosen', async () =
 });
 
 it('says so when the moves played end the game', async () => {
-  // Given the engine on, with its arrow on the board
+  // Given the engine on, with its arrows on the board
   await renderEditor();
   await switchOnEngine();
-  expect(arrowPlacement()).toBeDefined();
+  expect(arrowPlacements()).toHaveLength(3);
 
   // When fool's mate is played
   await play('f2', 'f3');
@@ -298,7 +298,7 @@ it('says so when the moves played end the game', async () => {
   await play('d8', 'h4');
 
   // Then the engine has nothing to score or point at
-  expect(arrowPlacement()).toBeUndefined();
+  expect(arrowPlacements()).toEqual([]);
   expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
 });
 
@@ -322,49 +322,51 @@ const leaveLines = () =>
     fireEvent.mouseLeave(bestLines());
   });
 
-const arrowPlacement = () =>
-  document.querySelector('.move-arrow path')?.getAttribute('transform');
+const arrowPlacements = () =>
+  [...document.querySelectorAll('.move-arrows path')].map((arrow) =>
+    arrow.getAttribute('transform'),
+  );
 
-it('shows no arrow until the engine is switched on', async () => {
+it('shows no arrows until the engine is switched on', async () => {
   await renderEditor();
-  expect(arrowPlacement()).toBeUndefined();
+  expect(arrowPlacements()).toEqual([]);
 
   await switchOnEngine();
 
-  expect(arrowPlacement()).toBeDefined();
+  expect(arrowPlacements()).toHaveLength(3);
 });
 
-it('points the arrow at the best line, or the line hovered', async () => {
-  // Given the engine on, with the arrow on its best line
+it('draws an arrow for every line, or only the line hovered', async () => {
+  // Given the engine on, with an arrow for each line
   await renderEditor();
   await switchOnEngine();
-  const best = arrowPlacement();
+  const all = arrowPlacements();
 
   // When the second line is hovered
   await hoverSecondLine();
 
-  // Then the arrow moves to it, and back once the mouse leaves
-  expect(arrowPlacement()).not.toBe(best);
+  // Then only its arrow is left, and the rest return once the mouse leaves
+  expect(arrowPlacements()).toEqual([all[1]]);
   await leaveLines();
-  expect(arrowPlacement()).toBe(best);
+  expect(arrowPlacements()).toEqual(all);
 });
 
 it('forgets the line hovered when the engine is switched off', async () => {
   // Given the second line hovered
   await renderEditor();
   const workers = await switchOnEngine();
-  const best = arrowPlacement();
+  const all = arrowPlacements();
   await hoverSecondLine();
-  expect(arrowPlacement()).not.toBe(best);
+  expect(arrowPlacements()).toHaveLength(1);
 
   // When the engine is switched off and on without moving the mouse
   await pressEngineSwitch();
-  expect(arrowPlacement()).toBeUndefined();
+  expect(arrowPlacements()).toEqual([]);
   await pressEngineSwitch();
   await sayLines(workers[1]);
 
-  // Then the arrow is back on the best line
-  expect(arrowPlacement()).toBe(best);
+  // Then every line has its arrow again
+  expect(arrowPlacements()).toEqual(all);
 });
 
 it('plays a book move onto the board and into the tree', async () => {

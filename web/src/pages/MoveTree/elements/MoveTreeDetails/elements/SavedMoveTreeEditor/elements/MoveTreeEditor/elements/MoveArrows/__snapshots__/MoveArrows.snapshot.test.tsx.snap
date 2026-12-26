@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveArrows > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="move-arrows"
+    viewBox="0 0 8 8"
+  >
+    <path
+      d="M0 0.04A0.04 0.04 0 0 1 0 -0.04H0.58V-0.18L0.97 0L0.58 0.18V0.04Z"
+      opacity="0.3"
+      transform="translate(6.5 6.5) rotate(-90)"
+    />
+    <path
+      d="M0 0.05A0.05 0.05 0 0 1 0 -0.05H1.55V-0.2L1.97 0L1.55 0.2V0.05Z"
+      opacity="0.35"
+      transform="translate(2.5 6.5) rotate(-90)"
+    />
+    <path
+      d="M0 0.065A0.065 0.065 0 0 1 0 -0.065H1.74606797749979V-0.22L2.20606797749979 0L1.74606797749979 0.22V0.065Z"
+      opacity="0.45"
+      transform="translate(6.5 7.5) rotate(-116.56505117707799)"
+    />
+    <path
+      d="M0 0.09A0.09 0.09 0 0 1 0 -0.09H1.43V-0.27L1.97 0L1.43 0.27V0.09Z"
+      opacity="0.65"
+      transform="translate(3.5 6.5) rotate(-90)"
+    />
+    <path
+      d="M0 0.135A0.135 0.135 0 0 1 0 -0.135H1.2999999999999998V-0.35L1.97 0L1.2999999999999998 0.35V0.135Z"
+      opacity="0.95"
+      transform="translate(4.5 6.5) rotate(-90)"
+    />
+  </svg>
+</div>
+`;
