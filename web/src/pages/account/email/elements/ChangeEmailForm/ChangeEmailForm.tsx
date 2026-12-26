@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../shared/ErrorMessage/ErrorMessage';
+import { FormColumn } from '../../../../../shared/FormColumn/FormColumn';
 import { useUser } from '../../../../../shared/useUser/useUser';
 import { TextInput } from '../../../../../shared/TextInput/TextInput';
 import { supabase } from '../../../../../supabase';
@@ -9,7 +10,6 @@ import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../router.constants';
 import { changeEmailErrorMessage } from './elements/changeEmailErrorMessage/changeEmailErrorMessage';
 import { CurrentEmail } from './elements/CurrentEmail/CurrentEmail';
 import { EmailLinkMessage } from './elements/EmailLinkMessage/EmailLinkMessage';
-import './ChangeEmailForm.css';
 
 export function ChangeEmailForm() {
   const user = useUser();
@@ -32,8 +32,7 @@ export function ChangeEmailForm() {
   }
 
   return (
-    <form
-      className="change-email-form"
+    <FormColumn
       onSubmit={changeEmail}
       onChange={(event) => setFieldsValid(event.currentTarget.checkValidity())}
     >
@@ -47,6 +46,6 @@ export function ChangeEmailForm() {
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <Button disabled={pending || !fieldsValid}>Change email</Button>
-    </form>
+    </FormColumn>
   );
 }

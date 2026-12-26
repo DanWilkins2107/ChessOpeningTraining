@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 export type ComponentSources = Record<string, string>;
 
@@ -58,8 +58,5 @@ const isComponentName = (name: string) =>
   (CAPITALISED.test(name) && !ALL_CAPS.test(name)) || HOOK.test(name);
 
 function trackedModules(): string[] {
-  return execFileSync('git', ['ls-files', '-z', 'src'], { cwd: repoRoot })
-    .toString('utf8')
-    .split('\0')
-    .filter(isScannedModule);
+  return trackedFiles(repoRoot, 'src').filter(isScannedModule);
 }

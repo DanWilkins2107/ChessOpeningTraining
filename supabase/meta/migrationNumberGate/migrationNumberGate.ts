@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { trackedFiles } from '../../../meta/shared/trackedFiles/trackedFiles';
 
 const MIGRATIONS_FOLDER = 'supabase/migrations';
 const FORMAT = '<4-digit number>_<snake_case name>.sql';
@@ -8,12 +8,7 @@ const MIGRATION_NAME = /^(\d{4})_[a-z0-9_]+\.sql$/;
 const repoRoot = path.join(import.meta.dirname, '..', '..', '..');
 
 export function repoMigrations(): string[] {
-  return execFileSync('git', ['ls-files', '-z', MIGRATIONS_FOLDER], {
-    cwd: repoRoot,
-  })
-    .toString('utf8')
-    .split('\0')
-    .filter((file) => file !== '');
+  return trackedFiles(repoRoot, MIGRATIONS_FOLDER);
 }
 
 export function migrationNumberProblems(files: string[]): string[] {
