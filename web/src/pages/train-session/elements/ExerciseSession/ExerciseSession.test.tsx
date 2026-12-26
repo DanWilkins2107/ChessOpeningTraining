@@ -10,7 +10,7 @@ import { BLACK_FIRST_FEN } from '../../../../tests-shared/startPosition';
 import { STUB_EXERCISES } from '../stubExercises/stubExercises.constants';
 import { ExerciseSession } from './ExerciseSession';
 
-const [LINE] = STUB_EXERCISES;
+const [LINE, OTHER_COLOUR] = STUB_EXERCISES;
 
 const BLACK_LINE: ExercisePlay = {
   type: 'line',
@@ -167,6 +167,28 @@ it('plays a line as Black, from its own start position', () => {
   // Then both count, and the score goes green
   expect(status()).toHaveTextContent('Line complete: 2 of 2 right');
   expect(status()).toHaveAttribute('data-tone', 'right');
+});
+
+it("asks for the opponent's moves, from your side of the board", () => {
+  // Given a Black repertoire's line, played as White
+  renderSession(OTHER_COLOUR);
+  expect(
+    screen.getByRole('heading', { name: "Opponent's move" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText('Play the line as White')).toBeInTheDocument();
+  expect(status()).toHaveTextContent('What does White play here?');
+  expect(screen.getAllByRole('gridcell')[0]).toHaveAccessibleName(
+    'h1, white rook',
+  );
+
+  // When all of White's moves are played
+  answer('e4', 'e5');
+  expect(testSquare('f5')).toHaveAccessibleName('f5, black bishop');
+  answer('g1', 'f3');
+  answer('f1', 'e2');
+
+  // Then the line is complete
+  expect(status()).toHaveTextContent('Line complete: 3 of 3 right');
 });
 
 it('goes on to the next exercise, and round to the first again', () => {
