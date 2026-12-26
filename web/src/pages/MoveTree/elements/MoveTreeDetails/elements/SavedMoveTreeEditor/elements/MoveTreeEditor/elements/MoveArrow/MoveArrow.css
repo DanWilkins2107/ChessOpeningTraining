@@ -1,0 +1,11 @@
+/* Over the pieces, but under a dragged piece and the promotion picker. */
+.move-arrow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: var(--arrow);
+  opacity: 0.75;
+  pointer-events: none;
+}

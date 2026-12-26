@@ -4,13 +4,15 @@ import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { MoveArrow } from './elements/MoveArrow/MoveArrow';
+import { arrowMove } from './elements/arrowMove/arrowMove';
+import { commentAt } from './elements/commentAt/commentAt';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
-import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
@@ -39,7 +41,9 @@ export function MoveTreeEditor({
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const engine = useStockfish(position.value);
+  const fen = position.value;
+  const engine = useStockfish(fen);
+  const [hoveredLine, setHoveredLine] = useState<number>();
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
@@ -60,13 +64,20 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <Board
-            position={position}
-            orientation={side}
-            animatePieces
-            showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
-          />
+          <div className="move-tree-editor-board-squares">
+            <Board
+              position={position}
+              orientation={side}
+              animatePieces
+              showMoveHints
+              onMove={(move) => dispatch({ type: 'play', move })}
+            />
+            <MoveArrow
+              fen={fen}
+              san={arrowMove(engine.lines, hoveredLine)}
+              orientation={side}
+            />
+          </div>
           <MoveNav
             canBack={state.ply > 0}
             canForward={editorReducer(state, { type: 'forward' }) !== state}
@@ -95,7 +106,7 @@ export function MoveTreeEditor({
                 onDelete={() => dispatch({ type: 'delete' })}
                 commentBox={{
                   line,
-                  comment: findMoveNode(state.tree, line)?.comment ?? '',
+                  comment: commentAt(state.tree, line),
                   onComment: (text) => dispatch({ type: 'comment', text }),
                   inputRef: commentInput,
                 }}
@@ -115,7 +126,9 @@ export function MoveTreeEditor({
             onPlay={(san) => dispatch({ type: 'play', move: san })}
           />
         }
-        engine={<EnginePanel engine={engine} />}
+        engine={
+          <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
+        }
       />
     </MoveTreeLayout>
   );

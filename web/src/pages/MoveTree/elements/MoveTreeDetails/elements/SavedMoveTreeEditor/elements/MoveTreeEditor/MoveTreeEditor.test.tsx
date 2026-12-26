@@ -206,8 +206,23 @@ it('leaves the moves alone when the arrow keys switch tabs', async () => {
 
 const engineSwitch = () => screen.getByRole('switch', { name: 'Engine' });
 
+const pressEngineSwitch = () =>
+  act(async () => {
+    fireEvent.click(engineSwitch());
+  });
+
 const openEngineTab = () =>
   fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
+
+const sayLines = (worker: ReturnType<typeof fakeStockfish>[number]) =>
+  act(async () =>
+    worker.say(
+      ...['e2e4', 'd2d4', 'g1f3'].map(
+        (move, index) =>
+          `info depth 8 seldepth 9 multipv ${index + 1} score cp 41 nodes 1 nps 1 pv ${move}`,
+      ),
+    ),
+  );
 
 it('keeps the engine off until it is switched on', async () => {
   const workers = fakeStockfish();
@@ -217,14 +232,7 @@ it('keeps the engine off until it is switched on', async () => {
   expect(workers).toEqual([]);
 
   fireEvent.click(engineSwitch());
-  act(() =>
-    workers[0].say(
-      ...[1, 2, 3].map(
-        (rank) =>
-          `info depth 8 seldepth 9 multipv ${rank} score cp 41 nodes 1 nps 1 pv e2e4`,
-      ),
-    ),
-  );
+  await sayLines(workers[0]);
 
   expect(engineSwitch()).toBeChecked();
   expect(screen.getByRole('tabpanel')).toHaveTextContent('+0.41Depth 8/30');
@@ -265,11 +273,10 @@ it('still steps through the moves after an engine setting is chosen', async () =
 });
 
 it('says so when the moves played end the game', async () => {
-  // Given the engine on
-  fakeStockfish();
+  // Given the engine on, with its arrow on the board
   await renderEditor();
-  openEngineTab();
-  fireEvent.click(engineSwitch());
+  await switchOnEngine();
+  expect(arrowPlacement()).toBeDefined();
 
   // When fool's mate is played
   await play('f2', 'f3');
@@ -277,8 +284,74 @@ it('says so when the moves played end the game', async () => {
   await play('g2', 'g4');
   await play('d8', 'h4');
 
-  // Then the engine has nothing to score
+  // Then the engine has nothing to score or point at
+  expect(arrowPlacement()).toBeUndefined();
   expect(screen.getByRole('tabpanel')).toHaveTextContent('the game is over');
+});
+
+const switchOnEngine = async () => {
+  const workers = fakeStockfish();
+  openEngineTab();
+  await pressEngineSwitch();
+  await sayLines(workers[0]);
+  return workers;
+};
+
+const bestLines = () => screen.getByRole('list', { name: 'Best lines' });
+
+const hoverSecondLine = () =>
+  act(async () => {
+    fireEvent.mouseEnter(within(bestLines()).getAllByRole('listitem')[1]);
+  });
+
+const leaveLines = () =>
+  act(async () => {
+    fireEvent.mouseLeave(bestLines());
+  });
+
+const arrowPlacement = () =>
+  document.querySelector('.move-arrow path')?.getAttribute('transform');
+
+it('shows no arrow until the engine is switched on', async () => {
+  await renderEditor();
+  expect(arrowPlacement()).toBeUndefined();
+
+  await switchOnEngine();
+
+  expect(arrowPlacement()).toBeDefined();
+});
+
+it('points the arrow at the best line, or the line hovered', async () => {
+  // Given the engine on, with the arrow on its best line
+  await renderEditor();
+  await switchOnEngine();
+  const best = arrowPlacement();
+
+  // When the second line is hovered
+  await hoverSecondLine();
+
+  // Then the arrow moves to it, and back once the mouse leaves
+  expect(arrowPlacement()).not.toBe(best);
+  await leaveLines();
+  expect(arrowPlacement()).toBe(best);
+});
+
+it('forgets the line hovered when the engine is switched off', async () => {
+  // Given the second line hovered
+  await renderEditor();
+  const workers = await switchOnEngine();
+  const best = arrowPlacement();
+  await hoverSecondLine();
+  expect(arrowPlacement()).not.toBe(best);
+
+  // When the engine is switched off and on without moving the mouse
+  await pressEngineSwitch();
+  expect(arrowPlacement()).toBeUndefined();
+  await pressEngineSwitch();
+  await sayLines(workers[1]);
+
+  // Then the arrow is back on the best line
+  expect(arrowPlacement()).toBe(best);
 });
 
 it('plays a book move onto the board and into the tree', async () => {

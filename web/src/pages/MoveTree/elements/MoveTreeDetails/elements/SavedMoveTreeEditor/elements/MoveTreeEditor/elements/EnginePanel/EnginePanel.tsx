@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
+import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
@@ -7,7 +8,13 @@ import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatus
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import './EnginePanel.css';
 
-export function EnginePanel({ engine }: { engine: Engine }) {
+type EnginePanelProps = {
+  fen: string;
+  engine: Engine;
+  onHoverLine: (index: number | undefined) => void;
+};
+
+export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
   const [showOptions, setShowOptions] = useState(false);
   const { settings, changeSettings, failed, depth, searching, lines } = engine;
 
@@ -40,12 +47,15 @@ export function EnginePanel({ engine }: { engine: Engine }) {
       )}
       {settings.on &&
         (lines.length > 0 ? (
-          <EngineStatus
-            score={lines[0].score}
-            depth={depth}
-            maxDepth={settings.maxDepth}
-            searching={searching}
-          />
+          <>
+            <EngineStatus
+              score={lines[0].score}
+              depth={depth}
+              maxDepth={settings.maxDepth}
+              searching={searching}
+            />
+            <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
+          </>
         ) : searching ? (
           <EngineStatusLoading />
         ) : (
