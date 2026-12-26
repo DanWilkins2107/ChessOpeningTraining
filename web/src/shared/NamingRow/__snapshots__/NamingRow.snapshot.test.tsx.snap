@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NamingRow > matches snapshot 1`] = `
+<div>
+  <form
+    class="naming-row"
+  >
+    <div
+      class="naming-row-fields"
+    >
+      <input
+        aria-label="Name"
+      />
+    </div>
+    <p
+      class="error-message"
+      role="alert"
+    >
+      Name taken
+    </p>
+  </form>
+</div>
+`;
+
+exports[`NamingRow > matches snapshot when compact and plain 1`] = `
+<div>
+  <form
+    class="naming-row naming-row-compact naming-row-plain"
+  >
+    <div
+      class="naming-row-fields"
+    >
+      <input
+        aria-label="Name"
+      />
+    </div>
+  </form>
+</div>
+`;

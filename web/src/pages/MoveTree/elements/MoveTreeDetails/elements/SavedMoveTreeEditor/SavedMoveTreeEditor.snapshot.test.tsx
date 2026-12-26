@@ -6,7 +6,14 @@ import { SavedMoveTreeEditor } from './SavedMoveTreeEditor';
 describe('SavedMoveTreeEditor', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      withQueryClient(<SavedMoveTreeEditor name="Italian" side="white" />),
+      withQueryClient(
+        <SavedMoveTreeEditor
+          id="e5f6"
+          name="Italian"
+          side="white"
+          refetch={() => Promise.resolve()}
+        />,
+      ),
     );
     expect(container).toMatchSnapshot();
   });
