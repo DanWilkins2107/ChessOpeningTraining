@@ -6,7 +6,7 @@ import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import { RepertoireTree } from './elements/RepertoireTree/RepertoireTree';
 import { useNamingRow } from './shared/useNamingRow/useNamingRow';
-import { useRepertoire } from './shared/useRepertoire/useRepertoire';
+import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 
 export function RepertoireList() {
   const { folders, move_trees, refetch } = useRepertoire();

@@ -17,10 +17,6 @@
 }
 
 .play-progress-count {
-  margin-top: 2px;
-}
-
-.play-progress[data-tone='accent'] .play-progress-count {
   margin-top: var(--gap-sm);
 }
 
@@ -49,38 +45,28 @@
 
 @media (max-width: 760px) {
   .play-progress {
-    padding: 12px 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    padding: 12px 16px;
   }
 
-  .play-progress-heading,
   .play-progress-count {
-    display: inline-block;
-    margin: 0 10px 0 0;
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-heading {
-    margin-right: var(--gap-md);
-  }
-
-  .play-progress[data-tone='accent'] .play-progress-count {
     margin-top: 0;
   }
 
+  /* The count says the same in less room. */
   .play-progress-segments {
-    margin-top: 8px;
+    display: none;
   }
 }
 
 @media (max-width: 760px) and (max-height: 780px) {
   .play-progress {
-    padding: 6px 12px 10px;
+    padding: 8px 12px;
   }
 
   .play-progress-heading {
     font-size: var(--text-base);
-  }
-
-  .play-progress-segments {
-    margin-top: 4px;
   }
 }
