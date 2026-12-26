@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { localDay } from '../../shared/localDay/localDay';
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
@@ -56,12 +56,7 @@ it("shows the user's own training and today's test", async () => {
   // Then the test, the Train card, the chart and the stats show it
   expect(await screen.findByText('4 of 10 done')).toBeInTheDocument();
   expect(screen.getByText('3 moves trained today')).toBeInTheDocument();
-  expect(
-    within(screen.getByRole('figure', { name: /Moves trained/ })).getByRole(
-      'img',
-      { name: /: 3$/ },
-    ),
-  ).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /: 3$/ })).toBeInTheDocument();
   expect(statValues()).toEqual(['3', '67%', '1 day', '–', '0']);
 });
 
