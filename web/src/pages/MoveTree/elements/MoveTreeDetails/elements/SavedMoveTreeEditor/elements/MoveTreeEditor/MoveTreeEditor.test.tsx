@@ -536,6 +536,10 @@ it('plays from the start FEN on the board and in the book', async () => {
   // And so is the comment box
   fireEvent.click(nav('Editing tools'));
   expect(screen.getByRole('textbox')).toHaveAccessibleName('Comment on 5. d4');
+
+  // And so is a new tree's name
+  fireEvent.click(nav('New tree'));
+  expect(screen.getByLabelText('Name')).toHaveValue('Italian: 5. d4');
 });
 
 it('starts a new tree from the current move, not the last one', async () => {
