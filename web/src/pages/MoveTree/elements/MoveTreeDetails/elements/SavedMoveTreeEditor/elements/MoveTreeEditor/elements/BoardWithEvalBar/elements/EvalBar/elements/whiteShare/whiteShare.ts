@@ -1,4 +1,4 @@
-import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
+import type { EngineScore } from '../../../../../../shared/EngineScore/EngineScore';
 
 const STEEPNESS = 0.004;
 

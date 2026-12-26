@@ -1,9 +1,9 @@
 import { useMemo, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { BoardWithEvalBar } from './elements/BoardWithEvalBar/BoardWithEvalBar';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
-import { EvalBar } from './elements/EvalBar/EvalBar';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -61,20 +61,15 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <div className="move-tree-editor-board-row">
-            {engine.settings.on && (
-              <EvalBar score={engine.lines[0]?.score} orientation={side} />
-            )}
-            <div className="move-tree-editor-board-squares">
-              <Board
-                position={position}
-                orientation={side}
-                animatePieces
-                showMoveHints
-                onMove={(move) => dispatch({ type: 'play', move })}
-              />
-            </div>
-          </div>
+          <BoardWithEvalBar engine={engine} orientation={side}>
+            <Board
+              position={position}
+              orientation={side}
+              animatePieces
+              showMoveHints
+              onMove={(move) => dispatch({ type: 'play', move })}
+            />
+          </BoardWithEvalBar>
           <MoveNav
             canBack={state.ply > 0}
             canForward={editorReducer(state, { type: 'forward' }) !== state}

@@ -1,0 +1,9 @@
+.board-with-eval-bar {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.board-with-eval-bar-squares {
+  flex: 1;
+  min-width: 0;
+}

@@ -41,10 +41,10 @@ exports[`MoveTreeEditor > matches snapshot 1`] = `
           </button>
         </div>
         <div
-          class="move-tree-editor-board-row"
+          class="board-with-eval-bar"
         >
           <div
-            class="move-tree-editor-board-squares"
+            class="board-with-eval-bar-squares"
           >
             <div
               class="board board-interactive"

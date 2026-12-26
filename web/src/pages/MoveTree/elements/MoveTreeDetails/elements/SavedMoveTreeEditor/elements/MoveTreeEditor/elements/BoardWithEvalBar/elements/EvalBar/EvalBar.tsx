@@ -1,7 +1,7 @@
-import { Side } from '../../../../../../../../../../shared/Side/Side';
-import type { EngineScore } from '../../shared/EngineScore/EngineScore';
-import { formatScore } from '../../shared/formatScore/formatScore';
-import { isWhiteAhead } from '../../shared/isWhiteAhead/isWhiteAhead';
+import { Side } from '../../../../../../../../../../../../shared/Side/Side';
+import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
+import { formatScore } from '../../../../shared/formatScore/formatScore';
+import { isWhiteAhead } from '../../../../shared/isWhiteAhead/isWhiteAhead';
 import { whiteShare } from './elements/whiteShare/whiteShare';
 import './EvalBar.css';
 

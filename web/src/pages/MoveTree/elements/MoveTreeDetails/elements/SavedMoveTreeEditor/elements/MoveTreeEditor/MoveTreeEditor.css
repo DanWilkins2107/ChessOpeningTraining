@@ -3,13 +3,3 @@
   flex-direction: column;
   gap: var(--gap-sm);
 }
-
-.move-tree-editor-board-row {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.move-tree-editor-board-squares {
-  flex: 1;
-  min-width: 0;
-}
