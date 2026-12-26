@@ -1,0 +1,45 @@
+.leave-guard {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink);
+}
+
+.leave-guard::backdrop {
+  background: var(--backdrop);
+}
+
+.leave-guard-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  padding: var(--gap-md);
+}
+
+.leave-guard-title {
+  font-size: var(--text-lg);
+}
+
+.leave-guard-detail {
+  margin-top: calc(-1 * var(--gap-sm));
+  color: var(--ink-muted);
+}
+
+.leave-guard-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+}
+
+/* A bottom sheet */
+@media (width <= 600px) {
+  .leave-guard {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+}
