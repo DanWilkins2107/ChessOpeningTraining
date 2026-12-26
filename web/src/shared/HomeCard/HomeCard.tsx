@@ -4,13 +4,20 @@ import {
   HomeCardFrame,
   type HomeCardFrameProps,
 } from '../HomeCardFrame/HomeCardFrame';
+import knight from '../pieces/bN.svg';
+import rook from '../pieces/bR.svg';
 import './HomeCard.css';
+
+const PIECES = {
+  knight: { src: knight, className: 'home-card-piece home-card-knight' },
+  rook: { src: rook, className: 'home-card-piece home-card-rook' },
+};
 
 type Action = { to: string; label: string };
 
 type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
-  piece: string;
+  piece: keyof typeof PIECES;
   heading: string;
   stats: string[];
   action: Action;
@@ -27,11 +34,12 @@ export function HomeCard({
   secondaryAction,
   children,
 }: HomeCardProps) {
+  const { src, className } = PIECES[piece];
   return (
     <HomeCardFrame
       tone={tone}
       heading={heading}
-      watermark={<img src={piece} alt="" className="home-card-piece" />}
+      watermark={<img src={src} alt="" className={className} />}
     >
       {stats.map((stat) => (
         <p key={stat} className="home-card-stat">
