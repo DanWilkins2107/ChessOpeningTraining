@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
@@ -55,7 +55,9 @@ export function MoveTreeEditor({
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
   const { toolsOpen, toggleTools, commentInput, editComment } =
-    useCommentEditing(setState, locked);
+    useCommentEditing(setState);
+
+  const board = useRef<HTMLDivElement>(null);
 
   return (
     <MoveTreeLayout
@@ -63,7 +65,7 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <EditorBoardRow>
+          <EditorBoardRow focusRef={board}>
             <Board
               position={position}
               orientation={side}
@@ -78,12 +80,15 @@ export function MoveTreeEditor({
                 orientation={side}
               />
             </Board>
-            <SaveLockCard
-              lock={lock}
-              onRetry={retrySave}
-              onRevert={revertToSaved}
-              onOverwrite={overwriteSaved}
-            />
+            {lock && (
+              <SaveLockCard
+                lock={lock}
+                focusAfter={board}
+                onRetry={retrySave}
+                onRevert={revertToSaved}
+                onOverwrite={overwriteSaved}
+              />
+            )}
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
@@ -105,7 +110,7 @@ export function MoveTreeEditor({
               <MoveList
                 state={state}
                 setState={setState}
-                onEditComment={editComment}
+                onEditComment={locked ? undefined : editComment}
               />
             </>
           ) : undefined

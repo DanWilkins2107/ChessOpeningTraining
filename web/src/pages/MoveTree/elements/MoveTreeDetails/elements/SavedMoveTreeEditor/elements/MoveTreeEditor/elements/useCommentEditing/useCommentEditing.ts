@@ -3,12 +3,11 @@ import { flushSync } from 'react-dom';
 import { goToLine } from '../../shared/goToLine/goToLine';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 
-export function useCommentEditing(setState: SetEditorState, locked: boolean) {
+export function useCommentEditing(setState: SetEditorState) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
   const editComment = (to: string[]) => {
-    if (locked) return;
     // The box has to be on the page before it can take the focus.
     flushSync(() => {
       setState((current) => goToLine(current, to));

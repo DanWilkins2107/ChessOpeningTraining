@@ -1,12 +1,23 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import './EditorBoardRow.css';
 
-type EditorBoardRowProps = { children: ReactNode };
+type EditorBoardRowProps = {
+  focusRef?: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+};
 
-export function EditorBoardRow({ children }: EditorBoardRowProps) {
+export function EditorBoardRow({ focusRef, children }: EditorBoardRowProps) {
   return (
     <div className="editor-board-row">
-      <div className="editor-board-row-squares">{children}</div>
+      <div
+        ref={focusRef}
+        role="group"
+        aria-label="Board"
+        tabIndex={-1}
+        className="editor-board-row-squares"
+      >
+        {children}
+      </div>
     </div>
   );
 }

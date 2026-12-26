@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react';
+import type { RefObject } from 'react';
 import type { SaveLock } from '../../shared/SaveLock/SaveLock';
 import { CloudIcon } from './elements/CloudIcon/CloudIcon';
 import { ConflictActions } from './elements/ConflictActions/ConflictActions';
@@ -6,7 +8,9 @@ import { SaveFailedActions } from './elements/SaveFailedActions/SaveFailedAction
 import './SaveLockCard.css';
 
 type SaveLockCardProps = {
-  lock: SaveLock | undefined;
+  lock: SaveLock;
+  // Takes the focus when the card goes, if a button in the card had it.
+  focusAfter: RefObject<HTMLElement | null>;
   onRetry: () => void;
   onRevert: () => void;
   onOverwrite: () => void;
@@ -29,16 +33,27 @@ const CONTENT = {
 
 export function SaveLockCard({
   lock,
+  focusAfter,
   onRetry,
   onRevert,
   onOverwrite,
 }: SaveLockCardProps) {
-  if (!lock) return null;
+  const card = useRef<HTMLDivElement>(null);
+
+  // A layout effect's cleanup runs while the focused button is still there.
+  useLayoutEffect(() => {
+    const shownCard = card.current!;
+    const next = focusAfter.current;
+    return () => {
+      if (shownCard.contains(document.activeElement)) next?.focus();
+    };
+  }, [focusAfter]);
+
   const { reason, busy } = lock;
   const { Icon, heading, message } = CONTENT[reason];
 
   return (
-    <div className="save-lock">
+    <div ref={card} className="save-lock">
       <div className="save-lock-card" role="alert">
         <span className="save-lock-badge">
           <Icon className="save-lock-icon" />

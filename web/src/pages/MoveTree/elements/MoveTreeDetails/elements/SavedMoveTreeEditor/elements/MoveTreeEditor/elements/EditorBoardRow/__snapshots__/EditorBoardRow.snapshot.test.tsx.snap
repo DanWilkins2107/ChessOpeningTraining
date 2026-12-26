@@ -6,7 +6,10 @@ exports[`EditorBoardRow > matches snapshot 1`] = `
     class="editor-board-row"
   >
     <div
+      aria-label="Board"
       class="editor-board-row-squares"
+      role="group"
+      tabindex="-1"
     >
       Board
     </div>

@@ -715,7 +715,9 @@ it('turns editing off when saving keeps failing, but not browsing', async () => 
   fireEvent.click(moveButtons()[0]!);
   expect(currentMove()).toBe('e4');
   await play('c7', 'c5');
-  fireEvent.click(listedComment(/^Edit comment on 1\. e4/)!);
+  const comment = listedComment(/^Edit comment on 1\. e4/)!;
+  expect(comment).toHaveAttribute('aria-disabled', 'true');
+  fireEvent.click(comment);
 
   // Then nothing changes, and the editing tools are gone
   expect(listedMoves()).toEqual(['e4', 'd4', 'e5']);
@@ -752,4 +754,39 @@ it('keeps this version after a change in another tab', async () => {
 
   expect(save.mock.calls).toEqual([[{ moves: MOVES_WITH_D4, version: 8 }]]);
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it.each([
+  ['Try again', '57014'],
+  ['Revert to last saved', '57014'],
+  ['Keep my version', CONFLICT],
+])('moves the focus to the board once "%s" unlocks it', async (name, code) => {
+  await renderLockedEditor(code);
+  nav(name).focus();
+
+  await press(name);
+
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Board' })).toHaveFocus();
+});
+
+it('leaves the focus alone on unlocking when it is outside the card', async () => {
+  // Given a save being tried again, with the focus moved to a move since
+  const save = await renderLockedEditor('57014');
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  await press('Try again');
+  const e4 = moveButtons()[0]!;
+  e4.focus();
+
+  // When it saves
+  await act(async () => finish(9));
+
+  // Then the focus stays there
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(e4).toHaveFocus();
 });
