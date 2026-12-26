@@ -69,3 +69,18 @@ it('shows only the app name in the header when the header crashes', () => {
     'Chess Opening Training',
   ]);
 });
+
+it('leaves the app name link to the browser when the header crashes', () => {
+  // Given a crashed header
+  vi.mocked(HeaderNav).mockImplementation(crash);
+  const memoryRouter = renderAt('/account');
+
+  // When the app name is clicked
+  const leftToBrowser = fireEvent.click(
+    screen.getByRole('link', { name: 'Chess Opening Training' }),
+  );
+
+  // Then the router doesn't handle it, so the browser loads the page afresh
+  expect(leftToBrowser).toBe(true);
+  expect(pathOf(memoryRouter)).toBe('/account');
+});
