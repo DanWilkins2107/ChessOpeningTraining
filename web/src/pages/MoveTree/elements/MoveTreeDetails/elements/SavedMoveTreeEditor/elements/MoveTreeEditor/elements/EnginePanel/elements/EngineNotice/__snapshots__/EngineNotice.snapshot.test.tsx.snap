@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EngineNotice > matches snapshot when failed is false 1`] = `
+<div>
+  <div
+    class="engine-notice"
+  >
+    <p>
+      No legal moves: the game is over.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`EngineNotice > matches snapshot when failed is true 1`] = `
+<div>
+  <div
+    class="engine-notice"
+  >
+    <p
+      class="error-message"
+      role="alert"
+    >
+      Couldn't run Stockfish. Switch it off and on to try again.
+    </p>
+  </div>
+</div>
+`;

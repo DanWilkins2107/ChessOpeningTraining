@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
 import {
   bookReply,
   stubLichessBook,
@@ -9,6 +10,7 @@ import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   localStorage.clear();
 });
 
@@ -208,15 +210,24 @@ const openEngineTab = () =>
   fireEvent.click(screen.getByRole('tab', { name: 'Engine' }));
 
 it('keeps the engine off until it is switched on', async () => {
+  const workers = fakeStockfish();
   await renderEditor();
   openEngineTab();
   expect(engineSwitch()).not.toBeChecked();
-  expect(screen.getByRole('tabpanel')).not.toHaveTextContent('Depth');
+  expect(workers).toEqual([]);
 
   fireEvent.click(engineSwitch());
+  act(() =>
+    workers[0].say(
+      ...[1, 2, 3].map(
+        (rank) =>
+          `info depth 8 seldepth 9 multipv ${rank} score cp 41 nodes 1 nps 1 pv e2e4`,
+      ),
+    ),
+  );
 
   expect(engineSwitch()).toBeChecked();
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Depth 1/30');
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('+0.41Depth 8/30');
 });
 
 it('shows the eval bar only while the engine is on', async () => {
@@ -234,6 +245,7 @@ it('shows the eval bar only while the engine is on', async () => {
 
 it('still steps through the moves after the engine is switched on', async () => {
   // Given 1. e4, with the switch just pressed and still focused
+  fakeStockfish();
   await renderEditor();
   await play('e2', 'e4');
   openEngineTab();
@@ -267,6 +279,7 @@ it('still steps through the moves after an engine setting is chosen', async () =
 
 it('says so when the moves played end the game', async () => {
   // Given the engine on
+  fakeStockfish();
   await renderEditor();
   openEngineTab();
   fireEvent.click(engineSwitch());

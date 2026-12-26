@@ -3,5 +3,7 @@ package-lock.json
 coverage
 .stryker-tmp
 reports
+# Not ours
+web/public/stockfish
 # Built by npm run email:build
 supabase/templates/built
