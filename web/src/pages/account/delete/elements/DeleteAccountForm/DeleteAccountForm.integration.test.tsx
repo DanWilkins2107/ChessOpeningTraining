@@ -1,5 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import {
+  holdCaptcha,
+  passCaptchaWith,
+} from '../../../../../tests-shared/captchaChecks';
 import { failRequestsTo } from '../../../../../tests-shared/failRequestsTo';
 import { pathOf, renderSettledAt } from '../../../../../tests-shared/renderAt';
 import {
@@ -19,10 +23,14 @@ afterEach(() => {
 const deleteButton = () =>
   screen.findByRole('button', { name: 'Delete account' }, HASHING_WAIT);
 
-async function deleteWith(password: string) {
+async function enterPassword(password: string) {
   fireEvent.change(await screen.findByLabelText('Password', {}, HASHING_WAIT), {
     target: { value: password },
   });
+}
+
+async function deleteWith(password: string) {
+  await enterPassword(password);
   fireEvent.click(await deleteButton());
 }
 
@@ -78,7 +86,7 @@ it('disables delete until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(await deleteButton()).toBeDisabled();
   await refusal();
-  expect(await deleteButton()).toBeEnabled();
+  await vi.waitFor(async () => expect(await deleteButton()).toBeEnabled());
 });
 
 it('says so when the server fails to delete the account', async () => {
@@ -161,4 +169,38 @@ it('leaves no way back to the delete account page', async () => {
 
   // Then the delete account page is not in their history
   expect(pathOf(memoryRouter)).not.toBe('/account/delete');
+});
+
+it('keeps delete disabled until the captcha passes', async () => {
+  // Given a signed-in user on their delete account page, with the captcha still
+  // checking
+  holdCaptcha();
+  await signedInOnDeletePage(keeping);
+
+  // When they enter their password
+  await enterPassword(keeping.credentials.password);
+
+  // Then they cannot delete yet
+  expect(await deleteButton()).toBeDisabled();
+});
+
+it('sends a new captcha token with each attempt', async () => {
+  // Given a signed-in user whose first attempt was refused
+  passCaptchaWith('first-token', 'second-token');
+  await signedInOnDeletePage(keeping);
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const confirm = vi.spyOn(supabase.auth, 'signInWithPassword');
+  await deleteWith('not-their-password');
+  await refusal();
+  await vi.waitFor(async () => expect(await deleteButton()).toBeEnabled());
+
+  // When they try again
+  fireEvent.click(await deleteButton());
+
+  // Then each attempt sent its own token
+  await vi.waitFor(() => expect(confirm).toHaveResolvedTimes(2), HASHING_WAIT);
+  expect(
+    confirm.mock.calls.map(([{ options }]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
 });
