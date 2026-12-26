@@ -1,5 +1,4 @@
 import { HomeCard } from '../../../../../../shared/HomeCard/HomeCard';
-import knight from '../../../../../../shared/pieces/bN.svg';
 import { TRAIN_ROUTE_PATH } from '../../../../../train/router.constants';
 import { TRAIN_CARD_HEADING } from './TrainCard.constants';
 
@@ -23,7 +22,7 @@ export function TrainCard({
   return (
     <HomeCard
       tone="accent"
-      piece={knight}
+      piece="knight"
       heading={TRAIN_CARD_HEADING}
       stats={[progressText(daysSinceLastTrained, movesTrainedToday)]}
       action={{ to: TRAIN_ROUTE_PATH, label: 'Start training' }}

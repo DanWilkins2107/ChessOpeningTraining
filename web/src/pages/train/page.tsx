@@ -1,5 +1,4 @@
 import { HomeCard } from '../../shared/HomeCard/HomeCard';
-import knight from '../../shared/pieces/bN.svg';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../train-choose/router.constants';
 import { TRAIN_SESSION_ROUTE_PATH } from '../train-session/router.constants';
 import { DailyTestPanel } from './elements/DailyTestPanel/DailyTestPanel';
@@ -16,7 +15,7 @@ export function Training() {
       <DailyTestPanel test={STUB_DAILY_TEST} />
       <HomeCard
         tone="accent"
-        piece={knight}
+        piece="knight"
         heading="Train"
         stats={[`${STUB_MOVES_TODAY} moves trained today`]}
         action={{ to: TRAIN_CHOOSE_ROUTE_PATH, label: 'Choose what to train' }}

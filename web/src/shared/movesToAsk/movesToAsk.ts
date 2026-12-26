@@ -7,10 +7,11 @@ import { otherSide } from '../otherSide/otherSide';
 
 export function movesToAsk(
   tree: MoveNode[],
-  { type, side, path }: Exercise,
+  { type, side, startFen, path }: Exercise,
 ): ReturnType<typeof askedMoves> {
-  if (type === 'line') return askedMoves(side, tree, path);
-  if (type === 'otherColour') return askedMoves(otherSide(side), tree, path);
+  if (type === 'line') return askedMoves(side, tree, path, startFen);
+  if (type === 'otherColour')
+    return askedMoves(otherSide(side), tree, path, startFen);
   return movesAfter(tree, path).map((node) => ({
     path: [...path, node.san],
     confidence: node.confidence ?? 0,
