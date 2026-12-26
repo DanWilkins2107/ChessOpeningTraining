@@ -9,6 +9,11 @@ function newPasswordFocused() {
   );
 }
 
+// The captcha is Cloudflare's iframe, so presses in it can't be seen from here.
+function captchaFocused() {
+  return Boolean(document.activeElement?.closest('.captcha'));
+}
+
 export function usePasswordFocused() {
   const [focused, setFocused] = useState(false);
 
@@ -18,7 +23,13 @@ export function usePasswordFocused() {
     let pressed = false;
 
     function update() {
-      if (!pressed) setFocused(newPasswordFocused());
+      // Moving the captcha while it's being pressed would make the press miss.
+      if (!pressed && !captchaFocused()) setFocused(newPasswordFocused());
+    }
+
+    // An iframe taking the focus only shows as the active element after this.
+    function updateOnceMoved() {
+      setTimeout(update);
     }
 
     function press() {
@@ -39,7 +50,7 @@ export function usePasswordFocused() {
     document.addEventListener('mousedown', press, options);
     document.addEventListener('mouseup', release, options);
     document.addEventListener('focusin', update, options);
-    document.addEventListener('focusout', update, options);
+    document.addEventListener('focusout', updateOnceMoved, options);
     return () => listeners.abort();
   }, []);
 

@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { TextInput } from '../../../TextInput/TextInput';
 import { usePasswordFocused } from './usePasswordFocused';
@@ -15,6 +21,9 @@ function Form() {
         autoComplete="new-password"
       />
       <output>{focused ? 'focused' : 'not focused'}</output>
+      <div className="captcha">
+        <iframe title="Captcha" />
+      </div>
       <button type="button">Submit</button>
     </form>
   );
@@ -73,7 +82,7 @@ it('is not focused once focus is on another field', () => {
   expect(state()).toBe('not focused');
 });
 
-it('is not focused once the field loses focus to nothing', () => {
+it('is not focused once the field loses focus to nothing', async () => {
   // Given the password focused
   renderWithPasswordFocused();
 
@@ -81,7 +90,7 @@ it('is not focused once the field loses focus to nothing', () => {
   act(() => newPasswordField().blur());
 
   // Then it is no longer focused
-  expect(state()).toBe('not focused');
+  await waitFor(() => expect(state()).toBe('not focused'));
 });
 
 it.each(['pointerUp', 'pointerCancel'] as const)(
@@ -116,3 +125,22 @@ it('waits for a tap to end, though its focus moves after pointerup', () => {
   fireEvent.mouseUp(pressTarget());
   expect(state()).toBe('not focused');
 });
+
+it.each([
+  { from: 'Password', expected: 'focused' },
+  { from: 'Email', expected: 'not focused' },
+])(
+  'stays $expected when the captcha takes the focus from $from',
+  async ({ from, expected }) => {
+    // Given a focused field
+    render(<Form />);
+    focus(screen.getByLabelText(from));
+
+    // When the captcha takes the focus
+    focus(screen.getByTitle('Captcha'));
+    await act(() => new Promise((resolve) => setTimeout(resolve)));
+
+    // Then nothing changes, so the captcha doesn't move
+    expect(state()).toBe(expected);
+  },
+);
