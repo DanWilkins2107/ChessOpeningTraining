@@ -55,7 +55,7 @@ export function Tabs({ label, tabs }: TabsProps) {
           className="tabs-panel"
         >
           {/* Keeps a hidden tab's state but stops its effects, so it fetches nothing */}
-          <Activity mode={index === selected ? 'visible' : 'hidden'}>
+          <Activity mode={index === selected ? undefined : 'hidden'}>
             {tab.content}
           </Activity>
         </div>
