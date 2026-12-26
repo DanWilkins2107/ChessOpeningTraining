@@ -18,6 +18,7 @@ const neverSettles = () => new Promise<never>(() => {});
 
 it('leaves other queries loading', async () => {
   // Given loaded confidences and another query still loading
+
   // mock-reason: the test stack runs without the edge runtime, so train-moves can't be called for real.
   vi.spyOn(window, 'fetch').mockImplementation(neverSettles);
   const user = buildUser();
