@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import type { RefObject } from 'react';
 import type { SaveLock } from '../../shared/SaveLock/SaveLock';
 import { CloudIcon } from './elements/CloudIcon/CloudIcon';
 import { ConflictActions } from './elements/ConflictActions/ConflictActions';
@@ -9,8 +7,6 @@ import './SaveLockCard.css';
 
 type SaveLockCardProps = {
   lock: SaveLock | undefined;
-  // Takes the focus when the card goes, if a button in the card had it.
-  focusAfter: RefObject<HTMLElement | null>;
   onRetry: () => void;
   onRevert: () => void;
   onOverwrite: () => void;
@@ -33,23 +29,10 @@ const CONTENT = {
 
 export function SaveLockCard({
   lock,
-  focusAfter,
   onRetry,
   onRevert,
   onOverwrite,
 }: SaveLockCardProps) {
-  const locked = lock !== undefined;
-
-  useEffect(() => {
-    if (!locked) return;
-    const next = focusAfter.current;
-    // Taking the card away drops its focus to the body. Focus anywhere else
-    // means the user has moved on, so it is left alone.
-    return () => {
-      if (document.activeElement === document.body) next?.focus();
-    };
-  }, [locked, focusAfter]);
-
   if (!lock) return null;
   const { reason, busy } = lock;
   const { Icon, heading, message } = CONTENT[reason];

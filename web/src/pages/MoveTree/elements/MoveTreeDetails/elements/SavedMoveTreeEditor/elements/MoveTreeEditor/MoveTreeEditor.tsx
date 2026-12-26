@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
@@ -57,15 +57,13 @@ export function MoveTreeEditor({
   const { toolsOpen, toggleTools, commentInput, editComment } =
     useCommentEditing(setState, locked);
 
-  const board = useRef<HTMLDivElement>(null);
-
   return (
     <MoveTreeLayout
       fullHeightPanel
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <EditorBoardRow engine={engine} orientation={side} focusRef={board}>
+          <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <Board
               position={position}
               orientation={side}
@@ -82,7 +80,6 @@ export function MoveTreeEditor({
             </Board>
             <SaveLockCard
               lock={lock}
-              focusAfter={board}
               onRetry={retrySave}
               onRevert={revertToSaved}
               onOverwrite={overwriteSaved}

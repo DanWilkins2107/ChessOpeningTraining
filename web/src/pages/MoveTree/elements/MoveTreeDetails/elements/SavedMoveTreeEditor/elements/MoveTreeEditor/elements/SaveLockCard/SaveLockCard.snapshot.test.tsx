@@ -9,7 +9,6 @@ describe('SaveLockCard', () => {
       const { container } = render(
         <SaveLockCard
           lock={{ reason, busy: false }}
-          focusAfter={{ current: null }}
           onRetry={() => {}}
           onRevert={() => {}}
           onOverwrite={() => {}}
