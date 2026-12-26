@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { TitleName } from './TitleName';
 
@@ -88,15 +88,35 @@ it('follows the window as the name stops and starts fitting', () => {
   expect(fullName()).not.toBeInTheDocument();
 });
 
-it('stops following the window once gone', () => {
+it('becomes a button when the web font loads and the name stops fitting', () => {
+  // Given a name that fits in the fallback font
+  renderName({ textWidth: 200 });
+
+  // When the wider web font loads
+  setTextWidth(201);
+  act(() => {
+    document.fonts.dispatchEvent(new Event('loadingdone'));
+  });
+
+  // Then it can be pressed
+  expect(nameButton()).toBeInTheDocument();
+});
+
+it('stops following the window and web font once gone', () => {
   // Given a name that has left the page
   const { unmount } = renderName({ textWidth: 201 });
   // mock-reason: a leftover listener shows nowhere on the page.
   const removed = vi.spyOn(window, 'removeEventListener');
+  // mock-reason: a leftover listener shows nowhere on the page.
+  const fontsRemoved = vi.spyOn(document.fonts, 'removeEventListener');
   unmount();
 
-  // Then nothing still listens for a resize
+  // Then nothing still listens for a resize or a font
   expect(removed).toHaveBeenCalledWith('resize', expect.any(Function));
+  expect(fontsRemoved).toHaveBeenCalledWith(
+    'loadingdone',
+    expect.any(Function),
+  );
 });
 
 it('closes on a press elsewhere, even if the button never had focus', () => {

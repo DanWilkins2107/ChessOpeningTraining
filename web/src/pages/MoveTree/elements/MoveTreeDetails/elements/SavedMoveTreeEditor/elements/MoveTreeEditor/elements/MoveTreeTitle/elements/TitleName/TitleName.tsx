@@ -20,7 +20,12 @@ export function TitleName({ name }: TitleNameProps) {
     };
     measure();
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    // The web font can swap in after this renders, changing the name's width.
+    document.fonts.addEventListener('loadingdone', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      document.fonts.removeEventListener('loadingdone', measure);
+    };
   }, [name]);
 
   useEffect(() => {
