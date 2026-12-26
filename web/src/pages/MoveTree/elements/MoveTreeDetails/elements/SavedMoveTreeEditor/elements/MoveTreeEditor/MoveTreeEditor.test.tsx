@@ -230,6 +230,20 @@ it('keeps the engine off until it is switched on', async () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent('+0.41Depth 8/30');
 });
 
+it('shows the eval bar only while the engine is on', async () => {
+  fakeStockfish();
+  const evalBar = () => screen.queryByRole('meter', { name: 'Evaluation' });
+  await renderEditor();
+  openEngineTab();
+  expect(evalBar()).not.toBeInTheDocument();
+
+  fireEvent.click(engineSwitch());
+  expect(evalBar()).toBeInTheDocument();
+
+  fireEvent.click(engineSwitch());
+  expect(evalBar()).not.toBeInTheDocument();
+});
+
 it('still steps through the moves after the engine is switched on', async () => {
   // Given 1. e4, with the switch just pressed and still focused
   fakeStockfish();

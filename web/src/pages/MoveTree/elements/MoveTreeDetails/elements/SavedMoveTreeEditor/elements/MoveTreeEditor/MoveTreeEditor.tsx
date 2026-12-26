@@ -64,7 +64,7 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <EditorBoardRow>
+          <EditorBoardRow engine={engine} orientation={side}>
             <Board
               position={position}
               orientation={side}
