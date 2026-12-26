@@ -56,3 +56,14 @@
   background: var(--result-white-ink);
   color: var(--surface-raised);
 }
+
+.logo-file {
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo-file svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

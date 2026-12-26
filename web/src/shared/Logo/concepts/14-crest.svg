@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <clipPath id="14-crest-left"><path d="M0 0H24V48H0Z"/></clipPath>
+    <clipPath id="14-crest-right"><path d="M24 0H48V48H24Z"/></clipPath>
+    <path id="14-crest-shield" d="M24 2.500C18 5.800 10.500 6.600 4 5.200V24C4 35 12 42.300 24 46.500C36 42.300 44 35 44 24V5.200C37.500 6.600 30 5.800 24 2.500Z"/>
+    <path id="14-crest-rook" d="M12 11H17V15H21.500V11H26.500V15H31V11H36V19.500L31 23C31 27 31.600 29.500 34.500 32V36.500H13.500V32C16.400 29.500 17 27 17 23L12 19.500Z"/>
+  </defs>
+  <use href="#14-crest-shield" fill="#2f7a57" clip-path="url(#14-crest-left)"/>
+  <use href="#14-crest-shield" fill="#ffbf1f" clip-path="url(#14-crest-right)"/>
+  <use href="#14-crest-rook" fill="#ffffff" clip-path="url(#14-crest-left)"/>
+  <use href="#14-crest-rook" fill="#256247" clip-path="url(#14-crest-right)"/>
+  <use href="#14-crest-shield" fill="none" stroke="#256247" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

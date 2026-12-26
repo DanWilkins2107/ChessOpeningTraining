@@ -118,7 +118,26 @@ export const LOGOS: Record<
   },
 };
 
+/* Round two: one hand-written SVG file per concept, keyed by file name. */
+const files = import.meta.glob<string>('./concepts/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const svgFor = (id: string) => files[`./concepts/${id}.svg`];
+
 export function Logo({ id, size }: { id: string; size: number }) {
+  const file = svgFor(id);
+  if (file) {
+    return (
+      <span
+        className="logo-file"
+        aria-hidden="true"
+        style={{ width: size, height: size }}
+        dangerouslySetInnerHTML={{ __html: file }}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 48 48"

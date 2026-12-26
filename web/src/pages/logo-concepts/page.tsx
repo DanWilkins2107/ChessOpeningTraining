@@ -1,23 +1,25 @@
 import { useSearchParams } from 'react-router-dom';
-import { LOGOS, Logo } from '../../shared/Logo/Logo';
+import { Logo } from '../../shared/Logo/Logo';
+import { CONCEPTS } from '../../shared/Logo/concepts';
 import './page.css';
 
-/* Prototype only: compares the logo concepts. ?logo=<id> shows one, and puts
-   it in the real header above. */
+const PER_PAGE = 10;
+
+/* Prototype only: compares the round two concepts. ?page=1 and ?page=2 show ten
+   each. ?logo=<id> puts one in the real header above. */
 export function LogoConcepts() {
-  const picked = useSearchParams()[0].get('logo');
-  const entries = Object.entries(LOGOS);
-  const shown = picked ? entries.filter(([id]) => id === picked) : entries;
+  const page = Number(useSearchParams()[0].get('page') ?? 1);
+  const shown = CONCEPTS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   return (
-    <div className={picked ? 'logo-one' : 'logo-grid'}>
-      {shown.map(([id, { name, idea }]) => (
+    <div className="logo-grid">
+      {shown.map(({ id, name, idea }) => (
         <section key={id} className="logo-card">
           <h2>
-            {entries.findIndex(([key]) => key === id) + 1}. {name}
+            {Number(id.slice(0, 2))}. {name}
           </h2>
           <p>{idea}</p>
           <div className="logo-big">
-            <Logo id={id} size={picked ? 200 : 112} />
+            <Logo id={id} size={128} />
           </div>
           <div className="logo-lockup">
             <Logo id={id} size={28} /> Chess Opening Training
