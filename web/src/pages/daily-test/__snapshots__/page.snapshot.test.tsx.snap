@@ -902,6 +902,7 @@ exports[`DailyTestPage > matches snapshot 1`] = `
           </h2>
           <p
             class="prompt-title-detail"
+            title="Scotch Game"
           >
             Scotch Game
           </p>
