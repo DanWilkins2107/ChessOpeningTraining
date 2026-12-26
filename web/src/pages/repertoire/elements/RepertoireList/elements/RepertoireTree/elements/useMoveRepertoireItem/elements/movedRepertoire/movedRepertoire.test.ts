@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Repertoire } from '../../../../../../shared/Repertoire/Repertoire';
+import type { Repertoire } from '../../../../../../../../../../shared/Repertoire/Repertoire';
 import { movedRepertoire } from './movedRepertoire';
 
 const repertoire = (): Repertoire => ({

@@ -2,7 +2,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import type { ChosenMoveTreesState } from './elements/ChosenMoveTreesState/ChosenMoveTreesState';
+import type { ChosenMoveTreesState } from '../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
 import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../../shared/Side/Side';
