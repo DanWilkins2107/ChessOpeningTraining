@@ -758,6 +758,7 @@ exports[`TrainSession > matches snapshot 1`] = `
           </h2>
           <p
             class="prompt-title-detail"
+            title="Play the line as White"
           >
             Play the line as White
           </p>

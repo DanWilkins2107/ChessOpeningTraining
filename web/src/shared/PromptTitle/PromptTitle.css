@@ -28,9 +28,13 @@
   line-height: 1.2;
 }
 
+/* At most two lines, so a long name can't make the panel taller than the board. */
 .prompt-title-detail {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
   color: var(--ink-muted);
 }
 
@@ -38,6 +42,11 @@
   /* Cut short to one line, so the panel keeps its height. */
   .prompt-title-text {
     white-space: nowrap;
+  }
+
+  .prompt-title-detail {
+    display: block;
+    text-overflow: ellipsis;
   }
 
   .prompt-title-king {

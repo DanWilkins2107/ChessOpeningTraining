@@ -17,7 +17,9 @@ export function PromptTitle({ side, heading, detail }: PromptTitleProps) {
       </span>
       <div className="prompt-title-text">
         <h2 className="prompt-title-heading">{heading}</h2>
-        <p className="prompt-title-detail">{detail}</p>
+        <p className="prompt-title-detail" title={detail}>
+          {detail}
+        </p>
       </div>
     </div>
   );
