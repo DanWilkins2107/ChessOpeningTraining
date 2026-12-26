@@ -13,7 +13,7 @@ import {
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { localDay } from '../../../../../../../../shared/localDay/localDay';
 import { useDailyTest } from './useDailyTest';
-import { failRequestsTo } from '../../../../../../tests-shared/failRequestsTo';
+import { failRequestsTo } from '../../../../../../../../tests-shared/failRequestsTo';
 
 afterEach(() => {
   vi.restoreAllMocks();

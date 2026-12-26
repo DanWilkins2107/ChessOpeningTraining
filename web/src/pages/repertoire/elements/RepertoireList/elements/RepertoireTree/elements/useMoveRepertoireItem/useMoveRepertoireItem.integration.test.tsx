@@ -6,9 +6,9 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { authSettled } from '../../../../../../../../tests-shared/authSettled';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
-import { failRequestsTo } from '../../../../../../tests-shared/failRequestsTo';
-import { insertRow } from '../../../../../../tests-shared/insertRow';
-import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
+import { failRequestsTo } from '../../../../../../../../tests-shared/failRequestsTo';
+import { insertRow } from '../../../../../../../../tests-shared/insertRow';
+import { useRepertoire } from '../../../../../../../../shared/useRepertoire/useRepertoire';
 import { useMoveRepertoireItem } from './useMoveRepertoireItem';
 
 afterEach(() => {

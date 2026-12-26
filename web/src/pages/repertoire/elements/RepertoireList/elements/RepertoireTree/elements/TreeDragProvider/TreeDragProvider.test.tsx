@@ -72,9 +72,13 @@ function renderTree(onDrop = vi.fn()) {
       <ul>
         {folderItem(nestingLondon)}
         {folderItem(caroKann)}
-        <MoveTreeItem moveTree={buildRepertoireMoveTree({ id: 't2' })} />
+        <MoveTreeItem
+          moveTree={buildRepertoireMoveTree({ id: 't2' })}
+          refetch={() => Promise.resolve()}
+        />
         <MoveTreeItem
           moveTree={buildRepertoireMoveTree({ id: 't3', name: 'Sicilian' })}
+          refetch={() => Promise.resolve()}
         />
       </ul>
     </TreeDragProvider>,
@@ -329,7 +333,11 @@ it('still drops a row that moved in the list mid-drag', () => {
   // Given Scotch is lifted, below London
   const onDrop = vi.fn();
   const scotch = (
-    <MoveTreeItem key="t2" moveTree={buildRepertoireMoveTree({ id: 't2' })} />
+    <MoveTreeItem
+      key="t2"
+      moveTree={buildRepertoireMoveTree({ id: 't2' })}
+      refetch={() => Promise.resolve()}
+    />
   );
   const tree = (rows: ReactNode[]) => (
     <TreeDragProvider onDrop={onDrop}>
@@ -421,11 +429,11 @@ it('neither follows the link nor toggles the folder when the handle is clicked',
   renderTree();
 
   // When the handles of Scotch and London are clicked
-  const followed = fireEvent.click(handleOf('Scotch'));
+  fireEvent.click(handleOf('Scotch'));
   fireEvent.click(handleOf('London'));
 
-  // Then the link is not followed, and London stays closed
-  expect(followed).toBe(false);
+  // Then Scotch's handle is outside its link, and London stays closed
+  expect(handleOf('Scotch').closest('a')).toBeNull();
   expect(screen.getByRole('button', { name: 'London' })).toHaveAttribute(
     'aria-expanded',
     'false',
