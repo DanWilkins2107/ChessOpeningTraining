@@ -12,11 +12,6 @@ exports[`TrainSession > matches snapshot 1`] = `
         class="play-progress"
         data-tone="accent"
       >
-        <img
-          alt=""
-          class="play-progress-piece"
-          src="/src/shared/pieces/bR.svg"
-        />
         <h1
           class="play-progress-heading"
         >
