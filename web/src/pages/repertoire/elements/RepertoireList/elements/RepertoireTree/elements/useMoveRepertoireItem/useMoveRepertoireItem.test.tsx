@@ -65,6 +65,16 @@ function renderHeldMoves() {
   };
 }
 
+// Caro-Kann dropped before London, then Slav before Caro-Kann, with the first
+// save under way.
+async function renderTwoHeldMoves() {
+  const held = renderHeldMoves();
+  await held.dropBefore('Caro-Kann', 'London');
+  await held.dropBefore('Slav', 'Caro-Kann');
+  await waitFor(() => expect(held.saves()).toHaveLength(1));
+  return held;
+}
+
 const saved = () => new Response(null, { status: 204 });
 
 it('shows the new order before it saves, then refetches', async () => {
@@ -88,12 +98,9 @@ it('shows the new order before it saves, then refetches', async () => {
 
 it('refetches once, after the last of several moves has saved', async () => {
   // Given two moves made in quick succession
-  const { saves, refetches, dropBefore } = renderHeldMoves();
-  await dropBefore('Caro-Kann', 'London');
-  await dropBefore('Slav', 'Caro-Kann');
+  const { saves, refetches } = await renderTwoHeldMoves();
 
   // When the first is saved
-  await waitFor(() => expect(saves()).toHaveLength(1));
   saves()[0].answer(saved());
 
   // Then the second is sent, with no refetch yet
@@ -109,10 +116,7 @@ it('refetches once, after the last of several moves has saved', async () => {
 
 it('puts back the order from before the first move to fail', async () => {
   // Given two moves made in quick succession
-  const { saves, refetches, order, dropBefore } = renderHeldMoves();
-  await dropBefore('Caro-Kann', 'London');
-  await dropBefore('Slav', 'Caro-Kann');
-  await waitFor(() => expect(saves()).toHaveLength(1));
+  const { saves, refetches, order } = await renderTwoHeldMoves();
 
   // When the first fails to save
   saves()[0].answer(Response.json({ message: 'no' }, { status: 403 }));
