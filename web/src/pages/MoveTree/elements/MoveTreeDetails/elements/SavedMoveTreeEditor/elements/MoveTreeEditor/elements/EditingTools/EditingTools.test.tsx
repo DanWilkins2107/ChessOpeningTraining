@@ -1,35 +1,34 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
+import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import {
+  editorState,
+  heldEditorState,
+  ITALIAN,
+} from '../../../../../../../../tests-shared/editorState';
+import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { EditingTools } from './EditingTools';
 
-type ToolsProps = { canDelete: boolean; onDelete: () => void };
+type ToolsProps = { state: EditorState; setState: SetEditorState };
 
-function Tools({ canDelete, onDelete }: ToolsProps) {
+function Tools({ state, setState }: ToolsProps) {
   const [open, setOpen] = useState(false);
   return (
     <EditingTools
+      state={state}
+      setState={setState}
       open={open}
       onToggle={() => setOpen(!open)}
-      canMakeMainLine={false}
-      canPromote={false}
-      canDelete={canDelete}
-      onMakeMainLine={() => {}}
-      onPromote={() => {}}
-      onDelete={onDelete}
-      commentBox={{
-        line: ['e4'],
-        comment: 'Best by test',
-        onComment: () => {},
-      }}
     />
   );
 }
 
-const renderTools = (canDelete = false) => {
-  const onDelete = vi.fn();
-  render(<Tools canDelete={canDelete} onDelete={onDelete} />);
-  return onDelete;
+const renderTools = (state = editorState(ITALIAN, [])) => {
+  const { held, setState } = heldEditorState(state);
+  render(<Tools state={held.state} setState={setState} />);
+  return held;
 };
 
 const toolsToggle = () => screen.getByRole('button', { name: 'Editing tools' });
@@ -54,7 +53,8 @@ it.each(['Make main line', 'Promote', 'Delete'])(
 );
 
 it('shows the comment box with the tools only while open', () => {
-  renderTools();
+  const tree = [{ ...move('e4'), comment: 'Best by test' }];
+  renderTools(editorState(tree, ['e4']));
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
 
   fireEvent.click(toolsToggle());
@@ -75,14 +75,80 @@ it('shuts again when its heading is clicked', () => {
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
 });
 
-it('deletes when Delete is clicked', () => {
-  // Given the open section, with a move to delete
-  const onDelete = renderTools(true);
+it('leaves only Delete available on the main line', () => {
+  renderTools(editorState(ITALIAN, ['e4', 'e5']));
+
+  fireEvent.click(toolsToggle());
+
+  expect(screen.getByRole('button', { name: 'Make main line' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Promote' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Delete' })).toBeEnabled();
+});
+
+it('makes the line up to the current move the main line, staying on it', () => {
+  // Given 1. e4 c5 walked as a sideline of 1. d4, back on e4
+  const tree = [move('d4'), move('e4', move('e5'), move('c5'))];
+  const held = renderTools(editorState(tree, ['e4', 'c5'], 1));
+  fireEvent.click(toolsToggle());
+
+  // When it is made the main line
+  fireEvent.click(screen.getByRole('button', { name: 'Make main line' }));
+
+  // Then only e4 moves first, and forward still leads on to c5
+  expect(held.state).toEqual(
+    editorState(
+      [move('e4', move('e5'), move('c5')), move('d4')],
+      ['e4', 'c5'],
+      1,
+    ),
+  );
+});
+
+it('promotes the current move, staying on it', () => {
+  // Given the board on 1... c6, the last of three replies
+  const tree = [move('e4', move('e5'), move('c5'), move('c6'))];
+  const held = renderTools(editorState(tree, ['e4', 'c6']));
+  fireEvent.click(toolsToggle());
+
+  // When it is promoted
+  fireEvent.click(screen.getByRole('button', { name: 'Promote' }));
+
+  // Then it swaps with c5
+  expect(held.state).toEqual(
+    editorState([move('e4', move('e5'), move('c6'), move('c5'))], ['e4', 'c6']),
+  );
+});
+
+it('deletes the current move, stepping back to its parent', () => {
+  // Given the open section, on 1... c5
+  const held = renderTools(editorState(ITALIAN, ['e4', 'c5']));
   fireEvent.click(toolsToggle());
 
   // When Delete is clicked
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
-  // Then it asks for the delete once
-  expect(onDelete).toHaveBeenCalledOnce();
+  // Then c5 is gone and the board is on e4
+  expect(held.state).toEqual(
+    editorState([move('e4', move('e5', move('Nf3')))], ['e4']),
+  );
+});
+
+it('comments on the current move, keeping the line to come back along', () => {
+  // Given 1. e4 e5 2. Nf3, back on 1. e4
+  const held = renderTools(editorState(ITALIAN, ['e4', 'e5', 'Nf3'], 1));
+  fireEvent.click(toolsToggle());
+
+  // When a comment is written
+  fireEvent.change(screen.getByRole('textbox'), {
+    target: { value: 'Best by test' },
+  });
+
+  // Then e4 has it, and the board hasn't moved
+  expect(held.state).toEqual(
+    editorState(
+      [{ ...ITALIAN[0]!, comment: 'Best by test' }],
+      ['e4', 'e5', 'Nf3'],
+      1,
+    ),
+  );
 });

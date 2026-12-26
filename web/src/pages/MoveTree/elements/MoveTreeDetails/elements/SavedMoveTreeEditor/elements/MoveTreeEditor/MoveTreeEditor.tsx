@@ -1,5 +1,6 @@
-import { useMemo, useReducer, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -9,9 +10,11 @@ import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
-import { editorReducer } from './elements/editorReducer/editorReducer';
-import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
+import { playInEditor } from './elements/playInEditor/playInEditor';
+import { currentLine } from './shared/currentLine/currentLine';
+import { goToLine } from './shared/goToLine/goToLine';
+import type { EditorState } from './shared/EditorState/EditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
@@ -29,16 +32,16 @@ export function MoveTreeEditor({
   side,
   refetch,
 }: MoveTreeEditorProps) {
-  const [state, dispatch] = useReducer(editorReducer, {
+  const [state, setState] = useState<EditorState>({
     tree: [],
     path: [],
     ply: 0,
   });
-  const line = useMemo(
-    () => state.path.slice(0, state.ply),
-    [state.path, state.ply],
-  );
+  const { tree, path, ply } = state;
+  const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
+  const play = (move: string | PartialMove) =>
+    setState((current) => playInEditor(current, move));
   const engine = useStockfish(position.value);
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
@@ -46,7 +49,7 @@ export function MoveTreeEditor({
   const editComment = (to: string[]) => {
     // The box has to be on the page before it can take the focus.
     flushSync(() => {
-      dispatch({ type: 'jump', line: to });
+      setState((current) => goToLine(current, to));
       setToolsOpen(true);
     });
     const input = commentInput.current!;
@@ -65,56 +68,32 @@ export function MoveTreeEditor({
             orientation={side}
             animatePieces
             showMoveHints
-            onMove={(move) => dispatch({ type: 'play', move })}
+            onMove={play}
           />
-          <MoveNav
-            canBack={state.ply > 0}
-            canForward={editorReducer(state, { type: 'forward' }) !== state}
-            onToStart={() => dispatch({ type: 'toStart' })}
-            onBack={() => dispatch({ type: 'back' })}
-            onForward={() => dispatch({ type: 'forward' })}
-            onToEnd={() => dispatch({ type: 'toEnd' })}
-          />
+          <MoveNav state={state} setState={setState} />
         </div>
       }
     >
       <MoveTreePanel
         moves={
-          state.tree.length > 0 ? (
+          tree.length > 0 ? (
             <>
               <EditingTools
+                state={state}
+                setState={setState}
                 open={toolsOpen}
                 onToggle={() => setToolsOpen(!toolsOpen)}
-                canMakeMainLine={
-                  editorReducer(state, { type: 'makeMainLine' }) !== state
-                }
-                canPromote={editorReducer(state, { type: 'promote' }) !== state}
-                canDelete={state.ply > 0}
-                onMakeMainLine={() => dispatch({ type: 'makeMainLine' })}
-                onPromote={() => dispatch({ type: 'promote' })}
-                onDelete={() => dispatch({ type: 'delete' })}
-                commentBox={{
-                  line,
-                  comment: findMoveNode(state.tree, line)?.comment ?? '',
-                  onComment: (text) => dispatch({ type: 'comment', text }),
-                  inputRef: commentInput,
-                }}
+                commentInput={commentInput}
               />
               <MoveList
-                tree={state.tree}
-                current={line}
-                onJump={(to) => dispatch({ type: 'jump', line: to })}
+                state={state}
+                setState={setState}
                 onEditComment={editComment}
               />
             </>
           ) : undefined
         }
-        book={
-          <BookPanel
-            line={line}
-            onPlay={(san) => dispatch({ type: 'play', move: san })}
-          />
-        }
+        book={<BookPanel line={line} onPlay={play} />}
         engine={<EnginePanel engine={engine} />}
       />
     </MoveTreeLayout>
