@@ -1,11 +1,13 @@
 import { expect, it } from 'vitest';
 import { currentQuestion } from './currentQuestion';
+import { BLACK_FIRST_FEN, START_FEN } from '../../tests-shared/startPosition';
 
 it('asks for the next move of a line only', () => {
   // Given a black line with 1...e5 played and two moves left
   const play = {
     type: 'line' as const,
     side: 'black' as const,
+    startFen: START_FEN,
     toPlay: [
       ['e4', 'e5', 'Nf3', 'Nc6'],
       ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6'],
@@ -31,6 +33,7 @@ it("asks for the opponent's next move in an other-colour exercise", () => {
   const play = {
     type: 'otherColour' as const,
     side: 'white' as const,
+    startFen: START_FEN,
     toPlay: [
       ['e4', 'e5'],
       ['e4', 'e5', 'Nf3', 'Nc6'],
@@ -58,6 +61,7 @@ it.each(['split', 'ownSplit'] as const)(
     const play = {
       type,
       side: 'white' as const,
+      startFen: START_FEN,
       toPlay: [['e4'], ['d4']],
       done: [['c4']],
       missed: false,
@@ -81,6 +85,7 @@ it('asks nothing once every move is done', () => {
   const play = {
     type: 'line' as const,
     side: 'white' as const,
+    startFen: START_FEN,
     toPlay: [],
     done: [['e4']],
     missed: false,
@@ -91,4 +96,27 @@ it('asks nothing once every move is done', () => {
 
   // Then there is none
   expect(question).toBeUndefined();
+});
+
+it('reads the side to move from the start FEN', () => {
+  // Given a white player's line from after 1. e4
+  const play = {
+    type: 'line' as const,
+    side: 'white' as const,
+    startFen: BLACK_FIRST_FEN,
+    toPlay: [['e5', 'Nf3']],
+    done: [],
+    missed: false,
+  };
+
+  // When the current question is read
+  const question = currentQuestion(play);
+
+  // Then white is to find 2. Nf3
+  expect(question).toEqual({
+    position: ['e5'],
+    toMove: 'white',
+    expected: ['Nf3'],
+    found: [],
+  });
 });

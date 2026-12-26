@@ -2,14 +2,14 @@
 import { branchingPaths } from '../../shared/branchingPaths/branchingPaths';
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { Side } from '../../../../../../shared/Side/Side';
+import type { Side } from '../../../../../../shared/Side/Side';
+import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 
 export const enumerateOwnSplits = (
   side: Side,
   tree: MoveNode[],
-): Exercise[] => {
-  const ownParity = side === Side.White ? 0 : 1;
-  return branchingPaths(tree)
-    .filter((path) => path.length % 2 === ownParity)
-    .map((path) => ({ type: 'ownSplit', side, path }));
-};
+  startFen: string,
+): Exercise[] =>
+  branchingPaths(tree)
+    .filter((path) => whoseMove(side, startFen, path.length) === 'own')
+    .map((path) => ({ type: 'ownSplit', side, startFen, path }));

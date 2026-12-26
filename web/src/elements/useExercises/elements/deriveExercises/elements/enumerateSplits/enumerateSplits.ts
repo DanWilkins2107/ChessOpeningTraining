@@ -2,11 +2,19 @@
 import { branchingPaths } from '../../shared/branchingPaths/branchingPaths';
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { Side } from '../../../../../../shared/Side/Side';
+import { normaliseStartFen } from '../../../../../../shared/normaliseStartFen/normaliseStartFen';
+import type { Side } from '../../../../../../shared/Side/Side';
+import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 
-export const enumerateSplits = (side: Side, tree: MoveNode[]): Exercise[] => {
-  const opponentParity = side === Side.White ? 1 : 0;
+export const enumerateSplits = (
+  side: Side,
+  tree: MoveNode[],
+  startFen: string,
+): Exercise[] => {
+  // From the normal start, White's first moves aren't a split for Black. From a custom start, the opponent's are.
+  const splitsAtStart = startFen !== normaliseStartFen();
   return branchingPaths(tree)
-    .filter((path) => path.length > 0 && path.length % 2 === opponentParity)
-    .map((path) => ({ type: 'split', side, path }));
+    .filter((path) => path.length > 0 || splitsAtStart)
+    .filter((path) => whoseMove(side, startFen, path.length) === 'opponent')
+    .map((path) => ({ type: 'split', side, startFen, path }));
 };

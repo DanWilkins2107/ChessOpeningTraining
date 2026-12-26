@@ -2,11 +2,10 @@
 import { useMemo } from 'react';
 import { attachConfidences } from './elements/attachConfidences/attachConfidences';
 import { deriveExercises } from './elements/deriveExercises/deriveExercises';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import type { Side } from '../../shared/Side/Side';
+import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import { useConfidences } from '../../shared/useConfidences/useConfidences';
 
-export function useExercises(trees: Record<Side, MoveNode[]>) {
+export function useExercises(trees: CombinedMoveTrees[]) {
   const confidences = useConfidences();
   return useMemo(
     () => deriveExercises(attachConfidences(trees, confidences)),

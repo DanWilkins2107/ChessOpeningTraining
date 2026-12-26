@@ -7,4 +7,6 @@ export const ownConfidences = (
   side: Side,
   tree: MoveNode[],
   path: string[],
-): number[] => askedMoves(side, tree, path).map((asked) => asked.confidence);
+  startFen: string,
+): number[] =>
+  askedMoves(side, tree, path, startFen).map((asked) => asked.confidence);

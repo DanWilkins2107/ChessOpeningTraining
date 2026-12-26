@@ -6,16 +6,16 @@ import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { move, rated } from '../../../../tests-shared/moveNode';
 import { always } from '../../../../tests-shared/always';
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { START_FEN } from '../../../../tests-shared/startPosition';
 
 const lineAt = (san: string) =>
   buildExercise({ side: 'black', path: [san, 'e6'] });
 // A line asking only for black's reply to the first move.
 const blackLine = (san: string, confidence = 0) =>
   move(san, rated(confidence, 'e6'));
-const blackTree = (...moves: MoveNode[]) => ({
-  white: [],
-  black: moves,
-});
+const blackTree = (...moves: MoveNode[]) => [
+  { startFen: START_FEN, white: [], black: moves },
+];
 const sessionOn = (
   trees: ReturnType<typeof blackTree>,
   pool: Exercise[] = [],

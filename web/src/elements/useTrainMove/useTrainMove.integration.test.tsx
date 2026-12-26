@@ -5,7 +5,7 @@ import { Side } from '../../shared/Side/Side';
 import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
-import { START_KEY } from '../../tests-shared/startPosition';
+import { START_KEY, START_FEN } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { useConfidences } from '../../shared/useConfidences/useConfidences';
@@ -67,7 +67,8 @@ async function renderTrainMoveTestingHarness() {
 
 const FIRST_LOAD_WAIT = { timeout: 3000 };
 const CHOSEN_TREES = [chosenTree('e4_tree', [move('e4')])];
-const E4_RIGHT = { side: Side.White, path: ['e4'], correct: true };
+const E4_ANSWER = { side: Side.White, path: ['e4'], correct: true };
+const E4_RIGHT = { ...E4_ANSWER, startFen: START_FEN };
 
 it('updates the confidence without waiting for the send', async () => {
   // Given train-moves never replies
@@ -98,7 +99,7 @@ it('sends the move as a training event for the local day', async () => {
   // Then one event is sent for it, and nothing is out of sync
   expect(trainMovesBodies(fetchSpy)).toEqual([
     {
-      ...E4_RIGHT,
+      ...E4_ANSWER,
       moveTreeId: 'e4_tree',
       position: START_KEY,
       san: 'e4',

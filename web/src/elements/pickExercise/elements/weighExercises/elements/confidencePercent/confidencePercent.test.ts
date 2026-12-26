@@ -1,16 +1,22 @@
 import { expect, it } from 'vitest';
 import { confidencePercent } from './confidencePercent';
+import { move, rated } from '../../../../../../tests-shared/moveNode';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import { Side } from '../../../../../../shared/Side/Side';
 import {
-  chosenTree,
-  move,
-  rated,
-} from '../../../../../../tests-shared/moveNode';
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../../../tests-shared/startPosition';
+
+const sidedTree = (moves: MoveNode[], side: Side = Side.White) => ({
+  side,
+  startFen: START_FEN,
+  moves,
+});
 
 it('is the confidence summed over the maxima, rounded down', () => {
   // Given a white line rated 3, 1 and unrated, out of 5, 2 and 5
-  const trees = [
-    chosenTree('a', [rated(3, 'e4', rated(1, 'e5', move('Nf3')))]),
-  ];
+  const trees = [sidedTree([rated(3, 'e4', rated(1, 'e5', move('Nf3')))])];
 
   // When the percent is found
   const found = confidencePercent(trees);
@@ -22,7 +28,7 @@ it('is the confidence summed over the maxima, rounded down', () => {
 it('takes the maxima from the side the tree is for', () => {
   // Given a black line rated 1, 0 and 2, out of 2, 5 and 2
   const trees = [
-    chosenTree('a', [rated(1, 'e4', rated(0, 'c5', rated(2, 'Nf3')))], 'black'),
+    sidedTree([rated(1, 'e4', rated(0, 'c5', rated(2, 'Nf3')))], 'black'),
   ];
 
   // When the percent is found
@@ -35,8 +41,8 @@ it('takes the maxima from the side the tree is for', () => {
 it('weights the trees by their moves', () => {
   // Given one fully confident move and an unrated three-move line
   const trees = [
-    chosenTree('a', [rated(5, 'e4')]),
-    chosenTree('b', [move('d4', move('d5', move('c4')))]),
+    sidedTree([rated(5, 'e4')]),
+    sidedTree([move('d4', move('d5', move('c4')))]),
   ];
 
   // When the percent is found across both
@@ -46,9 +52,25 @@ it('weights the trees by their moves', () => {
   expect(found).toBe(29);
 });
 
+it('takes the maxima from who moves first in the start FEN', () => {
+  // Given a white line from after 1. e4, rated 1 and 1 out of 2 and 5
+  const trees = [
+    {
+      ...sidedTree([rated(1, 'e5', rated(1, 'Nf3'))]),
+      startFen: BLACK_FIRST_FEN,
+    },
+  ];
+
+  // When the percent is found
+  const found = confidencePercent(trees);
+
+  // Then it is 2 out of 7
+  expect(found).toBe(28);
+});
+
 it.each([
   ['no trees', []],
-  ['an empty tree', [chosenTree('a', [])]],
+  ['an empty tree', [sidedTree([])]],
 ])('is 100 for %s', (_, trees) => {
   // Given nothing to be confident in
   // When the percent is found

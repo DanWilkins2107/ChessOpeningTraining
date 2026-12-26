@@ -1,14 +1,27 @@
 // fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
 import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
+import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { normaliseStartFen } from '../../shared/normaliseStartFen/normaliseStartFen';
 import { Side } from '../../shared/Side/Side';
 
 export const combineMoveTrees = (
   trees: ChosenMoveTree[],
-): Record<Side, MoveNode[]> => ({
-  [Side.White]: combineSide(trees, Side.White),
-  [Side.Black]: combineSide(trees, Side.Black),
-});
+): CombinedMoveTrees[] => {
+  const started = trees.map((tree) => ({
+    ...tree,
+    startFen: normaliseStartFen(tree.startFen),
+  }));
+  const startFens = [...new Set(started.map((tree) => tree.startFen))];
+  return startFens.map((startFen) => {
+    const sharing = started.filter((tree) => tree.startFen === startFen);
+    return {
+      startFen,
+      [Side.White]: combineSide(sharing, Side.White),
+      [Side.Black]: combineSide(sharing, Side.Black),
+    };
+  });
+};
 
 const combineSide = (trees: ChosenMoveTree[], side: Side): MoveNode[] =>
   combineMoves(

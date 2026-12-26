@@ -1,6 +1,10 @@
 import { expect, it } from 'vitest';
 import { Side } from '../../../../shared/Side/Side';
-import { START_KEY } from '../../../../tests-shared/startPosition';
+import {
+  START_KEY,
+  START_FEN,
+  BLACK_FIRST_FEN,
+} from '../../../../tests-shared/startPosition';
 import { trainingEvent } from './trainingEvent';
 
 const DAY = '2026-12-23';
@@ -10,7 +14,7 @@ it('keys the first move by the start position', () => {
 
   // When its event is built
   const event = trainingEvent(
-    { side: Side.White, path: ['e4'], correct: true },
+    { side: Side.White, startFen: START_FEN, path: ['e4'], correct: true },
     'tree',
     DAY,
   );
@@ -32,7 +36,12 @@ it('keys a later move by the position it is played from', () => {
 
   // When its event is built
   const event = trainingEvent(
-    { side: Side.Black, path: ['e4', 'c6'], correct: false },
+    {
+      side: Side.Black,
+      startFen: START_FEN,
+      path: ['e4', 'c6'],
+      correct: false,
+    },
     'tree',
     DAY,
   );
@@ -53,8 +62,33 @@ it.each([
 
   // When its event is built
   const build = () =>
-    trainingEvent({ side: Side.White, path, correct: true }, 'tree', DAY);
+    trainingEvent(
+      { side: Side.White, startFen: START_FEN, path, correct: true },
+      'tree',
+      DAY,
+    );
 
   // Then it throws
   expect(build).toThrow(message);
+});
+
+it('plays the path from a custom start', () => {
+  // Given 1... e5 answered right as white, from after 1. e4
+
+  // When its event is built
+  const event = trainingEvent(
+    {
+      side: Side.White,
+      startFen: BLACK_FIRST_FEN,
+      path: ['e5'],
+      correct: true,
+    },
+    'tree',
+    DAY,
+  );
+
+  // Then it is keyed by that position
+  expect(event.position).toBe(
+    'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -',
+  );
 });

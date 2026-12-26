@@ -8,5 +8,8 @@ export const quizzedConfidences = (
   side: Side,
   tree: MoveNode[],
   path: string[],
+  startFen: string,
 ): number[] =>
-  askedMoves(otherSide(side), tree, path).map((asked) => asked.confidence);
+  askedMoves(otherSide(side), tree, path, startFen).map(
+    (asked) => asked.confidence,
+  );
