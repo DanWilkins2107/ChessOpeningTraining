@@ -9,7 +9,7 @@ import {
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import { AUTOSAVE_DELAY_MS } from './elements/useAutosave/useAutosave.constants';
+import { AUTOSAVE_DELAY_MS } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {

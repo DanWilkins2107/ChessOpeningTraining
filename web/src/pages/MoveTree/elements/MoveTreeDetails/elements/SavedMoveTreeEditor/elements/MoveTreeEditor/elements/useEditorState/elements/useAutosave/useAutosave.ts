@@ -1,11 +1,11 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
-import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import {
   CHECK_VIOLATION,
   CONFLICT,
-} from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
-import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
+} from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
 type Save = (edited: SavedMoves) => Promise<number>;

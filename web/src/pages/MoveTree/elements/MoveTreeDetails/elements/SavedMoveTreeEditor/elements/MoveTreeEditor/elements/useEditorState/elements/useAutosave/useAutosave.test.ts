@@ -1,9 +1,9 @@
 import { PostgrestError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
-import { move } from '../../../../../../../../../../tests-shared/moveNode';
-import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
+import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
+import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
 import { useAutosave } from './useAutosave';
 import { AUTOSAVE_DELAY_MS } from './useAutosave.constants';
 
