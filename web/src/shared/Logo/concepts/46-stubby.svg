@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <g id="46-stubby-s"><circle cy="5.6" r="3.7"/><path d="M0 7.5C5.76 11.5 9.6 15 9.6 18.5C9.6 22 6.5 24 5 25H-5C-6.5 24 -9.6 22 -9.6 18.5C-9.6 15 -5.76 11.5 0 7.5Z"/><path d="M-5 26.5H5C5.4 31 6.8 34 8 37H-8C-6.8 34 -5.4 31 -5 26.5Z"/><rect x="-12" y="38.5" width="24" height="6.5" rx="3"/></g>
+    <clipPath id="46-stubby-c"><circle cy="5.6" r="3.7"/><path d="M0 7.5C5.76 11.5 9.6 15 9.6 18.5C9.6 22 6.5 24 5 25H-5C-6.5 24 -9.6 22 -9.6 18.5C-9.6 15 -5.76 11.5 0 7.5Z"/><path d="M-5 26.5H5C5.4 31 6.8 34 8 37H-8C-6.8 34 -5.4 31 -5 26.5Z"/><rect x="-12" y="38.5" width="24" height="6.5" rx="3"/></clipPath>
+  </defs>
+  <g transform="translate(2.2 1.9) scale(.91)">
+    <g transform="translate(34.5 0)"><use href="#46-stubby-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#46-stubby-s" fill="#2f7a57"/><path d="M-12 10.5L-1.5 18.5" clip-path="url(#46-stubby-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(13.5 0)"><use href="#46-stubby-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#46-stubby-s" fill="#ffbf1f"/><path d="M-12 10.5L-1.5 18.5" clip-path="url(#46-stubby-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+</svg>

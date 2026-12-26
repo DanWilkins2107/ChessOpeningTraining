@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <g id="48-extra-stubby-s"><circle cy="5.6" r="3.7"/><path d="M0 7.5C6.72 11.5 11.2 17.4 11.2 21.46C11.2 25.52 8 28 6.5 29H-6.5C-8 28 -11.2 25.52 -11.2 21.46C-11.2 17.4 -6.72 11.5 0 7.5Z"/><path d="M-6.5 30.5H6.5C7 33.5 8 35.3 8.6 37H-8.6C-8 35.3 -7 33.5 -6.5 30.5Z"/><rect x="-12" y="38.5" width="24" height="6.5" rx="3"/></g>
+    <clipPath id="48-extra-stubby-c"><circle cy="5.6" r="3.7"/><path d="M0 7.5C6.72 11.5 11.2 17.4 11.2 21.46C11.2 25.52 8 28 6.5 29H-6.5C-8 28 -11.2 25.52 -11.2 21.46C-11.2 17.4 -6.72 11.5 0 7.5Z"/><path d="M-6.5 30.5H6.5C7 33.5 8 35.3 8.6 37H-8.6C-8 35.3 -7 33.5 -6.5 30.5Z"/><rect x="-12" y="38.5" width="24" height="6.5" rx="3"/></clipPath>
+  </defs>
+  <g transform="translate(2.2 1.9) scale(.91)">
+    <g transform="translate(34.5 0)"><use href="#48-extra-stubby-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#48-extra-stubby-s" fill="#2f7a57"/><path d="M-13 11L-1.5 20.5" clip-path="url(#48-extra-stubby-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(13.5 0)"><use href="#48-extra-stubby-s" fill="#4f2f1a" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round"/><use href="#48-extra-stubby-s" fill="#ffbf1f"/><path d="M-13 11L-1.5 20.5" clip-path="url(#48-extra-stubby-c)" stroke="#4f2f1a" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+</svg>

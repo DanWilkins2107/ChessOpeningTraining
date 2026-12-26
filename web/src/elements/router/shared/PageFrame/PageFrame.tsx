@@ -13,7 +13,7 @@ type PageFrameProps = {
 
 export function PageFrame({ nav, reloadDocument, children }: PageFrameProps) {
   // Prototype: ?logo=<id> picks the concept.
-  const logo = useSearchParams()[0].get('logo') ?? '35-heads-gold-outline';
+  const logo = useSearchParams()[0].get('logo') ?? '48-extra-stubby';
   return (
     <>
       <link rel="icon" type="image/svg+xml" href={logoUrl(logo)} />
