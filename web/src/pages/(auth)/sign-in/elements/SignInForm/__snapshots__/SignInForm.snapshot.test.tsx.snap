@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SignInForm > matches snapshot 1`] = `
+<div>
+  <form
+    class="sign-in-form"
+  >
+    <p
+      class="success-message"
+      role="status"
+    >
+      Signed out
+    </p>
+    <div
+      class="text-input"
+    >
+      <label
+        for="_r_0_"
+      >
+        Email
+      </label>
+      <div
+        class="text-input-control"
+      >
+        <input
+          autocomplete="email"
+          class="text-input-field"
+          id="_r_0_"
+          name="email"
+          required=""
+          type="email"
+        />
+      </div>
+    </div>
+    <div
+      class="text-input"
+    >
+      <label
+        for="_r_1_"
+      >
+        Password
+      </label>
+      <div
+        class="text-input-control"
+      >
+        <input
+          autocomplete="current-password"
+          class="text-input-field"
+          id="_r_1_"
+          name="password"
+          required=""
+          type="password"
+        />
+        <button
+          aria-label="Show password"
+          class="text-input-reveal"
+          type="button"
+        >
+          Show
+        </button>
+      </div>
+    </div>
+    <div
+      class="captcha"
+      tabindex="-1"
+    >
+      <div
+        aria-label="Loading security check"
+        role="status"
+      >
+        <span
+          class="skeleton captcha-loading"
+        />
+      </div>
+    </div>
+    <button
+      class="button"
+      disabled=""
+      type="submit"
+    >
+      Sign in
+    </button>
+  </form>
+</div>
+`;
