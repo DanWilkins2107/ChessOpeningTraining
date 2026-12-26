@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { RenameButton } from '../../../../../../../../../../shared/RenameButton/RenameButton';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
+import { TitleName } from './elements/TitleName/TitleName';
 import './MoveTreeTitle.css';
 
 type MoveTreeTitleProps = {
@@ -25,7 +26,7 @@ export function MoveTreeTitle({ id, name, refetch }: MoveTreeTitleProps) {
 
   return (
     <div className="move-tree-title">
-      <h1 className="move-tree-title-name">{name}</h1>
+      <TitleName name={name} />
       <RenameButton
         name={name}
         focus={renaming === false}
