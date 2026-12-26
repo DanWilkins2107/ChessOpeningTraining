@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { BLACK_FIRST_FEN } from '../../../../../../../../../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
 import { CommentBox } from './CommentBox';
 
 const renderBox = (line: string[], comment = '') => {
@@ -22,7 +22,7 @@ it('numbers the move on from the start FEN', () => {
   render(
     <CommentBox
       line={['Nf6']}
-      startFen={BLACK_FIRST_FEN}
+      startFen={BLACK_MOVE_4_FEN}
       comment=""
       onComment={() => {}}
     />,

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BLACK_FIRST_FEN } from '../../../../../../../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../tests-shared/startPosition';
 import { firstPly } from './firstPly';
 
 it('counts from move 1 without a start FEN', () => {
@@ -8,8 +8,8 @@ it('counts from move 1 without a start FEN', () => {
 
 it("counts from the start FEN's move and side", () => {
   // Given positions with each side to move on move 4
-  const blackFirst = BLACK_FIRST_FEN;
-  const whiteFirst = BLACK_FIRST_FEN.replace(' b ', ' w ');
+  const blackFirst = BLACK_MOVE_4_FEN;
+  const whiteFirst = BLACK_MOVE_4_FEN.replace(' b ', ' w ');
 
   // Then six plies come before White's 4th move, and seven before Black's
   expect(firstPly(whiteFirst)).toBe(6);

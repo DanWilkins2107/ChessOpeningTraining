@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createQueryClient } from '../../../../../../../../../../../../elements/createQueryClient/createQueryClient';
-import { BLACK_FIRST_FEN } from '../../../../../../../../../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
 import { queryWrapper } from '../../../../../../../../../../../../tests-shared/queryWrapper';
 import {
   bookReply,
@@ -99,7 +99,7 @@ it('asks for the position reached from the start FEN', async () => {
   const book = stubLichessBook(() => bookReply(['d4', 1, 1, 1]));
 
   // When the book is opened on 4... Nf6
-  const { result } = openBook(['Nf6'], BLACK_FIRST_FEN);
+  const { result } = openBook(['Nf6'], BLACK_MOVE_4_FEN);
   await waitFor(() => expect(result.current.data).toBeDefined());
 
   // Then it asks for that position

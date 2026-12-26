@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { BLACK_FIRST_FEN } from '../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../tests-shared/startPosition';
 import { renderMoveTreeDetails } from '../../tests-shared/moveTreeDetails';
 
 const board = () => screen.findByRole('grid', { name: 'Chess board' });
@@ -50,7 +50,7 @@ it('starts from the start FEN when the move tree has one', async () => {
   await renderMoveTreeDetails({
     name: 'Italian',
     side: 'white',
-    start_fen: BLACK_FIRST_FEN,
+    start_fen: BLACK_MOVE_4_FEN,
   });
 
   expect(

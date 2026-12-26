@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
-import { BLACK_FIRST_FEN } from '../../../../../../../../../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { deepSidelines } from '../../../../../../../../../../tests-shared/deepSidelines';
 import { moveListItems } from './moveListItems';
@@ -153,7 +153,7 @@ it('numbers moves on from a start FEN with Black to move', () => {
   // 4... Nf6 (4... d6 5. d4) 5. d4 exd4
   const tree = [...chain('Nf6', 'd4', 'exd4'), ...chain('d6', 'd4')];
 
-  const items = moveListItems(tree, BLACK_FIRST_FEN);
+  const items = moveListItems(tree, BLACK_MOVE_4_FEN);
 
   expect(show(items)).toEqual([
     '4. … Nf6',
@@ -177,7 +177,7 @@ it('numbers moves on from a start FEN with White to move', () => {
 });
 
 it('numbers inline sidelines on from the start FEN', () => {
-  const shown = show(moveListItems(deepSidelines, BLACK_FIRST_FEN));
+  const shown = show(moveListItems(deepSidelines, BLACK_MOVE_4_FEN));
 
   expect(shown.join()).toContain('6... Nc3 7. d5 ( 7. e6 Nf3 )');
 });

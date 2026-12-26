@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
-import { BLACK_FIRST_FEN } from '../../../../../../../../../../../../tests-shared/blackFirstPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
 import { playMove } from './playMove';
 
 it('plays the first move into an empty tree', () => {
@@ -85,7 +85,7 @@ it('plays from the start FEN when there is one', () => {
   const tree = [move('Nf6', move('d4'))];
 
   // When Black takes on d4
-  const played = playMove(tree, ['Nf6', 'd4'], 'exd4', BLACK_FIRST_FEN);
+  const played = playMove(tree, ['Nf6', 'd4'], 'exd4', BLACK_MOVE_4_FEN);
 
   // Then the capture follows d4
   expect(played).toEqual({
