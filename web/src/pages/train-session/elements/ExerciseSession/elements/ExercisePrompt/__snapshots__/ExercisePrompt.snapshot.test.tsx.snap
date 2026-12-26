@@ -63,7 +63,7 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
     </ol>
   </div>
   <ul
-    aria-label="Moves found"
+    aria-label="Moves in this split"
     class="found-moves"
   >
     <li

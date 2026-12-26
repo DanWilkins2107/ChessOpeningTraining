@@ -48,7 +48,7 @@ const showAndWait = (name: string) => {
 const status = () => screen.getByRole('status');
 
 const foundMoves = () =>
-  [...screen.getByRole('list', { name: 'Moves found' }).children].map(
+  [...screen.getByRole('list', { name: 'Moves in this split' }).children].map(
     (move) => [move.textContent, move.getAttribute('data-state')],
   );
 
@@ -63,7 +63,7 @@ describe('a line', () => {
     expect(status()).toHaveTextContent('Play the move from your repertoire.');
     expect(screen.getByText('0 moves trained')).toBeInTheDocument();
     expect(
-      screen.queryByRole('list', { name: 'Moves found' }),
+      screen.queryByRole('list', { name: 'Moves in this split' }),
     ).not.toBeInTheDocument();
   });
 
@@ -220,8 +220,8 @@ describe('a split', () => {
     expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
     expect(foundMoves()).toEqual([
       ['Nc6', 'right'],
-      ['Nf6', 'missed'],
-      ['d6', 'missed'],
+      ['✗ Nf6', 'missed'],
+      ['✗ d6', 'missed'],
     ]);
   });
 

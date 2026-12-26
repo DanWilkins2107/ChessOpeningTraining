@@ -3,7 +3,7 @@
 exports[`FoundMoves > matches snapshot 1`] = `
 <div>
   <ul
-    aria-label="Moves found"
+    aria-label="Moves in this split"
     class="found-moves"
   >
     <li
@@ -16,6 +16,13 @@ exports[`FoundMoves > matches snapshot 1`] = `
       class="found-move"
       data-state="missed"
     >
+      <span
+        aria-label="missed"
+        role="img"
+      >
+        ✗
+      </span>
+       
       c5
     </li>
     <li

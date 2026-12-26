@@ -5,13 +5,20 @@ type FoundMovesProps = { results: TrainedMove[]; left: number };
 
 export function FoundMoves({ results, left }: FoundMovesProps) {
   return (
-    <ul className="found-moves" aria-label="Moves found">
+    <ul className="found-moves" aria-label="Moves in this split">
       {results.map(({ path, correct }) => (
         <li
           key={path.join(' ')}
           className="found-move"
           data-state={correct ? 'right' : 'missed'}
         >
+          {!correct && (
+            <>
+              <span role="img" aria-label="missed">
+                ✗
+              </span>{' '}
+            </>
+          )}
           {path.at(-1)}
         </li>
       ))}
