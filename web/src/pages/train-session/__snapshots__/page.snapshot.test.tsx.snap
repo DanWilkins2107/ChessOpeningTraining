@@ -708,7 +708,7 @@ exports[`TrainSession > matches snapshot 1`] = `
         class="prompt-title"
       >
         <span
-          class="prompt-title-king"
+          class="king-tile"
         >
           <img
             alt=""

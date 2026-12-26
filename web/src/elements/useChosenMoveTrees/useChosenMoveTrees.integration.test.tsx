@@ -6,6 +6,7 @@ import type { ChosenMoveTreesState } from '../../shared/ChosenMoveTreesState/Cho
 import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { Side } from '../../shared/Side/Side';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 import { createTestUser } from '../../tests-shared/testUser';
@@ -125,16 +126,7 @@ it('loads no trees when none of the chosen ones exist', async () => {
 it("fails with the server's error when the request fails", async () => {
   // Given a signed-in user, and a server that fails to load trees
   const { userId } = await signedInTrainer();
-  const realFetch = window.fetch;
-  // mock-reason: the local database cannot be made to fail on demand. Only the
-  // move trees request is failed; everything else is real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/rest/v1/rpc/get_move_trees')
-      ? Promise.resolve(
-          Response.json({ message: 'Server down' }, { status: 500 }),
-        )
-      : realFetch(input, init),
-  );
+  failRequestsTo('/rest/v1/rpc/get_move_trees');
 
   // When the trees load
   const client = renderChosenMoveTrees();
