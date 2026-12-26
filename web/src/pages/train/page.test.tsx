@@ -6,6 +6,7 @@ import { Training } from './page';
 it.each([
   ['Resume test', '/daily-test'],
   ['Choose what to train', '/train/choose'],
+  ['Train everything', '/train/session'],
 ])('links "%s" to its page', (name, path) => {
   // Given the training page
   render(<Training />, { wrapper: MemoryRouter });

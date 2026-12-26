@@ -9,9 +9,15 @@
   opacity: 0.85;
 }
 
-.home-card-action {
-  align-self: flex-start;
+.home-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm) var(--gap-md);
   margin-top: var(--gap-md);
+}
+
+.home-card-action {
   padding: var(--gap-sm) var(--gap-md);
   border-radius: var(--radius-sm);
   background: var(--highlight);
@@ -26,8 +32,35 @@
   transform: translateY(-1px);
 }
 
-.home-card-action:focus-visible {
+.home-card-secondary-action,
+.home-card-secondary-action:hover {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.home-card-action:focus-visible,
+.home-card-secondary-action:focus-visible {
   outline-color: var(--surface-raised);
+}
+
+/* Too narrow for both side by side, so they stack as buttons of one width. */
+@media (max-width: 760px) {
+  .home-card-actions {
+    display: grid;
+    justify-content: start;
+    text-align: center;
+  }
+
+  .home-card-secondary-action {
+    --border-width: 2px;
+
+    /* Less the border, so it's as tall as the main button. */
+    padding: calc(var(--gap-sm) - var(--border-width)) var(--gap-md);
+    border: var(--border-width) solid currentColor;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
