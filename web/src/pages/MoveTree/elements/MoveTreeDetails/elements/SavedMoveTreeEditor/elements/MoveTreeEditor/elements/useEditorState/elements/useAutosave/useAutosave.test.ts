@@ -20,10 +20,10 @@ const FIRST_EDIT = [move('e4')];
 const SECOND_EDIT = [move('e4', move('e5'))];
 const THIRD_EDIT = [move('e4', move('e5', move('Nf3')))];
 
-const failedWith = (code: string) =>
-  new PostgrestError({ code, message: 'Failed', details: '', hint: '' });
+const failedWith = (code: string, message = 'Failed') =>
+  new PostgrestError({ code, message, details: '', hint: '' });
 const LOST_RESPONSE = failedWith('');
-const OVER_A_CAP = failedWith('23514');
+const OVER_A_CAP = failedWith('23514', 'Moves can have at most 1000 lines');
 const TIMED_OUT = failedWith('57014');
 const CHANGED_ELSEWHERE = failedWith('PT409');
 
@@ -34,15 +34,17 @@ const nextVersion: Save = async ({ version }) => version + 1;
 const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 function renderAutosave(save: Save) {
+  const onSaved = vi.fn();
+  const onCapError = vi.fn();
   const { result, unmount } = renderHook(() =>
-    useAutosave(LOADED_VERSION, save),
+    useAutosave(LOADED_VERSION, save, { onSaved, onCapError }),
   );
   const edit = (moves: MoveNode[]) => result.current(moves);
   const settle = async (moves: MoveNode[]) => {
     edit(moves);
     await advance(AUTOSAVE_DELAY_MS);
   };
-  return { edit, settle, unmount };
+  return { edit, settle, unmount, onSaved, onCapError };
 }
 
 async function renderMidSave() {
@@ -251,4 +253,57 @@ it('stops saving once a save is refused as out of date', async () => {
 
   // Then neither edit is sent
   expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('reports each save, including the repeat of one whose response was lost', async () => {
+  // Given a save whose response is lost
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(LOST_RESPONSE);
+  const { settle, onSaved, onCapError } = renderAutosave(save);
+  await settle(FIRST_EDIT);
+  expect(onSaved).not.toHaveBeenCalled();
+
+  // When the next edit repeats it, then saves the newer moves
+  await settle(SECOND_EDIT);
+
+  // Then both are reported, in order
+  expect(onSaved.mock.calls).toEqual([[FIRST_EDIT], [SECOND_EDIT]]);
+  expect(onCapError).not.toHaveBeenCalled();
+});
+
+it('reports a cap error, dropping an edit made since', async () => {
+  // Given a save in flight, and a newer edit that hasn't settled
+  const { save, edit, fail, onSaved, onCapError } = await renderMidSave();
+  edit(SECOND_EDIT);
+
+  // When the save is over a cap
+  await fail(OVER_A_CAP);
+  await advance(AUTOSAVE_DELAY_MS * 5);
+
+  // Then its message is reported, and the newer edit is never sent
+  expect(onCapError).toHaveBeenCalledExactlyOnceWith(
+    'Moves can have at most 1000 lines',
+  );
+  expect(onSaved).not.toHaveBeenCalled();
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('drops a settled edit waiting on a save that is over a cap', async () => {
+  const { save, settle, fail } = await renderMidSave();
+  await settle(SECOND_EDIT);
+
+  await fail(OVER_A_CAP);
+
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ['whose response was lost', LOST_RESPONSE],
+  ['that timed out', TIMED_OUT],
+  ['refused as out of date', CHANGED_ELSEWHERE],
+])('does not report a save %s as over a cap', async (_case, error) => {
+  const { fail, onCapError } = await renderMidSave();
+
+  await fail(error);
+
+  expect(onCapError).not.toHaveBeenCalled();
 });

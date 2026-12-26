@@ -8,7 +8,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { MOVES_QUERY_KEY } from '../../shared/useMoves/useMoves.constants';
-import { isMovesCapError } from '../../../../../../../../elements/isMovesCapError/isMovesCapError';
+import { isMovesCapError } from '../MoveTreeEditor/elements/useEditorState/elements/useAutosave/elements/isMovesCapError/isMovesCapError';
 import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import { leaves, move } from '../../../../../../../../tests-shared/moveNode';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';

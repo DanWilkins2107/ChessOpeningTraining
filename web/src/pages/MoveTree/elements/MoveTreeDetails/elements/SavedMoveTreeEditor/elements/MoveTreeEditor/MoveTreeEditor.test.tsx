@@ -1,3 +1,4 @@
+import { PostgrestError } from '@supabase/supabase-js';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
@@ -537,4 +538,35 @@ it("doesn't save when only stepping through the moves", async () => {
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+it('undoes a move over a cap and says why, until dismissed', async () => {
+  // Given 1. e4, where the next save is over a cap
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([move('e4')]);
+  save.mockRejectedValueOnce(
+    new PostgrestError({
+      code: '23514',
+      message: 'Moves can have at most 1000 lines',
+      details: '',
+      hint: '',
+    }),
+  );
+
+  // When a move is played
+  await play('d2', 'd4');
+  expect(listedMoves()).toEqual(['e4', 'd4']);
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+
+  // Then it is undone, and the notice says why
+  expect(listedMoves()).toEqual(['e4']);
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'A move tree can have at most 1000 lines',
+  );
+
+  // And moves can still be played, with the notice there until dismissed
+  await play('c2', 'c4');
+  expect(listedMoves()).toEqual(['e4', 'c4']);
+  fireEvent.click(nav('Dismiss'));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });

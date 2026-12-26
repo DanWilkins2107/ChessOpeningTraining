@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -35,7 +36,7 @@ export function MoveTreeEditor({
   saved,
   save,
 }: MoveTreeEditorProps) {
-  const [state, setState] = useEditorState(saved, save);
+  const [state, setState, capError] = useEditorState(saved, save);
   const { tree, path, ply } = state;
   const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
   const position = useMemo(() => linePosition(line), [line]);
@@ -76,6 +77,12 @@ export function MoveTreeEditor({
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
+          {capError.message && (
+            <CapErrorNotice
+              message={capError.message}
+              onDismiss={capError.dismiss}
+            />
+          )}
         </div>
       }
     >
