@@ -33,7 +33,7 @@
   justify-self: start;
   min-width: 2.5rem;
   border-radius: var(--radius-sm);
-  background: var(--highlight);
+  background: var(--surface-muted);
   text-align: center;
 }
 

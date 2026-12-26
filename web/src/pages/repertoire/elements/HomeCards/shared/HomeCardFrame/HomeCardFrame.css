@@ -32,10 +32,11 @@
 
 .home-card-watermark {
   position: absolute;
-  top: -10px;
+  inset-block: 0;
   right: 4px;
   width: 150px;
   height: 150px;
+  margin-block: auto;
   opacity: 0.15;
   animation: var(--home-card-fade-in);
 }
@@ -64,7 +65,6 @@
   }
 
   .home-card-watermark {
-    top: -8px;
     right: 0;
     width: 112px;
     height: 112px;

@@ -12,11 +12,6 @@ exports[`DailyTestPage > matches snapshot 1`] = `
         class="play-progress"
         data-tone="ink"
       >
-        <img
-          alt=""
-          class="play-progress-piece"
-          src="/src/shared/pieces/bR.svg"
-        />
         <h1
           class="play-progress-heading"
         >
