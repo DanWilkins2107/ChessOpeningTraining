@@ -12,7 +12,7 @@ exports[`DailyTestPanel > matches snapshot once the test is done 1`] = `
       Daily test
     </h2>
     <p>
-      Done · 
+      Score: 
       90
       %
     </p>

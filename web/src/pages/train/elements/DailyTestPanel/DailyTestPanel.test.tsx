@@ -6,7 +6,7 @@ import { DailyTestPanel } from './DailyTestPanel';
 it.each([
   [{ status: 'not_started' }, 'Not started', 'Start test'],
   [{ status: 'in_progress', linesDone: 4 }, '4 of 10 done', 'Resume test'],
-  [{ status: 'done', score: 90 }, 'Done · 90%', 'View result'],
+  [{ status: 'done', score: 90 }, 'Score: 90%', 'View result'],
 ] as const)('with today at %o, says "%s"', (test, status, action) => {
   // Given today's test at that point
   render(<DailyTestPanel test={test} />, { wrapper: MemoryRouter });

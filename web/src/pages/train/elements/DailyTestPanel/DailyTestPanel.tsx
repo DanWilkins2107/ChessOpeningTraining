@@ -14,7 +14,7 @@ export function DailyTestPanel({ test }: { test: DailyTestState }) {
   return (
     <section className="daily-test-done" aria-labelledby="daily-test-heading">
       <h2 id="daily-test-heading">Daily test</h2>
-      <p>Done · {test.score}%</p>
+      <p>Score: {test.score}%</p>
       <Link to={DAILY_TEST_ROUTE_PATH}>View result</Link>
     </section>
   );
