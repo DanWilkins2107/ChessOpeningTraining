@@ -3,8 +3,9 @@ import { CommentBox } from './elements/CommentBox/CommentBox';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
+import { NewTreeTool } from './elements/NewTreeTool/NewTreeTool';
 import { PromoteIcon } from './elements/PromoteIcon/PromoteIcon';
-import { ToolButton } from './elements/ToolButton/ToolButton';
+import { ToolButton } from './shared/ToolButton/ToolButton';
 import './EditingTools.css';
 
 type EditingToolsProps = {
@@ -16,6 +17,7 @@ type EditingToolsProps = {
   onMakeMainLine: () => void;
   onPromote: () => void;
   onDelete: () => void;
+  newTree: ComponentProps<typeof NewTreeTool>['source'];
   commentBox: ComponentProps<typeof CommentBox>;
 };
 
@@ -28,6 +30,7 @@ export function EditingTools({
   onMakeMainLine,
   onPromote,
   onDelete,
+  newTree,
   commentBox,
 }: EditingToolsProps) {
   const headingId = useId();
@@ -54,6 +57,7 @@ export function EditingTools({
             >
               Promote
             </ToolButton>
+            <NewTreeTool source={newTree} />
             <ToolButton
               icon={DeleteIcon}
               disabled={!canDelete}

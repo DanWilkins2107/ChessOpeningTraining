@@ -1,0 +1,67 @@
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Button } from '../../../../../../../../../../../../../../../../shared/Button/Button';
+import { ErrorMessage } from '../../../../../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
+import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
+import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
+import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
+import { DialogActions } from '../../shared/DialogActions/DialogActions';
+import { SidePicker } from './elements/SidePicker/SidePicker';
+import { lineMoveName } from './elements/lineMoveName/lineMoveName';
+import { lineMoves } from './elements/lineMoves/lineMoves';
+import { newTreeName } from './elements/newTreeName/newTreeName';
+import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
+import './NewTreeForm.css';
+
+type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
+  source: SourceTree;
+  onCancel: () => void;
+};
+
+export function NewTreeForm({
+  source,
+  createMoveTree,
+  pending,
+  error,
+  onCancel,
+}: NewTreeFormProps) {
+  const moveName = lineMoveName(source.line);
+  const [name, setName] = useState(newTreeName(source.name, moveName));
+  const [side, setSide] = useState(source.side);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    createMoveTree({
+      folderId: source.folderId,
+      name,
+      side,
+      startFen: source.startFen,
+      moves: lineMoves(source.moves, source.line),
+    });
+  }
+
+  return (
+    <form className="new-tree-form" onSubmit={submit}>
+      <p className="new-tree-form-start">
+        Starts from <strong>{moveName}</strong>
+      </p>
+      <TextInput
+        label="Name"
+        name="name"
+        type="text"
+        autoComplete="off"
+        maxLength={NAME_MAX_LENGTH}
+        defaultValue={name}
+        onChange={setName}
+      />
+      <SidePicker side={side} onChange={setSide} />
+      {error && <ErrorMessage>{error}</ErrorMessage>}
+      <DialogActions>
+        <Button disabled={pending} variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button disabled={pending || name.trim() === ''}>Create tree</Button>
+      </DialogActions>
+    </form>
+  );
+}

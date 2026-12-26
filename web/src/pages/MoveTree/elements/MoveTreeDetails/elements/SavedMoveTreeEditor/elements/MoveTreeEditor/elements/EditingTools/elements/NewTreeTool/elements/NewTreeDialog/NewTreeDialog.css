@@ -1,0 +1,4 @@
+.new-tree-dialog-title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-lg);
+}

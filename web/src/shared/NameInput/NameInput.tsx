@@ -1,7 +1,6 @@
 import type { Ref } from 'react';
+import { NAME_MAX_LENGTH } from '../nameMaxLength/nameMaxLength.constants';
 import './NameInput.css';
-
-const NAME_MAX_LENGTH = 100;
 
 type NameInputProps = {
   ref?: Ref<HTMLInputElement>;

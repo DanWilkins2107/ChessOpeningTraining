@@ -14,6 +14,14 @@ describe('EditingTools', () => {
         onMakeMainLine={() => {}}
         onPromote={() => {}}
         onDelete={() => {}}
+        newTree={{
+          name: 'Italian',
+          side: 'white',
+          startFen: null,
+          folderId: null,
+          moves: [],
+          line: ['e4', 'e5'],
+        }}
         commentBox={{
           line: ['e4', 'e5'],
           comment: 'The classical reply',

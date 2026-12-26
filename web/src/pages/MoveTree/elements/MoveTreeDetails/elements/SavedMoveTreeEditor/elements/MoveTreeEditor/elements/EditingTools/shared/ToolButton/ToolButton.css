@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tool-button + .tool-button {
+.tool-button:not(:first-child) {
   border-left: 1px solid var(--border);
 }
 
@@ -52,4 +52,11 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Four tools across a phone only fit with each label under its icon */
+@media (width <= 600px) {
+  .tool-button {
+    flex-direction: column;
+  }
 }

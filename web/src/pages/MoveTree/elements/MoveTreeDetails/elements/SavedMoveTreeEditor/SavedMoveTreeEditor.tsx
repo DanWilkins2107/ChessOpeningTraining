@@ -1,18 +1,16 @@
 import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { MoveTree } from '../../shared/MoveTree/MoveTree';
 
 type SavedMoveTreeEditorProps = {
   id: string;
-  name: string;
-  side: Side;
+  moveTree: MoveTree;
   refetch: () => Promise<unknown>;
 };
 
 export function SavedMoveTreeEditor({
   id,
-  name,
-  side,
+  moveTree,
   refetch,
 }: SavedMoveTreeEditorProps) {
-  return <MoveTreeEditor id={id} name={name} side={side} refetch={refetch} />;
+  return <MoveTreeEditor id={id} moveTree={moveTree} refetch={refetch} />;
 }

@@ -17,6 +17,14 @@ function Tools({ canDelete, onDelete }: ToolsProps) {
       onMakeMainLine={() => {}}
       onPromote={() => {}}
       onDelete={onDelete}
+      newTree={{
+        name: 'Italian',
+        side: 'white',
+        startFen: null,
+        folderId: null,
+        moves: [],
+        line: [],
+      }}
       commentBox={{
         line: ['e4'],
         comment: 'Best by test',
@@ -41,7 +49,7 @@ it('starts shut, showing only its heading', () => {
   expect(screen.getAllByRole('button')).toEqual([toolsToggle()]);
 });
 
-it.each(['Make main line', 'Promote', 'Delete'])(
+it.each(['Make main line', 'Promote', 'New tree', 'Delete'])(
   'opens with %s greyed out',
   (name) => {
     renderTools();
