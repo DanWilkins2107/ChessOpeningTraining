@@ -14,7 +14,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const openBook = (initialLine: string[], startFen?: string) =>
+const openBook = (initialLine: string[], startFen?: string | null) =>
   renderHook(({ line }) => useBookMoves(line, startFen), {
     initialProps: { line: initialLine },
     wrapper: queryWrapper(createQueryClient()),

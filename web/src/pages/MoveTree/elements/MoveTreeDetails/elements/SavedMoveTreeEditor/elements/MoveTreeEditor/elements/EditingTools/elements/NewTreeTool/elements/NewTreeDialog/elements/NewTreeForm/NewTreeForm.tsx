@@ -25,7 +25,7 @@ export function NewTreeForm({
   error,
   onCancel,
 }: NewTreeFormProps) {
-  const moveName = lineMoveName(source.line, source.startFen ?? undefined);
+  const moveName = lineMoveName(source.line, source.startFen);
   const [name, setName] = useState(newTreeName(source.name, moveName));
   const [side, setSide] = useState(source.side);
 

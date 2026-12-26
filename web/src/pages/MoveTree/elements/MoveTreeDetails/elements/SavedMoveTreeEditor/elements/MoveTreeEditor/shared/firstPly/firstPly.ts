@@ -1,5 +1,5 @@
-export const firstPly = (startFen?: string) => {
-  if (startFen === undefined) return 0;
+export const firstPly = (startFen?: string | null) => {
+  if (!startFen) return 0;
   // Plies are counted from move 1, so a tree starting from a later position
   // starts at a later ply.
   const fields = startFen.split(' ');

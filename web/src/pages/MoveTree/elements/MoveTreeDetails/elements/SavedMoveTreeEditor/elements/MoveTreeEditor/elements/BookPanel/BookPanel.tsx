@@ -9,7 +9,7 @@ import './BookPanel.css';
 
 type BookPanelProps = {
   line: string[];
-  startFen?: string;
+  startFen?: string | null;
   onPlay: (san: string) => void;
 };
 

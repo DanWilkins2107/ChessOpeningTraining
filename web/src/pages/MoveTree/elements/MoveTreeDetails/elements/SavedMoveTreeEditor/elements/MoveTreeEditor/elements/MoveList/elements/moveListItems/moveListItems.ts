@@ -128,5 +128,5 @@ function lineRows(
   ];
 }
 
-export const moveListItems = (tree: MoveNode[], startFen?: string) =>
+export const moveListItems = (tree: MoveNode[], startFen?: string | null) =>
   lineRows(tree, [], firstPly(startFen), 0);

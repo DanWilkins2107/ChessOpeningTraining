@@ -7,7 +7,7 @@ import './CommentBox.css';
 
 type CommentBoxProps = {
   line: string[];
-  startFen?: string;
+  startFen?: string | null;
   comment: string;
   onComment: (text: string) => void;
   inputRef?: RefObject<HTMLTextAreaElement | null>;

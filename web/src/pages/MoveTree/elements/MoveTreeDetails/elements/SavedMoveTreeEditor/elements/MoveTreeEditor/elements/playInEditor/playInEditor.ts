@@ -7,7 +7,7 @@ import { playMove } from './elements/playMove/playMove';
 export function playInEditor(
   state: EditorState,
   move: string | PartialMove,
-  startFen?: string,
+  startFen?: string | null,
 ): EditorState {
   const played = playMove(state.tree, currentLine(state), move, startFen);
   if (played === null) return state;

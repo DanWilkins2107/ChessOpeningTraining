@@ -10,7 +10,7 @@ import './MoveList.css';
 type MoveListProps = {
   state: EditorState;
   setState: SetEditorState;
-  startFen?: string;
+  startFen?: string | null;
   onEditComment: (line: string[]) => void;
 };
 

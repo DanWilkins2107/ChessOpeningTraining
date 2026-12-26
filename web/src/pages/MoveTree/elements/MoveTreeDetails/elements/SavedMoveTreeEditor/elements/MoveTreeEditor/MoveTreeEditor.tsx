@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
@@ -12,10 +12,9 @@ import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
-import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
 import { playInEditor } from './elements/playInEditor/playInEditor';
-import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
+import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
@@ -37,15 +36,10 @@ export function MoveTreeEditor({
   save,
   refetch,
 }: MoveTreeEditorProps) {
-  const { name, side } = moveTree;
-  const startFen = moveTree.start_fen ?? undefined;
+  const { name, side, start_fen: startFen } = moveTree;
   const [state, setState] = useEditorState(saved, save);
-  const { tree, path, ply } = state;
-  const line = useMemo(() => currentLine({ path, ply }), [path, ply]);
-  const position = useMemo(
-    () => linePosition(line, startFen),
-    [line, startFen],
-  );
+  const { tree } = state;
+  const { line, position } = useCurrentPosition(state, startFen);
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move, startFen));
   const fen = position.value;
