@@ -1,16 +1,15 @@
 import { vi } from 'vitest';
-import * as captchaToken from '../shared/Captcha/elements/requestCaptchaToken/requestCaptchaToken';
+import { fakeCloudflare } from '../../tests/fakeCloudflare';
 import { neverSettles } from './neverSettles';
 
-// mock-reason: the stand-in passes at once with the same token every time, so
-// it can't be held open or made to give a different token on demand.
-const spyOnRequest = () => vi.spyOn(captchaToken, 'requestCaptchaToken');
+// mock-reason: the fake passes at once with the same token every time, so it
+// can't be held open, failed or made to give a different token on demand.
+const spyOnCheck = () => vi.spyOn(fakeCloudflare, 'check');
 
-export const holdCaptcha = () =>
-  spyOnRequest().mockImplementation(neverSettles);
+export const holdCaptcha = () => spyOnCheck().mockImplementation(neverSettles);
 
 export const passCaptchaWith = (...tokens: string[]) =>
   tokens.reduce(
-    (request, token) => request.mockResolvedValueOnce(token),
-    spyOnRequest(),
+    (check, token) => check.mockResolvedValueOnce(token),
+    spyOnCheck(),
   );
