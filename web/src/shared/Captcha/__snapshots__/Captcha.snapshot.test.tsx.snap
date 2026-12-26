@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Captcha > matches snapshot once passed 1`] = `
+<div>
+  <div
+    class="captcha"
+    tabindex="-1"
+  >
+    <div
+      class="captcha-placeholder"
+    >
+      <p>
+        <strong>
+          Captcha placeholder
+        </strong>
+      </p>
+      <p>
+        Nothing is checked yet
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Captcha > matches snapshot while loading 1`] = `
+<div>
+  <div
+    class="captcha"
+    tabindex="-1"
+  >
+    <div
+      aria-label="Loading security check"
+      role="status"
+    >
+      <span
+        class="skeleton captcha-loading"
+      />
+    </div>
+  </div>
+</div>
+`;
