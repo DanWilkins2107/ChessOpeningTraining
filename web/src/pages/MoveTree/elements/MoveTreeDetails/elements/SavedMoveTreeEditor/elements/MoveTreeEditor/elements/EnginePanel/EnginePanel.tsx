@@ -5,6 +5,8 @@ import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
 import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
+import { IconButton } from '../../../../../../../../../../shared/IconButton/IconButton';
+import { ToggleSwitch } from '../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
 import './EnginePanel.css';
 
 export function EnginePanel({ engine }: { engine: Engine }) {
@@ -14,26 +16,20 @@ export function EnginePanel({ engine }: { engine: Engine }) {
   return (
     <div className="engine-panel">
       <div className="engine-panel-header">
-        {/* A button, not a checkbox: the arrow keys step through the moves
-            unless an input has focus. */}
-        <button
-          type="button"
-          role="switch"
-          className="engine-panel-switch"
-          aria-label="Engine"
-          aria-checked={settings.on}
-          onClick={() => changeSettings({ on: !settings.on })}
+        <ToggleSwitch
+          label="Engine"
+          small
+          checked={settings.on}
+          onChange={(on) => changeSettings({ on })}
         />
         <span className="engine-panel-name">Stockfish 19</span>
-        <button
-          type="button"
-          className="engine-panel-gear"
-          aria-label="Engine settings"
-          aria-expanded={showOptions}
+        <IconButton
+          label="Engine settings"
+          expanded={showOptions}
           onClick={() => setShowOptions(!showOptions)}
         >
           <GearIcon />
-        </button>
+        </IconButton>
       </div>
       {showOptions && (
         <EngineOptions settings={settings} onChange={changeSettings} />

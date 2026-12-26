@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
-import { DragHandle } from '../DragHandle/DragHandle';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
 import { RenameButton } from '../../../../../../../../shared/RenameButton/RenameButton';
 import { RenameMoveTreeForm } from '../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { RepertoireRow } from '../RepertoireRow/RepertoireRow';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
@@ -37,7 +37,16 @@ export function MoveTreeItem({
           onClose={() => setRenaming(false)}
         />
       ) : (
-        <div className="move-tree-item-row">
+        <RepertoireRow
+          item={{ id, kind: 'move_tree' }}
+          actions={
+            <RenameButton
+              name={name}
+              focus={renaming === false}
+              onClick={() => setRenaming(true)}
+            />
+          }
+        >
           {/* Not natively draggable: only the handle moves a row. */}
           <Link
             className="move-tree-item"
@@ -46,15 +55,7 @@ export function MoveTreeItem({
           >
             <MoveTreeName name={name} side={side} />
           </Link>
-          <div className="move-tree-item-actions">
-            <RenameButton
-              name={name}
-              focus={renaming === false}
-              onClick={() => setRenaming(true)}
-            />
-          </div>
-          <DragHandle item={{ id, kind: 'move_tree' }} />
-        </div>
+        </RepertoireRow>
       )}
     </li>
   );

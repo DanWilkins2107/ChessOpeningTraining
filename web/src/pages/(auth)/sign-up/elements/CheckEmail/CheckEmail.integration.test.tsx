@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { passCaptchaWith } from '../../../../../tests-shared/captchaChecks';
+import { failRequestsTo } from '../../../../../tests-shared/failRequestsTo';
 import { createTestUser } from '../../../../../tests-shared/testUser';
 import { supabase } from '../../../../../supabase';
 import { CheckEmail } from './CheckEmail';
@@ -74,14 +75,7 @@ it('asks them to retry when the resend fails', async () => {
   const pending = await createTestUser({ emailConfirmed: false });
   render(<CheckEmail email={pending.credentials.email} />);
   await canResend();
-  const realFetch = window.fetch;
-  // mock-reason: the local auth server cannot be made to fail a resend on
-  // demand. Only the resend request is failed; everything else is real.
-  vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    String(input).includes('/resend')
-      ? Promise.resolve(Response.json({ msg: 'Failed' }, { status: 500 }))
-      : realFetch(input, init),
-  );
+  failRequestsTo('/resend');
 
   // When they resend
   fireEvent.click(resendButton());
