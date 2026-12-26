@@ -3,10 +3,13 @@
 .cap-error-notice {
   position: fixed;
   z-index: 10;
-  bottom: var(--gap-lg);
-  left: 50%;
-  translate: -50% 0;
-  width: min(32rem, 100vw - 2 * var(--gap-md));
+  bottom: calc(var(--gap-xl) + var(--gap-md));
+  /* Over the bottom of the panel, clear of the board and move buttons. */
+  right: max(
+    var(--gap-md),
+    (100vw - var(--content-width)) / 2 + 2 * var(--gap-md)
+  );
+  width: min(22rem, 100vw - 2 * var(--gap-md));
   display: flex;
   align-items: flex-start;
   gap: var(--gap-md);
@@ -38,4 +41,10 @@
 
 .cap-error-notice-close:hover {
   color: var(--danger);
+}
+
+@media (max-width: 40rem) {
+  .cap-error-notice {
+    bottom: var(--gap-md);
+  }
 }
