@@ -49,7 +49,7 @@ it('sends a signed-in user to their return path', async () => {
   await authSettled();
 
   // Then they are at the return path
-  expect(pathOf(memoryRouter)).toBe('/repertoire?line=ab12');
+  expect(pathOf(memoryRouter)).toBe('/move-trees?line=ab12');
 });
 
 it('leaves sign in out of history when sending a signed-in user on', async () => {
@@ -75,9 +75,9 @@ it('signs in and returns to the return path', async () => {
 
   // Then they are signed in at the return path
   expect(
-    await screen.findByRole('heading', { name: 'Repertoire' }),
+    await screen.findByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
-  expect(pathOf(memoryRouter)).toBe('/repertoire?folder=ab12');
+  expect(pathOf(memoryRouter)).toBe('/move-trees?folder=ab12');
 });
 
 it('signs in without the browser submitting the form', async () => {

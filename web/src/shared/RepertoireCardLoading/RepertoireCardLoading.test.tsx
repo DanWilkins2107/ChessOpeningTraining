@@ -9,7 +9,7 @@ it('shows three placeholder rows while loading', () => {
   // When the placeholder renders
 
   // Then it holds three rows, each with a tile and a name
-  const status = screen.getByRole('status', { name: 'Loading repertoire' });
+  const status = screen.getByRole('status', { name: 'Loading move trees' });
   const rows = status.querySelectorAll('.repertoire-card-loading-row');
   expect(rows).toHaveLength(3);
   for (const row of rows) {
