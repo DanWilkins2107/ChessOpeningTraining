@@ -1,6 +1,5 @@
-import { useMemo, useReducer, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -12,7 +11,7 @@ import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePa
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
-import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
+import { useMoveEditor } from './elements/useMoveEditor/useMoveEditor';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
@@ -32,22 +31,8 @@ export function MoveTreeEditor({
   startFen,
   refetch,
 }: MoveTreeEditorProps) {
-  const [state, dispatch] = useReducer(editorReducer, {
-    tree: [],
-    path: [],
-    ply: 0,
-  });
-  const line = useMemo(
-    () => state.path.slice(0, state.ply),
-    [state.path, state.ply],
-  );
-  const position = useMemo(
-    () => linePosition(line, startFen),
-    [line, startFen],
-  );
+  const { state, dispatch, line, position, play } = useMoveEditor(startFen);
   const engine = useStockfish(position.value);
-  const play = (move: string | PartialMove) =>
-    dispatch({ type: 'play', move, startFen });
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
