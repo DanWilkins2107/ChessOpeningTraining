@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-block: var(--gap-lg);
+  padding-block: var(--gap-xl);
   text-align: center;
 }
 
@@ -12,7 +12,7 @@
   place-items: center;
   width: 9rem;
   height: 9rem;
-  margin-bottom: var(--gap-lg);
+  margin-bottom: var(--gap-xl);
   border-radius: var(--radius-md);
   background: repeating-conic-gradient(
     var(--border) 0% 25%,
@@ -42,5 +42,5 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-md);
-  margin-top: var(--gap-lg);
+  margin-top: var(--gap-xl);
 }
