@@ -33,6 +33,10 @@
   text-underline-offset: 4px;
 }
 
+.daily-test-done a:focus-visible {
+  outline-color: currentColor;
+}
+
 @media (max-width: 760px) {
   .daily-test-done {
     padding-inline: var(--gap-md);

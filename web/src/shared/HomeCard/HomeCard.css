@@ -26,6 +26,10 @@
   transform: translateY(-1px);
 }
 
+.home-card-action:focus-visible {
+  outline-color: var(--surface-raised);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-card-action {
     transition: none;
