@@ -8,6 +8,7 @@ const renderEnginePanel = (overrides: Partial<Engine> = {}) =>
   render(<EnginePanel engine={buildEngine(overrides)} />);
 
 const depth = () => screen.queryByText(/^Depth/);
+const loading = () => screen.queryByRole('status');
 const gameOver = () => screen.queryByText('No legal moves: the game is over.');
 
 const settingsWith = (on: boolean) => ({ ...buildEngine().settings, on });
@@ -18,6 +19,7 @@ it('shows the best score and the depth while the engine is on', () => {
   expect(screen.getByRole('switch')).toBeChecked();
   expect(screen.getByText('+0.34')).toBeInTheDocument();
   expect(depth()).toHaveTextContent('Depth 12/30');
+  expect(loading()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });
 
@@ -25,7 +27,8 @@ it('shows only the header while the engine is off', () => {
   renderEnginePanel({ settings: settingsWith(false), lines: [] });
 
   expect(screen.getByRole('switch')).not.toBeChecked();
-  expect(screen.getByText('Stockfish 17.1')).toBeInTheDocument();
+  expect(screen.getByText('Stockfish 19')).toBeInTheDocument();
+  expect(loading()).not.toBeInTheDocument();
   expect(depth()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });
@@ -61,8 +64,16 @@ it('says so when the game is over', () => {
   expect(depth()).not.toBeInTheDocument();
 });
 
-it('does not call the game over while searching for the first line', () => {
+it('says so when Stockfish fails', () => {
+  renderEnginePanel({ failed: true, searching: false, lines: [] });
+
+  expect(screen.getByRole('alert')).toHaveTextContent("Couldn't run Stockfish");
+  expect(gameOver()).not.toBeInTheDocument();
+});
+
+it('shows a skeleton while searching for the first line', () => {
   renderEnginePanel({ searching: true, lines: [] });
 
+  expect(loading()).toHaveAccessibleName('Loading the score');
   expect(gameOver()).not.toBeInTheDocument();
 });

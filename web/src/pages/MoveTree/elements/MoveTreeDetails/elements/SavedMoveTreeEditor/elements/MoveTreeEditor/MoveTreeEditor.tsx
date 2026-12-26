@@ -12,7 +12,7 @@ import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { editorReducer } from './elements/editorReducer/editorReducer';
 import { findMoveNode } from '../../../../../../../../shared/findMoveNode/findMoveNode';
 import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
-import { useStubEngine } from './elements/useStubEngine/useStubEngine';
+import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { Side } from '../../../../../../../../shared/Side/Side';
 import './MoveTreeEditor.css';
 
@@ -43,7 +43,7 @@ export function MoveTreeEditor({
     [state.path, state.ply],
   );
   const position = useMemo(() => linePosition(line), [line]);
-  const engine = useStubEngine(position.value);
+  const engine = useStockfish(position.value);
   const [toolsOpen, setToolsOpen] = useState(false);
   const commentInput = useRef<HTMLTextAreaElement>(null);
 

@@ -23,7 +23,14 @@ const DASHED_NAME =
   '/^(?!(aria|data)-|(http-equiv|current-password|new-password|one-time-code)$)[a-z0-9]+(-[a-z0-9]+)+$/';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '.stryker-tmp', 'supabase/database.types.ts'] },
+  {
+    ignores: [
+      '**/dist',
+      '.stryker-tmp',
+      'supabase/database.types.ts',
+      'web/public/stockfish',
+    ],
+  },
   {
     files: ['**/*.{js,ts,tsx}'],
     extends: [
