@@ -39,7 +39,7 @@ export function Captcha({ token, onToken }: CaptchaProps) {
 
   function failToLoad() {
     // The widget won't load the script again while the failed one is there.
-    document.getElementById(DEFAULT_SCRIPT_ID)?.remove();
+    document.getElementById(DEFAULT_SCRIPT_ID)!.remove();
     fail();
   }
 

@@ -105,6 +105,19 @@ it('checks again when asked to after failing', async () => {
   expect(check).toHaveBeenCalledTimes(2);
 });
 
+it('drops the token if the widget fails later', async () => {
+  // Given a form holding a token
+  render(<Form />);
+  await holds('stub-token');
+
+  // When the widget fails
+  act(() => fakeCloudflare.widget!['error-callback']!('300010'));
+
+  // Then the token is dropped
+  expect(screen.getByRole('alert')).toHaveTextContent('Security check failed');
+  expect(heldToken()).toBeEmptyDOMElement();
+});
+
 it("loads Cloudflare's script again after it fails to load", async () => {
   // Given a page where the script failed to load
   captchaScript()?.remove();
