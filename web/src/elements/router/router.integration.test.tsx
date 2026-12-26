@@ -248,7 +248,7 @@ it('sends a signed-out visitor to sign in with their path and query', async () =
 
   // Then they are at sign in, carrying the path and query
   expect(pathOf(memoryRouter)).toBe(
-    '/sign-in?next=%2Frepertoire%3Ffolder%3Dab12',
+    '/sign-in?next=%2Fmove-trees%3Ffolder%3Dab12',
   );
 });
 

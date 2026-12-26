@@ -33,11 +33,11 @@ it('shows the form while the user is still loading', async () => {
   await confirmed.signIn();
 
   // When sign in renders
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees');
 
   // Then it shows the form without navigating
   expect(signInButton()).toBeInTheDocument();
-  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Frepertoire');
+  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Fmove-trees');
 });
 
 it('sends a signed-in user to their return path', async () => {
@@ -45,7 +45,7 @@ it('sends a signed-in user to their return path', async () => {
   await confirmed.signIn();
 
   // When they open sign in with a return path and the user loads
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire%3Fline%3Dab12');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees%3Fline%3Dab12');
   await authSettled();
 
   // Then they are at the return path
@@ -55,7 +55,7 @@ it('sends a signed-in user to their return path', async () => {
 it('leaves sign in out of history when sending a signed-in user on', async () => {
   // Given a signed-in user sent on from sign in
   await confirmed.signIn();
-  const memoryRouter = renderAt('/elsewhere', '/sign-in?next=%2Frepertoire');
+  const memoryRouter = renderAt('/elsewhere', '/sign-in?next=%2Fmove-trees');
   await authSettled();
 
   // When they go back
@@ -67,7 +67,7 @@ it('leaves sign in out of history when sending a signed-in user on', async () =>
 
 it('signs in and returns to the return path', async () => {
   // Given a signed-out visitor on sign in with a return path
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire%3Ffolder%3Dab12');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees%3Ffolder%3Dab12');
   await authSettled();
 
   // When they submit correct credentials
