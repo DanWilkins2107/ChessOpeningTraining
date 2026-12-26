@@ -14,8 +14,9 @@
 
 .play-progress-piece {
   position: absolute;
-  top: 16px;
+  inset-block: 0;
   right: 16px;
+  margin-block: auto;
   width: 48px;
   height: 48px;
   filter: brightness(0) invert(1);
@@ -74,8 +75,9 @@
     margin-top: 8px;
   }
 
+  /* Centred above the bar, which it would otherwise touch. */
   .play-progress-piece {
-    top: 5px;
+    bottom: 22px;
     right: 12px;
     width: 30px;
     height: 30px;
@@ -96,7 +98,7 @@
   }
 
   .play-progress-piece {
-    top: 4px;
+    bottom: 18px;
     width: 24px;
     height: 24px;
   }
