@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ITALIAN } from '../../../../../../../../../../tests-shared/editorState';
+import { ITALIAN } from '../../../../../../../../tests-shared/editorState';
 import { movesAfter } from './movesAfter';
 
 it('gives the first moves for the start position', () => {
