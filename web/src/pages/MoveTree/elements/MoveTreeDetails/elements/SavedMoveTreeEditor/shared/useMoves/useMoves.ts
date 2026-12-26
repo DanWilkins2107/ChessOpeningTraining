@@ -18,6 +18,7 @@ export function useMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
   const { data, error, isFetchedAfterMount, fetchStatus } = useQuery({
     queryKey: [MOVES_QUERY_KEY, userId, moveTreeId],
+    // TODO eda2ad16 2027-02-20: once edits save, wait for running saves first.
     queryFn: () => fetchMoves(moveTreeId),
     refetchOnMount: 'always',
     // No refetches after that: a failed one would unmount an open editor.
