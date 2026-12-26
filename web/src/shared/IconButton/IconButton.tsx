@@ -4,7 +4,8 @@ import './IconButton.css';
 type IconButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   label: string;
-  title: string;
+  title?: string;
+  expanded?: boolean;
   onClick: () => void;
   children: ReactNode;
 };
@@ -13,6 +14,7 @@ export function IconButton({
   ref,
   label,
   title,
+  expanded,
   onClick,
   children,
 }: IconButtonProps) {
@@ -23,6 +25,7 @@ export function IconButton({
       className="icon-button"
       aria-label={label}
       title={title}
+      aria-expanded={expanded}
       onClick={onClick}
     >
       {children}
