@@ -4,12 +4,13 @@ import { Button } from '../../../../../../../../../../shared/Button/Button';
 import type { Unsaved } from '../useEditorState/useEditorState';
 import './LeaveGuard.css';
 
-// Most saves finish sooner, so leaving usually shows nothing.
-const SHOW_SAVING_AFTER_MS = 500;
+// A quicker save would only flash the dialog up.
+const MIN_SAVING_MS = 500;
 
 export function LeaveGuard({ isUnsaved, flush }: Unsaved) {
   const { state, proceed, reset } = useBlocker(isUnsaved);
-  const [shown, setShown] = useState<'saving' | 'failed'>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -26,27 +27,24 @@ export function LeaveGuard({ isUnsaved, flush }: Unsaved) {
   useEffect(() => {
     if (state !== 'blocked') return;
     let ended = false;
-    const timer = setTimeout(() => setShown('saving'), SHOW_SAVING_AFTER_MS);
-    void flush().then((saved) => {
+    const minimum = new Promise((done) => setTimeout(done, MIN_SAVING_MS));
+    void Promise.all([flush(), minimum]).then(([saved]) => {
       if (ended) return;
-      clearTimeout(timer);
       if (saved) proceed();
-      else setShown('failed');
+      else setFailed(true);
     });
     return () => {
       ended = true;
-      clearTimeout(timer);
-      setShown(undefined);
+      setFailed(false);
     };
-  }, [state, proceed, flush]);
+  }, [state, proceed, flush, attempt]);
 
-  const open = state === 'blocked' && shown !== undefined;
+  const open = state === 'blocked';
   useEffect(() => {
     if (open) dialog.current?.showModal();
   }, [open]);
 
   if (!open) return null;
-  const saving = shown === 'saving';
 
   return (
     <dialog
@@ -63,18 +61,34 @@ export function LeaveGuard({ isUnsaved, flush }: Unsaved) {
     >
       <div className="leave-guard-content" aria-live="polite">
         <h2 id="leave-guard-title" className="leave-guard-title">
-          {saving ? 'Saving your changes…' : 'Leave without saving?'}
+          {failed ? "Couldn't save your changes" : 'Saving your changes…'}
         </h2>
         <p id="leave-guard-detail" className="leave-guard-detail">
-          {saving
-            ? "You'll leave this page as soon as they're saved."
-            : "Your latest changes couldn't be saved. If you leave now, you'll lose them."}
+          {failed
+            ? "Check your internet connection and try again. If you leave now, you'll lose your latest changes."
+            : "You'll leave this page as soon as they're saved."}
         </p>
         <div className="leave-guard-actions">
+          {failed && (
+            <div className="leave-guard-retry">
+              <Button
+                disabled={false}
+                autoFocus
+                onClick={() => setAttempt(attempt + 1)}
+              >
+                Retry
+              </Button>
+            </div>
+          )}
           <Button variant="secondary_danger" disabled={false} onClick={proceed}>
             Leave anyway
           </Button>
-          <Button disabled={false} autoFocus onClick={reset}>
+          <Button
+            variant={failed ? 'secondary' : 'primary'}
+            disabled={false}
+            autoFocus
+            onClick={reset}
+          >
             Keep editing
           </Button>
         </div>

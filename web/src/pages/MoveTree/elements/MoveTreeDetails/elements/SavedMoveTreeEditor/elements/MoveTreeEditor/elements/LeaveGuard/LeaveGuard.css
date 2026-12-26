@@ -34,6 +34,11 @@
   gap: var(--gap-sm);
 }
 
+.leave-guard-retry {
+  display: grid;
+  grid-column: 1 / -1;
+}
+
 /* A bottom sheet */
 @media (width <= 600px) {
   .leave-guard {
