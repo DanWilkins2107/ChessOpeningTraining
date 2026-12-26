@@ -128,10 +128,13 @@ it('draws no more once the work is exactly 15', () => {
 
 it('draws only lines, not the splits on them', () => {
   // Given two new lines that split at black's reply to 1. e4
-  const trees = {
-    white: [move('e4', move('e5', move('Nf3')), move('c5', move('Nc3')))],
-    black: [],
-  };
+  const trees = [
+    {
+      startFen: START_FEN,
+      white: [move('e4', move('e5', move('Nf3')), move('c5', move('Nc3')))],
+      black: [],
+    },
+  ];
   const exercises = deriveExercises(trees);
   expect(exercises.map(({ type }) => type)).toContain('split');
 

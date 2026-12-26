@@ -8,6 +8,7 @@ import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidence
 import { buildUser } from '../../tests-shared/buildUser';
 import { chosenTree, move } from '../../tests-shared/moveNode';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
+import { START_FEN } from '../../tests-shared/startPosition';
 import { useTrainMove } from './useTrainMove';
 
 afterEach(() => {
@@ -38,6 +39,7 @@ it('leaves other queries loading', async () => {
     () =>
       void result.current.trainMove({
         side: Side.White,
+        startFen: START_FEN,
         path: ['e4'],
         correct: true,
       }),

@@ -77,6 +77,7 @@ it('draws the next exercise for a roll on the boundary', () => {
 it('draws the last exercise for a roll at the very top', () => {
   // Given three finished lines of equal weight
   const trees = {
+    startFen: START_FEN,
     white: [
       ...finishedLines.white,
       rated(5, 'c4', move('c5', rated(5, 'Nc3'))),
@@ -106,7 +107,7 @@ it('revises only finished exercises', () => {
   };
 
   // When an exercise is picked with the lowest roll
-  const picked = pickExercise(finishedLines, session, always(0));
+  const picked = pickExercise([finishedLines], session, always(0));
 
   // Then the finished line is picked
   expect(picked?.exercise).toEqual(kingPawnLine);
