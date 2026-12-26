@@ -1,0 +1,89 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Training > matches snapshot 1`] = `
+<div>
+  <div
+    class="training"
+  >
+    <h1
+      class="training-heading"
+    >
+      Training
+    </h1>
+    <div
+      class="daily-test-waiting"
+    >
+      <section
+        aria-labelledby="_r_0_"
+        class="home-card home-card-ink"
+      >
+        <div
+          class="home-card-watermark"
+        >
+          <img
+            alt=""
+            class="home-card-piece"
+            src="/src/shared/pieces/bR.svg"
+          />
+        </div>
+        <h2
+          class="home-card-heading"
+          id="_r_0_"
+        >
+          Daily test
+        </h2>
+        <p
+          class="home-card-stat"
+        >
+          4 of 10 done
+        </p>
+        <progress
+          aria-label="Lines done"
+          class="daily-test-card-progress"
+          max="10"
+          value="4"
+        />
+        <a
+          class="home-card-action"
+          data-discover="true"
+          href="/daily-test"
+        >
+          Resume test
+        </a>
+      </section>
+    </div>
+    <section
+      aria-labelledby="_r_1_"
+      class="home-card home-card-accent"
+    >
+      <div
+        class="home-card-watermark"
+      >
+        <img
+          alt=""
+          class="home-card-piece"
+          src="/src/shared/pieces/bN.svg"
+        />
+      </div>
+      <h2
+        class="home-card-heading"
+        id="_r_1_"
+      >
+        Train
+      </h2>
+      <p
+        class="home-card-stat"
+      >
+        38 moves trained today
+      </p>
+      <a
+        class="home-card-action"
+        data-discover="true"
+        href="/train/choose"
+      >
+        Choose what to train
+      </a>
+    </section>
+  </div>
+</div>
+`;

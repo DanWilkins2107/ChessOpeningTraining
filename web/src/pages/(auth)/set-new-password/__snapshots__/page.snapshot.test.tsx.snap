@@ -3,10 +3,10 @@
 exports[`SetNewPassword > matches snapshot 1`] = `
 <div>
   <section
-    class="set-new-password-card"
+    class="page-card"
   >
     <h1
-      class="set-new-password-heading"
+      class="page-card-heading"
     >
       Set new password
     </h1>
