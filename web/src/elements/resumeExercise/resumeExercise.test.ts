@@ -2,11 +2,15 @@ import { expect, it } from 'vitest';
 import { resumeExercise } from './resumeExercise';
 import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
 import { move, rated } from '../../tests-shared/moveNode';
+import { START_FEN } from '../../tests-shared/startPosition';
 
-const ratedTrees = {
-  white: [rated(5, 'e4', move('e5', rated(1, 'Nf3')), move('c5'))],
-  black: [],
-};
+const ratedTrees = [
+  {
+    startFen: START_FEN,
+    white: [rated(5, 'e4', move('e5', rated(1, 'Nf3')), move('c5'))],
+    black: [],
+  },
+];
 
 it('starts from the first asked move, even when it is learned', () => {
   // Given a line whose first move is at 5
@@ -41,6 +45,7 @@ it('remembers which split moves were found', () => {
   expect(play).toEqual({
     type: 'split',
     side: 'white',
+    startFen: START_FEN,
     toPlay: [['e4', 'e5']],
     done: [['e4', 'c5']],
     missed: false,

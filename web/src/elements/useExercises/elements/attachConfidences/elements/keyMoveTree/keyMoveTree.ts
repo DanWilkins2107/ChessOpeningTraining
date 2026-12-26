@@ -9,8 +9,11 @@ export type KeyMoveTree = {
   children: KeyMoveTree[];
 };
 
-export function keyMoveTree(nodes: MoveNode[]): KeyMoveTree[] {
-  return keyMoves(nodes, new Chess());
+export function keyMoveTree(
+  nodes: MoveNode[],
+  startFen: string,
+): KeyMoveTree[] {
+  return keyMoves(nodes, new Chess(startFen));
 }
 
 function keyMoves(nodes: MoveNode[], chess: Chess): KeyMoveTree[] {
