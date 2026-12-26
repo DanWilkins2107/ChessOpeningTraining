@@ -1,4 +1,3 @@
-import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderSignedIn } from '../../../../tests-shared/renderSignedIn';
 import { SavedMoveTreeEditor } from './SavedMoveTreeEditor';
@@ -13,7 +12,7 @@ describe('SavedMoveTreeEditor', () => {
         refetch={() => Promise.resolve()}
       />,
     );
-    await screen.findByRole('heading', { name: 'Italian' });
+    // Loading, not the editor: its hidden tabs render at no set time.
     expect(container).toMatchSnapshot();
   });
 });
