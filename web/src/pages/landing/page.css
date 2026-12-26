@@ -1,0 +1,187 @@
+.landing {
+  display: grid;
+  gap: var(--gap-xl);
+}
+
+/* Pinned to the bottom of the screen until you reach it, then to the top, so
+   the rating can be switched from anywhere on the page. */
+.rating-picker {
+  position: sticky;
+  z-index: 2;
+  top: var(--gap-sm);
+  bottom: var(--gap-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm) var(--gap-xl);
+  padding: var(--gap-sm) var(--gap-sm) var(--gap-sm) var(--gap-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+.rating-picker-ask {
+  flex: none;
+}
+.rating-picker h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.rating-picker p {
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+.rating-picker ul {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rating-picker li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  min-height: 3.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rating-picker li a:hover {
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+.rating-picker li a[aria-current] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface-raised);
+}
+.rating-picker img {
+  width: var(--size-md);
+  height: var(--size-md);
+}
+
+/* Stand-ins */
+.landing-slot {
+  padding: var(--gap-xl);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+.landing-slot-tag {
+  display: block;
+  margin-bottom: var(--gap-md);
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+.landing-slot-top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+.landing-slot-top h1 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.landing-get-started {
+  display: inline-block;
+  margin-top: var(--gap-lg);
+  padding: 0.75rem var(--gap-lg);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-weight: 700;
+  text-decoration: none;
+}
+.landing-get-started:hover {
+  background: var(--accent-hover);
+  color: var(--surface-raised);
+}
+.landing-slot-board,
+.landing-slot-rest > div {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+.landing-slot-board {
+  aspect-ratio: 1;
+}
+.landing-slot-why {
+  min-height: 24rem;
+  /* Clears the pinned picker when a pick scrolls here. */
+  scroll-margin-top: 6.5rem;
+}
+.landing-slot-why h2 {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.landing-slot-why p {
+  margin-top: var(--gap-md);
+  font-size: 1.125rem;
+}
+.landing-slot-rest {
+  display: grid;
+  gap: var(--gap-lg);
+}
+.landing-slot-rest > div {
+  min-height: 16rem;
+}
+.landing-slot-rest > div:last-child {
+  min-height: 7rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-swap {
+    animation: landing-swap 250ms ease-out;
+  }
+}
+@keyframes landing-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (width <= 760px) {
+  .rating-picker {
+    display: block;
+    padding: var(--gap-sm);
+  }
+  .rating-picker-ask {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--gap-sm);
+  }
+  .rating-picker h2 {
+    font-size: var(--text-base);
+  }
+  .rating-picker ul {
+    gap: var(--gap-xs);
+  }
+  .rating-picker li a {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--gap-xs) 0;
+    font-size: var(--text-md);
+  }
+  .landing-slot {
+    padding: var(--gap-md);
+  }
+  .landing-slot-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-lg);
+  }
+  .landing-slot-why {
+    scroll-margin-top: 8.5rem;
+  }
+}

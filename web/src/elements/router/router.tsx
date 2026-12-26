@@ -1,4 +1,4 @@
-import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedLayout } from './elements/ProtectedLayout/ProtectedLayout';
 import { PROTECTED_ROUTE_HANDLE } from './shared/routes/routes.constants';
 import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
@@ -28,6 +28,8 @@ import { NotFound } from '../../pages/(not-found)/page';
 import { SetNewPassword } from '../../pages/(auth)/set-new-password/page';
 import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
+import { Landing } from '../../pages/landing/page';
+import { LEVELS } from '../../pages/landing/levels';
 import { Repertoire } from '../../pages/repertoire/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { Training } from '../../pages/train/page';
@@ -52,10 +54,6 @@ export const router = createBrowserRouter([
             element: <ProtectedLayout />,
             handle: PROTECTED_ROUTE_HANDLE,
             children: [
-              {
-                index: true,
-                element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
-              },
               { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
               { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
               {
@@ -77,6 +75,11 @@ export const router = createBrowserRouter([
               { path: TRAIN_SESSION_ROUTE_PATH, element: <TrainSession /> },
             ],
           },
+          { index: true, element: <Landing /> },
+          ...LEVELS.map((level) => ({
+            path: level.path,
+            element: <Landing level={level} />,
+          })),
           { path: SIGN_IN_ROUTE_PATH, element: <SignIn /> },
           { path: SIGN_UP_ROUTE_PATH, element: <SignUp /> },
           { path: FORGOT_PASSWORD_ROUTE_PATH, element: <ForgotPassword /> },
