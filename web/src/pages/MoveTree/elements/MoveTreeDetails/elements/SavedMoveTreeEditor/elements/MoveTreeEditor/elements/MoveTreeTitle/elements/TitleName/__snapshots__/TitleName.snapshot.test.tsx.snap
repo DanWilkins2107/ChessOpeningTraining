@@ -5,14 +5,11 @@ exports[`TitleName > matches snapshot 1`] = `
   <h1
     class="title-name"
   >
-    <button
-      aria-expanded="false"
-      class="title-name-button"
-      title="Italian"
-      type="button"
+    <span
+      class="title-name-text"
     >
       Italian
-    </button>
+    </span>
   </h1>
 </div>
 `;

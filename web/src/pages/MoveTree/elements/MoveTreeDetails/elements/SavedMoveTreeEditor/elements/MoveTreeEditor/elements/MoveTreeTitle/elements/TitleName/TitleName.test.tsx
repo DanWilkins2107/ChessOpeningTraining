@@ -11,12 +11,15 @@ afterEach(() => {
 const nameButton = () => screen.getByRole('button', { name: NAME });
 const fullName = () => screen.queryByRole('paragraph');
 
-const renderName = ({ textWidth }: { textWidth: number }) => {
+const setTextWidth = (textWidth: number) =>
   // mock-reason: jsdom does no layout, so every width is 0.
   vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(textWidth);
+
+const renderName = ({ textWidth }: { textWidth: number }) => {
+  setTextWidth(textWidth);
   // mock-reason: jsdom does no layout, so every width is 0.
   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(200);
-  render(<TitleName name={NAME} />);
+  return render(<TitleName name={NAME} />);
 };
 
 const renderOpened = () => {
@@ -45,15 +48,55 @@ it('shows a cut short name in full when clicked, until clicked again', () => {
   expect(fullName()).not.toBeInTheDocument();
 });
 
-it('does nothing when a name that fits is clicked', () => {
+it('is plain text when the name fits', () => {
   // Given a name exactly as wide as its line
   renderName({ textWidth: 200 });
 
-  // When it is clicked
-  fireEvent.click(nameButton());
+  // Then it is a heading with nothing to press
+  expect(screen.getByRole('heading', { name: NAME })).toBeInTheDocument();
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
 
-  // Then nothing opens
+it('becomes a button when a new name is cut short', () => {
+  // Given a name that fits
+  const { rerender } = renderName({ textWidth: 200 });
+
+  // When it is renamed to one that doesn't
+  setTextWidth(201);
+  rerender(<TitleName name="Longer" />);
+
+  // Then it can be pressed
+  expect(screen.getByRole('button', { name: 'Longer' })).toBeInTheDocument();
+});
+
+it('follows the window as the name stops and starts fitting', () => {
+  // Given an opened name
+  renderOpened();
+
+  // When the window grows until the name fits
+  setTextWidth(200);
+  fireEvent(window, new Event('resize'));
+
+  // Then it is plain text, with the full name closed
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
   expect(fullName()).not.toBeInTheDocument();
+
+  // And shrinking the window brings the button back, still closed
+  setTextWidth(201);
+  fireEvent(window, new Event('resize'));
+  expect(nameButton()).toHaveAttribute('aria-expanded', 'false');
+  expect(fullName()).not.toBeInTheDocument();
+});
+
+it('stops following the window once gone', () => {
+  // Given a name that has left the page
+  const { unmount } = renderName({ textWidth: 201 });
+  // mock-reason: a leftover listener shows nowhere on the page.
+  const removed = vi.spyOn(window, 'removeEventListener');
+  unmount();
+
+  // Then nothing still listens for a resize
+  expect(removed).toHaveBeenCalledWith('resize', expect.any(Function));
 });
 
 it('closes on a press elsewhere, even if the button never had focus', () => {
