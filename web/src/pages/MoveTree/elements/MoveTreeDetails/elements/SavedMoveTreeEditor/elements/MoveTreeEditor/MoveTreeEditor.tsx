@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
-import { BoardRow } from './elements/BoardRow/BoardRow';
+import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
@@ -64,7 +64,7 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <BoardRow>
+          <EditorBoardRow>
             <Board
               position={position}
               orientation={side}
@@ -72,7 +72,7 @@ export function MoveTreeEditor({
               showMoveHints
               onMove={play}
             />
-          </BoardRow>
+          </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
       }

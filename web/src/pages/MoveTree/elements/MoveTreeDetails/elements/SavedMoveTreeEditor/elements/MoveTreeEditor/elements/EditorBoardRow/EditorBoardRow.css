@@ -1,9 +1,9 @@
-.board-row {
+.editor-board-row {
   display: flex;
   gap: var(--gap-sm);
 }
 
-.board-row-squares {
+.editor-board-row-squares {
   flex: 1;
   min-width: 0;
 }

@@ -1,10 +1,10 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BoardRow } from './BoardRow';
+import { EditorBoardRow } from './EditorBoardRow';
 
-describe('BoardRow', () => {
+describe('EditorBoardRow', () => {
   it('matches snapshot', () => {
-    const { container } = render(<BoardRow>Board</BoardRow>);
+    const { container } = render(<EditorBoardRow>Board</EditorBoardRow>);
     expect(container).toMatchSnapshot();
   });
 });
