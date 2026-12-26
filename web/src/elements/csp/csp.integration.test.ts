@@ -4,6 +4,7 @@ import { build, preview } from 'vite';
 import type { InlineConfig, PreviewServer } from 'vite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import config from '../../../vite.config';
+import { STOCKFISH_URL } from '../../pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/startStockfish.constants';
 
 const ATTACKER = 'https://attacker.example';
 const LICHESS = 'https://explorer.lichess.org';
@@ -127,6 +128,42 @@ it('lets the app reach Supabase and the opening book but blocks requests anywher
     .toEqual([
       { directive: 'connect-src', blocked: expect.stringContaining(ATTACKER) },
     ]);
+});
+
+it('runs Stockfish', async () => {
+  // Given the production build loaded in Chromium
+  const { page, violations } = await openProductionBuild();
+
+  // When the engine is asked for the best move, with mate in one on the board
+  const reply = await page.evaluate(
+    (url) =>
+      new Promise<string>((resolve, reject) => {
+        const worker = new Worker(url);
+        worker.onerror = (event) => reject(new Error(event.message));
+        worker.onmessage = ({ data }: MessageEvent<string>) => {
+          if (data.startsWith('bestmove')) resolve(data);
+        };
+        worker.postMessage('position fen 6k1/5ppp/8/8/8/8/8/K3R3 w - - 0 1');
+        worker.postMessage('go depth 5');
+      }),
+    STOCKFISH_URL,
+  );
+
+  // Then it finds it, within the policy
+  expect(reply).toMatch(/^bestmove e1e8/);
+  expect(violations).toEqual([]);
+});
+
+it('blocks a worker made from injected code', async () => {
+  // Given the production build loaded in Chromium
+
+  // When a worker is started from a blob
+  const violations = await violationsFrom(() => {
+    new Worker(URL.createObjectURL(new Blob([''])));
+  });
+
+  // Then it is blocked
+  expect(violations).toEqual([{ directive: 'worker-src', blocked: 'blob' }]);
 });
 
 it('blocks an injected <object>', async () => {

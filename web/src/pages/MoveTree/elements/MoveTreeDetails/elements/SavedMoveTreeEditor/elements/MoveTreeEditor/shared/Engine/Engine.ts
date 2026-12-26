@@ -4,6 +4,8 @@ import type { EngineSettings } from '../EngineSettings/EngineSettings';
 export type Engine = {
   settings: EngineSettings;
   changeSettings: (changes: Partial<EngineSettings>) => void;
+  // Stockfish couldn't load, or crashed.
+  failed: boolean;
   depth: number;
   searching: boolean;
   // Best first.
