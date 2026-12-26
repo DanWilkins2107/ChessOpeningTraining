@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { passCaptchaWith } from '../../../../../tests-shared/captchaChecks';
 import { createTestUser } from '../../../../../tests-shared/testUser';
 import { supabase } from '../../../../../supabase';
 import { CheckEmail } from './CheckEmail';
@@ -90,4 +91,26 @@ it('asks them to retry when the resend fails', async () => {
     "Couldn't resend, try again",
   );
   expect(screen.queryByText('Sent again')).not.toBeInTheDocument();
+});
+
+it('sends a new captcha token with each resend', async () => {
+  // Given a visitor who has already resent once
+  passCaptchaWith('first-token', 'second-token');
+  const signedUp = await createTestUser({ emailConfirmed: false });
+  render(<CheckEmail email={signedUp.credentials.email} />);
+  await canResend();
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const resend = vi.spyOn(supabase.auth, 'resend');
+  fireEvent.click(resendButton());
+  await canResend();
+
+  // When they resend again
+  fireEvent.click(resendButton());
+
+  // Then each resend sent its own token
+  expect(
+    resend.mock.calls.map(([{ options }]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
+  await vi.waitFor(() => expect(resend).toHaveResolvedTimes(2));
 });

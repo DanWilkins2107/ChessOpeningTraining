@@ -2,6 +2,10 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
 import {
+  holdCaptcha,
+  passCaptchaWith,
+} from '../../../tests-shared/captchaChecks';
+import {
   fillCredentials,
   submitCredentials,
 } from '../../../tests-shared/credentialsForm';
@@ -219,4 +223,39 @@ it('links to sign in', async () => {
 
   // Then they are at sign in
   expect(pathOf(memoryRouter)).toBe('/sign-in');
+});
+
+it('keeps sign up disabled until the captcha passes', async () => {
+  // Given a signed-out visitor on sign up, with the captcha still checking
+  holdCaptcha();
+  await renderSettledAt('/sign-up');
+
+  // When they enter a valid email and a password meeting every rule
+  fillCredentials({ email: newEmail, password: strongPassword });
+
+  // Then they cannot sign up yet
+  expect(signUpButton()).toBeDisabled();
+});
+
+it('sends a new captcha token with each attempt', async () => {
+  // Given a visitor whose first attempt was refused, for too long an email
+  passCaptchaWith('first-token', 'second-token');
+  await renderSettledAt('/sign-up');
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const signUp = vi.spyOn(supabase.auth, 'signUp');
+  submitCredentials(signUpButton(), {
+    email: `${'a'.repeat(250)}@example.test`,
+    password: strongPassword,
+  });
+  await vi.waitFor(() => expect(signUpButton()).toBeEnabled());
+
+  // When they try again
+  fireEvent.click(signUpButton());
+
+  // Then each attempt sent its own token
+  expect(
+    signUp.mock.calls.map(([{ options }]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
+  await vi.waitFor(() => expect(signUp).toHaveResolvedTimes(2));
 });
