@@ -1,27 +1,34 @@
-/* Prototype: Bishop Heads in three colour pairs, each with and without an
-   outline, plus the other finalist. Earlier concepts are in this branch's history. */
+/* Prototype: Bishop Heads in brown and light blue, with outlines from none to
+   thick. Earlier colour pairs are still in ./concepts. */
 export const CONCEPTS = [
-  { id: '32-old-heads', name: 'Gold and green', idea: 'As before.' },
-  { id: '36-heads-blue', name: 'Blue and green', idea: 'No outline.' },
-  { id: '38-heads-brown', name: 'Brown and green', idea: 'No outline.' },
   {
-    id: '35-heads-gold-outline',
-    name: 'Gold and green, outlined',
-    idea: 'Dark brown outline.',
+    id: '40-heads-brown-sky',
+    name: 'Brown and light blue',
+    idea: 'No outline.',
   },
   {
-    id: '37-heads-blue-outline',
-    name: 'Blue and green, outlined',
-    idea: 'Dark brown outline.',
+    id: '41-heads-brown-sky-thin',
+    name: 'Brown and light blue, thin',
+    idea: 'Thin dark brown outline.',
   },
   {
-    id: '39-heads-brown-outline',
-    name: 'Brown and green, outlined',
-    idea: 'Dark brown outline.',
+    id: '42-heads-brown-sky-medium',
+    name: 'Brown and light blue, medium',
+    idea: 'Medium dark brown outline.',
   },
   {
-    id: '16-streak-ring',
-    name: 'Practice Ring',
-    idea: "A bishop inside a daily progress ring, with today's training in gold.",
+    id: '43-heads-brown-sky-thick',
+    name: 'Brown and light blue, thick',
+    idea: "Last round's outline.",
+  },
+  {
+    id: '44-heads-sky-brown-thin',
+    name: 'Light blue in front, thin',
+    idea: 'Colours swapped, thin outline.',
+  },
+  {
+    id: '45-heads-gold-green-thin',
+    name: 'Gold and green, thin',
+    idea: "Last round's 35 with a thin outline.",
   },
 ];
