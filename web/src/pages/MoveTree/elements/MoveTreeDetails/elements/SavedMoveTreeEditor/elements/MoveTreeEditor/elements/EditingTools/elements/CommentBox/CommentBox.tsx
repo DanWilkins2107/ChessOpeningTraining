@@ -1,7 +1,8 @@
-import { useId, useState, type RefObject } from 'react';
+import { useId, type RefObject } from 'react';
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { maxCommentLength } from '../../../../../../../../../../../../shared/maxCommentLength/maxCommentLength';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import { useCommentText } from './elements/useCommentText/useCommentText';
 import './CommentBox.css';
 
 type CommentBoxProps = {
@@ -18,7 +19,7 @@ export function CommentBox({
   inputRef,
 }: CommentBoxProps) {
   const id = useId();
-  const [text, setText] = useState(comment);
+  const [text, setText] = useCommentText(comment);
   const san = line.at(-1);
 
   return (
