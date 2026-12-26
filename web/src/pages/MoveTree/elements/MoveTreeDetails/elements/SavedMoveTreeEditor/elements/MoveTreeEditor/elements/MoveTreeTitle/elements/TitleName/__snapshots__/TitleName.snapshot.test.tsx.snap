@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TitleName > matches snapshot 1`] = `
+<div>
+  <h1
+    class="title-name"
+  >
+    <span
+      class="title-name-text"
+    >
+      Italian
+    </span>
+  </h1>
+</div>
+`;
