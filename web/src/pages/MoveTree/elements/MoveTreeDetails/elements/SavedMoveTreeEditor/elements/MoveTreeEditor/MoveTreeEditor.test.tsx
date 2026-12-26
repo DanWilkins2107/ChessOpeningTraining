@@ -8,11 +8,14 @@ import {
   bookReply,
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
+import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
+import { AUTOSAVE_DELAY_MS } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
   localStorage.clear();
 });
 
@@ -30,6 +33,7 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async (moves: MoveNode[] = []) => {
+  const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   render(
     withQueryClient(
       <MoveTreeEditor
@@ -39,11 +43,13 @@ const renderEditor = async (moves: MoveNode[] = []) => {
           refetch: () => Promise.resolve(),
         }}
         side="white"
-        moves={moves}
+        saved={{ moves, version: 0 }}
+        save={save}
       />,
     ),
   );
   await screen.findByRole('grid', { name: 'Chess board' });
+  return save;
 };
 
 const editorSquare = (name: string) =>
@@ -551,4 +557,59 @@ it('opens a comment clicked in the list for editing', async () => {
   expect(commentBox()).toHaveValue('Best by test');
   expect(commentBox()).toHaveFocus();
   expect(commentBox()).toHaveProperty('selectionStart', 12);
+});
+
+const E4_WITH_REPLIES = move('e4', move('e5'), move('c5'));
+
+it.each<[string, () => unknown, MoveNode[]]>([
+  [
+    'a move is played on the board',
+    () => play('g1', 'f3'),
+    [move('e4', move('e5'), move('c5', move('Nf3')))],
+  ],
+  [
+    'a line is made the main line',
+    () => fireEvent.click(nav('Make main line')),
+    [move('e4', move('c5'), move('e5'))],
+  ],
+  [
+    'a move is promoted',
+    () => fireEvent.click(nav('Promote')),
+    [move('e4', move('c5'), move('e5'))],
+  ],
+  [
+    'a move is deleted',
+    () => fireEvent.click(nav('Delete')),
+    [move('e4', move('e5'))],
+  ],
+  [
+    'a comment is written',
+    () => writeComment('Sicilian'),
+    [move('e4', move('e5'), { ...move('c5'), comment: 'Sicilian' })],
+  ],
+])('saves the moves a second after %s', async (_, edit, edited) => {
+  // Given 1. e4 e5 with the sideline 1... c5, on c5
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([E4_WITH_REPLIES]);
+  fireEvent.click(nav('Editing tools'));
+  fireEvent.click(moveButtons()[2]!);
+
+  // When it is edited
+  await edit();
+
+  // Then the edited moves are saved, once a second has passed
+  expect(save).not.toHaveBeenCalled();
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save.mock.calls).toEqual([[{ moves: edited, version: 0 }]]);
+});
+
+it("doesn't save when only stepping through the moves", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([E4_WITH_REPLIES]);
+
+  fireEvent.click(nav('To end'));
+  fireEvent.click(nav('Back'));
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
+
+  expect(save).not.toHaveBeenCalled();
 });

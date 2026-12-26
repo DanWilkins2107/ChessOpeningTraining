@@ -25,7 +25,9 @@ export async function renderSignedIn(
   // mock-reason: the moves are always fetched, and unit tests have no server.
   const fetch = vi
     .spyOn(window, 'fetch')
-    .mockImplementation(async () => Response.json({ moves: [] }));
+    .mockImplementation(async () =>
+      Response.json({ moves: [], moves_version: 0 }),
+    );
   onTestFinished(() => fetch.mockRestore());
   return render(createElement(QueryClientProvider, { client }, element));
 }
