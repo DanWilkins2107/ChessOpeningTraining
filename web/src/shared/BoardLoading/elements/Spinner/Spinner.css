@@ -1,7 +1,7 @@
 .spinner {
   width: var(--size-lg);
   height: var(--size-lg);
-  margin: var(--gap-lg) auto;
+  margin: var(--gap-xl) auto;
   border: 3px solid var(--spinner-track, var(--border));
   border-top-color: var(--accent);
   border-radius: var(--radius-pill);

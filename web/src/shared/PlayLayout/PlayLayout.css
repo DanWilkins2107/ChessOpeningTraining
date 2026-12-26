@@ -5,7 +5,7 @@
     'board prompt';
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   grid-template-rows: auto 1fr;
-  column-gap: var(--gap-lg);
+  column-gap: var(--gap-xl);
 }
 
 .play-layout-progress {
@@ -17,7 +17,7 @@
 .play-layout-board {
   grid-area: board;
   /* Never taller than the screen below the header. */
-  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-lg));
+  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
 }
 
 /* Joins the progress above it into one panel, as tall as the board. */
@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-md);
-  padding: 24px;
+  padding: var(--gap-lg);
   border: 1px solid var(--border);
   border-top: none;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -38,7 +38,7 @@
     grid-template-areas: 'progress' 'board' 'prompt';
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    row-gap: 12px;
+    row-gap: var(--gap-md);
   }
 
   /* The board splits the panel in two, so each part is rounded. */
@@ -51,8 +51,7 @@
   }
 
   .play-layout-prompt {
-    gap: 12px;
-    padding: 16px;
+    padding: var(--gap-md);
     border-top: 1px solid var(--border);
     border-radius: var(--radius-md);
   }
@@ -74,6 +73,6 @@
 
   .play-layout-prompt {
     gap: var(--gap-sm);
-    padding: 10px 12px;
+    padding: var(--gap-sm);
   }
 }

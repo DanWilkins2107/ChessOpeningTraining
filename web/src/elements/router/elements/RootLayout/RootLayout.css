@@ -24,5 +24,5 @@
 .root-layout-main {
   max-width: var(--content-width);
   margin-inline: auto;
-  padding: var(--gap-lg) var(--gap-md);
+  padding: var(--gap-xl) var(--gap-md);
 }

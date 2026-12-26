@@ -7,7 +7,7 @@ export function useRefocus(closed: boolean) {
     // Closing a row drops its focus to the body. Focus anywhere else means the
     // user has moved on, so it is left alone.
     if (closed && document.activeElement === document.body)
-      button.current?.focus();
+      button.current!.focus();
   }, [closed]);
 
   return button;

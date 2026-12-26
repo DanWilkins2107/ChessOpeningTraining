@@ -1,8 +1,8 @@
 .repertoire-card {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
-  padding: 0.625rem;
+  gap: var(--gap-2xs);
+  padding: var(--gap-sm);
   background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);

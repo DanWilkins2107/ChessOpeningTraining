@@ -7,9 +7,9 @@
 .folder-option-tick {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--gap-sm);
   align-self: stretch;
-  padding-inline: 0.75rem;
+  padding-inline: var(--gap-sm);
   cursor: pointer;
 }
 

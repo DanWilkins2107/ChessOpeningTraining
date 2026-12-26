@@ -112,16 +112,21 @@ it('lifts a row into a ghost that follows the pointer', () => {
   // Given the tree
   renderTree();
 
-  // When Scotch's handle is pressed 5px into its row, and the pointer moves
-  // to 300px down
+  // When Scotch's handle is pressed 5px into its row
   pick('Scotch');
+
+  // Then its ghost starts over the row
+  expect(ghost()).toHaveStyle({ transform: 'translate(10px, 100px)' });
+
+  // When the pointer moves to 300px down
   hover(null, 300);
 
   // Then the row fades in place, and its ghost sits under the pointer
   expect(rowOf('Scotch')).toHaveClass('tree-row-lifted');
-  expect(document.body).toHaveAttribute('data-tree-dragging');
+  expect(document.body).toHaveAttribute('data-tree-dragging', '');
   expect(ghost()).toHaveTextContent('Scotch');
   expect(ghost()).not.toHaveAttribute('data-tree-row');
+  expect(ghost()).toHaveAttribute('data-tree-ghost', '');
   expect(ghost()).toHaveStyle({
     width: '300px',
     transform: 'translate(10px, 295px)',
@@ -138,6 +143,12 @@ it('drops a move tree before or after another where the pointer is', () => {
 
   // Then a line shows above Sicilian
   expect(rowOf('Sicilian')).toHaveClass('tree-drop-before');
+
+  // When it moves to exactly halfway down
+  hover('Sicilian', 120);
+
+  // Then the line shows below Sicilian
+  expect(rowOf('Sicilian')).toHaveClass('tree-drop-after');
 
   // When it moves to the lower half, and is let go
   hover('Sicilian', LOWER);
@@ -196,13 +207,17 @@ it('outlines a folder a move tree would drop into, opening it after a moment', (
   // When it is held over closed London
   hover('London', UPPER);
 
-  // Then London is outlined, and opens after 600ms
+  // Then London is outlined, and only it opens after 600ms
   expect(rowOf('London')).toHaveClass('tree-drop-into');
   const toggle = screen.getByRole('button', { name: 'London' });
   act(() => vi.advanceTimersByTime(599));
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
   act(() => vi.advanceTimersByTime(1));
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getByRole('button', { name: 'Caro-Kann' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
 
   // When it is let go
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
@@ -211,6 +226,25 @@ it('outlines a folder a move tree would drop into, opening it after a moment', (
   expect(onDrop).toHaveBeenCalledWith(
     { id: 't2', kind: 'move_tree' },
     { mode: 'into', targetId: 'f1', parentId: 'f1' },
+  );
+});
+
+it('leaves a folder closed when the pointer moves on before it opens', () => {
+  // Given Scotch is lifted, and held over closed London for a moment
+  vi.useFakeTimers();
+  renderTree();
+  pick('Scotch');
+  hover('London', UPPER);
+  act(() => vi.advanceTimersByTime(599));
+
+  // When it moves on to Sicilian
+  hover('Sicilian', UPPER);
+  act(() => vi.advanceTimersByTime(600));
+
+  // Then London stays closed
+  expect(screen.getByRole('button', { name: 'London' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
   );
 });
 
@@ -438,6 +472,29 @@ it('neither follows the link nor toggles the folder when the handle is clicked',
     'aria-expanded',
     'false',
   );
+});
+
+it('keeps a press on the handle from anything around it', () => {
+  // Given a row inside something that listens for presses
+  const onOuterPress = vi.fn();
+  render(
+    <div onPointerDown={onOuterPress}>
+      <TreeDragProvider onDrop={vi.fn()}>
+        <MoveTreeItem
+          moveTree={buildRepertoireMoveTree()}
+          refetch={() => Promise.resolve()}
+        />
+      </TreeDragProvider>
+    </div>,
+    { wrapper: MemoryRouter },
+  );
+
+  // When its handle is pressed
+  const pressAllowed = pick('Scotch');
+
+  // Then the browser's own press is stopped, and nothing outside hears it
+  expect(pressAllowed).toBe(false);
+  expect(onOuterPress).not.toHaveBeenCalled();
 });
 
 it('lifts a handle that sits in no row on its own', () => {
