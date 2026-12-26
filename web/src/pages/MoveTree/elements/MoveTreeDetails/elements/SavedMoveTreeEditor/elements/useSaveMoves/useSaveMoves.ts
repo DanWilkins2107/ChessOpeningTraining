@@ -19,12 +19,13 @@ async function saveMoves(moveTreeId: string, moves: MoveNode[]) {
 export function useSaveMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
-  const key = [MOVES_QUERY_KEY, userId, moveTreeId];
   const { mutateAsync } = useMutation<void, PostgrestError, MoveNode[]>({
-    // useMoves waits for saves with this key.
-    mutationKey: key,
     mutationFn: (moves) => saveMoves(moveTreeId, moves),
-    onSuccess: (_, moves) => queryClient.setQueryData<MoveNode[]>(key, moves),
+    onSuccess: (_, moves) =>
+      queryClient.setQueryData<MoveNode[]>(
+        [MOVES_QUERY_KEY, userId, moveTreeId],
+        moves,
+      ),
   });
 
   return mutateAsync;
