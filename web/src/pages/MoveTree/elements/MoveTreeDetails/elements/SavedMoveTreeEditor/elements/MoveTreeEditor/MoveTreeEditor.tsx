@@ -8,7 +8,6 @@ import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
-import { arrowMoves } from './elements/arrowMoves/arrowMoves';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
@@ -80,7 +79,8 @@ export function MoveTreeEditor({
             >
               <MoveArrows
                 fen={fen}
-                moves={arrowMoves(engine.lines, hoveredLine)}
+                lines={engine.lines}
+                hoveredLine={hoveredLine}
                 orientation={side}
               />
             </Board>

@@ -6,3 +6,7 @@
   fill: var(--ink);
   pointer-events: none;
 }
+
+.move-arrows-hovered {
+  fill: var(--highlight);
+}

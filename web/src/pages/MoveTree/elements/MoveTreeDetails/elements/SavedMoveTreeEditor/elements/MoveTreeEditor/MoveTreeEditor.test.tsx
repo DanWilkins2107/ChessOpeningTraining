@@ -333,6 +333,11 @@ const arrowPlacements = () =>
     arrow.getAttribute('transform'),
   );
 
+const hoveredPlacements = () =>
+  [...document.querySelectorAll('.move-arrows-hovered')].map((arrow) =>
+    arrow.getAttribute('transform'),
+  );
+
 it('shows no arrows until the engine is switched on', async () => {
   await renderEditor();
   expect(arrowPlacements()).toEqual([]);
@@ -342,28 +347,29 @@ it('shows no arrows until the engine is switched on', async () => {
   expect(arrowPlacements()).toHaveLength(3);
 });
 
-it('draws an arrow for every line, or only the line hovered', async () => {
+it('highlights the arrow of the line hovered', async () => {
   // Given the engine on, with an arrow for each line
   await renderEditor();
   await switchOnEngine();
   const all = arrowPlacements();
+  expect(hoveredPlacements()).toEqual([]);
 
   // When the second line is hovered
   await hoverSecondLine();
 
-  // Then only its arrow is left, and the rest return once the mouse leaves
-  expect(arrowPlacements()).toEqual([all[1]]);
+  // Then its arrow stands out from the rest until the mouse leaves
+  expect(arrowPlacements()).toHaveLength(3);
+  expect(hoveredPlacements()).toEqual([all[1]]);
   await leaveLines();
-  expect(arrowPlacements()).toEqual(all);
+  expect(hoveredPlacements()).toEqual([]);
 });
 
 it('forgets the line hovered when the engine is switched off', async () => {
   // Given the second line hovered
   await renderEditor();
   const workers = await switchOnEngine();
-  const all = arrowPlacements();
   await hoverSecondLine();
-  expect(arrowPlacements()).toHaveLength(1);
+  expect(hoveredPlacements()).toHaveLength(1);
 
   // When the engine is switched off and on without moving the mouse
   await pressEngineSwitch();
@@ -371,8 +377,9 @@ it('forgets the line hovered when the engine is switched off', async () => {
   await pressEngineSwitch();
   await sayLines(workers[1]);
 
-  // Then every line has its arrow again
-  expect(arrowPlacements()).toEqual(all);
+  // Then every line has its arrow again, none highlighted
+  expect(arrowPlacements()).toHaveLength(3);
+  expect(hoveredPlacements()).toEqual([]);
 });
 
 it('plays a book move onto the board and into the tree', async () => {

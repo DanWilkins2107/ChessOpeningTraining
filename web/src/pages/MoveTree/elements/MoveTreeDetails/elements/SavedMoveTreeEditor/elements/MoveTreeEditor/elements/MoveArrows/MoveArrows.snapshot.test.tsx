@@ -7,7 +7,13 @@ describe('MoveArrows', () => {
     const { container } = render(
       <MoveArrows
         fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-        moves={['e4', 'd4', 'Nf3', 'c4', 'g3']}
+        lines={[
+          { score: { centipawns: 34 }, moves: ['e4'] },
+          { score: { centipawns: 30 }, moves: ['d4'] },
+          { score: { centipawns: -20 }, moves: ['Nf3'] },
+          { score: { centipawns: -200 }, moves: ['g4'] },
+        ]}
+        hoveredLine={1}
         orientation="white"
       />,
     );
