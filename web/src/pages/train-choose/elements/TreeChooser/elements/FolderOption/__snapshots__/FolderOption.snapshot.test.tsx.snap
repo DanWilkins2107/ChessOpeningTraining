@@ -37,6 +37,7 @@ exports[`FolderOption > matches snapshot 1`] = `
           </span>
           <span
             class="folder-toggle-name"
+            title="London"
           >
             London
           </span>
@@ -80,6 +81,7 @@ exports[`FolderOption > matches snapshot 1`] = `
               </span>
               <span
                 class="move-tree-name"
+                title="Scotch"
               >
                 Scotch
               </span>
@@ -105,6 +107,7 @@ exports[`FolderOption > matches snapshot 1`] = `
               </span>
               <span
                 class="move-tree-name"
+                title="Scotch"
               >
                 Scotch
               </span>

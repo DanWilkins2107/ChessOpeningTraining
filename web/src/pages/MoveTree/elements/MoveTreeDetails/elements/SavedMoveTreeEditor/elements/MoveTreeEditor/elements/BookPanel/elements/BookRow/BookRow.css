@@ -31,3 +31,9 @@
   font-size: var(--text-sm);
   text-align: right;
 }
+
+@media (max-width: 360px) {
+  .book-row td {
+    padding-inline: 0.25rem;
+  }
+}

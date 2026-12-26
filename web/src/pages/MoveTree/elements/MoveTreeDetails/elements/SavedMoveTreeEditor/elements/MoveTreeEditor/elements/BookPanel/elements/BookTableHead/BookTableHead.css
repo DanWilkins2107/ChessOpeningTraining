@@ -14,3 +14,9 @@
 .book-table-head-results {
   width: 50%;
 }
+
+@media (max-width: 360px) {
+  .book-table-head th {
+    padding-inline: 0.25rem;
+  }
+}
