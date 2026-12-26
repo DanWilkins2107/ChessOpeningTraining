@@ -1,0 +1,10 @@
+.train-choose-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+
+.train-choose-header button {
+  flex: none;
+}

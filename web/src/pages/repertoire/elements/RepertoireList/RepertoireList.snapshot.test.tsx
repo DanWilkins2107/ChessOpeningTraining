@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { buildRepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
-import { repertoireClient } from '../../tests-shared/repertoireClient';
+import { repertoireClient } from '../../../../tests-shared/repertoireClient';
 import { RepertoireList } from './RepertoireList';
 
 describe('RepertoireList', () => {
