@@ -38,7 +38,7 @@
     grid-template-areas: 'progress' 'board' 'prompt';
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    row-gap: var(--gap-sm);
+    row-gap: var(--gap-md);
   }
 
   /* The board splits the panel in two, so each part is rounded. */
@@ -51,7 +51,6 @@
   }
 
   .play-layout-prompt {
-    gap: var(--gap-sm);
     padding: var(--gap-md);
     border-top: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -61,6 +60,10 @@
 /* Short phones: tighter, with a smaller board if need be, so that the
    buttons stay on screen. */
 @media (max-width: 760px) and (max-height: 780px) {
+  .play-layout {
+    row-gap: var(--gap-sm);
+  }
+
   .play-layout-board {
     justify-self: center;
     width: 100%;
@@ -69,6 +72,7 @@
   }
 
   .play-layout-prompt {
+    gap: var(--gap-sm);
     padding: var(--gap-sm);
   }
 }

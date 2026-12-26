@@ -49,7 +49,7 @@
 
   .moves-so-far-list {
     display: flex;
-    gap: var(--gap-sm);
+    gap: var(--gap-md);
     white-space: nowrap;
   }
 
