@@ -14,7 +14,8 @@ describe('MoveTreeEditor', () => {
             refetch: () => Promise.resolve(),
           }}
           side="white"
-          moves={[]}
+          saved={{ moves: [], version: 0 }}
+          save={() => Promise.resolve(1)}
         />,
       ),
     );
