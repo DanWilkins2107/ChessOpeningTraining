@@ -1,4 +1,4 @@
-import { PlayProgress } from '../../../../../../shared/PlayProgress/PlayProgress';
+import { PlayProgress } from '../../../../shared/PlayProgress/PlayProgress';
 
 export function TrainingProgress({ trained }: { trained: number }) {
   return (

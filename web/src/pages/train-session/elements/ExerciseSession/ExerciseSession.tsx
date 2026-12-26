@@ -3,7 +3,7 @@ import { Board } from '../../../../elements/Board/Board';
 import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
-import { TrainingProgress } from './elements/TrainingProgress/TrainingProgress';
+import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import { ExercisePrompt } from './elements/ExercisePrompt/ExercisePrompt';
 import { useExerciseSession } from './elements/useExerciseSession/useExerciseSession';
 
