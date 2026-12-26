@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BoardRow > matches snapshot 1`] = `
+<div>
+  <div
+    class="board-row"
+  >
+    <div
+      class="board-row-squares"
+    >
+      Board
+    </div>
+  </div>
+</div>
+`;
