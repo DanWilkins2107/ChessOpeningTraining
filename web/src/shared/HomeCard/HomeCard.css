@@ -4,6 +4,16 @@
   filter: brightness(0) invert(1);
 }
 
+/* Each drawing sits low in its own square, by a different amount, so lift it
+   until the drawing itself is centred. */
+.home-card-knight {
+  translate: 0 -1.8%;
+}
+
+.home-card-rook {
+  translate: 0 -4%;
+}
+
 .home-card-stat {
   margin-top: var(--gap-xs);
   opacity: 0.85;
