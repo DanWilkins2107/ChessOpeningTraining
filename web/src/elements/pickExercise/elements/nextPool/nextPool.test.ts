@@ -98,3 +98,50 @@ it('keeps the previous pool even with enough active work', () => {
   expect(pool).toContainEqual(lineAt('c3'));
   expect(pool).not.toContainEqual(lineAt('d3'));
 });
+
+it('drops a line from the previous pool once it is finished', () => {
+  // Given a3 was in the previous pool and is now finished
+  const trees = blackTree(blackLine('a3', 5), blackLine('b3'));
+  const session = sessionOn(trees, [lineAt('a3')]);
+
+  // When the pool is drawn
+  const pool = nextPool(trees, session, always(0));
+
+  // Then only the new line is in training
+  expect(pool).toEqual([lineAt('b3')]);
+});
+
+it('draws no more once the work is exactly 15', () => {
+  // Given active lines worth 2 and 1, and four new lines worth 4 each
+  const trees = blackTree(
+    blackLine('a3', 1),
+    blackLine('b3', 2),
+    ...['c3', 'd3', 'e3', 'f3'].map((san) => blackLine(san)),
+  );
+
+  // When the pool is drawn
+  const pool = nextPool(trees, sessionOn(trees), always(0));
+
+  // Then three new lines join, taking the work to 15
+  expect(pool).toEqual(['a3', 'b3', 'c3', 'd3', 'e3'].map(lineAt));
+});
+
+it('draws only lines, not the splits on them', () => {
+  // Given two new lines that split at black's reply to 1. e4
+  const trees = {
+    white: [move('e4', move('e5', move('Nf3')), move('c5', move('Nc3')))],
+    black: [],
+  };
+  const exercises = deriveExercises(trees);
+  expect(exercises.map(({ type }) => type)).toContain('split');
+
+  // When the pool is drawn
+  const session = { exercises, pool: [], history: [] };
+  const pool = nextPool(trees, session, always(0));
+
+  // Then only the lines join
+  expect(pool).toEqual([
+    buildExercise({ path: ['e4', 'e5', 'Nf3'] }),
+    buildExercise({ path: ['e4', 'c5', 'Nc3'] }),
+  ]);
+});
