@@ -3,7 +3,7 @@
 exports[`ReauthenticationCodeForm > matches snapshot 1`] = `
 <div>
   <form
-    class="reauthentication-code-form"
+    class="form-column"
   >
     <p>
       We've emailed you a code to confirm it's you
@@ -42,7 +42,7 @@ exports[`ReauthenticationCodeForm > matches snapshot 1`] = `
 exports[`ReauthenticationCodeForm > matches snapshot with an error while pending 1`] = `
 <div>
   <form
-    class="reauthentication-code-form"
+    class="form-column"
   >
     <p>
       We've emailed you a code to confirm it's you

@@ -3,10 +3,10 @@
 exports[`ChangePassword > matches snapshot 1`] = `
 <div>
   <section
-    class="change-password-card"
+    class="page-card"
   >
     <h1
-      class="change-password-heading"
+      class="page-card-heading"
     >
       Change password
     </h1>
@@ -14,7 +14,7 @@ exports[`ChangePassword > matches snapshot 1`] = `
       class="change-password-form"
     >
       <form
-        class="new-password-form"
+        class="form-column"
       >
         <div
           class="text-input"
@@ -112,7 +112,7 @@ exports[`ChangePassword > matches snapshot 1`] = `
       </form>
     </div>
     <a
-      class="change-password-back"
+      class="page-card-link"
       data-discover="true"
       href="/account"
     >

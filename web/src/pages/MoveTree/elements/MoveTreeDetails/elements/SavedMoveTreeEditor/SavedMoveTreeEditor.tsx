@@ -1,4 +1,6 @@
+import { useMoves } from './shared/useMoves/useMoves';
 import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
+import { MoveTreeLoading } from '../../../../shared/MoveTreeLoading/MoveTreeLoading';
 import type { MoveTree } from '../../shared/MoveTree/MoveTree';
 
 type SavedMoveTreeEditorProps = {
@@ -12,5 +14,16 @@ export function SavedMoveTreeEditor({
   moveTree,
   refetch,
 }: SavedMoveTreeEditorProps) {
-  return <MoveTreeEditor id={id} moveTree={moveTree} refetch={refetch} />;
+  const moves = useMoves(id);
+  if (moves === undefined) return <MoveTreeLoading />;
+
+  // TODO eda2ad16 2027-02-20: save edits. For now they're lost on leaving.
+  return (
+    <MoveTreeEditor
+      id={id}
+      moveTree={moveTree}
+      moves={moves}
+      refetch={refetch}
+    />
+  );
 }

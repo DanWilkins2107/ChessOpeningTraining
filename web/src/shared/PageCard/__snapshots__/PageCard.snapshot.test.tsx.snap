@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageCard > matches snapshot 1`] = `
+<div>
+  <section
+    class="page-card"
+  >
+    <h1
+      class="page-card-heading"
+    >
+      Sign up
+    </h1>
+    Content
+  </section>
+</div>
+`;
+
+exports[`PageCard > matches snapshot when wide 1`] = `
+<div>
+  <section
+    class="page-card page-card-wide"
+  >
+    <h1
+      class="page-card-heading"
+    >
+      Account
+    </h1>
+    Content
+  </section>
+</div>
+`;
+
+exports[`PageCard > matches snapshot with a danger heading 1`] = `
+<div>
+  <section
+    class="page-card"
+  >
+    <h1
+      class="page-card-heading page-card-heading-danger"
+    >
+      Delete account
+    </h1>
+    Content
+  </section>
+</div>
+`;

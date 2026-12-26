@@ -16,19 +16,26 @@ import { currentLine } from './shared/currentLine/currentLine';
 import { goToLine } from './shared/goToLine/goToLine';
 import type { EditorState } from './shared/EditorState/EditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
   moveTree: MoveTree;
+  moves: MoveNode[];
   refetch: () => Promise<unknown>;
 };
 
-export function MoveTreeEditor({ id, moveTree, refetch }: MoveTreeEditorProps) {
+export function MoveTreeEditor({
+  id,
+  moveTree,
+  moves,
+  refetch,
+}: MoveTreeEditorProps) {
   const { name, side } = moveTree;
   const [state, setState] = useState<EditorState>({
-    tree: [],
+    tree: moves,
     path: [],
     ply: 0,
   });
