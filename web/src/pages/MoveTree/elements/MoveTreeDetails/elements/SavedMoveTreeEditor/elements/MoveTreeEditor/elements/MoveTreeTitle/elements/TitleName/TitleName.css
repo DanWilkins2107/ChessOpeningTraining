@@ -18,6 +18,7 @@
   color: inherit;
   font: inherit;
   text-align: left;
+  cursor: pointer;
 }
 
 /* Lies over the board, so showing it moves nothing. */
