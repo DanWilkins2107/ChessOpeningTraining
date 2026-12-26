@@ -1,6 +1,6 @@
 .empty-folder {
-  padding: var(--gap-sm) 0.75rem;
-  font-size: 0.9rem;
+  padding: var(--gap-sm);
+  font-size: var(--text-md);
   font-style: italic;
   opacity: 0.6;
 }
