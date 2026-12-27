@@ -5,46 +5,70 @@ import type { MovesCap } from '../../shared/MovesCap/MovesCap';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { brokenCap } from './elements/brokenCap/brokenCap';
 import { useAutosave } from './elements/useAutosave/useAutosave';
+import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
 
-type CapError = {
+const atStart = (tree: EditorState['tree']): EditorState => ({
+  tree,
+  path: [],
+  ply: 0,
+});
+
+type ShownCapError = {
   // A new id for each error, so a repeat of the same cap can be told apart.
-  shownCapError: { id: number; cap: MovesCap } | undefined;
-  dismiss: () => void;
+  id: number;
+  cap: MovesCap;
 };
 
 export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
-): [EditorState, SetEditorState, CapError] {
-  const [state, setShownState] = useState<EditorState>({
-    tree: saved.moves,
-    path: [],
-    ply: 0,
-  });
-  const autosave = useAutosave(saved.version, save);
+  fetchVersion: () => Promise<number>,
+) {
+  const [state, setShownState] = useState(() => atStart(saved.moves));
+  const { line, position } = useCurrentPosition(state);
+  const { lock, autosave, retry, overwrite, revert } = useAutosave(
+    saved,
+    save,
+    fetchVersion,
+  );
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
-  const [shownCapError, setShownCapError] =
-    useState<CapError['shownCapError']>();
+  const [shownCapError, setShownCapError] = useState<ShownCapError>();
+
+  const dismissCapError = () => setShownCapError(undefined);
+
+  const show = (next: EditorState) => {
+    latest.current = next;
+    setShownState(next);
+  };
 
   const setState: SetEditorState = (update) => {
     const next = update(latest.current);
     if (next.tree !== latest.current.tree) {
+      if (lock) return;
       const cap = brokenCap(next.tree);
       if (cap) {
         setShownCapError((previous) => ({ id: (previous?.id ?? 0) + 1, cap }));
         return cap;
       }
-      setShownCapError(undefined);
+      dismissCapError();
       autosave(next.tree);
     }
-    latest.current = next;
-    setShownState(next);
+    show(next);
   };
 
-  const capError = {
-    shownCapError,
-    dismiss: () => setShownCapError(undefined),
+  return {
+    state,
+    setState,
+    line,
+    position,
+    capError: { shownCapError, dismiss: dismissCapError },
+    lock,
+    retrySave: () => retry(latest.current.tree),
+    overwriteSaved: () => overwrite(latest.current.tree),
+    revertToSaved: () => {
+      dismissCapError();
+      show(atStart(revert()));
+    },
   };
-  return [state, setState, capError];
 }

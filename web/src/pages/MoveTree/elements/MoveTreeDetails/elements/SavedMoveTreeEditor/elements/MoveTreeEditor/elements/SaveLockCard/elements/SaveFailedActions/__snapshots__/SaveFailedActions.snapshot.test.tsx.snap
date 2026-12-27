@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SaveFailedActions > matches snapshot with busy false 1`] = `
+<div>
+  <button
+    aria-disabled="false"
+    class="button"
+    type="button"
+  >
+    Try again
+  </button>
+  <button
+    class="button button-secondary"
+    type="button"
+  >
+    Revert to last saved
+  </button>
+</div>
+`;
+
+exports[`SaveFailedActions > matches snapshot with busy true 1`] = `
+<div>
+  <button
+    aria-disabled="true"
+    class="button"
+    type="button"
+  >
+    Trying…
+  </button>
+  <button
+    class="button button-secondary"
+    disabled=""
+    type="button"
+  >
+    Revert to last saved
+  </button>
+</div>
+`;
