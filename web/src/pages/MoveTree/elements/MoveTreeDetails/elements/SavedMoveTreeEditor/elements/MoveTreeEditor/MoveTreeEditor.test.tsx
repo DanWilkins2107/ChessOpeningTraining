@@ -26,6 +26,7 @@ import {
   FIRST_RETRY_DELAY_MS,
   MAX_FAILURES,
 } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
+import type { NewTreeState } from './shared/NewTreeState/NewTreeState';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
@@ -51,6 +52,7 @@ const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 const renderEditor = async (
   moves: MoveNode[] = [],
   startFen: string | null = null,
+  state?: NewTreeState,
 ) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const { router, element } = withDataRouter(
@@ -67,6 +69,7 @@ const renderEditor = async (
       fetchVersion={async () => 8}
       refetch={() => Promise.resolve()}
     />,
+    state,
   );
   render(withQueryClient(element));
   await screen.findByRole('grid', { name: 'Chess board' });
@@ -97,6 +100,12 @@ const currentMove = () =>
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
+
+it('opens a new tree at its last move', async () => {
+  await renderEditor([move('e4', move('e5'))], null, { openAtLastMove: true });
+  expect(currentMove()).toBe(moveButtons()[1]!.textContent);
+  expect(editorSquare('e5')).toHaveAccessibleName(/black pawn/);
+});
 
 it('titles the board with the move tree name', async () => {
   await renderEditor();
