@@ -10,7 +10,7 @@ type MoveListProps = {
   line: string[];
   startFen?: string | null;
   // Left out when the list is only for reading.
-  onGoTo?: (line: string[]) => void;
+  onGoToMove?: (line: string[]) => void;
   // Left out while editing is off.
   onEditComment?: (line: string[]) => void;
 };
@@ -44,7 +44,7 @@ export function MoveList({
   tree,
   line: shownLine,
   startFen,
-  onGoTo,
+  onGoToMove,
   onEditComment,
 }: MoveListProps) {
   const list = useRef<HTMLDivElement>(null);
@@ -61,7 +61,7 @@ export function MoveList({
 
   const moveButton = ({ san, line, label }: ListedMove) => {
     const current = lineKey(line) === currentKey ? 'true' : undefined;
-    if (!onGoTo)
+    if (!onGoToMove)
       return (
         <span className="move-list-move" aria-current={current}>
           {san}
@@ -73,7 +73,7 @@ export function MoveList({
         className="move-list-move"
         aria-label={label}
         aria-current={current}
-        onClick={() => onGoTo(line)}
+        onClick={() => onGoToMove(line)}
       >
         {san}
       </button>

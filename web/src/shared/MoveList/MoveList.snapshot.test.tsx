@@ -9,7 +9,7 @@ describe('MoveList', () => {
       <MoveList
         tree={deepSidelines}
         line={['e4', 'e5']}
-        onGoTo={() => {}}
+        onGoToMove={() => {}}
         onEditComment={() => {}}
       />,
     );

@@ -16,7 +16,7 @@ it('lists the main line and its sidelines in order', () => {
     <MoveList
       tree={TREE}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -29,7 +29,7 @@ it('marks the current move', () => {
     <MoveList
       tree={TREE}
       line={['e4', 'c5', 'Nf3']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -43,14 +43,19 @@ it('marks the current move', () => {
 });
 
 it('jumps to a move when it is clicked', () => {
-  const onGoTo = vi.fn();
+  const onGoToMove = vi.fn();
   render(
-    <MoveList tree={TREE} line={[]} onGoTo={onGoTo} onEditComment={() => {}} />,
+    <MoveList
+      tree={TREE}
+      line={[]}
+      onGoToMove={onGoToMove}
+      onEditComment={() => {}}
+    />,
   );
 
   fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
-  expect(onGoTo).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
+  expect(onGoToMove).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
 });
 
 it('names each move with its number and side', () => {
@@ -58,7 +63,7 @@ it('names each move with its number and side', () => {
     <MoveList
       tree={TREE}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -75,7 +80,7 @@ it('marks a missing white move with an ellipsis', () => {
     <MoveList
       tree={TREE}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -91,7 +96,7 @@ it('writes deep sidelines inline, in brackets', () => {
     <MoveList
       tree={deepSidelines}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -110,7 +115,7 @@ it('scrolls the current move into view when it changes', () => {
     <MoveList
       tree={TREE}
       line={['e4']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -119,7 +124,7 @@ it('scrolls the current move into view when it changes', () => {
     <MoveList
       tree={TREE}
       line={['e4', 'c5']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -135,7 +140,7 @@ it('scrolls the current move into view when the tree is reordered', () => {
     <MoveList
       tree={TREE}
       line={['e4', 'c5']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -148,7 +153,7 @@ it('scrolls the current move into view when the tree is reordered', () => {
     <MoveList
       tree={reordered}
       line={['e4', 'c5']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -166,7 +171,7 @@ it('shows a comment under its move, breaking the row', () => {
     <MoveList
       tree={tree}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -185,7 +190,7 @@ it('asks to edit the comment that is clicked', () => {
     <MoveList
       tree={tree}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={onEditComment}
     />,
   );
@@ -206,7 +211,7 @@ it('turns comment buttons off while they cannot be edited', () => {
     <MoveList
       tree={[{ ...move('e4'), comment: 'Best by test' }]}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
     />,
   );
 
@@ -242,7 +247,7 @@ it('writes a comment in a deep sideline inline', () => {
     <MoveList
       tree={tree}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -262,7 +267,7 @@ it('stays put while a comment is typed', () => {
     <MoveList
       tree={[move('e4')]}
       line={['e4']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -273,7 +278,7 @@ it('stays put while a comment is typed', () => {
     <MoveList
       tree={[{ ...move('e4'), comment: 'B' }]}
       line={['e4']}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -287,7 +292,7 @@ it('writes only the deep sidelines inline', () => {
     <MoveList
       tree={deepSidelines}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -337,7 +342,7 @@ it.each([
     <MoveList
       tree={tree}
       line={[]}
-      onGoTo={() => {}}
+      onGoToMove={() => {}}
       onEditComment={() => {}}
     />
   );

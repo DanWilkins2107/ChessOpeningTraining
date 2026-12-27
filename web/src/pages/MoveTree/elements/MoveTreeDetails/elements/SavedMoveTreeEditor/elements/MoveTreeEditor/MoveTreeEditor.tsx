@@ -119,7 +119,9 @@ export function MoveTreeEditor({
                 tree={state.tree}
                 line={line}
                 startFen={startFen}
-                onGoTo={(to) => setState((current) => goToLine(current, to))}
+                onGoToMove={(to) =>
+                  setState((current) => goToLine(current, to))
+                }
                 onEditComment={editComment}
               />
             </>
