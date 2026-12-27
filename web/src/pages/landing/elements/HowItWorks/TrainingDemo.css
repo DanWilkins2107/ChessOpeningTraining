@@ -1,0 +1,100 @@
+/* The squares just moved from and to, under the pieces. */
+.training-mark {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  background: color-mix(in srgb, var(--highlight) 50%, transparent);
+  pointer-events: none;
+}
+
+.training-mark[data-tone='wrong'] {
+  background: color-mix(in srgb, var(--danger) 75%, transparent);
+}
+
+/* The questions so far, with the missed one looping back in. */
+.training-trail {
+  margin-top: var(--gap-sm);
+}
+
+.training-trail svg {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+}
+
+.training-trail path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.training-trail path[data-shown='true'] {
+  opacity: 1;
+  transition: opacity 400ms ease-out;
+}
+
+.training-trail ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-trail li {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: calc(100% - var(--gap-sm));
+  max-width: 5rem;
+  height: 2.5rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.training-trail li[data-now='true'] {
+  border-color: var(--ink-muted);
+}
+
+.training-trail li[data-result] {
+  border: none;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.training-trail li[data-result][data-returns='true'] {
+  background: var(--accent);
+  color: var(--surface-raised);
+}
+
+.training-trail li[data-result='missed'][data-returns='true'] {
+  background: var(--danger);
+}
+
+.training-trail li span {
+  animation: trail-in 250ms ease-out;
+}
+
+@keyframes trail-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training-trail li span {
+    animation: none;
+  }
+}
+
+/* Slower than when you play, so each move can be followed. */
+@media (prefers-reduced-motion: no-preference) {
+  .training-demo .board-piece {
+    transition-duration: 350ms;
+  }
+}
