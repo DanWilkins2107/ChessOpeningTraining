@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { ConfirmDeleteFolder } from './elements/ConfirmDeleteFolder/ConfirmDeleteFolder';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from '../../../../../../../../shared/FolderChildren/FolderChildren';
@@ -28,6 +29,8 @@ export function FolderItem({
   refetch,
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
+  // Undefined until first opened, so the menu button only takes focus on closing.
+  const [deleting, setDeleting] = useState<boolean>();
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
@@ -54,25 +57,38 @@ export function FolderItem({
         data-tree-id={id}
         data-tree-parent={parent_id}
       >
-        <RepertoireRow
-          item={{ id, kind: 'folder' }}
-          open={expanded}
-          actions={
-            <FolderActions
-              folderName={name}
-              naming={expanded ? naming : undefined}
-              closed={closed}
-              onToggle={toggleNaming}
-            />
-          }
-        >
-          <FolderToggle
+        {deleting ? (
+          <ConfirmDeleteFolder
+            id={id}
             name={name}
-            expanded={expanded}
-            controls={childrenId}
-            onToggle={() => setExpanded(!expanded)}
+            folders={folders}
+            moveTrees={moveTrees}
+            onDeleted={refetch}
+            onClose={() => setDeleting(false)}
           />
-        </RepertoireRow>
+        ) : (
+          <RepertoireRow
+            item={{ id, kind: 'folder' }}
+            open={expanded}
+            actions={
+              <FolderActions
+                folderName={name}
+                naming={expanded ? naming : undefined}
+                closed={closed}
+                onToggle={toggleNaming}
+                menuFocus={deleting === false}
+                onDelete={() => setDeleting(true)}
+              />
+            }
+          >
+            <FolderToggle
+              name={name}
+              expanded={expanded}
+              controls={childrenId}
+              onToggle={() => setExpanded(!expanded)}
+            />
+          </RepertoireRow>
+        )}
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>

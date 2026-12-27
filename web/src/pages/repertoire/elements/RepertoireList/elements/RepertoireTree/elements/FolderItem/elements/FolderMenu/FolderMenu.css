@@ -1,0 +1,62 @@
+.folder-menu {
+  position: fixed;
+  inset: auto;
+  min-width: 10rem;
+  margin: 0;
+  padding: var(--gap-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.folder-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  padding: var(--gap-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-menu-item:hover {
+  background: var(--surface-muted);
+}
+
+.folder-menu-item-danger {
+  color: var(--danger);
+}
+
+.folder-menu-item-danger:hover {
+  background: var(--danger-surface);
+}
+
+.folder-menu-icon,
+.folder-menu-dots {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.folder-menu-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.folder-menu-dots {
+  fill: currentColor;
+}
+
+@media (max-width: 480px) {
+  .folder-actions {
+    --icon-button-size: 1.75rem;
+  }
+}

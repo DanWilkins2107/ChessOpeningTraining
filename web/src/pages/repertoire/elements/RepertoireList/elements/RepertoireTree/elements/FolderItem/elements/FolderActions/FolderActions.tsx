@@ -1,4 +1,5 @@
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
+import { FolderMenu } from '../FolderMenu/FolderMenu';
 import { NewSubfolderIcon } from './elements/NewSubfolderIcon/NewSubfolderIcon';
 import { PlusIcon } from '../../../../../../shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from '../../../../../../shared/RepertoireAction/RepertoireAction';
@@ -9,6 +10,8 @@ type FolderActionsProps = {
   naming?: NamedItem;
   closed?: NamedItem;
   onToggle: (item: NamedItem) => void;
+  menuFocus: boolean;
+  onDelete: () => void;
 };
 
 export function FolderActions({
@@ -16,6 +19,8 @@ export function FolderActions({
   naming,
   closed,
   onToggle,
+  menuFocus,
+  onDelete,
 }: FolderActionsProps) {
   return (
     <div className="folder-actions">
@@ -37,6 +42,11 @@ export function FolderActions({
       >
         <NewSubfolderIcon />
       </RepertoireAction>
+      <FolderMenu
+        folderName={folderName}
+        focus={menuFocus}
+        onDelete={onDelete}
+      />
     </div>
   );
 }
