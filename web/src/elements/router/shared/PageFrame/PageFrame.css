@@ -26,10 +26,10 @@
   height: var(--size-md);
 }
 
-/* On phones the name gives way to the nav links, so it still shows on pages without any, like sign in.
+/* On phones the name gives way to several nav links, so it still shows on pages with none or one, like sign in.
    It stays for screen readers, as the logo has no alt text. */
 @media (max-width: 760px) {
-  .page-frame-home-link:has(+ nav a) .page-frame-name {
+  .page-frame-home-link:has(+ nav a + a) .page-frame-name {
     position: absolute;
     width: 1px;
     height: 1px;
