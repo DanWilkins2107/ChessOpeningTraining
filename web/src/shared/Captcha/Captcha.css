@@ -2,16 +2,22 @@
    state matches it, so the submit button never moves. On a small phone,
    centring it in the form's column spills it evenly into the card's padding. */
 .captcha {
+  position: relative;
   width: max(100%, 300px);
   align-self: center;
   border-radius: var(--radius-sm);
 }
 
 .captcha-loading,
-.captcha-failed,
-.captcha-placeholder {
+.captcha-failed {
   height: 65px;
   border-radius: var(--radius-sm);
+}
+
+/* Covers the space the widget is about to fill. */
+.captcha-loading {
+  position: absolute;
+  inset: 0;
 }
 
 .captcha-failed {
@@ -27,15 +33,4 @@
 
 .captcha-failed .button {
   flex-shrink: 0;
-}
-
-.captcha-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed var(--ink-muted);
-  background: var(--surface-muted);
-  color: var(--ink-muted);
-  font-size: var(--text-md);
 }

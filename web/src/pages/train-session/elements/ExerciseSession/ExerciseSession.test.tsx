@@ -10,7 +10,7 @@ import { BLACK_FIRST_FEN } from '../../../../tests-shared/startPosition';
 import { STUB_EXERCISES } from '../stubExercises/stubExercises.constants';
 import { ExerciseSession } from './ExerciseSession';
 
-const [LINE, OTHER_COLOUR] = STUB_EXERCISES;
+const [LINE, OTHER_COLOUR, SPLIT, OWN_SPLIT] = STUB_EXERCISES;
 
 const BLACK_LINE: ExercisePlay = {
   type: 'line',
@@ -46,6 +46,11 @@ const showAndWait = (name: string) => {
 
 const status = () => screen.getByRole('status');
 
+const foundMoves = () =>
+  [...screen.getByRole('list', { name: 'Moves in this split' }).children].map(
+    (move) => [move.textContent, move.getAttribute('data-state')],
+  );
+
 describe('a line', () => {
   it('asks for your move', () => {
     renderSession(LINE);
@@ -56,6 +61,9 @@ describe('a line', () => {
     expect(screen.getByText('Play the line as White')).toBeInTheDocument();
     expect(status()).toHaveTextContent('Play the move from your repertoire.');
     expect(screen.getByText('0 moves trained')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('list', { name: 'Moves in this split' }),
+    ).not.toBeInTheDocument();
   });
 
   it('marks the right move, then plays the reply', () => {
@@ -189,6 +197,114 @@ it("asks for the opponent's moves, from your side of the board", () => {
 
   // Then the line is complete
   expect(status()).toHaveTextContent('Line complete: 3 of 3 right');
+});
+
+describe('a split', () => {
+  it("asks for the opponent's replies", () => {
+    renderSession(SPLIT);
+
+    expect(
+      screen.getByRole('heading', { name: 'Find 3 replies' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Black's moves in your repertoire"),
+    ).toBeInTheDocument();
+    expect(status()).toHaveTextContent('What can Black play here?');
+    expect(foundMoves()).toEqual([
+      ['?', 'left'],
+      ['?', 'left'],
+      ['?', 'left'],
+    ]);
+  });
+
+  it('takes a found move back, to ask for the rest', () => {
+    renderSession(SPLIT);
+
+    playSquares('b8', 'c6');
+    expect(testSquare('c6')).toHaveAccessibleName('c6, black knight');
+    wait(700);
+
+    expect(testSquare('b8')).toHaveAccessibleName('b8, black knight');
+    expect(foundMoves()).toEqual([
+      ['Nc6', 'right'],
+      ['?', 'left'],
+      ['?', 'left'],
+    ]);
+  });
+
+  it('says when a move has already been found', () => {
+    renderSession(SPLIT);
+    answer('b8', 'c6');
+
+    playSquares('b8', 'c6');
+
+    expect(status()).toHaveTextContent("You've already found Nc6");
+    expect(screen.getByText('1 move trained')).toBeInTheDocument();
+  });
+
+  it('shows every move left, and ends', () => {
+    // Given one move found
+    renderSession(SPLIT);
+    answer('b8', 'c6');
+
+    // When the rest are shown
+    fireEvent.click(sessionButton('Show moves'));
+
+    // Then they are named, with the split's position still on the board
+    expect(status()).toHaveTextContent('The moves were Nf6, d6');
+    expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
+
+    // And the split ends
+    wait(1500);
+    expect(status()).toHaveTextContent('Split complete: 1 of 3 right');
+    expect(testSquare('d7')).toHaveAccessibleName('d7, black pawn');
+    expect(foundMoves()).toEqual([
+      ['Nc6', 'right'],
+      ['Nf6 missed', 'missed'],
+      ['d6 missed', 'missed'],
+    ]);
+  });
+
+  it('names a single move left', () => {
+    renderSession(SPLIT);
+    answer('b8', 'c6');
+    answer('g8', 'f6');
+
+    fireEvent.click(sessionButton('Show move'));
+
+    expect(status()).toHaveTextContent('The move was d6');
+  });
+});
+
+it('asks for your own moves in an own split', () => {
+  renderSession(OWN_SPLIT);
+
+  expect(
+    screen.getByRole('heading', { name: 'Find your 3 moves' }),
+  ).toBeInTheDocument();
+  expect(screen.getByText('Your moves as White here')).toBeInTheDocument();
+  expect(status()).toHaveTextContent('Which moves do you play here?');
+
+  answer('f1', 'b5');
+  answer('f1', 'c4');
+  answer('d2', 'd4');
+
+  expect(status()).toHaveTextContent('Split complete: 3 of 3 right');
+  expect(status()).toHaveAttribute('data-tone', 'right');
+});
+
+it('starts the next split with every move left to find', () => {
+  renderSession(SPLIT, OWN_SPLIT);
+  showAndWait('Show moves');
+
+  fireEvent.click(sessionButton('Next exercise'));
+
+  expect(foundMoves()).toEqual([
+    ['?', 'left'],
+    ['?', 'left'],
+    ['?', 'left'],
+  ]);
+  expect(screen.getByText('3 moves trained')).toBeInTheDocument();
 });
 
 it('goes on to the next exercise, and round to the first again', () => {

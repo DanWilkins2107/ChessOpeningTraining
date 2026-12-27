@@ -27,4 +27,14 @@ export const STUB_EXERCISES: ExercisePlay[] = [
     'e4 c6 d4 d5 e5 Bf5 Nf3',
     'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2',
   ]),
+  exercise('split', Side.White, [
+    'e4 e5 Nf3 Nc6',
+    'e4 e5 Nf3 Nf6',
+    'e4 e5 Nf3 d6',
+  ]),
+  exercise('ownSplit', Side.White, [
+    'e4 e5 Nf3 Nc6 Bb5',
+    'e4 e5 Nf3 Nc6 Bc4',
+    'e4 e5 Nf3 Nc6 d4',
+  ]),
 ];

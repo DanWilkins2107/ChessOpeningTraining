@@ -8,15 +8,22 @@ describe('ExercisePrompt', () => {
     const { container } = render(
       <ExercisePrompt
         play={{
-          type: 'line',
+          type: 'split',
           side: 'white',
           startFen: normaliseStartFen(),
-          toPlay: [['e4', 'e5', 'Nf3']],
-          done: [],
+          toPlay: [['e4', 'c5']],
+          done: [['e4', 'e5']],
           missed: false,
         }}
-        results={[]}
-        moves={['e4', 'e5']}
+        results={[
+          {
+            side: 'white',
+            startFen: normaliseStartFen(),
+            path: ['e4', 'e5'],
+            correct: true,
+          },
+        ]}
+        moves={['e4']}
         state="asking"
         feedback={undefined}
         onShowMove={() => {}}

@@ -5,6 +5,8 @@ import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/Li
 import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
 import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
 import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { isSplit } from '../../shared/isSplit/isSplit';
+import { FoundMoves } from './elements/FoundMoves/FoundMoves';
 import { promptText } from './elements/promptText/promptText';
 
 type ExercisePromptProps = {
@@ -30,7 +32,7 @@ export function ExercisePrompt({
   const text = promptText(play);
   const complete = state === 'complete';
   const message: LineFeedbackProps = complete
-    ? resultFeedback(results)
+    ? resultFeedback(text.complete, results)
     : (feedback ?? { tone: 'idle', text: text.ask });
 
   return (
@@ -41,6 +43,9 @@ export function ExercisePrompt({
         detail={text.detail}
       />
       <MovesSoFar moves={moves} asking={state === 'asking'} />
+      {isSplit(play) && (
+        <FoundMoves results={results} left={play.toPlay.length} />
+      )}
       <LineFeedback tone={message.tone} text={message.text} />
       {/* React keeps the same button element, and so its keyboard focus. */}
       {complete ? (
@@ -54,17 +59,20 @@ export function ExercisePrompt({
           aria-disabled={state === 'paused'}
           onClick={onShowMove}
         >
-          Show move
+          {text.show}
         </Button>
       )}
     </>
   );
 }
 
-const resultFeedback = (results: TrainedMove[]): LineFeedbackProps => {
+const resultFeedback = (
+  heading: string,
+  results: TrainedMove[],
+): LineFeedbackProps => {
   const right = results.filter(({ correct }) => correct).length;
   return {
     tone: right === results.length ? 'right' : 'idle',
-    text: `Line complete: ${right} of ${results.length} right`,
+    text: `${heading}: ${right} of ${results.length} right`,
   };
 };
