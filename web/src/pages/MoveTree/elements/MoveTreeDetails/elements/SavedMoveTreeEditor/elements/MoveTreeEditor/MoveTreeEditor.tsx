@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -43,10 +45,14 @@ export function MoveTreeEditor({
     setState,
     line,
     position,
+    capError,
     lock,
     retrySave,
     overwriteSaved,
     revertToSaved,
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
   } = useEditorState(saved, save, fetchVersion);
   const locked = lock !== undefined;
   const play = (move: string | PartialMove) =>
@@ -83,9 +89,15 @@ export function MoveTreeEditor({
               onRetry={retrySave}
               onRevert={revertToSaved}
               onOverwrite={overwriteSaved}
+              stopCountingAsUnsaved={stopCountingAsUnsaved}
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
+          <CapErrorNotice
+            error={capError.shownCapError}
+            onDismiss={capError.dismiss}
+          />
+          <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
         </div>
       }
     >
