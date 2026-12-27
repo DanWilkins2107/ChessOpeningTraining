@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <path id="bishop" d="M-3.7 5.6A3.7 3.7 0 0 1 3.7 5.6A3.7 3.7 0 0 1 -3.7 5.6Z M0 7.5C5.76 11.5 9.6 15 9.6 18.5C9.6 22 6.5 24 5 25H-5C-6.5 24 -9.6 22 -9.6 18.5C-9.6 15 -5.76 11.5 0 7.5Z M-5 26.5H5C5.4 31 6.8 34 8 37H-8C-6.8 34 -5.4 31 -5 26.5Z M-9 38.5H9A3 3 0 0 1 12 41.5V42A3 3 0 0 1 9 45H-9A3 3 0 0 1 -12 42V41.5A3 3 0 0 1 -9 38.5Z"/>
+    <clipPath id="inside-bishop"><use href="#bishop"/></clipPath>
+    <path id="slit" d="M-12 10.5L-1.5 18.5" clip-path="url(#inside-bishop)"/>
+  </defs>
+  <g transform="translate(2.2 1.9) scale(.91)" stroke="#4f2f1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke">
+    <g transform="translate(34.5 0)"><use href="#bishop" fill="#2f7a57"/><use href="#slit" stroke-width="3.2"/></g>
+    <g transform="translate(13.5 0)"><use href="#bishop" fill="#ffbf1f"/><use href="#slit" stroke-width="3.2"/></g>
+  </g>
+</svg>

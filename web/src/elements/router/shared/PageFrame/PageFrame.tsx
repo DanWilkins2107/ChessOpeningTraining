@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ROOT_ROUTE_PATH } from '../../../../pages/router.constants';
+import logo from './logo.svg';
 import './PageFrame.css';
 
 type PageFrameProps = {
@@ -19,7 +20,8 @@ export function PageFrame({ nav, reloadDocument, children }: PageFrameProps) {
           reloadDocument={reloadDocument}
           className="page-frame-wordmark"
         >
-          Chess Opening Training
+          <img className="page-frame-logo" src={logo} alt="" />
+          <span className="page-frame-name">Chess Opening Training</span>
         </Link>
         {nav}
       </header>

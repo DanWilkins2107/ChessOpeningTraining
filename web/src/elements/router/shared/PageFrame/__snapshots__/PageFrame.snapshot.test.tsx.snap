@@ -10,7 +10,16 @@ exports[`PageFrame > matches snapshot 1`] = `
       data-discover="true"
       href="/"
     >
-      Chess Opening Training
+      <img
+        alt=""
+        class="page-frame-logo"
+        src="/src/elements/router/shared/PageFrame/logo.svg"
+      />
+      <span
+        class="page-frame-name"
+      >
+        Chess Opening Training
+      </span>
     </a>
     <nav>
       Links

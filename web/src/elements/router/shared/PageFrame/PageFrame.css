@@ -12,11 +12,23 @@
 }
 
 .page-frame-wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  min-width: 0;
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
-  /* On narrow screens the wordmark gives way to the nav, cut short with an ellipsis. */
-  min-width: 0;
+}
+
+.page-frame-logo {
+  flex: none;
+  width: var(--size-md);
+  height: var(--size-md);
+}
+
+.page-frame-name {
+  /* On narrow screens the name gives way to the nav, cut short with an ellipsis. */
   overflow: hidden;
   text-overflow: ellipsis;
 }
