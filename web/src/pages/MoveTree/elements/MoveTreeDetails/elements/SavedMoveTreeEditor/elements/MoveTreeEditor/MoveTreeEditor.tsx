@@ -6,6 +6,7 @@ import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -49,6 +50,9 @@ export function MoveTreeEditor({
     retrySave,
     overwriteSaved,
     revertToSaved,
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
   } = useEditorState(saved, save, fetchVersion);
   const locked = lock !== undefined;
   const play = (move: string | PartialMove) =>
@@ -85,6 +89,7 @@ export function MoveTreeEditor({
               onRetry={retrySave}
               onRevert={revertToSaved}
               onOverwrite={overwriteSaved}
+              stopCountingAsUnsaved={stopCountingAsUnsaved}
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
@@ -92,6 +97,7 @@ export function MoveTreeEditor({
             error={capError.shownCapError}
             onDismiss={capError.dismiss}
           />
+          <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
         </div>
       }
     >

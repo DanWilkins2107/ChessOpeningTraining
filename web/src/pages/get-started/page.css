@@ -1,0 +1,12 @@
+.get-started {
+  display: grid;
+  gap: var(--gap-lg);
+}
+
+.get-started-step {
+  display: grid;
+  gap: var(--gap-lg);
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
