@@ -24,14 +24,17 @@ export function Landing({ level }: { level?: RatingLevel }) {
   return (
     <>
       <section className="landing-section landing-top">
+        {/* TODO f87968d2 2027-02-25: replace with the real top section. */}
         <SectionPlaceholder section="Top section" level={level} heading="h1" />
       </section>
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
+        {/* TODO b78f8c3e 2027-02-25: replace with the real "Why" section. */}
         <SectionPlaceholder section="Why should you use ___" level={level} />
       </section>
       <MoveTreeSection />
       <section className="landing-section">
+        {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
         <SectionPlaceholder section="Rest of the page" level={level} />
       </section>
     </>
