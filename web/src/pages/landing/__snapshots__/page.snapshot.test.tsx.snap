@@ -1,0 +1,119 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
+<div>
+  <section
+    class="landing-section landing-top"
+  >
+    <h2>
+      Placeholder
+    </h2>
+    <p
+      class="section-placeholder-note"
+    >
+      Top section
+      , 
+      general version
+    </p>
+  </section>
+  <div
+    class="rating-picker"
+  >
+    <h2>
+      What’s your rating?
+    </h2>
+    <p
+      class="rating-picker-note"
+    >
+      On chess.com
+    </p>
+    <div
+      class="rating-picker-slot"
+    >
+      <nav
+        aria-label="Your rating"
+        class="rating-picker-oval"
+        data-docked="false"
+        tabindex="-1"
+      >
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/under-800"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wP.svg"
+          />
+          Under 800
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/800-1200"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wN.svg"
+          />
+          800–1200
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/1200-1700"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wR.svg"
+          />
+          1200–1700
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/1700-plus"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wQ.svg"
+          />
+          1700+
+        </a>
+      </nav>
+    </div>
+  </div>
+  <section
+    class="landing-section"
+  >
+    <h2>
+      Placeholder
+    </h2>
+    <p
+      class="section-placeholder-note"
+    >
+      Why should you use ___
+      , 
+      general version
+    </p>
+  </section>
+  <section
+    class="landing-section"
+  >
+    <h2>
+      Placeholder
+    </h2>
+    <p
+      class="section-placeholder-note"
+    >
+      Rest of the page
+      , 
+      general version
+    </p>
+  </section>
+</div>
+`;
