@@ -1,6 +1,6 @@
-import { ExerciseSession } from './elements/ExerciseSession/ExerciseSession';
 import { STUB_EXERCISES } from './elements/stubExercises/stubExercises.constants';
+import { TrainingExercises } from './elements/TrainingExercises/TrainingExercises';
 
 export function TrainSession() {
-  return <ExerciseSession exercises={STUB_EXERCISES} />;
+  return <TrainingExercises exercises={STUB_EXERCISES} hasMoveTrees />;
 }

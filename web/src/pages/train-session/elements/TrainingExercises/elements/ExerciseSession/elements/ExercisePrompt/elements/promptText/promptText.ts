@@ -1,6 +1,6 @@
-import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
-import { otherSide } from '../../../../../../../../shared/otherSide/otherSide';
-import { Side } from '../../../../../../../../shared/Side/Side';
+import type { ExercisePlay } from '../../../../../../../../../../shared/ExercisePlay/ExercisePlay';
+import { otherSide } from '../../../../../../../../../../shared/otherSide/otherSide';
+import { Side } from '../../../../../../../../../../shared/Side/Side';
 
 type PromptText = {
   sideToPlay: Side;
