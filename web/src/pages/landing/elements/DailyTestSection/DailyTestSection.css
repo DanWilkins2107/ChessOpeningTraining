@@ -1,0 +1,126 @@
+.daily-test-section {
+  padding-block: calc(2 * var(--gap-xl));
+  text-align: center;
+}
+
+.daily-test-section h2 {
+  font-size: calc(1.25 * var(--text-xl));
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.daily-test-boards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap-lg);
+  margin-top: var(--gap-xl);
+}
+
+.daily-test-item {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-sm);
+}
+
+.daily-test-board {
+  position: relative;
+}
+
+.daily-test-board .board {
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* Unmarked boards wait, faded, for their turn. */
+.daily-test-board .board,
+.daily-test-name {
+  opacity: 0.45;
+}
+
+.daily-test-name {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.daily-test-mark {
+  position: absolute;
+  z-index: 1;
+  right: calc(-1 * var(--gap-sm));
+  bottom: calc(-1 * var(--gap-sm));
+  display: grid;
+  place-items: center;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border: 3px solid var(--surface-page);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+}
+
+.daily-test-mark[data-right='false'] {
+  background: var(--danger);
+}
+
+.daily-test-boards[data-seen='true'] :is(.board, .daily-test-name) {
+  animation: daily-test-show 200ms var(--mark-delay) ease-out forwards;
+}
+
+.daily-test-boards[data-seen='true'] .daily-test-mark {
+  animation: daily-test-mark 250ms var(--mark-delay)
+    cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+}
+
+@keyframes daily-test-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes daily-test-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width <= 760px) {
+  .daily-test-section h2 {
+    font-size: var(--text-xl);
+  }
+
+  /* Still two rows of five, so the whole test fits on one screen. */
+  .daily-test-boards {
+    gap: var(--gap-lg) var(--gap-sm);
+  }
+
+  .daily-test-mark {
+    right: calc(-1 * var(--gap-xs));
+    width: var(--size-sm);
+    height: var(--size-sm);
+    border-width: 2px;
+    font-size: var(--text-sm);
+  }
+
+  .daily-test-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-test-boards :is(.board, .daily-test-name, .daily-test-mark) {
+    opacity: 1;
+  }
+
+  .daily-test-boards[data-seen='true']
+    :is(.board, .daily-test-name, .daily-test-mark) {
+    animation: none;
+  }
+}
