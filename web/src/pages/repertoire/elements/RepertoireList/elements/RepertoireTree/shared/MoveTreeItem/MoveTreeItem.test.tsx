@@ -30,7 +30,13 @@ it("links to the move tree's page, with a pawn for its side", () => {
   expect(screen.getByRole('img', { name: 'black pawn' })).toBeInTheDocument();
 });
 
-it('swaps the row for a rename form, and back on cancel', () => {
+it.each([
+  { label: 'Rename', opened: () => screen.queryByLabelText('Move tree name') },
+  {
+    label: 'Delete',
+    opened: () => screen.queryByRole('group', { name: 'Delete Sicilian?' }),
+  },
+])('swaps its row for $label, and back on Escape', ({ label, opened }) => {
   // Given a move tree's row
   render(
     withQueryClient(
@@ -47,15 +53,18 @@ it('swaps the row for a rename form, and back on cancel', () => {
     screen.getByRole('button', { name: 'More actions for Sicilian' });
   expect(rowMenu()).not.toHaveFocus();
 
-  // When Rename is picked from its menu
-  pickFromRowMenu('Sicilian', 'Rename');
+  // When the action is picked from its menu
+  pickFromRowMenu('Sicilian', label);
 
-  // Then the name is edited in its place
-  expect(screen.getByLabelText('Move tree name')).toHaveValue('Sicilian');
+  // Then it takes the row's place
+  expect(opened()).toBeInTheDocument();
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 
-  // And cancelling brings the row back, with the menu focused
-  fireEvent.click(screen.getByRole('button', { name: 'Cancel rename' }));
+  // When Escape is pressed
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+
+  // Then the row is back, with focus on the menu's button
+  expect(opened()).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Sicilian/ })).toBeInTheDocument();
   expect(rowMenu()).toHaveFocus();
 });

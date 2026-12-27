@@ -1,4 +1,4 @@
-.confirm-delete-folder {
+.confirm-delete {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -8,17 +8,17 @@
   background: var(--danger-surface);
 }
 
-.confirm-delete-folder-text {
+.confirm-delete-text {
   flex: 1 1 14rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.confirm-delete-folder-actions {
+.confirm-delete-actions {
   display: flex;
   gap: var(--gap-sm);
 }
 
-.confirm-delete-folder-error {
+.confirm-delete-error {
   flex-basis: 100%;
 }

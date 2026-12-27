@@ -4,11 +4,11 @@ exports[`FolderEditor > matches snapshot 1`] = `
 <div>
   <div
     aria-label="Delete London?"
-    class="confirm-delete-folder"
+    class="confirm-delete"
     role="group"
   >
     <p
-      class="confirm-delete-folder-text"
+      class="confirm-delete-text"
     >
       Delete 
       <strong>
@@ -17,7 +17,7 @@ exports[`FolderEditor > matches snapshot 1`] = `
       ? This can’t be undone.
     </p>
     <div
-      class="confirm-delete-folder-actions"
+      class="confirm-delete-actions"
     >
       <button
         aria-disabled="false"

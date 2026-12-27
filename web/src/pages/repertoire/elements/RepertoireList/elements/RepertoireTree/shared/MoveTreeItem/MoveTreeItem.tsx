@@ -1,26 +1,26 @@
-import { useState } from 'react';
+import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
+import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
 import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
-import { RenameMoveTreeForm } from '../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { RepertoireRow } from '../RepertoireRow/RepertoireRow';
 import { RowMenu } from '../RowMenu/RowMenu';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
+import { useRowEdit } from '../useRowEdit/useRowEdit';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
 
-export function MoveTreeItem({
-  moveTree: { id, name, side, folder_id },
-  refetch,
-}: {
+type MoveTreeItemProps = {
   moveTree: RepertoireMoveTree;
   refetch: () => Promise<unknown>;
-}) {
+};
+
+export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
+  const { id, name, side, folder_id } = moveTree;
   const treeDrag = useTreeDrag();
-  // Undefined until first opened, so the menu only takes focus on closing.
-  const [renaming, setRenaming] = useState<boolean>();
+  const { editing, editJustClosed, startEdit, closeEdit } = useRowEdit();
 
   return (
     <li
@@ -29,26 +29,29 @@ export function MoveTreeItem({
       data-tree-id={id}
       data-tree-parent={folder_id}
     >
-      {renaming ? (
-        <RenameMoveTreeForm
-          id={id}
-          name={name}
-          side={side}
-          onRenamed={refetch}
-          onClose={() => setRenaming(false)}
-        />
-      ) : (
+      <MoveTreeEditor
+        editing={editing}
+        moveTree={moveTree}
+        onRenamedOrDeleted={refetch}
+        onClose={closeEdit}
+      >
         <RepertoireRow
           item={{ id, kind: 'move_tree' }}
           actions={
             <RowMenu
               name={name}
-              lastClosed={renaming === false ? 'rename' : undefined}
+              lastClosed={editJustClosed ? 'edit' : undefined}
               actions={[
                 {
                   label: 'Rename',
                   icon: <PencilIcon />,
-                  onClick: () => setRenaming(true),
+                  onClick: () => startEdit('rename'),
+                },
+                {
+                  label: 'Delete',
+                  icon: <BinIcon />,
+                  variant: 'danger',
+                  onClick: () => startEdit('delete'),
                 },
               ]}
             />
@@ -63,7 +66,7 @@ export function MoveTreeItem({
             <MoveTreeName name={name} side={side} />
           </Link>
         </RepertoireRow>
-      )}
+      </MoveTreeEditor>
     </li>
   );
 }

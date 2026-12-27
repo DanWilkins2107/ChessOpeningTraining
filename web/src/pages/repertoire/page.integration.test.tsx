@@ -453,6 +453,28 @@ it('deletes a folder and everything inside it from its menu', async () => {
   expect(moveTrees).toEqual([{ name: 'Scotch' }, { name: 'Sicilian' }]);
 });
 
+it('deletes a move tree from its menu', async () => {
+  // Given a user with two top-level move trees, among others
+  const deleting = await createTestUser();
+  const client = await deleting.signedInClient();
+  await seedRepertoire(client);
+  await deleting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they delete Scotch and confirm
+  await screen.findByRole('link', { name: /Scotch/ });
+  pickFromRowMenu('Scotch', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then only that one goes, and focus is on the heading
+  await waitFor(async () =>
+    expect(await listedRows()).toEqual(['Caro-Kann', 'London', 'Sicilian']),
+  );
+  expect(screen.getByRole('heading', { name: 'Repertoire' })).toHaveFocus();
+  const { data } = await supabase.from('move_trees').select('name');
+  expect(data?.map(({ name }) => name).sort()).toEqual(['Filed', 'Sicilian']);
+});
+
 it('creates a subfolder inside a folder, then a move tree inside that', async () => {
   // Given a user with a London folder
   const nesting = await createTestUser();

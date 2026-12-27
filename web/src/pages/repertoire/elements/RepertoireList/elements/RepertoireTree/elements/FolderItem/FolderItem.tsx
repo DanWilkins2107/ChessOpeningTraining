@@ -11,7 +11,7 @@ import type { RepertoireFolder } from '../../../../../../../../shared/Repertoire
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { RepertoireRow } from '../../shared/RepertoireRow/RepertoireRow';
 import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
-import { useFolderEdit } from './elements/useFolderEdit/useFolderEdit';
+import { useRowEdit } from '../../shared/useRowEdit/useRowEdit';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../shared/useNamingRow/useNamingRow';
 import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
@@ -32,7 +32,7 @@ export function FolderItem({
   const { id, name, parent_id } = folder;
   const [expanded, setExpanded] = useState(false);
   const { editing, editJustClosed, startEdit, closeEdit, forgetClosedEdit } =
-    useFolderEdit();
+    useRowEdit();
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);

@@ -1,28 +1,32 @@
 import { useMutation } from '@tanstack/react-query';
-import { Button } from '../../../../../../../../../../../../shared/Button/Button';
-import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
-import { supabase } from '../../../../../../../../../../../../supabase';
-import './ConfirmDeleteFolder.css';
+import { Button } from '../../../../../../../../shared/Button/Button';
+import { ErrorMessage } from '../../../../../../../../shared/ErrorMessage/ErrorMessage';
+import { supabase } from '../../../../../../../../supabase';
+import './ConfirmDelete.css';
 
-type ConfirmDeleteFolderProps = {
+const NOUN = { folders: 'folder', move_trees: 'move tree' };
+
+type ConfirmDeleteProps = {
+  table: keyof typeof NOUN;
   id: string;
   name: string;
-  // Such as "2 subfolders and 1 move tree", or empty.
-  contents: string;
+  // Of a folder, such as "2 subfolders and 1 move tree", or empty.
+  contents?: string;
   onDeleted: () => Promise<unknown>;
   onClose: () => void;
 };
 
-export function ConfirmDeleteFolder({
+export function ConfirmDelete({
+  table,
   id,
   name,
   contents,
   onDeleted,
   onClose,
-}: ConfirmDeleteFolderProps) {
+}: ConfirmDeleteProps) {
   const { mutate, isPending, isError } = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from('folders').delete().eq('id', id);
+      const { error } = await supabase.from(table).delete().eq('id', id);
       if (error) throw error;
     },
     onSuccess: onDeleted,
@@ -34,14 +38,14 @@ export function ConfirmDeleteFolder({
 
   return (
     <div
-      className="confirm-delete-folder"
+      className="confirm-delete"
       role="group"
       aria-label={`Delete ${name}?`}
       onKeyDown={(event) => {
         if (event.key === 'Escape') close();
       }}
     >
-      <p className="confirm-delete-folder-text">
+      <p className="confirm-delete-text">
         Delete <strong>{name}</strong>
         {contents && (
           <>
@@ -51,7 +55,7 @@ export function ConfirmDeleteFolder({
         )}
         ? This can’t be undone.
       </p>
-      <div className="confirm-delete-folder-actions">
+      <div className="confirm-delete-actions">
         <Button
           variant="danger"
           disabled={false}
@@ -73,8 +77,8 @@ export function ConfirmDeleteFolder({
         </Button>
       </div>
       {isError && (
-        <div className="confirm-delete-folder-error">
-          <ErrorMessage>Couldn't delete your folder, try again</ErrorMessage>
+        <div className="confirm-delete-error">
+          <ErrorMessage>{`Couldn't delete your ${NOUN[table]}, try again`}</ErrorMessage>
         </div>
       )}
     </div>

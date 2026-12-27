@@ -12,7 +12,7 @@ import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 export function RepertoireList() {
   const { folders, move_trees, refetch } = useRepertoire();
   const { naming, closed, toggle, close } = useNamingRow();
-  const heading = useFocusOnDelete(folders.length);
+  const heading = useFocusOnDelete(folders.length + move_trees.length);
   const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {

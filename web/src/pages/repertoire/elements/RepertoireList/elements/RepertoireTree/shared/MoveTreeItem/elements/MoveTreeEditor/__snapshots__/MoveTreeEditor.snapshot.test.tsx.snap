@@ -1,29 +1,23 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ConfirmDeleteFolder > matches snapshot 1`] = `
+exports[`MoveTreeEditor > matches snapshot 1`] = `
 <div>
   <div
-    aria-label="Delete London?"
-    class="confirm-delete-folder"
+    aria-label="Delete Scotch?"
+    class="confirm-delete"
     role="group"
   >
     <p
-      class="confirm-delete-folder-text"
+      class="confirm-delete-text"
     >
       Delete 
       <strong>
-        London
+        Scotch
       </strong>
-       
-      and the 
-      <strong>
-        2 subfolders and 1 move tree
-      </strong>
-       inside
       ? This can’t be undone.
     </p>
     <div
-      class="confirm-delete-folder-actions"
+      class="confirm-delete-actions"
     >
       <button
         aria-disabled="false"

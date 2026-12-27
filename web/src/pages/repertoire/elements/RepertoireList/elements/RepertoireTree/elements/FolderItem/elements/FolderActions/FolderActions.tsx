@@ -1,4 +1,4 @@
-import type { FolderEdit } from '../../shared/FolderEdit/FolderEdit';
+import type { RowEdit } from '../../../../shared/RowEdit/RowEdit';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { FolderMenu } from './elements/FolderMenu/FolderMenu';
 import { NewSubfolderIcon } from './shared/NewSubfolderIcon/NewSubfolderIcon';
@@ -15,7 +15,7 @@ type FolderActionsProps = {
   onToggle: (item: NamedItem) => void;
   // Never closes a row, unlike onToggle.
   onOpenNaming: (item: NamedItem) => void;
-  onEdit: (edit: FolderEdit) => void;
+  onEdit: (edit: RowEdit) => void;
 };
 
 export function FolderActions({

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { FolderEdit } from '../../shared/FolderEdit/FolderEdit';
+import type { RowEdit } from '../RowEdit/RowEdit';
 
-type FolderEditState = { editing?: FolderEdit; editJustClosed: boolean };
+type RowEditState = { editing?: RowEdit; editJustClosed: boolean };
 
-export function useFolderEdit() {
-  const [{ editing, editJustClosed }, setState] = useState<FolderEditState>({
+export function useRowEdit() {
+  const [{ editing, editJustClosed }, setState] = useState<RowEditState>({
     editJustClosed: false,
   });
 
@@ -12,7 +12,7 @@ export function useFolderEdit() {
     editing,
     // Until a naming row next opens or closes.
     editJustClosed,
-    startEdit: (editing: FolderEdit) =>
+    startEdit: (editing: RowEdit) =>
       setState({ editing, editJustClosed: false }),
     closeEdit: () => setState({ editJustClosed: true }),
     forgetClosedEdit: () =>

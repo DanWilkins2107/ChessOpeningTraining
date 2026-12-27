@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
-import { ConfirmDeleteFolder } from './elements/ConfirmDeleteFolder/ConfirmDeleteFolder';
+import { ConfirmDelete } from '../../../../shared/ConfirmDelete/ConfirmDelete';
 import { describeFolderContents } from './elements/describeFolderContents/describeFolderContents';
-import type { FolderEdit } from '../../shared/FolderEdit/FolderEdit';
 import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import type { RepertoireFolder } from '../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RowEdit } from '../../../../shared/RowEdit/RowEdit';
 
 type FolderEditorProps = {
-  editing?: FolderEdit;
+  editing?: RowEdit;
   folder: RepertoireFolder;
   folders: RepertoireFolder[];
   moveTrees: RepertoireMoveTree[];
@@ -41,7 +41,8 @@ export function FolderEditor({
   }
   if (editing === 'delete') {
     return (
-      <ConfirmDeleteFolder
+      <ConfirmDelete
+        table="folders"
         id={id}
         name={name}
         contents={describeFolderContents(id, folders, moveTrees)}
