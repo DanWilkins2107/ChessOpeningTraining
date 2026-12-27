@@ -15,7 +15,7 @@ const buildStubExercise = (
   missed: false,
 });
 
-// Stands in until training sessions pick exercises.
+// TODO bb2ed448 2027-02-25: replace with exercises picked from the user's move trees.
 export const STUB_EXERCISES: ExercisePlay[] = [
   buildStubExercise('line', Side.White, [
     'e4 e5 Nf3 Nc6 Bc4',
