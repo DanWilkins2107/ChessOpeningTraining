@@ -47,8 +47,15 @@
 
 .welcome-choice[aria-pressed='true'] {
   border-color: var(--accent);
-  outline: 1px solid var(--accent);
   background: var(--accent-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    var(--shadow);
+}
+
+.welcome-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .welcome-choice img {
