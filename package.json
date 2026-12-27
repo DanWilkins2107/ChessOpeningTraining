@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite web",
     "build": "npm run db:start && vite build web",
+    "build:dev-site": "vite build web --mode dev-site",
     "preview": "vite preview web",
     "typecheck": "tsc --noEmit -p web",
     "lint": "eslint . --max-warnings 0",
@@ -67,6 +68,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.0",
     "vite": "^8.2.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "4.177.0"
   }
 }
