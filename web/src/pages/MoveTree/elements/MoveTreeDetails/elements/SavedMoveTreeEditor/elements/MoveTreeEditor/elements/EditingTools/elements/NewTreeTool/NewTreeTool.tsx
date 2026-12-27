@@ -6,16 +6,18 @@ import type { SourceTree } from './shared/SourceTree/SourceTree';
 
 type NewTreeToolProps = {
   source: SourceTree;
-  /** Called once a tree has been created and its dialog has shut. */
-  onCreated: () => void;
+  onClosedAfterCreating: () => void;
 };
 
-export function NewTreeTool({ source, onCreated }: NewTreeToolProps) {
+export function NewTreeTool({
+  source,
+  onClosedAfterCreating,
+}: NewTreeToolProps) {
   const [open, setOpen] = useState(false);
 
   const closeDialog = (created: boolean) => {
     setOpen(false);
-    if (created) onCreated();
+    if (created) onClosedAfterCreating();
   };
 
   return (

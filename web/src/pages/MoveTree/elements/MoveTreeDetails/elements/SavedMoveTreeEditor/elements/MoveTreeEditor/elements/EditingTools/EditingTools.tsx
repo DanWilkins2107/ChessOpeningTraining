@@ -52,7 +52,7 @@ export function EditingTools({
       tree: change(current.tree, currentLine(current)),
     }));
 
-  const closeTools = () => {
+  const closeToolsAndFocusToggle = () => {
     onToggle();
     // The button just used goes with the tools, and would take the focus with it.
     toggle.current?.focus();
@@ -75,7 +75,7 @@ export function EditingTools({
               disabled={makeMainLine(tree, line) === tree}
               onClick={() => {
                 changeTree(makeMainLine);
-                closeTools();
+                closeToolsAndFocusToggle();
               }}
             >
               Make main line
@@ -85,7 +85,7 @@ export function EditingTools({
               disabled={promoteMove(tree, line) === tree}
               onClick={() => {
                 changeTree(promoteMove);
-                closeTools();
+                closeToolsAndFocusToggle();
               }}
             >
               Promote
@@ -99,7 +99,7 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
-              onCreated={closeTools}
+              onClosedAfterCreating={closeToolsAndFocusToggle}
             />
             <ToolButton
               icon={DeleteIcon}
@@ -107,7 +107,7 @@ export function EditingTools({
               danger
               onClick={() => {
                 setState(deleteCurrentMove);
-                closeTools();
+                closeToolsAndFocusToggle();
               }}
             >
               Delete
