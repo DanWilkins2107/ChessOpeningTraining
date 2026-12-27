@@ -755,13 +755,13 @@ it('saves a move just played before leaving the page', async () => {
   await play('e2', 'e4');
 
   // When leaving
-  await act(() => router.navigate('/repertoire'));
+  await act(() => router.navigate('/move-trees'));
 
   // Then the move is saved first, then the page is left
   expect(screen.getByRole('dialog')).toBeInTheDocument();
   expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
   await waitFor(() =>
-    expect(router.state.location.pathname).toBe('/repertoire'),
+    expect(router.state.location.pathname).toBe('/move-trees'),
   );
 });
 
