@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Build > matches snapshot 1`] = `
+<div>
+  <h1>
+    Build: 
+    Sicilian Najdorf
+  </h1>
+  <button
+    class="button"
+    type="button"
+  >
+    Next
+  </button>
+</div>
+`;

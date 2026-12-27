@@ -1,0 +1,90 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GetStarted > matches snapshot 1`] = `
+<div>
+  <div
+    class="get-started"
+  >
+    <div
+      class="step-progress"
+    >
+      <ol
+        aria-label="Your progress"
+        class="step-progress-list"
+      >
+        <li
+          aria-current="step"
+          class="step-progress-step"
+          data-reached="true"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Welcome
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Pick
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Build
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Train
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Keep it
+          </span>
+        </li>
+      </ol>
+      <span
+        class="step-progress-count"
+      >
+        1
+         of 
+        5
+      </span>
+    </div>
+    <section
+      class="get-started-step"
+    >
+      <h1>
+        Let’s create your first move tree
+      </h1>
+      <button
+        class="button"
+        type="button"
+      >
+        Next
+      </button>
+    </section>
+  </div>
+</div>
+`;
