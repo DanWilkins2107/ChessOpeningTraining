@@ -18,7 +18,7 @@ const TEXT = {
   conflict: {
     title: 'Edited somewhere else',
     detail:
-      "This move tree was changed in another tab or device, so your latest changes can't be saved. If you leave now, you'll lose them.",
+      "This move tree was changed in another tab or device. If you leave now, you'll lose your latest changes.",
   },
 };
 
