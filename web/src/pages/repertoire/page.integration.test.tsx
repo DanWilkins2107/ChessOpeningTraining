@@ -438,10 +438,12 @@ it('deletes a folder and everything inside it from its menu', async () => {
   pickFromFolderMenu('London', 'Delete');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
-  // Then it goes, along with its contents, and the rest stays
+  // Then it goes, along with its contents, the rest stays, and focus is on
+  // the heading
   await waitFor(async () =>
     expect(await listedRows()).toEqual(['Caro-Kann', 'Scotch', 'Sicilian']),
   );
+  expect(screen.getByRole('heading', { name: 'Repertoire' })).toHaveFocus();
   const { data: folders } = await supabase.from('folders').select('name');
   expect(folders).toEqual([{ name: 'Caro-Kann' }]);
   const { data: moveTrees } = await supabase
