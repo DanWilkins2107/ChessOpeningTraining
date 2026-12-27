@@ -129,53 +129,6 @@
   margin-top: var(--gap-xl);
 }
 
-.daily-run-lines {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap-md);
-  max-width: 44rem;
-  margin-inline: auto;
-}
-
-.daily-run-lines span {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--surface-raised);
-  font-size: 1.25rem;
-  font-weight: 700;
-  opacity: 0;
-}
-
-.daily-run-lines [data-right='false'] {
-  background: var(--danger-surface);
-  color: var(--danger);
-}
-
-.daily-run[data-seen='true'] span {
-  animation: pop-line 350ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-
-@keyframes pop-line {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.daily-run-score {
-  margin-top: var(--gap-md);
-  font-weight: 700;
-}
-
 /* End */
 .how-cta {
   display: inline-block;
@@ -209,17 +162,11 @@
   .how-row-flip > .how-text {
     order: 0;
   }
-
-  /* Two rows of five. */
-  .daily-run-lines {
-    max-width: 19rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .growing-tree path,
-  .growing-tree g,
-  .daily-run-lines span {
+  .growing-tree g {
     animation: none !important;
     opacity: 1;
     stroke-dashoffset: 0;
