@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DevicesIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="icon"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M12 17H3V5h16v3M8 20h4"
+    />
+    <rect
+      height="10"
+      rx="1.5"
+      width="6.5"
+      x="15"
+      y="11"
+    />
+  </svg>
+</div>
+`;
