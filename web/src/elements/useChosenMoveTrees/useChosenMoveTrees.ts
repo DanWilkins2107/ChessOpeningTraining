@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
@@ -34,5 +33,9 @@ export function useChosenMoveTrees(): ChosenMoveTree[] {
   return useSuspenseQuery({
     queryKey: [CHOSEN_MOVE_TREES_QUERY_KEY, userId, ids],
     queryFn: () => fetchMoveTrees(ids),
+    // The trees stay as they were when the session opened, and each session
+    // loads them afresh.
+    staleTime: Infinity,
+    gcTime: 0,
   }).data;
 }

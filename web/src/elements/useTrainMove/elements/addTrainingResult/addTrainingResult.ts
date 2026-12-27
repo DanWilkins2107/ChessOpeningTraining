@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import type { Confidence } from '../../../../shared/Confidence/Confidence';
 import { maxConfidence } from '../../../../shared/maxConfidence/maxConfidence';
 import { whoseMove } from '../../../../shared/whoseMove/whoseMove';
