@@ -12,10 +12,10 @@ type WelcomeProps = {
 };
 
 const CHOICES: { level: RatingLevel; label: string; piece: string }[] = [
-  { level: 'under_800', label: 'Under 800', piece: 'P' },
-  { level: '800_to_1200', label: '800–1200', piece: 'N' },
-  { level: '1200_to_1700', label: '1200–1700', piece: 'R' },
-  { level: 'over_1700', label: '1700+', piece: 'Q' },
+  { level: 'new_to_chess', label: 'New to Chess', piece: 'P' },
+  { level: 'under_800', label: 'Under 800', piece: 'N' },
+  { level: '800_to_1500', label: '800–1500', piece: 'R' },
+  { level: 'over_1500', label: '1500+', piece: 'Q' },
 ];
 
 export function Welcome({ alreadyAsked, level, onNext }: WelcomeProps) {
