@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RatingPicker > matches snapshot 1`] = `
+<div>
+  <div
+    class="rating-picker"
+  >
+    <h2>
+      What’s your rating?
+    </h2>
+    <p
+      class="rating-picker-note"
+    >
+      On chess.com
+    </p>
+    <div
+      class="rating-picker-slot"
+    >
+      <nav
+        aria-label="Your rating"
+        class="rating-picker-oval"
+        data-docked="false"
+        tabindex="-1"
+      >
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/under-800"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wP.svg"
+          />
+          Under 800
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/800-1200"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wN.svg"
+          />
+          800–1200
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/1200-1700"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wR.svg"
+          />
+          1200–1700
+        </a>
+        <a
+          class="rating-picker-choice"
+          data-discover="true"
+          href="/1700-plus"
+        >
+          <img
+            alt=""
+            class="rating-picker-piece"
+            src="/src/shared/pieces/wQ.svg"
+          />
+          1700+
+        </a>
+        <a
+          aria-label="Clear your rating"
+          class="rating-picker-clear"
+          data-discover="true"
+          href="/"
+        >
+          ✕
+        </a>
+      </nav>
+    </div>
+  </div>
+</div>
+`;

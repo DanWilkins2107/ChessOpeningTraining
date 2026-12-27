@@ -1,0 +1,111 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { pathOf, renderAt, renderSettledAt } from '../../tests-shared/renderAt';
+import { setReducedMotion } from '../../tests-shared/setReducedMotion';
+import { RATING_LEVELS } from './router.constants';
+
+beforeEach(() => setReducedMotion(false));
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const followLink = (name: string) =>
+  fireEvent.click(screen.getByRole('link', { name }));
+
+it.each([
+  { path: '/', version: 'general' },
+  ...RATING_LEVELS.map(({ path, label }) => ({ path, version: label })),
+])(
+  'shows a signed-out visitor the $version version at $path',
+  async ({ path, version }) => {
+    // Given a signed-out visitor
+
+    // When they open that path
+    await renderSettledAt(path);
+
+    // Then every section shows that version, in order
+    expect(
+      screen.getAllByText(/ version$/).map((note) => note.textContent),
+    ).toEqual([
+      `Top section, ${version} version`,
+      `Why should you use ___, ${version} version`,
+      `Rest of the page, ${version} version`,
+    ]);
+  },
+);
+
+it('shows nothing until it knows whether the visitor is signed in', () => {
+  // Given a visitor whose session is still loading
+
+  // When the home page first renders
+  renderAt('/');
+
+  // Then neither the page nor the Sign in link shows yet
+  expect(screen.getByRole('main')).toBeEmptyDOMElement();
+  expect(
+    screen.queryByRole('link', { name: 'Sign in' }),
+  ).not.toBeInTheDocument();
+});
+
+it('switches from one rating to another', async () => {
+  // Given a visitor on the under 800 version
+  const memoryRouter = await renderSettledAt('/under-800');
+
+  // When they pick 1700+
+  followLink('1700+');
+
+  // Then they are on the 1700+ version, with it marked as picked
+  expect(pathOf(memoryRouter)).toBe('/1700-plus');
+  expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
+    '1700+',
+  );
+});
+
+it('goes back to the general version when the rating is cleared', async () => {
+  // Given a visitor on the 800–1200 version
+  const memoryRouter = await renderSettledAt('/800-1200');
+
+  // When they clear their rating
+  followLink('Clear your rating');
+
+  // Then they are on the general version, with nothing left to clear
+  expect(pathOf(memoryRouter)).toBe('/');
+  expect(
+    screen.queryByRole('link', { name: 'Clear your rating' }),
+  ).not.toBeInTheDocument();
+});
+
+it.each([
+  { how: 'smoothly', reduced: false, behavior: 'smooth' },
+  { how: 'instantly with reduced motion', reduced: true, behavior: 'auto' },
+])('scrolls $how to "Why" on a pick', async ({ reduced, behavior }) => {
+  // Given a visitor on the general version
+  setReducedMotion(reduced);
+  // mock-reason: jsdom doesn't lay pages out, so nothing really scrolls.
+  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+  await renderSettledAt('/');
+
+  // When they pick a rating
+  followLink('Under 800');
+
+  // Then the "Why" section scrolls into view
+  expect(scroll.mock.contexts).toEqual([
+    screen.getByText(/^Why should you use/).parentElement,
+  ]);
+  expect(scroll).toHaveBeenCalledWith({ behavior });
+});
+
+it('offers sign in from the header, on the landing page only', async () => {
+  // Given a signed-out visitor on the landing page
+  const memoryRouter = await renderSettledAt('/');
+
+  // When they follow the Sign in link
+  followLink('Sign in');
+
+  // Then they are at sign in, where the header no longer offers it
+  expect(pathOf(memoryRouter)).toBe('/sign-in');
+  expect(
+    screen.queryByRole('link', { name: 'Sign in' }),
+  ).not.toBeInTheDocument();
+});
