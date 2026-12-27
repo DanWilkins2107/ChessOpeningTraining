@@ -21,7 +21,7 @@ export function PageFrame({ nav, reloadDocument, children }: PageFrameProps) {
           className="page-frame-home-link"
         >
           <img className="page-frame-logo" src={logo} alt="" />
-          <span className="page-frame-name">Chess Opening Training</span>
+          <span className="page-frame-name">ChessTrees</span>
         </Link>
         {nav}
       </header>
