@@ -3,6 +3,7 @@ import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMad
 
 type BuildProps = { tree: ReadyMadeMoveTree; onNext: () => void };
 
+// TODO 83ecb487 2027-02-25: replace this bare step with building the tree on a board.
 export function Build({ tree, onNext }: BuildProps) {
   return (
     <>
