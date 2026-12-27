@@ -47,7 +47,7 @@ export function GetStarted() {
         {progress.step === 'train' && (
           <Train tree={progress.tree} onNext={() => goTo('done')} />
         )}
-        {progress.step === 'done' && <Done />}
+        {progress.step === 'done' && <Done tree={progress.tree} />}
       </section>
     </div>
   );
