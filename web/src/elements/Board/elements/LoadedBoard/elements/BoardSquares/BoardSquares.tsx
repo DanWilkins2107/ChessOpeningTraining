@@ -10,6 +10,7 @@ type BoardSquaresProps = {
   selected?: string;
   targets?: string[];
   showHints: boolean;
+  hideCoordinates?: boolean;
   onSquareClick?: (square: string) => void;
 };
 
@@ -42,6 +43,7 @@ export function BoardSquares({
   selected,
   targets,
   showHints,
+  hideCoordinates,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
@@ -79,12 +81,12 @@ export function BoardSquares({
                 onFocus={focus.onFocus}
                 onKeyDown={focus.onKeyDown}
               >
-                {column === 0 && (
+                {!hideCoordinates && column === 0 && (
                   <span aria-hidden className="board-rank">
                     {rank}
                   </span>
                 )}
-                {row === 7 && (
+                {!hideCoordinates && row === 7 && (
                   <span aria-hidden className="board-file">
                     {file}
                   </span>

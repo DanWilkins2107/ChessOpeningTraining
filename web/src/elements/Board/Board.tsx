@@ -8,6 +8,7 @@ export function Board({
   orientation,
   animatePieces,
   showMoveHints,
+  hideCoordinates,
   onMove,
   children,
 }: ComponentProps<typeof LoadedBoard>) {
@@ -18,6 +19,7 @@ export function Board({
         orientation={orientation}
         animatePieces={animatePieces}
         showMoveHints={showMoveHints}
+        hideCoordinates={hideCoordinates}
         onMove={onMove}
       >
         {children}

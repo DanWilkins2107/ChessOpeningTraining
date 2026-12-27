@@ -32,6 +32,7 @@ type LoadedBoardProps = {
   orientation: Side;
   animatePieces: boolean;
   showMoveHints: boolean;
+  hideCoordinates?: boolean;
   onMove?: (move: PartialMove) => void;
   // Painted over the squares, but under the pieces.
   children?: ReactNode;
@@ -42,6 +43,7 @@ export function LoadedBoard({
   orientation,
   animatePieces,
   showMoveHints,
+  hideCoordinates,
   onMove,
   children,
 }: LoadedBoardProps) {
@@ -73,6 +75,7 @@ export function LoadedBoard({
         selected={selected?.square}
         targets={targetSquares(selected)}
         showHints={showMoveHints}
+        hideCoordinates={hideCoordinates}
         onSquareClick={onMove && choose}
       />
       {children}
