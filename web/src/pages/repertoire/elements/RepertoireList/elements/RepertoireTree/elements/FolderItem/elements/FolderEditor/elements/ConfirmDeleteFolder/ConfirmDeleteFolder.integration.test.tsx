@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
+import { withQueryClient } from '../../../../../../../../../../../../tests-shared/withQueryClient';
 import { ConfirmDeleteFolder } from './ConfirmDeleteFolder';
 
 const NO_FOLDER = '7c3e1d2a-5b4f-4e6a-9c8d-1f2e3a4b5c6d';

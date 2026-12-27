@@ -1,5 +1,5 @@
-import type { RepertoireFolder } from '../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { RepertoireFolder } from '../../../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
+import type { RepertoireMoveTree } from '../../../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 const idsInside = (id: string, folders: RepertoireFolder[]): string[] =>
   folders

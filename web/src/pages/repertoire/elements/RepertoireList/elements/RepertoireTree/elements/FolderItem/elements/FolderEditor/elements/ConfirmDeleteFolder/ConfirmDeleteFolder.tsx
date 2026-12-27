@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { Button } from '../../../../../../../../../../shared/Button/Button';
-import { ErrorMessage } from '../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
-import { supabase } from '../../../../../../../../../../supabase';
+import { Button } from '../../../../../../../../../../../../shared/Button/Button';
+import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
+import { supabase } from '../../../../../../../../../../../../supabase';
 import './ConfirmDeleteFolder.css';
 
 type ConfirmDeleteFolderProps = {

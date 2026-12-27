@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderEditor > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Delete London?"
+    class="confirm-delete-folder"
+    role="group"
+  >
+    <p
+      class="confirm-delete-folder-text"
+    >
+      Delete 
+      <strong>
+        London
+      </strong>
+      ? This can’t be undone.
+    </p>
+    <div
+      class="confirm-delete-folder-actions"
+    >
+      <button
+        class="button button-danger"
+        type="button"
+      >
+        Delete
+      </button>
+      <button
+        class="button button-secondary"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+`;

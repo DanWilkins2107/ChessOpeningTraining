@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
+import { withQueryClient } from '../../../../../../../../../../../../tests-shared/withQueryClient';
 import { RenameFolderForm } from './RenameFolderForm';
 
 describe('RenameFolderForm', () => {

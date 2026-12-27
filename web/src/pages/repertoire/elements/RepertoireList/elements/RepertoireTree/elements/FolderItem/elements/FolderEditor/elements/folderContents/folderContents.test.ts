@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { buildRepertoireFolder } from '../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildRepertoireFolder } from '../../../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
+import { buildRepertoireMoveTree } from '../../../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { folderContents } from './folderContents';
 
 const folderIn = (parent_id: string | null, id: string) =>

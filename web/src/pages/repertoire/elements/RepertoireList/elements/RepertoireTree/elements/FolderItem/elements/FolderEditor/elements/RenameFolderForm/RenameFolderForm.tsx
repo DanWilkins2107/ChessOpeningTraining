@@ -1,6 +1,6 @@
-import { FolderChevron } from '../../../../../../../../../../shared/FolderChevron/FolderChevron';
-import { FolderTile } from '../../../../../../../../../../shared/FolderTile/FolderTile';
-import { RenameForm } from '../../../../../../../../../../shared/RenameForm/RenameForm';
+import { FolderChevron } from '../../../../../../../../../../../../shared/FolderChevron/FolderChevron';
+import { FolderTile } from '../../../../../../../../../../../../shared/FolderTile/FolderTile';
+import { RenameForm } from '../../../../../../../../../../../../shared/RenameForm/RenameForm';
 import './RenameFolderForm.css';
 
 type RenameFolderFormProps = {
