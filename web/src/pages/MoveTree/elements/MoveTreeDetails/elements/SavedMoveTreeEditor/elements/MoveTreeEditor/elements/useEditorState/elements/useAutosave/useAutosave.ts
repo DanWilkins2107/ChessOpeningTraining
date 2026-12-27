@@ -6,6 +6,7 @@ import {
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
+import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import type { SaveLock } from '../../../../shared/SaveLock/SaveLock';
 import {
   AUTOSAVE_DELAY_MS,
@@ -25,10 +26,13 @@ function createAutosave(
   let version = loaded.version;
   let unconfirmed: MoveNode[] | undefined;
   let discarded: MoveNode[] | undefined;
+  // The newest edit, until it's stored.
+  let unsaved: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
-  let saving = false;
+  let movesBeingSaved: MoveNode[] | undefined;
+  let currentSave = Promise.resolve();
   let failures = 0;
-  let locked = false;
+  let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
   let closed = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -77,14 +81,14 @@ function createAutosave(
   };
 
   const lock = (reason: SaveLock['reason']) => {
-    locked = true;
+    lockedBy = reason;
     cancel();
     showLock({ reason, busy: false });
   };
 
   const unlock = () => {
     failures = 0;
-    locked = false;
+    lockedBy = undefined;
     showLock(undefined);
   };
 
@@ -100,29 +104,36 @@ function createAutosave(
     // Only an edit can fix moves that break a cap, so let the user make one.
     if (code === CHECK_VIOLATION) return unlock();
     failures += 1;
-    if (locked || failures >= MAX_FAILURES) return lock('failed');
+    if (lockedBy || failures >= MAX_FAILURES) return lock('failed');
     retryLater(moves);
   };
 
   const send = (moves: MoveNode[]) => {
-    if (saving) {
+    if (movesBeingSaved) {
       queued = moves;
       return;
     }
-    saving = true;
-    void saveInOrder(moves)
-      .then(unlock, (error: PostgrestError) => onFailed(moves, error))
+    movesBeingSaved = moves;
+    currentSave = saveInOrder(moves)
+      .then(
+        () => {
+          if (unsaved === moves) unsaved = undefined;
+          unlock();
+        },
+        (error: PostgrestError) => onFailed(moves, error),
+      )
       .finally(() => {
-        saving = false;
+        movesBeingSaved = undefined;
         const next = queued;
         queued = undefined;
-        if (next && !locked) send(next);
+        if (next && !lockedBy) send(next);
       });
   };
 
   const autosave = (moves: MoveNode[]) => {
+    unsaved = moves;
     // Retrying or overwriting sends the latest moves, so this edit is kept.
-    if (locked) return;
+    if (lockedBy) return;
     cancel();
     queued = undefined;
     sendAfter(moves, AUTOSAVE_DELAY_MS);
@@ -141,7 +152,12 @@ function createAutosave(
     send(moves);
   };
 
+  const stopCountingAsUnsaved = () => {
+    unsaved = undefined;
+  };
+
   const revert = () => {
+    stopCountingAsUnsaved();
     // Back to the version these moves were saved as, so that editing them
     // can't overwrite another tab's changes unasked.
     version = lastSaved.version;
@@ -149,6 +165,24 @@ function createAutosave(
     discarded = unconfirmed;
     unlock();
     return lastSaved.moves;
+  };
+
+  const isUnsaved = () => unsaved !== undefined;
+
+  const sendNow = (moves: MoveNode[]) => {
+    // Only the user can choose which side of a conflict to keep.
+    if (lockedBy === 'conflict' || moves === movesBeingSaved) return;
+    if (lockedBy) retry(moves);
+    else send(moves);
+  };
+
+  // Saves the newest edit without waiting out any delay.
+  const saveNow = async (): Promise<SaveResult> => {
+    cancel();
+    if (unsaved) sendNow(unsaved);
+    while (movesBeingSaved) await currentSave;
+    if (!isUnsaved()) return 'saved';
+    return lockedBy === 'conflict' ? 'conflict' : 'failed';
   };
 
   const open = () => {
@@ -159,7 +193,16 @@ function createAutosave(
     };
   };
 
-  return { autosave, retry, overwrite, revert, open };
+  return {
+    autosave,
+    retry,
+    overwrite,
+    revert,
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
+    open,
+  };
 }
 
 export function useAutosave(

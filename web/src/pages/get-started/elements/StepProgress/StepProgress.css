@@ -1,0 +1,63 @@
+.step-progress {
+  display: grid;
+  grid-template-columns: 5rem 1fr 5rem;
+  align-items: center;
+  gap: var(--gap-md);
+}
+
+.step-progress-list {
+  display: grid;
+  grid-column: 2;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--gap-sm);
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.step-progress-step {
+  padding-top: var(--gap-xs);
+  border-top: 4px solid var(--border);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.step-progress-step[data-reached='true'] {
+  border-color: var(--accent);
+}
+
+.step-progress-step[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.step-progress-count {
+  justify-self: end;
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+
+@media (max-width: 760px) {
+  .step-progress {
+    display: flex;
+  }
+
+  .step-progress-list {
+    flex: 1;
+    gap: var(--gap-xs);
+  }
+
+  .step-progress-step {
+    padding: 0;
+  }
+
+  /* Just the bar, as the count beside it says where they are. Screen readers
+     still get the names. */
+  .step-progress-name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}

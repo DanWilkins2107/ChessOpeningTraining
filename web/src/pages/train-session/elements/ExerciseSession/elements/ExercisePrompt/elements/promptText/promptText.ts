@@ -3,15 +3,15 @@ import { otherSide } from '../../../../../../../../shared/otherSide/otherSide';
 import { Side } from '../../../../../../../../shared/Side/Side';
 
 type PromptText = {
-  side: Side;
+  sideToPlay: Side;
   heading: string;
   detail: string;
-  ask: string;
+  question: string;
   show: string;
   complete: string;
 };
 
-const NAMES: Record<Side, string> = { white: 'White', black: 'Black' };
+const SIDE_NAMES: Record<Side, string> = { white: 'White', black: 'Black' };
 
 export function promptText({
   type,
@@ -25,32 +25,39 @@ export function promptText({
     show: toPlay.length > 1 ? 'Show moves' : 'Show move',
     complete: 'Split complete',
   };
+  const line = { show: 'Show move', complete: 'Line complete' };
   switch (type) {
     case 'line':
+      return {
+        ...line,
+        sideToPlay: side,
+        heading: 'Your move',
+        detail: `Play the line as ${SIDE_NAMES[side]}`,
+        question: 'Play the move from your move tree.',
+      };
     case 'otherColour':
       return {
-        side,
-        heading: 'Your move',
-        detail: `Play the line as ${NAMES[side]}`,
-        ask: 'Play the move from your move tree.',
-        show: 'Show move',
-        complete: 'Line complete',
+        ...line,
+        sideToPlay: opponent,
+        heading: "Opponent's move",
+        detail: `Play the line as ${SIDE_NAMES[opponent]}`,
+        question: `What does ${SIDE_NAMES[opponent]} play here?`,
       };
     case 'split':
       return {
         ...split,
-        side: opponent,
+        sideToPlay: opponent,
         heading: `Find ${total} replies`,
-        detail: `${NAMES[opponent]}'s moves in your move trees`,
-        ask: `What can ${NAMES[opponent]} play here?`,
+        detail: `${SIDE_NAMES[opponent]}'s moves in your move trees`,
+        question: `What can ${SIDE_NAMES[opponent]} play here?`,
       };
     case 'ownSplit':
       return {
         ...split,
-        side,
+        sideToPlay: side,
         heading: `Find your ${total} moves`,
-        detail: `Your moves as ${NAMES[side]} here`,
-        ask: 'Which moves do you play here?',
+        detail: `Your moves as ${SIDE_NAMES[side]} here`,
+        question: 'Which moves do you play here?',
       };
   }
 }
