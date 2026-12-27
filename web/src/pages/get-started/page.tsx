@@ -5,7 +5,9 @@ import { Pick } from './elements/Pick/Pick';
 import { readProgress } from './elements/readProgress/readProgress';
 import { StepProgress } from './elements/StepProgress/StepProgress';
 import { Train } from './elements/Train/Train';
+import { useFocusOnStepChange } from './elements/useFocusOnStepChange/useFocusOnStepChange';
 import { Welcome } from './elements/Welcome/Welcome';
+import { STEPS } from './shared/steps/steps.constants';
 import type { StepId } from './shared/steps/steps.constants';
 import './page.css';
 
@@ -13,6 +15,7 @@ import './page.css';
 export function GetStarted() {
   const [params, setParams] = useSearchParams();
   const progress = readProgress(params);
+  const section = useFocusOnStepChange(progress.step);
 
   const goTo = (step: StepId, answer: { level?: string; tree?: string } = {}) =>
     setParams({ ...Object.fromEntries(params), ...answer, step });
@@ -20,7 +23,12 @@ export function GetStarted() {
   return (
     <div className="get-started">
       <StepProgress current={progress.step} />
-      <section className="get-started-step">
+      <section
+        ref={section}
+        aria-label={STEPS.find(({ id }) => id === progress.step)!.name}
+        tabIndex={-1}
+        className="get-started-step"
+      >
         {progress.step === 'welcome' && (
           <Welcome
             level={progress.level}

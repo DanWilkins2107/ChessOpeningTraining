@@ -73,7 +73,9 @@ exports[`GetStarted > matches snapshot 1`] = `
       </span>
     </div>
     <section
+      aria-label="Welcome"
       class="get-started-step"
+      tabindex="-1"
     >
       <h1>
         Let’s create your first move tree

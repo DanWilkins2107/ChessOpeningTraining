@@ -77,3 +77,29 @@ it('has no way back from the first step', () => {
   // Then there is no back link
   expect(screen.queryByRole('link', { name: '← Back' })).toBeNull();
 });
+
+it('leaves focus alone when it opens', () => {
+  // Given onboarding
+
+  // When it opens
+  renderAt('/get-started');
+
+  // Then nothing is focused
+  expect(document.body).toHaveFocus();
+});
+
+it.each([
+  ['Next', 'button', 'Train'],
+  ['← Back', 'link', 'Pick'],
+])('moves focus to the new step after %s', (name, role, step) => {
+  // Given a tree being built, with focus on a control
+  renderAt('/get-started?level=under_800&tree=london&step=build');
+  const control = screen.getByRole(role, { name });
+  control.focus();
+
+  // When it is pressed
+  fireEvent.click(control);
+
+  // Then focus is on the new step
+  expect(screen.getByRole('region', { name: step })).toHaveFocus();
+});
