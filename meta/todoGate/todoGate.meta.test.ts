@@ -8,6 +8,9 @@ import { lineProblems } from './todoGate';
 
 const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|[^/]*\.lock)$/;
 
+// Explains the format, so its examples have placeholders and past dates.
+const DELEGATION_SKILL = '.claude/skills/delegation/SKILL.md';
+
 const ownFiles = gateFilePrefix(import.meta.filename);
 
 describe('todo gate', () => {
@@ -36,7 +39,10 @@ function rottenTodos(): string[] {
 
 function scannedFiles(): string[] {
   return trackedFiles(repoRoot).filter(
-    (file) => !file.startsWith(ownFiles) && !LOCKFILE.test(file),
+    (file) =>
+      !file.startsWith(ownFiles) &&
+      file !== DELEGATION_SKILL &&
+      !LOCKFILE.test(file),
   );
 }
 
