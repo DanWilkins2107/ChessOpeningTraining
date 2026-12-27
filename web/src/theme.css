@@ -63,6 +63,19 @@
   --header-height: 3.5rem;
 }
 
+/* Landing page "why" section: the plain look, then one block per version that
+   has its own background. */
+.why-band {
+  --why-surface: var(--surface-page);
+  --why-ink: var(--ink);
+  --why-ink-muted: var(--ink-muted);
+}
+[data-why-theme='under-800'] {
+  --why-surface: #ffd566;
+  --why-ink: #4f3824;
+  --why-ink-muted: #6e5024;
+}
+
 *,
 *::before,
 *::after {

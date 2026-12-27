@@ -2,12 +2,18 @@ import type { ComponentType } from 'react';
 import type { RatingLevel } from '../../router.constants';
 import { ForgetDemo } from './elements/ForgetDemo';
 import { LevelList } from './elements/LevelList';
-import { OnePieceDemo } from './elements/OnePieceDemo';
+import { QueenAttackDemo } from './elements/QueenAttackDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
 import { TrapDemo } from './elements/TrapDemo';
 import './WhySection.css';
 
-type Why = { answer: string; body: string[]; Demo: ComponentType };
+// `theme` names a [data-why-theme] block in theme.css.
+type Why = {
+  answer: string;
+  body: string[];
+  Demo: ComponentType;
+  theme?: string;
+};
 
 const GENERAL: Why = {
   answer: 'So your moves are there when you need them.',
@@ -20,12 +26,13 @@ const GENERAL: Why = {
 
 const BY_LEVEL: Record<string, Why> = {
   '/under-800': {
-    answer: 'So you get out of the opening in one piece.',
+    answer: 'So the early queen attack stops working on you.',
     body: [
-      'You don’t need twenty openings. You need one, and its first few moves.',
-      'Practise those until they’re automatic, and you’ll start each game with your pieces out and your king safe.',
+      'Their queen’s out on move two, the bishop follows, and you’re checkmated before you’ve got going.',
+      'It only takes three good replies. Practise them here until they’re automatic, and you get out of the opening with the better game.',
     ],
-    Demo: OnePieceDemo,
+    Demo: QueenAttackDemo,
+    theme: 'under-800',
   },
   '/800-1200': {
     answer: 'So you stop losing to the same early traps.',
@@ -54,18 +61,20 @@ const BY_LEVEL: Record<string, Why> = {
 };
 
 export function WhySection({ level }: { level?: RatingLevel }) {
-  const { answer, body, Demo } = level ? BY_LEVEL[level.path] : GENERAL;
+  const { answer, body, Demo, theme } = level ? BY_LEVEL[level.path] : GENERAL;
   return (
-    <div className="why" key={level?.path}>
-      <div className="why-text">
-        <h2>
-          <span>Why should you use Chess Opening Training?</span> {answer}
-        </h2>
-        {body.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+    <div className="why-band" data-why-theme={theme}>
+      <div className="why" key={level?.path}>
+        <div className="why-text">
+          <h2>
+            <span>Why should you use Chess Opening Training?</span> {answer}
+          </h2>
+          {body.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <Demo />
       </div>
-      <Demo />
     </div>
   );
 }
