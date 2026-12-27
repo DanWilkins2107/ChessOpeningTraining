@@ -23,8 +23,8 @@ describe('TrainingDashboard', () => {
       dailyTest,
     );
     client.setQueryData(trainingHistoryQuery(user.id, '2026-12-25').queryKey, {
-      moves: [31, 54, 0, 22, 67, 45, 38],
-      scores: [70, 80, null, 60, 90, 80, null],
+      moves_trained_by_day: [31, 54, 0, 22, 67, 45, 38],
+      daily_test_scores: [70, 80, null, 60, 90, 80, null],
       accuracy: 84,
       streak_days: 4,
     });

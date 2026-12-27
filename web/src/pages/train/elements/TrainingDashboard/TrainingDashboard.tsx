@@ -21,7 +21,8 @@ export function TrainingDashboard() {
       trainingHistoryQuery(userId, today),
     ],
   });
-  const { moves, scores, accuracy, streak_days } = history;
+  const { moves_trained_by_day, daily_test_scores, accuracy, streak_days } =
+    history;
 
   return (
     <>
@@ -30,7 +31,9 @@ export function TrainingDashboard() {
         tone="accent"
         piece="knight"
         heading="Train"
-        stats={[movesTodayText(moves[moves.length - 1])]}
+        stats={[
+          movesTodayText(moves_trained_by_day[moves_trained_by_day.length - 1]),
+        ]}
         action={{ to: TRAIN_CHOOSE_ROUTE_PATH, label: 'Choose what to train' }}
         secondaryAction={{
           to: TRAIN_SESSION_ROUTE_PATH,
@@ -38,20 +41,24 @@ export function TrainingDashboard() {
         }}
       />
       <div className="training-charts">
-        <BarChart tone="accent" title="Moves trained" values={moves} />
+        <BarChart
+          tone="accent"
+          title="Moves trained"
+          values={moves_trained_by_day}
+        />
         <BarChart
           tone="ink"
           title="Daily test score"
-          values={scores}
+          values={daily_test_scores}
           max={100}
           unit="%"
         />
       </div>
       <TrainingStats
-        moves={moves}
+        moves={moves_trained_by_day}
         accuracy={accuracy}
         streakDays={streak_days}
-        scores={scores}
+        scores={daily_test_scores}
       />
     </>
   );

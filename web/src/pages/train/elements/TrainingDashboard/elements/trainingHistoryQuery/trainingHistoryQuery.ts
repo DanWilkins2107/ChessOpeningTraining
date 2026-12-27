@@ -4,8 +4,8 @@ import { z } from '../../../../../../z';
 import { TRAINING_HISTORY_QUERY_KEY } from './trainingHistoryQuery.constants';
 
 const trainingHistorySchema = z.object({
-  moves: z.array(z.int()),
-  scores: z.array(z.int().nullable()),
+  moves_trained_by_day: z.array(z.int()),
+  daily_test_scores: z.array(z.int().nullable()),
   accuracy: z.int().nullable(),
   streak_days: z.int(),
 });

@@ -7,14 +7,14 @@ security invoker
 set search_path = ''
 as $$
   select jsonb_build_object(
-    'moves', (
+    'moves_trained_by_day', (
       select jsonb_agg(coalesce(days.moves_trained, 0) order by days_ago desc)
       from generate_series(0, 6) days_ago
       left join public.training_days days
         on days.owner_id = (select auth.uid()) and days.day = today - days_ago
     ),
     -- null: no test finished that day.
-    'scores', (
+    'daily_test_scores', (
       select jsonb_agg(tests.score order by days_ago desc)
       from generate_series(0, 6) days_ago
       left join public.daily_tests tests
@@ -35,11 +35,11 @@ as $$
         select
           days.day,
           max(days.day) over () as last_day,
-          row_number() over (order by days.day desc)::integer as nth
+          row_number() over (order by days.day desc)::integer as nth_most_recent
         from public.training_days days
         where days.owner_id = (select auth.uid()) and days.day <= today and days.moves_trained > 0
-      ) trained
-      where trained.last_day >= today - 1 and trained.day = trained.last_day - (trained.nth - 1)
+      ) trained_days
+      where trained_days.last_day >= today - 1 and trained_days.day = trained_days.last_day - (trained_days.nth_most_recent - 1)
     )
   );
 $$;

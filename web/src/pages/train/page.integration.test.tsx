@@ -62,8 +62,8 @@ it("shows the user's own training and today's test", async () => {
 
 it('is empty, with links to start, for a user who never trained', async () => {
   // Given a new user
-  const starting = await createTestUser();
-  await starting.signIn();
+  const newUser = await createTestUser();
+  await newUser.signIn();
 
   // When they open the training page
   await renderSettledAt('/train');

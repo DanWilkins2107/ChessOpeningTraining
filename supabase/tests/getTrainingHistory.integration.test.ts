@@ -7,8 +7,8 @@ import { utcDay } from './tests-shared/utcDay';
 type User = Awaited<ReturnType<typeof signedInUser>>;
 
 const NO_TRAINING = {
-  moves: [0, 0, 0, 0, 0, 0, 0],
-  scores: [null, null, null, null, null, null, null],
+  moves_trained_by_day: [0, 0, 0, 0, 0, 0, 0],
+  daily_test_scores: [null, null, null, null, null, null, null],
   accuracy: null,
   streak_days: 0,
 };
@@ -44,7 +44,7 @@ const answerMove = (
     },
   ]);
 
-const answerTest = ({ id }: User, offset: number, score: number | null) =>
+const insertDailyTest = ({ id }: User, offset: number, score: number | null) =>
   insertOwned('daily_tests', [
     {
       owner_id: id,
@@ -88,22 +88,30 @@ it('lists the last 7 days of moves, oldest first', async () => {
   const history = await historyOf(user);
 
   // Then only the 7 days count, with 0 on days without training
-  expect(history.moves).toEqual([2, 0, 0, 0, 0, 0, 3]);
+  expect(history.moves_trained_by_day).toEqual([2, 0, 0, 0, 0, 0, 3]);
 });
 
 it('lists the last 7 days of scores, oldest first', async () => {
   // Given finished tests before and on the oldest day and yesterday, and today's unfinished
   const user = await signedInUser();
-  await answerTest(user, -7, 10);
-  await answerTest(user, -6, 70);
-  await answerTest(user, -1, 0);
-  await answerTest(user, 0, null);
+  await insertDailyTest(user, -7, 10);
+  await insertDailyTest(user, -6, 70);
+  await insertDailyTest(user, -1, 0);
+  await insertDailyTest(user, 0, null);
 
   // When they get their history
   const history = await historyOf(user);
 
   // Then unfinished and missing tests have no score
-  expect(history.scores).toEqual([70, null, null, null, null, 0, null]);
+  expect(history.daily_test_scores).toEqual([
+    70,
+    null,
+    null,
+    null,
+    null,
+    0,
+    null,
+  ]);
 });
 
 it("rounds the accuracy of the last 7 days' own moves", async () => {
@@ -167,7 +175,7 @@ it("leaves out other users' training", async () => {
   const trained = await signedInUser();
   await trainOn(trained, [[0, 5]]);
   await answerMove(trained, true);
-  await answerTest(trained, 0, 80);
+  await insertDailyTest(trained, 0, 80);
   const other = await signedInUser();
 
   // When the other gets their history
