@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../Button/Button';
-import { CloseIcon } from './elements/CloseIcon/CloseIcon';
+import { CloseIcon } from '../CloseIcon/CloseIcon';
 import { IconButton } from '../IconButton/IconButton';
 import { NameInput } from '../NameInput/NameInput';
 import { NamingRow } from '../NamingRow/NamingRow';

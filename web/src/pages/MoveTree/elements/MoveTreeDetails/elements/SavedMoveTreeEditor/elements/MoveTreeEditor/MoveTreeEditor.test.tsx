@@ -1,8 +1,15 @@
 import { PostgrestError } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
@@ -10,6 +17,7 @@ import {
   bookReply,
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
+import { withDataRouter } from '../../../../../../tests-shared/withDataRouter';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import {
@@ -41,27 +49,24 @@ const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async (moves: MoveNode[] = []) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  render(
-    withQueryClient(
-      <MemoryRouter>
-        <MoveTreeEditor
-          id="e5f6"
-          moveTree={{
-            name: 'Italian',
-            side: 'white',
-            start_fen: null,
-            folder_id: null,
-          }}
-          saved={{ moves, version: 0 }}
-          save={save}
-          fetchVersion={async () => 8}
-          refetch={() => Promise.resolve()}
-        />
-      </MemoryRouter>,
-    ),
+  const { router, element } = withDataRouter(
+    <MoveTreeEditor
+      id="e5f6"
+      moveTree={{
+        name: 'Italian',
+        side: 'white',
+        start_fen: null,
+        folder_id: null,
+      }}
+      saved={{ moves, version: 0 }}
+      save={save}
+      fetchVersion={async () => 8}
+      refetch={() => Promise.resolve()}
+    />,
   );
+  render(withQueryClient(element));
   await screen.findByRole('grid', { name: 'Chess board' });
-  return save;
+  return { save, router };
 };
 
 const editorSquare = (name: string) =>
@@ -672,7 +677,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 ])('saves the moves a second after %s', async (_, edit, edited) => {
   // Given 1. e4 e5 with the sideline 1... c5, on c5
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[2]!);
 
@@ -687,7 +692,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 
 it("doesn't save when only stepping through the moves", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
 
   fireEvent.click(nav('To end'));
   fireEvent.click(nav('Back'));
@@ -696,12 +701,48 @@ it("doesn't save when only stepping through the moves", async () => {
   expect(save).not.toHaveBeenCalled();
 });
 
+it('saves a move just played before leaving the page', async () => {
+  // Given a move played less than a second ago
+  const { save, router } = await renderEditor();
+  await play('e2', 'e4');
+
+  // When leaving
+  await act(() => router.navigate('/repertoire'));
+
+  // Then the move is saved first, then the page is left
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
+  await waitFor(() =>
+    expect(router.state.location.pathname).toBe('/repertoire'),
+  );
+});
+
+it('refuses a move over a cap and says why, until dismissed', async () => {
+  // Given a tree with no room for another move
+  const comment = 'a'.repeat(MAX_MOVES_BYTES - 60);
+  await renderEditor([{ ...move('e4'), comment }]);
+
+  // When one is played
+  await play('d2', 'd4');
+
+  // Then it isn't added, and the notice says why
+  expect(listedMoves()).toEqual(['e4']);
+  const firstAlert = screen.getByRole('alert');
+  expect(firstAlert).toHaveTextContent('This move tree is full');
+
+  // And a second refusal gives a new alert, there until dismissed
+  await play('c2', 'c4');
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
+  fireEvent.click(nav('Dismiss'));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 const SAVED = { ...move('e4', move('e5')), comment: 'Best by test' };
 const MOVES_WITH_D4 = [SAVED, move('d4')];
 
 async function renderLockedEditor(code: string) {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([SAVED]);
+  const { save } = await renderEditor([SAVED]);
   save.mockRejectedValue(
     new PostgrestError({ code, message: 'Failed', details: '', hint: '' }),
   );
