@@ -8,7 +8,7 @@ import { useAutosave } from './elements/useAutosave/useAutosave';
 
 type CapError = {
   // A new id for each error, so a repeat of the same cap can be told apart.
-  current: { id: number; cap: MovesCap } | undefined;
+  shownCapError: { id: number; cap: MovesCap } | undefined;
   dismiss: () => void;
 };
 
@@ -24,23 +24,27 @@ export function useEditorState(
   const autosave = useAutosave(saved.version, save);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
-  const [current, setCurrent] = useState<CapError['current']>();
+  const [shownCapError, setShownCapError] =
+    useState<CapError['shownCapError']>();
 
   const setState: SetEditorState = (update) => {
     const next = update(latest.current);
     if (next.tree !== latest.current.tree) {
       const cap = brokenCap(next.tree);
       if (cap) {
-        setCurrent((previous) => ({ id: (previous?.id ?? 0) + 1, cap }));
+        setShownCapError((previous) => ({ id: (previous?.id ?? 0) + 1, cap }));
         return cap;
       }
-      setCurrent(undefined);
+      setShownCapError(undefined);
       autosave(next.tree);
     }
     latest.current = next;
     setShownState(next);
   };
 
-  const capError = { current, dismiss: () => setCurrent(undefined) };
+  const capError = {
+    shownCapError,
+    dismiss: () => setShownCapError(undefined),
+  };
   return [state, setState, capError];
 }

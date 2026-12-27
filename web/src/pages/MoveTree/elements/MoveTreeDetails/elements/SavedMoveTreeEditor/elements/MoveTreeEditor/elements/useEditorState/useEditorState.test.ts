@@ -64,18 +64,18 @@ it('refuses an edit over a cap, saving nothing, until one is within it', async (
   // Then it isn't made or saved, and the cap is given
   expect(refused).toBe('lines');
   expect(result.current[0].tree).toBe(full);
-  expect(result.current[2].current?.cap).toBe('lines');
+  expect(result.current[2].shownCapError?.cap).toBe('lines');
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
   expect(save).not.toHaveBeenCalled();
 
   // And stepping through the moves keeps the error
   update((current) => ({ ...current, path: ['m0'], ply: 1 }));
-  expect(result.current[2].current?.cap).toBe('lines');
+  expect(result.current[2].shownCapError?.cap).toBe('lines');
 
   // And an edit within the cap is made and saved, and clears it
   const fewer = full.slice(1);
   expect(update((current) => ({ ...current, tree: fewer }))).toBeUndefined();
-  expect(result.current[2].current).toBeUndefined();
+  expect(result.current[2].shownCapError).toBeUndefined();
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
   expect(save.mock.calls).toEqual([[{ moves: fewer, version: 3 }]]);
 });
