@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BarChart } from './BarChart';
-import { registerToday } from '../../tests-shared/registerToday';
+import { registerToday } from '../../../../tests-shared/registerToday';
 
 describe('BarChart', () => {
   registerToday(2026, 12, 25);
