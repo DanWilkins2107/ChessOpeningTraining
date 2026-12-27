@@ -14,6 +14,11 @@ HTMLDialogElement.prototype.close = function () {
   this.dispatchEvent(new Event('close'));
 };
 
+// jsdom has no media queries.
+window.matchMedia = () =>
+  // as-reason: the app only reads matches.
+  ({ matches: false }) as MediaQueryList;
+
 // jsdom loads no fonts, so it has no document.fonts.
 Object.defineProperty(document, 'fonts', { value: new EventTarget() });
 

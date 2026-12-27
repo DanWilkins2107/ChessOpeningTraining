@@ -7,7 +7,8 @@ describe('CreateItemForm', () => {
     const { container } = render(
       <CreateItemForm
         item="folder"
-        folderId={null}
+        folder={null}
+        modal={false}
         onCreated={() => {}}
         onCancel={() => {}}
       />,

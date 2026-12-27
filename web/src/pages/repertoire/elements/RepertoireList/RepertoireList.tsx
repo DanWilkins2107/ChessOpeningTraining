@@ -10,7 +10,7 @@ import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 
 export function RepertoireList() {
   const { folders, move_trees, refetch } = useRepertoire();
-  const { naming, closed, toggle, close } = useNamingRow();
+  const { naming, modal, closed, toggle, close } = useNamingRow();
   const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {
@@ -18,7 +18,17 @@ export function RepertoireList() {
     close();
   }
 
-  if (empty && !naming) {
+  const form = naming && (
+    <CreateItemForm
+      item={naming}
+      folder={null}
+      modal={modal}
+      onCreated={itemCreated}
+      onCancel={close}
+    />
+  );
+
+  if (empty && (!naming || modal)) {
     return (
       <>
         <RepertoireHeader />
@@ -28,6 +38,7 @@ export function RepertoireList() {
           focusCreateMoveTree={closed === 'moveTree'}
           focusCreateFolder={closed === 'folder'}
         />
+        {form}
       </>
     );
   }
@@ -56,18 +67,8 @@ export function RepertoireList() {
           </>
         )}
       </RepertoireHeader>
-      <RepertoireTree>
-        {naming && (
-          <li>
-            <CreateItemForm
-              item={naming}
-              folderId={null}
-              onCreated={itemCreated}
-              onCancel={close}
-            />
-          </li>
-        )}
-      </RepertoireTree>
+      <RepertoireTree>{form && !modal && <li>{form}</li>}</RepertoireTree>
+      {modal && form}
     </>
   );
 }

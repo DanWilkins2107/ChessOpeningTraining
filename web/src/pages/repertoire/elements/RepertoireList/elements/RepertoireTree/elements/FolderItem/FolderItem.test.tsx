@@ -1,14 +1,17 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
+import { setSmallScreen } from '../../../../tests-shared/setSmallScreen';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+
+afterEach(() => setSmallScreen(false));
 
 const londonFolder = buildRepertoireFolder({ id: 'a4f1', name: 'London' });
 const sidelines = buildRepertoireFolder({
@@ -239,3 +242,20 @@ it('stays faded as the lifted folder while open and marked', () => {
   // Then its row is still faded
   expect(row).toHaveClass('tree-row-lifted');
 });
+
+it.each(['New move tree', 'New folder'])(
+  'says which folder %s adds to, in a modal on a small screen',
+  (item) => {
+    // Given a folder on a small screen
+    setSmallScreen(true);
+    renderFolder([]);
+
+    // When something new is opened in it
+    fireEvent.click(screen.getByRole('button', { name: `${item} in London` }));
+
+    // Then the modal names the folder, and isn't inside the folder's contents
+    const modal = screen.getByRole('dialog', { name: item });
+    expect(modal).toHaveAccessibleDescription('In London');
+    expect(modal.closest('.reveal')).toBeNull();
+  },
+);

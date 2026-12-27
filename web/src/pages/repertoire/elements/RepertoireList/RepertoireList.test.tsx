@@ -10,11 +10,13 @@ import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/R
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
+import { setSmallScreen } from './tests-shared/setSmallScreen';
 import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
 afterEach(() => {
   vi.restoreAllMocks();
+  setSmallScreen(false);
 });
 
 const london = buildRepertoireFolder({ name: 'London' });
@@ -258,4 +260,148 @@ it('keeps a reopened move tree form open when an earlier save finishes', async (
 
   // Then the reopened form is still there with its text
   expect(screen.getByLabelText('Move tree name')).toHaveValue('Najdorf');
+});
+
+it.each([
+  { opener: 'New move tree', label: 'Move tree name' },
+  { opener: 'New folder', label: 'Folder name' },
+])('closes the $opener form with Cancel', ({ opener, label }) => {
+  // Given the form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button(opener));
+
+  // When the user presses Cancel
+  fireEvent.click(button('Cancel'));
+
+  // Then the form closes, with focus back on the button that opened it
+  expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
+  expect(button(opener)).toHaveFocus();
+});
+
+it.each(['New move tree', 'New folder'])(
+  'opens %s in a modal on a small screen, and closes it with Cancel',
+  (opener) => {
+    // Given a small screen
+    setSmallScreen(true);
+    renderWith({ folders: [london], move_trees: [] });
+
+    // When the user opens the form
+    fireEvent.click(button(opener));
+
+    // Then it's a modal, with no folder named and no row in the list
+    const modal = screen.getByRole('dialog', { name: opener });
+    expect(within(modal).getByLabelText('Name')).toHaveFocus();
+    expect(modal).not.toHaveTextContent('In ');
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+
+    // When they press Cancel
+    fireEvent.click(button('Cancel'));
+
+    // Then it closes
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(button(opener)).toHaveAttribute('aria-expanded', 'false');
+  },
+);
+
+it('keeps the empty state behind the modal on a small screen', () => {
+  // Given an empty repertoire on a small screen
+  setSmallScreen(true);
+  renderWith({ folders: [], move_trees: [] });
+
+  // When the user presses Create move tree
+  fireEvent.click(button('Create move tree'));
+
+  // Then the modal opens over the empty state
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
+});
+
+it('keeps the modal and its name when the screen gets wider', () => {
+  // Given a name typed in the modal
+  setSmallScreen(true);
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+  fireEvent.change(screen.getByLabelText('Name'), {
+    target: { value: 'Dutch' },
+  });
+
+  // When the screen gets wider and the user picks a side
+  setSmallScreen(false);
+  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+
+  // Then the modal is still open, with the name and side
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(screen.getByLabelText('Name')).toHaveValue('Dutch');
+  expect(screen.getByRole('radio', { name: 'Black' })).toBeChecked();
+});
+
+it('creates from the modal, which needs a name and stays open while saving', async () => {
+  // Given the modal on a small screen, and a save that hasn't finished
+  setSmallScreen(true);
+  let finishSave = () => {};
+  const saved = new Promise<Response>((resolve) => {
+    finishSave = () =>
+      resolve(Response.json({ id: 'new', name: 'Dutch' }, { status: 201 }));
+  });
+  // mock-reason: the test looks at the modal mid-save, and unit tests have no
+  // server.
+  const fetched = vi.spyOn(window, 'fetch').mockImplementation((input) =>
+    String(input).includes('/rest/v1/move_trees')
+      ? saved
+      : Promise.resolve(
+          Response.json({
+            folders: [],
+            move_trees: [{ ...moveTree, name: 'Dutch' }],
+          }),
+        ),
+  );
+  renderWith({ folders: [], move_trees: [] });
+  fireEvent.click(button('Create move tree'));
+  const create = within(screen.getByRole('dialog')).getByRole('button', {
+    name: 'Create',
+  });
+  expect(create).toBeDisabled();
+
+  // When the user names it, picks Black and creates it
+  fireEvent.change(screen.getByLabelText('Name'), {
+    target: { value: 'Dutch' },
+  });
+  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+  fireEvent.click(create);
+
+  // Then the modal can't be closed until it has saved
+  await vi.waitFor(() => expect(button('Cancel')).toBeDisabled());
+  expect(create).toBeDisabled();
+  expect(fetched.mock.calls[0][1]?.body).toBe(
+    JSON.stringify({ folder_id: null, name: 'Dutch', side: 'black' }),
+  );
+  finishSave();
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  await vi.waitFor(() =>
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+  );
+  expect(button('New move tree')).toHaveFocus();
+});
+
+it('says in the modal when a folder cannot be created', async () => {
+  // Given the folder modal on a small screen, and a server that refuses
+  setSmallScreen(true);
+  // mock-reason: unit tests have no server.
+  vi.spyOn(window, 'fetch').mockResolvedValue(
+    Response.json({ code: '500', message: 'Server down' }, { status: 400 }),
+  );
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New folder'));
+
+  // When the user creates a folder
+  fireEvent.change(screen.getByLabelText('Name'), {
+    target: { value: 'Slav' },
+  });
+  fireEvent.click(button('Create'));
+
+  // Then the modal stays open and says so
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't create your folder, try again",
+  );
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
 });

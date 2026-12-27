@@ -15,7 +15,8 @@ it('saves without reloading the page', () => {
   render(
     <QueryClientProvider client={new QueryClient()}>
       <CreateMoveTreeForm
-        folderId={null}
+        folder={null}
+        modal={false}
         onCreated={() => {}}
         onCancel={() => {}}
       />

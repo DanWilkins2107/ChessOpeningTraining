@@ -28,7 +28,7 @@ export function FolderItem({
   refetch,
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
-  const { naming, closed, toggle, close } = useNamingRow();
+  const { naming, modal, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
   const { itemClass, rowClass } = useFolderDropClasses(id, expanded);
@@ -45,6 +45,17 @@ export function FolderItem({
     await refetch();
     close();
   }
+
+  const form = naming && (
+    <CreateItemForm
+      item={naming}
+      folder={{ id, name }}
+      modal={modal}
+      nameRef={nameInput}
+      onCreated={itemCreated}
+      onCancel={close}
+    />
+  );
 
   return (
     <li className={itemClass} data-tree-folder={id}>
@@ -76,17 +87,7 @@ export function FolderItem({
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>
-          {naming && (
-            <li>
-              <CreateItemForm
-                item={naming}
-                folderId={id}
-                nameRef={nameInput}
-                onCreated={itemCreated}
-                onCancel={close}
-              />
-            </li>
-          )}
+          {form && !modal && <li>{form}</li>}
           {folders
             .filter((folder) => folder.parent_id === id)
             .map((folder) => (
@@ -109,6 +110,7 @@ export function FolderItem({
             ))}
         </FolderChildren>
       </Reveal>
+      {modal && form}
     </li>
   );
 }

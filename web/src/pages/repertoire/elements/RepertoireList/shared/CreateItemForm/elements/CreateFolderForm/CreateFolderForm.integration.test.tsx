@@ -12,7 +12,8 @@ function renderForm() {
   const creations: string[] = [];
   render(
     <CreateFolderForm
-      parentId={null}
+      folder={null}
+      modal={false}
       onCreated={() => {
         creations.push('created');
       }}
@@ -206,7 +207,8 @@ it('cancels on Escape, and only on Escape', () => {
   const cancels: string[] = [];
   render(
     <CreateFolderForm
-      parentId={null}
+      folder={null}
+      modal={false}
       onCreated={() => {}}
       onCancel={() => {
         cancels.push('cancelled');

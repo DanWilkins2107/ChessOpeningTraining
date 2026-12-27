@@ -1,21 +1,25 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
-import { Button } from '../../../../../../../../shared/Button/Button';
+import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
 import { FolderTile } from '../../../../../../../../shared/FolderTile/FolderTile';
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
 import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
+import { NamingRowActions } from '../../shared/NamingRowActions/NamingRowActions';
+import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 
 type CreateFolderFormProps = {
-  parentId: string | null;
+  folder: Pick<RepertoireFolder, 'id' | 'name'> | null;
+  modal: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateFolderForm({
-  parentId,
+  folder,
+  modal,
   nameRef,
   onCreated,
   onCancel,
@@ -29,7 +33,7 @@ export function CreateFolderForm({
     setPending(true);
     const { error } = await supabase
       .from('folders')
-      .insert({ parent_id: parentId, name: name.trim() });
+      .insert({ parent_id: folder?.id ?? null, name: name.trim() });
     setPending(false);
     if (error) {
       setError(createFolderErrorMessage(error));
@@ -39,6 +43,20 @@ export function CreateFolderForm({
     setName('');
     await onCreated();
   }
+
+  if (modal)
+    return (
+      <CreateItemSheet
+        title="New folder"
+        folderName={folder?.name}
+        name={name}
+        pending={pending}
+        error={error}
+        onNameChange={setName}
+        onSubmit={createFolder}
+        onCancel={onCancel}
+      />
+    );
 
   return (
     <NamingRow onSubmit={createFolder} error={error}>
@@ -50,7 +68,7 @@ export function CreateFolderForm({
         onChange={setName}
         onCancel={onCancel}
       />
-      <Button disabled={pending || name.trim() === ''}>Create</Button>
+      <NamingRowActions name={name} pending={pending} onCancel={onCancel} />
     </NamingRow>
   );
 }

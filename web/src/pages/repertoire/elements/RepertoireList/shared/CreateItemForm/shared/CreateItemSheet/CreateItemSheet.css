@@ -1,0 +1,19 @@
+.create-item-sheet-title {
+  font-size: var(--text-lg);
+}
+
+.create-item-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.create-item-sheet-folder {
+  margin-top: calc(-1 * var(--gap-sm));
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}
+
+.create-item-sheet-folder strong {
+  color: var(--ink);
+}
