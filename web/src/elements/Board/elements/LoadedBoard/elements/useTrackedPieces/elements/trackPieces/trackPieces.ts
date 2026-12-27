@@ -1,6 +1,6 @@
 import type { PlacedPiece } from '../../../../shared/placedPiece/placedPiece';
 import type { Piece } from '../../../../../../../../shared/pieces/pieces.constants';
-import { readPlacement } from './elements/readPlacement/readPlacement';
+import { readPlacement } from '../../../../../../../../shared/readPlacement/readPlacement';
 
 export function trackPieces(
   previous: PlacedPiece[],
