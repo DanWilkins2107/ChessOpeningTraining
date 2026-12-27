@@ -58,8 +58,10 @@ export function FolderItem({
       actions={
         <FolderActions
           folderName={name}
-          naming={expanded ? naming : undefined}
-          closed={editing ?? closed}
+          expanded={expanded}
+          naming={naming}
+          closed={closed}
+          editing={editing}
           onToggle={toggleNaming}
           onEdit={setEditing}
         />

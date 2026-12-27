@@ -7,6 +7,7 @@ describe('FolderActions', () => {
     const { container } = render(
       <FolderActions
         folderName="London"
+        expanded
         naming="folder"
         onToggle={() => {}}
         onEdit={() => {}}

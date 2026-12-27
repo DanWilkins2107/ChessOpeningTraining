@@ -8,27 +8,35 @@ import './FolderActions.css';
 
 type FolderActionsProps = {
   folderName: string;
+  expanded: boolean;
   naming?: NamedItem;
-  // What last closed, so the focus can go back to its button.
-  closed?: NamedItem | FolderEdit;
+  closed?: NamedItem;
+  editing?: FolderEdit;
   onToggle: (item: NamedItem) => void;
   onEdit: (edit: FolderEdit) => void;
 };
 
 export function FolderActions({
   folderName,
+  expanded,
   naming,
   closed,
+  editing,
   onToggle,
   onEdit,
 }: FolderActionsProps) {
+  // A closed folder hides its naming row.
+  const shownNaming = expanded ? naming : undefined;
+  // What last closed, so the focus can go back to its button.
+  const lastClosed = editing ?? closed;
+
   return (
     <div className="folder-actions">
       <RepertoireAction
         quiet
         label={`New move tree in ${folderName}`}
-        expanded={naming === 'moveTree'}
-        focus={closed === 'moveTree'}
+        expanded={shownNaming === 'moveTree'}
+        focus={lastClosed === 'moveTree'}
         onClick={() => onToggle('moveTree')}
       >
         <PlusIcon />
@@ -36,8 +44,8 @@ export function FolderActions({
       <RepertoireAction
         quiet
         label={`New folder in ${folderName}`}
-        expanded={naming === 'folder'}
-        focus={closed === 'folder'}
+        expanded={shownNaming === 'folder'}
+        focus={lastClosed === 'folder'}
         onClick={() => onToggle('folder')}
       >
         <NewSubfolderIcon />
@@ -45,7 +53,7 @@ export function FolderActions({
       <FolderMenu
         folderName={folderName}
         // On touch the create buttons are hidden, so the menu takes their focus.
-        focus={closed !== undefined}
+        focus={lastClosed !== undefined}
         onCreate={onToggle}
         onRename={() => onEdit('rename')}
         onDelete={() => onEdit('delete')}
