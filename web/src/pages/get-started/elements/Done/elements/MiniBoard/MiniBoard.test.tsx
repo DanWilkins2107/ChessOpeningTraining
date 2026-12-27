@@ -5,7 +5,7 @@ import { Side } from '../../../../../../shared/Side/Side';
 import { MiniBoard } from './MiniBoard';
 
 // 1. a4 (1. a3) 1... Kf8, from a pawn on a2 and both kings at home.
-const drawnBoard = (side: Side) => {
+const drawnSquares = (side: Side) => {
   const { container } = render(
     <MiniBoard
       tree={{
@@ -52,7 +52,7 @@ it.each([
   // Given a tree with a sideline
 
   // When its board is drawn
-  const squares = drawnBoard(side);
+  const squares = drawnSquares(side);
 
   // Then the main line has been played, seen from their side
   expect(piecesOn(squares)).toEqual(expected);
@@ -64,7 +64,7 @@ it.each([Side.White, Side.Black])(
     // Given a tree
 
     // When its board is drawn
-    const squares = drawnBoard(side);
+    const squares = drawnSquares(side);
 
     // Then the end of the row above is dark, and the last row alternates
     expect(squares.slice(-9).map(({ dataset }) => dataset.dark)).toEqual([
