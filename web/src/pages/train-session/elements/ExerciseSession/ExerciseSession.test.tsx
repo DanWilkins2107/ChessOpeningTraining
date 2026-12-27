@@ -185,7 +185,7 @@ describe('a split', () => {
       screen.getByRole('heading', { name: 'Find 3 replies' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Black's moves in your move tree"),
+      screen.getByText("Black's moves in your move trees"),
     ).toBeInTheDocument();
     expect(status()).toHaveTextContent('What can Black play here?');
     expect(foundMoves()).toEqual([

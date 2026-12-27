@@ -41,7 +41,7 @@ export function promptText({
         ...split,
         side: opponent,
         heading: `Find ${total} replies`,
-        detail: `${NAMES[opponent]}'s moves in your move tree`,
+        detail: `${NAMES[opponent]}'s moves in your move trees`,
         ask: `What can ${NAMES[opponent]} play here?`,
       };
     case 'ownSplit':

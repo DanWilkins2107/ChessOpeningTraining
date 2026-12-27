@@ -23,9 +23,9 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
       </h2>
       <p
         class="prompt-title-detail"
-        title="Black's moves in your move tree"
+        title="Black's moves in your move trees"
       >
-        Black's moves in your move tree
+        Black's moves in your move trees
       </p>
     </div>
   </div>
