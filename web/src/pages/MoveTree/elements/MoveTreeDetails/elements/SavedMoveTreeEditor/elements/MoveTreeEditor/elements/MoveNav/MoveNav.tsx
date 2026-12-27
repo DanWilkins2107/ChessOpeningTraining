@@ -2,6 +2,10 @@ import { useEffect } from 'react';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
+import { BackIcon } from './elements/BackIcon/BackIcon';
+import { ForwardIcon } from './elements/ForwardIcon/ForwardIcon';
+import { ToEndIcon } from './elements/ToEndIcon/ToEndIcon';
+import { ToStartIcon } from './elements/ToStartIcon/ToStartIcon';
 import { stepForward } from './elements/stepForward/stepForward';
 import './MoveNav.css';
 
@@ -27,16 +31,34 @@ export function MoveNav({ state, setState }: MoveNavProps) {
   const canBack = state.ply > 0;
   const canForward = stepForward(state) !== state;
   const controls = [
-    { label: 'To start', key: 'Home', icon: '⏮', go: goToStart, on: canBack },
-    { label: 'Back', key: 'ArrowLeft', icon: '◀', go: stepBack, on: canBack },
+    {
+      label: 'To start',
+      key: 'Home',
+      Icon: ToStartIcon,
+      go: goToStart,
+      on: canBack,
+    },
+    {
+      label: 'Back',
+      key: 'ArrowLeft',
+      Icon: BackIcon,
+      go: stepBack,
+      on: canBack,
+    },
     {
       label: 'Forward',
       key: 'ArrowRight',
-      icon: '▶',
+      Icon: ForwardIcon,
       go: stepForward,
       on: canForward,
     },
-    { label: 'To end', key: 'End', icon: '⏭', go: goToEnd, on: canForward },
+    {
+      label: 'To end',
+      key: 'End',
+      Icon: ToEndIcon,
+      go: goToEnd,
+      on: canForward,
+    },
   ];
 
   useEffect(() => {
@@ -61,7 +83,7 @@ export function MoveNav({ state, setState }: MoveNavProps) {
 
   return (
     <div className="move-nav" role="group" aria-label="Move navigation">
-      {controls.map(({ label, icon, go, on }) => (
+      {controls.map(({ label, Icon, go, on }) => (
         <button
           key={label}
           type="button"
@@ -70,7 +92,7 @@ export function MoveNav({ state, setState }: MoveNavProps) {
           onClick={() => setState(go)}
           disabled={!on}
         >
-          {icon}
+          <Icon className="move-nav-icon" />
         </button>
       ))}
     </div>
