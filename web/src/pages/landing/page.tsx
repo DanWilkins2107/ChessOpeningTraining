@@ -23,7 +23,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
   return (
     <>
       <section className="landing-section landing-top">
-        <SectionPlaceholder section="Top section" level={level} />
+        <SectionPlaceholder section="Top section" level={level} heading="h1" />
       </section>
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">

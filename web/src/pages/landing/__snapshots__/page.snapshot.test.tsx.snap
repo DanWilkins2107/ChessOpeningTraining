@@ -5,9 +5,9 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
   <section
     class="landing-section landing-top"
   >
-    <h2>
+    <h1>
       Placeholder
-    </h2>
+    </h1>
     <p
       class="section-placeholder-note"
     >
