@@ -39,7 +39,7 @@ it('goes from the welcome to signing up', () => {
 
 it('suggests a tree for the rating the landing page asked for', () => {
   // Given a rating in the URL
-  const memoryRouter = renderAt('/get-started?rating=over_1700');
+  const memoryRouter = renderAt('/get-started?rating=over_1500');
 
   // When they press Next twice
   pressNext();
@@ -48,7 +48,7 @@ it('suggests a tree for the rating the landing page asked for', () => {
   // Then they build a tree for that rating, and the URL holds their answers
   expect(heading()).toBe('Build: Sicilian Najdorf');
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?rating=over_1700&level=over_1700&step=build&tree=najdorf',
+    '/get-started?rating=over_1500&level=over_1500&step=build&tree=najdorf',
   );
 });
 
