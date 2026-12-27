@@ -6,14 +6,14 @@ const pattern = (
   fen: string,
   move: string,
   movedTo: string,
-  attacks: string[],
+  attackedSquares: string[],
 ) => ({
   name,
   text,
   before: linePosition([], fen),
   after: linePosition([move], fen),
   movedTo,
-  attacks,
+  attackedSquares,
 });
 
 export const PATTERNS = [

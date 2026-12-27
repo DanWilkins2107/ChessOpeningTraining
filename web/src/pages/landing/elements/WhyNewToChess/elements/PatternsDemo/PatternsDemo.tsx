@@ -6,27 +6,31 @@ import { squareCentre } from '../../../../../../shared/squareCentre/squareCentre
 import { PATTERNS } from './elements/patterns/patterns.constants';
 import './PatternsDemo.css';
 
-const BEFORE_MS = 1100;
-const PLAYED_MS = 3400;
+const BEFORE_MOVE_MS = 1100;
+const AFTER_MOVE_MS = 3400;
 
 export function PatternsDemo() {
-  const [still] = useState(prefersReducedMotion);
-  const [{ index, played }, setStep] = useState({ index: 0, played: still });
-  const { name, text, before, after, movedTo, attacks } = PATTERNS[index];
-  const start = squareCentre(movedTo, Side.White);
+  const [reducedMotion] = useState(prefersReducedMotion);
+  const [{ index, played }, setStep] = useState({
+    index: 0,
+    played: reducedMotion,
+  });
+  const { name, text, before, after, movedTo, attackedSquares } =
+    PATTERNS[index];
+  const movedPieceCentre = squareCentre(movedTo, Side.White);
 
   useEffect(() => {
-    if (still) return;
+    if (reducedMotion) return;
     const timer = setTimeout(
       () =>
         setStep({
           index: played ? (index + 1) % PATTERNS.length : index,
           played: !played,
         }),
-      played ? PLAYED_MS : BEFORE_MS,
+      played ? AFTER_MOVE_MS : BEFORE_MOVE_MS,
     );
     return () => clearTimeout(timer);
-  }, [still, index, played]);
+  }, [reducedMotion, index, played]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
@@ -41,12 +45,17 @@ export function PatternsDemo() {
       >
         {played && (
           <svg className="patterns-demo-attack" viewBox="0 0 8 8">
-            {attacks.map((target) => {
+            {attackedSquares.map((target) => {
               const { x, y } = squareCentre(target, Side.White);
               return (
                 <g key={target} data-target={target}>
                   <rect x={x - 0.5} y={y - 0.5} width="1" height="1" />
-                  <line x1={start.x} y1={start.y} x2={x} y2={y} />
+                  <line
+                    x1={movedPieceCentre.x}
+                    y1={movedPieceCentre.y}
+                    x2={x}
+                    y2={y}
+                  />
                 </g>
               );
             })}
