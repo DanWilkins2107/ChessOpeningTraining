@@ -2,19 +2,13 @@ import { expect, it } from 'vitest';
 import { z } from '../../z';
 import { movesSchema } from './movesSchema';
 import type { MoveNode } from '../MoveNode/MoveNode';
-import { leaves, move } from '../../tests-shared/moveNode';
-
-const line = (plies: number) =>
-  Array.from({ length: plies }).reduce<MoveNode[]>(
-    (children) => [move('e4', ...children)],
-    [],
-  );
+import { leaves, longLine, move } from '../../tests-shared/moveNode';
 
 // The empty tree is not first: zod reads the recursive children schema once, on
 // the first parse, and Stryker only credits that first test with covering it.
 it.each([
   ['a tree with sidelines', [move('e4', move('c6', move('d4'), move('Nc3')))]],
-  ['a 600-ply line', line(600)],
+  ['a 600-ply line', longLine(600)],
   ['1000 lines at one ply', leaves(1000)],
   [
     '1000 lines ending at different plies',
@@ -82,7 +76,7 @@ it.each([
 });
 
 it.each([
-  ['a 601-ply line', line(601), 'A line can be at most 600 plies'],
+  ['a 601-ply line', longLine(601), 'A line can be at most 600 plies'],
   ['1001 lines at one ply', leaves(1001), 'Moves can have at most 1000 lines'],
   [
     '1001 lines ending at different plies',

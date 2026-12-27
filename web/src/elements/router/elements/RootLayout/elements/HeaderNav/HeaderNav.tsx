@@ -1,17 +1,28 @@
 import { Link, useMatches } from 'react-router-dom';
-import { PROTECTED_ROUTE_HANDLE } from '../../../../shared/routes/routes.constants';
+import {
+  LANDING_ROUTE_HANDLE,
+  PROTECTED_ROUTE_HANDLE,
+} from '../../../../shared/routes/routes.constants';
+import { SIGN_IN_ROUTE_PATH } from '../../../../../../pages/(auth)/sign-in/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../../../../../pages/account/router.constants';
 import { REPERTOIRE_ROUTE_PATH } from '../../../../../../pages/repertoire/router.constants';
 import { TRAIN_ROUTE_PATH } from '../../../../../../pages/train/router.constants';
+import { useUser } from '../../../../../../shared/useUser/useUser';
 import './HeaderNav.css';
 
 export function HeaderNav() {
-  const onProtectedPage = useMatches().some(
-    ({ handle }) => handle === PROTECTED_ROUTE_HANDLE,
-  );
+  const user = useUser();
+  const handles = useMatches().map(({ handle }) => handle);
+  const onProtectedPage = handles.includes(PROTECTED_ROUTE_HANDLE);
+  const onLandingPage = handles.includes(LANDING_ROUTE_HANDLE);
 
   return (
     <nav className="header-nav">
+      {onLandingPage && user === null && (
+        <Link to={SIGN_IN_ROUTE_PATH} className="header-nav-link">
+          Sign in
+        </Link>
+      )}
       {onProtectedPage && (
         <>
           <Link to={REPERTOIRE_ROUTE_PATH} className="header-nav-link">
