@@ -1,5 +1,5 @@
 import { Chess } from 'chess.ts';
-import type { ReadyMadeMoveTree } from '../../src/elements/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../src/pages/get-started/shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import type { MoveNode } from '../../src/shared/MoveNode/MoveNode';
 import { movesSchema } from '../../src/shared/movesSchema/movesSchema';
 
