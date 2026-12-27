@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Board } from '../../../../elements/Board/Board';
 import { Button } from '../../../../shared/Button/Button';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
@@ -6,40 +7,28 @@ import { otherSide } from '../../../../shared/otherSide/otherSide';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
 import { PlayProgress } from '../../../../shared/PlayProgress/PlayProgress';
 import { PromptTitle } from '../../../../shared/PromptTitle/PromptTitle';
-import { ExercisePrompt } from '../../../train-session/elements/ExerciseSession/elements/ExercisePrompt/ExercisePrompt';
-import { useExerciseSession } from '../../../train-session/elements/ExerciseSession/elements/useExerciseSession/useExerciseSession';
-import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { ExercisePrompt } from '../../../train-session/elements/TrainingExercises/elements/ExerciseSession/elements/ExercisePrompt/ExercisePrompt';
+import { useExerciseSession } from '../../../train-session/elements/TrainingExercises/elements/ExerciseSession/elements/useExerciseSession/useExerciseSession';
+import type {
+  RatingLevel,
+  ReadyMadeMoveTree,
+} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { exercisesFor } from './exercisesFor';
+import { INTRO, WORDING } from './wording';
+import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import './Train.css';
 
-// `why` shows before the exercise, `us` once it's done.
-const EXERCISES = [
-  {
-    name: 'Play a line',
-    why: 'Playing from memory makes moves stick.',
-    us: 'We play your opponent, so it feels like a real game.',
-  },
-  {
-    name: 'Play their moves',
-    why: 'Know their plan, and yours makes more sense.',
-    us: 'We train both sides, not just yours.',
-  },
-  {
-    name: 'Play another line',
-    why: 'Switching lines keeps you thinking.',
-    us: 'Moves you miss come back more often.',
-  },
-  {
-    name: 'Find every reply',
-    why: 'Opponents won’t always play the main line.',
-    us: 'We check you’re ready for every reply.',
-  },
-];
+type TrainProps = {
+  level: RatingLevel;
+  tree: ReadyMadeMoveTree;
+  onNext: () => void;
+};
 
-type TrainProps = { tree: ReadyMadeMoveTree; onNext: () => void };
-
-export function Train({ tree, onNext }: TrainProps) {
-  const [exercises] = useState(() => exercisesFor(tree));
+export function Train({ level, tree, onNext }: TrainProps) {
+  const [params] = useSearchParams();
+  const words = WORDING[params.get('wording') === 'b' ? 'b' : 'a'];
+  const [planned] = useState(() => exercisesFor(tree, level));
+  const [exercises] = useState(() => planned.map(({ play }) => play));
   const session = useExerciseSession(exercises);
   const { index, play, moves, state } = session;
   const [started, setStarted] = useState(false);
@@ -47,7 +36,7 @@ export function Train({ tree, onNext }: TrainProps) {
     () => linePosition(moves, play.startFen),
     [moves, play.startFen],
   );
-  const { name, why, us } = EXERCISES[index];
+  const { name, why, us } = words[planned[index].kind];
   const last = index === exercises.length - 1;
   const complete = state === 'complete';
   const theirs = play.type === 'otherColour' || play.type === 'split';
@@ -57,6 +46,12 @@ export function Train({ tree, onNext }: TrainProps) {
     session.onNext();
     setStarted(false);
   };
+
+  const skip = (
+    <Link to={SIGN_UP_ROUTE_PATH} className="first-training-skip">
+      Skip to sign up
+    </Link>
+  );
 
   return (
     <div className="first-training">
@@ -93,6 +88,7 @@ export function Train({ tree, onNext }: TrainProps) {
               onShowMove={session.onShowMove}
               onNext={goOn}
               nextLabel={last ? 'Finish' : 'Next exercise'}
+              after={skip}
               note={complete && <p className="first-training-reason">{us}</p>}
             />
           ) : (
@@ -102,10 +98,26 @@ export function Train({ tree, onNext }: TrainProps) {
                 heading={name}
                 detail={tree.name}
               />
-              <p className="first-training-reason">{why}</p>
+              <div className="first-training-before">
+                {index === 0 && (
+                  <p className="first-training-reason">{INTRO}</p>
+                )}
+                {why && (
+                  <p
+                    className={
+                      index === 0
+                        ? 'first-training-aside'
+                        : 'first-training-reason'
+                    }
+                  >
+                    {why}
+                  </p>
+                )}
+              </div>
               <Button disabled={false} onClick={() => setStarted(true)}>
                 Start
               </Button>
+              {skip}
             </>
           )
         }

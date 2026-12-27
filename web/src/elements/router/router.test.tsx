@@ -65,9 +65,7 @@ it('shows only the app name in the header when the header crashes', () => {
   // Then the crash page shows under a header with just the app name
   expect(crashHeading()).toBeInTheDocument();
   const links = within(screen.getByRole('banner')).getAllByRole('link');
-  expect(links.map((link) => link.textContent)).toEqual([
-    'Chess Opening Training',
-  ]);
+  expect(links.map((link) => link.textContent)).toEqual(['ChessTrees']);
 });
 
 it('leaves the app name link to the browser when the header crashes', () => {
@@ -77,7 +75,7 @@ it('leaves the app name link to the browser when the header crashes', () => {
 
   // When the app name is clicked
   const leftToBrowser = fireEvent.click(
-    screen.getByRole('link', { name: 'Chess Opening Training' }),
+    screen.getByRole('link', { name: 'ChessTrees' }),
   );
 
   // Then the router doesn't handle it, so the browser loads the page afresh

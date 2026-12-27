@@ -45,7 +45,11 @@ export function GetStarted() {
           <Build tree={progress.tree} onNext={() => goTo('train')} />
         )}
         {progress.step === 'train' && (
-          <Train tree={progress.tree} onNext={() => goTo('done')} />
+          <Train
+            level={progress.level}
+            tree={progress.tree}
+            onNext={() => goTo('done')}
+          />
         )}
         {progress.step === 'done' && <Done />}
       </section>

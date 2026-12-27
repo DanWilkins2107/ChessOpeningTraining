@@ -2,7 +2,21 @@ import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay'
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { normaliseStartFen } from '../../../../shared/normaliseStartFen/normaliseStartFen';
 import { Side } from '../../../../shared/Side/Side';
-import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { ENDGAMES } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type {
+  RatingLevel,
+  ReadyMadeMoveTree,
+} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+
+export type ExerciseKind = 'line' | 'again' | 'theirs' | 'second' | 'split';
+
+function kindsFor(level: RatingLevel, endgame: boolean): ExerciseKind[] {
+  if (level === 'new_to_chess' || level === 'under_800')
+    return ['line', 'again'];
+  // In an endgame, their moves would mean practising the losing side.
+  const both: ExerciseKind[] = ['line', endgame ? 'second' : 'theirs'];
+  return level === 'over_1500' ? [...both, 'split'] : both;
+}
 
 const mainLine = ([first]: MoveNode[]): string[] =>
   first ? [first.san, ...mainLine(first.children)] : [];
@@ -23,8 +37,10 @@ function linesIn(moves: MoveNode[]) {
   return { first, second, shared: shared.length };
 }
 
-/** A line, the opponent's side of it, a second line, then where they split. */
-export function exercisesFor(tree: ReadyMadeMoveTree): ExercisePlay[] {
+export function exercisesFor(
+  tree: ReadyMadeMoveTree,
+  level: RatingLevel,
+): { kind: ExerciseKind; play: ExercisePlay }[] {
   const { first, second, shared } = linesIn(tree.moves);
   const paths = (line: string[], own: boolean, from = 0) =>
     line
@@ -44,11 +60,17 @@ export function exercisesFor(tree: ReadyMadeMoveTree): ExercisePlay[] {
     done: [],
     missed: false,
   });
-  return [
-    build('line', paths(first, true)),
-    build('otherColour', paths(first, false)),
+  const plays: Record<ExerciseKind, () => ExercisePlay> = {
+    line: () => build('line', paths(first, true)),
+    again: () => build('line', paths(first, true)),
+    theirs: () => build('otherColour', paths(first, false)),
     // Picks up where it leaves the first line, so nothing is played twice.
-    build('line', paths(second, true, shared)),
-    build('split', [first.slice(0, shared + 1), second.slice(0, shared + 1)]),
-  ];
+    second: () => build('line', paths(second, true, shared)),
+    split: () =>
+      build('split', [first.slice(0, shared + 1), second.slice(0, shared + 1)]),
+  };
+  return kindsFor(level, ENDGAMES.includes(tree)).map((kind) => ({
+    kind,
+    play: plays[kind](),
+  }));
 }

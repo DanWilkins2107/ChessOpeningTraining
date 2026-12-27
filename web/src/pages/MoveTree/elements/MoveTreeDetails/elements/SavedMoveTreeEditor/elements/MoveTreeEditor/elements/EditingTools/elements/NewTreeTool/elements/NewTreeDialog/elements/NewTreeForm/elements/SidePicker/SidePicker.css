@@ -12,9 +12,11 @@
 }
 
 .side-picker-options {
+  /* Inside the 1px border, so the selected outline follows its corners */
+  --side-picker-inner-radius: calc(var(--radius-sm) - 1px);
+
   display: grid;
   grid-template-columns: 1fr 1fr;
-  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
@@ -27,6 +29,16 @@
   gap: var(--gap-sm);
   padding: var(--gap-sm);
   cursor: pointer;
+}
+
+.side-picker-option:first-child {
+  border-radius: var(--side-picker-inner-radius) 0 0
+    var(--side-picker-inner-radius);
+}
+
+.side-picker-option:last-child {
+  border-radius: 0 var(--side-picker-inner-radius)
+    var(--side-picker-inner-radius) 0;
 }
 
 .side-picker-option + .side-picker-option {

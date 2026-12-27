@@ -44,7 +44,7 @@ export function TestComplete() {
         <Button disabled={false} onClick={() => void exit()}>
           Exit Daily Test
         </Button>
-        {/* Disabled until there is a results screen to open. */}
+        {/* TODO c9404aac 2027-02-25: enable once there is a results screen to open. */}
         <Button variant="secondary" disabled>
           View Results
         </Button>

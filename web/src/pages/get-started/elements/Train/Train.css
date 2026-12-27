@@ -16,8 +16,21 @@
 }
 
 /* Fills the panel, so Start sits where the later buttons do. */
-.prompt-title + .first-training-reason {
+.first-training-before {
+  display: grid;
   flex: 1;
+  align-content: start;
+  gap: var(--gap-md);
+}
+
+.first-training-aside {
+  color: var(--ink-muted);
+}
+
+.first-training-skip {
+  align-self: center;
+  color: var(--ink-muted);
+  font-size: var(--text-md);
 }
 
 /* Smaller once there's a result above it, so the panel fits the board. */
@@ -37,7 +50,7 @@
   .first-training .play-layout-board {
     justify-self: center;
     width: 100%;
-    max-width: max(14rem, 100dvh - 31.5rem);
+    max-width: max(14rem, 100dvh - 33rem);
   }
 
   .first-training .play-layout-prompt {

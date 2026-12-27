@@ -2,12 +2,11 @@ import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { Side } from '../../../../shared/Side/Side';
 import { parsePgn } from './elements/parsePgn/parsePgn';
 
-// chess.com ratings.
 export const RATING_LEVELS = [
+  'new_to_chess',
   'under_800',
-  '800_to_1200',
-  '1200_to_1700',
-  'over_1700',
+  '800_to_1500',
+  'over_1500',
 ] as const;
 
 export type RatingLevel = (typeof RATING_LEVELS)[number];
@@ -35,14 +34,14 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// The trees below are placeholders until the real ones are written. The best
-// first pick for each level comes first.
+// TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
+// The best first pick for each level comes first.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
     id: 'najdorf',
     name: 'Sicilian Najdorf',
     side: Side.Black,
-    levels: ['over_1700'],
+    levels: ['over_1500'],
     moves: parsePgn(`
       1. e4 c5 {Fight for the centre from the side.} 2. Nf3 d6 3. d4 cxd4
       4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (6. Bg5 e6) 6... e5
@@ -52,7 +51,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'queens_gambit',
     name: "Queen's Gambit",
     side: Side.White,
-    levels: ['1200_to_1700', 'over_1700'],
+    levels: ['over_1500'],
     moves: parsePgn(`
       1. d4 {Take space in the centre.} d5
       2. c4 {Offer a pawn to pull theirs away from the centre.}
@@ -61,24 +60,32 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
   {
     id: 'italian',
-    name: 'Italian Game',
+    name: 'Introduction to the Italian Game',
     side: Side.White,
-    levels: ['under_800', '800_to_1200', '1200_to_1700'],
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
-      1. e4 {Take space in the centre, and let your bishop out.} e5
-      2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
-      3. Bc4 {Point your bishop at f7, next to their king.} Bc5
-      (3... Nf6 4. d3 {They attacked e4, so protect it.} Be7
-      5. O-O {Tuck your king away safely.})
-      4. c3 {Get ready to push d4 and take the centre.} Nf6
-      5. d3 {Protect e4. You can castle next.}
+      1. e4 {Take space in the centre, and open the way for your queen and bishop.}
+      e5
+      2. Nf3 {Bring a knight out and attack the pawn on e5.}
+      Nc6 {Protects e5.}
+      3. Bc4 {The Italian Game. Point your bishop at f7, which only their king protects.}
+      Bc5 {Points at f2, which only your king protects.}
+        (3... Nf6 {Attacks your pawn on e4.}
+        4. d3 {Protect e4, and open the way for your other bishop.}
+        Be7 {Gets ready to castle.}
+        5. O-O {Tuck your king away safely, and bring your rook out of the corner.})
+      4. c3 {Get ready to push d4 and take the centre.}
+      Nf6 {Attacks your pawn on e4.}
+      5. d3 {Protect e4 first. You can still push d4 later.}
+      d6 {Protects e5 again, and opens the way for their other bishop.}
+      6. O-O {Tuck your king away safely, and bring your rook out of the corner.}
     `),
   },
   {
     id: 'london',
     name: 'London System',
     side: Side.White,
-    levels: ['under_800', '800_to_1200'],
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
       1. d4 {Take space in the centre.} d5
       2. Bf4 {Bring this bishop out before your pawns shut it in.}
@@ -89,7 +96,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'caro_kann',
     name: 'Caro-Kann Defence',
     side: Side.Black,
-    levels: ['800_to_1200', '1200_to_1700', 'over_1700'],
+    levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
       1. e4 c6 {Get ready to challenge the centre with d5.}
       2. d4 d5 {Challenge the pawn on e4 straight away.}
@@ -99,29 +106,52 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
 ];
 
+// TODO 86c434b2 2027-02-25: replace these placeholders with the real endgames.
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
-    name: 'King and pawn',
+    name: 'King and pawn v king',
     side: Side.White,
-    levels: ['under_800', '800_to_1200', '1200_to_1700'],
-    startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
+    startFen: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1',
     moves: parsePgn(`
-      1. Ke5 {Face their king, so it has to give way.}
-      Kd7 (1... Kf7 2. Kd6 {Step forward on the side they left.} Ke8 3. Ke6)
-      2. Kf6 {Step forward on the side they left.} Ke8 3. Ke6
+      1. Ke6 {The king goes in front of its pawn. The kings now face each other
+        with Black to move, so Black has to step aside.}
+      Kd8
+        (1... Kf8 2. Kd7 {Black went right, so go left. The king now guards the
+          pawn's path.}
+        Kf7 3. e5 {Now the pawn can run.}
+        Kg6 4. e6 Kf6 5. e7 Kf7 6. e8=Q+ {The king on d7 protects the new
+          queen.})
+      2. Kf7 {Black went left, so go right. The king now guards the pawn's
+        path.}
+      Kd7 3. e5 {Now the pawn can run.}
+      Kd8 4. e6 Kc7 5. e7 Kd7 6. e8=Q+ {The king on f7 protects the new queen.}
     `),
   },
   {
     id: 'lucena',
-    name: 'Rook endgame: the bridge',
+    name: 'Rook and pawn v rook: winning (Lucena)',
     side: Side.White,
-    levels: ['1200_to_1700', 'over_1700'],
-    startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
+    levels: ['over_1500'],
+    startFen: '1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1',
     moves: parsePgn(`
-      1. Rd1+ {Push their king away from your pawn.}
-      Ke7 (1... Ke8 2. Rd4 Ra1 3. Kc7)
-      2. Rd4 {Put your rook here to block checks later.} Ra1 3. Kc7
+      1. Rd1+ {Pushes the black king further from the pawn.}
+      Ke7
+        (1... Kc6 2. Kc8 {The king steps out, and the pawn is ready to promote.}
+        Rb2 3. b8=Q Rxb8+ 4. Kxb8 {Black had to give up the rook for the pawn,
+          and rook v king is an easy win.})
+      2. Rd4 {Building the bridge: from here the rook can block checks later.}
+      Ra1 3. Kc7 Rc1+ 4. Kb6 Rb1+ 5. Kc6 {The king walks towards the black
+        rook, until White's rook can block a check.}
+      Rc1+
+        (5... Rb2 6. Rd5 {Black stopped checking, so the rook heads for b5 to
+          block the b-file.}
+        Rc2+ 7. Rc5 {The bridge again, one rank higher.}
+        Rxc5+ 8. Kxc5 Kd7 9. b8=Q)
+      6. Kb5 Rb1+ 7. Rb4 {The bridge is complete: the rook blocks the last
+        check, and the pawn promotes.}
+      Rxb4+ 8. Kxb4 Kd7 9. b8=Q
     `),
   },
 ];
