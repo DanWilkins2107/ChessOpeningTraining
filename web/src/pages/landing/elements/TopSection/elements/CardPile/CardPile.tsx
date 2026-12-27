@@ -8,17 +8,20 @@ const ASKED_MS = 1700;
 const ANSWERED_MS = 1500;
 
 export function CardPile() {
-  const [still] = useState(prefersReducedMotion);
-  const [{ turn, answered }, setStep] = useState({ turn: 0, answered: still });
+  const [reducedMotion] = useState(prefersReducedMotion);
+  const [{ turn, answered }, setStep] = useState({
+    turn: 0,
+    answered: reducedMotion,
+  });
 
   useEffect(() => {
-    if (still) return;
+    if (reducedMotion) return;
     const timer = setTimeout(
       () => setStep({ turn: answered ? turn + 1 : turn, answered: !answered }),
       answered ? ANSWERED_MS : ASKED_MS,
     );
     return () => clearTimeout(timer);
-  }, [still, turn, answered]);
+  }, [reducedMotion, turn, answered]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
@@ -36,7 +39,7 @@ export function CardPile() {
             data-tucked={tucked}
           >
             <Board
-              position={showAnswer ? card.answered : card.asked}
+              position={showAnswer ? card.answeredPosition : card.askedPosition}
               orientation={card.side}
               animatePieces
               showMoveHints={false}

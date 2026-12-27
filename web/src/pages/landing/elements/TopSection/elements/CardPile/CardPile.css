@@ -17,7 +17,7 @@
 }
 
 .card-pile-card {
-  --rest: none;
+  --resting-transform: none;
   --card-padding: calc(var(--gap-sm) + var(--gap-xs));
   display: flex;
   flex-direction: column;
@@ -27,7 +27,7 @@
   border-radius: 1rem;
   background: var(--surface-raised);
   box-shadow: var(--shadow-raised);
-  transform: var(--rest);
+  transform: var(--resting-transform);
   transition: transform 500ms cubic-bezier(0.3, 0, 0.2, 1);
 }
 
@@ -36,12 +36,12 @@
 }
 
 .card-pile-card[data-depth='1'] {
-  --rest: translate(1.25rem, 1.25rem) rotate(2deg);
+  --resting-transform: translate(1.25rem, 1.25rem) rotate(2deg);
   z-index: 2;
 }
 
 .card-pile-card[data-depth='2'] {
-  --rest: translate(2.25rem, 2.25rem) rotate(4deg);
+  --resting-transform: translate(2.25rem, 2.25rem) rotate(4deg);
   z-index: 1;
 }
 
@@ -68,7 +68,7 @@
 
   100% {
     z-index: 0;
-    transform: var(--rest);
+    transform: var(--resting-transform);
   }
 }
 

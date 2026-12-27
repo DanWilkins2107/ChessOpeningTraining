@@ -12,8 +12,8 @@ const card = (
 ) => ({
   question,
   side,
-  asked: linePosition(moves),
-  answered: linePosition([...moves, answer]),
+  askedPosition: linePosition(moves),
+  answeredPosition: linePosition([...moves, answer]),
 });
 
 export const CARDS = [
