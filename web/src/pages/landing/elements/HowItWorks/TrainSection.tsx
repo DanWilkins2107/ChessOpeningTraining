@@ -16,15 +16,19 @@ type Frame = {
   note?: string;
 };
 
+// Placeholder text, to be replaced.
 const MODES = [
-  { name: 'Play a line', text: 'We play your opponent. You play your moves.' },
+  {
+    name: 'Play a line',
+    text: 'We play your opponent and you play your moves, from the start of the line to the end.',
+  },
   {
     name: 'Swap sides',
-    text: 'Now you play your opponent, to see what they’re up to.',
+    text: 'Now you play your opponent’s moves, so you know what they’re up to and why.',
   },
   {
     name: 'Find every reply',
-    text: 'Play each move they could try from one position.',
+    text: 'Play each move your opponent could try from one position, so none is a surprise.',
   },
 ];
 
@@ -48,7 +52,8 @@ const frame = (
 
 const KNIGHT = 'e4 e5 Nf3';
 const ITALIAN = `${KNIGHT} Nc6 Bc4`;
-const AGAIN = 'You missed c3 last time, so here it is again.';
+const AGAIN =
+  'You missed c3 last time, so here it is again. It keeps coming back until it sticks.';
 
 const FRAMES = [
   // A mark always means a move you played. The first c3 is missed.
@@ -80,6 +85,11 @@ const FRAMES = [
 ];
 
 const firstOf = (mode: number) => FRAMES.findIndex((f) => f.mode === mode);
+const nextAt = (at: number, held: boolean) => {
+  const next = (at + 1) % FRAMES.length;
+  const { mode } = FRAMES[at];
+  return held && FRAMES[next].mode !== mode ? firstOf(mode) : next;
+};
 // Each mode's finished board, for when nothing should move.
 const endOf = (mode: number) =>
   FRAMES.findIndex((f, i) => i > firstOf(mode) && f.mode !== mode) - 1;
@@ -94,16 +104,15 @@ export function TrainSection() {
   const { ref, seen } = useInView<HTMLDivElement>();
   const [still] = useState(prefersReducedMotion);
   const [at, setAt] = useState(still ? endOf(0) : 0);
+  // Once you open one yourself it stays open, so you can read it.
+  const [held, setHeld] = useState(false);
   const { mode, moves, marks, note } = FRAMES[at];
 
   useEffect(() => {
     if (still || !seen) return;
-    const timer = setTimeout(
-      () => setAt((at + 1) % FRAMES.length),
-      FRAMES[at].ms,
-    );
+    const timer = setTimeout(() => setAt(nextAt(at, held)), FRAMES[at].ms);
     return () => clearTimeout(timer);
-  }, [at, seen, still]);
+  }, [at, held, seen, still]);
 
   const position = useMemo(() => linePosition(moves.split(' ')), [moves]);
 
@@ -116,19 +125,32 @@ export function TrainSection() {
           often.
         </p>
         <ul className="train-modes">
-          {MODES.map(({ name, text }, i) => (
-            <li key={name}>
-              <button
-                type="button"
-                className="train-mode"
-                aria-pressed={i === mode}
-                onClick={() => setAt(still ? endOf(i) : firstOf(i))}
-              >
-                <strong>{name}</strong>
-                <span>{i === mode && note ? note : text}</span>
-              </button>
-            </li>
-          ))}
+          {MODES.map(({ name, text }, i) => {
+            const open = i === mode;
+            const shown = open && note ? note : text;
+            return (
+              <li key={name} className="train-mode" data-open={open}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => {
+                      setHeld(true);
+                      if (!open) setAt(still ? endOf(i) : firstOf(i));
+                    }}
+                  >
+                    {name}
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                </h3>
+                <div className="train-mode-body" aria-hidden={!open}>
+                  <p key={shown}>{shown}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
       {/* Only a picture of the board, so nothing in it takes focus. */}

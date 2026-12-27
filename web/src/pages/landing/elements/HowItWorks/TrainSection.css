@@ -15,50 +15,81 @@
 }
 
 .train-modes {
-  display: grid;
-  gap: var(--gap-xs);
-  /* Lines the words up with the heading, not the card's edge. */
-  margin: var(--gap-lg) calc(-1 * var(--gap-md)) 0;
+  margin: var(--gap-lg) 0 0;
   padding: 0;
+  border-top: 1px solid var(--border);
   list-style: none;
 }
 
 .train-mode {
-  display: grid;
-  align-content: start;
-  gap: var(--gap-2xs);
+  border-bottom: 1px solid var(--border);
+}
+
+.train-mode h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.train-mode button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  padding: var(--gap-md);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  padding: var(--gap-md) 0;
+  border: none;
   background: none;
   color: var(--ink-muted);
   font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color 250ms,
-    box-shadow 250ms;
 }
 
-.train-mode strong {
-  font-size: 1.125rem;
-}
-
-.train-mode:hover {
+.train-mode[data-open='true'] button,
+.train-mode button:hover {
   color: var(--ink);
 }
 
-.train-mode[aria-pressed='true'] {
-  border-color: var(--border);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow);
-  color: var(--ink);
-}
-
-.train-mode:focus-visible {
+.train-mode button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.train-mode svg {
+  flex: none;
+  width: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.train-mode[data-open='true'] svg {
+  transform: rotate(180deg);
+}
+
+.train-mode-body {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.train-mode[data-open='true'] .train-mode-body {
+  grid-template-rows: 1fr;
+}
+
+.train-mode-body p {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.train-mode-body p::after {
+  content: '';
+  display: block;
+  height: var(--gap-md);
 }
 
 /* On the corner of a square, over the piece just played there. */
@@ -98,6 +129,17 @@
   .train-board .board-piece {
     transition-duration: 350ms;
   }
+
+  .train-mode button,
+  .train-mode svg,
+  .train-mode-body {
+    transition: 350ms ease;
+    transition-property: color, transform, grid-template-rows;
+  }
+
+  .train-mode-body p {
+    animation: train-mark-in 350ms ease-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,9 +160,5 @@
 
   .train-modes {
     margin-top: var(--gap-md);
-  }
-
-  .train-mode {
-    padding-block: var(--gap-sm);
   }
 }
