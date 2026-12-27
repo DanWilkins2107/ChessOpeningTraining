@@ -2,8 +2,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--gap-sm);
-  padding: var(--gap-sm);
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-sm);
+  padding: var(--gap-md);
   border-radius: var(--radius-sm);
   background: var(--danger-surface);
 }
