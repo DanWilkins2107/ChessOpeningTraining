@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Board } from '../../../../elements/Board/Board';
-import { useInView } from '../../shared/useInView/useInView';
 import { EXAMPLE_TEST } from './elements/exampleTest/exampleTest.constants';
+import { useInView } from './elements/useInView/useInView';
 import './DailyTestSection.css';
 
 const MARK_START_MS = 300;
@@ -29,13 +29,15 @@ export function DailyTestSection() {
           {EXAMPLE_TEST.map(({ name, side, right, position }, i) => (
             <div key={name} className="daily-test-item" style={markDelay(i)}>
               <div className="daily-test-board">
-                <Board
-                  position={position}
-                  orientation={side}
-                  animatePieces={false}
-                  showMoveHints={false}
-                  hideCoordinates
-                />
+                <div className="daily-test-picture">
+                  <Board
+                    position={position}
+                    orientation={side}
+                    animatePieces={false}
+                    showMoveHints={false}
+                    hideCoordinates
+                  />
+                </div>
                 <span className="daily-test-mark" data-right={right}>
                   {right ? '✓' : '✕'}
                 </span>

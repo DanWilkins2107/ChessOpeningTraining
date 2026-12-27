@@ -27,13 +27,17 @@
   position: relative;
 }
 
-.daily-test-board .board {
-  border: 0;
+.daily-test-picture {
+  overflow: hidden;
   border-radius: var(--radius-sm);
 }
 
+.daily-test-board .daily-test-picture > * {
+  border: 0;
+}
+
 /* Unmarked boards wait, faded, for their turn. */
-.daily-test-board .board,
+.daily-test-picture,
 .daily-test-name {
   opacity: 0.45;
 }
@@ -65,7 +69,8 @@
   background: var(--danger);
 }
 
-.daily-test-boards[data-seen='true'] :is(.board, .daily-test-name) {
+.daily-test-boards[data-seen='true']
+  :is(.daily-test-picture, .daily-test-name) {
   animation: daily-test-show 200ms var(--mark-delay) ease-out forwards;
 }
 
@@ -115,12 +120,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .daily-test-boards :is(.board, .daily-test-name, .daily-test-mark) {
+  .daily-test-boards
+    :is(.daily-test-picture, .daily-test-name, .daily-test-mark) {
     opacity: 1;
   }
 
   .daily-test-boards[data-seen='true']
-    :is(.board, .daily-test-name, .daily-test-mark) {
+    :is(.daily-test-picture, .daily-test-name, .daily-test-mark) {
     animation: none;
   }
 }
