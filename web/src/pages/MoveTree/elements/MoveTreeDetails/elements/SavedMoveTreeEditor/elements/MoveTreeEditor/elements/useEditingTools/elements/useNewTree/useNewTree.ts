@@ -1,28 +1,20 @@
 import { useState } from 'react';
 import { deleteCurrentMove } from '../../../../shared/deleteCurrentMove/deleteCurrentMove';
+import type { EditNow } from '../../../../shared/EditNow/EditNow';
 import type { EditorState } from '../../../../shared/EditorState/EditorState';
-import type { NewTree } from '../../../../shared/NewTree/NewTree';
-import type { SetEditorState } from '../../../../shared/SetEditorState/SetEditorState';
+import type { NewTreeDialogControls } from '../../../../shared/NewTreeDialogControls/NewTreeDialogControls';
 
-export function useNewTree(
-  state: EditorState,
-  setState: SetEditorState,
-  saveNow: () => Promise<boolean>,
-) {
+export function useNewTree(state: EditorState, editNow: EditNow) {
   const [open, setOpen] = useState(false);
 
-  const removeLine = (path: string[]) => {
-    setState((current) =>
-      deleteCurrentMove({ ...current, path, ply: path.length }),
-    );
-    return saveNow();
-  };
-
-  const newTree: NewTree = {
+  const newTreeDialog: NewTreeDialogControls = {
     open,
     onOpenChange: setOpen,
-    onRemoveLine: removeLine,
+    onRemoveLine: (path) =>
+      editNow((current) =>
+        deleteCurrentMove({ ...current, path, ply: path.length }),
+      ),
   };
   // Removing the line can empty the tree, and the dialog has to stay open.
-  return { newTree, showMoves: state.tree.length > 0 || open };
+  return { newTreeDialog, showMoves: state.tree.length > 0 || open };
 }

@@ -18,7 +18,8 @@ export function RemoveLineOption({
   onChange,
 }: RemoveLineOptionProps) {
   const id = useId();
-  const { removed, hasLaterMoves, emptiesTree } = lineRemoval(source);
+  const hintId = useId();
+  const { removedMovesText, hasLaterMoves, emptiesTree } = lineRemoval(source);
 
   return (
     <div className="remove-line-option">
@@ -27,14 +28,15 @@ export function RemoveLineOption({
       </label>
       <ToggleSwitch
         id={id}
+        descriptionId={hintId}
         checked={checked}
         disabled={disabled}
         onChange={onChange}
       />
-      <p className="remove-line-option-hint">
+      <p id={hintId} className="remove-line-option-hint">
         {hasLaterMoves
-          ? `Moves ${removed} to the new tree.`
-          : `Removes ${removed}.`}
+          ? `Moves ${removedMovesText} to the new tree.`
+          : `Removes ${removedMovesText}.`}
         {emptiesTree && ' The existing tree will be empty.'}
       </p>
     </div>

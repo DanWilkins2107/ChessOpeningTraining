@@ -1,6 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`RemovalMessage > matches snapshot when saved is false 1`] = `
+exports[`RemovalMessage > matches snapshot when the result is conflict 1`] = `
+<div>
+  <p
+    class="error-message"
+    role="alert"
+  >
+    Couldn't remove 3. Bc4 from Italian, as it was edited somewhere else. Stay here to choose which version to keep.
+  </p>
+</div>
+`;
+
+exports[`RemovalMessage > matches snapshot when the result is failed 1`] = `
 <div>
   <p
     class="error-message"
@@ -11,7 +22,7 @@ exports[`RemovalMessage > matches snapshot when saved is false 1`] = `
 </div>
 `;
 
-exports[`RemovalMessage > matches snapshot when saved is true 1`] = `
+exports[`RemovalMessage > matches snapshot when the result is saved 1`] = `
 <div>
   <p
     class="removal-message"
@@ -21,6 +32,17 @@ exports[`RemovalMessage > matches snapshot when saved is true 1`] = `
      from 
     Italian
     .
+  </p>
+</div>
+`;
+
+exports[`RemovalMessage > matches snapshot when the result is tooBig 1`] = `
+<div>
+  <p
+    class="error-message"
+    role="alert"
+  >
+    Couldn't remove 3. Bc4 from Italian, as it's still too big to save. Stay here and delete more moves.
   </p>
 </div>
 `;

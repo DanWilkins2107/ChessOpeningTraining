@@ -41,7 +41,7 @@ export function MoveTreeEditor({
   const {
     state,
     setState,
-    saveNow,
+    editNow,
     line,
     position,
     lock,
@@ -57,12 +57,13 @@ export function MoveTreeEditor({
   const [hoveredLine, setHoveredLine] = useState<number>();
   const {
     toolsOpen,
+    toolsHidden,
     toggleTools,
     commentInput,
     editComment,
-    newTree,
+    newTreeDialog,
     showMoves,
-  } = useEditingTools(state, setState, saveNow, locked);
+  } = useEditingTools(state, setState, editNow, locked);
 
   return (
     <MoveTreeLayout
@@ -103,10 +104,10 @@ export function MoveTreeEditor({
               <EditingTools
                 state={state}
                 setState={setState}
-                locked={locked}
+                hidden={toolsHidden}
                 open={toolsOpen}
                 onToggle={toggleTools}
-                newTree={newTree}
+                newTreeDialog={newTreeDialog}
                 moveTree={moveTree}
                 commentInput={commentInput}
               />

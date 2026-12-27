@@ -724,7 +724,7 @@ it('saves at once when asked, instead of after the second', async () => {
   edit(FIRST_EDIT);
 
   // When it is saved now
-  expect(await saveNow(FIRST_EDIT)).toBe(true);
+  expect(await saveNow(FIRST_EDIT)).toBe('saved');
 
   // Then it is sent once only
   await advance(AUTOSAVE_DELAY_MS * 5);
@@ -745,14 +745,14 @@ it('waits for the save in flight before saving now', async () => {
   // Then the newer edit is saved after it
   expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
   await finish(6);
-  expect(await saved).toBe(true);
+  expect(await saved).toBe('saved');
 });
 
 it('says when saving now fails, and still retries it', async () => {
   const save = vi.fn(nextVersion).mockRejectedValueOnce(TIMED_OUT);
   const { saveNow } = renderAutosave(save);
 
-  expect(await saveNow(FIRST_EDIT)).toBe(false);
+  expect(await saveNow(FIRST_EDIT)).toBe('failed');
 
   await advance(FIRST_RETRY_DELAY_MS);
   expect(save).toHaveBeenCalledTimes(2);
@@ -761,7 +761,7 @@ it('says when saving now fails, and still retries it', async () => {
 it('sends nothing when asked to save now while locked', async () => {
   const { save, saveNow } = await renderLockedAutosave(CHANGED_ELSEWHERE);
 
-  expect(await saveNow(SECOND_EDIT)).toBe(false);
+  expect(await saveNow(SECOND_EDIT)).toBe('conflict');
 
   expect(save).not.toHaveBeenCalled();
 });
@@ -774,9 +774,42 @@ it('sends nothing for an edit made after unmounting', async () => {
 
   // When an edit is made and saved now
   edit(FIRST_EDIT);
-  expect(await saveNow(FIRST_EDIT)).toBe(false);
+  expect(await saveNow(FIRST_EDIT)).toBe('failed');
 
   // Then it is not sent, even later
   await advance(AUTOSAVE_DELAY_MS * 5);
   expect(save).not.toHaveBeenCalled();
+});
+
+it.each([
+  ['conflict', CHANGED_ELSEWHERE],
+  ['tooBig', OVER_A_CAP],
+])("says '%s' when saving now fails for good", async (result, error) => {
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(error);
+  const { saveNow } = renderAutosave(save);
+
+  expect(await saveNow(FIRST_EDIT)).toBe(result);
+
+  await advance(ALL_RETRIES_MS);
+  expect(save).toHaveBeenCalledOnce();
+});
+
+it('saves now after a retry that is already running', async () => {
+  // Given a locked editor, with the user's retry in flight
+  const { save, saveNow, retry } = await renderLockedAutosave(TIMED_OUT);
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  await retry(FIRST_EDIT);
+
+  // When a newer edit is saved now, and the retry works
+  const saved = saveNow(SECOND_EDIT);
+  await act(async () => finish(5));
+
+  // Then the newer edit is saved after it
+  expect(await saved).toBe('saved');
+  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
 });

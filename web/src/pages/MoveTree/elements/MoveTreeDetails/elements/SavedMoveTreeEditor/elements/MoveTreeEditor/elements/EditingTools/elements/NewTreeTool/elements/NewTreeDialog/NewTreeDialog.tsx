@@ -5,13 +5,13 @@ import { NewTreeForm } from './elements/NewTreeForm/NewTreeForm';
 import { RemovalMessage } from './elements/RemovalMessage/RemovalMessage';
 import { useCreateFromLine } from './elements/useCreateFromLine/useCreateFromLine';
 import { lineRemoval } from './shared/lineRemoval/lineRemoval';
-import type { NewTree } from '../../../../../../shared/NewTree/NewTree';
+import type { NewTreeDialogControls } from '../../../../../../shared/NewTreeDialogControls/NewTreeDialogControls';
 import type { SourceTree } from '../../shared/SourceTree/SourceTree';
 import './NewTreeDialog.css';
 
 type NewTreeDialogProps = {
   source: SourceTree;
-  onRemoveLine: NewTree['onRemoveLine'];
+  onRemoveLine: NewTreeDialogControls['onRemoveLine'];
   onClose: () => void;
 };
 
@@ -24,32 +24,34 @@ export function NewTreeDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   // As it was on opening, since removing the line changes the current one.
   const [source] = useState(currentSource);
-  const { from, removed } = lineRemoval(source);
+  const { lineToFirstRemovedMove, removedMovesText } = lineRemoval(source);
   const {
     createMoveTree,
     pending,
     error,
     removeLine,
     setRemoveLine,
-    removalSaved,
+    removalResult,
     created,
-  } = useCreateFromLine(from, onRemoveLine);
+  } = useCreateFromLine(lineToFirstRemovedMove, onRemoveLine);
 
   // Closed rather than just unmounted, so focus returns to the New tree tool.
   const close = () => dialog.current?.close();
 
   return (
     <Modal ref={dialog} titleId={titleId} locked={pending} onClose={onClose}>
-      <h2 id={titleId} className="new-tree-dialog-title" aria-live="polite">
-        {created ? `${created.name} has been created` : 'New move tree'}
-      </h2>
-      {removalSaved !== undefined && (
-        <RemovalMessage
-          saved={removalSaved}
-          removed={removed}
-          treeName={source.name}
-        />
-      )}
+      <div className="new-tree-dialog-status" aria-live="polite">
+        <h2 id={titleId} className="new-tree-dialog-title">
+          {created ? `${created.name} has been created` : 'New move tree'}
+        </h2>
+        {removalResult && (
+          <RemovalMessage
+            result={removalResult}
+            removedMovesText={removedMovesText}
+            treeName={source.name}
+          />
+        )}
+      </div>
       {created ? (
         <NewTreeCreated moveTreeId={created.id} onStay={close} />
       ) : (

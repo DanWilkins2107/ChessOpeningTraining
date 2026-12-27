@@ -5,7 +5,7 @@ import { RemoveLineOption } from './RemoveLineOption';
 
 const renderOption = (line: string[], disabled = false) => {
   const onChange = vi.fn();
-  const { container } = render(
+  render(
     <RemoveLineOption
       source={{
         name: 'Italian Game',
@@ -20,7 +20,7 @@ const renderOption = (line: string[], disabled = false) => {
       onChange={onChange}
     />,
   );
-  return { container, onChange };
+  return onChange;
 };
 
 const removeSwitch = () =>
@@ -36,13 +36,13 @@ it.each([
     'Moves 1. e4 and the 3 moves after to the new tree. The existing tree will be empty.',
   ],
 ])('says what goes when removing %j', (line, hint) => {
-  const { container } = renderOption(line);
+  renderOption(line);
 
-  expect(container.querySelector('p')?.textContent).toBe(hint);
+  expect(removeSwitch()).toHaveAccessibleDescription(hint);
 });
 
 it('switches on', () => {
-  const { onChange } = renderOption(['e4']);
+  const onChange = renderOption(['e4']);
 
   fireEvent.click(removeSwitch());
 

@@ -5,7 +5,7 @@ import type { MoveTree } from '../../../../../../shared/MoveTree/MoveTree';
 import { currentLine } from '../../shared/currentLine/currentLine';
 import { deleteCurrentMove } from '../../shared/deleteCurrentMove/deleteCurrentMove';
 import type { EditorState } from '../../shared/EditorState/EditorState';
-import type { NewTree } from '../../shared/NewTree/NewTree';
+import type { NewTreeDialogControls } from '../../shared/NewTreeDialogControls/NewTreeDialogControls';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { CommentBox } from './elements/CommentBox/CommentBox';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
@@ -22,10 +22,10 @@ import './EditingTools.css';
 type EditingToolsProps = {
   state: EditorState;
   setState: SetEditorState;
-  locked?: boolean;
+  hidden?: boolean;
   open: boolean;
   onToggle: () => void;
-  newTree: NewTree;
+  newTreeDialog: NewTreeDialogControls;
   moveTree: MoveTree;
   commentInput?: RefObject<HTMLTextAreaElement | null>;
 };
@@ -33,15 +33,15 @@ type EditingToolsProps = {
 export function EditingTools({
   state,
   setState,
-  locked = false,
+  hidden = false,
   open,
   onToggle,
-  newTree,
+  newTreeDialog,
   moveTree,
   commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
-  if (locked) return null;
+  if (hidden) return null;
 
   const { tree, ply } = state;
   const line = currentLine(state);
@@ -85,7 +85,7 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
-              newTree={newTree}
+              newTreeDialog={newTreeDialog}
             />
             <ToolButton
               icon={DeleteIcon}

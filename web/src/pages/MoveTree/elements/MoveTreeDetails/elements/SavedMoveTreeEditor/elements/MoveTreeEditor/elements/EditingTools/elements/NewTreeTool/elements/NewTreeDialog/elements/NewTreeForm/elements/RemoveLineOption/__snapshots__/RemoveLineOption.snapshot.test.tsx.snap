@@ -13,6 +13,7 @@ exports[`RemoveLineOption > matches snapshot 1`] = `
     </label>
     <button
       aria-checked="false"
+      aria-describedby="_r_1_"
       class="toggle-switch"
       id="_r_0_"
       role="switch"
@@ -20,6 +21,7 @@ exports[`RemoveLineOption > matches snapshot 1`] = `
     />
     <p
       class="remove-line-option-hint"
+      id="_r_1_"
     >
       Removes 1. e4.
        The existing tree will be empty.

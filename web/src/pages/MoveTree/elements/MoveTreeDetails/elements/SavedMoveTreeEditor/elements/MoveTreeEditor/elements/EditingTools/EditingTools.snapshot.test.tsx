@@ -15,10 +15,10 @@ describe('EditingTools', () => {
         setState={() => {}}
         open
         onToggle={() => {}}
-        newTree={{
+        newTreeDialog={{
           open: false,
           onOpenChange: () => {},
-          onRemoveLine: async () => true,
+          onRemoveLine: async () => 'saved',
         }}
         moveTree={{
           name: 'Italian',

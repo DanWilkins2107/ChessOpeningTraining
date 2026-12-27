@@ -6,6 +6,7 @@ import {
   CONFLICT,
 } from '../../../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
+import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import type { SaveLock } from '../../../../shared/SaveLock/SaveLock';
 import {
   AUTOSAVE_DELAY_MS,
@@ -27,9 +28,10 @@ function createAutosave(
   let discarded: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
   let saving = false;
-  let saves = Promise.resolve();
+  let currentSave = Promise.resolve();
+  let tooBig: MoveNode[] | undefined;
   let failures = 0;
-  let locked = false;
+  let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
   let closed = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -78,14 +80,14 @@ function createAutosave(
   };
 
   const lock = (reason: SaveLock['reason']) => {
-    locked = true;
+    lockedBy = reason;
     cancel();
     showLock({ reason, busy: false });
   };
 
   const unlock = () => {
     failures = 0;
-    locked = false;
+    lockedBy = undefined;
     showLock(undefined);
   };
 
@@ -99,9 +101,12 @@ function createAutosave(
   const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
     if (code === CONFLICT) return lock('conflict');
     // Only an edit can fix moves that break a cap, so let the user make one.
-    if (code === CHECK_VIOLATION) return unlock();
+    if (code === CHECK_VIOLATION) {
+      tooBig = moves;
+      return unlock();
+    }
     failures += 1;
-    if (locked || failures >= MAX_FAILURES) return lock('failed');
+    if (lockedBy || failures >= MAX_FAILURES) return lock('failed');
     retryLater(moves);
   };
 
@@ -111,32 +116,39 @@ function createAutosave(
       return;
     }
     saving = true;
-    saves = saveInOrder(moves)
+    currentSave = saveInOrder(moves)
       .then(unlock, (error: PostgrestError) => onFailed(moves, error))
       .finally(() => {
         saving = false;
         const next = queued;
         queued = undefined;
-        if (next && !locked) send(next);
+        if (next && !lockedBy) send(next);
       });
   };
 
   const autosave = (moves: MoveNode[]) => {
     // Retrying or overwriting sends the latest moves, so this edit is kept.
     // Once the editor closes, a save could land after the tree is reopened.
-    if (locked || closed) return;
+    if (lockedBy || closed) return;
     cancel();
     queued = undefined;
     sendAfter(moves, AUTOSAVE_DELAY_MS);
   };
 
-  // Saves without waiting out the delay, and says whether that worked.
+  const resultOf = (moves: MoveNode[]): SaveResult => {
+    if (lastSaved.moves === moves) return 'saved';
+    if (tooBig === moves) return 'tooBig';
+    return lockedBy ?? 'failed';
+  };
+
+  // Saves without waiting out the delay, and says how that went.
   const saveNow = async (moves: MoveNode[]) => {
-    if (locked || closed) return false;
+    if (closed) return resultOf(moves);
     cancel();
-    send(moves);
-    while (saving) await saves;
-    return lastSaved.moves === moves;
+    // A lock leaves the next save to the user, unless one is already running.
+    if (!lockedBy || saving) send(moves);
+    while (saving) await currentSave;
+    return resultOf(moves);
   };
 
   const retry = (moves: MoveNode[]) => {

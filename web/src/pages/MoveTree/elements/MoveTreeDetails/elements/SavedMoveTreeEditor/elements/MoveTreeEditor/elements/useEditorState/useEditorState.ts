@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
+import type { EditNow } from '../../shared/EditNow/EditNow';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { useAutosave } from './elements/useAutosave/useAutosave';
@@ -40,10 +41,18 @@ export function useEditorState(
     show(next);
   };
 
+  // Saves without waiting out the delay. Goes ahead even while locked, as
+  // retrying or overwriting sends the latest moves.
+  const editNow: EditNow = (update) => {
+    const next = update(latest.current);
+    show(next);
+    return saveNow(next.tree);
+  };
+
   return {
     state,
     setState,
-    saveNow: () => saveNow(latest.current.tree),
+    editNow,
     line,
     position,
     lock,

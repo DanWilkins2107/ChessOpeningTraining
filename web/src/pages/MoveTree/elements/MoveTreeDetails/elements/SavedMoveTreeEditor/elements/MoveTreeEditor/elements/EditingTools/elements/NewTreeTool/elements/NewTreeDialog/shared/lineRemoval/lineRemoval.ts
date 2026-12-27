@@ -7,29 +7,31 @@ const countMoves = (moves: MoveNode[]): number =>
   moves.reduce((total, move) => total + 1 + countMoves(move.children), 0);
 
 // The line up to its first move that no other line uses.
-function firstUnsharedMove({ moves, line }: SourceTree): string[] {
-  const hasSiblings = (from: string[]) =>
-    movesAfter(moves, from.slice(0, -1)).length > 1;
-  let from = line;
-  while (from.length > 1 && !hasSiblings(from)) from = from.slice(0, -1);
-  return from;
+function lineToFirstUnsharedMove({ moves, line }: SourceTree): string[] {
+  const hasSiblings = (path: string[]) =>
+    movesAfter(moves, path.slice(0, -1)).length > 1;
+  let path = line;
+  while (path.length > 1 && !hasSiblings(path)) path = path.slice(0, -1);
+  return path;
 }
 
 // Removing the line takes out its moves that no other line uses, and every move
 // after it. All of them are in the new tree.
 export function lineRemoval(source: SourceTree) {
   const { moves, line } = source;
-  const from = firstUnsharedMove(source);
+  const lineToFirstRemovedMove = lineToFirstUnsharedMove(source);
   const last = lineMoveName(line);
   const range =
-    from.length === line.length ? last : `${lineMoveName(from)} to ${last}`;
+    lineToFirstRemovedMove.length === line.length
+      ? last
+      : `${lineMoveName(lineToFirstRemovedMove)} to ${last}`;
   const laterMoves = countMoves(movesAfter(moves, line));
   const later = laterMoves === 1 ? 'the move' : `the ${laterMoves} moves`;
 
   return {
-    from,
+    lineToFirstRemovedMove,
     hasLaterMoves: laterMoves > 0,
-    removed: laterMoves > 0 ? `${range} and ${later} after` : range,
-    emptiesTree: from.length === 1 && moves.length === 1,
+    removedMovesText: laterMoves > 0 ? `${range} and ${later} after` : range,
+    emptiesTree: lineToFirstRemovedMove.length === 1 && moves.length === 1,
   };
 }

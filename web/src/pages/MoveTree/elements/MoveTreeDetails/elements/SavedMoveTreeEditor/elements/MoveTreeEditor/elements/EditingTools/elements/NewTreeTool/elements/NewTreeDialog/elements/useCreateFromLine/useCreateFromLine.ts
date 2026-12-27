@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import type { NewTree } from '../../../../../../../../shared/NewTree/NewTree';
+import type { NewTreeDialogControls } from '../../../../../../../../shared/NewTreeDialogControls/NewTreeDialogControls';
+import type { SaveResult } from '../../../../../../../../shared/SaveResult/SaveResult';
 
 export function useCreateFromLine(
   lineToRemove: string[],
-  onRemoveLine: NewTree['onRemoveLine'],
+  onRemoveLine: NewTreeDialogControls['onRemoveLine'],
 ) {
   const [removeLine, setRemoveLine] = useState(false);
-  const [removalSaved, setRemovalSaved] = useState<boolean>();
+  const [removalResult, setRemovalResult] = useState<SaveResult>();
   const [created, setCreated] = useState<{ id: string; name: string }>();
   const creating = useCreateMoveTree(async (tree) => {
     // Saved before offering to go to the new tree, as leaving cancels autosave.
-    if (removeLine) setRemovalSaved(await onRemoveLine(lineToRemove));
+    if (removeLine) setRemovalResult(await onRemoveLine(lineToRemove));
     setCreated(tree);
   });
 
-  return { ...creating, removeLine, setRemoveLine, removalSaved, created };
+  return { ...creating, removeLine, setRemoveLine, removalResult, created };
 }

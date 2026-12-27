@@ -11,7 +11,10 @@ import {
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  CHECK_VIOLATION,
+  CONFLICT,
+} from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import {
   AUTOSAVE_DELAY_MS,
   FIRST_RETRY_DELAY_MS,
@@ -88,6 +91,11 @@ const currentMove = () =>
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
+
+const press = (name: string) =>
+  act(async () => {
+    fireEvent.click(nav(name));
+  });
 
 it('titles the board with the move tree name', async () => {
   await renderEditor();
@@ -677,23 +685,87 @@ it('keeps the dialog open when removing the line empties the tree', async () => 
   expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
 });
 
-const SAVE_TIMED_OUT = new PostgrestError({
-  code: '57014',
-  message: 'Failed',
-  details: '',
-  hint: '',
-});
+const rejectedSave = (code: string) =>
+  new PostgrestError({ code, message: 'Failed', details: '', hint: '' });
 
-it("says when the removal couldn't be saved yet", async () => {
+it.each([
+  ['57014', ' yet. Stay here to keep trying.'],
+  [
+    CHECK_VIOLATION,
+    ", as it's still too big to save. Stay here and delete more moves.",
+  ],
+])("says why the removal couldn't be saved: %s", async (code, why) => {
   stubCreatingTree();
   const save = await renderEditor(SICILIAN);
-  save.mockRejectedValueOnce(SAVE_TIMED_OUT);
+  save.mockRejectedValueOnce(rejectedSave(code));
 
   createTreeFrom(2);
 
   expect(within(await createdDialog()).getByRole('alert')).toHaveTextContent(
-    "Couldn't remove 1... c5 and the 2 moves after from Italian yet. Stay here to keep trying.",
+    `Couldn't remove 1... c5 and the 2 moves after from Italian${why}`,
   );
+});
+
+it('keeps the result on show when removing the line conflicts', async () => {
+  // Given another tab has changed the tree
+  stubCreatingTree();
+  const save = await renderEditor(SICILIAN);
+  save.mockRejectedValueOnce(rejectedSave(CONFLICT));
+
+  // When a new tree is created from c5, removing the line
+  createTreeFrom(2);
+
+  // Then it still says the tree was created, and why the line wasn't removed
+  expect(await createdDialog()).toHaveTextContent(
+    'from Italian, as it was edited somewhere else. Stay here to choose which version to keep.',
+  );
+
+  // And after staying, keeping this version removes the line, and the dialog
+  // doesn't come back
+  await press('Stay here');
+  expect(nav('Keep my version')).toBeEnabled();
+  expect(
+    screen.queryByRole('region', { name: 'Editing tools' }),
+  ).not.toBeInTheDocument();
+  await press('Keep my version');
+  expect(save).toHaveBeenLastCalledWith({
+    moves: [move('e4', move('e5'))],
+    version: 8,
+  });
+  expect(nav('New tree')).toBeInTheDocument();
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('still removes the line when an earlier edit locks the editor first', async () => {
+  // Given an edit that conflicts while the new tree is being created
+  const create = stubCreatingTree();
+  let finishCreating!: (response: Response) => void;
+  create.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finishCreating = resolve;
+    }),
+  );
+  const save = await renderEditor(SICILIAN);
+  await play('d2', 'd4');
+  save.mockRejectedValueOnce(rejectedSave(CONFLICT));
+  createTreeFrom(listedMoves().indexOf('c5'));
+  await vi.waitFor(() => expect(save).toHaveBeenCalledOnce(), 3000);
+
+  // When it has been created
+  await act(async () =>
+    finishCreating(
+      Response.json({ id: 'a1b2', name: 'Sicilian' }, { status: 201 }),
+    ),
+  );
+
+  // Then keeping this version saves without the line
+  expect(await createdDialog()).toHaveTextContent('edited somewhere else');
+  await press('Stay here');
+  await press('Keep my version');
+  expect(save).toHaveBeenLastCalledWith({
+    moves: [move('e4', move('e5')), move('d4')],
+    version: 8,
+  });
 });
 
 it("removes nothing when the new tree couldn't be created", async () => {
@@ -839,9 +911,7 @@ const MOVES_WITH_D4 = [SAVED, move('d4')];
 async function renderLockedEditor(code: string) {
   vi.useFakeTimers({ shouldAdvanceTime: true });
   const save = await renderEditor([SAVED]);
-  save.mockRejectedValue(
-    new PostgrestError({ code, message: 'Failed', details: '', hint: '' }),
-  );
+  save.mockRejectedValue(rejectedSave(code));
   await play('d2', 'd4');
   await act(() =>
     vi.advanceTimersByTimeAsync(
@@ -851,11 +921,6 @@ async function renderLockedEditor(code: string) {
   save.mockReset().mockResolvedValue(9);
   return save;
 }
-
-const press = (name: string) =>
-  act(async () => {
-    fireEvent.click(nav(name));
-  });
 
 it('turns editing off when saving keeps failing, but not browsing', async () => {
   // Given saves that keep failing
