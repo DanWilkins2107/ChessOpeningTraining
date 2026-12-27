@@ -704,10 +704,10 @@ exports[`PatternsDemo > matches snapshot 1`] = `
       <p
         class="patterns-demo-name"
       >
-        An opening move
+        Learn Openings
       </p>
       <p>
-        The knight comes out and attacks a pawn.
+        The best move is for the knight to attack the pawn.
       </p>
     </figcaption>
   </figure>
