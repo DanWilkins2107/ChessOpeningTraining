@@ -27,6 +27,11 @@ const targetSquares = (selected?: { moves: Move[] }) =>
 const boardClass = (interactive: boolean) =>
   interactive ? 'board board-interactive' : 'board';
 
+const pointersFor = <Pointers extends object>(
+  interactive: boolean,
+  pointerProps: Pointers,
+): Partial<Pointers> => (interactive ? pointerProps : {});
+
 type LoadedBoardProps = {
   position: Promise<string>;
   orientation: Side;
@@ -58,11 +63,12 @@ export function LoadedBoard({
     pickUp,
     drop: choose,
   });
-  const pointers: Partial<typeof pointerProps> = onMove ? pointerProps : {};
+  const interactive = onMove !== undefined;
+  const pointers = pointersFor(interactive, pointerProps);
 
   return (
     <div
-      className={boardClass(onMove !== undefined)}
+      className={boardClass(interactive)}
       onPointerDown={pointers.onPointerDown}
       onPointerMove={pointers.onPointerMove}
       onPointerUp={pointers.onPointerUp}

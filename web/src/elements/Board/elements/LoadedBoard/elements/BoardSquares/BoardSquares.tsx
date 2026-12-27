@@ -36,6 +36,25 @@ function squareClass(file: string, rank: number, hint?: string) {
   return ['board-square', shade, hint].filter(Boolean).join(' ');
 }
 
+type EdgeCoordinatesProps = { rank: number | false; file: string | false };
+
+function EdgeCoordinates({ rank, file }: EdgeCoordinatesProps) {
+  return (
+    <>
+      {rank && (
+        <span aria-hidden className="board-rank">
+          {rank}
+        </span>
+      )}
+      {file && (
+        <span aria-hidden className="board-file">
+          {file}
+        </span>
+      )}
+    </>
+  );
+}
+
 export function BoardSquares({
   files,
   ranks,
@@ -81,15 +100,11 @@ export function BoardSquares({
                 onFocus={focus.onFocus}
                 onKeyDown={focus.onKeyDown}
               >
-                {!hideCoordinates && column === 0 && (
-                  <span aria-hidden className="board-rank">
-                    {rank}
-                  </span>
-                )}
-                {!hideCoordinates && row === 7 && (
-                  <span aria-hidden className="board-file">
-                    {file}
-                  </span>
+                {!hideCoordinates && (
+                  <EdgeCoordinates
+                    rank={column === 0 && rank}
+                    file={row === 7 && file}
+                  />
                 )}
               </div>
             );
