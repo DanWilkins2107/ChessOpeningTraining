@@ -35,8 +35,9 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// The best first pick for each level comes first. All but the Italian Game are
-// placeholders until the real ones are written.
+// TODO 50b2aef3 2027-02-25: replace the placeholders with the real openings. Only
+// the Italian Game is written so far.
+// The best first pick for each level comes first.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
     id: 'najdorf',
@@ -107,6 +108,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
 ];
 
+// TODO 86c434b2 2027-02-25: replace these placeholders with the real endgames.
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',

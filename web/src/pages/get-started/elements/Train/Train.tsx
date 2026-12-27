@@ -3,6 +3,7 @@ import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMad
 
 type TrainProps = { tree: ReadyMadeMoveTree; onNext: () => void };
 
+// TODO 655ac2f4 2027-02-25: replace this bare step with a real first training.
 export function Train({ tree, onNext }: TrainProps) {
   return (
     <>
