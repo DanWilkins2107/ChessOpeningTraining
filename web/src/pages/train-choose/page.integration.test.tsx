@@ -47,7 +47,7 @@ it('says so when the repertoire fails to load', async () => {
 
   // Then it says the repertoire didn't load, under the page's title
   expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load your repertoire",
+    "Couldn't load your move trees",
   );
   expect(
     screen.getByRole('heading', { name: 'Select training content' }),

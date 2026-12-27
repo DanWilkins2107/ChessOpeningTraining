@@ -3,7 +3,7 @@
 exports[`RepertoireCardLoading > matches snapshot 1`] = `
 <div>
   <div
-    aria-label="Loading repertoire"
+    aria-label="Loading move trees"
     role="status"
   >
     <div

@@ -33,7 +33,7 @@ export function promptText({
         sideToPlay: side,
         heading: 'Your move',
         detail: `Play the line as ${SIDE_NAMES[side]}`,
-        question: 'Play the move from your repertoire.',
+        question: 'Play the move from your move tree.',
       };
     case 'otherColour':
       return {
@@ -48,7 +48,7 @@ export function promptText({
         ...split,
         sideToPlay: opponent,
         heading: `Find ${total} replies`,
-        detail: `${SIDE_NAMES[opponent]}'s moves in your repertoire`,
+        detail: `${SIDE_NAMES[opponent]}'s moves in your move trees`,
         question: `What can ${SIDE_NAMES[opponent]} play here?`,
       };
     case 'ownSplit':
