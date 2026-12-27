@@ -38,7 +38,7 @@ export function ExerciseSession({ exercises }: { exercises: ExercisePlay[] }) {
       }
       prompt={
         <ExercisePrompt
-          side={play.side}
+          play={play}
           results={results}
           moves={moves}
           state={state}

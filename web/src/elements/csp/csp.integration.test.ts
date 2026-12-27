@@ -7,6 +7,7 @@ import config from '../../../vite.config';
 import { STOCKFISH_URL } from '../../pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/startStockfish.constants';
 
 const ATTACKER = 'https://attacker.example';
+const CLOUDFLARE = 'https://challenges.cloudflare.com';
 const LICHESS = 'https://explorer.lichess.org';
 
 const app: InlineConfig = {
@@ -48,6 +49,14 @@ async function openProductionBuild() {
         blocked: event.blockedURI,
       }),
     ),
+  );
+  // mock-reason: Cloudflare is a live third party, and its widget keeps the
+  // network busy. The browser applies the policy before a request gets this far.
+  await page.route(`${CLOUDFLARE}/**`, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'document.body.dataset.captcha = "ran"',
+    }),
   );
   await page.goto(server.resolvedUrls!.local[0], { waitUntil: 'networkidle' });
   return { page, violations };
@@ -128,6 +137,50 @@ it('lets the app reach Supabase and the opening book but blocks requests anywher
     .toEqual([
       { directive: 'connect-src', blocked: expect.stringContaining(ATTACKER) },
     ]);
+});
+
+it('runs the captcha from Cloudflare', async () => {
+  // Given the production build loaded in Chromium
+  const { page, violations } = await openProductionBuild();
+  await page.evaluate(() => delete document.body.dataset.captcha);
+
+  // When a script and a frame are loaded from it
+  await page.evaluate(
+    (src) =>
+      Promise.all(
+        ['script', 'iframe'].map(
+          (tag) =>
+            new Promise((resolve, reject) => {
+              const element = document.createElement(tag);
+              element.onload = resolve;
+              element.onerror = reject;
+              element.setAttribute('src', src);
+              document.body.append(element);
+            }),
+        ),
+      ),
+    CLOUDFLARE,
+  );
+
+  // Then both load, within the policy
+  expect(await page.evaluate(() => document.body.dataset.captcha)).toBe('ran');
+  expect(violations).toEqual([]);
+});
+
+it('blocks a frame from another origin', async () => {
+  // Given the production build loaded in Chromium
+
+  // When a frame from another origin is injected
+  const violations = await violationsFrom((attacker) => {
+    const frame = document.createElement('iframe');
+    frame.src = attacker;
+    document.body.append(frame);
+  });
+
+  // Then it is blocked
+  expect(violations).toEqual([
+    { directive: 'frame-src', blocked: expect.stringContaining(ATTACKER) },
+  ]);
 });
 
 it('runs Stockfish', async () => {
