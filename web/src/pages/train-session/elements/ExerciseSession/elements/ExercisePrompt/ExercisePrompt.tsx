@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Button } from '../../../../../../shared/Button/Button';
 import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
@@ -18,6 +19,9 @@ type ExercisePromptProps = {
   feedback: LineFeedbackProps | undefined;
   onShowMove: () => void;
   onNext: () => void;
+  nextLabel?: string;
+  /** Sits between the feedback and the button. */
+  note?: ReactNode;
 };
 
 export function ExercisePrompt({
@@ -28,6 +32,8 @@ export function ExercisePrompt({
   feedback,
   onShowMove,
   onNext,
+  nextLabel = 'Next exercise',
+  note,
 }: ExercisePromptProps) {
   const text = promptText(play);
   const complete = state === 'complete';
@@ -47,10 +53,11 @@ export function ExercisePrompt({
         <FoundMoves results={results} left={play.toPlay.length} />
       )}
       <LineFeedback tone={message.tone} text={message.text} />
+      {note}
       {/* React keeps the same button element, and so its keyboard focus. */}
       {complete ? (
         <Button disabled={false} onClick={onNext}>
-          Next exercise
+          {nextLabel}
         </Button>
       ) : (
         <Button

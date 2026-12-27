@@ -1,0 +1,51 @@
+/* The other steps are a narrow column; the board needs the full width. */
+.get-started-step:has(.first-training) {
+  max-width: none;
+}
+
+.first-training .play-layout-board {
+  /* 9rem is the steps above the board, and the gaps around it. */
+  max-width: calc(100dvh - var(--header-height) - 9rem);
+}
+
+.first-training-reason {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Fills the panel, so Start sits where the later buttons do. */
+.prompt-title + .first-training-reason {
+  flex: 1;
+}
+
+/* Smaller once there's a result above it, so the panel fits the board. */
+.line-feedback + .first-training-reason {
+  font-size: var(--text-base);
+}
+
+@media (max-width: 760px) {
+  .get-started:has(.first-training) {
+    gap: var(--gap-md);
+  }
+
+  .first-training .play-layout {
+    row-gap: var(--gap-sm);
+  }
+
+  .first-training .play-layout-board {
+    justify-self: center;
+    width: 100%;
+    max-width: max(14rem, 100dvh - 31.5rem);
+  }
+
+  .first-training .play-layout-prompt {
+    padding-block: var(--gap-sm);
+    gap: var(--gap-sm);
+  }
+
+  .first-training-reason {
+    font-size: var(--text-base);
+  }
+}

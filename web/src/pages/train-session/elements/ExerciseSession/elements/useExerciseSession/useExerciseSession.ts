@@ -86,6 +86,7 @@ export function useExerciseSession(exercises: ExercisePlay[]) {
   };
 
   return {
+    index,
     trained,
     play,
     results,
