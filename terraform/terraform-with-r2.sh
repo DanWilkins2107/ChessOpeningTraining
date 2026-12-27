@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs Terraform connected to its state in Cloudflare R2, e.g. ./with-r2.sh plan
+# Runs Terraform connected to its state in Cloudflare R2, e.g. ./terraform-with-r2.sh plan
 # Terraform only reads the R2 key and address from AWS_ names, so map ours here.
 set -euo pipefail
 

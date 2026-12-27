@@ -1,6 +1,6 @@
 terraform {
   # Cloudflare R2, through its S3-compatible API. The address holds the
-  # account ID, so with-r2.sh builds it from CLOUDFLARE_ACCOUNT_ID instead.
+  # account ID, so terraform-with-r2.sh builds it from CLOUDFLARE_ACCOUNT_ID instead.
   backend "s3" {
     bucket       = "chess-terraform-state"
     key          = "terraform.tfstate"
