@@ -5,13 +5,21 @@ import './Modal.css';
 type ModalProps = {
   ref: RefObject<HTMLDialogElement | null>;
   titleId: string;
+  detailId?: string;
   // Keeps it open, whichever way the user tries to close it.
   locked: boolean;
   onClose: () => void;
   children: ReactNode;
 };
 
-export function Modal({ ref, titleId, locked, onClose, children }: ModalProps) {
+export function Modal({
+  ref,
+  titleId,
+  detailId,
+  locked,
+  onClose,
+  children,
+}: ModalProps) {
   const pressedBackdrop = useRef(false);
 
   useEffect(() => ref.current?.showModal(), [ref]);
@@ -21,6 +29,7 @@ export function Modal({ ref, titleId, locked, onClose, children }: ModalProps) {
       ref={ref}
       className="modal"
       aria-labelledby={titleId}
+      aria-describedby={detailId}
       onClose={onClose}
       // Chrome lets repeated Escapes past onCancel, and closedby stops that.
       // Browsers without closedby still have onCancel.

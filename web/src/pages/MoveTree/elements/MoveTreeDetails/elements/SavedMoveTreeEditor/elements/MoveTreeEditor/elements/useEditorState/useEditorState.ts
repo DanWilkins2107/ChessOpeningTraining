@@ -40,11 +40,16 @@ export function useEditorState(
     return openAtLastMove ? goToEnd(start) : start;
   });
   const { line, position } = useCurrentPosition(state);
-  const { lock, autosave, retry, overwrite, revert } = useAutosave(
-    saved,
-    save,
-    fetchVersion,
-  );
+  const {
+    lock,
+    autosave,
+    retry,
+    overwrite,
+    revert,
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
+  } = useAutosave(saved, save, fetchVersion);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
   const [shownCapError, setShownCapError] = useState<ShownCapError>();
@@ -84,5 +89,8 @@ export function useEditorState(
       dismissCapError();
       show(atStart(revert()));
     },
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
   };
 }
