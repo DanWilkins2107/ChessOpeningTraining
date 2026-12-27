@@ -8,6 +8,7 @@ import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
 import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import { RepertoireRow } from '../../shared/RepertoireRow/RepertoireRow';
 import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
@@ -28,6 +29,8 @@ export function FolderItem({
   refetch,
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
+  // Undefined until first opened, so the pencil only takes focus on closing.
+  const [renaming, setRenaming] = useState<boolean>();
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
@@ -54,25 +57,37 @@ export function FolderItem({
         data-tree-id={id}
         data-tree-parent={parent_id}
       >
-        <RepertoireRow
-          item={{ id, kind: 'folder' }}
-          open={expanded}
-          actions={
-            <FolderActions
-              folderName={name}
-              naming={expanded ? naming : undefined}
-              closed={closed}
-              onToggle={toggleNaming}
-            />
-          }
-        >
-          <FolderToggle
+        {renaming ? (
+          <RenameFolderForm
+            id={id}
             name={name}
             expanded={expanded}
-            controls={childrenId}
-            onToggle={() => setExpanded(!expanded)}
+            onRenamed={refetch}
+            onClose={() => setRenaming(false)}
           />
-        </RepertoireRow>
+        ) : (
+          <RepertoireRow
+            item={{ id, kind: 'folder' }}
+            open={expanded}
+            actions={
+              <FolderActions
+                folderName={name}
+                naming={expanded ? naming : undefined}
+                closed={closed}
+                onToggle={toggleNaming}
+                renamed={renaming === false}
+                onRename={() => setRenaming(true)}
+              />
+            }
+          >
+            <FolderToggle
+              name={name}
+              expanded={expanded}
+              controls={childrenId}
+              onToggle={() => setExpanded(!expanded)}
+            />
+          </RepertoireRow>
+        )}
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>

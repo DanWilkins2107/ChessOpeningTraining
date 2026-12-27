@@ -2,6 +2,7 @@ import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { NewSubfolderIcon } from './elements/NewSubfolderIcon/NewSubfolderIcon';
 import { PlusIcon } from '../../../../../../shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from '../../../../../../shared/RepertoireAction/RepertoireAction';
+import { RenameButton } from '../../../../../../../../../../shared/RenameButton/RenameButton';
 import './FolderActions.css';
 
 type FolderActionsProps = {
@@ -9,6 +10,8 @@ type FolderActionsProps = {
   naming?: NamedItem;
   closed?: NamedItem;
   onToggle: (item: NamedItem) => void;
+  renamed: boolean;
+  onRename: () => void;
 };
 
 export function FolderActions({
@@ -16,6 +19,8 @@ export function FolderActions({
   naming,
   closed,
   onToggle,
+  renamed,
+  onRename,
 }: FolderActionsProps) {
   return (
     <div className="folder-actions">
@@ -37,6 +42,7 @@ export function FolderActions({
       >
         <NewSubfolderIcon />
       </RepertoireAction>
+      <RenameButton name={folderName} focus={renamed} onClick={onRename} />
     </div>
   );
 }
