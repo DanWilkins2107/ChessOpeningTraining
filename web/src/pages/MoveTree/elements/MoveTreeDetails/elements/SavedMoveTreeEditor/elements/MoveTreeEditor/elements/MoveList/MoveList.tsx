@@ -10,7 +10,8 @@ import './MoveList.css';
 type MoveListProps = {
   state: EditorState;
   setState: SetEditorState;
-  onEditComment: (line: string[]) => void;
+  // Left out while editing is off.
+  onEditComment?: (line: string[]) => void;
 };
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
@@ -71,7 +72,8 @@ export function MoveList({ state, setState, onEditComment }: MoveListProps) {
       type="button"
       className="move-list-comment"
       aria-label={`Edit comment on ${label}: ${comment}`}
-      onClick={() => onEditComment(line)}
+      aria-disabled={onEditComment ? undefined : true}
+      onClick={() => onEditComment?.(line)}
     >
       {comment}
     </button>

@@ -59,7 +59,7 @@ exports[`FolderOption > matches snapshot 1`] = `
       </div>
       <div
         aria-hidden="true"
-        class="folder-reveal"
+        class="reveal"
         inert=""
       >
         <ul

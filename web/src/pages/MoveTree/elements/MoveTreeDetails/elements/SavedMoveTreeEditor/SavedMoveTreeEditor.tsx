@@ -1,4 +1,5 @@
 import { useMoves } from './shared/useMoves/useMoves';
+import { fetchMovesVersion } from './elements/fetchMovesVersion/fetchMovesVersion';
 import { useSaveMoves } from './elements/useSaveMoves/useSaveMoves';
 import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
 import { MoveTreeLoading } from '../../../../shared/MoveTreeLoading/MoveTreeLoading';
@@ -25,6 +26,7 @@ export function SavedMoveTreeEditor({
       moveTree={moveTree}
       saved={saved}
       save={save}
+      fetchVersion={() => fetchMovesVersion(id)}
       refetch={refetch}
     />
   );
