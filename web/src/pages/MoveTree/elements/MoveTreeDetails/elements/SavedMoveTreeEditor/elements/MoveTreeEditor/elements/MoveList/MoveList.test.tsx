@@ -198,6 +198,20 @@ it('asks to edit the comment that is clicked', () => {
   expect(onEditComment).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
 });
 
+it('turns comment buttons off while they cannot be edited', () => {
+  render(
+    <MoveList
+      state={editorState([{ ...move('e4'), comment: 'Best by test' }], [])}
+      setState={() => {}}
+    />,
+  );
+
+  expect(screen.getByRole('button', { name: /^Edit comment/ })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
+});
+
 it('writes a comment in a deep sideline inline', () => {
   // Given a comment on 3. Nc3, four sidelines deep
   const tree = [

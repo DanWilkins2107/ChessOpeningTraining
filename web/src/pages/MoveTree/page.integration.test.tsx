@@ -189,29 +189,41 @@ it('reopens with moves saved elsewhere since it was last open', async () => {
   ).not.toBeInTheDocument();
 });
 
-it('saves each edit, one after another', async () => {
-  // Given a signed-in owner on 1. e4 in a move tree of theirs
+async function openOwnTree(moves: MoveNode[]) {
   await moveTreeOwner.signIn();
   const client = await moveTreeOwner.signedInClient();
   const { data, error } = await client
     .from('move_trees')
-    .insert({ name: 'Open game', side: 'white', moves: [move('e4')] })
+    .insert({ name: 'Open game', side: 'white', moves })
     .select('id')
     .single();
   if (error) throw error;
-  const expectStored = (moves: MoveNode[]) =>
+  const expectStored = (stored: MoveNode[]) =>
     vi.waitFor(
       async () => {
-        const stored = await client
+        const row = await client
           .from('move_trees')
           .select('moves')
           .eq('id', data.id)
           .single();
-        expect(stored.data?.moves).toEqual(moves);
+        expect(row.data?.moves).toEqual(stored);
       },
       { timeout: 5000, interval: 200 },
     );
+  const saveElsewhere = async (saved: MoveNode[]) => {
+    const { error: saveError } = await client
+      .from('move_trees')
+      .update({ moves: saved })
+      .eq('id', data.id);
+    if (saveError) throw saveError;
+  };
   await renderPageAt(`/tree/${data.id}`);
+  return { expectStored, saveElsewhere };
+}
+
+it('saves each edit, one after another', async () => {
+  // Given a signed-in owner on 1. e4 in a move tree of theirs
+  const { expectStored } = await openOwnTree([move('e4')]);
   fireEvent.click(await screen.findByRole('button', { name: '1. e4' }));
 
   // When e5 is played
@@ -224,6 +236,29 @@ it('saves each edit, one after another', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Editing tools' }));
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
   await expectStored([move('e4')]);
+}, 15_000);
+
+it('keeps this version over moves saved elsewhere, once asked to', async () => {
+  // Given a move tree on 1. e4, since changed in another tab
+  const { expectStored, saveElsewhere } = await openOwnTree([move('e4')]);
+  fireEvent.click(await screen.findByRole('button', { name: '1. e4' }));
+  await saveElsewhere([move('d4')]);
+
+  // When e5 is played, then nothing is overwritten
+  await playOnBoard('e7', 'e5');
+  const keep = await screen.findByRole(
+    'button',
+    { name: 'Keep my version' },
+    { timeout: 5000 },
+  );
+  await expectStored([move('d4')]);
+
+  // And keeping this version saves it and turns editing back on
+  fireEvent.click(keep);
+  await expectStored([move('e4', move('e5'))]);
+  await vi.waitFor(() =>
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument(),
+  );
 }, 15_000);
 
 it.each([
