@@ -18,13 +18,13 @@ function lineToFirstUnsharedMove({ moves, line }: SourceTree): string[] {
 // Removing the line takes out its moves that no other line uses, and every move
 // after it. All of them are in the new tree.
 export function lineRemoval(source: SourceTree) {
-  const { moves, line } = source;
+  const { moves, line, startFen } = source;
   const lineToFirstRemovedMove = lineToFirstUnsharedMove(source);
-  const last = lineMoveName(line);
+  const last = lineMoveName(line, startFen);
   const range =
     lineToFirstRemovedMove.length === line.length
       ? last
-      : `${lineMoveName(lineToFirstRemovedMove)} to ${last}`;
+      : `${lineMoveName(lineToFirstRemovedMove, startFen)} to ${last}`;
   const laterMoveCount = countMoves(movesAfter(moves, line));
   const laterMovesText =
     laterMoveCount === 1 ? 'the move' : `the ${laterMoveCount} moves`;

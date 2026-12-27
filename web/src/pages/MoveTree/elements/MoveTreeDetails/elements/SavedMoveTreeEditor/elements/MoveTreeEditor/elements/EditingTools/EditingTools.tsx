@@ -99,6 +99,7 @@ export function EditingTools({
           <CommentBox
             key={line.join(' ')}
             line={line}
+            startFen={moveTree.start_fen}
             comment={findMoveNode(tree, line)?.comment ?? ''}
             onComment={(text) =>
               changeTree((moves, to) => setMoveComment(moves, to, text))

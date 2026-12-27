@@ -24,9 +24,10 @@ export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
   fetchVersion: () => Promise<number>,
+  startFen?: string | null,
 ) {
   const [state, setShownState] = useState(() => atStart(saved.moves));
-  const { line, position } = useCurrentPosition(state);
+  const { line, position } = useCurrentPosition(state, startFen);
   const {
     lock,
     autosave,

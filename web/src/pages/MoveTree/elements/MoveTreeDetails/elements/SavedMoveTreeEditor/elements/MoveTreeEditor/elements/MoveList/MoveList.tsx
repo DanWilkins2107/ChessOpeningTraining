@@ -10,6 +10,7 @@ import './MoveList.css';
 type MoveListProps = {
   state: EditorState;
   setState: SetEditorState;
+  startFen?: string | null;
   // Left out while editing is off.
   onEditComment?: (line: string[]) => void;
 };
@@ -39,7 +40,12 @@ const PAREN_CLASS = {
   closeBracket: 'move-list-paren move-list-paren-close',
 };
 
-export function MoveList({ state, setState, onEditComment }: MoveListProps) {
+export function MoveList({
+  state,
+  setState,
+  startFen,
+  onEditComment,
+}: MoveListProps) {
   const { tree } = state;
   const currentMove = useRef<HTMLButtonElement>(null);
   const currentKey = lineKey(currentLine(state));
@@ -129,5 +135,7 @@ export function MoveList({ state, setState, onEditComment }: MoveListProps) {
     );
   };
 
-  return <div className="move-list">{moveListItems(tree).map(item)}</div>;
+  return (
+    <div className="move-list">{moveListItems(tree, startFen).map(item)}</div>
+  );
 }

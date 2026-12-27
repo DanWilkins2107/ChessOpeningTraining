@@ -1,13 +1,18 @@
 import { expect, it } from 'vitest';
 import type { MoveNode } from '../../../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../../../../../../../../../tests-shared/moveNode';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../../../../../tests-shared/startPosition';
 import { lineRemoval } from './lineRemoval';
 
-const removalOf = (moves: MoveNode[], line: string[]) =>
+const removalOf = (
+  moves: MoveNode[],
+  line: string[],
+  startFen: string | null = null,
+) =>
   lineRemoval({
     name: 'Italian Game',
     side: 'white',
-    startFen: null,
+    startFen,
     folderId: null,
     moves,
     line,
@@ -65,5 +70,13 @@ it('leaves the other first moves', () => {
   expect(removalOf(moves, ['e4', 'e5'])).toMatchObject({
     lineToFirstRemovedMove: ['e4'],
     emptiesTree: false,
+  });
+});
+
+it('numbers the moves on from a start FEN', () => {
+  const moves = [move('Nf6', move('d4'))];
+
+  expect(removalOf(moves, ['Nf6', 'd4'], BLACK_MOVE_4_FEN)).toMatchObject({
+    removedMovesText: '4... Nf6 to 5. d4',
   });
 });

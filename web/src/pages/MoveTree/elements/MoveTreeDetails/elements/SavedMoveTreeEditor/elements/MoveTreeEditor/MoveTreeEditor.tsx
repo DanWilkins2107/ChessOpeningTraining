@@ -39,7 +39,7 @@ export function MoveTreeEditor({
   fetchVersion,
   refetch,
 }: MoveTreeEditorProps) {
-  const { name, side } = moveTree;
+  const { name, side, start_fen: startFen } = moveTree;
   const {
     state,
     setState,
@@ -54,10 +54,10 @@ export function MoveTreeEditor({
     stopCountingAsUnsaved,
     isUnsaved,
     saveNow,
-  } = useEditorState(saved, save, fetchVersion);
+  } = useEditorState(saved, save, fetchVersion, startFen);
   const locked = lock !== undefined;
   const play = (move: string | PartialMove) =>
-    setState((current) => playInEditor(current, move));
+    setState((current) => playInEditor(current, move, startFen));
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
@@ -126,12 +126,13 @@ export function MoveTreeEditor({
               <MoveList
                 state={state}
                 setState={setState}
+                startFen={startFen}
                 onEditComment={editComment}
               />
             </>
           ) : undefined
         }
-        book={<BookPanel line={line} onPlay={play} />}
+        book={<BookPanel line={line} startFen={startFen} onPlay={play} />}
         engine={
           <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
         }
