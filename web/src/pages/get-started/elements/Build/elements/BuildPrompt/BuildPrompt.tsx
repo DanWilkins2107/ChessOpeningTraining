@@ -36,7 +36,13 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
         />
       </div>
       {wrong && <ErrorMessage>Not that one. Follow the arrow.</ErrorMessage>}
-      <div className="build-prompt-tree" data-wrong={wrong}>
+      <div
+        role="region"
+        aria-label="Your move tree"
+        tabIndex={0}
+        className="build-prompt-tree"
+        data-wrong={wrong}
+      >
         <MoveList
           tree={treeOfLines(linesSoFar)}
           line={moves}
