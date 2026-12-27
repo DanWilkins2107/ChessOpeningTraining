@@ -1,20 +1,20 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { createQueryClient } from '../../../../../../elements/createQueryClient/createQueryClient';
-import { LoadBoundary } from '../../../../../../shared/LoadBoundary/LoadBoundary';
-import { authSettled } from '../../../../../../tests-shared/authSettled';
-import { holdFirstRequest } from '../../../../tests-shared/heldRequest';
+import { createQueryClient } from '../../../../../../../../../../elements/createQueryClient/createQueryClient';
+import { LoadBoundary } from '../../../../../../../../../../shared/LoadBoundary/LoadBoundary';
+import { authSettled } from '../../../../../../../../../../tests-shared/authSettled';
+import { holdFirstRequest } from '../../../../../../../../tests-shared/heldRequest';
 import {
   LOADING,
   LoadError,
   Loading,
-} from '../../../../../../tests-shared/loadStates';
+} from '../../../../../../../../../../tests-shared/loadStates';
 import {
   isProfilesRequest,
   turnOffSettingFor,
-} from '../../../../tests-shared/profiles';
-import { registerTestUser } from '../../../../../../tests-shared/testUser';
+} from '../../../../../../../../tests-shared/profiles';
+import { registerTestUser } from '../../../../../../../../../../tests-shared/testUser';
 import { useProfileSettings } from './useProfileSettings';
 
 const animating = registerTestUser();

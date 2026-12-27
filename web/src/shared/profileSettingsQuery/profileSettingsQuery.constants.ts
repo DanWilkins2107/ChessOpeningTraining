@@ -8,3 +8,10 @@ export const PROFILE_SETTING_LABELS: Record<ProfileSetting, string> = {
   animate_pieces: 'Animate pieces',
   show_move_hints: 'Show move hints',
 };
+
+export type ProfileSettingValues = Record<ProfileSetting, boolean>;
+
+export const DEFAULT_PROFILE_SETTINGS: ProfileSettingValues = {
+  animate_pieces: true,
+  show_move_hints: true,
+};

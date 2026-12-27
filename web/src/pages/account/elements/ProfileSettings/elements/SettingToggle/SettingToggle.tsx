@@ -3,7 +3,7 @@ import { SettingNote } from './elements/SettingNote/SettingNote';
 import { SettingRow } from './elements/SettingRow/SettingRow';
 import { SettingSwitch } from './elements/SettingSwitch/SettingSwitch';
 import { SettingSwitchLoading } from './elements/SettingSwitchLoading/SettingSwitchLoading';
-import type { ProfileSetting } from '../../shared/useProfileSettings/useProfileSettings.constants';
+import type { ProfileSetting } from '../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { useSaveProfileSetting } from './elements/useSaveProfileSetting/useSaveProfileSetting';
 
 type SettingToggleProps = { setting: ProfileSetting };
