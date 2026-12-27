@@ -1,7 +1,10 @@
 import { PostgrestError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import {
+  leaves,
+  move,
+} from '../../../../../../../../../../tests-shared/moveNode';
 import { CONFLICT } from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
@@ -40,6 +43,43 @@ it('builds each edit on the one before, even between renders', async () => {
   expect(result.current.state.tree).toEqual(edited);
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
   expect(save.mock.calls).toEqual([[{ moves: edited, version: 3 }]]);
+});
+
+it('refuses an edit over a cap, saving nothing, until one is within it', async () => {
+  // Given an editor at the 1000-line cap
+  const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
+  const full = leaves(1000);
+  const { result } = renderHook(() =>
+    useEditorState({ moves: full, version: 3 }, save, async () => 3),
+  );
+  const update = (change: (current: EditorState) => EditorState) => {
+    let refused;
+    act(() => {
+      refused = result.current.setState(change);
+    });
+    return refused;
+  };
+
+  // When another line is added
+  const refused = update(add('d4'));
+
+  // Then it isn't made or saved, and the cap is given
+  expect(refused).toBe('lines');
+  expect(result.current.state.tree).toBe(full);
+  expect(result.current.capError.shownCapError?.cap).toBe('lines');
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save).not.toHaveBeenCalled();
+
+  // And stepping through the moves keeps the error
+  update((current) => ({ ...current, path: ['m0'], ply: 1 }));
+  expect(result.current.capError.shownCapError?.cap).toBe('lines');
+
+  // And an edit within the cap is made and saved, and clears it
+  const fewer = full.slice(1);
+  expect(update((current) => ({ ...current, tree: fewer }))).toBeUndefined();
+  expect(result.current.capError.shownCapError).toBeUndefined();
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save.mock.calls).toEqual([[{ moves: fewer, version: 3 }]]);
 });
 
 async function renderLockedState() {
@@ -118,4 +158,32 @@ it('goes back to the saved moves, at the start, on reverting', async () => {
   expect(save.mock.calls).toEqual([
     [{ moves: [move('e4'), move('c4')], version: 3 }],
   ]);
+});
+
+it('clears a cap error on reverting', async () => {
+  // Given an edit refused over a cap, then a save that locks the editor
+  const save = vi.fn().mockRejectedValue(
+    new PostgrestError({
+      code: CONFLICT,
+      message: 'Changed',
+      details: '',
+      hint: '',
+    }),
+  );
+  const { result } = renderHook(() =>
+    useEditorState({ moves: leaves(999), version: 3 }, save, async () => 8),
+  );
+  act(() => {
+    result.current.setState(add('d4'));
+    result.current.setState(add('c4'));
+  });
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(result.current.lock).toBeDefined();
+  expect(result.current.capError.shownCapError).toBeDefined();
+
+  // When reverting
+  act(() => result.current.revertToSaved());
+
+  // Then the error goes too
+  expect(result.current.capError.shownCapError).toBeUndefined();
 });
