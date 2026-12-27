@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import './FolderReveal.css';
+import './Reveal.css';
 
-export function FolderReveal({
+export function Reveal({
   open,
   children,
 }: {
@@ -10,7 +10,7 @@ export function FolderReveal({
 }) {
   return (
     <div
-      className={open ? 'folder-reveal folder-reveal-open' : 'folder-reveal'}
+      className={open ? 'reveal reveal-open' : 'reveal'}
       inert={!open}
       aria-hidden={!open}
     >
