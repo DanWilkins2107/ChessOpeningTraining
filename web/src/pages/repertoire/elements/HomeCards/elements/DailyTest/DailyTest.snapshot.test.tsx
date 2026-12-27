@@ -6,7 +6,7 @@ import { authUserQuery } from '../../../../../../shared/authUserQuery/authUserQu
 import { buildUser } from '../../../../../../tests-shared/buildUser';
 import { createQueryClient } from '../../../../../../elements/createQueryClient/createQueryClient';
 import { localDay } from '../../../../../../shared/localDay/localDay';
-import { DAILY_TEST_QUERY_KEY } from '../../shared/dailyTestQuery/dailyTestQuery.constants';
+import { DAILY_TEST_QUERY_KEY } from '../../../../../../shared/dailyTestQuery/dailyTestQuery.constants';
 import { DailyTest } from './DailyTest';
 
 describe('DailyTest', () => {
