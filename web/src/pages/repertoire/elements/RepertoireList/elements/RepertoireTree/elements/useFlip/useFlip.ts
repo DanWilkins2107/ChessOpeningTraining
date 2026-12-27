@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../../../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
@@ -20,7 +21,7 @@ export function useFlip(
     const rects = before.current;
     before.current = null;
     if (rects === null) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     for (const row of treeRows()) slide(row, rects.get(keyOf(row)));
   }, [folders, moveTrees]);
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -44,6 +45,7 @@ export function MoveTreeEditor({
     setState,
     line,
     position,
+    capError,
     lock,
     retrySave,
     overwriteSaved,
@@ -91,6 +93,10 @@ export function MoveTreeEditor({
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
+          <CapErrorNotice
+            error={capError.shownCapError}
+            onDismiss={capError.dismiss}
+          />
           <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
         </div>
       }
