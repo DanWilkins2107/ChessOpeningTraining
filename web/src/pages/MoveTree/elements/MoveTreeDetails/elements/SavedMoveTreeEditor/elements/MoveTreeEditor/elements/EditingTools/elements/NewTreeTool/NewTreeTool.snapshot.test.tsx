@@ -14,6 +14,7 @@ describe('NewTreeTool', () => {
           moves: [],
           line: ['e4'],
         }}
+        onCreated={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();
