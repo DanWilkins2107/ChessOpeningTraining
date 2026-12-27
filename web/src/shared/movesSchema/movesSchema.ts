@@ -2,9 +2,10 @@ import { z } from '../../z';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
 import { maxCommentLength } from '../maxCommentLength/maxCommentLength';
 import type { MoveNode } from '../MoveNode/MoveNode';
-
-const MAX_PLIES_PER_LINE = 600;
-const MAX_LINES = 1000;
+import {
+  MAX_LINES,
+  MAX_PLIES_PER_LINE,
+} from '../movesCaps/movesCaps.constants';
 
 const moveNodeSchema: z.ZodType<MoveNode> = z.strictObject({
   san: z.string(),

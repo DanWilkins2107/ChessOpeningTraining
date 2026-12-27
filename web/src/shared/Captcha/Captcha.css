@@ -1,0 +1,36 @@
+/* Turnstile's flexible widget is this tall and never narrower than 300px. Every
+   state matches it, so the submit button never moves. On a small phone,
+   centring it in the form's column spills it evenly into the card's padding. */
+.captcha {
+  position: relative;
+  width: max(100%, 300px);
+  align-self: center;
+  border-radius: var(--radius-sm);
+}
+
+.captcha-loading,
+.captcha-failed {
+  height: 65px;
+  border-radius: var(--radius-sm);
+}
+
+/* Covers the space the widget is about to fill. */
+.captcha-loading {
+  position: absolute;
+  inset: 0;
+}
+
+.captcha-failed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border: 1px solid var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.captcha-failed .button {
+  flex-shrink: 0;
+}

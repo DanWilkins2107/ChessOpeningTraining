@@ -33,6 +33,7 @@
     "check:full": "npm run db:test:start && npm run db:types && npm run check && npm run test:coverage && npm run fallow"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "^1.7.0",
     "@supabase/supabase-js": "^2.116.0",
     "@tanstack/react-query": "^5.104.0",
     "chess.ts": "^0.16.2",

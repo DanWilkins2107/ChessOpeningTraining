@@ -5,7 +5,11 @@ import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences';
 import type { Side } from '../../../../../../shared/Side/Side';
 
-export const enumerateLines = (side: Side, tree: MoveNode[]): Exercise[] =>
+export const enumerateLines = (
+  side: Side,
+  tree: MoveNode[],
+  startFen: string,
+): Exercise[] =>
   mapMovesToLineArray(tree)
-    .filter((path) => ownConfidences(side, tree, path).length > 0)
-    .map((path) => ({ type: 'line', side, path }));
+    .filter((path) => ownConfidences(side, tree, path, startFen).length > 0)
+    .map((path) => ({ type: 'line', side, startFen, path }));

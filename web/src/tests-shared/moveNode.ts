@@ -21,3 +21,9 @@ export const chosenTree = (
 
 export const leaves = (count: number) =>
   Array.from({ length: count }, (_, index) => move(`m${index}`));
+
+export const longLine = (plies: number) =>
+  Array.from({ length: plies }).reduce<MoveNode[]>(
+    (children) => [move('e4', ...children)],
+    [],
+  );

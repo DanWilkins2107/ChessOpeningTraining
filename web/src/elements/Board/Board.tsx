@@ -9,6 +9,7 @@ export function Board({
   animatePieces,
   showMoveHints,
   onMove,
+  children,
 }: ComponentProps<typeof LoadedBoard>) {
   return (
     <LoadBoundary Loading={BoardLoading} LoadError={BoardLoading}>
@@ -18,7 +19,9 @@ export function Board({
         animatePieces={animatePieces}
         showMoveHints={showMoveHints}
         onMove={onMove}
-      />
+      >
+        {children}
+      </LoadedBoard>
     </LoadBoundary>
   );
 }

@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CapErrorNotice > matches snapshot 1`] = `
+<div>
+  <div
+    class="cap-error-notice"
+    role="alert"
+  >
+    <div
+      class="cap-error-notice-text"
+    >
+      <p
+        class="cap-error-notice-title"
+      >
+        A move tree can have at most 1000 lines
+      </p>
+      <p>
+        We haven't added your last change. 
+        Create a new move tree to add more.
+      </p>
+    </div>
+    <button
+      aria-label="Dismiss"
+      class="icon-button"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="close-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M6 6l12 12M18 6L6 18"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;

@@ -1,0 +1,35 @@
+name: terraform
+
+on:
+  pull_request:
+    paths:
+      - terraform/**
+      - .github/workflows/terraform.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          # Keep in step with terraform/versions.tf.
+          terraform_version: 1.17.3
+
+      - run: terraform fmt -check -diff -recursive
+
+      # No backend, so this needs no secrets and never connects to R2.
+      - run: terraform init -backend=false -input=false
+
+      - run: terraform validate

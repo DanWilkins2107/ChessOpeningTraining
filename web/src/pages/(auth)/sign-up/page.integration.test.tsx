@@ -2,6 +2,10 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
 import {
+  holdCaptcha,
+  passCaptchaWith,
+} from '../../../tests-shared/captchaChecks';
+import {
   fillCredentials,
   submitCredentials,
 } from '../../../tests-shared/credentialsForm';
@@ -31,11 +35,13 @@ const typePassword = (password: string) =>
     target: { value: password },
   });
 
-const unmetRules = () =>
-  within(screen.getByRole('list', { name: 'Password needs' }))
+function unmetRules() {
+  act(() => screen.getByLabelText('Password').focus());
+  return within(screen.getByRole('list', { name: 'Password needs' }))
     .getAllByRole('listitem')
     .map((item) => item.textContent)
     .filter((text) => !text?.endsWith('(done)'));
+}
 
 it('sends a signed-in user home', async () => {
   // Given a signed-in user
@@ -85,7 +91,10 @@ it('signs up a new email and asks them to check it', async () => {
   expect(signUp).toHaveBeenCalledWith({
     email: newEmail,
     password: strongPassword,
-    options: { emailRedirectTo: window.location.origin },
+    options: {
+      captchaToken: 'stub-token',
+      emailRedirectTo: window.location.origin,
+    },
   });
 });
 
@@ -190,7 +199,7 @@ it('disables the button until the attempt finishes', async () => {
   // Then the button is disabled until the error shows
   expect(signUpButton()).toBeDisabled();
   await screen.findByRole('alert');
-  expect(signUpButton()).toBeEnabled();
+  await vi.waitFor(() => expect(signUpButton()).toBeEnabled());
 });
 
 it('gives a generic error without the browser submitting the form', async () => {
@@ -216,4 +225,39 @@ it('links to sign in', async () => {
 
   // Then they are at sign in
   expect(pathOf(memoryRouter)).toBe('/sign-in');
+});
+
+it('keeps sign up disabled until the captcha passes', async () => {
+  // Given a signed-out visitor on sign up, with the captcha still checking
+  holdCaptcha();
+  await renderSettledAt('/sign-up');
+
+  // When they enter a valid email and a password meeting every rule
+  fillCredentials({ email: newEmail, password: strongPassword });
+
+  // Then they cannot sign up yet
+  expect(signUpButton()).toBeDisabled();
+});
+
+it('sends a new captcha token with each attempt', async () => {
+  // Given a visitor whose first attempt was refused, for too long an email
+  passCaptchaWith('first-token', 'second-token');
+  await renderSettledAt('/sign-up');
+  // mock-reason: the test stack does not check captcha tokens, so only the call
+  // shows them. The spy still calls the real client.
+  const signUp = vi.spyOn(supabase.auth, 'signUp');
+  submitCredentials(signUpButton(), {
+    email: `${'a'.repeat(250)}@example.test`,
+    password: strongPassword,
+  });
+  await vi.waitFor(() => expect(signUpButton()).toBeEnabled());
+
+  // When they try again
+  fireEvent.click(signUpButton());
+
+  // Then each attempt sent its own token
+  expect(
+    signUp.mock.calls.map(([{ options }]) => options?.captchaToken),
+  ).toEqual(['first-token', 'second-token']);
+  await vi.waitFor(() => expect(signUp).toHaveResolvedTimes(2));
 });

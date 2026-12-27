@@ -1,0 +1,11 @@
+.training-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* About as tall as the daily test and Train cards it stands in for. */
+.training-loading-card {
+  height: 180px;
+  border-radius: var(--radius-md);
+}

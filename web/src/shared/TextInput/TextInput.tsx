@@ -8,6 +8,7 @@ type TextInputProps = {
   autoComplete:
     'email' | 'current-password' | 'new-password' | 'one-time-code' | 'off';
   maxLength?: number;
+  defaultValue?: string;
   onChange?: (value: string) => void;
 };
 
@@ -17,10 +18,12 @@ export function TextInput({
   type,
   autoComplete,
   maxLength,
+  defaultValue,
   onChange,
 }: TextInputProps) {
   const id = useId();
   const [revealed, setRevealed] = useState(false);
+  const revealAction = revealed ? 'Hide' : 'Show';
 
   return (
     <div className="text-input">
@@ -33,6 +36,7 @@ export function TextInput({
           type={revealed ? 'text' : type}
           autoComplete={autoComplete}
           maxLength={maxLength}
+          defaultValue={defaultValue}
           onChange={(event) => onChange?.(event.target.value)}
           required
         />
@@ -40,10 +44,10 @@ export function TextInput({
           <button
             type="button"
             className="text-input-reveal"
-            aria-label={revealed ? 'Hide password' : 'Show password'}
+            aria-label={`${revealAction} password`}
             onClick={() => setRevealed(!revealed)}
           >
-            {revealed ? 'Hide' : 'Show'}
+            {revealAction}
           </button>
         )}
       </div>

@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import type { Exercise } from '../Exercise/Exercise';
 import type { Side } from '../Side/Side';
 
@@ -7,6 +6,7 @@ import type { Side } from '../Side/Side';
 export type ExercisePlay = {
   type: Exercise['type'];
   side: Side;
+  startFen: string;
   toPlay: string[][];
   done: string[][];
   missed: boolean;
