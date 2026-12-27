@@ -35,22 +35,12 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// The trees below are placeholders until the real ones are written. The best
-// first pick for each level comes first.
+// Every level gets a White opening, a Black opening and an endgame. The moves
+// are placeholders until the real ones are written.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
-    id: 'najdorf',
-    name: 'Sicilian Najdorf',
-    side: Side.Black,
-    levels: ['over_1700'],
-    moves: parsePgn(`
-      1. e4 c5 {Fight for the centre from the side.} 2. Nf3 d6 3. d4 cxd4
-      4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (6. Bg5 e6) 6... e5
-    `),
-  },
-  {
     id: 'queens_gambit',
-    name: "Queen's Gambit",
+    name: "Introduction to the Queen's Gambit",
     side: Side.White,
     levels: ['1200_to_1700', 'over_1700'],
     moves: parsePgn(`
@@ -61,9 +51,9 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
   {
     id: 'italian',
-    name: 'Italian Game',
+    name: 'Introduction to the Italian Game',
     side: Side.White,
-    levels: ['under_800', '800_to_1200', '1200_to_1700'],
+    levels: ['under_800', '800_to_1200'],
     moves: parsePgn(`
       1. e4 {Take space in the centre, and let your bishop out.} e5
       2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
@@ -75,19 +65,19 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     `),
   },
   {
-    id: 'london',
-    name: 'London System',
-    side: Side.White,
-    levels: ['under_800', '800_to_1200'],
+    id: 'scholars_mate',
+    name: "Stopping Scholar's Mate",
+    side: Side.Black,
+    levels: ['under_800'],
     moves: parsePgn(`
-      1. d4 {Take space in the centre.} d5
-      2. Bf4 {Bring this bishop out before your pawns shut it in.}
-      Nf6 (2... c5 3. e3 Nc6 4. c3) 3. e3 c5 4. c3
+      1. e4 e5 {Take your share of the centre.}
+      2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
+      3. Bc4 g6 {Block the queen from f7.} 4. Qf3 Nf6
     `),
   },
   {
     id: 'caro_kann',
-    name: 'Caro-Kann Defence',
+    name: 'Introduction to the Caro-Kann',
     side: Side.Black,
     levels: ['800_to_1200', '1200_to_1700', 'over_1700'],
     moves: parsePgn(`
@@ -102,9 +92,9 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
-    name: 'King and pawn',
+    name: 'King and pawn v king',
     side: Side.White,
-    levels: ['under_800', '800_to_1200', '1200_to_1700'],
+    levels: ['under_800', '800_to_1200'],
     startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
     moves: parsePgn(`
       1. Ke5 {Face their king, so it has to give way.}
@@ -113,10 +103,21 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     `),
   },
   {
-    id: 'lucena',
-    name: 'Rook endgame: the bridge',
+    id: 'queen_v_pawn',
+    name: 'Queen v pawn about to promote',
     side: Side.White,
-    levels: ['1200_to_1700', 'over_1700'],
+    levels: ['1200_to_1700'],
+    startFen: 'Q7/8/8/6K1/8/8/3kp3/8 w - - 0 1',
+    moves: parsePgn(`
+      1. Qd5+ {Check, so Black has no time to promote.}
+      Kc2 (1... Ke1 2. Kf4) 2. Qe4+ Kd2 3. Qd4+
+    `),
+  },
+  {
+    id: 'lucena',
+    name: 'Winning with rook and pawn v rook',
+    side: Side.White,
+    levels: ['over_1700'],
     startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
     moves: parsePgn(`
       1. Rd1+ {Push their king away from your pawn.}
