@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { linePosition } from '../../../../../../../../../../shared/linePosition/linePosition';
-import { currentLine } from '../../shared/currentLine/currentLine';
-import type { EditorState } from '../../shared/EditorState/EditorState';
+import { linePosition } from '../../../../../../../../../../../../shared/linePosition/linePosition';
+import { currentLine } from '../../../../shared/currentLine/currentLine';
+import type { EditorState } from '../../../../shared/EditorState/EditorState';
 
 export function useCurrentPosition(
   { path, ply }: EditorState,

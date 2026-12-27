@@ -1,9 +1,9 @@
 import type { PostgrestError } from '@supabase/supabase-js';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { onlineManager, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
@@ -13,6 +13,10 @@ import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/post
 import { leaves, move } from '../../../../../../../../tests-shared/moveNode';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { useSaveMoves } from './useSaveMoves';
+
+afterEach(() => {
+  onlineManager.setOnline(true);
+});
 
 async function saverWithTree() {
   const saver = await createTestUser();
@@ -161,4 +165,18 @@ it("fails, but not as a cap error, on someone else's tree", async () => {
   // Then it fails as another error and the tree is unchanged
   expect(isMovesCapError(failure)).toBe(false);
   expect(await storedTree(tree)).toEqual(before);
+});
+
+it('sends a save straight away while the browser says it is offline', async () => {
+  // Given a signed-in tree owner whose browser says it is offline
+  const tree = await saverWithTree();
+  await tree.saver.signIn();
+  const { save } = await renderSaveMovesTestingHarness(tree.moveTreeId);
+  onlineManager.setOnline(false);
+
+  // When they save moves
+  const version = await act(() => save({ moves: [move('d4')], version: 0 }));
+
+  // Then it doesn't wait to be online, so a save that can't be sent fails
+  expect(version).toBe(1);
 });

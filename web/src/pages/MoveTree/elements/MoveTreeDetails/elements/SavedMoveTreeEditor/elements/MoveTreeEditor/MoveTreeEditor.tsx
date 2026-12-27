@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
@@ -13,8 +12,8 @@ import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTree
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { playInEditor } from './elements/playInEditor/playInEditor';
-import { goToLine } from './shared/goToLine/goToLine';
-import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
+import { useCommentEditing } from './elements/useCommentEditing/useCommentEditing';
+import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
@@ -26,6 +25,7 @@ type MoveTreeEditorProps = {
   moveTree: MoveTree;
   saved: SavedMoves;
   save: (edited: SavedMoves) => Promise<number>;
+  fetchVersion: () => Promise<number>;
   refetch: () => Promise<unknown>;
 };
 
@@ -34,30 +34,28 @@ export function MoveTreeEditor({
   moveTree,
   saved,
   save,
+  fetchVersion,
   refetch,
 }: MoveTreeEditorProps) {
   const { name, side, start_fen: startFen } = moveTree;
-  const [state, setState] = useEditorState(saved, save);
-  const { tree } = state;
-  const { line, position } = useCurrentPosition(state, startFen);
+  const {
+    state,
+    setState,
+    line,
+    position,
+    lock,
+    retrySave,
+    overwriteSaved,
+    revertToSaved,
+  } = useEditorState(saved, save, fetchVersion, startFen);
+  const locked = lock !== undefined;
   const play = (move: string | PartialMove) =>
     setState((current) => playInEditor(current, move, startFen));
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const commentInput = useRef<HTMLTextAreaElement>(null);
-
-  const editComment = (to: string[]) => {
-    // The box has to be on the page before it can take the focus.
-    flushSync(() => {
-      setState((current) => goToLine(current, to));
-      setToolsOpen(true);
-    });
-    const input = commentInput.current!;
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-  };
+  const { toolsOpen, toggleTools, commentInput, editComment } =
+    useCommentEditing(setState, locked);
 
   return (
     <MoveTreeLayout
@@ -65,13 +63,13 @@ export function MoveTreeEditor({
       board={
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
-          <EditorBoardRow engine={engine} orientation={side}>
+          <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <Board
               position={position}
               orientation={side}
               animatePieces
               showMoveHints
-              onMove={play}
+              onMove={locked ? undefined : play}
             >
               <MoveArrows
                 fen={fen}
@@ -80,6 +78,12 @@ export function MoveTreeEditor({
                 orientation={side}
               />
             </Board>
+            <SaveLockCard
+              lock={lock}
+              onRetry={retrySave}
+              onRevert={revertToSaved}
+              onOverwrite={overwriteSaved}
+            />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
         </div>
@@ -87,13 +91,14 @@ export function MoveTreeEditor({
     >
       <MoveTreePanel
         moves={
-          tree.length > 0 ? (
+          state.tree.length > 0 ? (
             <>
               <EditingTools
                 state={state}
                 setState={setState}
+                locked={locked}
                 open={toolsOpen}
-                onToggle={() => setToolsOpen(!toolsOpen)}
+                onToggle={toggleTools}
                 moveTree={moveTree}
                 commentInput={commentInput}
               />
