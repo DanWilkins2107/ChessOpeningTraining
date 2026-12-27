@@ -1,0 +1,86 @@
+.get-started-step:has(.build) {
+  max-width: none;
+}
+
+.build {
+  --king-tile-size: var(--size-xl);
+}
+
+.build-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.build .play-layout-progress {
+  display: none;
+}
+
+.build .play-layout-board {
+  max-width: calc(100dvh - var(--header-height) - 9rem);
+}
+
+.build .play-layout-prompt {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Keeps room for two lines, so the tree below doesn't jump about. */
+.build-why {
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+.build-why[data-wrong='true'] {
+  color: var(--danger);
+}
+
+.build-tree {
+  flex: 1 1 0;
+  min-height: 6rem;
+  overflow-y: auto;
+}
+
+.build-tree .move-list {
+  --editing-tools-clearance: 0px;
+}
+
+/* The moves only show the tree growing here: they don't go anywhere. */
+.build-tree button {
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .page-frame-main:has(.build) {
+    padding-block: var(--gap-md);
+  }
+
+  .get-started:has(.build) {
+    gap: var(--gap-md);
+  }
+
+  .build .play-layout {
+    grid-template-areas: 'board' 'prompt';
+    row-gap: var(--gap-sm);
+  }
+
+  .build .play-layout-board {
+    justify-self: center;
+    width: 100%;
+    max-width: max(14rem, 100dvh - 26rem);
+  }
+
+  .build .play-layout-prompt {
+    grid-area: prompt;
+    gap: var(--gap-sm);
+  }
+
+  .build-tree {
+    flex: none;
+    height: 6rem;
+  }
+}
