@@ -2,7 +2,8 @@ import './TrainingStats.css';
 
 type TrainingStatsProps = {
   moves: number[];
-  accuracy: number;
+  // null: no moves trained.
+  accuracy: number | null;
   streakDays: number;
   // null: no test finished that day.
   scores: (number | null)[];
@@ -25,7 +26,7 @@ export function TrainingStats({
       </div>
       <div>
         <dt>Move accuracy</dt>
-        <dd>{`${accuracy}%`}</dd>
+        <dd>{accuracy === null ? '–' : `${accuracy}%`}</dd>
       </div>
       <div>
         <dt>Training streak</dt>

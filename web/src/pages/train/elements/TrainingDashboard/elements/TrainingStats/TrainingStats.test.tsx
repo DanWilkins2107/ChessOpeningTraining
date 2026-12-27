@@ -22,12 +22,12 @@ it('totals the moves, and averages and counts only the days with a score', () =>
   expect(statTexts()).toEqual(['53', '84%', '2 days', '78%', '2']);
 });
 
-it('shows a dash for the average before any test is finished', () => {
-  // Given no scores
+it('shows a dash for the accuracy and average before any training', () => {
+  // Given no moves or scores
   render(
     <TrainingStats
       moves={[0, 0]}
-      accuracy={0}
+      accuracy={null}
       streakDays={0}
       scores={[null, null]}
     />,
@@ -35,8 +35,8 @@ it('shows a dash for the average before any test is finished', () => {
 
   // When the stats render
 
-  // Then there is no average, and no tests
-  expect(statTexts()).toEqual(['0', '0%', '0 days', '–', '0']);
+  // Then there is no accuracy or average, and no tests
+  expect(statTexts()).toEqual(['0', '–', '0 days', '–', '0']);
 });
 
 it('counts a one-day streak in the singular', () => {

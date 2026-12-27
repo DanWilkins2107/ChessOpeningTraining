@@ -18,7 +18,8 @@ create table public.daily_tests (
 );
 
 revoke all on table public.daily_tests from anon, authenticated;
--- Accessed by functions: none
+-- Accessed by functions:
+--   get_training_history (invoker)
 
 grant select on table public.daily_tests to authenticated;
 create policy "Owners read their daily tests" on public.daily_tests
