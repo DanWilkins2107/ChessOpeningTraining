@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const SHARE_ON_SCREEN = 0.4;
+const MIN_SHARE_ON_SCREEN = 0.4;
 
 export function useInView() {
   const ref = useRef<HTMLElement>(null);
@@ -13,7 +13,7 @@ export function useInView() {
         setSeen(true);
         observer.disconnect();
       },
-      { threshold: SHARE_ON_SCREEN },
+      { threshold: MIN_SHARE_ON_SCREEN },
     );
     observer.observe(ref.current!);
     return () => observer.disconnect();
