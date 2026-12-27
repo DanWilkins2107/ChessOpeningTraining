@@ -9,6 +9,7 @@ import {
 import { BLACK_FIRST_FEN } from '../../../../../../tests-shared/startPosition';
 import { STUB_EXERCISES } from '../../../stubExercises/stubExercises.constants';
 import { ExerciseSession } from './ExerciseSession';
+import { withLoadedSettings } from '../../../../../../tests-shared/withLoadedSettings';
 
 const [LINE, OTHER_COLOUR, SPLIT, OWN_SPLIT] = STUB_EXERCISES;
 
@@ -30,7 +31,7 @@ afterEach(() => {
 });
 
 const renderSession = (...exercises: ExercisePlay[]) =>
-  render(<ExerciseSession exercises={exercises} />);
+  render(withLoadedSettings(<ExerciseSession exercises={exercises} />));
 
 const sessionButton = (name: string) => screen.getByRole('button', { name });
 

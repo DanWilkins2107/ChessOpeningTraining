@@ -11,7 +11,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
-import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import { withLoadedSettings } from '../../../../../../../../tests-shared/withLoadedSettings';
 import { BLACK_MOVE_4_FEN } from '../../../../../../../../tests-shared/startPosition';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
 import {
@@ -71,7 +71,7 @@ const renderEditor = async (
     />,
     state,
   );
-  render(withQueryClient(element));
+  render(withLoadedSettings(element));
   await screen.findByRole('grid', { name: 'Chess board' });
   return { save, router };
 };

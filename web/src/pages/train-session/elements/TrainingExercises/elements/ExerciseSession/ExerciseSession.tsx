@@ -28,13 +28,7 @@ export function ExerciseSession({ exercises }: { exercises: ExercisePlay[] }) {
     <PlayLayout
       progress={<TrainingProgress trained={trained} />}
       board={
-        <Board
-          position={position}
-          orientation={play.side}
-          animatePieces
-          showMoveHints
-          onMove={onMove}
-        />
+        <Board position={position} orientation={play.side} onMove={onMove} />
       }
       prompt={
         <ExercisePrompt

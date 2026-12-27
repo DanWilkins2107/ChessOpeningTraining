@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { TrainingExercises } from './TrainingExercises';
+import { withLoadedSettings } from '../../../../tests-shared/withLoadedSettings';
 
 it.each([{ hasMoveTrees: false }, { hasMoveTrees: true }])(
   'leads to the move trees when there is nothing to train and hasMoveTrees is $hasMoveTrees',
@@ -19,7 +20,7 @@ it.each([{ hasMoveTrees: false }, { hasMoveTrees: true }])(
       ],
       { initialEntries: ['/train/session'] },
     );
-    render(<RouterProvider router={router} />);
+    render(withLoadedSettings(<RouterProvider router={router} />));
     expect(
       screen.getByRole('heading', { name: 'Nothing to train yet' }),
     ).toBeInTheDocument();

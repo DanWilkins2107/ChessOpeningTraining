@@ -20,13 +20,7 @@ export function DailyTestPage() {
           <TestProgress linesDone={linesDone} total={STUB_LINES.length} />
         }
         board={
-          <Board
-            position={position}
-            orientation={line.side}
-            animatePieces
-            showMoveHints
-            onMove={play}
-          />
+          <Board position={position} orientation={line.side} onMove={play} />
         }
         prompt={
           <LinePrompt

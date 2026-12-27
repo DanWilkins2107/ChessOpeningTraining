@@ -5,11 +5,12 @@ import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
 import type { TestLine } from './shared/TestLine/TestLine';
 import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
+import { withLoadedSettings } from '../../tests-shared/withLoadedSettings';
 
 beforeEach(async () => {
   vi.useFakeTimers();
   await act(async () => {
-    render(<DailyTestPage />, { wrapper: MemoryRouter });
+    render(withLoadedSettings(<DailyTestPage />), { wrapper: MemoryRouter });
   });
 });
 

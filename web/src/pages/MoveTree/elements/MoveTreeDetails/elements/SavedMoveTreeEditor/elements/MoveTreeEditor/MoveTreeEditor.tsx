@@ -73,8 +73,6 @@ export function MoveTreeEditor({
             <Board
               position={position}
               orientation={side}
-              animatePieces
-              showMoveHints
               onMove={locked ? undefined : play}
             >
               <MoveArrows

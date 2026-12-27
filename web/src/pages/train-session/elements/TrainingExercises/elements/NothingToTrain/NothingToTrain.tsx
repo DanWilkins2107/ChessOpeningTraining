@@ -21,14 +21,7 @@ export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
   return (
     <PlayLayout
       progress={<TrainingProgress trained={0} />}
-      board={
-        <Board
-          position={START_POSITION}
-          orientation={Side.White}
-          animatePieces
-          showMoveHints
-        />
-      }
+      board={<Board position={START_POSITION} orientation={Side.White} />}
       prompt={
         <div className="nothing-to-train">
           <h2>Nothing to train yet</h2>
