@@ -18,7 +18,7 @@ export function useEditorState(
 ) {
   const [state, setShownState] = useState(() => atStart(saved.moves));
   const { line, position } = useCurrentPosition(state);
-  const { lock, autosave, retry, overwrite, revert } = useAutosave(
+  const { lock, autosave, saveNow, retry, overwrite, revert } = useAutosave(
     saved,
     save,
     fetchVersion,
@@ -43,6 +43,7 @@ export function useEditorState(
   return {
     state,
     setState,
+    saveNow: () => saveNow(latest.current.tree),
     line,
     position,
     lock,

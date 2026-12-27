@@ -27,6 +27,7 @@ function createAutosave(
   let discarded: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
   let saving = false;
+  let saves = Promise.resolve();
   let failures = 0;
   let locked = false;
   let overwriting = false;
@@ -110,7 +111,7 @@ function createAutosave(
       return;
     }
     saving = true;
-    void saveInOrder(moves)
+    saves = saveInOrder(moves)
       .then(unlock, (error: PostgrestError) => onFailed(moves, error))
       .finally(() => {
         saving = false;
@@ -122,10 +123,20 @@ function createAutosave(
 
   const autosave = (moves: MoveNode[]) => {
     // Retrying or overwriting sends the latest moves, so this edit is kept.
-    if (locked) return;
+    // Once the editor closes, a save could land after the tree is reopened.
+    if (locked || closed) return;
     cancel();
     queued = undefined;
     sendAfter(moves, AUTOSAVE_DELAY_MS);
+  };
+
+  // Saves without waiting out the delay, and says whether that worked.
+  const saveNow = async (moves: MoveNode[]) => {
+    if (locked || closed) return false;
+    cancel();
+    send(moves);
+    while (saving) await saves;
+    return lastSaved.moves === moves;
   };
 
   const retry = (moves: MoveNode[]) => {
@@ -159,7 +170,7 @@ function createAutosave(
     };
   };
 
-  return { autosave, retry, overwrite, revert, open };
+  return { autosave, saveNow, retry, overwrite, revert, open };
 }
 
 export function useAutosave(
