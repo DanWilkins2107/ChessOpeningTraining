@@ -1,30 +1,9 @@
-.leave-dialog {
-  width: min(28rem, calc(100% - 2rem));
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-raised);
-  color: var(--ink);
-}
-
-.leave-dialog::backdrop {
-  background: var(--backdrop);
-}
-
-.leave-dialog-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-md);
-  padding: var(--gap-md);
-}
-
 .leave-dialog-title {
   font-size: var(--text-lg);
 }
 
 .leave-dialog-detail {
-  margin-top: calc(-1 * var(--gap-sm));
+  margin-top: calc(var(--gap-md) - var(--gap-sm));
   color: var(--ink-muted);
 }
 
@@ -37,14 +16,4 @@
 .leave-dialog-retry {
   display: grid;
   grid-column: 1 / -1;
-}
-
-/* A bottom sheet */
-@media (width <= 600px) {
-  .leave-dialog {
-    width: 100%;
-    max-width: 100%;
-    margin: auto 0 0;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-  }
 }

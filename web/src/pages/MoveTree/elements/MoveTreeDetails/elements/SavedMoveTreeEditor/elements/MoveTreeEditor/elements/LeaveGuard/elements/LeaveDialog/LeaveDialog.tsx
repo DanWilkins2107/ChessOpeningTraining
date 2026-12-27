@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
+import { Modal } from '../../../../shared/Modal/Modal';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import { MIN_SAVING_MS } from './LeaveDialog.constants';
 import './LeaveDialog.css';
@@ -34,8 +35,8 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const keepEditing = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    dialog.current!.showModal();
-    // Opening focuses the first button, Leave anyway, whatever has autoFocus.
+    // Modal has just opened, which focuses the first button, Leave anyway,
+    // whatever has autoFocus.
     keepEditing.current!.focus();
   }, []);
 
@@ -61,45 +62,43 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const canRetry = status === 'failed';
 
   return (
-    <dialog
+    <Modal
       ref={dialog}
-      className="leave-dialog"
-      aria-labelledby="leave-dialog-title"
-      aria-describedby="leave-dialog-detail"
+      titleId="leave-dialog-title"
+      detailId="leave-dialog-detail"
+      locked={false}
       onClose={onStay}
-      // Keeps the arrow keys from stepping through the moves behind.
-      onKeyDown={(event) => event.stopPropagation()}
     >
-      <div className="leave-dialog-content" aria-live="polite">
+      <div aria-live="polite">
         <h2 id="leave-dialog-title" className="leave-dialog-title">
           {title}
         </h2>
         <p id="leave-dialog-detail" className="leave-dialog-detail">
           {detail}
         </p>
-        {/* Keyed so that each status focuses its own main button. */}
-        <div key={status} className="leave-dialog-actions">
-          {canRetry && (
-            <div className="leave-dialog-retry">
-              <Button disabled={false} autoFocus onClick={retry}>
-                Retry
-              </Button>
-            </div>
-          )}
-          <Button variant="secondary_danger" disabled={false} onClick={onLeave}>
-            Leave anyway
-          </Button>
-          <Button
-            ref={keepEditing}
-            variant={canRetry ? 'secondary' : 'primary'}
-            disabled={false}
-            autoFocus={!canRetry}
-            onClick={onStay}
-          >
-            Keep editing
-          </Button>
-        </div>
       </div>
-    </dialog>
+      {/* Keyed so that each status focuses its own main button. */}
+      <div key={status} className="leave-dialog-actions">
+        {canRetry && (
+          <div className="leave-dialog-retry">
+            <Button disabled={false} autoFocus onClick={retry}>
+              Retry
+            </Button>
+          </div>
+        )}
+        <Button variant="secondary_danger" disabled={false} onClick={onLeave}>
+          Leave anyway
+        </Button>
+        <Button
+          ref={keepEditing}
+          variant={canRetry ? 'secondary' : 'primary'}
+          disabled={false}
+          autoFocus={!canRetry}
+          onClick={onStay}
+        >
+          Keep editing
+        </Button>
+      </div>
+    </Modal>
   );
 }

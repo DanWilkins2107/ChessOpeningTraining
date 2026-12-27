@@ -5,25 +5,29 @@ exports[`LeaveDialog > matches snapshot 1`] = `
   <dialog
     aria-describedby="leave-dialog-detail"
     aria-labelledby="leave-dialog-title"
-    class="leave-dialog"
+    class="modal"
+    closedby="closerequest"
     open=""
   >
     <div
-      aria-live="polite"
-      class="leave-dialog-content"
+      class="modal-content"
     >
-      <h2
-        class="leave-dialog-title"
-        id="leave-dialog-title"
+      <div
+        aria-live="polite"
       >
-        Saving your changes…
-      </h2>
-      <p
-        class="leave-dialog-detail"
-        id="leave-dialog-detail"
-      >
-        You'll leave this page as soon as they're saved.
-      </p>
+        <h2
+          class="leave-dialog-title"
+          id="leave-dialog-title"
+        >
+          Saving your changes…
+        </h2>
+        <p
+          class="leave-dialog-detail"
+          id="leave-dialog-detail"
+        >
+          You'll leave this page as soon as they're saved.
+        </p>
+      </div>
       <div
         class="leave-dialog-actions"
       >
