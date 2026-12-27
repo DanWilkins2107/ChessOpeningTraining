@@ -1,0 +1,59 @@
+.tree-sketch {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.tree-sketch-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: tree-sketch-draw 300ms ease-out backwards;
+}
+
+.tree-sketch-move {
+  font-size: var(--text-md);
+  font-weight: 700;
+  text-anchor: middle;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tree-sketch-pop 300ms ease-out backwards;
+}
+
+.tree-sketch-move rect {
+  fill: var(--surface-raised);
+  stroke: var(--border);
+}
+
+.tree-sketch-move text {
+  fill: var(--ink);
+}
+
+.tree-sketch-move[data-mine='true'] rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.tree-sketch-move[data-mine='true'] text {
+  fill: var(--surface-raised);
+}
+
+@keyframes tree-sketch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes tree-sketch-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-sketch-line,
+  .tree-sketch-move {
+    animation: none;
+  }
+}
