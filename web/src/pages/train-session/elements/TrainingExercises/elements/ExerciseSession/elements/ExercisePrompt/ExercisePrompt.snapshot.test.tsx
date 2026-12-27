@@ -1,12 +1,20 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { normaliseStartFen } from '../../../../../../../../shared/normaliseStartFen/normaliseStartFen';
-import { FoundMoves } from './FoundMoves';
+import { ExercisePrompt } from './ExercisePrompt';
 
-describe('FoundMoves', () => {
+describe('ExercisePrompt', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FoundMoves
+      <ExercisePrompt
+        play={{
+          type: 'split',
+          side: 'white',
+          startFen: normaliseStartFen(),
+          toPlay: [['e4', 'c5']],
+          done: [['e4', 'e5']],
+          missed: false,
+        }}
         results={[
           {
             side: 'white',
@@ -14,14 +22,12 @@ describe('FoundMoves', () => {
             path: ['e4', 'e5'],
             correct: true,
           },
-          {
-            side: 'white',
-            startFen: normaliseStartFen(),
-            path: ['e4', 'c5'],
-            correct: false,
-          },
         ]}
-        left={1}
+        moves={['e4']}
+        state="asking"
+        feedback={undefined}
+        onShowMove={() => {}}
+        onNext={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();
