@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BoardSquares } from './BoardSquares';
-import { FILES } from '../../shared/files/files.constants';
+import { FILES } from '../../../../../../shared/files/files.constants';
 import { trackPieces } from '../useTrackedPieces/elements/trackPieces/trackPieces';
 
 describe('BoardSquares', () => {
