@@ -5,6 +5,9 @@ import { pathOf, renderAt } from '../../tests-shared/renderAt';
 const pressNext = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
 
+const pickTree = (name: RegExp) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
 
 const currentStep = () =>
@@ -17,9 +20,14 @@ it('goes from the welcome to signing up', () => {
   renderAt('/get-started');
   const seen = [[currentStep(), heading()]];
 
-  // When every step's Next is pressed
-  for (let i = 0; i < 4; i++) {
-    pressNext();
+  // When they pick a tree, and press Next on every other step
+  for (const goOn of [
+    pressNext,
+    () => pickTree(/Italian Game/),
+    pressNext,
+    pressNext,
+  ]) {
+    goOn();
     seen.push([currentStep(), heading()]);
   }
 
@@ -37,13 +45,13 @@ it('goes from the welcome to signing up', () => {
   );
 });
 
-it('suggests a tree for the rating the landing page asked for', () => {
+it('offers trees for the rating the landing page asked for', () => {
   // Given a rating in the URL
   const memoryRouter = renderAt('/get-started?rating=over_1700');
 
-  // When they press Next twice
+  // When they press Next and pick a tree only that rating gets
   pressNext();
-  pressNext();
+  pickTree(/Sicilian Najdorf/);
 
   // Then they build a tree for that rating, and the URL holds their answers
   expect(heading()).toBe('Build: Sicilian Najdorf');
@@ -66,6 +74,17 @@ it('goes back a step and keeps the answers', () => {
   expect(pathOf(memoryRouter)).toBe(
     '/get-started?level=under_800&tree=london&step=build',
   );
+});
+
+it('can be skipped to sign up instead of picking a tree', () => {
+  // Given trees to pick from
+  const memoryRouter = renderAt('/get-started?level=under_800&step=pick');
+
+  // When they skip
+  fireEvent.click(screen.getByRole('link', { name: 'Skip to sign up' }));
+
+  // Then they can sign up
+  expect(pathOf(memoryRouter)).toBe('/sign-up');
 });
 
 it('has no way back from the first step', () => {
