@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import { Board } from '../../../../elements/Board/Board';
-import { Button } from '../../../../shared/Button/Button';
-import { linePosition } from '../../../../shared/linePosition/linePosition';
-import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
-import { Side } from '../../../../shared/Side/Side';
-import { REPERTOIRE_ROUTE_PATH } from '../../../repertoire/router.constants';
+import { Board } from '../../../../../../elements/Board/Board';
+import { Button } from '../../../../../../shared/Button/Button';
+import { linePosition } from '../../../../../../shared/linePosition/linePosition';
+import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
+import { Side } from '../../../../../../shared/Side/Side';
+import { REPERTOIRE_ROUTE_PATH } from '../../../../../repertoire/router.constants';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import './NothingToTrain.css';
 

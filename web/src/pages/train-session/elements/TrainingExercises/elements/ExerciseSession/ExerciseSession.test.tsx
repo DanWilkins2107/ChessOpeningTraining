@@ -1,13 +1,13 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
+import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import {
   playSquares,
   testSquare,
   wait,
-} from '../../../../tests-shared/playBoard';
-import { BLACK_FIRST_FEN } from '../../../../tests-shared/startPosition';
-import { STUB_EXERCISES } from '../stubExercises/stubExercises.constants';
+} from '../../../../../../tests-shared/playBoard';
+import { BLACK_FIRST_FEN } from '../../../../../../tests-shared/startPosition';
+import { STUB_EXERCISES } from '../../../stubExercises/stubExercises.constants';
 import { ExerciseSession } from './ExerciseSession';
 
 const [LINE, SPLIT, OWN_SPLIT] = STUB_EXERCISES;

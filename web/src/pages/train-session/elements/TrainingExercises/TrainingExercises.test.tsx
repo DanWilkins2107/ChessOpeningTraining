@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
-import { TrainSession } from './page';
+import { TrainingExercises } from './TrainingExercises';
 
 it.each([{ hasMoveTrees: false }, { hasMoveTrees: true }])(
   'leads to the move trees when there is nothing to train and hasMoveTrees is $hasMoveTrees',
@@ -11,7 +11,9 @@ it.each([{ hasMoveTrees: false }, { hasMoveTrees: true }])(
       [
         {
           path: '/train/session',
-          element: <TrainSession exercises={[]} hasMoveTrees={hasMoveTrees} />,
+          element: (
+            <TrainingExercises exercises={[]} hasMoveTrees={hasMoveTrees} />
+          ),
         },
         { path: '*', element: null },
       ],
