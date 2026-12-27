@@ -51,10 +51,10 @@ it('asks about an empty folder without listing contents', () => {
 it('stays open until a delete finishes, then lets a failed one be retried', async () => {
   // Given a signed-out visitor on the confirmation
   const events = renderConfirmation();
-
-  // When they delete, then try everything again before it finishes
   // mock-reason: calls through; only counts the requests sent.
   const requests = vi.spyOn(globalThis, 'fetch');
+
+  // When they delete, then try everything again before it finishes
   confirmDeleteButton().focus();
   fireEvent.click(confirmDeleteButton());
   await waitFor(() =>
