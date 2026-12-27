@@ -62,6 +62,7 @@ export function useEditorState(
   // retrying or overwriting sends the latest moves.
   const editNow: EditNow = (update) => {
     const next = update(latest.current);
+    dismissCapError();
     show(next);
     return saveNow(next.tree);
   };

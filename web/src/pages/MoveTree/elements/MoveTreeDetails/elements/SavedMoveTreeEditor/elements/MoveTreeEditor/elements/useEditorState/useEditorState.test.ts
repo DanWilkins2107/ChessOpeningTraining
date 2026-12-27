@@ -45,13 +45,18 @@ it('builds each edit on the one before, even between renders', async () => {
   expect(save.mock.calls).toEqual([[{ moves: edited, version: 3 }]]);
 });
 
-it('refuses an edit over a cap, saving nothing, until one is within it', async () => {
-  // Given an editor at the 1000-line cap
+function renderFullState() {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const full = leaves(1000);
   const { result } = renderHook(() =>
     useEditorState({ moves: full, version: 3 }, save, async () => 3),
   );
+  return { result, save, full };
+}
+
+it('refuses an edit over a cap, saving nothing, until one is within it', async () => {
+  // Given an editor at the 1000-line cap
+  const { result, save, full } = renderFullState();
   const update = (change: (current: EditorState) => EditorState) => {
     let refused;
     act(() => {
@@ -79,6 +84,23 @@ it('refuses an edit over a cap, saving nothing, until one is within it', async (
   expect(update((current) => ({ ...current, tree: fewer }))).toBeUndefined();
   expect(result.current.capError.shownCapError).toBeUndefined();
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save.mock.calls).toEqual([[{ moves: fewer, version: 3 }]]);
+});
+
+it('clears the cap error when an edit is saved without waiting', async () => {
+  // Given an editor that has refused a line over the cap
+  const { result, save, full } = renderFullState();
+  act(() => void result.current.setState(add('d4')));
+  expect(result.current.capError.shownCapError?.cap).toBe('lines');
+
+  // When a line is removed and saved straight away
+  const fewer = full.slice(1);
+  await act(async () => {
+    await result.current.editNow((current) => ({ ...current, tree: fewer }));
+  });
+
+  // Then the error has gone
+  expect(result.current.capError.shownCapError).toBeUndefined();
   expect(save.mock.calls).toEqual([[{ moves: fewer, version: 3 }]]);
 });
 
