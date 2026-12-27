@@ -6,7 +6,7 @@ import { ClosingSection } from './ClosingSection';
 const observe = vi.fn();
 const disconnect = vi.fn();
 let options: IntersectionObserverInit | undefined;
-let report: (...onScreen: boolean[]) => void;
+let reportOnScreen: (...onScreen: boolean[]) => void;
 
 beforeEach(() => {
   // mock-reason: jsdom lays nothing out, so nothing is ever on screen.
@@ -20,7 +20,7 @@ beforeEach(() => {
         init?: IntersectionObserverInit,
       ) {
         options = init;
-        report = (...onScreen) =>
+        reportOnScreen = (...onScreen) =>
           act(() =>
             callback(onScreen.map((isIntersecting) => ({ isIntersecting }))),
           );
@@ -44,7 +44,7 @@ it('keeps the pieces down until the section is well on screen', () => {
   renderSection();
 
   // When it is still not on screen
-  report(false);
+  reportOnScreen(false);
 
   // Then the pieces stay down, and it keeps watching
   expect(section()).toHaveAttribute('data-seen', 'false');
@@ -58,7 +58,7 @@ it('raises the pieces once, when the section comes on screen', () => {
   renderSection();
 
   // When it comes on screen
-  report(false, true);
+  reportOnScreen(false, true);
 
   // Then the pieces rise, and it stops watching
   expect(section()).toHaveAttribute('data-seen', 'true');
