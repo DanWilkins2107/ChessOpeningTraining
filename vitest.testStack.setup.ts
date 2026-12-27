@@ -3,8 +3,9 @@ import type { TestProject } from 'vitest/node';
 
 export default function setup(project: TestProject) {
   // Vitest runs this only for projects with tests in the run, so other tests don't need the test stack up.
+  const script = project.name === 'marketing' ? 'marketing:db:test' : 'db:test';
   const testStack = JSON.parse(
-    execSync('npm run -s db:test -- status -o json', { encoding: 'utf8' }),
+    execSync(`npm run -s ${script} -- status -o json`, { encoding: 'utf8' }),
   );
   project.config.env = {
     VITE_SUPABASE_URL: testStack.API_URL,
