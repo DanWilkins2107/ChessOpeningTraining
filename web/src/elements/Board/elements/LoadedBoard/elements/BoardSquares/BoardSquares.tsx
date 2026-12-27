@@ -1,6 +1,7 @@
 import './BoardSquares.css';
 import { FILES } from '../../../../../../shared/files/files.constants';
 import type { PlacedPiece } from '../../shared/placedPiece/placedPiece';
+import { EdgeCoordinates } from './elements/EdgeCoordinates/EdgeCoordinates';
 import { useRovingFocus } from './elements/useRovingFocus/useRovingFocus';
 
 type BoardSquaresProps = {
@@ -34,30 +35,6 @@ function squareClass(file: string, rank: number, hint?: string) {
       ? 'board-square-dark'
       : 'board-square-light';
   return ['board-square', shade, hint].filter(Boolean).join(' ');
-}
-
-type EdgeCoordinatesProps = {
-  file: string;
-  rank: number;
-  row: number;
-  column: number;
-};
-
-function EdgeCoordinates({ file, rank, row, column }: EdgeCoordinatesProps) {
-  return (
-    <>
-      {column === 0 && (
-        <span aria-hidden className="board-rank">
-          {rank}
-        </span>
-      )}
-      {row === 7 && (
-        <span aria-hidden className="board-file">
-          {file}
-        </span>
-      )}
-    </>
-  );
 }
 
 export function BoardSquares({

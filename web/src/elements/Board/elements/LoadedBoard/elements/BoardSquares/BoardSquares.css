@@ -26,24 +26,6 @@
   color: var(--accent);
 }
 
-/* The transform on each piece gives it its own stacking context, so the edge
-   labels need a z-index to keep painting over them. */
-.board-rank,
-.board-file {
-  position: absolute;
-  z-index: 1;
-}
-
-.board-rank {
-  top: 0.2em;
-  left: 0.25em;
-}
-
-.board-file {
-  right: 0.25em;
-  bottom: 0.2em;
-}
-
 .board-square-selected {
   background: var(--highlight);
 }

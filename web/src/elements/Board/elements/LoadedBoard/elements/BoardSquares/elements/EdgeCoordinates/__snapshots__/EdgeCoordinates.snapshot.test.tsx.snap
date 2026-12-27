@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EdgeCoordinates > matches snapshot in the corner with both 1`] = `
+<div>
+  <span
+    aria-hidden="true"
+    class="board-rank"
+  >
+    1
+  </span>
+  <span
+    aria-hidden="true"
+    class="board-file"
+  >
+    a
+  </span>
+</div>
+`;
