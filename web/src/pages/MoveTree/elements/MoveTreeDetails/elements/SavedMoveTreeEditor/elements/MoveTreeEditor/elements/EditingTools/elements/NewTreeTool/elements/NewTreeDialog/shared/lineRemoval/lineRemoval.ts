@@ -25,13 +25,15 @@ export function lineRemoval(source: SourceTree) {
     lineToFirstRemovedMove.length === line.length
       ? last
       : `${lineMoveName(lineToFirstRemovedMove)} to ${last}`;
-  const laterMoves = countMoves(movesAfter(moves, line));
-  const later = laterMoves === 1 ? 'the move' : `the ${laterMoves} moves`;
+  const laterMoveCount = countMoves(movesAfter(moves, line));
+  const laterMovesText =
+    laterMoveCount === 1 ? 'the move' : `the ${laterMoveCount} moves`;
 
   return {
     lineToFirstRemovedMove,
-    hasLaterMoves: laterMoves > 0,
-    removedMovesText: laterMoves > 0 ? `${range} and ${later} after` : range,
+    hasLaterMoves: laterMoveCount > 0,
+    removedMovesText:
+      laterMoveCount > 0 ? `${range} and ${laterMovesText} after` : range,
     emptiesTree: lineToFirstRemovedMove.length === 1 && moves.length === 1,
   };
 }

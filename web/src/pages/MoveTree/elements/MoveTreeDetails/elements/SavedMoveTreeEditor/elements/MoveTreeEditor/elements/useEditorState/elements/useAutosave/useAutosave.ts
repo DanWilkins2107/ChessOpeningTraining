@@ -29,7 +29,7 @@ function createAutosave(
   let queued: MoveNode[] | undefined;
   let saving = false;
   let currentSave = Promise.resolve();
-  let tooBig: MoveNode[] | undefined;
+  let movesTooBigToSave: MoveNode[] | undefined;
   let failures = 0;
   let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
@@ -102,7 +102,7 @@ function createAutosave(
     if (code === CONFLICT) return lock('conflict');
     // Only an edit can fix moves that break a cap, so let the user make one.
     if (code === CHECK_VIOLATION) {
-      tooBig = moves;
+      movesTooBigToSave = moves;
       return unlock();
     }
     failures += 1;
@@ -137,7 +137,7 @@ function createAutosave(
 
   const resultOf = (moves: MoveNode[]): SaveResult => {
     if (lastSaved.moves === moves) return 'saved';
-    if (tooBig === moves) return 'tooBig';
+    if (movesTooBigToSave === moves) return 'tooBig';
     return lockedBy ?? 'failed';
   };
 
