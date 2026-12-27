@@ -18,7 +18,7 @@ export function PageFrame({ nav, reloadDocument, children }: PageFrameProps) {
         <Link
           to={ROOT_ROUTE_PATH}
           reloadDocument={reloadDocument}
-          className="page-frame-wordmark"
+          className="page-frame-home-link"
         >
           <img className="page-frame-logo" src={logo} alt="" />
           <span className="page-frame-name">Chess Opening Training</span>

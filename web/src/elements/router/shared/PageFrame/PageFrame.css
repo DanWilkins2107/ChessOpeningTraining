@@ -11,7 +11,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-.page-frame-wordmark {
+.page-frame-home-link {
   display: flex;
   align-items: center;
   gap: var(--gap-sm);
