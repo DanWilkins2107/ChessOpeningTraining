@@ -6,12 +6,6 @@ description: How to mark work left for another node with a TODO. Use whenever yo
 # Delegation
 
 Whenever part of the work is left for another node, put a `TODO` in the code where that work will go:
-
-```ts
-// TODO <node> <expiry>: what's left
-
-## Rules
-
 - Check that the owner node covers the work and is still open. If no node covers it, create one first.
 - Put one `TODO` directly above each thing that has to change, even if one node owns several.
 - Only delegate work that is outside your node. Finish your own work instead of leaving a `TODO` for it.
