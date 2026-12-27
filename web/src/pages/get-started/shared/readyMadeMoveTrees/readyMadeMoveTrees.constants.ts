@@ -4,10 +4,10 @@ import { parsePgn } from './elements/parsePgn/parsePgn';
 
 // chess.com ratings.
 export const RATING_LEVELS = [
+  'new_to_chess',
   'under_800',
-  '800_to_1200',
-  '1200_to_1700',
-  'over_1700',
+  '800_to_1500',
+  'over_1500',
 ] as const;
 
 export type RatingLevel = (typeof RATING_LEVELS)[number];
@@ -42,7 +42,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'queens_gambit',
     name: "Introduction to the Queen's Gambit",
     side: Side.White,
-    levels: ['1200_to_1700', 'over_1700'],
+    levels: ['over_1500'],
     moves: parsePgn(`
       1. d4 {Take space in the centre.} d5
       2. c4 {Offer a pawn to pull theirs away from the centre.}
@@ -53,7 +53,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'italian',
     name: 'Introduction to the Italian Game',
     side: Side.White,
-    levels: ['under_800', '800_to_1200'],
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
       1. e4 {Take space in the centre, and let your bishop out.} e5
       2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
@@ -68,7 +68,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'scholars_mate',
     name: "Stopping Scholar's Mate",
     side: Side.Black,
-    levels: ['under_800'],
+    levels: ['new_to_chess', 'under_800'],
     moves: parsePgn(`
       1. e4 e5 {Take your share of the centre.}
       2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
@@ -79,7 +79,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     id: 'caro_kann',
     name: 'Introduction to the Caro-Kann',
     side: Side.Black,
-    levels: ['800_to_1200', '1200_to_1700', 'over_1700'],
+    levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
       1. e4 c6 {Get ready to challenge the centre with d5.}
       2. d4 d5 {Challenge the pawn on e4 straight away.}
@@ -94,7 +94,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     id: 'king_and_pawn',
     name: 'King and pawn v king',
     side: Side.White,
-    levels: ['under_800', '800_to_1200'],
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
     startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
     moves: parsePgn(`
       1. Ke5 {Face their king, so it has to give way.}
@@ -106,7 +106,8 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     id: 'queen_v_pawn',
     name: 'Queen v pawn about to promote',
     side: Side.White,
-    levels: ['1200_to_1700'],
+    // Not offered at any level yet.
+    levels: [],
     startFen: 'Q7/8/8/6K1/8/8/3kp3/8 w - - 0 1',
     moves: parsePgn(`
       1. Qd5+ {Check, so Black has no time to promote.}
@@ -117,7 +118,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     id: 'lucena',
     name: 'Winning with rook and pawn v rook',
     side: Side.White,
-    levels: ['over_1700'],
+    levels: ['over_1500'],
     startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
     moves: parsePgn(`
       1. Rd1+ {Push their king away from your pawn.}

@@ -47,7 +47,7 @@ it('goes from the welcome to signing up', () => {
 
 it('offers trees for the rating the landing page asked for', () => {
   // Given a rating in the URL
-  const memoryRouter = renderAt('/get-started?rating=over_1700');
+  const memoryRouter = renderAt('/get-started?rating=over_1500');
 
   // When they press Next and pick a tree only that rating gets
   pressNext();
@@ -56,7 +56,7 @@ it('offers trees for the rating the landing page asked for', () => {
   // Then they build a tree for that rating, and the URL holds their answers
   expect(heading()).toBe('Build: Winning with rook and pawn v rook');
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?rating=over_1700&level=over_1700&step=build&tree=lucena',
+    '/get-started?rating=over_1500&level=over_1500&step=build&tree=lucena',
   );
 });
 
