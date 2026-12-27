@@ -1,0 +1,119 @@
+.get-started-step:has(.pick) {
+  max-width: none;
+}
+
+.pick {
+  display: grid;
+  gap: var(--gap-lg);
+}
+
+.pick h1 {
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pick-trees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: 100%;
+  height: 100%;
+  padding: var(--gap-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.pick-tree:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-3px);
+}
+
+.pick-tree:active {
+  transform: scale(0.98);
+}
+
+.pick-tree-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  min-width: 0;
+}
+
+.pick-tree-kind {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pick-tree-name {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.pick-tree-side {
+  margin-top: auto;
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+
+.pick-skip {
+  justify-self: center;
+  padding: var(--gap-sm) var(--gap-md);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .pick {
+    gap: var(--gap-md);
+  }
+
+  .pick h1 {
+    font-size: 1.625rem;
+  }
+
+  .pick-trees {
+    grid-template-columns: 1fr;
+    gap: var(--gap-md);
+  }
+
+  .pick-tree {
+    flex-direction: row;
+    padding: var(--gap-sm);
+  }
+
+  .pick-tree .mini-board {
+    width: 8.5rem;
+  }
+
+  .pick-tree-text {
+    justify-content: center;
+  }
+
+  .pick-tree-side {
+    margin-top: 0;
+  }
+}
