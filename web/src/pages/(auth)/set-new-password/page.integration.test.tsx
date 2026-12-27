@@ -20,8 +20,11 @@ const currentPassword = `Aa1!${crypto.randomUUID()}`;
 const spentNotice = () =>
   screen.findByText('That reset link is invalid or has expired', {}, SERVER);
 
-const ruleList = () =>
-  screen.findByRole('list', { name: 'Password needs' }, SERVER);
+async function ruleList() {
+  const field = await screen.findByLabelText('New password', {}, SERVER);
+  act(() => field.focus());
+  return screen.getByRole('list', { name: 'Password needs' });
+}
 
 const atHome = () =>
   screen.findByRole('heading', { name: 'Repertoire' }, SERVER);
@@ -108,7 +111,7 @@ it('shows the password rules to a user with a session', async () => {
   const user = await createTestUser();
   await user.signIn();
 
-  // When they open set new password
+  // When they open set new password and focus the password
   await renderSettledAt('/set-new-password');
 
   // Then the rules their password must meet are listed

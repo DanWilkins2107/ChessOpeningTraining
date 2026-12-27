@@ -1,3 +1,4 @@
+import { PostgrestError } from '@supabase/supabase-js';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -10,7 +11,12 @@ import {
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import { AUTOSAVE_DELAY_MS } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
+import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
+import {
+  AUTOSAVE_DELAY_MS,
+  FIRST_RETRY_DELAY_MS,
+  MAX_FAILURES,
+} from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
@@ -48,6 +54,7 @@ const renderEditor = async (moves: MoveNode[] = []) => {
           }}
           saved={{ moves, version: 0 }}
           save={save}
+          fetchVersion={async () => 8}
           refetch={() => Promise.resolve()}
         />
       </MemoryRouter>,
@@ -260,6 +267,20 @@ it('keeps the engine off until it is switched on', async () => {
 
   expect(engineSwitch()).toBeChecked();
   expect(screen.getByRole('tabpanel')).toHaveTextContent('+0.41Depth 8/30');
+});
+
+it('shows the eval bar only while the engine is on', async () => {
+  fakeStockfish();
+  const evalBar = () => screen.queryByRole('meter', { name: 'Evaluation' });
+  await renderEditor();
+  openEngineTab();
+  expect(evalBar()).not.toBeInTheDocument();
+
+  fireEvent.click(engineSwitch());
+  expect(evalBar()).toBeInTheDocument();
+
+  fireEvent.click(engineSwitch());
+  expect(evalBar()).not.toBeInTheDocument();
 });
 
 it('still steps through the moves after the engine is switched on', async () => {
@@ -673,4 +694,113 @@ it("doesn't save when only stepping through the moves", async () => {
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+const SAVED = { ...move('e4', move('e5')), comment: 'Best by test' };
+const MOVES_WITH_D4 = [SAVED, move('d4')];
+
+async function renderLockedEditor(code: string) {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const save = await renderEditor([SAVED]);
+  save.mockRejectedValue(
+    new PostgrestError({ code, message: 'Failed', details: '', hint: '' }),
+  );
+  await play('d2', 'd4');
+  await act(() =>
+    vi.advanceTimersByTimeAsync(
+      AUTOSAVE_DELAY_MS + FIRST_RETRY_DELAY_MS * 2 ** (MAX_FAILURES - 1),
+    ),
+  );
+  save.mockReset().mockResolvedValue(9);
+  return save;
+}
+
+const press = (name: string) =>
+  act(async () => {
+    fireEvent.click(nav(name));
+  });
+
+it('turns editing off when saving keeps failing, but not browsing', async () => {
+  // Given saves that keep failing
+  await renderLockedEditor('57014');
+  expect(screen.getByRole('alert')).toHaveTextContent("Can't save right now");
+
+  // When going to e4, and trying to edit there
+  fireEvent.click(moveButtons()[0]!);
+  expect(currentMove()).toBe('e4');
+  await play('c7', 'c5');
+  const comment = listedComment(/^Edit comment on 1\. e4/)!;
+  expect(comment).toHaveAttribute('aria-disabled', 'true');
+  fireEvent.click(comment);
+
+  // Then nothing changes, and the editing tools are gone
+  expect(listedMoves()).toEqual(['e4', 'd4', 'e5']);
+  expect(
+    screen.queryByRole('region', { name: 'Editing tools' }),
+  ).not.toBeInTheDocument();
+});
+
+it('carries on editing once trying again saves', async () => {
+  const save = await renderLockedEditor('57014');
+
+  await press('Try again');
+
+  expect(save.mock.calls).toEqual([[{ moves: MOVES_WITH_D4, version: 0 }]]);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  await play('d7', 'd5');
+  expect(currentMove()).toBe('d5');
+});
+
+it('goes back to the last saved moves on reverting', async () => {
+  await renderLockedEditor('57014');
+
+  await press('Revert to last saved');
+
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('keeps this version after a change in another tab', async () => {
+  const save = await renderLockedEditor(CONFLICT);
+  expect(screen.getByRole('alert')).toHaveTextContent('Edited somewhere else');
+
+  await press('Keep my version');
+
+  expect(save.mock.calls).toEqual([[{ moves: MOVES_WITH_D4, version: 8 }]]);
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it.each([
+  ['Try again', '57014'],
+  ['Revert to last saved', '57014'],
+  ['Keep my version', CONFLICT],
+])('moves the focus to the board once "%s" unlocks it', async (name, code) => {
+  await renderLockedEditor(code);
+  nav(name).focus();
+
+  await press(name);
+
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Board' })).toHaveFocus();
+});
+
+it('leaves the focus alone on unlocking when it is outside the card', async () => {
+  // Given a save being tried again, with the focus moved to a move since
+  const save = await renderLockedEditor('57014');
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  await press('Try again');
+  const e4 = moveButtons()[0]!;
+  e4.focus();
+
+  // When it saves
+  await act(async () => finish(9));
+
+  // Then the focus stays there
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(e4).toHaveFocus();
 });
