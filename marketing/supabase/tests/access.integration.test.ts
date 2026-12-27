@@ -63,7 +63,7 @@ describe('accounts', () => {
     const { error } = await anonClient().auth.signInWithOtp({ email });
 
     // Then it is refused, and no account exists
-    expect(error?.code).toBe('otp_disabled');
+    expect(error?.code).toBe('signup_disabled');
     expect(await accountsFor(email)).toHaveLength(0);
   });
 
