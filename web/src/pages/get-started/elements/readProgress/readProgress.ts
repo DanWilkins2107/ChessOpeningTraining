@@ -2,7 +2,7 @@ import {
   ENDGAMES,
   OPENINGS,
   RATING_LEVELS,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { STEPS } from '../../shared/steps/steps.constants';
 
 /** The step the URL asks for, or the first one still missing its answer. */

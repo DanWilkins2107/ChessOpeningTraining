@@ -1,5 +1,5 @@
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
-import { Side } from '../../../../shared/Side/Side';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import { Side } from '../Side/Side';
 import { parsePgn } from './elements/parsePgn/parsePgn';
 
 export const RATING_LEVELS = [

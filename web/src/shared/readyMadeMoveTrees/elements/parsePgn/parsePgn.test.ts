@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { move } from '../../../../../../tests-shared/moveNode';
+import { move } from '../../../../tests-shared/moveNode';
 import { parsePgn } from './parsePgn';
 
 it.each([
