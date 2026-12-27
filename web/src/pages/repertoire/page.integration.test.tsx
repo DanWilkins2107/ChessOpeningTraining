@@ -395,6 +395,67 @@ it('expands a folder in place to show its move trees', async () => {
   ).toBeInTheDocument();
 });
 
+async function pickFromMenu(folder: string, label: string) {
+  fireEvent.click(
+    await screen.findByRole('button', { name: `More actions for ${folder}` }),
+  );
+  // By text, as jsdom never opens a popover, so its buttons count as hidden.
+  fireEvent.click(screen.getByText(label));
+}
+
+it('renames a folder from its menu', async () => {
+  // Given a user with two folders
+  const renaming = await createTestUser();
+  const client = await renaming.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Benoni' });
+  await renaming.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they rename one
+  await pickFromMenu('Slav', 'Rename');
+  fireEvent.change(screen.getByLabelText('Folder name'), {
+    target: { value: '  Semi-Slav ' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  // Then only that one is renamed, in the list and in the database
+  expect(
+    await screen.findByRole('button', { name: 'Semi-Slav' }),
+  ).toBeInTheDocument();
+  expect(await listedRows()).toEqual(['Semi-Slav', 'Benoni']);
+  const { data } = await supabase
+    .from('folders')
+    .select('name')
+    .order('position');
+  expect(data).toEqual([{ name: 'Semi-Slav' }, { name: 'Benoni' }]);
+});
+
+it('deletes a folder and everything inside it from its menu', async () => {
+  // Given a user whose London folder holds a subfolder and a move tree
+  const deleting = await createTestUser();
+  const client = await deleting.signedInClient();
+  await seedRepertoire(client);
+  await deleting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they delete London and confirm
+  await pickFromMenu('London', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then it goes, along with its contents, and the rest stays
+  await waitFor(async () =>
+    expect(await listedRows()).toEqual(['Caro-Kann', 'Scotch', 'Sicilian']),
+  );
+  const { data: folders } = await supabase.from('folders').select('name');
+  expect(folders).toEqual([{ name: 'Caro-Kann' }]);
+  const { data: moveTrees } = await supabase
+    .from('move_trees')
+    .select('name')
+    .order('position');
+  expect(moveTrees).toEqual([{ name: 'Scotch' }, { name: 'Sicilian' }]);
+});
+
 it('creates a subfolder inside a folder, then a move tree inside that', async () => {
   // Given a user with a London folder
   const nesting = await createTestUser();

@@ -1,5 +1,7 @@
+import type { FolderEdit } from '../../shared/FolderEdit/FolderEdit';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
-import { NewSubfolderIcon } from './elements/NewSubfolderIcon/NewSubfolderIcon';
+import { FolderMenu } from './elements/FolderMenu/FolderMenu';
+import { NewSubfolderIcon } from './shared/NewSubfolderIcon/NewSubfolderIcon';
 import { PlusIcon } from '../../../../../../shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from '../../../../../../shared/RepertoireAction/RepertoireAction';
 import './FolderActions.css';
@@ -7,8 +9,10 @@ import './FolderActions.css';
 type FolderActionsProps = {
   folderName: string;
   naming?: NamedItem;
-  closed?: NamedItem;
+  // What last closed, so the focus can go back to its button.
+  closed?: NamedItem | FolderEdit;
   onToggle: (item: NamedItem) => void;
+  onEdit: (edit: FolderEdit) => void;
 };
 
 export function FolderActions({
@@ -16,6 +20,7 @@ export function FolderActions({
   naming,
   closed,
   onToggle,
+  onEdit,
 }: FolderActionsProps) {
   return (
     <div className="folder-actions">
@@ -37,6 +42,14 @@ export function FolderActions({
       >
         <NewSubfolderIcon />
       </RepertoireAction>
+      <FolderMenu
+        folderName={folderName}
+        // On touch the create buttons are hidden, so the menu takes their focus.
+        focus={closed !== undefined}
+        onCreate={onToggle}
+        onRename={() => onEdit('rename')}
+        onDelete={() => onEdit('delete')}
+      />
     </div>
   );
 }

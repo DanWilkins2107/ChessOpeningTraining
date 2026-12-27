@@ -1,7 +1,11 @@
 import { useId, useState } from 'react';
+import { ConfirmDeleteFolder } from './elements/ConfirmDeleteFolder/ConfirmDeleteFolder';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from '../../../../../../../../shared/FolderChildren/FolderChildren';
+import { folderContents } from './elements/folderContents/folderContents';
+import type { FolderEdit } from './shared/FolderEdit/FolderEdit';
+import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import { Reveal } from '../../../../../../../../shared/Reveal/Reveal';
 import { FolderToggle } from '../../../../../../../../shared/FolderToggle/FolderToggle';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
@@ -28,6 +32,7 @@ export function FolderItem({
   refetch,
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
+  const [editing, setEditing] = useState<FolderEdit>();
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
@@ -39,6 +44,7 @@ export function FolderItem({
     const hidden = !expanded && naming === item;
     if (!hidden) toggle(item);
     setExpanded(true);
+    setEditing(undefined);
   }
 
   async function itemCreated() {
@@ -54,25 +60,44 @@ export function FolderItem({
         data-tree-id={id}
         data-tree-parent={parent_id}
       >
-        <RepertoireRow
-          item={{ id, kind: 'folder' }}
-          open={expanded}
-          actions={
-            <FolderActions
-              folderName={name}
-              naming={expanded ? naming : undefined}
-              closed={closed}
-              onToggle={toggleNaming}
-            />
-          }
-        >
-          <FolderToggle
+        {editing === 'rename' ? (
+          <RenameFolderForm
+            id={id}
             name={name}
             expanded={expanded}
-            controls={childrenId}
-            onToggle={() => setExpanded(!expanded)}
+            onRenamed={refetch}
+            onClose={() => setEditing('done')}
           />
-        </RepertoireRow>
+        ) : editing === 'delete' ? (
+          <ConfirmDeleteFolder
+            id={id}
+            name={name}
+            contents={folderContents(id, folders, moveTrees)}
+            onDeleted={refetch}
+            onClose={() => setEditing('done')}
+          />
+        ) : (
+          <RepertoireRow
+            item={{ id, kind: 'folder' }}
+            open={expanded}
+            actions={
+              <FolderActions
+                folderName={name}
+                naming={expanded ? naming : undefined}
+                closed={editing ?? closed}
+                onToggle={toggleNaming}
+                onEdit={setEditing}
+              />
+            }
+          >
+            <FolderToggle
+              name={name}
+              expanded={expanded}
+              controls={childrenId}
+              onToggle={() => setExpanded(!expanded)}
+            />
+          </RepertoireRow>
+        )}
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>

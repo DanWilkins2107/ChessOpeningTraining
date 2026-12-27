@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderMenu > matches snapshot 1`] = `
+<div>
+  <button
+    aria-label="More actions for London"
+    class="icon-button"
+    popovertarget="_r_0_"
+    title="More"
+    type="button"
+  >
+    <svg
+      aria-hidden="true"
+      class="more-icon"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        cx="5"
+        cy="12"
+        r="1.8"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="1.8"
+      />
+      <circle
+        cx="19"
+        cy="12"
+        r="1.8"
+      />
+    </svg>
+  </button>
+  <div
+    class="folder-menu"
+    id="_r_0_"
+    popover="auto"
+  />
+</div>
+`;

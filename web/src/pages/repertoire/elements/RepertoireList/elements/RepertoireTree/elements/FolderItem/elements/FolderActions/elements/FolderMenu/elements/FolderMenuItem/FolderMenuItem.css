@@ -1,0 +1,38 @@
+.folder-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  padding: var(--gap-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-menu-item:hover {
+  background: var(--surface-muted);
+}
+
+.folder-menu-item-danger {
+  color: var(--danger);
+}
+
+.folder-menu-item-danger:hover {
+  background: var(--danger-surface);
+}
+
+.folder-menu-item-icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-xs);
+}
+
+@media (hover: hover) {
+  .folder-menu-item-touch {
+    display: none;
+  }
+}

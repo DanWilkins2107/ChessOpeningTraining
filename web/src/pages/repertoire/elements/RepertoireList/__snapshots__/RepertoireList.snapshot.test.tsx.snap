@@ -150,6 +150,40 @@ exports[`RepertoireList > matches snapshot 1`] = `
                       />
                     </svg>
                   </button>
+                  <button
+                    aria-label="More actions for London"
+                    class="icon-button"
+                    popovertarget="_r_1_"
+                    title="More"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="more-icon"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        cx="5"
+                        cy="12"
+                        r="1.8"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="1.8"
+                      />
+                      <circle
+                        cx="19"
+                        cy="12"
+                        r="1.8"
+                      />
+                    </svg>
+                  </button>
+                  <div
+                    class="folder-menu"
+                    id="_r_1_"
+                    popover="auto"
+                  />
                 </div>
               </div>
               <span
@@ -219,7 +253,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                     data-open="false"
                   >
                     <button
-                      aria-controls="_r_1_"
+                      aria-controls="_r_2_"
                       aria-expanded="false"
                       class="folder-toggle"
                       type="button"
@@ -296,6 +330,40 @@ exports[`RepertoireList > matches snapshot 1`] = `
                             />
                           </svg>
                         </button>
+                        <button
+                          aria-label="More actions for Nested"
+                          class="icon-button"
+                          popovertarget="_r_3_"
+                          title="More"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="more-icon"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="5"
+                              cy="12"
+                              r="1.8"
+                            />
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="1.8"
+                            />
+                            <circle
+                              cx="19"
+                              cy="12"
+                              r="1.8"
+                            />
+                          </svg>
+                        </button>
+                        <div
+                          class="folder-menu"
+                          id="_r_3_"
+                          popover="auto"
+                        />
                       </div>
                     </div>
                     <span
@@ -349,7 +417,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 >
                   <ul
                     class="folder-children"
-                    id="_r_1_"
+                    id="_r_2_"
                   >
                     <li
                       class="empty-folder"

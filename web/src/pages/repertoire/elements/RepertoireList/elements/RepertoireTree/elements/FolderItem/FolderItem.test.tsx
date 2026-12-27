@@ -174,6 +174,81 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
   },
 );
 
+function pickFromMenu(label: string) {
+  fireEvent.click(
+    screen.getByRole('button', { name: 'More actions for London' }),
+  );
+  // By text, as jsdom never opens a popover, so its buttons count as hidden.
+  fireEvent.click(screen.getByText(label));
+}
+
+it.each([
+  { label: 'Rename', opened: () => screen.queryByLabelText('Folder name') },
+  {
+    label: 'Delete',
+    opened: () => screen.queryByRole('group', { name: 'Delete London?' }),
+  },
+])('swaps its row for $label, and back on Escape', ({ label, opened }) => {
+  // Given a folder whose New folder row was opened and closed
+  renderFolder([jobava]);
+  const newFolder = screen.getByRole('button', {
+    name: 'New folder in London',
+  });
+  fireEvent.click(newFolder);
+  fireEvent.click(newFolder);
+
+  // When the action is picked from its menu
+  pickFromMenu(label);
+
+  // Then it takes the row's place
+  expect(opened()).toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: 'London' }),
+  ).not.toBeInTheDocument();
+
+  // When Escape is pressed
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+
+  // Then the row is back, with focus on the menu's button
+  expect(opened()).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'London' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'More actions for London' }),
+  ).toHaveFocus();
+});
+
+it('warns what deleting it would take with it', () => {
+  // Given a folder with a subfolder and a move tree
+  renderFolder([jobava]);
+
+  // When Delete is picked
+  pickFromMenu('Delete');
+
+  // Then both are counted
+  expect(
+    screen.getByRole('group', { name: 'Delete London?' }),
+  ).toHaveTextContent(
+    'Delete London and the 1 subfolder and 1 move tree inside? This can’t be undone.',
+  );
+});
+
+it('focuses a create button again after an earlier rename', () => {
+  // Given a folder whose rename was cancelled
+  renderFolder([]);
+  pickFromMenu('Rename');
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+  const newFolder = screen.getByRole('button', {
+    name: 'New folder in London',
+  });
+  fireEvent.click(newFolder);
+
+  // When its New folder row is closed
+  fireEvent.keyDown(screen.getByLabelText('Folder name'), { key: 'Escape' });
+
+  // Then the focus goes to New folder, not the menu
+  expect(newFolder).toHaveFocus();
+});
+
 function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(
     <TreeDragContext value={{ ...dragState, handleProps: () => ({}) }}>
