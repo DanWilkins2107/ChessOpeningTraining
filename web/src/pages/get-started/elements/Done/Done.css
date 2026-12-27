@@ -1,0 +1,113 @@
+.done {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--gap-xl);
+  padding: var(--gap-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+}
+
+.done-board-frame {
+  position: relative;
+}
+
+.done-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.done-board span {
+  aspect-ratio: 1;
+  background: var(--accent-surface);
+}
+
+.done-board span[data-dark='true'] {
+  background: color-mix(in srgb, var(--accent) 65%, var(--surface-raised));
+}
+
+.done-board img {
+  display: block;
+  width: 100%;
+}
+
+.done-tick {
+  position: absolute;
+  right: calc(var(--size-2xl) / -3);
+  bottom: calc(var(--size-2xl) / -3);
+  width: var(--size-2xl);
+  border: 4px solid var(--surface-raised);
+  border-radius: 50%;
+  background: var(--accent);
+  fill: none;
+  stroke: var(--surface-raised);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.done-tick path {
+  stroke-dasharray: 20;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .done-tick {
+    animation: done-pop 450ms 250ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+
+  .done-tick path {
+    animation: done-draw 300ms 550ms ease-out backwards;
+  }
+}
+
+@keyframes done-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes done-draw {
+  from {
+    stroke-dashoffset: 20;
+  }
+}
+
+.done-text {
+  display: grid;
+  gap: var(--gap-md);
+}
+
+.done-sign-up,
+.done-sign-up:hover {
+  color: var(--surface-raised);
+  text-align: center;
+  text-decoration: none;
+}
+
+.done-sign-in {
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .done {
+    grid-template-columns: 1fr;
+    gap: var(--gap-lg);
+    padding: var(--gap-lg);
+  }
+
+  .done-board-frame {
+    width: min(100%, 15rem);
+    margin-inline: auto;
+  }
+
+  .done-text {
+    text-align: center;
+  }
+}
