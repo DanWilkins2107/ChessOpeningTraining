@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ConflictActions > matches snapshot with busy false 1`] = `
+<div>
+  <button
+    class="button"
+    type="button"
+  >
+    Load the other version
+  </button>
+  <button
+    aria-disabled="false"
+    class="button button-secondary"
+    type="button"
+  >
+    Keep my version
+  </button>
+</div>
+`;
+
+exports[`ConflictActions > matches snapshot with busy true 1`] = `
+<div>
+  <button
+    class="button"
+    disabled=""
+    type="button"
+  >
+    Load the other version
+  </button>
+  <button
+    aria-disabled="true"
+    class="button button-secondary"
+    type="button"
+  >
+    Saving…
+  </button>
+</div>
+`;
