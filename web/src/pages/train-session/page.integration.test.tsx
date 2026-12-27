@@ -51,8 +51,8 @@ it('trains the chosen move trees only', async () => {
 
 it('says so when the move trees fail to load', async () => {
   // Given a signed-in user whose move trees fail to load
-  const failing = await createTestUser();
-  await failing.signIn();
+  const trainer = await createTestUser();
+  await trainer.signIn();
   failRequestsTo('/rest/v1/rpc/get_move_trees');
 
   // When they open a session

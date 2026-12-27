@@ -6,14 +6,14 @@ import type { ChosenMoveTree } from '../../../../shared/ChosenMoveTree/ChosenMov
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
 import { neverSettles } from '../../../../tests-shared/neverSettles';
 import { playSquares } from '../../../../tests-shared/playBoard';
-import { trainingClient } from '../../tests-shared/trainingClient';
+import { queryClientWithTrees } from '../../tests-shared/queryClientWithTrees';
 import { TrainingExercises } from './TrainingExercises';
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const isTrainMoves = (input: RequestInfo | URL) =>
+const isTrainMovesCall = (input: RequestInfo | URL) =>
   String(input).endsWith('/functions/v1/train-moves');
 
 function recordTrainMoves() {
@@ -21,11 +21,13 @@ function recordTrainMoves() {
   const fetchSpy = vi
     .spyOn(window, 'fetch')
     .mockImplementation((input) =>
-      isTrainMoves(input) ? Promise.resolve(Response.json({})) : neverSettles(),
+      isTrainMovesCall(input)
+        ? Promise.resolve(Response.json({}))
+        : neverSettles(),
     );
   return () =>
     fetchSpy.mock.calls
-      .filter(([input]) => isTrainMoves(input))
+      .filter(([input]) => isTrainMovesCall(input))
       .map(([, init]) => JSON.parse(String(init?.body)));
 }
 
@@ -38,7 +40,7 @@ function renderTraining(trees: ChosenMoveTree[]) {
     { initialEntries: ['/train/session'] },
   );
   render(
-    <QueryClientProvider client={trainingClient(trees)}>
+    <QueryClientProvider client={queryClientWithTrees(trees)}>
       <RouterProvider router={router} />
     </QueryClientProvider>,
   );

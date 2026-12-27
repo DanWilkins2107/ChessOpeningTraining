@@ -36,7 +36,7 @@ function renderSession({ trees, exercises }: Omit<Props, 'onScore'>) {
 }
 
 // Picks the first exercise first, then whichever wasn't just played.
-const pickInTurn = () =>
+const makePicksAlternate = () =>
   // mock-reason: the pick is random, and the test needs a known order.
   vi.spyOn(Math, 'random').mockReturnValue(0.4);
 
@@ -337,7 +337,7 @@ it('scores every move left when a split is shown', () => {
 });
 
 it('starts the next split with every move left to find', () => {
-  pickInTurn();
+  makePicksAlternate();
   renderSession(BOTH_SPLITS);
   showAndWait('Show moves');
 
@@ -353,7 +353,7 @@ it('starts the next split with every move left to find', () => {
 
 it('goes on to another exercise, and back to the first', () => {
   // Given a finished line, with another to follow
-  pickInTurn();
+  makePicksAlternate();
   renderSession({
     trees: [...BLACK_LINE.trees, ...LINE.trees],
     exercises: [...BLACK_LINE.exercises, ...LINE.exercises],

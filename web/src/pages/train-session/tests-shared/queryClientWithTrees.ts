@@ -5,7 +5,7 @@ import type { ChosenMoveTree } from '../../../shared/ChosenMoveTree/ChosenMoveTr
 import { CONFIDENCES_QUERY_KEY } from '../../../shared/useConfidences/useConfidences.constants';
 import { buildUser } from '../../../tests-shared/buildUser';
 
-export function trainingClient(trees: ChosenMoveTree[]) {
+export function queryClientWithTrees(trees: ChosenMoveTree[]) {
   const user = buildUser();
   // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient();
