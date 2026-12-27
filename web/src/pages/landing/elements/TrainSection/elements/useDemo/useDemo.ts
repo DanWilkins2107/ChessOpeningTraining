@@ -18,9 +18,11 @@ type Place = { scene: number; step: number };
 
 const lastStep = (scene: number) => SCENES[scene].frames.length - 1;
 
-function placeAfter({ scene, step }: Place, held: boolean): Place {
+function placeAfter({ scene, step }: Place, repeatsOpenMode: boolean): Place {
   if (step < lastStep(scene)) return { scene, step: step + 1 };
-  const next = held ? SCENES[scene].mode : (scene + 1) % SCENES.length;
+  const next = repeatsOpenMode
+    ? SCENES[scene].mode
+    : (scene + 1) % SCENES.length;
   return { scene: next, step: 0 };
 }
 
@@ -28,24 +30,27 @@ function placeAfter({ scene, step }: Place, held: boolean): Place {
 // repeats that one instead, so you can read it. With reduced motion nothing
 // plays, and each mode shows its last frame.
 export function useDemo(started: boolean) {
-  const [still] = useState(prefersReducedMotion);
+  const [reducedMotion] = useState(prefersReducedMotion);
   const startOf = (scene: number): Place => ({
     scene,
-    step: still ? lastStep(scene) : 0,
+    step: reducedMotion ? lastStep(scene) : 0,
   });
   const [place, setPlace] = useState(() => startOf(0));
-  const [held, setHeld] = useState(false);
+  const [repeatsOpenMode, setRepeatsOpenMode] = useState(false);
   const { mode, note, frames } = SCENES[place.scene];
   const frame = frames[place.step];
 
   useEffect(() => {
-    if (!started || still) return;
-    const timer = setTimeout(() => setPlace(placeAfter(place, held)), frame.ms);
+    if (!started || reducedMotion) return;
+    const timer = setTimeout(
+      () => setPlace(placeAfter(place, repeatsOpenMode)),
+      frame.ms,
+    );
     return () => clearTimeout(timer);
-  }, [started, still, place, held, frame]);
+  }, [started, reducedMotion, place, repeatsOpenMode, frame]);
 
   const openMode = (picked: number) => {
-    setHeld(true);
+    setRepeatsOpenMode(true);
     if (picked !== mode) setPlace(startOf(picked));
   };
 

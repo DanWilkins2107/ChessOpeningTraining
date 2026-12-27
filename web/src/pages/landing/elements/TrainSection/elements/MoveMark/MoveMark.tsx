@@ -9,12 +9,12 @@ const cornerOf = (square: string) => ({
   top: `${(8 - Number(square[1])) * 12.5}%`,
 });
 
-type MoveMarkProps = { square: string; right: boolean };
+type MoveMarkProps = { square: string; correct: boolean };
 
-export function MoveMark({ square, right }: MoveMarkProps) {
+export function MoveMark({ square, correct }: MoveMarkProps) {
   return (
     <svg viewBox="0 0 16 16" className="move-mark" style={cornerOf(square)}>
-      <path d={right ? TICK : CROSS} />
+      <path d={correct ? TICK : CROSS} />
     </svg>
   );
 }

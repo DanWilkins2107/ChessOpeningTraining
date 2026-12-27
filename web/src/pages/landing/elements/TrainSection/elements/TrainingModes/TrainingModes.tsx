@@ -5,19 +5,19 @@ import './TrainingModes.css';
 
 type TrainingModesProps = {
   /** The index of the open mode. */
-  open: number;
+  openIndex: number;
   /** Shown instead of the open mode's own text. */
   note?: string;
   onOpen: (mode: number) => void;
 };
 
-export function TrainingModes({ open, note, onOpen }: TrainingModesProps) {
+export function TrainingModes({ openIndex, note, onOpen }: TrainingModesProps) {
   const id = useId();
 
   return (
     <ul className="training-modes">
       {TRAINING_MODES.map(({ name, text }, i) => {
-        const isOpen = i === open;
+        const isOpen = i === openIndex;
         const shown = isOpen && note ? note : text;
         const bodyId = `${id}-${i}`;
         return (

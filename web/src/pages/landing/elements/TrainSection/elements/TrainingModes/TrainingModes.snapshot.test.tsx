@@ -5,7 +5,7 @@ import { TrainingModes } from './TrainingModes';
 describe('TrainingModes', () => {
   it('matches snapshot with a note on the open mode', () => {
     const { container } = render(
-      <TrainingModes open={1} note="A note" onOpen={() => {}} />,
+      <TrainingModes openIndex={1} note="A note" onOpen={() => {}} />,
     );
     expect(container).toMatchSnapshot();
   });

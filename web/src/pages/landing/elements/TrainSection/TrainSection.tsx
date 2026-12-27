@@ -19,7 +19,7 @@ export function TrainSection() {
           Three ways to practise your moves. The ones you miss come back more
           often.
         </p>
-        <TrainingModes open={mode} note={note} onOpen={openMode} />
+        <TrainingModes openIndex={mode} note={note} onOpen={openMode} />
       </div>
       {/* Only a picture of the board, so nothing in it takes focus. */}
       <div ref={ref} className="train-section-board" inert>
@@ -29,11 +29,11 @@ export function TrainSection() {
           animatePieces
           showMoveHints={false}
         >
-          {frame.right?.map((square) => (
-            <MoveMark key={`right ${square}`} square={square} right />
+          {frame.rightSquares?.map((square) => (
+            <MoveMark key={`right ${square}`} square={square} correct />
           ))}
-          {frame.wrong?.map((square) => (
-            <MoveMark key={`wrong ${square}`} square={square} right={false} />
+          {frame.wrongSquares?.map((square) => (
+            <MoveMark key={`wrong ${square}`} square={square} correct={false} />
           ))}
         </Board>
       </div>

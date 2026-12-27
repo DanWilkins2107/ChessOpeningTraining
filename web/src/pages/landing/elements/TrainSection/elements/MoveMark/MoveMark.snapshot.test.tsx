@@ -6,8 +6,8 @@ describe('MoveMark', () => {
   it('matches snapshot for a right and a wrong move', () => {
     const { container } = render(
       <>
-        <MoveMark square="a8" right />
-        <MoveMark square="h1" right={false} />
+        <MoveMark square="a8" correct />
+        <MoveMark square="h1" correct={false} />
       </>,
     );
     expect(container).toMatchSnapshot();
