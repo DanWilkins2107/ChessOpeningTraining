@@ -16,9 +16,9 @@
 }
 
 .rating-picker-oval {
-  --piece: var(--size-xl);
+  --piece-size: var(--size-xl);
   --pad: var(--gap-sm);
-  --text: var(--text-base);
+  --text-size: var(--text-base);
   /* Matches SLIDE in useDocking.ts. */
   --docking-time: 450ms cubic-bezier(0.3, 0, 0.2, 1);
   z-index: 3;
@@ -29,7 +29,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-raised);
   box-shadow: var(--shadow);
-  font-size: var(--text);
+  font-size: var(--text-size);
   white-space: nowrap;
   transition:
     padding var(--docking-time),
@@ -37,9 +37,9 @@
 }
 
 .rating-picker-oval[data-docked='true'] {
-  --piece: var(--size-sm);
+  --piece-size: var(--size-sm);
   --pad: var(--gap-xs);
-  --text: var(--text-md);
+  --text-size: var(--text-md);
   position: fixed;
   top: var(--gap-sm);
   right: var(--gap-md);
@@ -74,8 +74,8 @@
 }
 
 .rating-picker-piece {
-  width: var(--piece);
-  height: var(--piece);
+  width: var(--piece-size);
+  height: var(--piece-size);
   transition:
     width var(--docking-time),
     height var(--docking-time);
@@ -88,14 +88,14 @@
 
 @media (width <= 760px) {
   .rating-picker-oval {
-    --piece: var(--size-lg);
-    --text: var(--text-md);
+    --piece-size: var(--size-lg);
+    --text-size: var(--text-md);
   }
 
   /* No room for the pieces once docked. */
   .rating-picker-oval[data-docked='true'] {
-    --piece: 0rem;
-    --text: var(--text-sm);
+    --piece-size: 0rem;
+    --text-size: var(--text-sm);
   }
 
   .rating-picker-choice {
@@ -116,7 +116,7 @@
 
 @media (width < 375px) {
   .rating-picker-oval {
-    --text: var(--text-sm);
+    --text-size: var(--text-sm);
   }
 
   .rating-picker-choice {
