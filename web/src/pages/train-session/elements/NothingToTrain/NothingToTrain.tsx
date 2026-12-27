@@ -10,8 +10,19 @@ import './NothingToTrain.css';
 
 const START_POSITION = linePosition([]);
 
-export function NothingToTrain() {
+const NO_MOVE_TREES = {
+  detail: 'Create a move tree, then come back to train its moves.',
+  action: 'Create a move tree',
+};
+
+const NO_MOVES = {
+  detail: 'Add some moves to a move tree, then come back to train them.',
+  action: 'Go to your move trees',
+};
+
+export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
   const navigate = useNavigate();
+  const { detail, action } = hasMoveTrees ? NO_MOVES : NO_MOVE_TREES;
   return (
     <PlayLayout
       progress={<TrainingProgress trained={0} />}
@@ -26,14 +37,12 @@ export function NothingToTrain() {
       prompt={
         <div className="nothing-to-train">
           <h2>Nothing to train yet</h2>
-          <p className="nothing-to-train-detail">
-            Add some moves to your repertoire, then come back to train them.
-          </p>
+          <p className="nothing-to-train-detail">{detail}</p>
           <Button
             disabled={false}
             onClick={() => void navigate(REPERTOIRE_ROUTE_PATH)}
           >
-            Go to your repertoire
+            {action}
           </Button>
         </div>
       }

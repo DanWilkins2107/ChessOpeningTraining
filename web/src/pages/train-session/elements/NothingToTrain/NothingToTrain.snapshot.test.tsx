@@ -4,8 +4,17 @@ import { describe, expect, it } from 'vitest';
 import { NothingToTrain } from './NothingToTrain';
 
 describe('NothingToTrain', () => {
-  it('matches snapshot', () => {
-    const { container } = render(<NothingToTrain />, { wrapper: MemoryRouter });
+  it('matches snapshot with no move trees', () => {
+    const { container } = render(<NothingToTrain hasMoveTrees={false} />, {
+      wrapper: MemoryRouter,
+    });
+    expect(container).toMatchSnapshot();
+  });
+
+  it('matches snapshot with no moves in any move tree', () => {
+    const { container } = render(<NothingToTrain hasMoveTrees />, {
+      wrapper: MemoryRouter,
+    });
     expect(container).toMatchSnapshot();
   });
 });
