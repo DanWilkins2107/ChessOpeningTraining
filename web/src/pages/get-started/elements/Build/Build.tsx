@@ -10,7 +10,7 @@ import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
 import './Build.css';
 
 // Several replies to one move is too much this early on.
-const FIRST_LINE_ONLY: RatingLevel[] = ['new_to_chess', 'under_800'];
+const FIRST_LINE_ONLY_LEVELS: RatingLevel[] = ['new_to_chess', 'under_800'];
 
 type BuildProps = {
   level: RatingLevel;
@@ -19,8 +19,11 @@ type BuildProps = {
 };
 
 export function Build({ level, tree, onNext }: BuildProps) {
-  const walkthrough = useWalkthrough(tree, FIRST_LINE_ONLY.includes(level));
-  const { stage, position, next, onMove } = walkthrough;
+  const walkthrough = useWalkthrough(
+    tree,
+    FIRST_LINE_ONLY_LEVELS.includes(level),
+  );
+  const { stage, position, nextMove, onMove } = walkthrough;
   return (
     <div className="build">
       <h1 className="build-title">Build your move tree</h1>
@@ -36,7 +39,7 @@ export function Build({ level, tree, onNext }: BuildProps) {
             {stage === 'yours' && (
               <HintArrow
                 fen={position.value}
-                san={next}
+                san={nextMove}
                 orientation={tree.side}
               />
             )}

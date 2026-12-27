@@ -26,7 +26,7 @@ export function useWalkthrough(
   }, [tree, firstLineOnly]);
   const [lineIndex, setLineIndex] = useState(0);
   const [ply, setPly] = useState(0);
-  const [wrong, setWrong] = useState(false);
+  const [playedWrongMove, setPlayedWrongMove] = useState(false);
 
   const line = lines[lineIndex];
   const moves = useMemo(() => line.slice(0, ply), [line, ply]);
@@ -34,7 +34,7 @@ export function useWalkthrough(
     () => linePosition(moves, tree.startFen),
     [moves, tree],
   );
-  const next = line[ply];
+  const nextMove = line[ply];
 
   const stageNow = (): Stage => {
     if (ply === line.length)
@@ -44,29 +44,28 @@ export function useWalkthrough(
       : 'theirs';
   };
   const stage = stageNow();
-  const splitting =
-    lineIndex > 0 && ply === splitPly(line, lines[lineIndex - 1]);
+  const atSplit = lineIndex > 0 && ply === splitPly(line, lines[lineIndex - 1]);
 
   useEffect(() => {
     if (stage !== 'theirs') return;
     const timer = setTimeout(
       () => setPly(ply + 1),
-      splitting ? SPLIT_MS : REPLY_MS,
+      atSplit ? SPLIT_MS : REPLY_MS,
     );
     return () => clearTimeout(timer);
-  }, [stage, splitting, ply]);
+  }, [stage, atSplit, ply]);
 
   const playNext = () => {
     if (stage !== 'yours') return;
-    setWrong(false);
+    setPlayedWrongMove(false);
     setPly(ply + 1);
   };
 
   return {
     stage,
-    splitting,
-    wrong,
-    next,
+    atSplit,
+    playedWrongMove,
+    nextMove,
     moves,
     position,
     linesSoFar: [...lines.slice(0, lineIndex), moves],
@@ -74,10 +73,10 @@ export function useWalkthrough(
     playNext,
     onMove: (move: PartialMove) => {
       if (stage !== 'yours') return;
-      if (new Chess(position.value).move(move)?.san === next) playNext();
-      else setWrong(true);
+      if (new Chess(position.value).move(move)?.san === nextMove) playNext();
+      else setPlayedWrongMove(true);
     },
-    addLine: () => {
+    startNextLine: () => {
       setLineIndex(lineIndex + 1);
       setPly(splitPly(lines[lineIndex + 1], line));
     },

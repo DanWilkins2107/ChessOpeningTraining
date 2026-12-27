@@ -8,7 +8,7 @@ type NextButtonProps = {
 
 // React keeps the same button element throughout, and so its keyboard focus.
 export function NextButton({
-  walkthrough: { stage, playNext, addLine },
+  walkthrough: { stage, playNext, startNextLine },
   onNext,
 }: NextButtonProps) {
   if (stage === 'ready')
@@ -19,7 +19,7 @@ export function NextButton({
     );
   if (stage === 'lineAdded')
     return (
-      <Button disabled={false} onClick={addLine}>
+      <Button disabled={false} onClick={startNextLine}>
         Add another reply
       </Button>
     );

@@ -20,7 +20,7 @@ type BuildPromptProps = {
 };
 
 export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
-  const { stage, wrong, moves, linesSoFar, lineCount } = walkthrough;
+  const { stage, playedWrongMove, moves, linesSoFar, lineCount } = walkthrough;
   return (
     <>
       <div className="build-prompt-title" role="status">
@@ -35,13 +35,15 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
           }
         />
       </div>
-      {wrong && <ErrorMessage>Not that one. Follow the arrow.</ErrorMessage>}
+      {playedWrongMove && (
+        <ErrorMessage>Not that one. Follow the arrow.</ErrorMessage>
+      )}
       <div
         role="region"
         aria-label="Your move tree"
         tabIndex={0}
         className="build-prompt-tree"
-        data-wrong={wrong}
+        data-wrong={playedWrongMove}
       >
         <MoveList
           tree={treeOfLines(linesSoFar)}
@@ -58,16 +60,18 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
 }
 
 function headingFor(tree: ReadyMadeMoveTree, walkthrough: Walkthrough) {
-  const { stage, splitting, next, linesSoFar } = walkthrough;
+  const { stage, atSplit, nextMove, linesSoFar } = walkthrough;
   return {
     yours: reasonFor(tree, walkthrough),
-    theirs: splitting ? `What if they play ${next}?` : `They play ${next}`,
+    theirs: atSplit
+      ? `What if they play ${nextMove}?`
+      : `They play ${nextMove}`,
     lineAdded: linesSoFar.length === 1 ? 'First line added' : 'Line added',
     ready: 'Your move tree is ready',
   }[stage];
 }
 
-function reasonFor(tree: ReadyMadeMoveTree, { moves, next }: Walkthrough) {
-  const reason = findMoveNode(tree.moves, [...moves, next])?.comment;
+function reasonFor(tree: ReadyMadeMoveTree, { moves, nextMove }: Walkthrough) {
+  const reason = findMoveNode(tree.moves, [...moves, nextMove])?.comment;
   return reason?.replace(/\.$/, '') ?? 'Follow the arrow';
 }
