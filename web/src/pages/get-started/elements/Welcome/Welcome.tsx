@@ -6,6 +6,7 @@ type WelcomeProps = {
   onNext: (level: RatingLevel) => void;
 };
 
+// TODO ce2c08fd 2027-02-25: replace this bare step, and its default level, with the real rating question.
 export function Welcome({ level = 'under_800', onNext }: WelcomeProps) {
   return (
     <>
