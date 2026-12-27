@@ -8,7 +8,7 @@ import type { RatingLevel } from '../../shared/readyMadeMoveTrees/readyMadeMoveT
 import { TreeCard } from './elements/TreeCard/TreeCard';
 import './Pick.css';
 
-const CHOICES = [
+const TREES_WITH_KIND = [
   ...OPENINGS.map((tree) => ({ kind: 'Opening', tree })),
   ...ENDGAMES.map((tree) => ({ kind: 'Endgame', tree })),
 ];
@@ -16,12 +16,14 @@ const CHOICES = [
 type PickProps = { level: RatingLevel; onNext: (treeId: string) => void };
 
 export function Pick({ level, onNext }: PickProps) {
-  const offered = CHOICES.filter(({ tree }) => tree.levels.includes(level));
+  const offeredTrees = TREES_WITH_KIND.filter(({ tree }) =>
+    tree.levels.includes(level),
+  );
   return (
     <div className="pick">
       <h1>Pick your first move tree</h1>
       <ul className="pick-trees">
-        {offered.map(({ kind, tree }) => (
+        {offeredTrees.map(({ kind, tree }) => (
           <li key={tree.id}>
             <TreeCard kind={kind} tree={tree} onPick={() => onNext(tree.id)} />
           </li>
