@@ -18,6 +18,7 @@
     "test:integration": "vitest run --project integration",
     "test:supabase": "vitest run --project supabase --project supabase-unit",
     "test:supabase:unit": "vitest run --project supabase-unit",
+    "test:marketing": "vitest run --project marketing",
     "test:coverage": "vitest run --coverage",
     "mutation": "npm run db:test:start && stryker run",
     "fallow": "fallow && fallow dead-code -c .fallowrc.production.jsonc --unused-files --stale-suppressions",
@@ -28,8 +29,13 @@
     "db:test:start": "npm run email:build && npm run db:test -- start -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
     "db:test:stop": "npm run db:test -- stop",
     "db:types": "npm run -s db:test -- gen types typescript --local > supabase/database.types.ts",
+    "marketing:db:start": "supabase --workdir marketing start",
+    "marketing:db:stop": "supabase --workdir marketing stop",
+    "marketing:db:test": "node --env-file=marketing/supabase/.env.test node_modules/supabase/dist/supabase.js --workdir marketing",
+    "marketing:db:test:start": "npm run marketing:db:test -- start -x postgres-meta,studio",
+    "marketing:db:test:stop": "npm run marketing:db:test -- stop",
     "check": "npm run typecheck && npm run lint && npm run format:check",
-    "check:full": "npm run db:test:start && npm run db:types && npm run check && npm run test:coverage && npm run fallow"
+    "check:full": "npm run db:test:start && npm run marketing:db:test:start && npm run db:types && npm run check && npm run test:coverage && npm run fallow"
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.7.0",

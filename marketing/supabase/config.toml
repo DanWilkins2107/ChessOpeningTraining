@@ -1,0 +1,51 @@
+# The marketing site's own Supabase project, sharing nothing with the app's in
+# supabase/. Local only for now. Run it with the marketing:db:* npm scripts.
+project_id = "ChessOpeningTraining-marketing"
+
+# The app's stacks use 545xx and 546xx, so these are 547xx, and 548xx for tests.
+[api]
+port = 54721
+# Leaves out graphql_public, which Supabase exposes by default.
+schemas = ["public"]
+
+[db]
+port = 54722
+shadow_port = 54720
+
+# Declared in schemas/ and synced to migrations the same way as the app's: see supabase/config.toml.
+[db.migrations]
+schema_paths = ["./schemas/secure_defaults.sql"]
+
+[experimental.pgdelta]
+enabled = true
+
+[studio]
+port = 54723
+
+[local_smtp]
+port = 54724
+
+# Unused, so off: fewer ways in, and a lighter stack.
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[auth]
+# Nobody can create their own account. Add logins by hand in Studio, under Authentication.
+# Don't turn off [auth.email] enable_signup as well: that stops email sign-in altogether.
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+password_requirements = "lower_upper_letters_digits_symbols"
+
+[auth.email]
+double_confirm_changes = true
+secure_password_change = true
