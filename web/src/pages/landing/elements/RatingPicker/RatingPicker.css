@@ -2,10 +2,6 @@
   text-align: center;
 }
 
-.rating-picker-note {
-  color: var(--ink-muted);
-}
-
 /* Holds the oval's space in the page while it is docked. */
 .rating-picker-slot {
   display: flex;
@@ -129,5 +125,22 @@
   .rating-picker-choice,
   .rating-picker-piece {
     transition: none;
+  }
+}
+
+/* Five levels only just fit on a phone. */
+@media (width <= 480px) {
+  .rating-picker-oval,
+  .rating-picker-oval[data-docked='true'] {
+    --text-size: var(--text-sm);
+  }
+
+  .rating-picker-oval[data-docked='true'] {
+    --text-size: 0.6875rem;
+    right: var(--gap-sm);
+  }
+
+  .rating-picker-choice {
+    padding-inline: var(--gap-xs);
   }
 }
