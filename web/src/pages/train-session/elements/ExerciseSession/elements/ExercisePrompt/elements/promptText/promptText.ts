@@ -7,12 +7,12 @@ type PromptText = {
   side: Side;
   heading: string;
   detail: string;
-  ask: string;
+  question: string;
   show: string;
   complete: string;
 };
 
-const NAMES: Record<Side, string> = { white: 'White', black: 'Black' };
+const SIDE_NAMES: Record<Side, string> = { white: 'White', black: 'Black' };
 
 export function promptText({
   type,
@@ -33,32 +33,32 @@ export function promptText({
         ...line,
         side,
         heading: 'Your move',
-        detail: `Play the line as ${NAMES[side]}`,
-        ask: 'Play the move from your repertoire.',
+        detail: `Play the line as ${SIDE_NAMES[side]}`,
+        question: 'Play the move from your repertoire.',
       };
     case 'otherColour':
       return {
         ...line,
         side: opponent,
         heading: "Opponent's move",
-        detail: `Play the line as ${NAMES[opponent]}`,
-        ask: `What does ${NAMES[opponent]} play here?`,
+        detail: `Play the line as ${SIDE_NAMES[opponent]}`,
+        question: `What does ${SIDE_NAMES[opponent]} play here?`,
       };
     case 'split':
       return {
         ...split,
         side: opponent,
         heading: `Find ${total} replies`,
-        detail: `${NAMES[opponent]}'s moves in your repertoire`,
-        ask: `What can ${NAMES[opponent]} play here?`,
+        detail: `${SIDE_NAMES[opponent]}'s moves in your repertoire`,
+        question: `What can ${SIDE_NAMES[opponent]} play here?`,
       };
     case 'ownSplit':
       return {
         ...split,
         side,
         heading: `Find your ${total} moves`,
-        detail: `Your moves as ${NAMES[side]} here`,
-        ask: 'Which moves do you play here?',
+        detail: `Your moves as ${SIDE_NAMES[side]} here`,
+        question: 'Which moves do you play here?',
       };
   }
 }
