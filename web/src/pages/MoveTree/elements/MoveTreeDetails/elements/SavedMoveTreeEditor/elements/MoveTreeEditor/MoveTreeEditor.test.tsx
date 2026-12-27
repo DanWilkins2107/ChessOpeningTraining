@@ -10,6 +10,7 @@ import {
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
+import type { ProfileSettingValues } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withLoadedSettings } from '../../../../../../../../tests-shared/withLoadedSettings';
 import { BLACK_MOVE_4_FEN } from '../../../../../../../../tests-shared/startPosition';
@@ -53,6 +54,7 @@ const renderEditor = async (
   moves: MoveNode[] = [],
   startFen: string | null = null,
   state?: NewTreeState,
+  settings?: ProfileSettingValues,
 ) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const { router, element } = withDataRouter(
@@ -71,7 +73,7 @@ const renderEditor = async (
     />,
     state,
   );
-  render(withLoadedSettings(element));
+  render(withLoadedSettings(element, settings));
   await screen.findByRole('grid', { name: 'Chess board' });
   return { save, router };
 };
@@ -888,4 +890,18 @@ it('leaves the focus alone on unlocking when it is outside the card', async () =
   // Then the focus stays there
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(e4).toHaveFocus();
+});
+
+it('follows the board settings', async () => {
+  await renderEditor([], null, undefined, {
+    animate_pieces: false,
+    show_move_hints: false,
+  });
+
+  fireEvent.click(editorSquare('g1'));
+
+  expect(editorSquare('g1')).not.toHaveClass('board-square-selected');
+  expect(document.querySelector('.board-piece')).toHaveClass(
+    'board-piece-still',
+  );
 });

@@ -333,3 +333,21 @@ it('goes on to the next exercise, and round to the first again', () => {
   answer('d7', 'd6');
   expect(status()).toHaveTextContent('Line complete: 2 of 2 right');
 });
+
+it('follows the board settings', async () => {
+  await act(async () => {
+    render(
+      withLoadedSettings(<ExerciseSession exercises={[LINE]} />, {
+        animate_pieces: false,
+        show_move_hints: false,
+      }),
+    );
+  });
+
+  fireEvent.click(testSquare('b1'));
+
+  expect(testSquare('b1')).not.toHaveClass('board-square-selected');
+  expect(document.querySelector('.board-piece')).toHaveClass(
+    'board-piece-still',
+  );
+});
