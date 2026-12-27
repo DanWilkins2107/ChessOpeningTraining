@@ -28,7 +28,6 @@ export function CreateItemForm({
   ) : (
     <CreateMoveTreeForm
       folderId={folderId}
-      nameRef={nameRef}
       onCreated={onCreated}
       onCancel={onCancel}
     />

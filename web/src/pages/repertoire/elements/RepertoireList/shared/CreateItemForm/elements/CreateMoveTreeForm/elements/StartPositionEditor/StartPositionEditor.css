@@ -1,6 +1,6 @@
 /* As big as fits: the screen less everything stacked around the board. */
 .start-position {
-  --start-position-board: min(100%, max(14rem, 100dvh - 25rem));
+  --start-position-board: min(100%, max(14rem, 100dvh - 32.75rem));
 
   display: flex;
   flex-direction: column;
@@ -8,6 +8,7 @@
 }
 
 .start-position-title {
+  outline: none;
   font-size: var(--text-lg);
 }
 
@@ -102,6 +103,45 @@
 }
 
 .start-position-turn input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.start-position-castling {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.start-position-castling legend {
+  margin-bottom: var(--gap-xs);
+  padding: 0;
+  font-weight: 600;
+}
+
+.start-position-castling-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 1fr;
+}
+
+.start-position-castling label {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  cursor: pointer;
+}
+
+.start-position-castling label:has(:disabled) {
+  color: var(--ink-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.start-position-castling input {
   margin: 0;
   accent-color: var(--accent);
 }

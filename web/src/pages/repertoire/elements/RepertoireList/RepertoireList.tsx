@@ -18,7 +18,18 @@ export function RepertoireList() {
     close();
   }
 
-  if (empty && !naming) {
+  // A modal, so the page behind it stays as it was.
+  const modal = naming === 'moveTree' && (
+    <CreateItemForm
+      key="new-move-tree"
+      item="moveTree"
+      folderId={null}
+      onCreated={itemCreated}
+      onCancel={close}
+    />
+  );
+
+  if (empty && naming !== 'folder') {
     return (
       <>
         <RepertoireHeader />
@@ -28,6 +39,7 @@ export function RepertoireList() {
           focusCreateMoveTree={closed === 'moveTree'}
           focusCreateFolder={closed === 'folder'}
         />
+        {modal}
       </>
     );
   }
@@ -57,7 +69,7 @@ export function RepertoireList() {
         )}
       </RepertoireHeader>
       <RepertoireTree>
-        {naming && (
+        {naming === 'folder' && (
           <li>
             <CreateItemForm
               item={naming}
@@ -68,6 +80,7 @@ export function RepertoireList() {
           </li>
         )}
       </RepertoireTree>
+      {modal}
     </>
   );
 }
