@@ -30,7 +30,7 @@ export function GetStarted() {
         {progress.step === 'pick' && (
           <Pick
             level={progress.level}
-            onNext={(tree) => goTo('build', { tree })}
+            onNext={(treeId) => goTo('build', { tree: treeId })}
           />
         )}
         {progress.step === 'build' && (
