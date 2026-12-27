@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import {
   editorState,
   ITALIAN,
-} from '../../../../../../../../../../tests-shared/editorState';
+} from '../../../../../../../../tests-shared/editorState';
 import { goToEnd } from './goToEnd';
 
 it('goes to the end of the walked line, then on down the main line', () => {
