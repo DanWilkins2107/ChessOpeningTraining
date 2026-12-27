@@ -16,8 +16,8 @@ export function MoveTreeSection() {
       <div className="move-tree-section-text">
         <h2>Build your move tree</h2>
         <p>
-          Add the moves you want to play, and your answer to each reply. It
-          branches as you go.
+          Save moves you want to remember in move trees by playing them on a
+          board. Add your answer to each reply, and the tree branches as you go.
         </p>
       </div>
       {/* Only a picture of the board, so nothing in it takes focus. */}
