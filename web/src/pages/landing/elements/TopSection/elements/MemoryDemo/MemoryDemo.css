@@ -1,0 +1,172 @@
+.memory-verdict {
+  padding: var(--gap-xs) var(--gap-md);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.memory-verdict[data-tone='right'] {
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.memory-verdict[data-tone='wrong'] {
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.memory-board .board-piece,
+.memory-deck .board-piece {
+  transition-duration: 400ms;
+}
+
+/* The pile */
+.memory-deck {
+  display: grid;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  padding: 0 2.5rem 2.5rem 0;
+}
+
+.memory-card {
+  grid-area: 1 / 1;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  transition: transform 500ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.memory-card[data-depth='0'] {
+  z-index: 3;
+}
+
+.memory-card[data-depth='1'] {
+  --rest: translate(1.25rem, 1.25rem) rotate(2deg);
+  z-index: 2;
+  transform: var(--rest);
+}
+
+.memory-card[data-depth='2'] {
+  --rest: translate(2.25rem, 2.25rem) rotate(4deg);
+  z-index: 1;
+  transform: var(--rest);
+}
+
+.memory-card[data-tucked='true'] {
+  animation: memory-tuck 800ms cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+@keyframes memory-tuck {
+  0% {
+    z-index: 5;
+    transform: none;
+  }
+
+  45% {
+    z-index: 5;
+    transform: translate(45%, -6%) rotate(9deg);
+  }
+
+  46% {
+    z-index: 0;
+    transform: translate(45%, -6%) rotate(9deg);
+  }
+
+  100% {
+    z-index: 0;
+    transform: var(--rest);
+  }
+}
+
+.memory-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+  margin-top: 0.75rem;
+}
+
+/* One big board */
+.memory-board {
+  position: relative;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.memory-board-question {
+  animation: memory-fade 350ms ease-out;
+}
+
+@keyframes memory-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.memory-board-surface {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.memory-board > .memory-verdict {
+  display: inline-block;
+  margin-top: var(--gap-md);
+  padding: var(--gap-sm) var(--gap-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  font-size: 1.125rem;
+}
+
+.memory-board[data-tilted='true'] {
+  perspective: 90rem;
+}
+
+[data-tilted='true'] .memory-board-surface {
+  border-radius: 0.25rem;
+  box-shadow:
+    0.25rem 0.25rem 0 var(--ink),
+    0.5rem 0.5rem 0 var(--ink),
+    0.75rem 0.75rem 0 var(--ink),
+    2.5rem 2.5rem 3rem var(--backdrop);
+  transform: rotateX(48deg) rotateZ(-28deg) scale(0.95);
+}
+
+@media (width <= 760px) {
+  [data-tilted='true'] .memory-board-surface {
+    margin-block: -2.5rem -1.5rem;
+    transform: rotateX(48deg) rotateZ(-28deg) scale(0.74);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card,
+  .memory-card[data-tucked='true'],
+  .memory-board-question,
+  .memory-board .board-piece,
+  .memory-deck .board-piece {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (width <= 480px) {
+  .memory-card-foot {
+    font-size: var(--text-md);
+    white-space: nowrap;
+  }
+
+  .memory-card-foot .memory-verdict {
+    padding-inline: var(--gap-sm);
+  }
+}
+
+/* A card swings past the edge of a phone as it is tucked back in. */
+#root:has(.memory-deck) {
+  overflow-x: clip;
+}
