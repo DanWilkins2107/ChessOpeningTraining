@@ -8,7 +8,7 @@ const line = (
   startPly: number,
 ): TestLine => ({ name, side, moves: moves.split(' '), startPly });
 
-// Stands in until the lines come from the user's move trees.
+// TODO 4e24b108 2027-02-25: replace with lines generated from the user's move trees.
 export const STUB_LINES: TestLine[] = [
   line('Scotch Game', Side.White, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 0),
   line('Caro-Kann', Side.Black, 'e4 c6 d4 d5 e5 Bf5', 1),
