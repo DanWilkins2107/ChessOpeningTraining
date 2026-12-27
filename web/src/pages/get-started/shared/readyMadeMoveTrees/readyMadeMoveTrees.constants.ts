@@ -2,7 +2,6 @@ import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { Side } from '../../../../shared/Side/Side';
 import { parsePgn } from './elements/parsePgn/parsePgn';
 
-// chess.com ratings.
 export const RATING_LEVELS = [
   'new_to_chess',
   'under_800',
