@@ -37,12 +37,15 @@
   font: inherit;
   font-weight: 600;
   text-align: left;
-  cursor: pointer;
   /* Keeps the current move clear of the editing tools when it scrolls in */
   scroll-margin-top: var(--editing-tools-clearance);
 }
 
-.move-list-move:hover {
+button.move-list-move {
+  cursor: pointer;
+}
+
+button.move-list-move:hover {
   background: var(--accent-surface);
 }
 

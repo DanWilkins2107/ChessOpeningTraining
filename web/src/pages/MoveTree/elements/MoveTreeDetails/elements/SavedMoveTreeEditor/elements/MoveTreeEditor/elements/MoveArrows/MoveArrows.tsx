@@ -1,7 +1,8 @@
-import { Side } from '../../../../../../../../../../shared/Side/Side';
+import { moveSquares } from '../../../../../../../../../../shared/moveSquares/moveSquares';
+import type { Side } from '../../../../../../../../../../shared/Side/Side';
+import { squareCentre } from '../../../../../../../../../../shared/squareCentre/squareCentre';
 import type { EngineLine } from '../../shared/EngineLine/EngineLine';
 import { arrowStrength } from './elements/arrowStrength/arrowStrength';
-import { moveSquares } from './elements/moveSquares/moveSquares';
 import './MoveArrows.css';
 
 // Measured in squares, from the faintest arrow to the strongest.
@@ -19,15 +20,6 @@ type MoveArrowsProps = {
   orientation: Side;
 };
 
-function centreOf(square: string, orientation: Side) {
-  // In squares from the top left of the board.
-  const file = square.charCodeAt(0) - 'a'.charCodeAt(0) + 0.5;
-  const rank = Number(square[1]) - 0.5;
-  return orientation === Side.White
-    ? { x: file, y: 8 - rank }
-    : { x: 8 - file, y: rank };
-}
-
 export function MoveArrows({
   fen,
   lines,
@@ -43,8 +35,8 @@ export function MoveArrows({
     const squares = moveSquares(fen, san);
     if (!squares) return [];
 
-    const start = centreOf(squares.from, orientation);
-    const end = centreOf(squares.to, orientation);
+    const start = squareCentre(squares.from, orientation);
+    const end = squareCentre(squares.to, orientation);
     const [dx, dy] = [end.x - start.x, end.y - start.y];
     const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
     const { opacity, shaft, head, wing } = styleOf(

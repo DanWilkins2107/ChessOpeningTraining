@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { MoveList } from '../../../../../../../../shared/MoveList/MoveList';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
@@ -8,7 +9,6 @@ import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
-import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
@@ -18,6 +18,7 @@ import { useCommentEditing } from './elements/useCommentEditing/useCommentEditin
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import { goToLine } from './shared/goToLine/goToLine';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import './MoveTreeEditor.css';
@@ -115,8 +116,9 @@ export function MoveTreeEditor({
                 commentInput={commentInput}
               />
               <MoveList
-                state={state}
-                setState={setState}
+                tree={state.tree}
+                line={line}
+                onGoTo={(to) => setState((current) => goToLine(current, to))}
                 onEditComment={editComment}
               />
             </>

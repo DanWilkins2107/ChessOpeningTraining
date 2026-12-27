@@ -1,12 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
-import { move } from '../../../../../../../../../../tests-shared/moveNode';
-import { deepSidelines } from '../../../../../../../../tests-shared/deepSidelines';
-import {
-  editorState,
-  heldEditorState,
-} from '../../../../../../../../tests-shared/editorState';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import { move } from '../../tests-shared/moveNode';
+import { deepSidelines } from '../../tests-shared/deepSidelines';
 import { MoveList } from './MoveList';
 
 // 1. e4 e5 (1... c5 2. Nf3) 2. Nf3
@@ -18,8 +14,9 @@ const listedSans = () =>
 it('lists the main line and its sidelines in order', () => {
   render(
     <MoveList
-      state={editorState(TREE, [])}
-      setState={() => {}}
+      tree={TREE}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -30,8 +27,9 @@ it('lists the main line and its sidelines in order', () => {
 it('marks the current move', () => {
   render(
     <MoveList
-      state={editorState(TREE, ['e4', 'c5', 'Nf3'])}
-      setState={() => {}}
+      tree={TREE}
+      line={['e4', 'c5', 'Nf3']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -45,25 +43,22 @@ it('marks the current move', () => {
 });
 
 it('jumps to a move when it is clicked', () => {
-  const { held, setState } = heldEditorState(editorState(TREE, []));
+  const onGoTo = vi.fn();
   render(
-    <MoveList
-      state={held.state}
-      setState={setState}
-      onEditComment={() => {}}
-    />,
+    <MoveList tree={TREE} line={[]} onGoTo={onGoTo} onEditComment={() => {}} />,
   );
 
   fireEvent.click(screen.getByRole('button', { name: '1... c5' }));
 
-  expect(held.state).toEqual(editorState(TREE, ['e4', 'c5']));
+  expect(onGoTo).toHaveBeenCalledExactlyOnceWith(['e4', 'c5']);
 });
 
 it('names each move with its number and side', () => {
   render(
     <MoveList
-      state={editorState(TREE, [])}
-      setState={() => {}}
+      tree={TREE}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -78,8 +73,9 @@ it('names each move with its number and side', () => {
 it('marks a missing white move with an ellipsis', () => {
   render(
     <MoveList
-      state={editorState(TREE, [])}
-      setState={() => {}}
+      tree={TREE}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -93,8 +89,9 @@ it('marks a missing white move with an ellipsis', () => {
 it('writes deep sidelines inline, in brackets', () => {
   render(
     <MoveList
-      state={editorState(deepSidelines, [])}
-      setState={() => {}}
+      tree={deepSidelines}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -111,16 +108,18 @@ it('scrolls the current move into view when it changes', () => {
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
     <MoveList
-      state={editorState(TREE, ['e4'])}
-      setState={() => {}}
+      tree={TREE}
+      line={['e4']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
 
   rerender(
     <MoveList
-      state={editorState(TREE, ['e4', 'c5'])}
-      setState={() => {}}
+      tree={TREE}
+      line={['e4', 'c5']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -134,8 +133,9 @@ it('scrolls the current move into view when the tree is reordered', () => {
   const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
   const { rerender } = render(
     <MoveList
-      state={editorState(TREE, ['e4', 'c5'])}
-      setState={() => {}}
+      tree={TREE}
+      line={['e4', 'c5']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -146,8 +146,9 @@ it('scrolls the current move into view when the tree is reordered', () => {
   ];
   rerender(
     <MoveList
-      state={editorState(reordered, ['e4', 'c5'])}
-      setState={() => {}}
+      tree={reordered}
+      line={['e4', 'c5']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -163,8 +164,9 @@ it('shows a comment under its move, breaking the row', () => {
   // When it is listed
   render(
     <MoveList
-      state={editorState(tree, [])}
-      setState={() => {}}
+      tree={tree}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -181,8 +183,9 @@ it('asks to edit the comment that is clicked', () => {
   ];
   render(
     <MoveList
-      state={editorState(tree, [])}
-      setState={() => {}}
+      tree={tree}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={onEditComment}
     />,
   );
@@ -201,8 +204,9 @@ it('asks to edit the comment that is clicked', () => {
 it('turns comment buttons off while they cannot be edited', () => {
   render(
     <MoveList
-      state={editorState([{ ...move('e4'), comment: 'Best by test' }], [])}
-      setState={() => {}}
+      tree={[{ ...move('e4'), comment: 'Best by test' }]}
+      line={[]}
+      onGoTo={() => {}}
     />,
   );
 
@@ -236,8 +240,9 @@ it('writes a comment in a deep sideline inline', () => {
   // When it is listed
   render(
     <MoveList
-      state={editorState(tree, [])}
-      setState={() => {}}
+      tree={tree}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -255,8 +260,9 @@ it('stays put while a comment is typed', () => {
   // Given the current move, already scrolled to
   const { rerender } = render(
     <MoveList
-      state={editorState([move('e4')], ['e4'])}
-      setState={() => {}}
+      tree={[move('e4')]}
+      line={['e4']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -265,8 +271,9 @@ it('stays put while a comment is typed', () => {
   // When its comment changes
   rerender(
     <MoveList
-      state={editorState([{ ...move('e4'), comment: 'B' }], ['e4'])}
-      setState={() => {}}
+      tree={[{ ...move('e4'), comment: 'B' }]}
+      line={['e4']}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -278,8 +285,9 @@ it('stays put while a comment is typed', () => {
 it('writes only the deep sidelines inline', () => {
   render(
     <MoveList
-      state={editorState(deepSidelines, [])}
-      setState={() => {}}
+      tree={deepSidelines}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />,
   );
@@ -327,8 +335,9 @@ it.each([
   // Given a listed move
   const list = (tree: MoveNode[]) => (
     <MoveList
-      state={editorState(tree, [])}
-      setState={() => {}}
+      tree={tree}
+      line={[]}
+      onGoTo={() => {}}
       onEditComment={() => {}}
     />
   );
@@ -340,4 +349,11 @@ it.each([
 
   // Then it is still the same button
   expect(screen.getByRole('button', { name })).toBe(button);
+});
+
+it('lists plain text without a way to go to a move', () => {
+  render(<MoveList tree={TREE} line={['e4', 'c5']} />);
+
+  expect(screen.queryAllByRole('button')).toEqual([]);
+  expect(document.querySelector('[aria-current]')).toHaveTextContent('c5');
 });
