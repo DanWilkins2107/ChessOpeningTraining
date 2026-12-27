@@ -5,7 +5,9 @@ import type { RatingLevel } from '../../shared/readyMadeMoveTrees/readyMadeMoveT
 type PickProps = { level: RatingLevel; onNext: (treeId: string) => void };
 
 export function Pick({ level, onNext }: PickProps) {
-  const [suggestedTree] = OPENINGS.filter(({ levels }) => levels.includes(level));
+  const [suggestedTree] = OPENINGS.filter(({ levels }) =>
+    levels.includes(level),
+  );
   return (
     <>
       <h1>Pick your first move tree</h1>
