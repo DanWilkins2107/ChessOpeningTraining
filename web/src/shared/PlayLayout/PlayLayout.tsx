@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import './PlayLayout.css';
 
 type PlayLayoutProps = {
-  progress: ReactNode;
+  progress?: ReactNode;
   board: ReactNode;
   prompt: ReactNode;
 };
@@ -10,7 +10,7 @@ type PlayLayoutProps = {
 export function PlayLayout({ progress, board, prompt }: PlayLayoutProps) {
   return (
     <div className="play-layout">
-      <div className="play-layout-progress">{progress}</div>
+      {progress && <div className="play-layout-progress">{progress}</div>}
       <div className="play-layout-board">{board}</div>
       <section className="play-layout-prompt">{prompt}</section>
     </div>

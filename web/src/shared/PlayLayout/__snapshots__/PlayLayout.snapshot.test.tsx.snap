@@ -23,3 +23,22 @@ exports[`PlayLayout > matches snapshot 1`] = `
   </div>
 </div>
 `;
+
+exports[`PlayLayout > matches snapshot without progress 1`] = `
+<div>
+  <div
+    class="play-layout"
+  >
+    <div
+      class="play-layout-board"
+    >
+      Board
+    </div>
+    <section
+      class="play-layout-prompt"
+    >
+      Prompt
+    </section>
+  </div>
+</div>
+`;

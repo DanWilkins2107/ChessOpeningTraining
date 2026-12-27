@@ -9,4 +9,9 @@ describe('PlayLayout', () => {
     );
     expect(container).toMatchSnapshot();
   });
+
+  it('matches snapshot without progress', () => {
+    const { container } = render(<PlayLayout board="Board" prompt="Prompt" />);
+    expect(container).toMatchSnapshot();
+  });
 });

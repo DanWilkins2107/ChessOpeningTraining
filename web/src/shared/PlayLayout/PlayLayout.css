@@ -16,8 +16,12 @@
 
 .play-layout-board {
   grid-area: board;
-  /* Never taller than the screen below the header. */
-  max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
+  /* Never taller than the screen below the header. A page with more around the
+     board sets its own width. */
+  max-width: var(
+    --play-layout-board-width,
+    calc(100dvh - var(--header-height) - 2 * var(--gap-xl))
+  );
 }
 
 /* Joins the progress above it into one panel, as tall as the board. */
@@ -33,6 +37,13 @@
   background: var(--surface-raised);
 }
 
+/* Without any progress to join, it's a panel of its own. */
+.play-layout-board:first-child + .play-layout-prompt {
+  grid-row: 1 / -1;
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
 @media (max-width: 760px) {
   .play-layout {
     grid-template-areas: 'progress' 'board' 'prompt';
@@ -41,19 +52,29 @@
     row-gap: var(--gap-md);
   }
 
+  .play-layout:has(> .play-layout-board:first-child) {
+    grid-template-areas: 'board' 'prompt';
+  }
+
   /* The board splits the panel in two, so each part is rounded. */
   .play-layout-progress {
     border-radius: var(--radius-md);
   }
 
   .play-layout-board {
-    max-width: none;
+    justify-self: center;
+    width: 100%;
+    max-width: var(--play-layout-board-width, none);
   }
 
   .play-layout-prompt {
     padding: var(--gap-md);
     border-top: 1px solid var(--border);
     border-radius: var(--radius-md);
+  }
+
+  .play-layout-board:first-child + .play-layout-prompt {
+    grid-row: auto;
   }
 }
 
@@ -65,10 +86,8 @@
   }
 
   .play-layout-board {
-    justify-self: center;
-    width: 100%;
     /* 21rem is everything on screen but the board. */
-    max-width: max(14rem, 100dvh - 21rem);
+    max-width: var(--play-layout-board-width, max(14rem, 100dvh - 21rem));
   }
 
   .play-layout-prompt {
