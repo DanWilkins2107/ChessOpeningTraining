@@ -254,7 +254,7 @@ it('sends a signed-out visitor to sign in with their path and query', async () =
 
 it('leaves the protected page out of history when redirecting', async () => {
   // Given a signed-out visitor redirected from a protected page
-  const memoryRouter = renderAt('/elsewhere', '/');
+  const memoryRouter = renderAt('/elsewhere', '/account');
   await authSettled();
 
   // When they go back
