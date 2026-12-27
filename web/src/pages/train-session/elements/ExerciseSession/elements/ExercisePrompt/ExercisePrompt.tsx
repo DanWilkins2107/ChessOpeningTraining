@@ -33,12 +33,12 @@ export function ExercisePrompt({
   const complete = state === 'complete';
   const message: LineFeedbackProps = complete
     ? resultFeedback(text.complete, results)
-    : (feedback ?? { tone: 'idle', text: text.ask });
+    : (feedback ?? { tone: 'idle', text: text.question });
 
   return (
     <>
       <PromptTitle
-        side={text.side}
+        side={text.sideToPlay}
         heading={text.heading}
         detail={text.detail}
       />
