@@ -1,14 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '../../../../supabase';
 
-export function useRenameMoveTree(
+export function useRename(
+  table: 'folders' | 'move_trees',
   id: string,
   onRenamed: () => Promise<unknown>,
 ) {
   const { mutate, isPending, isError } = useMutation({
     mutationFn: async (name: string) => {
       const { error } = await supabase
-        .from('move_trees')
+        .from(table)
         .update({ name })
         .eq('id', id);
       if (error) throw error;
@@ -18,9 +19,5 @@ export function useRenameMoveTree(
     onSuccess: onRenamed,
   });
 
-  return {
-    renameMoveTree: mutate,
-    pending: isPending,
-    error: isError ? "Couldn't rename your move tree, try again" : undefined,
-  };
+  return { rename: mutate, pending: isPending, failed: isError };
 }
