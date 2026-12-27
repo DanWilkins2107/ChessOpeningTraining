@@ -1,9 +1,56 @@
+.create-move-tree-cog {
+  --icon-button-size: var(--size-lg);
+  --icon-button-hover: var(--border);
+  position: relative;
+}
+
+/* A dot, so a start position still shows with the settings closed. */
+.create-move-tree-cog-set::after {
+  content: '';
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Below the whole row on desktop, above Create on mobile. */
+.create-move-tree-settings {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  order: 1;
+}
+
+.create-move-tree-fen-label {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.create-move-tree-fen {
+  min-width: 0;
+  padding: var(--gap-xs) var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
 .create-move-tree-submit {
   display: flex;
   justify-content: flex-end;
 }
 
 @media (max-width: 480px) {
+  .create-move-tree-settings {
+    order: 0;
+  }
+
   .create-move-tree-submit {
     flex-basis: 100%;
   }
