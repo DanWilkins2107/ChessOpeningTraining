@@ -7,7 +7,8 @@ const NO_FOLDER = '7c3e1d2a-5b4f-4e6a-9c8d-1f2e3a4b5c6d';
 
 const cancelButton = () => screen.getByRole('button', { name: 'Cancel' });
 
-const deleteButton = () => screen.getByRole('button', { name: 'Delete' });
+const confirmDeleteButton = () =>
+  screen.getByRole('button', { name: 'Delete' });
 
 function renderConfirmation() {
   const events: string[] = [];
@@ -48,8 +49,8 @@ it('stays open until a delete finishes, then lets a failed one be retried', asyn
   const events = renderConfirmation();
 
   // When they delete, then press Escape before it finishes
-  fireEvent.click(deleteButton());
-  await waitFor(() => expect(deleteButton()).toBeDisabled());
+  fireEvent.click(confirmDeleteButton());
+  await waitFor(() => expect(confirmDeleteButton()).toBeDisabled());
   expect(cancelButton()).toBeDisabled();
   fireEvent.keyDown(screen.getByRole('group'), { key: 'Escape' });
 
@@ -58,7 +59,7 @@ it('stays open until a delete finishes, then lets a failed one be retried', asyn
     "Couldn't delete your folder, try again",
   );
   expect(events).toEqual([]);
-  expect(deleteButton()).toBeEnabled();
+  expect(confirmDeleteButton()).toBeEnabled();
 });
 
 it('closes on Cancel or Escape, and no other key', () => {

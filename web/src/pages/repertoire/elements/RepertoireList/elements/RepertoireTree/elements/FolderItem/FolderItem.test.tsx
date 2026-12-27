@@ -6,6 +6,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
+import { pickFromFolderMenu } from '../../../../../../tests-shared/pickFromFolderMenu';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -174,14 +175,6 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
   },
 );
 
-function pickFromMenu(label: string) {
-  fireEvent.click(
-    screen.getByRole('button', { name: 'More actions for London' }),
-  );
-  // By text, as jsdom never opens a popover, so its buttons count as hidden.
-  fireEvent.click(screen.getByText(label));
-}
-
 it.each([
   { label: 'Rename', opened: () => screen.queryByLabelText('Folder name') },
   {
@@ -198,7 +191,7 @@ it.each([
   fireEvent.click(newFolder);
 
   // When the action is picked from its menu
-  pickFromMenu(label);
+  pickFromFolderMenu('London', label);
 
   // Then it takes the row's place
   expect(opened()).toBeInTheDocument();
@@ -222,7 +215,7 @@ it('warns what deleting it would take with it', () => {
   renderFolder([jobava]);
 
   // When Delete is picked
-  pickFromMenu('Delete');
+  pickFromFolderMenu('London', 'Delete');
 
   // Then both are counted
   expect(
@@ -235,7 +228,7 @@ it('warns what deleting it would take with it', () => {
 it('focuses a create button again after an earlier rename', () => {
   // Given a folder whose rename was cancelled
   renderFolder([]);
-  pickFromMenu('Rename');
+  pickFromFolderMenu('London', 'Rename');
   fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
   const newFolder = screen.getByRole('button', {
     name: 'New folder in London',

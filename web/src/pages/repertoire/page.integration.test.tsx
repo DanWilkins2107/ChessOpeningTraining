@@ -19,6 +19,7 @@ import {
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { insertRow } from '../../tests-shared/insertRow';
 import { newestMoveTree } from '../../tests-shared/newestMoveTree';
+import { pickFromFolderMenu } from './tests-shared/pickFromFolderMenu';
 
 const pageUser = registerTestUser();
 
@@ -395,14 +396,6 @@ it('expands a folder in place to show its move trees', async () => {
   ).toBeInTheDocument();
 });
 
-async function pickFromMenu(folder: string, label: string) {
-  fireEvent.click(
-    await screen.findByRole('button', { name: `More actions for ${folder}` }),
-  );
-  // By text, as jsdom never opens a popover, so its buttons count as hidden.
-  fireEvent.click(screen.getByText(label));
-}
-
 it('renames a folder from its menu', async () => {
   // Given a user with two folders
   const renaming = await createTestUser();
@@ -413,7 +406,8 @@ it('renames a folder from its menu', async () => {
   await renderSettledAt('/repertoire');
 
   // When they rename one
-  await pickFromMenu('Slav', 'Rename');
+  await screen.findByRole('button', { name: 'Slav' });
+  pickFromFolderMenu('Slav', 'Rename');
   fireEvent.change(screen.getByLabelText('Folder name'), {
     target: { value: '  Semi-Slav ' },
   });
@@ -440,7 +434,8 @@ it('deletes a folder and everything inside it from its menu', async () => {
   await renderSettledAt('/repertoire');
 
   // When they delete London and confirm
-  await pickFromMenu('London', 'Delete');
+  await screen.findByRole('button', { name: 'London' });
+  pickFromFolderMenu('London', 'Delete');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
   // Then it goes, along with its contents, and the rest stays
