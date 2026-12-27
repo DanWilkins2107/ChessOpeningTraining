@@ -189,6 +189,36 @@ it('reopens with moves saved elsewhere since it was last open', async () => {
   ).not.toBeInTheDocument();
 });
 
+it('opens at the last move only when gone to as a new tree', async () => {
+  // Given a move tree holding 1. e4 e5, opened from its address
+  await moveTreeOwner.signIn();
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({
+      name: 'New tree',
+      side: 'white',
+      moves: [move('e4', move('e5'))],
+    })
+    .select('id')
+    .single();
+  if (error) throw error;
+  const memoryRouter = await renderPageAt(`/tree/${data.id}`);
+  const lastMove = () => screen.findByRole('button', { name: '1... e5' });
+  expect(await lastMove()).not.toHaveAttribute('aria-current', 'true');
+
+  // When it is left, then gone to as a new tree
+  await act(() => memoryRouter.navigate('/tree/ab12'));
+  await act(() =>
+    memoryRouter.navigate(`/tree/${data.id}`, {
+      state: { openAtLastMove: true },
+    }),
+  );
+
+  // Then it is on its last move
+  expect(await lastMove()).toHaveAttribute('aria-current', 'true');
+});
+
 async function openOwnTree(moves: MoveNode[]) {
   await moveTreeOwner.signIn();
   const client = await moveTreeOwner.signedInClient();
