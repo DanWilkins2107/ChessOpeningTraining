@@ -5,6 +5,7 @@ import { useUser } from '../../shared/useUser/useUser';
 import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
+import { TopSection } from './elements/TopSection/TopSection';
 import type { RatingLevel } from './router.constants';
 import './page.css';
 
@@ -22,10 +23,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
 
   return (
     <>
-      <section className="landing-section landing-top">
-        {/* TODO f87968d2 2027-02-25: replace with the real top section. */}
-        <SectionPlaceholder section="Top section" level={level} heading="h1" />
-      </section>
+      <TopSection />
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
         {/* TODO b78f8c3e 2027-02-25: replace with the real "Why" section. */}

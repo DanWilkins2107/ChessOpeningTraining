@@ -24,11 +24,10 @@ it.each([
     // When they open that path
     await renderSettledAt(path);
 
-    // Then every section shows that version, in order
+    // Then every section below the top one shows that version, in order
     expect(
       screen.getAllByText(/ version$/).map((note) => note.textContent),
     ).toEqual([
-      `Top section, ${version} version`,
       `Why should you use ___, ${version} version`,
       `Rest of the page, ${version} version`,
     ]);
@@ -52,19 +51,19 @@ it('switches from one rating to another', async () => {
   // Given a visitor on the under 800 version
   const memoryRouter = await renderSettledAt('/under-800');
 
-  // When they pick 1700+
-  followLink('1700+');
+  // When they pick 1500+
+  followLink('1500+');
 
-  // Then they are on the 1700+ version, with it marked as picked
-  expect(pathOf(memoryRouter)).toBe('/1700-plus');
+  // Then they are on the 1500+ version, with it marked as picked
+  expect(pathOf(memoryRouter)).toBe('/1500-plus');
   expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
-    '1700+',
+    '1500+',
   );
 });
 
 it('goes back to the general version when the rating is cleared', async () => {
-  // Given a visitor on the 800–1200 version
-  const memoryRouter = await renderSettledAt('/800-1200');
+  // Given a visitor on the 800–1500 version
+  const memoryRouter = await renderSettledAt('/800-1500');
 
   // When they clear their rating
   followLink('Clear your rating');
@@ -108,4 +107,15 @@ it('offers sign in from the header, on the landing page only', async () => {
   expect(
     screen.queryByRole('link', { name: 'Sign in' }),
   ).not.toBeInTheDocument();
+});
+
+it('goes to sign up from Get Started', async () => {
+  // Given a signed-out visitor on the landing page
+  const memoryRouter = await renderSettledAt('/');
+
+  // When they follow Get Started
+  followLink('Get Started');
+
+  // Then they are at sign up
+  expect(pathOf(memoryRouter)).toBe('/sign-up');
 });
