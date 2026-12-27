@@ -6,22 +6,26 @@ const MOVE_WIDTH = 66;
 const MOVE_HEIGHT = 38;
 const FONT_SIZE = 19;
 // Drops the text's baseline so it sits in the middle of its move.
-const BASELINE = 6.5;
+const BASELINE_OFFSET = 6.5;
 
 const xOf = (col: number) => 36 + col * 102;
 
 type GrowingTreeProps = {
   /** How many of the example's moves are in the tree. */
-  count: number;
+  movesInTree: number;
   /** The indexes of the moves on the board, which stand out. */
-  line: number[];
+  lineIndexes: number[];
   /** Once finished, every line stands out. */
   finished: boolean;
 };
 
-export function GrowingTree({ count, line, finished }: GrowingTreeProps) {
-  const moves = EXAMPLE_MOVES.slice(0, count);
-  const isLit = (index: number) => finished || line.includes(index);
+export function GrowingTree({
+  movesInTree,
+  lineIndexes,
+  finished,
+}: GrowingTreeProps) {
+  const moves = EXAMPLE_MOVES.slice(0, movesInTree);
+  const isLit = (index: number) => finished || lineIndexes.includes(index);
 
   return (
     <svg
@@ -30,9 +34,9 @@ export function GrowingTree({ count, line, finished }: GrowingTreeProps) {
       role="img"
       aria-label="A move tree: your 1.e4, their replies, and your answer to each"
     >
-      {moves.map(({ col, y, from }, i) => {
-        if (from === undefined) return null;
-        const start = EXAMPLE_MOVES[from];
+      {moves.map(({ col, y, previousMoveIndex }, i) => {
+        if (previousMoveIndex === undefined) return null;
+        const start = EXAMPLE_MOVES[previousMoveIndex];
         const startX = xOf(start.col);
         const endX = xOf(col);
         const midX = (startX + endX) / 2;
@@ -51,7 +55,7 @@ export function GrowingTree({ count, line, finished }: GrowingTreeProps) {
           key={i}
           data-lit={isLit(i)}
           data-yours={isYours(move)}
-          data-current={!finished && i === line.at(-1)}
+          data-current={!finished && i === lineIndexes.at(-1)}
         >
           <rect
             x={xOf(move.col) - MOVE_WIDTH / 2}
@@ -60,7 +64,11 @@ export function GrowingTree({ count, line, finished }: GrowingTreeProps) {
             height={MOVE_HEIGHT}
             rx={MOVE_HEIGHT / 2}
           />
-          <text x={xOf(move.col)} y={move.y + BASELINE} fontSize={FONT_SIZE}>
+          <text
+            x={xOf(move.col)}
+            y={move.y + BASELINE_OFFSET}
+            fontSize={FONT_SIZE}
+          >
             {move.san}
           </text>
         </g>

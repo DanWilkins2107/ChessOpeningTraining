@@ -9,7 +9,7 @@ import './MoveTreeSection.css';
 
 export function MoveTreeSection() {
   const { ref, seen } = useInView();
-  const { count, line, finished } = useGrowth(seen);
+  const { movesInTree, lineIndexes, finished } = useGrowth(seen);
 
   return (
     <section className="move-tree-section">
@@ -23,14 +23,18 @@ export function MoveTreeSection() {
       {/* Only a picture of the board, so nothing in it takes focus. */}
       <div ref={ref} className="move-tree-section-board" inert>
         <Board
-          position={linePosition(line.map((i) => EXAMPLE_MOVES[i].san))}
+          position={linePosition(lineIndexes.map((i) => EXAMPLE_MOVES[i].san))}
           orientation={Side.White}
           animatePieces
           showMoveHints={false}
         />
       </div>
       <div className="move-tree-section-tree">
-        <GrowingTree count={count} line={line} finished={finished} />
+        <GrowingTree
+          movesInTree={movesInTree}
+          lineIndexes={lineIndexes}
+          finished={finished}
+        />
       </div>
     </section>
   );

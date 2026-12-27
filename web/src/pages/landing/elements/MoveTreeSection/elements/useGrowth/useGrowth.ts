@@ -5,18 +5,22 @@ import { growthSteps } from './elements/growthSteps/growthSteps';
 // Steps through the tree growing once started, or goes straight to the finished
 // tree with reduced motion.
 export function useGrowth(started: boolean) {
-  const [at, setAt] = useState(() =>
+  const [stepIndex, setStepIndex] = useState(() =>
     prefersReducedMotion() ? growthSteps.length : 0,
   );
-  const finished = at === growthSteps.length;
+  const finished = stepIndex === growthSteps.length;
   // The finished tree keeps the last step's moves.
-  const { count, line, ms } = growthSteps[finished ? at - 1 : at];
+  const { movesInTree, lineIndexes, msUntilNextStep } =
+    growthSteps[finished ? stepIndex - 1 : stepIndex];
 
   useEffect(() => {
     if (!started || finished) return;
-    const timer = setTimeout(() => setAt(at + 1), ms);
+    const timer = setTimeout(
+      () => setStepIndex(stepIndex + 1),
+      msUntilNextStep,
+    );
     return () => clearTimeout(timer);
-  }, [started, finished, at, ms]);
+  }, [started, finished, stepIndex, msUntilNextStep]);
 
-  return { count, line, finished };
+  return { movesInTree, lineIndexes, finished };
 }
