@@ -577,6 +577,143 @@ it('leaves the moves alone when an arrow key is pressed in the new tree dialog',
   expect(currentMove()).toBe('e4');
 });
 
+// mock-reason: creating the tree goes straight to Supabase, and these check
+// what the editor saves once it has.
+const stubCreatingTree = () =>
+  vi
+    .spyOn(window, 'fetch')
+    .mockImplementation(async () =>
+      Response.json({ id: 'a1b2', name: 'Sicilian' }, { status: 201 }),
+    );
+
+const createdMoves = (create: ReturnType<typeof stubCreatingTree>) =>
+  JSON.parse(String(create.mock.calls[0]![1]!.body)).moves;
+
+const createTreeFrom = (moveIndex: number, { removeLine = true } = {}) => {
+  fireEvent.click(nav('Editing tools'));
+  fireEvent.click(moveButtons()[moveIndex]!);
+  fireEvent.click(nav('New tree'));
+  if (removeLine) fireEvent.click(screen.getByRole('switch'));
+  fireEvent.click(nav('Create tree'));
+};
+
+const createdDialog = () =>
+  screen.findByRole('dialog', { name: 'Sicilian has been created' });
+
+const SICILIAN = [move('e4', move('e5'), move('c5', move('Nf3', move('d6'))))];
+
+it('leaves the line in the tree unless asked to remove it', async () => {
+  // Given 1. e4 e5 with the sideline 1... c5 2. Nf3 d6
+  const create = stubCreatingTree();
+  const save = await renderEditor(SICILIAN);
+
+  // When a new tree is created from c5
+  createTreeFrom(2, { removeLine: false });
+
+  // Then it holds the line to c5, and nothing is removed
+  expect(await createdDialog()).not.toHaveTextContent('Removed');
+  expect(createdMoves(create)).toEqual([move('e4', move('c5'))]);
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c5', 'Nf3', 'd6']);
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('moves the line and the moves after it to the new tree', async () => {
+  // Given 1. e4 e5 with the sideline 1... c5 2. Nf3 d6
+  const create = stubCreatingTree();
+  const save = await renderEditor(SICILIAN);
+
+  // When a new tree is created from c5, removing the line
+  createTreeFrom(2);
+
+  // Then the new tree has the later moves too
+  expect(await createdDialog()).toHaveTextContent(
+    'Removed 1... c5 and the 2 moves after from Italian.',
+  );
+  expect(createdMoves(create)).toEqual([
+    move('e4', move('c5', move('Nf3', move('d6')))),
+  ]);
+
+  // And the removal is already saved, with the board on e4
+  expect(save.mock.calls).toEqual([
+    [{ moves: [move('e4', move('e5'))], version: 0 }],
+  ]);
+  expect(listedMoves()).toEqual(['e4', 'e5']);
+  expect(currentMove()).toBe('e4');
+});
+
+it('offers to go to the new tree only once the removal is saved', async () => {
+  // Given a removal still being saved
+  stubCreatingTree();
+  const save = await renderEditor(SICILIAN);
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  createTreeFrom(2);
+  await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
+  expect(nav('Create tree')).toBeDisabled();
+  expect(screen.getByRole('switch')).toBeDisabled();
+
+  // When it is saved
+  await act(async () => finish(1));
+
+  // Then the new tree can be gone to
+  expect(await createdDialog()).toContainElement(nav('Go to new tree'));
+});
+
+it('keeps the dialog open when removing the line empties the tree', async () => {
+  // Given only 1. e4
+  stubCreatingTree();
+  await renderEditor([move('e4')]);
+
+  // When it is moved to a new tree
+  createTreeFrom(0);
+
+  // Then the new tree can be gone to, and staying shows the empty state
+  expect(await createdDialog()).toContainElement(nav('Go to new tree'));
+  fireEvent.click(nav('Stay here'));
+  expect(screen.getByRole('tabpanel')).toHaveTextContent('No moves yet');
+});
+
+const SAVE_TIMED_OUT = new PostgrestError({
+  code: '57014',
+  message: 'Failed',
+  details: '',
+  hint: '',
+});
+
+it("says when the removal couldn't be saved yet", async () => {
+  stubCreatingTree();
+  const save = await renderEditor(SICILIAN);
+  save.mockRejectedValueOnce(SAVE_TIMED_OUT);
+
+  createTreeFrom(2);
+
+  expect(within(await createdDialog()).getByRole('alert')).toHaveTextContent(
+    "Couldn't remove 1... c5 and the 2 moves after from Italian yet. Stay here to keep trying.",
+  );
+});
+
+it("removes nothing when the new tree couldn't be created", async () => {
+  // Given creating trees fails
+  stubCreatingTree().mockImplementation(async () =>
+    Response.json({ code: '57014', message: 'Failed' }, { status: 500 }),
+  );
+  const save = await renderEditor(SICILIAN);
+
+  // When one is created, removing the line
+  createTreeFrom(2);
+
+  // Then it says so, and the line is still there
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't create your move tree",
+  );
+  expect(listedMoves()).toEqual(['e4', 'e5', 'c5', 'Nf3', 'd6']);
+  expect(save).not.toHaveBeenCalled();
+});
+
 const commentBox = () => screen.getByRole('textbox', { name: /^Comment/ });
 
 const writeComment = (text: string) =>

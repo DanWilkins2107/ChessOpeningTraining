@@ -12,7 +12,7 @@ import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTree
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { playInEditor } from './elements/playInEditor/playInEditor';
-import { useCommentEditing } from './elements/useCommentEditing/useCommentEditing';
+import { useEditingTools } from './elements/useEditingTools/useEditingTools';
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
@@ -41,6 +41,7 @@ export function MoveTreeEditor({
   const {
     state,
     setState,
+    saveNow,
     line,
     position,
     lock,
@@ -54,8 +55,14 @@ export function MoveTreeEditor({
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
-  const { toolsOpen, toggleTools, commentInput, editComment } =
-    useCommentEditing(setState, locked);
+  const {
+    toolsOpen,
+    toggleTools,
+    commentInput,
+    editComment,
+    newTree,
+    showMoves,
+  } = useEditingTools(state, setState, saveNow, locked);
 
   return (
     <MoveTreeLayout
@@ -91,7 +98,7 @@ export function MoveTreeEditor({
     >
       <MoveTreePanel
         moves={
-          state.tree.length > 0 ? (
+          showMoves ? (
             <>
               <EditingTools
                 state={state}
@@ -99,6 +106,7 @@ export function MoveTreeEditor({
                 locked={locked}
                 open={toolsOpen}
                 onToggle={toggleTools}
+                newTree={newTree}
                 moveTree={moveTree}
                 commentInput={commentInput}
               />

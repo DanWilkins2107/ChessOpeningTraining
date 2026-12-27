@@ -91,6 +91,29 @@ exports[`NewTreeForm > matches snapshot 1`] = `
       </div>
     </fieldset>
     <div
+      class="remove-line-option"
+    >
+      <label
+        class="remove-line-option-label"
+        for="_r_2_"
+      >
+        Remove this line from existing move tree
+      </label>
+      <button
+        aria-checked="false"
+        class="toggle-switch"
+        id="_r_2_"
+        role="switch"
+        type="button"
+      />
+      <p
+        class="remove-line-option-hint"
+      >
+        Removes 1. e4.
+         The existing tree will be empty.
+      </p>
+    </div>
+    <div
       class="dialog-actions"
     >
       <button

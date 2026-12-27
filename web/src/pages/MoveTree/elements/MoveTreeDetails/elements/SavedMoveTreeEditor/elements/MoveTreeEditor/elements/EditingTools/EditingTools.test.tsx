@@ -21,6 +21,11 @@ function Tools({ state, setState }: ToolsProps) {
       setState={setState}
       open={open}
       onToggle={() => setOpen(!open)}
+      newTree={{
+        open: false,
+        onOpenChange: () => {},
+        onRemoveLine: async () => true,
+      }}
       moveTree={{
         name: 'Italian',
         side: 'white',

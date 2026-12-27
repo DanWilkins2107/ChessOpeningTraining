@@ -14,6 +14,11 @@ describe('NewTreeTool', () => {
           moves: [],
           line: ['e4'],
         }}
+        newTree={{
+          open: false,
+          onOpenChange: () => {},
+          onRemoveLine: async () => true,
+        }}
       />,
     );
     expect(container).toMatchSnapshot();

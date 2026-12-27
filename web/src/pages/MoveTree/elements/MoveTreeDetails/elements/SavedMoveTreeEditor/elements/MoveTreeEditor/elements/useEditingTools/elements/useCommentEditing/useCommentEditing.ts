@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { goToLine } from '../../shared/goToLine/goToLine';
-import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
+import { goToLine } from '../../../../shared/goToLine/goToLine';
+import type { SetEditorState } from '../../../../shared/SetEditorState/SetEditorState';
 
 export function useCommentEditing(setState: SetEditorState, locked: boolean) {
   const [toolsOpen, setToolsOpen] = useState(false);

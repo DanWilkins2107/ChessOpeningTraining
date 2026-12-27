@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RemovalMessage > matches snapshot when saved is false 1`] = `
+<div>
+  <p
+    class="error-message"
+    role="alert"
+  >
+    Couldn't remove 3. Bc4 from Italian yet. Stay here to keep trying.
+  </p>
+</div>
+`;
+
+exports[`RemovalMessage > matches snapshot when saved is true 1`] = `
+<div>
+  <p
+    class="removal-message"
+  >
+    Removed 
+    3. Bc4
+     from 
+    Italian
+    .
+  </p>
+</div>
+`;

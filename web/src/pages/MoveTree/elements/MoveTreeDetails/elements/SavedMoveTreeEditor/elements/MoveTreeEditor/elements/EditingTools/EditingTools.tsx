@@ -3,10 +3,11 @@ import { findMoveNode } from '../../../../../../../../../../shared/findMoveNode/
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import type { MoveTree } from '../../../../../../shared/MoveTree/MoveTree';
 import { currentLine } from '../../shared/currentLine/currentLine';
+import { deleteCurrentMove } from '../../shared/deleteCurrentMove/deleteCurrentMove';
 import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { NewTree } from '../../shared/NewTree/NewTree';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { CommentBox } from './elements/CommentBox/CommentBox';
-import { deleteCurrentMove } from './elements/deleteCurrentMove/deleteCurrentMove';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
@@ -24,6 +25,7 @@ type EditingToolsProps = {
   locked?: boolean;
   open: boolean;
   onToggle: () => void;
+  newTree: NewTree;
   moveTree: MoveTree;
   commentInput?: RefObject<HTMLTextAreaElement | null>;
 };
@@ -34,6 +36,7 @@ export function EditingTools({
   locked = false,
   open,
   onToggle,
+  newTree,
   moveTree,
   commentInput,
 }: EditingToolsProps) {
@@ -82,6 +85,7 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
+              newTree={newTree}
             />
             <ToolButton
               icon={DeleteIcon}
