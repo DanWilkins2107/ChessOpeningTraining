@@ -1,0 +1,18 @@
+.mini-board {
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--accent-surface);
+}
+
+.mini-board span[data-dark='true'] {
+  background: color-mix(in srgb, var(--accent) 65%, var(--surface-raised));
+}
+
+.mini-board img {
+  display: block;
+  width: 100%;
+}
