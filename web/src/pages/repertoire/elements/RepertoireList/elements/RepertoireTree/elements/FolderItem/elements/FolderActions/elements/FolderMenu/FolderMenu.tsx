@@ -13,7 +13,8 @@ import './FolderMenu.css';
 
 type FolderMenuProps = {
   folderName: string;
-  focus: boolean;
+  // Takes the focus each time this changes to something else that closed.
+  lastClosed?: NamedItem | 'edit';
   onCreate: (item: NamedItem) => void;
   onRename: () => void;
   onDelete: () => void;
@@ -21,12 +22,12 @@ type FolderMenuProps = {
 
 export function FolderMenu({
   folderName,
-  focus,
+  lastClosed,
   onCreate,
   onRename,
   onDelete,
 }: FolderMenuProps) {
-  const button = useRefocus(focus);
+  const button = useRefocus(lastClosed);
   const menuId = useId();
   // Undefined while closed, when the items aren't rendered.
   const [position, setPosition] = useState<CSSProperties>();

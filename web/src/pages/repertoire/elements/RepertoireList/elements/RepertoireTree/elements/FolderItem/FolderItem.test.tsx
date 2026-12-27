@@ -242,6 +242,47 @@ it('focuses a create button again after an earlier rename', () => {
   expect(newFolder).toHaveFocus();
 });
 
+it('focuses a create button when its row outlasts a rename', () => {
+  // Given a New folder row left open during a cancelled rename
+  renderFolder([]);
+  const newFolderButton = () =>
+    screen.getByRole('button', { name: 'New folder in London' });
+  fireEvent.click(newFolderButton());
+  pickFromFolderMenu('London', 'Rename');
+  fireEvent.keyDown(screen.getByDisplayValue('London'), { key: 'Escape' });
+
+  // When the New folder row is closed
+  const newFolderInput = screen.getByLabelText('Folder name');
+  newFolderInput.focus();
+  fireEvent.keyDown(newFolderInput, { key: 'Escape' });
+
+  // Then the focus goes to New folder
+  expect(newFolderButton()).toHaveFocus();
+});
+
+it.each([
+  { label: 'New folder', field: 'Folder name' },
+  { label: 'New move tree', field: 'Move tree name' },
+])(
+  'keeps a half-typed name when $label is picked again',
+  ({ label, field }) => {
+    // Given a half-typed name in a row opened from the menu
+    renderFolder([]);
+    pickFromFolderMenu('London', label);
+    fireEvent.change(screen.getByLabelText(field), {
+      target: { value: 'Side' },
+    });
+    screen.getByRole('button', { name: 'London' }).focus();
+
+    // When the same item is picked again
+    pickFromFolderMenu('London', label);
+
+    // Then the name is still there, ready to type
+    expect(screen.getByLabelText(field)).toHaveValue('Side');
+    expect(screen.getByLabelText(field)).toHaveFocus();
+  },
+);
+
 function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(
     <TreeDragContext value={{ ...dragState, handleProps: () => ({}) }}>

@@ -7,7 +7,6 @@ describe('FolderMenu', () => {
     const { container } = render(
       <FolderMenu
         folderName="London"
-        focus={false}
         onCreate={() => {}}
         onRename={() => {}}
         onDelete={() => {}}

@@ -10,7 +10,6 @@ function openMenu() {
   render(
     <FolderMenu
       folderName="London"
-      focus={false}
       onCreate={pick}
       onRename={() => pick('rename')}
       onDelete={() => pick('delete')}
@@ -57,4 +56,29 @@ it('holds its items only while open', () => {
 
   // Then its items go
   expect(screen.queryByText('Rename')).not.toBeInTheDocument();
+});
+
+it('takes the focus back each time something else closes', () => {
+  // Given a menu focused after a rename or delete closed
+  const menu = (lastClosed: 'edit' | 'folder') => (
+    <FolderMenu
+      folderName="London"
+      lastClosed={lastClosed}
+      onCreate={() => {}}
+      onRename={() => {}}
+      onDelete={() => {}}
+    />
+  );
+  const { rerender } = render(menu('edit'));
+  const button = screen.getByRole('button', {
+    name: 'More actions for London',
+  });
+  expect(button).toHaveFocus();
+
+  // When a New folder row then closes, dropping the focus
+  button.blur();
+  rerender(menu('folder'));
+
+  // Then the menu is focused again
+  expect(button).toHaveFocus();
 });

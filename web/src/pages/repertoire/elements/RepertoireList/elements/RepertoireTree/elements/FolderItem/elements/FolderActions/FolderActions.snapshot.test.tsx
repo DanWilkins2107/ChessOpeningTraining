@@ -9,7 +9,9 @@ describe('FolderActions', () => {
         folderName="London"
         expanded
         naming="folder"
+        editJustClosed={false}
         onToggle={() => {}}
+        onOpen={() => {}}
         onEdit={() => {}}
       />,
     );
