@@ -1,0 +1,102 @@
+.training-modes {
+  margin: var(--gap-lg) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.training-mode {
+  border-bottom: 1px solid var(--border);
+}
+
+.training-mode h3 {
+  font: inherit;
+}
+
+.training-mode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--gap-md) 0;
+  border: none;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: calc(1.125 * var(--text-base));
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.training-mode-toggle[aria-expanded='true'],
+.training-mode-toggle:hover {
+  color: var(--ink);
+}
+
+.training-mode-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.training-mode-chevron {
+  flex: none;
+  width: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.training-mode-toggle[aria-expanded='true'] .training-mode-chevron {
+  transform: rotate(180deg);
+}
+
+/* A grid row can slide between closed and the height of its text. */
+.training-mode-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.training-mode-body[aria-hidden='true'] {
+  grid-template-rows: 0fr;
+}
+
+.training-mode-body p {
+  overflow: hidden;
+  min-height: 0;
+  color: var(--ink-muted);
+}
+
+/* Not padding, which would still show while closed. */
+.training-mode-body p::after {
+  content: '';
+  display: block;
+  height: var(--gap-md);
+}
+
+@media (width <= 760px) {
+  .training-modes {
+    margin-top: var(--gap-md);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .training-mode-toggle,
+  .training-mode-chevron,
+  .training-mode-body {
+    transition: 350ms ease;
+    transition-property: color, transform, grid-template-rows;
+  }
+
+  .training-mode-body p {
+    animation: training-mode-text-in 350ms ease-out;
+  }
+}
+
+@keyframes training-mode-text-in {
+  from {
+    opacity: 0;
+  }
+}
