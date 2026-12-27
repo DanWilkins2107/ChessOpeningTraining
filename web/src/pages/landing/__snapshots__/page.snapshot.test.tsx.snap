@@ -691,7 +691,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -1277,7 +1277,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -1725,7 +1725,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -2149,7 +2149,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="false"
+              data-correct="false"
             >
               ✕
             </span>
@@ -2735,7 +2735,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -3321,7 +3321,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -3895,7 +3895,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -4355,7 +4355,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -4929,7 +4929,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="false"
+              data-correct="false"
             >
               ✕
             </span>
@@ -5341,7 +5341,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>

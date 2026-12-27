@@ -26,7 +26,7 @@ export function DailyTestSection() {
       >
         {/* Only pictures of boards, so nothing in them takes focus. */}
         <div className="daily-test-boards" data-seen={seen} inert>
-          {EXAMPLE_TEST.map(({ name, side, right, position }, i) => (
+          {EXAMPLE_TEST.map(({ name, side, correct, position }, i) => (
             <div key={name} className="daily-test-item" style={markDelay(i)}>
               <div className="daily-test-board">
                 <div className="daily-test-picture">
@@ -38,8 +38,8 @@ export function DailyTestSection() {
                     hideCoordinates
                   />
                 </div>
-                <span className="daily-test-mark" data-right={right}>
-                  {right ? '✓' : '✕'}
+                <span className="daily-test-mark" data-correct={correct}>
+                  {correct ? '✓' : '✕'}
                 </span>
               </div>
               <span className="daily-test-name">{name}</span>

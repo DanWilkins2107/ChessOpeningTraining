@@ -592,7 +592,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -1178,7 +1178,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -1626,7 +1626,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -2050,7 +2050,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="false"
+              data-correct="false"
             >
               ✕
             </span>
@@ -2636,7 +2636,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -3222,7 +3222,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -3796,7 +3796,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -4256,7 +4256,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>
@@ -4830,7 +4830,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="false"
+              data-correct="false"
             >
               ✕
             </span>
@@ -5242,7 +5242,7 @@ exports[`DailyTestSection > matches snapshot 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-right="true"
+              data-correct="true"
             >
               ✓
             </span>

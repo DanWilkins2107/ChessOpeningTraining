@@ -65,7 +65,7 @@
   opacity: 0;
 }
 
-.daily-test-mark[data-right='false'] {
+.daily-test-mark[data-correct='false'] {
   background: var(--danger);
 }
 

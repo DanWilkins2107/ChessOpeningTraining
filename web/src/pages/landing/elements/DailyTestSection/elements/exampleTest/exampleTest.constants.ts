@@ -1,17 +1,17 @@
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { Side } from '../../../../../../shared/Side/Side';
 
-const opening = (name: string, side: Side, moves: string, right = true) => ({
+const opening = (name: string, side: Side, moves: string, correct = true) => ({
   name,
   side,
-  right,
+  correct,
   position: linePosition(moves.split(' ')),
 });
 
-const whiteToPlay = (name: string, fen: string, right = true) => ({
+const whiteToPlay = (name: string, fen: string, correct = true) => ({
   name,
   side: Side.White,
-  right,
+  correct,
   position: linePosition([], fen),
 });
 
