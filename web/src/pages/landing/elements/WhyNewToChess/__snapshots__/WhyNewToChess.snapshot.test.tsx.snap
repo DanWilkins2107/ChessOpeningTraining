@@ -503,7 +503,7 @@ exports[`WhyNewToChess > matches snapshot 1`] = `
           </div>
         </div>
         <svg
-          class="patterns-demo-attack"
+          class="attack-marks"
           viewBox="0 0 8 8"
         >
           <g

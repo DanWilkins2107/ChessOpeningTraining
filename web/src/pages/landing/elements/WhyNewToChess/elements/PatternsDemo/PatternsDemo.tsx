@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
 import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import { Side } from '../../../../../../shared/Side/Side';
-import { squareCentre } from '../../../../../../shared/squareCentre/squareCentre';
+import { AttackMarks } from './elements/AttackMarks/AttackMarks';
 import { PATTERNS } from './elements/patterns/patterns.constants';
 import './PatternsDemo.css';
 
@@ -17,7 +17,6 @@ export function PatternsDemo() {
   });
   const { name, text, before, after, movedTo, attackedSquares } =
     PATTERNS[index];
-  const movedPieceCentre = squareCentre(movedTo, Side.White);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -43,24 +42,7 @@ export function PatternsDemo() {
         animatePieces
         showMoveHints={false}
       >
-        {played && (
-          <svg className="patterns-demo-attack" viewBox="0 0 8 8">
-            {attackedSquares.map((target) => {
-              const { x, y } = squareCentre(target, Side.White);
-              return (
-                <g key={target} data-target={target}>
-                  <rect x={x - 0.5} y={y - 0.5} width="1" height="1" />
-                  <line
-                    x1={movedPieceCentre.x}
-                    y1={movedPieceCentre.y}
-                    x2={x}
-                    y2={y}
-                  />
-                </g>
-              );
-            })}
-          </svg>
-        )}
+        {played && <AttackMarks from={movedTo} targets={attackedSquares} />}
       </Board>
       <figcaption>
         <p className="patterns-demo-name">{name}</p>

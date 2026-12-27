@@ -9,29 +9,6 @@
   box-shadow: var(--shadow-raised);
 }
 
-.patterns-demo-attack {
-  position: absolute;
-  inset: 0;
-  animation: patterns-demo-appear 300ms 250ms ease-out backwards;
-}
-
-@keyframes patterns-demo-appear {
-  from {
-    opacity: 0;
-  }
-}
-
-/* The same colours as a marked square and an arrow on the app's boards. */
-.patterns-demo-attack rect {
-  fill: var(--highlight);
-}
-
-.patterns-demo-attack line {
-  stroke: var(--ink);
-  stroke-width: 0.14;
-  stroke-linecap: round;
-}
-
 /* Room for a caption that wraps, so the page doesn't move between patterns. */
 .patterns-demo figcaption {
   min-height: 4.5rem;
@@ -45,11 +22,5 @@
 @media (width <= 760px) {
   .patterns-demo {
     justify-self: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .patterns-demo-attack {
-    animation: none;
   }
 }

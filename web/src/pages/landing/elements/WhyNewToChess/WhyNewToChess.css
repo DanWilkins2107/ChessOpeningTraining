@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 4rem;
-  padding-block: 4rem;
+  gap: var(--gap-2xl);
+  padding-block: var(--gap-2xl);
   text-align: left;
   animation: why-new-to-chess-in 400ms ease-out;
 }
@@ -17,7 +17,7 @@
 
 .why-new-to-chess-text h2 {
   margin-bottom: var(--gap-lg);
-  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  font-size: var(--text-section);
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -26,7 +26,7 @@
 .why-new-to-chess-text p {
   max-width: 30rem;
   margin-top: var(--gap-md);
-  font-size: 1.125rem;
+  font-size: var(--text-hero-body);
 }
 
 @media (width <= 760px) {
