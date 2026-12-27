@@ -9,21 +9,6 @@ Whenever part of the work is left for another node, put a `TODO` in the code whe
 
 ```ts
 // TODO <node> <expiry>: what's left
-```
-
-- `<node>`: the first 8 characters of the ID of the node that will do the work, in lowercase. Not your own node.
-- `<expiry>`: a `YYYY-MM-DD` date, at most 60 days from today (UTC).
-- What's left: what the other node should do, such as what replaces a stub. Keep the whole `TODO` on one line if it fits.
-
-For example, with made-up IDs and dates:
-
-```tsx
-// TODO 1a2b3c4d 2026-01-15: replace with lines generated from the user's move trees.
-export const STUB_LINES = [
-
-{/* TODO 5e6f7a8b 2026-01-15: enable once there is a results screen to open. */}
-<Button disabled>View Results</Button>
-```
 
 ## Rules
 
