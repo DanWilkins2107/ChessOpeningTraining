@@ -1,10 +1,10 @@
-import { Button } from '../../../../../../shared/Button/Button';
-import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
-import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
-import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
-import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
-import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
-import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { Button } from '../../../../../../../../shared/Button/Button';
+import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
+import { LineFeedback } from '../../../../../../../../shared/LineFeedback/LineFeedback';
+import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
+import { MovesSoFar } from '../../../../../../../../shared/MovesSoFar/MovesSoFar';
+import { PromptTitle } from '../../../../../../../../shared/PromptTitle/PromptTitle';
+import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 import { isSplit } from '../../shared/isSplit/isSplit';
 import { FoundMoves } from './elements/FoundMoves/FoundMoves';
 import { promptText } from './elements/promptText/promptText';
