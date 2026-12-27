@@ -52,19 +52,19 @@ it('switches from one rating to another', async () => {
   // Given a visitor on the under 800 version
   const memoryRouter = await renderSettledAt('/under-800');
 
-  // When they pick 1700+
-  followLink('1700+');
+  // When they pick 1500+
+  followLink('1500+');
 
-  // Then they are on the 1700+ version, with it marked as picked
-  expect(pathOf(memoryRouter)).toBe('/1700-plus');
+  // Then they are on the 1500+ version, with it marked as picked
+  expect(pathOf(memoryRouter)).toBe('/1500-plus');
   expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
-    '1700+',
+    '1500+',
   );
 });
 
 it('goes back to the general version when the rating is cleared', async () => {
-  // Given a visitor on the 800–1200 version
-  const memoryRouter = await renderSettledAt('/800-1200');
+  // Given a visitor on the 800–1500 version
+  const memoryRouter = await renderSettledAt('/800-1500');
 
   // When they clear their rating
   followLink('Clear your rating');
