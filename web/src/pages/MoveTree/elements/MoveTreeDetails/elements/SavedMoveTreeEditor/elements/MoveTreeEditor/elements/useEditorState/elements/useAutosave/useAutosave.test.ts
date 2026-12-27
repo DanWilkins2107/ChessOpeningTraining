@@ -79,7 +79,7 @@ function renderAutosave(
     overwrite,
     revert,
     lock,
-    discard: () => result.current.discard(),
+    stopCountingAsUnsaved: () => result.current.stopCountingAsUnsaved(),
     isUnsaved: () => result.current.isUnsaved(),
     saveNow: () => result.current.saveNow(),
   };
@@ -889,11 +889,12 @@ it('has nothing unsaved after reverting', async () => {
   expect(isUnsaved()).toBe(false);
 });
 
-it('has nothing unsaved after discarding the edits', async () => {
-  const { discard, isUnsaved } = await renderLockedAutosave(CHANGED_ELSEWHERE);
+it('has nothing unsaved once the edits stop counting', async () => {
+  const { stopCountingAsUnsaved, isUnsaved } =
+    await renderLockedAutosave(CHANGED_ELSEWHERE);
   expect(isUnsaved()).toBe(true);
 
-  discard();
+  stopCountingAsUnsaved();
 
   expect(isUnsaved()).toBe(false);
 });

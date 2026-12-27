@@ -50,7 +50,7 @@ export function MoveTreeEditor({
     retrySave,
     overwriteSaved,
     revertToSaved,
-    discardEdits,
+    stopCountingAsUnsaved,
     isUnsaved,
     saveNow,
   } = useEditorState(saved, save, fetchVersion);
@@ -89,7 +89,7 @@ export function MoveTreeEditor({
               onRetry={retrySave}
               onRevert={revertToSaved}
               onOverwrite={overwriteSaved}
-              onDiscard={discardEdits}
+              stopCountingAsUnsaved={stopCountingAsUnsaved}
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />

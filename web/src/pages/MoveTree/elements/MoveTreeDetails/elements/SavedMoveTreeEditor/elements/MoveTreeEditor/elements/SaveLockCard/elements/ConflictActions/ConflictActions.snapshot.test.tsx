@@ -8,7 +8,7 @@ describe('ConflictActions', () => {
       <ConflictActions
         busy={busy}
         onOverwrite={() => {}}
-        onDiscard={() => {}}
+        stopCountingAsUnsaved={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();

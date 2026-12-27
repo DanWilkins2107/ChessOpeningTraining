@@ -32,7 +32,7 @@ export function useEditorState(
     retry,
     overwrite,
     revert,
-    discard,
+    stopCountingAsUnsaved,
     isUnsaved,
     saveNow,
   } = useAutosave(saved, save, fetchVersion);
@@ -75,7 +75,7 @@ export function useEditorState(
       dismissCapError();
       show(atStart(revert()));
     },
-    discardEdits: discard,
+    stopCountingAsUnsaved,
     isUnsaved,
     saveNow,
   };

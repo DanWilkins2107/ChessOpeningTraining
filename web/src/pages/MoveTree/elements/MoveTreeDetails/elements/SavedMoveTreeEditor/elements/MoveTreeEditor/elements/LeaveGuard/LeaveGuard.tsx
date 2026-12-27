@@ -12,14 +12,14 @@ export function LeaveGuard({ isUnsaved, saveNow }: LeaveGuardProps) {
   const { state, proceed, reset } = useBlocker(isUnsaved);
 
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => {
+    const warnAndSave = (event: BeforeUnloadEvent) => {
       if (!isUnsaved()) return;
       event.preventDefault();
       // Often saved by the time the browser's own question is answered.
       void saveNow();
     };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
+    window.addEventListener('beforeunload', warnAndSave);
+    return () => window.removeEventListener('beforeunload', warnAndSave);
   }, [isUnsaved, saveNow]);
 
   if (state !== 'blocked') return null;

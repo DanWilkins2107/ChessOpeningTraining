@@ -3,13 +3,13 @@ import { Button } from '../../../../../../../../../../../../shared/Button/Button
 type ConflictActionsProps = {
   busy: boolean;
   onOverwrite: () => void;
-  onDiscard: () => void;
+  stopCountingAsUnsaved: () => void;
 };
 
 export function ConflictActions({
   busy,
   onOverwrite,
-  onDiscard,
+  stopCountingAsUnsaved,
 }: ConflictActionsProps) {
   return (
     <>
@@ -17,7 +17,7 @@ export function ConflictActions({
         disabled={busy}
         onClick={() => {
           // Or the browser would ask about leaving with unsaved edits.
-          onDiscard();
+          stopCountingAsUnsaved();
           window.location.reload();
         }}
       >

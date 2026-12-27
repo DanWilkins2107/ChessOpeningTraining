@@ -29,8 +29,8 @@ function createAutosave(
   // The newest edit, until it's stored.
   let unsaved: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
-  let saving: MoveNode[] | undefined;
-  let saves = Promise.resolve();
+  let movesBeingSaved: MoveNode[] | undefined;
+  let currentSave = Promise.resolve();
   let failures = 0;
   let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
@@ -109,12 +109,12 @@ function createAutosave(
   };
 
   const send = (moves: MoveNode[]) => {
-    if (saving) {
+    if (movesBeingSaved) {
       queued = moves;
       return;
     }
-    saving = moves;
-    saves = saveInOrder(moves)
+    movesBeingSaved = moves;
+    currentSave = saveInOrder(moves)
       .then(
         () => {
           if (unsaved === moves) unsaved = undefined;
@@ -123,7 +123,7 @@ function createAutosave(
         (error: PostgrestError) => onFailed(moves, error),
       )
       .finally(() => {
-        saving = undefined;
+        movesBeingSaved = undefined;
         const next = queued;
         queued = undefined;
         if (next && !lockedBy) send(next);
@@ -152,12 +152,12 @@ function createAutosave(
     send(moves);
   };
 
-  const discard = () => {
+  const stopCountingAsUnsaved = () => {
     unsaved = undefined;
   };
 
   const revert = () => {
-    discard();
+    stopCountingAsUnsaved();
     // Back to the version these moves were saved as, so that editing them
     // can't overwrite another tab's changes unasked.
     version = lastSaved.version;
@@ -171,7 +171,7 @@ function createAutosave(
 
   const sendNow = (moves: MoveNode[]) => {
     // Only the user can choose which side of a conflict to keep.
-    if (lockedBy === 'conflict' || moves === saving) return;
+    if (lockedBy === 'conflict' || moves === movesBeingSaved) return;
     if (lockedBy) retry(moves);
     else send(moves);
   };
@@ -180,7 +180,7 @@ function createAutosave(
   const saveNow = async (): Promise<SaveResult> => {
     cancel();
     if (unsaved) sendNow(unsaved);
-    while (saving) await saves;
+    while (movesBeingSaved) await currentSave;
     if (!isUnsaved()) return 'saved';
     return lockedBy === 'conflict' ? 'conflict' : 'failed';
   };
@@ -198,7 +198,7 @@ function createAutosave(
     retry,
     overwrite,
     revert,
-    discard,
+    stopCountingAsUnsaved,
     isUnsaved,
     saveNow,
     open,

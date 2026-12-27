@@ -12,7 +12,7 @@ describe('SaveLockCard', () => {
           onRetry={() => {}}
           onRevert={() => {}}
           onOverwrite={() => {}}
-          onDiscard={() => {}}
+          stopCountingAsUnsaved={() => {}}
         />,
       );
       expect(container).toMatchSnapshot();

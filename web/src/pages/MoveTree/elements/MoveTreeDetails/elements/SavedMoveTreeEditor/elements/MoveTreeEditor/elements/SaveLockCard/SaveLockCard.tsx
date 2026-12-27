@@ -10,7 +10,7 @@ type SaveLockCardProps = {
   onRetry: () => void;
   onRevert: () => void;
   onOverwrite: () => void;
-  onDiscard: () => void;
+  stopCountingAsUnsaved: () => void;
 };
 
 const CONTENT = {
@@ -33,7 +33,7 @@ export function SaveLockCard({
   onRetry,
   onRevert,
   onOverwrite,
-  onDiscard,
+  stopCountingAsUnsaved,
 }: SaveLockCardProps) {
   if (!lock) return null;
   const { reason, busy } = lock;
@@ -52,7 +52,7 @@ export function SaveLockCard({
             <ConflictActions
               busy={busy}
               onOverwrite={onOverwrite}
-              onDiscard={onDiscard}
+              stopCountingAsUnsaved={stopCountingAsUnsaved}
             />
           ) : (
             <SaveFailedActions
