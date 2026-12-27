@@ -141,7 +141,7 @@ exports[`FolderItem > matches snapshot 1`] = `
       </div>
       <div
         aria-hidden="true"
-        class="folder-reveal"
+        class="reveal"
         inert=""
       >
         <ul
@@ -303,7 +303,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
       </div>
       <div
         aria-hidden="false"
-        class="folder-reveal folder-reveal-open"
+        class="reveal reveal-open"
       >
         <ul
           class="folder-children"
@@ -448,7 +448,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
             </div>
             <div
               aria-hidden="true"
-              class="folder-reveal"
+              class="reveal"
               inert=""
             >
               <ul

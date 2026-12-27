@@ -3,26 +3,59 @@ import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { useAutosave } from './elements/useAutosave/useAutosave';
+import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
+
+const atStart = (tree: EditorState['tree']): EditorState => ({
+  tree,
+  path: [],
+  ply: 0,
+});
 
 export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
+  fetchVersion: () => Promise<number>,
 ) {
-  const [state, setShownState] = useState<EditorState>({
-    tree: saved.moves,
-    path: [],
-    ply: 0,
-  });
-  const { autosave, isUnsaved, saveNow } = useAutosave(saved.version, save);
+  const [state, setShownState] = useState(() => atStart(saved.moves));
+  const { line, position } = useCurrentPosition(state);
+  const {
+    lock,
+    autosave,
+    retry,
+    overwrite,
+    revert,
+    discard,
+    isUnsaved,
+    saveNow,
+  } = useAutosave(saved, save, fetchVersion);
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
 
-  const setState: SetEditorState = (update) => {
-    const next = update(latest.current);
-    if (next.tree !== latest.current.tree) autosave(next.tree);
+  const show = (next: EditorState) => {
     latest.current = next;
     setShownState(next);
   };
 
-  return { state, setState, isUnsaved, saveNow };
+  const setState: SetEditorState = (update) => {
+    const next = update(latest.current);
+    if (next.tree !== latest.current.tree) {
+      if (lock) return;
+      autosave(next.tree);
+    }
+    show(next);
+  };
+
+  return {
+    state,
+    setState,
+    line,
+    position,
+    lock,
+    retrySave: () => retry(latest.current.tree),
+    overwriteSaved: () => overwrite(latest.current.tree),
+    revertToSaved: () => show(atStart(revert())),
+    discardEdits: discard,
+    isUnsaved,
+    saveNow,
+  };
 }

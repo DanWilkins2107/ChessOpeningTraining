@@ -25,7 +25,10 @@ exports[`EditorBoardRow > matches snapshot 1`] = `
       </span>
     </div>
     <div
+      aria-label="Board"
       class="editor-board-row-squares"
+      role="group"
+      tabindex="-1"
     >
       Board
     </div>

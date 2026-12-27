@@ -73,7 +73,11 @@
   cursor: pointer;
 }
 
-.move-list-comment:hover {
+.move-list-comment[aria-disabled='true'] {
+  cursor: default;
+}
+
+.move-list-comment:not([aria-disabled='true']):hover {
   background: var(--accent-surface);
 }
 

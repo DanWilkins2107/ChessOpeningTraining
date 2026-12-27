@@ -10,7 +10,7 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
     >
       <img
         alt=""
-        src="/src/shared/pieces/wK.svg"
+        src="/src/shared/pieces/bK.svg"
       />
     </span>
     <div
@@ -19,13 +19,13 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
       <h2
         class="prompt-title-heading"
       >
-        Your move
+        Find 2 replies
       </h2>
       <p
         class="prompt-title-detail"
-        title="Play the line as White"
+        title="Black's moves in your repertoire"
       >
-        Play the line as White
+        Black's moves in your repertoire
       </p>
     </div>
   </div>
@@ -55,22 +55,6 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
         </span>
         <span
           class="moves-so-far-move"
-          data-asked="false"
-        >
-          e5
-        </span>
-      </li>
-      <li
-        class="moves-so-far-row"
-      >
-        <span
-          class="moves-so-far-number"
-        >
-          2
-          .
-        </span>
-        <span
-          class="moves-so-far-move"
           data-asked="true"
         >
           ?
@@ -78,12 +62,29 @@ exports[`ExercisePrompt > matches snapshot 1`] = `
       </li>
     </ol>
   </div>
+  <ul
+    aria-label="Moves in this split"
+    class="found-moves"
+  >
+    <li
+      class="found-move"
+      data-state="right"
+    >
+      e5
+    </li>
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+  </ul>
   <p
     class="line-feedback"
     data-tone="idle"
     role="status"
   >
-    Play the move from your repertoire.
+    What can Black play here?
   </p>
   <button
     aria-disabled="false"

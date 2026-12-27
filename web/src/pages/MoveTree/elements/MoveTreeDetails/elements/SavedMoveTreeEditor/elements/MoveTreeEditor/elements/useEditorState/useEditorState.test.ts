@@ -1,6 +1,8 @@
+import { PostgrestError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { move } from '../../../../../../../../../../tests-shared/moveNode';
+import { CONFLICT } from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import { AUTOSAVE_DELAY_MS } from './elements/useAutosave/useAutosave.constants';
@@ -23,7 +25,7 @@ it('builds each edit on the one before, even between renders', async () => {
   // Given an editor on 1. e4
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const { result } = renderHook(() =>
-    useEditorState({ moves: [move('e4')], version: 3 }, save),
+    useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 3),
   );
 
   // When two edits are made before it renders again
@@ -38,4 +40,82 @@ it('builds each edit on the one before, even between renders', async () => {
   expect(result.current.state.tree).toEqual(edited);
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
   expect(save.mock.calls).toEqual([[{ moves: edited, version: 3 }]]);
+});
+
+async function renderLockedState() {
+  const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
+  save.mockRejectedValueOnce(
+    new PostgrestError({
+      code: CONFLICT,
+      message: 'Changed',
+      details: '',
+      hint: '',
+    }),
+  );
+  const { result } = renderHook(() =>
+    useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 8),
+  );
+  act(() =>
+    result.current.setState((current) => ({
+      ...add('d4')(current),
+      path: ['d4'],
+      ply: 1,
+    })),
+  );
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(result.current.lock).toBeDefined();
+  save.mockClear();
+  return { result, save };
+}
+
+const E4_AND_D4 = [move('e4'), move('d4')];
+
+it('steps through the moves but ignores edits while locked', async () => {
+  const { result } = await renderLockedState();
+
+  act(() => result.current.setState(add('c4')));
+  expect(result.current.state.tree).toEqual(E4_AND_D4);
+
+  act(() => result.current.setState((current) => ({ ...current, ply: 0 })));
+  expect(result.current.state).toEqual({
+    tree: E4_AND_D4,
+    path: ['d4'],
+    ply: 0,
+  });
+});
+
+it.each([
+  ['retrySave', 3],
+  ['overwriteSaved', 8],
+] as const)('sends the moves shown on %s', async (action, version) => {
+  const { result, save } = await renderLockedState();
+
+  await act(async () => result.current[action]());
+
+  expect(save.mock.calls).toEqual([[{ moves: E4_AND_D4, version }]]);
+  expect(result.current.state.tree).toEqual(E4_AND_D4);
+  expect(result.current.lock).toBeUndefined();
+});
+
+it('goes back to the saved moves, at the start, on reverting', async () => {
+  // Given a locked editor on an edited move
+  const { result, save } = await renderLockedState();
+
+  // When reverting
+  act(() => result.current.revertToSaved());
+
+  // Then it is unlocked at the start of the saved moves
+  expect(result.current.lock).toBeUndefined();
+  expect(result.current.state).toEqual({
+    tree: [move('e4')],
+    path: [],
+    ply: 0,
+  });
+
+  // And the next edit builds on them
+  act(() => result.current.setState(add('c4')));
+  await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS));
+  expect(save.mock.calls).toEqual([
+    [{ moves: [move('e4'), move('c4')], version: 3 }],
+  ]);
 });
