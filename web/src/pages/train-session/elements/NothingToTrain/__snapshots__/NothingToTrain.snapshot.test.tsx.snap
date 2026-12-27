@@ -719,7 +719,7 @@ exports[`NothingToTrain > matches snapshot with no move trees 1`] = `
           class="button"
           type="button"
         >
-          Create a move tree
+          Go to your move trees
         </button>
       </div>
     </section>
