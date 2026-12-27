@@ -1,6 +1,12 @@
 import { PostgrestError } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
@@ -11,6 +17,7 @@ import {
   bookReply,
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
+import { withDataRouter } from '../../../../../../tests-shared/withDataRouter';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import {
   CHECK_VIOLATION,
@@ -45,27 +52,24 @@ const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
 const renderEditor = async (moves: MoveNode[] = []) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  render(
-    withQueryClient(
-      <MemoryRouter>
-        <MoveTreeEditor
-          id="e5f6"
-          moveTree={{
-            name: 'Italian',
-            side: 'white',
-            start_fen: null,
-            folder_id: null,
-          }}
-          saved={{ moves, version: 0 }}
-          save={save}
-          fetchVersion={async () => 8}
-          refetch={() => Promise.resolve()}
-        />
-      </MemoryRouter>,
-    ),
+  const { router, element } = withDataRouter(
+    <MoveTreeEditor
+      id="e5f6"
+      moveTree={{
+        name: 'Italian',
+        side: 'white',
+        start_fen: null,
+        folder_id: null,
+      }}
+      saved={{ moves, version: 0 }}
+      save={save}
+      fetchVersion={async () => 8}
+      refetch={() => Promise.resolve()}
+    />,
   );
+  render(withQueryClient(element));
   await screen.findByRole('grid', { name: 'Chess board' });
-  return save;
+  return { save, router };
 };
 
 const editorSquare = (name: string) =>
@@ -614,7 +618,7 @@ const SICILIAN = [move('e4', move('e5'), move('c5', move('Nf3', move('d6'))))];
 it('leaves the line in the tree unless asked to remove it', async () => {
   // Given 1. e4 e5 with the sideline 1... c5 2. Nf3 d6
   const create = stubCreatingTree();
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
 
   // When a new tree is created from c5
   createTreeFrom(2, { removeLine: false });
@@ -629,7 +633,7 @@ it('leaves the line in the tree unless asked to remove it', async () => {
 it('moves the line and the moves after it to the new tree', async () => {
   // Given 1. e4 e5 with the sideline 1... c5 2. Nf3 d6
   const create = stubCreatingTree();
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
 
   // When a new tree is created from c5, removing the line
   createTreeFrom(2);
@@ -653,7 +657,7 @@ it('moves the line and the moves after it to the new tree', async () => {
 it('offers to go to the new tree only once the removal is saved', async () => {
   // Given a removal still being saved
   stubCreatingTree();
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
   let finish!: (version: number) => void;
   save.mockReturnValueOnce(
     new Promise((resolve) => {
@@ -697,7 +701,7 @@ it.each([
   ],
 ])("says why the removal couldn't be saved: %s", async (code, why) => {
   stubCreatingTree();
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
   save.mockRejectedValueOnce(rejectedSave(code));
 
   createTreeFrom(2);
@@ -707,10 +711,30 @@ it.each([
   );
 });
 
+it('saves a removal that failed before going to the new tree', async () => {
+  // Given a removal that couldn't be saved the first time
+  stubCreatingTree();
+  const { save, router } = await renderEditor(SICILIAN);
+  save.mockRejectedValueOnce(rejectedSave('57014'));
+  createTreeFrom(2);
+  await createdDialog();
+
+  // When going to the new tree
+  await press('Go to new tree');
+
+  // Then the removal is saved first, then the page is left
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(save).toHaveBeenLastCalledWith({
+    moves: [move('e4', move('e5'))],
+    version: 0,
+  });
+  await waitFor(() => expect(router.state.location.pathname).not.toBe('/'));
+});
+
 it('keeps the result on show when removing the line conflicts', async () => {
   // Given another tab has changed the tree
   stubCreatingTree();
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
   save.mockRejectedValueOnce(rejectedSave(CONFLICT));
 
   // When a new tree is created from c5, removing the line
@@ -746,7 +770,7 @@ it('still removes the line when an earlier edit locks the editor first', async (
       finishCreating = resolve;
     }),
   );
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
   await play('d2', 'd4');
   save.mockRejectedValueOnce(rejectedSave(CONFLICT));
   createTreeFrom(listedMoves().indexOf('c5'));
@@ -774,7 +798,7 @@ it("removes nothing when the new tree couldn't be created", async () => {
   stubCreatingTree().mockImplementation(async () =>
     Response.json({ code: '57014', message: 'Failed' }, { status: 500 }),
   );
-  const save = await renderEditor(SICILIAN);
+  const { save } = await renderEditor(SICILIAN);
 
   // When one is created, removing the line
   createTreeFrom(2);
@@ -882,7 +906,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 ])('saves the moves a second after %s', async (_, edit, edited) => {
   // Given 1. e4 e5 with the sideline 1... c5, on c5
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[2]!);
 
@@ -897,13 +921,29 @@ it.each<[string, () => unknown, MoveNode[]]>([
 
 it("doesn't save when only stepping through the moves", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
 
   fireEvent.click(nav('To end'));
   fireEvent.click(nav('Back'));
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+it('saves a move just played before leaving the page', async () => {
+  // Given a move played less than a second ago
+  const { save, router } = await renderEditor();
+  await play('e2', 'e4');
+
+  // When leaving
+  await act(() => router.navigate('/repertoire'));
+
+  // Then the move is saved first, then the page is left
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
+  await waitFor(() =>
+    expect(router.state.location.pathname).toBe('/repertoire'),
+  );
 });
 
 it('refuses a move over a cap and says why, until dismissed', async () => {
@@ -931,7 +971,7 @@ const MOVES_WITH_D4 = [SAVED, move('d4')];
 
 async function renderLockedEditor(code: string) {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([SAVED]);
+  const { save } = await renderEditor([SAVED]);
   save.mockRejectedValue(rejectedSave(code));
   await play('d2', 'd4');
   await act(() =>

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
+import { advance } from '../../../../../../../../../../tests-shared/advance';
 import { useAutosave } from './useAutosave';
 import {
   AUTOSAVE_DELAY_MS,
@@ -36,8 +37,6 @@ type Save = (edited: SavedMoves) => Promise<number>;
 
 const nextVersion: Save = async ({ version }) => version + 1;
 
-const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
-
 function renderAutosave(
   save: Save,
   { fetchVersion = async () => 0, reactStrictMode = false } = {},
@@ -56,7 +55,6 @@ function renderAutosave(
     edit(moves);
     await advance(AUTOSAVE_DELAY_MS);
   };
-  const saveNow = (moves: MoveNode[]) => result.current.saveNow(moves);
   const retry = async (moves: MoveNode[]) => {
     act(() => result.current.retry(moves));
     await advance(0);
@@ -73,7 +71,18 @@ function renderAutosave(
     return reverted;
   };
   const lock = () => result.current.lock;
-  return { edit, settle, unmount, saveNow, retry, overwrite, revert, lock };
+  return {
+    edit,
+    settle,
+    unmount,
+    retry,
+    overwrite,
+    revert,
+    lock,
+    stopCountingAsUnsaved: () => result.current.stopCountingAsUnsaved(),
+    isUnsaved: () => result.current.isUnsaved(),
+    saveNow: () => result.current.saveNow(),
+  };
 }
 
 async function renderMidSave() {
@@ -717,53 +726,177 @@ it.each([
   });
 });
 
-it('saves at once when asked, instead of after the second', async () => {
+it('counts an edit as unsaved until its save finishes', async () => {
+  // Given nothing edited, then an edit
+  const { edit, isUnsaved } = renderAutosave(nextVersion);
+  expect(isUnsaved()).toBe(false);
+  edit(FIRST_EDIT);
+  expect(isUnsaved()).toBe(true);
+
+  // When it is saved
+  await advance(AUTOSAVE_DELAY_MS);
+
+  // Then nothing is unsaved
+  expect(isUnsaved()).toBe(false);
+});
+
+it('stays unsaved when an edit is made during a save', async () => {
+  // Given an edit made while the one before is being saved
+  const { edit, finish, isUnsaved } = await renderMidSave();
+  edit(SECOND_EDIT);
+
+  // When that save finishes
+  await finish(5);
+
+  // Then the newer edit is still unsaved
+  expect(isUnsaved()).toBe(true);
+});
+
+it('saves now without waiting the second, and only once', async () => {
   // Given an edit just made
   const save = vi.fn(nextVersion);
-  const { edit, saveNow } = renderAutosave(save);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
   edit(FIRST_EDIT);
 
   // When it is saved now
-  expect(await saveNow(FIRST_EDIT)).toBe('saved');
+  const result = await saveNow();
 
-  // Then it is sent once only
-  await advance(AUTOSAVE_DELAY_MS * 5);
+  // Then it is stored, and not saved again when the second is up
+  expect(result).toBe('saved');
+  expect(isUnsaved()).toBe(false);
+  await advance(AUTOSAVE_DELAY_MS);
   expect(save.mock.calls).toEqual([
     [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
   ]);
 });
 
-it('waits for the save in flight before saving now', async () => {
-  // Given a save in flight
-  const { save, saveNow, finish } = await renderMidSave();
-
-  // When a newer edit is saved now, and the first save finishes
-  const saved = saveNow(SECOND_EDIT);
-  expect(save).toHaveBeenCalledTimes(1);
-  await finish(5);
-
-  // Then the newer edit is saved after it
-  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
-  await finish(6);
-  expect(await saved).toBe('saved');
-});
-
-it('says when saving now fails, and still retries it', async () => {
-  const save = vi.fn(nextVersion).mockRejectedValueOnce(TIMED_OUT);
+it('has nothing to save now when nothing is unsaved', async () => {
+  const save = vi.fn(nextVersion);
   const { saveNow } = renderAutosave(save);
 
-  expect(await saveNow(FIRST_EDIT)).toBe('failed');
-
-  await advance(FIRST_RETRY_DELAY_MS);
-  expect(save).toHaveBeenCalledTimes(2);
+  expect(await saveNow()).toBe('saved');
+  expect(save).not.toHaveBeenCalled();
 });
 
-it('sends nothing when asked to save now while locked', async () => {
-  const { save, saveNow } = await renderLockedAutosave(CHANGED_ELSEWHERE);
+it('waits for a save already sending the newest edit', async () => {
+  // Given the newest edit being saved
+  const { save, saveNow, finish } = await renderMidSave();
 
-  expect(await saveNow(SECOND_EDIT)).toBe('conflict');
+  // When it is saved now, and the save finishes
+  const result = saveNow();
+  await finish(5);
 
-  expect(save).not.toHaveBeenCalled();
+  // Then it isn't sent twice
+  expect(await result).toBe('saved');
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('waits for the newest edit to be saved after an older one', async () => {
+  // Given a newer edit made while the one before is being saved
+  const { save, edit, saveNow, finish } = await renderMidSave();
+  edit(SECOND_EDIT);
+
+  // When it is saved now
+  let result: string | undefined;
+  void saveNow().then((value) => (result = value));
+  await finish(5);
+
+  // Then it waits for the newer edit too
+  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
+  expect(result).toBeUndefined();
+  await finish(6);
+  expect(result).toBe('saved');
+});
+
+it('repeats a failed save once when saved now', async () => {
+  // Given a save whose response was lost
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(LOST_RESPONSE);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('failed');
+  expect(isUnsaved()).toBe(true);
+
+  // When it is saved now again
+  const result = await saveNow();
+
+  // Then the same moves are sent once more
+  expect(result).toBe('saved');
+  expect(save.mock.calls).toEqual([
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+    [{ moves: FIRST_EDIT, version: LOADED_VERSION }],
+  ]);
+});
+
+it('reports a conflict, without sending the moves again', async () => {
+  // Given a save refused as out of date
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(CHANGED_ELSEWHERE);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('conflict');
+
+  // When it is saved now again
+  const result = await saveNow();
+
+  // Then it is still a conflict, and still unsaved
+  expect(result).toBe('conflict');
+  expect(isUnsaved()).toBe(true);
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('keeps retrying after saving now fails', async () => {
+  // Given a save that failed when saved now
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(TIMED_OUT);
+  const { edit, saveNow, isUnsaved } = renderAutosave(save);
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('failed');
+
+  // When the first retry is due
+  await advance(FIRST_RETRY_DELAY_MS);
+
+  // Then it is saved
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(isUnsaved()).toBe(false);
+});
+
+it('tries again when saved now while locked, and unlocks once saved', async () => {
+  // Given an editor locked by failing saves, and a save that takes a while
+  const { save, saveNow, lock } = await renderLockedAutosave(TIMED_OUT);
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+
+  // When it is saved now
+  let result: string | undefined;
+  void saveNow().then((value) => (result = value));
+  await advance(0);
+
+  // Then the lock is busy until the moves are saved
+  expect(lock()).toEqual({ reason: 'failed', busy: true });
+  await act(async () => finish(LOADED_VERSION + 1));
+  expect(result).toBe('saved');
+  expect(lock()).toBeUndefined();
+});
+
+it('has nothing unsaved after reverting', async () => {
+  const { revert, isUnsaved } = await renderLockedAutosave(TIMED_OUT);
+  expect(isUnsaved()).toBe(true);
+
+  revert();
+
+  expect(isUnsaved()).toBe(false);
+});
+
+it('has nothing unsaved once the edits stop counting', async () => {
+  const { stopCountingAsUnsaved, isUnsaved } =
+    await renderLockedAutosave(CHANGED_ELSEWHERE);
+  expect(isUnsaved()).toBe(true);
+
+  stopCountingAsUnsaved();
+
+  expect(isUnsaved()).toBe(false);
 });
 
 it('sends nothing for an edit made after unmounting', async () => {
@@ -774,39 +907,42 @@ it('sends nothing for an edit made after unmounting', async () => {
 
   // When an edit is made and saved now
   edit(FIRST_EDIT);
-  expect(await saveNow(FIRST_EDIT)).toBe('failed');
+  expect(await saveNow()).toBe('failed');
 
   // Then it is not sent, even later
   await advance(AUTOSAVE_DELAY_MS * 5);
   expect(save).not.toHaveBeenCalled();
 });
 
-it.each([
-  ['conflict', CHANGED_ELSEWHERE],
-  ['tooBig', OVER_A_CAP],
-])("says '%s' when saving now fails for good", async (result, error) => {
-  const save = vi.fn(nextVersion).mockRejectedValueOnce(error);
-  const { saveNow } = renderAutosave(save);
+it('says when the moves saved now are too big, without retrying', async () => {
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(OVER_A_CAP);
+  const { edit, saveNow } = renderAutosave(save);
+  edit(FIRST_EDIT);
 
-  expect(await saveNow(FIRST_EDIT)).toBe(result);
+  expect(await saveNow()).toBe('tooBig');
 
   await advance(ALL_RETRIES_MS);
   expect(save).toHaveBeenCalledOnce();
 });
 
-it('saves now after a retry that is already running', async () => {
-  // Given a locked editor, with the user's retry in flight
-  const { save, saveNow, retry } = await renderLockedAutosave(TIMED_OUT);
+it.each([
+  ['retry', TIMED_OUT],
+  ['overwrite', CHANGED_ELSEWHERE],
+] as const)('saves now after a running %s', async (action, error) => {
+  // Given a locked editor, with the user's choice to save in flight
+  const autosave = await renderLockedAutosave(error);
+  const { save, edit, saveNow } = autosave;
   let finish!: (version: number) => void;
   save.mockReturnValueOnce(
     new Promise((resolve) => {
       finish = resolve;
     }),
   );
-  await retry(FIRST_EDIT);
+  await autosave[action](FIRST_EDIT);
 
-  // When a newer edit is saved now, and the retry works
-  const saved = saveNow(SECOND_EDIT);
+  // When a newer edit is saved now, and that save works
+  edit(SECOND_EDIT);
+  const saved = saveNow();
   await act(async () => finish(5));
 
   // Then the newer edit is saved after it

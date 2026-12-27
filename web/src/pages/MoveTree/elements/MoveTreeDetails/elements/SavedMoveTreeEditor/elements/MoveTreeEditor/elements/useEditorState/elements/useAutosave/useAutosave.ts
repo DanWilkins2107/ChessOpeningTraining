@@ -26,8 +26,10 @@ function createAutosave(
   let version = loaded.version;
   let unconfirmed: MoveNode[] | undefined;
   let discarded: MoveNode[] | undefined;
+  // The newest edit, until it's stored.
+  let unsaved: MoveNode[] | undefined;
   let queued: MoveNode[] | undefined;
-  let saving = false;
+  let movesBeingSaved: MoveNode[] | undefined;
   let currentSave = Promise.resolve();
   let movesTooBigToSave: MoveNode[] | undefined;
   let failures = 0;
@@ -111,15 +113,21 @@ function createAutosave(
   };
 
   const send = (moves: MoveNode[]) => {
-    if (saving) {
+    if (movesBeingSaved) {
       queued = moves;
       return;
     }
-    saving = true;
+    movesBeingSaved = moves;
     currentSave = saveInOrder(moves)
-      .then(unlock, (error: PostgrestError) => onFailed(moves, error))
+      .then(
+        () => {
+          if (unsaved === moves) unsaved = undefined;
+          unlock();
+        },
+        (error: PostgrestError) => onFailed(moves, error),
+      )
       .finally(() => {
-        saving = false;
+        movesBeingSaved = undefined;
         const next = queued;
         queued = undefined;
         if (next && !lockedBy) send(next);
@@ -127,28 +135,13 @@ function createAutosave(
   };
 
   const autosave = (moves: MoveNode[]) => {
+    unsaved = moves;
     // Retrying or overwriting sends the latest moves, so this edit is kept.
     // Once the editor closes, a save could land after the tree is reopened.
     if (lockedBy || closed) return;
     cancel();
     queued = undefined;
     sendAfter(moves, AUTOSAVE_DELAY_MS);
-  };
-
-  const resultOf = (moves: MoveNode[]): SaveResult => {
-    if (lastSaved.moves === moves) return 'saved';
-    if (movesTooBigToSave === moves) return 'tooBig';
-    return lockedBy ?? 'failed';
-  };
-
-  // Saves without waiting out the delay, and says how that went.
-  const saveNow = async (moves: MoveNode[]) => {
-    if (closed) return resultOf(moves);
-    cancel();
-    // A lock leaves the next save to the user, unless one is already running.
-    if (!lockedBy || saving) send(moves);
-    while (saving) await currentSave;
-    return resultOf(moves);
   };
 
   const retry = (moves: MoveNode[]) => {
@@ -164,7 +157,12 @@ function createAutosave(
     send(moves);
   };
 
+  const stopCountingAsUnsaved = () => {
+    unsaved = undefined;
+  };
+
   const revert = () => {
+    stopCountingAsUnsaved();
     // Back to the version these moves were saved as, so that editing them
     // can't overwrite another tab's changes unasked.
     version = lastSaved.version;
@@ -172,6 +170,31 @@ function createAutosave(
     discarded = unconfirmed;
     unlock();
     return lastSaved.moves;
+  };
+
+  const isUnsaved = () => unsaved !== undefined;
+
+  const sendNow = (moves: MoveNode[]) => {
+    if (moves === movesBeingSaved) return;
+    // Only the user can choose which side of a conflict to keep. Once they
+    // have, these moves are saved after that.
+    if (lockedBy === 'conflict' && !movesBeingSaved) return;
+    if (lockedBy) retry(moves);
+    else send(moves);
+  };
+
+  const saveResult = (): SaveResult => {
+    if (!isUnsaved()) return 'saved';
+    if (unsaved === movesTooBigToSave) return 'tooBig';
+    return lockedBy ?? 'failed';
+  };
+
+  // Saves the newest edit without waiting out any delay.
+  const saveNow = async () => {
+    cancel();
+    if (unsaved && !closed) sendNow(unsaved);
+    while (movesBeingSaved) await currentSave;
+    return saveResult();
   };
 
   const open = () => {
@@ -182,7 +205,16 @@ function createAutosave(
     };
   };
 
-  return { autosave, saveNow, retry, overwrite, revert, open };
+  return {
+    autosave,
+    retry,
+    overwrite,
+    revert,
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
+    open,
+  };
 }
 
 export function useAutosave(
