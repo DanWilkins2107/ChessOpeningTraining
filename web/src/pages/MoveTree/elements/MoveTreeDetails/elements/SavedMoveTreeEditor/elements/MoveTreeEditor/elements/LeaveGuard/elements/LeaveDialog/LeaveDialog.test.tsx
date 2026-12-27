@@ -92,6 +92,16 @@ it('leaves without saving when asked to', () => {
   expect(onLeave).toHaveBeenCalledOnce();
 });
 
+it('closes the dialog, returning focus, when you keep editing', () => {
+  const { onStay } = renderDialog('failed');
+  const dialog = screen.getByRole('dialog');
+
+  fireEvent.click(dialogButton('Keep editing'));
+
+  expect(dialog).not.toHaveAttribute('open');
+  expect(onStay).toHaveBeenCalledOnce();
+});
+
 it('stays when closed with Escape', () => {
   const { onStay } = renderDialog('failed');
 

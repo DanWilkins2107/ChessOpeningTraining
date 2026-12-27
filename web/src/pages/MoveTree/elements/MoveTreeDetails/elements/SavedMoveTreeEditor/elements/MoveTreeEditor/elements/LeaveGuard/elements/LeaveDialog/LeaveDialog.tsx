@@ -94,7 +94,8 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
           variant={canRetry ? 'secondary' : 'primary'}
           disabled={false}
           autoFocus={!canRetry}
-          onClick={onStay}
+          // Closed rather than just unmounted, so focus returns to the link.
+          onClick={() => dialog.current?.close()}
         >
           Keep editing
         </Button>
