@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Done > matches snapshot 1`] = `
+<div>
+  <h1>
+    Great job!
+  </h1>
+  <a
+    data-discover="true"
+    href="/sign-up"
+  >
+    Sign up free
+  </a>
+</div>
+`;
