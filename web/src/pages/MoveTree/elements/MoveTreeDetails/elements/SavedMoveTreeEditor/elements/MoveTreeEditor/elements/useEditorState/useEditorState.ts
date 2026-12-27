@@ -16,7 +16,9 @@ export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
 ): [EditorState, SetEditorState] {
-  const openAtLastMove = newTreeStateSchema.safeParse(useLocation().state).success;
+  const openAtLastMove = newTreeStateSchema.safeParse(
+    useLocation().state,
+  ).success;
   const [state, setShownState] = useState(() => {
     const atStart: EditorState = { tree: saved.moves, path: [], ply: 0 };
     return openAtLastMove ? goToEnd(atStart) : atStart;
