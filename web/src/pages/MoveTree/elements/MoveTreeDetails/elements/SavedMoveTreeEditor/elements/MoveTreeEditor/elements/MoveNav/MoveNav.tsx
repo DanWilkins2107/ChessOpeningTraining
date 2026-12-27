@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { goToEnd } from './elements/goToEnd/goToEnd';
+import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { stepForward } from './elements/stepForward/stepForward';
 import './MoveNav.css';
 
