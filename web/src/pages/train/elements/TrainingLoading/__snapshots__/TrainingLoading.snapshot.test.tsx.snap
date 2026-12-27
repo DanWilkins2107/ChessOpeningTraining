@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingLoading > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Loading training"
+    class="training-loading"
+    role="status"
+  >
+    <span
+      class="skeleton training-loading-card"
+    />
+    <span
+      class="skeleton training-loading-card"
+    />
+  </div>
+</div>
+`;
