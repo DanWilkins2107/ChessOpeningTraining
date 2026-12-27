@@ -207,59 +207,57 @@
   height: 100%;
 }
 
-.why-games {
+.why-memory {
   display: grid;
-  gap: var(--gap-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-lg);
+}
+.why-memory p {
+  margin-bottom: var(--gap-sm);
   font-weight: 600;
 }
-.why-games li {
+.why-memory .why-mini {
+  margin-bottom: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+.why-memory [data-practised='true'] .why-mini {
+  outline-color: var(--why-accent);
+}
+.why-memory img {
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+.why-memory [data-gone='true'] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.why-memory [data-practised='true'] img {
+  transition-duration: 250ms;
+}
+.why-when {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--gap-sm);
-  align-items: center;
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-.why-games [data-shown='true'] {
-  opacity: 1;
-}
-.why-games span {
-  display: flex;
-  gap: var(--gap-sm);
-  white-space: nowrap;
-}
-.why-games i {
-  font-style: normal;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.why-games [data-played='true'] {
-  opacity: 1;
-}
-.why-games-start {
-  min-width: 11.5rem;
-  padding: var(--gap-xs) var(--gap-md);
-  border-radius: var(--radius-pill);
-  background: var(--why-accent);
-  color: var(--why-accent-ink);
-}
-.why-games-rest {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, black 55%, transparent);
-}
-.why-games .why-games-heads {
-  opacity: 1;
+  grid-template-columns: repeat(5, 1fr);
+  margin: var(--gap-lg) 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--why-ink-muted);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 600;
+  text-align: center;
 }
-.why-games-heads .why-games-start {
-  padding-block: 0;
-  background: none;
-  color: inherit;
+.why-when li {
+  padding-block: var(--gap-xs);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.why-when [data-now='true'] {
+  background: var(--why-accent);
+  color: var(--why-accent-ink);
 }
 
 @media (width <= 760px) {
@@ -273,6 +271,9 @@
   }
   .why-repertoire {
     gap: var(--gap-sm);
+  }
+  .why-memory {
+    gap: var(--gap-md);
   }
 }
 @media (prefers-reduced-motion: reduce) {

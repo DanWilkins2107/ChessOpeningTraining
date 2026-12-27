@@ -1,9 +1,8 @@
 import type { ComponentType } from 'react';
 import type { RatingLevel } from '../../router.constants';
-import { ForgetDemo } from './elements/ForgetDemo';
 import { OnePieceDemo } from './elements/OnePieceDemo';
+import { RememberDemo } from './elements/RememberDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
-import { SameStartDemo } from './elements/SameStartDemo';
 import { TrapDemo } from './elements/TrapDemo';
 import './WhySection.css';
 
@@ -17,12 +16,12 @@ type Why = {
 };
 
 const GENERAL: Why = {
-  answer: 'Every game starts with the opening.',
+  answer: 'So you remember what you learn.',
   body: [
-    'And it’s the part you can get ready before you sit down to play.',
-    'Choose the openings you like, and we’ll train you until your first moves come without thinking.',
+    'You read the book, you watch the video, and a month later most of it’s gone.',
+    'Practise it here instead. The moves you miss come back more often, so you’ll know them when you’re sat at the board.',
   ],
-  Demo: SameStartDemo,
+  Demo: RememberDemo,
   theme: 'general',
 };
 
@@ -35,7 +34,7 @@ const BY_LEVEL: Record<string, Why> = {
     ],
     Demo: OnePieceDemo,
   },
-  '/800-1200': {
+  '/800-1500': {
     answer: 'So you stop losing to the same early traps.',
     body: [
       'You’ve met this one: the knight jumps to g5, you take back on d5, and the game is as good as over.',
@@ -43,15 +42,7 @@ const BY_LEVEL: Record<string, Why> = {
     ],
     Demo: TrapDemo,
   },
-  '/1200-1700': {
-    answer: 'So you still know your lines mid-game.',
-    body: [
-      'You’ve watched the video and you’ve read the course. Then it’s move five, the clock’s running, and it’s gone.',
-      'Here you play your lines from memory instead of reading them. The moves you miss come back more often.',
-    ],
-    Demo: ForgetDemo,
-  },
-  '/1700-plus': {
+  '/1500-plus': {
     answer: 'So a big repertoire stays sharp.',
     body: [
       'Learning a new line is the easy part. Keeping the other forty fresh is the work.',
@@ -62,13 +53,15 @@ const BY_LEVEL: Record<string, Why> = {
 };
 
 export function WhySection({ level }: { level?: RatingLevel }) {
-  const { answer, body, Demo, theme } = level ? BY_LEVEL[level.path] : GENERAL;
+  // A rating without its own version yet shows the general one.
+  const { answer, body, Demo, theme } =
+    (level && BY_LEVEL[level.path]) || GENERAL;
   return (
     <div className="why-band" data-why-theme={theme}>
       <div className="why" key={level?.path}>
         <div className="why-text">
           <h2>
-            <span>Why should you use Chess Opening Training?</span> {answer}
+            <span>Why should you use ChessTrees?</span> {answer}
           </h2>
           {body.map((text) => (
             <p key={text}>{text}</p>
