@@ -6,6 +6,7 @@ import { createFolderErrorMessage } from './elements/createFolderErrorMessage/cr
 import { FolderTile } from '../../../../../../../../shared/FolderTile/FolderTile';
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
 import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
+import '../CreateMoveTreeForm/CreateMoveTreeForm.css';
 
 type CreateFolderFormProps = {
   parentId: string | null;
@@ -50,7 +51,12 @@ export function CreateFolderForm({
         onChange={setName}
         onCancel={onCancel}
       />
-      <Button disabled={pending || name.trim() === ''}>Create</Button>
+      <div className="create-move-tree-submit">
+        <Button disabled={pending} variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button disabled={pending || name.trim() === ''}>Create</Button>
+      </div>
     </NamingRow>
   );
 }

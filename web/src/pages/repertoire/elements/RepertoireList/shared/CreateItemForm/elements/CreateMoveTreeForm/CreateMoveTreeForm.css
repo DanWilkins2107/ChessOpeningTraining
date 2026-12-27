@@ -1,6 +1,7 @@
 .create-move-tree-submit {
   display: flex;
   justify-content: flex-end;
+  gap: var(--gap-sm);
 }
 
 @media (max-width: 480px) {

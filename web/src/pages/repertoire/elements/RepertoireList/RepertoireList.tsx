@@ -6,11 +6,13 @@ import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import { RepertoireTree } from './elements/RepertoireTree/RepertoireTree';
 import { useNamingRow } from './shared/useNamingRow/useNamingRow';
+import { useSmallScreen } from './shared/useSmallScreen/useSmallScreen';
 import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 
 export function RepertoireList() {
   const { folders, move_trees, refetch } = useRepertoire();
   const { naming, closed, toggle, close } = useNamingRow();
+  const smallScreen = useSmallScreen();
   const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {
@@ -18,7 +20,7 @@ export function RepertoireList() {
     close();
   }
 
-  if (empty && !naming) {
+  if (empty && (!naming || smallScreen)) {
     return (
       <>
         <RepertoireHeader />
@@ -28,6 +30,14 @@ export function RepertoireList() {
           focusCreateMoveTree={closed === 'moveTree'}
           focusCreateFolder={closed === 'folder'}
         />
+        {naming && (
+          <CreateItemForm
+            item={naming}
+            folderId={null}
+            onCreated={itemCreated}
+            onCancel={close}
+          />
+        )}
       </>
     );
   }

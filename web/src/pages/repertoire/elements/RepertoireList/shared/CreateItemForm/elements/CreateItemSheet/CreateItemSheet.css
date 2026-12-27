@@ -1,0 +1,9 @@
+.create-item-sheet-title {
+  font-size: var(--text-lg);
+}
+
+.create-item-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}

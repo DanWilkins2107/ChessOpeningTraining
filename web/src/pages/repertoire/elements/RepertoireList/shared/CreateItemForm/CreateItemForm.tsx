@@ -1,6 +1,8 @@
 import type { Ref } from 'react';
 import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
 import { CreateMoveTreeForm } from './elements/CreateMoveTreeForm/CreateMoveTreeForm';
+import { CreateItemSheet } from './elements/CreateItemSheet/CreateItemSheet';
+import { useSmallScreen } from '../useSmallScreen/useSmallScreen';
 import type { NamedItem } from '../NamedItem/NamedItem';
 
 type CreateItemFormProps = {
@@ -18,6 +20,18 @@ export function CreateItemForm({
   onCreated,
   onCancel,
 }: CreateItemFormProps) {
+  const smallScreen = useSmallScreen();
+
+  if (smallScreen)
+    return (
+      <CreateItemSheet
+        item={item}
+        folderId={folderId}
+        onCreated={onCreated}
+        onCancel={onCancel}
+      />
+    );
+
   return item === 'folder' ? (
     <CreateFolderForm
       parentId={folderId}
