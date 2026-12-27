@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { RatingLevel } from '../../router.constants';
-import { ForgetDemo } from './elements/ForgetDemo';
+import { FirstMovesDemo } from './elements/FirstMovesDemo';
 import { LevelList } from './elements/LevelList';
 import { OnePieceDemo } from './elements/OnePieceDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
@@ -19,6 +19,14 @@ const GENERAL: Why = {
 };
 
 const BY_LEVEL: Record<string, Why> = {
+  '/new-to-chess': {
+    answer: 'So your first moves aren’t a guess.',
+    body: [
+      'You’ve learned how the pieces move. Then a game starts, and nobody’s told you which one to move first.',
+      'Start with one simple opening. We show you the moves, then play the other side while you practise them.',
+    ],
+    Demo: FirstMovesDemo,
+  },
   '/under-800': {
     answer: 'So you get out of the opening in one piece.',
     body: [
@@ -27,7 +35,7 @@ const BY_LEVEL: Record<string, Why> = {
     ],
     Demo: OnePieceDemo,
   },
-  '/800-1200': {
+  '/800-1500': {
     answer: 'So you stop losing to the same early traps.',
     body: [
       'You’ve met this one: the knight jumps to g5, you take back on d5, and the game is as good as over.',
@@ -35,15 +43,7 @@ const BY_LEVEL: Record<string, Why> = {
     ],
     Demo: TrapDemo,
   },
-  '/1200-1700': {
-    answer: 'So you still know your lines mid-game.',
-    body: [
-      'You’ve watched the video and you’ve read the course. Then it’s move five, the clock’s running, and it’s gone.',
-      'Here you play your lines from memory instead of reading them. The moves you miss come back more often.',
-    ],
-    Demo: ForgetDemo,
-  },
-  '/1700-plus': {
+  '/1500-plus': {
     answer: 'So a big repertoire stays sharp.',
     body: [
       'Learning a new line is the easy part. Keeping the other forty fresh is the work.',
@@ -56,7 +56,7 @@ const BY_LEVEL: Record<string, Why> = {
 export function WhySection({ level }: { level?: RatingLevel }) {
   const { answer, body, Demo } = level ? BY_LEVEL[level.path] : GENERAL;
   return (
-    <div className="why" key={level?.path}>
+    <div className="why" key={level?.path} data-level={level?.path}>
       <div className="why-text">
         <h2>
           <span>Why should you use Chess Opening Training?</span> {answer}

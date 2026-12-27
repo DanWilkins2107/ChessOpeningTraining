@@ -3,9 +3,9 @@ import { PIECES } from '../../../../../shared/pieces/pieces.constants';
 import { RATING_LEVELS } from '../../../router.constants';
 
 const PROBLEMS = [
+  '“I don’t know how to start.”',
   '“I’m losing by move ten.”',
   '“I keep falling for the same trap.”',
-  '“I knew this line last week.”',
   '“I can’t keep all of it fresh.”',
 ];
 

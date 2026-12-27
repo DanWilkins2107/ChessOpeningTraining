@@ -229,3 +229,99 @@
     animation: none;
   }
 }
+
+/* New to Chess */
+html:has(.why[data-level='/new-to-chess']) {
+  overflow-x: clip;
+}
+.landing-section:has(.why[data-level='/new-to-chess']) {
+  position: relative;
+  isolation: isolate;
+}
+/* The section sits in a centred column, so this reaches the screen's edges. */
+.landing-section:has(.why[data-level='/new-to-chess'])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: radial-gradient(
+    circle at calc(50% + min(50vw, var(--content-width) / 2) - 13rem) 50%,
+    var(--why-new-sun) 0 19rem,
+    var(--why-new-halo) 19.05rem 27rem,
+    var(--why-new-glow) 27.05rem 36rem,
+    var(--why-new-sky) 36.05rem
+  );
+}
+.why[data-level='/new-to-chess'] .why-text p {
+  text-wrap: pretty;
+}
+.why[data-level='/new-to-chess'] h2 span {
+  color: var(--ink);
+}
+
+.why-first-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.why-first-arrows g {
+  fill: var(--highlight);
+  stroke: var(--highlight);
+  stroke-width: 0.09;
+  stroke-linejoin: round;
+}
+.why-first-arrows [data-shown] {
+  transition: opacity 500ms ease;
+}
+.why-first-arrows [data-shown='false'] {
+  opacity: 0;
+}
+.why-first-arrows .why-first-pick g {
+  stroke-width: 0.17;
+}
+
+.why-first figcaption {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: center;
+  gap: var(--gap-md);
+  min-height: 5.5rem;
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+.why-first figcaption > * {
+  animation: why-in 300ms ease-out;
+}
+.why-first figcaption img {
+  width: 100%;
+}
+.why-first figcaption b {
+  display: block;
+}
+.why-first-count {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@media (width <= 760px) {
+  .landing-section:has(.why[data-level='/new-to-chess'])::before {
+    background: radial-gradient(
+      circle at 50% calc(100% - 17rem),
+      var(--why-new-sun) 0 15rem,
+      var(--why-new-halo) 15.05rem 20rem,
+      var(--why-new-glow) 20.05rem 26rem,
+      var(--why-new-sky) 26.05rem
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-first figcaption > * {
+    animation: none;
+  }
+}

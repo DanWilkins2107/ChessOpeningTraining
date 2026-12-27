@@ -28,6 +28,12 @@
   --result-black: #3a3a3a;
   --result-black-ink: #ffffff;
 
+  /* New to Chess: a sun coming up behind the board. */
+  --why-new-sky: #ffd45c;
+  --why-new-glow: #ffdf85;
+  --why-new-halo: #ffe9ad;
+  --why-new-sun: #fff4d6;
+
   --gap-2xs: 0.125rem;
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
