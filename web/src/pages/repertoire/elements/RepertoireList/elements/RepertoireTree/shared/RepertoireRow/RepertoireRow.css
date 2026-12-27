@@ -23,8 +23,8 @@ body:not([data-tree-dragging]) .repertoire-row:has(:focus-visible) {
   opacity: 1;
 }
 
-/* Touch has no hover, so the actions always show, except on closed folders,
-   which leave the room for their names. */
+/* Touch has no hover, so the actions always show, but closed folders
+   only keep their menu, leaving the room for their names. */
 @media (hover: none) {
   body:not([data-tree-dragging]) .repertoire-row[data-open]:hover {
     background: none;
@@ -34,7 +34,7 @@ body:not([data-tree-dragging]) .repertoire-row:has(:focus-visible) {
     opacity: 1;
   }
 
-  .repertoire-row[data-open='false'] .repertoire-row-actions {
+  .repertoire-row[data-open='false'] .repertoire-action {
     display: none;
   }
 }

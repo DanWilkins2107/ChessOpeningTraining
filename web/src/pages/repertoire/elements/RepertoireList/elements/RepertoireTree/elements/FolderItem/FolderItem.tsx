@@ -9,6 +9,7 @@ import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
 import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import { RepertoireRow } from '../../shared/RepertoireRow/RepertoireRow';
 import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
@@ -30,7 +31,7 @@ export function FolderItem({
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
   // Undefined until first opened, so the menu button only takes focus on closing.
-  const [deleting, setDeleting] = useState<boolean>();
+  const [editing, setEditing] = useState<'rename' | 'delete' | 'closed'>();
   const { naming, closed, toggle, close } = useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
@@ -57,14 +58,22 @@ export function FolderItem({
         data-tree-id={id}
         data-tree-parent={parent_id}
       >
-        {deleting ? (
+        {editing === 'rename' ? (
+          <RenameFolderForm
+            id={id}
+            name={name}
+            expanded={expanded}
+            onRenamed={refetch}
+            onClose={() => setEditing('closed')}
+          />
+        ) : editing === 'delete' ? (
           <ConfirmDeleteFolder
             id={id}
             name={name}
             folders={folders}
             moveTrees={moveTrees}
             onDeleted={refetch}
-            onClose={() => setDeleting(false)}
+            onClose={() => setEditing('closed')}
           />
         ) : (
           <RepertoireRow
@@ -76,8 +85,9 @@ export function FolderItem({
                 naming={expanded ? naming : undefined}
                 closed={closed}
                 onToggle={toggleNaming}
-                menuFocus={deleting === false}
-                onDelete={() => setDeleting(true)}
+                menuFocus={editing === 'closed'}
+                onRename={() => setEditing('rename')}
+                onDelete={() => setEditing('delete')}
               />
             }
           >

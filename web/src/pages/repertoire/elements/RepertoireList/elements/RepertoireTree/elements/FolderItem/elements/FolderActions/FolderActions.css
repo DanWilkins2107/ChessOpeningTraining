@@ -5,6 +5,8 @@
 
 @media (max-width: 480px) {
   .folder-actions {
+    --icon-button-size: 1.75rem;
+
     gap: 0;
   }
 }

@@ -6,6 +6,7 @@ import './FolderMenu.css';
 type FolderMenuProps = {
   folderName: string;
   focus: boolean;
+  onRename: () => void;
   onDelete: () => void;
 };
 
@@ -17,37 +18,16 @@ function BinIcon() {
   );
 }
 
-export function FolderMenu({ folderName, focus, onDelete }: FolderMenuProps) {
+export function FolderMenu({
+  folderName,
+  focus,
+  onRename,
+  onDelete,
+}: FolderMenuProps) {
   const button = useRefocus(focus);
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ top: 0, right: 0 });
-
-  // PROTOTYPE ONLY: ?actions=bin shows a pencil and bin on the row
-  // instead. The pencil does nothing.
-  if (new URLSearchParams(window.location.search).get('actions') === 'bin')
-    return (
-      <>
-        <button
-          type="button"
-          className="icon-button"
-          aria-label={`Rename ${folderName}`}
-          title="Rename"
-        >
-          <PencilIcon />
-        </button>
-        <button
-          type="button"
-          ref={button}
-          className="icon-button"
-          aria-label={`Delete ${folderName}`}
-          title="Delete"
-          onClick={onDelete}
-        >
-          <BinIcon />
-        </button>
-      </>
-    );
 
   return (
     <>
@@ -85,8 +65,7 @@ export function FolderMenu({ folderName, focus, onDelete }: FolderMenuProps) {
         }}
         onToggle={(event) => setOpen(event.newState === 'open')}
       >
-        {/* PROTOTYPE ONLY: does nothing yet. */}
-        <button type="button" className="folder-menu-item">
+        <button type="button" className="folder-menu-item" onClick={onRename}>
           <PencilIcon />
           Rename
         </button>

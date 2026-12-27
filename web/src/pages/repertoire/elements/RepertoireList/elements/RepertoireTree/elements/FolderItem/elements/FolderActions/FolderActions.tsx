@@ -11,6 +11,7 @@ type FolderActionsProps = {
   closed?: NamedItem;
   onToggle: (item: NamedItem) => void;
   menuFocus: boolean;
+  onRename: () => void;
   onDelete: () => void;
 };
 
@@ -20,6 +21,7 @@ export function FolderActions({
   closed,
   onToggle,
   menuFocus,
+  onRename,
   onDelete,
 }: FolderActionsProps) {
   return (
@@ -45,6 +47,7 @@ export function FolderActions({
       <FolderMenu
         folderName={folderName}
         focus={menuFocus}
+        onRename={onRename}
         onDelete={onDelete}
       />
     </div>
