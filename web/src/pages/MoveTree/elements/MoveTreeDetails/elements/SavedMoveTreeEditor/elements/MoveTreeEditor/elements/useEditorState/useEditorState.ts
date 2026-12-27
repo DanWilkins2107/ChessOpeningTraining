@@ -16,10 +16,10 @@ export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
 ): [EditorState, SetEditorState] {
-  const isNewTree = newTreeStateSchema.safeParse(useLocation().state).success;
+  const openAtLastMove = newTreeStateSchema.safeParse(useLocation().state).success;
   const [state, setShownState] = useState(() => {
     const atStart: EditorState = { tree: saved.moves, path: [], ply: 0 };
-    return isNewTree ? goToEnd(atStart) : atStart;
+    return openAtLastMove ? goToEnd(atStart) : atStart;
   });
   const autosave = useAutosave(saved.version, save);
   // Up to date even between renders, so no edit is worked out from old moves.
