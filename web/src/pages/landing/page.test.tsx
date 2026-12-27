@@ -15,7 +15,9 @@ const followLink = (name: string) =>
 
 it.each([
   { path: '/', version: 'general' },
-  ...RATING_LEVELS.map(({ path, label }) => ({ path, version: label })),
+  ...RATING_LEVELS.filter(({ path }) => path !== '/new-to-chess').map(
+    ({ path, label }) => ({ path, version: label }),
+  ),
 ])(
   'shows a signed-out visitor the $version version at $path',
   async ({ path, version }) => {
@@ -34,6 +36,19 @@ it.each([
     ]);
   },
 );
+
+it('shows a visitor new to chess their own "Why" section', async () => {
+  // Given a signed-out visitor
+
+  // When they open the New to Chess version
+  await renderSettledAt('/new-to-chess');
+
+  // Then its "Why" section replaces the placeholder
+  expect(
+    screen.getByRole('heading', { name: 'Why use ChessTrees?' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
+});
 
 it('shows nothing until it knows whether the visitor is signed in', () => {
   // Given a visitor whose session is still loading

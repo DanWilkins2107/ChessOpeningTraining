@@ -5,6 +5,7 @@ import { useUser } from '../../shared/useUser/useUser';
 import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
+import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import type { RatingLevel } from './router.constants';
 import './page.css';
 
@@ -28,8 +29,12 @@ export function Landing({ level }: { level?: RatingLevel }) {
       </section>
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
-        {/* TODO b78f8c3e 2027-02-25: replace with the real "Why" section. */}
-        <SectionPlaceholder section="Why should you use ___" level={level} />
+        {level?.path === '/new-to-chess' ? (
+          <WhyNewToChess />
+        ) : (
+          // TODO b78f8c3e 2027-02-25: replace with the real "Why" section.
+          <SectionPlaceholder section="Why should you use ___" level={level} />
+        )}
       </section>
       <section className="landing-section">
         {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
