@@ -53,16 +53,12 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
 
 function headingFor(tree: ReadyMadeMoveTree, walkthrough: Walkthrough) {
   const { stage, splitting, next, linesSoFar } = walkthrough;
-  switch (stage) {
-    case 'yours':
-      return reasonFor(tree, walkthrough);
-    case 'theirs':
-      return splitting ? `What if they play ${next}?` : `They play ${next}`;
-    case 'lineAdded':
-      return linesSoFar.length === 1 ? 'First line added' : 'Line added';
-    case 'ready':
-      return 'Your move tree is ready';
-  }
+  return {
+    yours: reasonFor(tree, walkthrough),
+    theirs: splitting ? `What if they play ${next}?` : `They play ${next}`,
+    lineAdded: linesSoFar.length === 1 ? 'First line added' : 'Line added',
+    ready: 'Your move tree is ready',
+  }[stage];
 }
 
 function reasonFor(tree: ReadyMadeMoveTree, { moves, next }: Walkthrough) {
