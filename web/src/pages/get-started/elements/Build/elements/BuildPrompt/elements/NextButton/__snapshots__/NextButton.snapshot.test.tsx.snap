@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NextButton > matches snapshot 1`] = `
+<div>
+  <button
+    aria-disabled="true"
+    class="button button-secondary"
+    type="button"
+  >
+    Play it for me
+  </button>
+</div>
+`;

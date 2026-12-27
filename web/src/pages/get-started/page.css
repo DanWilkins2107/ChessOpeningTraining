@@ -10,3 +10,7 @@
   max-width: 36rem;
   margin-inline: auto;
 }
+
+.get-started-step[data-step='build'] {
+  max-width: none;
+}

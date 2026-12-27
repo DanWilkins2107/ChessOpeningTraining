@@ -1,15 +1,51 @@
-import { Button } from '../../../../shared/Button/Button';
-import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { Board } from '../../../../elements/Board/Board';
+import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
+import type {
+  RatingLevel,
+  ReadyMadeMoveTree,
+} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { BuildPrompt } from './elements/BuildPrompt/BuildPrompt';
+import { HintArrow } from './elements/HintArrow/HintArrow';
+import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
+import './Build.css';
 
-type BuildProps = { tree: ReadyMadeMoveTree; onNext: () => void };
+// Several replies to one move is too much this early on.
+const FIRST_LINE_ONLY: string[] = ['new_to_chess', 'under_800'];
 
-export function Build({ tree, onNext }: BuildProps) {
+type BuildProps = {
+  level: RatingLevel;
+  tree: ReadyMadeMoveTree;
+  onNext: () => void;
+};
+
+export function Build({ level, tree, onNext }: BuildProps) {
+  const walkthrough = useWalkthrough(tree, FIRST_LINE_ONLY.includes(level));
+  const { stage, position, next, onMove } = walkthrough;
   return (
-    <>
-      <h1>Build: {tree.name}</h1>
-      <Button disabled={false} onClick={onNext}>
-        Next
-      </Button>
-    </>
+    <div className="build">
+      <h1 className="build-title">Build your move tree</h1>
+      <PlayLayout
+        board={
+          <Board
+            position={position}
+            orientation={tree.side}
+            animatePieces
+            showMoveHints
+            onMove={onMove}
+          >
+            {stage === 'yours' && (
+              <HintArrow
+                fen={position.value}
+                san={next}
+                orientation={tree.side}
+              />
+            )}
+          </Board>
+        }
+        prompt={
+          <BuildPrompt tree={tree} walkthrough={walkthrough} onNext={onNext} />
+        }
+      />
+    </div>
   );
 }

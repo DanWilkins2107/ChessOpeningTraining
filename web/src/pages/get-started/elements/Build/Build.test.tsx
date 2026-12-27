@@ -1,0 +1,195 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { Side } from '../../../../shared/Side/Side';
+import {
+  playSquares,
+  testSquare,
+  wait,
+} from '../../../../tests-shared/playBoard';
+import { parsePgn } from '../../shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
+import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { Build } from './Build';
+
+const WHITE_TREE: ReadyMadeMoveTree = {
+  id: 'open_game',
+  name: 'Open Game',
+  side: Side.White,
+  levels: [],
+  moves: parsePgn('1. e4 {Take space.} e5 (1... c5 2. c3) 2. Nf3'),
+};
+
+const BLACK_TREE: ReadyMadeMoveTree = {
+  id: 'caro_kann',
+  name: 'Caro-Kann',
+  side: Side.Black,
+  levels: [],
+  moves: parsePgn('1. e4 c6'),
+};
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  return () => vi.useRealTimers();
+});
+
+const renderBuild = (
+  tree = WHITE_TREE,
+  level: 'under_800' | '800_to_1200' = '800_to_1200',
+) => {
+  const onNext = vi.fn();
+  render(<Build level={level} tree={tree} onNext={onNext} />, {
+    wrapper: MemoryRouter,
+  });
+  return onNext;
+};
+
+const promptHeading = () =>
+  screen.getByRole('heading', { level: 2 }).textContent;
+const arrow = () => document.querySelector('.hint-arrow');
+const clickButton = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+const builtMoves = () =>
+  [...document.querySelectorAll('.move-list-move')].map(
+    ({ textContent }) => textContent,
+  );
+
+const buildFirstLine = () => {
+  playSquares('e2', 'e4');
+  wait(900);
+  playSquares('g1', 'f3');
+};
+
+it('asks for their move with its reason and an arrow', () => {
+  renderBuild();
+
+  expect(promptHeading()).toBe('Take space');
+  expect(arrow()).not.toBeNull();
+  expect(screen.getByText('Open Game · line 1 of 2')).toBeInTheDocument();
+});
+
+it('replies by itself, then asks for a move that has no reason', () => {
+  // Given their first move
+  renderBuild();
+  playSquares('e2', 'e4');
+  expect(promptHeading()).toBe('They play e5');
+  expect(arrow()).toBeNull();
+
+  // When the opponent has had time to reply
+  wait(900);
+
+  // Then it's their turn again, with both moves in the tree
+  expect(testSquare('e5')).toHaveAccessibleName(/pawn/i);
+  expect(promptHeading()).toBe('Follow the arrow');
+  expect(builtMoves()).toEqual(['e4', 'e5']);
+});
+
+it('refuses another move until they follow the arrow', () => {
+  // Given a different move
+  renderBuild();
+  playSquares('d2', 'd4');
+
+  // Then it isn't played, and an error says so
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Not that one. Follow the arrow.',
+  );
+  expect(builtMoves()).toEqual([]);
+
+  // When they follow the arrow
+  playSquares('e2', 'e4');
+
+  // Then the error goes
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(builtMoves()).toEqual(['e4']);
+});
+
+it('plays the move for them, but not during the reply', () => {
+  renderBuild();
+
+  clickButton('Play it for me');
+  clickButton('Play it for me');
+
+  expect(builtMoves()).toEqual(['e4']);
+  expect(
+    screen.getByRole('button', { name: 'Play it for me' }),
+  ).toHaveAttribute('aria-disabled', 'true');
+});
+
+it('ignores moves on the board during the reply', () => {
+  renderBuild();
+  playSquares('e2', 'e4');
+
+  playSquares('d7', 'd5');
+
+  expect(builtMoves()).toEqual(['e4']);
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
+it('goes back to the split for the next line', () => {
+  // Given a finished first line
+  renderBuild();
+  buildFirstLine();
+  expect(promptHeading()).toBe('First line added');
+
+  // When they add another reply
+  clickButton('Add another reply');
+
+  // Then the board is back at the split, and waits longer to reply
+  expect(promptHeading()).toBe('What if they play c5?');
+  expect(screen.getByText('Open Game · line 2 of 2')).toBeInTheDocument();
+  wait(2199);
+  expect(builtMoves()).toEqual(['e4', 'e5', 'Nf3']);
+  wait(1);
+  expect(builtMoves()).toEqual(['e4', 'e5', 'c5', 'Nf3']);
+});
+
+it('leads into training once every line is built', () => {
+  // Given every line built
+  const onNext = renderBuild();
+  buildFirstLine();
+  clickButton('Add another reply');
+  wait(2200);
+  playSquares('c2', 'c3');
+  expect(promptHeading()).toBe('Your move tree is ready');
+
+  // When they start training
+  clickButton('Start training');
+
+  // Then onboarding moves on
+  expect(onNext).toHaveBeenCalledOnce();
+});
+
+it('stops after the first line for under 800', () => {
+  renderBuild(WHITE_TREE, 'under_800');
+  expect(screen.getByText('Open Game')).toBeInTheDocument();
+
+  buildFirstLine();
+
+  expect(promptHeading()).toBe('Your move tree is ready');
+});
+
+it('lets White move first when they play Black', () => {
+  renderBuild(BLACK_TREE);
+  expect(promptHeading()).toBe('They play e4');
+
+  wait(900);
+
+  expect(promptHeading()).toBe('Follow the arrow');
+});
+
+it('can be skipped to sign up at every point', () => {
+  const skip = () => screen.getByRole('link', { name: 'Skip to sign up' });
+  renderBuild();
+  expect(skip()).toHaveAttribute('href', '/sign-up');
+
+  playSquares('e2', 'e4');
+  expect(skip()).toBeInTheDocument();
+
+  wait(900);
+  playSquares('g1', 'f3');
+  expect(skip()).toBeInTheDocument();
+
+  clickButton('Add another reply');
+  wait(2200);
+  playSquares('c2', 'c3');
+  expect(skip()).toBeInTheDocument();
+});

@@ -1,0 +1,38 @@
+/* Room for a two-line reason, so the tree below doesn't jump about. */
+.build-prompt-title {
+  --king-tile-size: var(--size-xl);
+
+  display: grid;
+  align-items: center;
+  min-height: 5.25rem;
+}
+
+/* Scrolls, so a long tree can't make the panel taller than the board. */
+.build-prompt-tree {
+  flex: 1 1 0;
+  min-height: 6rem;
+  overflow-y: auto;
+}
+
+.build-prompt-skip {
+  align-self: center;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .build-prompt-title {
+    min-height: 4rem;
+  }
+
+  .build-prompt-tree {
+    flex: none;
+    height: 6rem;
+  }
+
+  /* Makes way for the error, so the buttons barely move. */
+  .build-prompt-tree[data-wrong='true'] {
+    height: 2.25rem;
+    min-height: 0;
+  }
+}

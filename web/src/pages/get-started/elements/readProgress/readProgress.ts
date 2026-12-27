@@ -15,7 +15,7 @@ export function readProgress(params: URLSearchParams) {
 
   if (step === 'welcome' || !level) return { step: 'welcome', level } as const;
   if (step === 'pick' || !tree) return { step: 'pick', level } as const;
-  return { step, tree };
+  return { step, level, tree };
 }
 
 const stepIn = (params: URLSearchParams) =>
