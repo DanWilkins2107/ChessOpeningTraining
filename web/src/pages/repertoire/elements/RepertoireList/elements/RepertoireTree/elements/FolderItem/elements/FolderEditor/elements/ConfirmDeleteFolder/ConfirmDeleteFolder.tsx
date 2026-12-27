@@ -28,13 +28,17 @@ export function ConfirmDeleteFolder({
     onSuccess: onDeleted,
   });
 
+  function close() {
+    if (!isPending) onClose();
+  }
+
   return (
     <div
       className="confirm-delete-folder"
       role="group"
       aria-label={`Delete ${name}?`}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && !isPending) onClose();
+        if (event.key === 'Escape') close();
       }}
     >
       <p className="confirm-delete-folder-text">
@@ -48,14 +52,22 @@ export function ConfirmDeleteFolder({
         ? This can’t be undone.
       </p>
       <div className="confirm-delete-folder-actions">
-        <Button variant="danger" disabled={isPending} onClick={() => mutate()}>
+        <Button
+          variant="danger"
+          disabled={false}
+          aria-disabled={isPending}
+          onClick={() => {
+            if (!isPending) mutate();
+          }}
+        >
           Delete
         </Button>
         <Button
           variant="secondary"
-          disabled={isPending}
+          disabled={false}
+          aria-disabled={isPending}
           autoFocus
-          onClick={onClose}
+          onClick={close}
         >
           Cancel
         </Button>

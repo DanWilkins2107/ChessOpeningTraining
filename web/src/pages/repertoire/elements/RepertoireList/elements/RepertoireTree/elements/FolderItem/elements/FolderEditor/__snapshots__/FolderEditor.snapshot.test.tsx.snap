@@ -20,12 +20,14 @@ exports[`FolderEditor > matches snapshot 1`] = `
       class="confirm-delete-folder-actions"
     >
       <button
+        aria-disabled="false"
         class="button button-danger"
         type="button"
       >
         Delete
       </button>
       <button
+        aria-disabled="false"
         class="button button-secondary"
         type="button"
       >

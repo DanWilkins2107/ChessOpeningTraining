@@ -1,7 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { withQueryClient } from '../../../../../../../../../../../../tests-shared/withQueryClient';
 import { ConfirmDeleteFolder } from './ConfirmDeleteFolder';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const NO_FOLDER = '7c3e1d2a-5b4f-4e6a-9c8d-1f2e3a4b5c6d';
 
@@ -48,18 +52,31 @@ it('stays open until a delete finishes, then lets a failed one be retried', asyn
   // Given a signed-out visitor on the confirmation
   const events = renderConfirmation();
 
-  // When they delete, then press Escape before it finishes
+  // When they delete, then try everything again before it finishes
+  // mock-reason: calls through; only counts the requests sent.
+  const requests = vi.spyOn(globalThis, 'fetch');
+  confirmDeleteButton().focus();
   fireEvent.click(confirmDeleteButton());
-  await waitFor(() => expect(confirmDeleteButton()).toBeDisabled());
-  expect(cancelButton()).toBeDisabled();
-  fireEvent.keyDown(screen.getByRole('group'), { key: 'Escape' });
+  await waitFor(() =>
+    expect(confirmDeleteButton()).toHaveAttribute('aria-disabled', 'true'),
+  );
+  expect(cancelButton()).toHaveAttribute('aria-disabled', 'true');
+  fireEvent.click(confirmDeleteButton());
+  fireEvent.click(cancelButton());
+  fireEvent.keyDown(confirmDeleteButton(), { key: 'Escape' });
 
-  // Then it stays open, and shows the failure
+  // Then it stays open, and shows the one failure
   expect(await screen.findByRole('alert')).toHaveTextContent(
     "Couldn't delete your folder, try again",
   );
+  expect(requests).toHaveBeenCalledOnce();
   expect(events).toEqual([]);
-  expect(confirmDeleteButton()).toBeEnabled();
+
+  // And focus is still on Delete, where Escape now closes it
+  expect(confirmDeleteButton()).toHaveAttribute('aria-disabled', 'false');
+  expect(confirmDeleteButton()).toHaveFocus();
+  fireEvent.keyDown(confirmDeleteButton(), { key: 'Escape' });
+  expect(events).toEqual(['closed']);
 });
 
 it('closes on Cancel or Escape, and no other key', () => {
