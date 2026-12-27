@@ -1,4 +1,4 @@
-.folder-menu-item {
+.row-menu-item {
   display: flex;
   align-items: center;
   gap: var(--gap-sm);
@@ -13,26 +13,26 @@
   cursor: pointer;
 }
 
-.folder-menu-item:hover {
+.row-menu-item:hover {
   background: var(--surface-muted);
 }
 
-.folder-menu-item-danger {
+.row-menu-item-danger {
   color: var(--danger);
 }
 
-.folder-menu-item-danger:hover {
+.row-menu-item-danger:hover {
   background: var(--danger-surface);
 }
 
-.folder-menu-item-icon {
+.row-menu-item-icon {
   display: grid;
   place-items: center;
   width: var(--size-xs);
 }
 
 @media (hover: hover) {
-  .folder-menu-item-touch {
+  .row-menu-item-touch {
     display: none;
   }
 }

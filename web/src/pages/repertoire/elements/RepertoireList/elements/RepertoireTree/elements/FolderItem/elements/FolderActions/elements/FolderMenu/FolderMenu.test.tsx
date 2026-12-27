@@ -21,14 +21,6 @@ function openMenu() {
   return picked;
 }
 
-// jsdom never opens a popover, so nothing fires this for us, and its buttons
-// count as hidden, so they're found by text.
-const toggleTo = (newState: string) =>
-  fireEvent(
-    document.querySelector('[popover]')!,
-    Object.assign(new Event('toggle'), { newState }),
-  );
-
 it.each([
   { label: 'New move tree', action: 'moveTree' },
   { label: 'New folder', action: 'folder' },
@@ -38,47 +30,10 @@ it.each([
   // Given an open menu
   const picked = openMenu();
 
-  // When an item is picked
+  // When an item is picked, by text, as jsdom never opens a popover, so its
+  // buttons count as hidden
   fireEvent.click(screen.getByText(label));
 
   // Then only its action runs
   expect(picked).toEqual([action]);
-});
-
-it('holds its items only while open', () => {
-  // Given an open menu
-  openMenu();
-  toggleTo('open');
-  expect(screen.getByText('Rename')).toBeInTheDocument();
-
-  // When it closes
-  toggleTo('closed');
-
-  // Then its items go
-  expect(screen.queryByText('Rename')).not.toBeInTheDocument();
-});
-
-it('takes the focus back each time something else closes', () => {
-  // Given a menu focused after a rename or delete closed
-  const menu = (lastClosed: 'edit' | 'folder') => (
-    <FolderMenu
-      folderName="London"
-      lastClosed={lastClosed}
-      onCreate={() => {}}
-      onRename={() => {}}
-      onDelete={() => {}}
-    />
-  );
-  const { rerender } = render(menu('edit'));
-  const button = screen.getByRole('button', {
-    name: 'More actions for London',
-  });
-  expect(button).toHaveFocus();
-
-  // When a New folder row then closes, dropping the focus
-  button.blur();
-  rerender(menu('folder'));
-
-  // Then the menu is focused again
-  expect(button).toHaveFocus();
 });

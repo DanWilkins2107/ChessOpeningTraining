@@ -1,5 +1,5 @@
 const GAP = 4;
-// Enough for the menu's four items.
+// Enough for the longest menu: a folder's, with four items on touch.
 const MENU_ROOM = 190;
 
 // From the page's edges, for an absolutely positioned menu. Below the button,

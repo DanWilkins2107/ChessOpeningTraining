@@ -1,15 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`FolderMenuItem > matches snapshot 1`] = `
+exports[`RowMenuItem > matches snapshot 1`] = `
 <div>
   <button
-    class="folder-menu-item folder-menu-item-danger"
+    class="row-menu-item row-menu-item-danger"
     popovertarget="menu"
     popovertargetaction="hide"
     type="button"
   >
     <span
-      class="folder-menu-item-icon"
+      class="row-menu-item-icon"
     >
       x
     </span>

@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
 import { MoveTreeItem } from './MoveTreeItem';
 
 it("links to the move tree's page, with a pawn for its side", () => {
@@ -42,19 +43,19 @@ it('swaps the row for a rename form, and back on cancel', () => {
     ),
     { wrapper: MemoryRouter },
   );
-  const rowPencil = () =>
-    screen.getByRole('button', { name: 'Rename Sicilian' });
-  expect(rowPencil()).not.toHaveFocus();
+  const rowMenu = () =>
+    screen.getByRole('button', { name: 'More actions for Sicilian' });
+  expect(rowMenu()).not.toHaveFocus();
 
-  // When its pencil is clicked
-  fireEvent.click(rowPencil());
+  // When Rename is picked from its menu
+  pickFromRowMenu('Sicilian', 'Rename');
 
   // Then the name is edited in its place
   expect(screen.getByLabelText('Move tree name')).toHaveValue('Sicilian');
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 
-  // And cancelling brings the row back, with the pencil focused
+  // And cancelling brings the row back, with the menu focused
   fireEvent.click(screen.getByRole('button', { name: 'Cancel rename' }));
   expect(screen.getByRole('link', { name: /Sicilian/ })).toBeInTheDocument();
-  expect(rowPencil()).toHaveFocus();
+  expect(rowMenu()).toHaveFocus();
 });

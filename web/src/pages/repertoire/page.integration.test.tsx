@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
-import { renameMoveTree } from '../../tests-shared/renameMoveTree';
+import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { localDay } from '../../shared/localDay/localDay';
 import {
@@ -19,7 +19,7 @@ import {
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { insertRow } from '../../tests-shared/insertRow';
 import { newestMoveTree } from '../../tests-shared/newestMoveTree';
-import { pickFromFolderMenu } from './tests-shared/pickFromFolderMenu';
+import { pickFromRowMenu } from './tests-shared/pickFromRowMenu';
 
 const pageUser = registerTestUser();
 
@@ -407,7 +407,7 @@ it('renames a folder from its menu', async () => {
 
   // When they rename one
   await screen.findByRole('button', { name: 'Slav' });
-  pickFromFolderMenu('Slav', 'Rename');
+  pickFromRowMenu('Slav', 'Rename');
   fireEvent.change(screen.getByLabelText('Folder name'), {
     target: { value: '  Semi-Slav ' },
   });
@@ -435,7 +435,7 @@ it('deletes a folder and everything inside it from its menu', async () => {
 
   // When they delete London and confirm
   await screen.findByRole('button', { name: 'London' });
-  pickFromFolderMenu('London', 'Delete');
+  pickFromRowMenu('London', 'Delete');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
   // Then it goes, along with its contents, the rest stays, and focus is on
@@ -809,8 +809,10 @@ it('shows the new name once a move tree is renamed', async () => {
   await renamingUser.signIn();
   await renderSettledAt('/repertoire');
 
-  // When they rename it from its row
-  await renameMoveTree('Slav', 'Semi-Slav');
+  // When they rename it from its row's menu
+  await screen.findByRole('link', { name: /Slav/ });
+  pickFromRowMenu('Slav', 'Rename');
+  submitMoveTreeRename('Semi-Slav');
 
   // Then the row changes
   expect(

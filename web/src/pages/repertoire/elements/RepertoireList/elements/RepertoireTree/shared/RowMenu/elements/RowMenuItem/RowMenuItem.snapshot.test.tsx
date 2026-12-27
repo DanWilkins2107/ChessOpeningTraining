@@ -1,16 +1,18 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { FolderMenuItem } from './FolderMenuItem';
+import { RowMenuItem } from './RowMenuItem';
 
-describe('FolderMenuItem', () => {
+describe('RowMenuItem', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FolderMenuItem
+      <RowMenuItem
         menuId="menu"
-        label="Delete"
-        icon="x"
-        variant="danger"
-        onClick={() => {}}
+        action={{
+          label: 'Delete',
+          icon: 'x',
+          variant: 'danger',
+          onClick: () => {},
+        }}
       />,
     );
     expect(container).toMatchSnapshot();

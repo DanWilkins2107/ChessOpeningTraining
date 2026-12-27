@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
-import { RenameButton } from '../../../../../../../../shared/RenameButton/RenameButton';
+import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
 import { RenameMoveTreeForm } from '../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { RepertoireRow } from '../RepertoireRow/RepertoireRow';
+import { RowMenu } from '../RowMenu/RowMenu';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
@@ -18,7 +19,7 @@ export function MoveTreeItem({
   refetch: () => Promise<unknown>;
 }) {
   const treeDrag = useTreeDrag();
-  // Undefined until first opened, so the pencil only takes focus on closing.
+  // Undefined until first opened, so the menu only takes focus on closing.
   const [renaming, setRenaming] = useState<boolean>();
 
   return (
@@ -40,10 +41,16 @@ export function MoveTreeItem({
         <RepertoireRow
           item={{ id, kind: 'move_tree' }}
           actions={
-            <RenameButton
+            <RowMenu
               name={name}
-              focus={renaming === false}
-              onClick={() => setRenaming(true)}
+              lastClosed={renaming === false ? 'rename' : undefined}
+              actions={[
+                {
+                  label: 'Rename',
+                  icon: <PencilIcon />,
+                  onClick: () => setRenaming(true),
+                },
+              ]}
             />
           }
         >

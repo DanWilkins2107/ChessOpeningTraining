@@ -32,7 +32,7 @@ exports[`FolderMenu > matches snapshot 1`] = `
     </svg>
   </button>
   <div
-    class="folder-menu"
+    class="row-menu"
     id="_r_0_"
     popover="auto"
   />

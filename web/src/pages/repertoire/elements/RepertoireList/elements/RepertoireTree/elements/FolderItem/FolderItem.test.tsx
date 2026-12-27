@@ -6,7 +6,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
-import { pickFromFolderMenu } from '../../../../../../tests-shared/pickFromFolderMenu';
+import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -191,7 +191,7 @@ it.each([
   fireEvent.click(newFolder);
 
   // When the action is picked from its menu
-  pickFromFolderMenu('London', label);
+  pickFromRowMenu('London', label);
 
   // Then it takes the row's place
   expect(opened()).toBeInTheDocument();
@@ -215,7 +215,7 @@ it('warns what deleting it would take with it', () => {
   renderFolder([jobava]);
 
   // When Delete is picked
-  pickFromFolderMenu('London', 'Delete');
+  pickFromRowMenu('London', 'Delete');
 
   // Then both are counted
   expect(
@@ -228,7 +228,7 @@ it('warns what deleting it would take with it', () => {
 it('focuses a create button again after an earlier rename', () => {
   // Given a folder whose rename was cancelled
   renderFolder([]);
-  pickFromFolderMenu('London', 'Rename');
+  pickFromRowMenu('London', 'Rename');
   fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
   const newFolder = screen.getByRole('button', {
     name: 'New folder in London',
@@ -248,7 +248,7 @@ it('focuses a create button when its row outlasts a rename', () => {
   const newFolderButton = () =>
     screen.getByRole('button', { name: 'New folder in London' });
   fireEvent.click(newFolderButton());
-  pickFromFolderMenu('London', 'Rename');
+  pickFromRowMenu('London', 'Rename');
   fireEvent.keyDown(screen.getByDisplayValue('London'), { key: 'Escape' });
 
   // When the New folder row is closed
@@ -268,14 +268,14 @@ it.each([
   ({ label, field }) => {
     // Given a half-typed name in a row opened from the menu
     renderFolder([]);
-    pickFromFolderMenu('London', label);
+    pickFromRowMenu('London', label);
     fireEvent.change(screen.getByLabelText(field), {
       target: { value: 'Side' },
     });
     screen.getByRole('button', { name: 'London' }).focus();
 
     // When the same item is picked again
-    pickFromFolderMenu('London', label);
+    pickFromRowMenu('London', label);
 
     // Then the name is still there, ready to type
     expect(screen.getByLabelText(field)).toHaveValue('Side');

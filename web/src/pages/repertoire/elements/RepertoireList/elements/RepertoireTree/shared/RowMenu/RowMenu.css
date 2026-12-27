@@ -1,5 +1,5 @@
 /* A popover, so the card can't clip it. Absolute, so it scrolls with its row. */
-.folder-menu {
+.row-menu {
   position: absolute;
   inset: auto;
   min-width: 10rem;
