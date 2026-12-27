@@ -11,9 +11,11 @@ import { NextButton } from './elements/NextButton/NextButton';
 import { treeOfLines } from './elements/treeOfLines/treeOfLines';
 import './BuildPrompt.css';
 
+type Walkthrough = ReturnType<typeof useWalkthrough>;
+
 type BuildPromptProps = {
   tree: ReadyMadeMoveTree;
-  walkthrough: ReturnType<typeof useWalkthrough>;
+  walkthrough: Walkthrough;
   onNext: () => void;
 };
 
@@ -49,21 +51,11 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
   );
 }
 
-function headingFor(
-  tree: ReadyMadeMoveTree,
-  {
-    stage,
-    splitting,
-    next,
-    moves,
-    linesSoFar,
-  }: BuildPromptProps['walkthrough'],
-) {
+function headingFor(tree: ReadyMadeMoveTree, walkthrough: Walkthrough) {
+  const { stage, splitting, next, linesSoFar } = walkthrough;
   switch (stage) {
-    case 'yours': {
-      const reason = findMoveNode(tree.moves, [...moves, next])?.comment;
-      return reason?.replace(/\.$/, '') ?? 'Follow the arrow';
-    }
+    case 'yours':
+      return reasonFor(tree, walkthrough);
     case 'theirs':
       return splitting ? `What if they play ${next}?` : `They play ${next}`;
     case 'lineAdded':
@@ -71,4 +63,9 @@ function headingFor(
     case 'ready':
       return 'Your move tree is ready';
   }
+}
+
+function reasonFor(tree: ReadyMadeMoveTree, { moves, next }: Walkthrough) {
+  const reason = findMoveNode(tree.moves, [...moves, next])?.comment;
+  return reason?.replace(/\.$/, '') ?? 'Follow the arrow';
 }

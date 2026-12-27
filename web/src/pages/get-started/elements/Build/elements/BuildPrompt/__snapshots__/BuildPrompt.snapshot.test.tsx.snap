@@ -8,6 +8,7 @@ exports[`BuildPrompt > matches snapshot 1`] = `
   >
     <div
       class="prompt-title"
+      data-wrap="true"
     >
       <span
         class="king-tile"
@@ -36,6 +37,7 @@ exports[`BuildPrompt > matches snapshot 1`] = `
   </div>
   <div
     class="build-prompt-tree"
+    data-wrong="false"
   >
     <div
       class="move-list"
