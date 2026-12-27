@@ -1,0 +1,126 @@
+.train-section {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 4rem;
+}
+
+.train-section-text {
+  order: 2;
+}
+
+.train-section-text > p {
+  margin-top: var(--gap-md);
+  font-size: 1.125rem;
+}
+
+.train-modes {
+  display: grid;
+  gap: var(--gap-xs);
+  /* Lines the words up with the heading, not the card's edge. */
+  margin: var(--gap-lg) calc(-1 * var(--gap-md)) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.train-mode {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-2xs);
+  width: 100%;
+  padding: var(--gap-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 250ms,
+    box-shadow 250ms;
+}
+
+.train-mode strong {
+  font-size: 1.125rem;
+}
+
+.train-mode:hover {
+  color: var(--ink);
+}
+
+.train-mode[aria-pressed='true'] {
+  border-color: var(--border);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+.train-mode:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* On the corner of a square, over the piece just played there. */
+.train-mark {
+  position: absolute;
+  z-index: 3;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  transform: translate(-80%, -20%);
+  animation: train-mark-in 200ms 300ms ease-out both;
+}
+
+.train-mark svg {
+  display: block;
+  width: 100%;
+}
+
+.train-mark path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes train-mark-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Slower than when you play, so each move can be followed. */
+@media (prefers-reduced-motion: no-preference) {
+  .train-board .board-piece {
+    transition-duration: 350ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .train-mark {
+    animation: none;
+  }
+}
+
+@media (width <= 760px) {
+  .train-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-lg);
+  }
+
+  .train-section-text {
+    order: 0;
+  }
+
+  .train-modes {
+    margin-top: var(--gap-md);
+  }
+
+  .train-mode {
+    padding-block: var(--gap-sm);
+  }
+}

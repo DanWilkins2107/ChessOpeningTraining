@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import { DailyRun } from './DailyRun';
 import { GrowingTree } from './GrowingTree';
-import { TrainingDemo } from './TrainingDemo';
+import { TrainSection } from './TrainSection';
 import './HowItWorks.css';
 
 export function HowItWorks() {
@@ -19,16 +19,7 @@ export function HowItWorks() {
         <GrowingTree />
       </section>
 
-      <section className="how-row how-row-flip">
-        <div className="how-text">
-          <h2>Train it</h2>
-          <p>
-            We play your opponent, you play your moves. The ones you miss come
-            back more often.
-          </p>
-        </div>
-        <TrainingDemo />
-      </section>
+      <TrainSection />
 
       <section className="how-daily">
         <h2>Take a short test every day</h2>
