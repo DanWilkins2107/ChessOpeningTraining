@@ -1,0 +1,51 @@
+.move-tree-section {
+  display: grid;
+  grid-template:
+    'text board' auto
+    'tree board' 1fr / minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--gap-xl) calc(2 * var(--gap-xl));
+  padding-block: calc(2 * var(--gap-xl));
+}
+
+.move-tree-section-text {
+  grid-area: text;
+}
+
+.move-tree-section-text h2 {
+  font-size: calc(1.25 * var(--text-xl));
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.move-tree-section-text p {
+  margin-top: var(--gap-md);
+  font-size: calc(1.125 * var(--text-base));
+  text-wrap: pretty;
+}
+
+.move-tree-section-board {
+  grid-area: board;
+}
+
+.move-tree-section-tree {
+  grid-area: tree;
+}
+
+@media (width <= 760px) {
+  .move-tree-section {
+    grid-template: 'text' auto 'board' auto 'tree' auto / minmax(0, 1fr);
+    gap: var(--gap-lg);
+  }
+
+  .move-tree-section-text h2 {
+    font-size: var(--text-xl);
+  }
+
+  /* Small enough to see the board and the tree together. */
+  .move-tree-section-board {
+    width: 100%;
+    max-width: 17rem;
+    margin-inline: auto;
+  }
+}

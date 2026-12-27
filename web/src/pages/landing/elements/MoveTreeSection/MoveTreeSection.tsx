@@ -1,0 +1,37 @@
+import { Board } from '../../../../elements/Board/Board';
+import { linePosition } from '../../../../shared/linePosition/linePosition';
+import { Side } from '../../../../shared/Side/Side';
+import { GrowingTree } from './elements/GrowingTree/GrowingTree';
+import { useGrowth } from './elements/useGrowth/useGrowth';
+import { useInView } from './elements/useInView/useInView';
+import { EXAMPLE_MOVES } from './shared/exampleMoves/exampleMoves.constants';
+import './MoveTreeSection.css';
+
+export function MoveTreeSection() {
+  const { ref, seen } = useInView();
+  const { count, line, finished } = useGrowth(seen);
+
+  return (
+    <section className="move-tree-section">
+      <div className="move-tree-section-text">
+        <h2>Build your move tree</h2>
+        <p>
+          Add the moves you want to play, and your answer to each reply. It
+          branches as you go.
+        </p>
+      </div>
+      {/* Only a picture of the board, so nothing in it takes focus. */}
+      <div ref={ref} className="move-tree-section-board" inert>
+        <Board
+          position={linePosition(line.map((i) => EXAMPLE_MOVES[i].san))}
+          orientation={Side.White}
+          animatePieces
+          showMoveHints={false}
+        />
+      </div>
+      <div className="move-tree-section-tree">
+        <GrowingTree count={count} line={line} finished={finished} />
+      </div>
+    </section>
+  );
+}
