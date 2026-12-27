@@ -58,7 +58,7 @@ it('exits to the repertoire when the test was opened directly', async () => {
   await clickExit();
 
   // Then they are on the repertoire
-  expect(router.state.location.pathname).toBe('/repertoire');
+  expect(router.state.location.pathname).toBe('/move-trees');
 });
 
 it('exits on Escape, rather than closing over the finished test', async () => {
@@ -74,5 +74,5 @@ it('exits on Escape, rather than closing over the finished test', async () => {
 
   // Then the dialog doesn't close itself, and the user is on the repertoire
   expect(cancel.defaultPrevented).toBe(true);
-  expect(router.state.location.pathname).toBe('/repertoire');
+  expect(router.state.location.pathname).toBe('/move-trees');
 });

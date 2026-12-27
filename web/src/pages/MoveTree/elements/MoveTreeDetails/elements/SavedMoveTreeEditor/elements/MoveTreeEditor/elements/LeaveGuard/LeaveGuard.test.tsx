@@ -22,7 +22,7 @@ function renderGuard(unsaved: boolean, result: SaveResult = 'saved') {
   return {
     saveNow,
     unmount,
-    leave: () => act(() => router.navigate('/repertoire')),
+    leave: () => act(() => router.navigate('/move-trees')),
     path: () => router.state.location.pathname,
   };
 }
@@ -35,7 +35,7 @@ it('lets you leave when everything is saved', async () => {
 
   await leave();
 
-  expect(path()).toBe('/repertoire');
+  expect(path()).toBe('/move-trees');
   expect(saveNow).not.toHaveBeenCalled();
 });
 
@@ -54,7 +54,7 @@ it('saves unsaved edits before leaving', async () => {
 
   // And then leaves by itself
   await act(() => vi.advanceTimersByTimeAsync(MIN_SAVING_MS));
-  expect(path()).toBe('/repertoire');
+  expect(path()).toBe('/move-trees');
 });
 
 it('stays on the page when you keep editing', async () => {

@@ -26,7 +26,7 @@ export function HeaderNav() {
       {onProtectedPage && (
         <>
           <Link to={REPERTOIRE_ROUTE_PATH} className="header-nav-link">
-            Repertoire
+            Move trees
           </Link>
           <Link to={TRAIN_ROUTE_PATH} className="header-nav-link">
             Training

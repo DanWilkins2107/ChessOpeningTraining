@@ -8,7 +8,7 @@ exports[`RepertoireLoadError > matches snapshot 1`] = `
     <h2
       class="repertoire-header-title"
     >
-      Repertoire
+      Move trees
     </h2>
     <div
       class="repertoire-header-actions"
@@ -18,7 +18,7 @@ exports[`RepertoireLoadError > matches snapshot 1`] = `
     class="error-message"
     role="alert"
   >
-    Couldn't load your repertoire
+    Couldn't load your move trees
   </p>
 </div>
 `;
