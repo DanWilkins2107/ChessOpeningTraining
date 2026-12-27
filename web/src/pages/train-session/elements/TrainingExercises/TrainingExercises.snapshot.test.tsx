@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { STUB_EXERCISES } from '../stubExercises/stubExercises.constants';
-import { ExerciseSession } from './ExerciseSession';
+import { TrainingExercises } from './TrainingExercises';
 
-describe('ExerciseSession', () => {
+describe('TrainingExercises', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <ExerciseSession exercises={STUB_EXERCISES} />,
+      <TrainingExercises exercises={STUB_EXERCISES} hasMoveTrees />,
     );
     expect(container).toMatchSnapshot();
   });
