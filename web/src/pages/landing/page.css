@@ -10,3 +10,9 @@
 .landing-top {
   min-height: 50vh;
 }
+
+/* A grid sized to its content would squash the two columns. */
+.landing-why {
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+}

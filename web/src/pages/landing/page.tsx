@@ -5,6 +5,7 @@ import { useUser } from '../../shared/useUser/useUser';
 import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
+import { WhySection } from './elements/WhySection/WhySection';
 import type { RatingLevel } from './router.constants';
 import './page.css';
 
@@ -26,8 +27,8 @@ export function Landing({ level }: { level?: RatingLevel }) {
         <SectionPlaceholder section="Top section" level={level} heading="h1" />
       </section>
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
-      <section ref={whySection} className="landing-section">
-        <SectionPlaceholder section="Why should you use ___" level={level} />
+      <section ref={whySection} className="landing-section landing-why">
+        <WhySection level={level} />
       </section>
       <section className="landing-section">
         <SectionPlaceholder section="Rest of the page" level={level} />
