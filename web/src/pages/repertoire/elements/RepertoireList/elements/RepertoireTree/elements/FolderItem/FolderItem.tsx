@@ -74,7 +74,7 @@ export function FolderItem({
           closed={closed}
           editJustClosed={editJustClosed}
           onToggle={toggleNaming}
-          onOpen={openNaming}
+          onOpenNaming={openNaming}
           onEdit={startEdit}
         />
       }

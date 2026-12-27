@@ -11,7 +11,7 @@ describe('FolderActions', () => {
         naming="folder"
         editJustClosed={false}
         onToggle={() => {}}
-        onOpen={() => {}}
+        onOpenNaming={() => {}}
         onEdit={() => {}}
       />,
     );
