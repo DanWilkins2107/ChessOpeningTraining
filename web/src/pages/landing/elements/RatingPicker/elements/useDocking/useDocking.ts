@@ -9,21 +9,28 @@ const SLIDE = { duration: 450, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' };
 export function useDocking() {
   const slot = useRef<HTMLDivElement>(null);
   const oval = useRef<HTMLElement>(null);
-  const before = useRef<DOMRect>(null);
+  const ovalRectBeforeMove = useRef<DOMRect>(null);
+  const lastSlide = useRef<Animation>(null);
   const [docked, setDocked] = useState(false);
 
   useEffect(() => {
-    const dockIfScrolledPast = () => {
-      before.current = oval.current!.getBoundingClientRect();
+    const dockOrUndock = () => {
+      ovalRectBeforeMove.current = oval.current!.getBoundingClientRect();
       setDocked(slot.current!.getBoundingClientRect().top < 0);
     };
-    addEventListener('scroll', dockIfScrolledPast, { passive: true });
-    return () => removeEventListener('scroll', dockIfScrolledPast);
+    addEventListener('scroll', dockOrUndock, { passive: true });
+    return () => removeEventListener('scroll', dockOrUndock);
   }, []);
 
   useLayoutEffect(() => {
-    if (before.current === null || prefersReducedMotion()) return;
-    slide(oval.current!, before.current, docked);
+    if (ovalRectBeforeMove.current === null || prefersReducedMotion()) return;
+    // Mid-slide, the oval would be measured where the last slide has it.
+    lastSlide.current?.cancel();
+    lastSlide.current = slide(
+      oval.current!,
+      ovalRectBeforeMove.current,
+      docked,
+    );
   }, [docked]);
 
   return { slot, oval, docked };
@@ -37,7 +44,7 @@ function slide(oval: HTMLElement, from: DOMRect, docked: boolean) {
     ? from.right - to.right
     : from.left + from.width / 2 - (to.left + to.width / 2);
   const dy = from.top - to.top;
-  oval.animate(
+  return oval.animate(
     [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
     SLIDE,
   );
