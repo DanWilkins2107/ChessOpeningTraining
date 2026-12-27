@@ -1,12 +1,12 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
-import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { ChosenMoveTreesState } from '../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
-import { movesSchema } from '../../shared/movesSchema/movesSchema';
-import { Side } from '../../shared/Side/Side';
-import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../supabase';
-import { z } from '../../z';
+import type { ChosenMoveTree } from '../../../../../../shared/ChosenMoveTree/ChosenMoveTree';
+import type { ChosenMoveTreesState } from '../../../../../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
+import { movesSchema } from '../../../../../../shared/movesSchema/movesSchema';
+import { Side } from '../../../../../../shared/Side/Side';
+import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { supabase } from '../../../../../../supabase';
+import { z } from '../../../../../../z';
 import { CHOSEN_MOVE_TREES_QUERY_KEY } from './useChosenMoveTrees.constants';
 
 const chosenMoveTreesSchema = z.array(

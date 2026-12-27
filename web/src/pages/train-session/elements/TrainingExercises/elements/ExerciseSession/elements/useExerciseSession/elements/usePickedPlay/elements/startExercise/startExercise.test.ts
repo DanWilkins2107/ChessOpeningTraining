@@ -1,8 +1,14 @@
 import { expect, it } from 'vitest';
 import { startExercise } from './startExercise';
-import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
-import { move, rated } from '../../tests-shared/moveNode';
-import { BLACK_FIRST_FEN, START_FEN } from '../../tests-shared/startPosition';
+import { buildExercise } from '../../../../../../../../../../../../shared/Exercise/Exercise.builder.test';
+import {
+  move,
+  rated,
+} from '../../../../../../../../../../../../tests-shared/moveNode';
+import {
+  BLACK_FIRST_FEN,
+  START_FEN,
+} from '../../../../../../../../../../../../tests-shared/startPosition';
 
 const RUY = ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5'];
 const ruyLopezRated = ([e4, e5, Nf3, Nc6, Bb5]: number[]) => ({

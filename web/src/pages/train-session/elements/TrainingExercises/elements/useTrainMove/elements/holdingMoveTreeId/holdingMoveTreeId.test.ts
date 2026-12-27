@@ -1,11 +1,14 @@
 import { expect, it } from 'vitest';
-import { Side } from '../../../../shared/Side/Side';
-import { chosenTree, move } from '../../../../tests-shared/moveNode';
+import { Side } from '../../../../../../../../shared/Side/Side';
+import {
+  chosenTree,
+  move,
+} from '../../../../../../../../tests-shared/moveNode';
 import { holdingMoveTreeId } from './holdingMoveTreeId';
 import {
   START_FEN,
   BLACK_FIRST_FEN,
-} from '../../../../tests-shared/startPosition';
+} from '../../../../../../../../tests-shared/startPosition';
 
 const SIDED_TREES = [
   chosenTree('black', [move('e4', move('c5'))], Side.Black),

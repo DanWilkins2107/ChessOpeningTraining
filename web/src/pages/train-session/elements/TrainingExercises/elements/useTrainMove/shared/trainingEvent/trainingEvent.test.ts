@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
-import { Side } from '../../../../shared/Side/Side';
+import { Side } from '../../../../../../../../shared/Side/Side';
 import {
   START_KEY,
   START_FEN,
   BLACK_FIRST_FEN,
-} from '../../../../tests-shared/startPosition';
+} from '../../../../../../../../tests-shared/startPosition';
 import { trainingEvent } from './trainingEvent';
 
 const DAY = '2026-12-23';

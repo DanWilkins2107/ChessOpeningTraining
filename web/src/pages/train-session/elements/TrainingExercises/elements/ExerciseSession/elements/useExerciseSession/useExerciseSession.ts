@@ -1,38 +1,29 @@
 import { useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
-import { pickExercise } from '../../../../../../../../elements/pickExercise/pickExercise';
 import { playMove } from '../../../../../../../../elements/playMove/playMove';
 import { showMove } from '../../../../../../../../elements/showMove/showMove';
-import { startExercise } from '../../../../../../../../elements/startExercise/startExercise';
 import type { useExercises } from '../../../../../../../../elements/useExercises/useExercises';
 import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 import { isSplit } from '../../shared/isSplit/isSplit';
+import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;
 // Longer, to leave time to read the move.
 const SHOWN_PAUSE_MS = 1500;
 
 type Exercises = ReturnType<typeof useExercises>;
-type Picked = Omit<Parameters<typeof pickExercise>[1], 'exercises'>;
 
 export function useExerciseSession(
   trees: Exercises['trees'],
   exercises: Exercises['exercises'],
   onScore: (move: TrainedMove) => void,
 ) {
-  const pickNext = (picked: Picked) => {
-    // There is always one to pick, as a session only opens with exercises.
-    const next = pickExercise(trees, { ...picked, exercises })!;
-    return { picked: next.session, play: startExercise(trees, next.exercise) };
-  };
-
-  const [first] = useState(() => pickNext({ pool: [], history: [] }));
-  const [picked, setPicked] = useState<Picked>(first.picked);
-  const [play, setPlay] = useState(first.play);
+  const { firstPlay, pickNextPlay } = usePickedPlay(trees, exercises);
+  const [play, setPlay] = useState(firstPlay);
   const [results, setResults] = useState<TrainedMove[]>([]);
   const [trained, setTrained] = useState(0);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
@@ -97,9 +88,7 @@ export function useExerciseSession(
   };
 
   const onNext = () => {
-    const next = pickNext(picked);
-    setPicked(next.picked);
-    setPlay(next.play);
+    setPlay(pickNextPlay());
     setResults([]);
   };
 

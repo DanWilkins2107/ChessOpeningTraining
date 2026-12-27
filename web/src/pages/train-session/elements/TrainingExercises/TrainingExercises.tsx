@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { combineMoveTrees } from '../../../../elements/combineMoveTrees/combineMoveTrees';
-import { useChosenMoveTrees } from '../../../../elements/useChosenMoveTrees/useChosenMoveTrees';
+import { useChosenMoveTrees } from './elements/useChosenMoveTrees/useChosenMoveTrees';
 import { useExercises } from '../../../../elements/useExercises/useExercises';
-import { useTrainMove } from '../../../../elements/useTrainMove/useTrainMove';
+import { useTrainMove } from './elements/useTrainMove/useTrainMove';
 import { TrainSessionLoading } from '../../shared/TrainSessionLoading/TrainSessionLoading';
 import { ExerciseSession } from './elements/ExerciseSession/ExerciseSession';
 import { NothingToTrain } from './elements/NothingToTrain/NothingToTrain';

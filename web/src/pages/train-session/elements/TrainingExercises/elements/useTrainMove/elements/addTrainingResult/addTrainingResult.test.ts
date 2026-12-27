@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { Side } from '../../../../shared/Side/Side';
-import { buildConfidence } from '../../../../shared/Confidence/Confidence.builder.test';
-import { START_KEY } from '../../../../tests-shared/startPosition';
+import { Side } from '../../../../../../../../shared/Side/Side';
+import { buildConfidence } from '../../../../../../../../shared/Confidence/Confidence.builder.test';
+import { START_KEY } from '../../../../../../../../tests-shared/startPosition';
 import type { TrainingEvent } from '../../shared/trainingEvent/trainingEvent';
 import { addTrainingResult } from './addTrainingResult';
 

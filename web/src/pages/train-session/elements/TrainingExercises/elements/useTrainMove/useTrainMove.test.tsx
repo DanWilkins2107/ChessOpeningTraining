@@ -1,15 +1,15 @@
 import { QueryClient } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { authUserQuery } from '../../shared/authUserQuery/authUserQuery';
-import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
-import { Side } from '../../shared/Side/Side';
-import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
-import { buildUser } from '../../tests-shared/buildUser';
-import { chosenTree, move } from '../../tests-shared/moveNode';
-import { neverSettles } from '../../tests-shared/neverSettles';
-import { queryWrapper } from '../../tests-shared/queryWrapper';
-import { START_FEN } from '../../tests-shared/startPosition';
+import { authUserQuery } from '../../../../../../shared/authUserQuery/authUserQuery';
+import { buildConfidence } from '../../../../../../shared/Confidence/Confidence.builder.test';
+import { Side } from '../../../../../../shared/Side/Side';
+import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/useConfidences/useConfidences.constants';
+import { buildUser } from '../../../../../../tests-shared/buildUser';
+import { chosenTree, move } from '../../../../../../tests-shared/moveNode';
+import { neverSettles } from '../../../../../../tests-shared/neverSettles';
+import { queryWrapper } from '../../../../../../tests-shared/queryWrapper';
+import { START_FEN } from '../../../../../../tests-shared/startPosition';
 import { useTrainMove } from './useTrainMove';
 
 afterEach(() => {

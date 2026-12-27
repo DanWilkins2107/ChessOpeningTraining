@@ -1,15 +1,15 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { localDay } from '../../shared/localDay/localDay';
-import { useAuthenticatedUser } from '../../shared/useAuthenticatedUser/useAuthenticatedUser';
+import { localDay } from '../../../../../../shared/localDay/localDay';
+import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { addTrainingResult } from './elements/addTrainingResult/addTrainingResult';
-import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { Confidence } from '../../shared/Confidence/Confidence';
+import type { ChosenMoveTree } from '../../../../../../shared/ChosenMoveTree/ChosenMoveTree';
+import type { Confidence } from '../../../../../../shared/Confidence/Confidence';
 import { holdingMoveTreeId } from './elements/holdingMoveTreeId/holdingMoveTreeId';
 import { sendTrainingEvent } from './elements/sendTrainingEvent/sendTrainingEvent';
-import type { TrainedMove } from '../../shared/TrainedMove/TrainedMove';
+import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
 import { trainingEvent } from './shared/trainingEvent/trainingEvent';
-import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/useConfidences/useConfidences.constants';
 
 export function useTrainMove(trees: ChosenMoveTree[]) {
   const userId = useAuthenticatedUser().id;

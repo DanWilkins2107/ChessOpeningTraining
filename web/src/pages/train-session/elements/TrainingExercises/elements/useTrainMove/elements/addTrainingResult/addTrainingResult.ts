@@ -1,6 +1,6 @@
-import type { Confidence } from '../../../../shared/Confidence/Confidence';
-import { maxConfidence } from '../../../../shared/maxConfidence/maxConfidence';
-import { whoseMove } from '../../../../shared/whoseMove/whoseMove';
+import type { Confidence } from '../../../../../../../../shared/Confidence/Confidence';
+import { maxConfidence } from '../../../../../../../../shared/maxConfidence/maxConfidence';
+import { whoseMove } from '../../../../../../../../shared/whoseMove/whoseMove';
 import type { TrainingEvent } from '../../shared/trainingEvent/trainingEvent';
 
 export function addTrainingResult(

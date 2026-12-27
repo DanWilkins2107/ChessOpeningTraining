@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { Side } from '../../../../shared/Side/Side';
-import { START_KEY } from '../../../../tests-shared/startPosition';
+import { Side } from '../../../../../../../../shared/Side/Side';
+import { START_KEY } from '../../../../../../../../tests-shared/startPosition';
 import type { TrainingEvent } from '../../shared/trainingEvent/trainingEvent';
 import { sendTrainingEvent } from './sendTrainingEvent';
 

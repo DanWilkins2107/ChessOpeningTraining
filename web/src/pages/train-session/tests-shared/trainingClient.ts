@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { CHOSEN_MOVE_TREES_QUERY_KEY } from '../../../elements/useChosenMoveTrees/useChosenMoveTrees.constants';
+import { CHOSEN_MOVE_TREES_QUERY_KEY } from '../elements/TrainingExercises/elements/useChosenMoveTrees/useChosenMoveTrees.constants';
 import { authUserQuery } from '../../../shared/authUserQuery/authUserQuery';
 import type { ChosenMoveTree } from '../../../shared/ChosenMoveTree/ChosenMoveTree';
 import { CONFIDENCES_QUERY_KEY } from '../../../shared/useConfidences/useConfidences.constants';

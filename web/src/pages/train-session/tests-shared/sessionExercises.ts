@@ -31,7 +31,7 @@ const sessionOf = (
   })),
 });
 
-const chain = (...nodes: MoveNode[]): MoveNode[] =>
+const singleLine = (...nodes: MoveNode[]): MoveNode[] =>
   nodes.reduceRight<MoveNode[]>(
     (children, node) => [{ ...node, children }],
     [],
@@ -41,7 +41,7 @@ const chain = (...nodes: MoveNode[]): MoveNode[] =>
 export const LINE = sessionOf(
   Side.White,
   START_FEN,
-  chain(
+  singleLine(
     rated(5, 'e4'),
     move('e5'),
     rated(5, 'Nf3'),
@@ -58,7 +58,7 @@ export const LINE = sessionOf(
 export const BLACK_LINE = sessionOf(
   Side.Black,
   BLACK_FIRST_FEN,
-  chain(move('c5'), move('Nf3'), move('d6')),
+  singleLine(move('c5'), move('Nf3'), move('d6')),
   [{ type: 'line', path: ['c5', 'Nf3', 'd6'] }],
 );
 
@@ -66,7 +66,7 @@ export const BLACK_LINE = sessionOf(
 export const OTHER_COLOUR = sessionOf(
   Side.Black,
   START_FEN,
-  chain(
+  singleLine(
     rated(2, 'e4'),
     move('c6'),
     rated(2, 'd4'),

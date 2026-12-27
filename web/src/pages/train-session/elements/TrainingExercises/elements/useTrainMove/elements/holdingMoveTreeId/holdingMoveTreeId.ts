@@ -1,7 +1,7 @@
-import type { ChosenMoveTree } from '../../../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
-import { normaliseStartFen } from '../../../../shared/normaliseStartFen/normaliseStartFen';
-import type { TrainedMove } from '../../../../shared/TrainedMove/TrainedMove';
+import type { ChosenMoveTree } from '../../../../../../../../shared/ChosenMoveTree/ChosenMoveTree';
+import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { normaliseStartFen } from '../../../../../../../../shared/normaliseStartFen/normaliseStartFen';
+import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 
 export function holdingMoveTreeId(
   trees: ChosenMoveTree[],

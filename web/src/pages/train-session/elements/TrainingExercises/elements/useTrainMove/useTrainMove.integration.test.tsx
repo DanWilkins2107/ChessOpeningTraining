@@ -1,14 +1,20 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { localDay } from '../../shared/localDay/localDay';
-import { Side } from '../../shared/Side/Side';
-import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
-import { chosenTree, move } from '../../tests-shared/moveNode';
-import { queryWrapper } from '../../tests-shared/queryWrapper';
-import { START_KEY, START_FEN } from '../../tests-shared/startPosition';
-import { adminClient, createTestUser } from '../../tests-shared/testUser';
-import { createQueryClient } from '../createQueryClient/createQueryClient';
-import { useConfidences } from '../../shared/useConfidences/useConfidences';
+import { localDay } from '../../../../../../shared/localDay/localDay';
+import { Side } from '../../../../../../shared/Side/Side';
+import { buildConfidence } from '../../../../../../shared/Confidence/Confidence.builder.test';
+import { chosenTree, move } from '../../../../../../tests-shared/moveNode';
+import { queryWrapper } from '../../../../../../tests-shared/queryWrapper';
+import {
+  START_KEY,
+  START_FEN,
+} from '../../../../../../tests-shared/startPosition';
+import {
+  adminClient,
+  createTestUser,
+} from '../../../../../../tests-shared/testUser';
+import { createQueryClient } from '../../../../../../elements/createQueryClient/createQueryClient';
+import { useConfidences } from '../../../../../../shared/useConfidences/useConfidences';
 import { useTrainMove } from './useTrainMove';
 
 afterEach(() => {
