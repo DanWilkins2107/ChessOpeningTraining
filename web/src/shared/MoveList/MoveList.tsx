@@ -8,6 +8,7 @@ type MoveListProps = {
   tree: MoveNode[];
   // Ends at the current move.
   line: string[];
+  startFen?: string | null;
   // Left out when the list is only for reading.
   onGoTo?: (line: string[]) => void;
   // Left out while editing is off.
@@ -42,6 +43,7 @@ const PAREN_CLASS = {
 export function MoveList({
   tree,
   line: shownLine,
+  startFen,
   onGoTo,
   onEditComment,
 }: MoveListProps) {
@@ -142,7 +144,7 @@ export function MoveList({
 
   return (
     <div ref={list} className="move-list">
-      {moveListItems(tree).map(item)}
+      {moveListItems(tree, startFen).map(item)}
     </div>
   );
 }

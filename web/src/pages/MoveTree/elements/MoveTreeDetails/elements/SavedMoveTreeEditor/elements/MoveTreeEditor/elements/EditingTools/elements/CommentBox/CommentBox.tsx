@@ -1,12 +1,14 @@
 import { useId, useState, type RefObject } from 'react';
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { maxCommentLength } from '../../../../../../../../../../../../shared/maxCommentLength/maxCommentLength';
+import { firstPly } from '../../../../../../../../../../../../shared/firstPly/firstPly';
 import { moveNumberText } from '../../../../../../../../../../../../shared/moveNumberText/moveNumberText';
 import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
 import './CommentBox.css';
 
 type CommentBoxProps = {
   line: string[];
+  startFen?: string | null;
   comment: string;
   // Returns the cap the comment would break, if it was refused.
   onComment: (text: string) => MovesCap | void;
@@ -15,6 +17,7 @@ type CommentBoxProps = {
 
 export function CommentBox({
   line,
+  startFen,
   comment,
   onComment,
   inputRef,
@@ -27,7 +30,7 @@ export function CommentBox({
     <div className="comment-box">
       <label className="comment-box-label" htmlFor={id}>
         {san
-          ? `Comment on ${moveNumberText(line.length - 1)} ${san}`
+          ? `Comment on ${moveNumberText(firstPly(startFen) + line.length - 1)} ${san}`
           : 'Comment'}
       </label>
       <textarea

@@ -35,7 +35,11 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
       </div>
       {wrong && <ErrorMessage>Not that one. Follow the arrow.</ErrorMessage>}
       <div className="build-prompt-tree" data-wrong={wrong}>
-        <MoveList tree={treeOfLines(linesSoFar)} line={moves} />
+        <MoveList
+          tree={treeOfLines(linesSoFar)}
+          line={moves}
+          startFen={tree.startFen}
+        />
       </div>
       <NextButton walkthrough={walkthrough} onNext={onNext} />
       <Link to={SIGN_UP_ROUTE_PATH} className="build-prompt-skip">
