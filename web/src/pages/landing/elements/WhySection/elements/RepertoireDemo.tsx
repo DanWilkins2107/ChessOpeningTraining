@@ -15,40 +15,60 @@ const LINES = [
   ['Berlin', 'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5'],
   ['King’s Indian', 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5'],
   ['Scandinavian', 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6'],
-].map(([name, moves]) => ({
-  name,
-  squares: linePosition(moves.split(' '))
+].map(([name, line]) => {
+  const moves = line.split(' ');
+  return {
+    name,
+    before: squaresAfter(moves.slice(0, -1)),
+    after: squaresAfter(moves),
+  };
+});
+
+function squaresAfter(moves: string[]) {
+  return linePosition(moves)
     .value.split(' ')[0]
     .replaceAll('/', '')
     .replace(/\d/g, (n) => ' '.repeat(Number(n)))
-    .split(''),
-}));
+    .split('');
+}
 
 // The lines you slipped on, in the order training brings them back.
-const SLIPPED = [5, 2, 7];
-const HOLDS = [2200, 1300, 1300, 4200];
+const SLIPPED = [5, 2, 7, 8];
+// Two steps a line: brought back, then its missing move played.
+const HOLDS = [2200, ...SLIPPED.flatMap(() => [900, 1300]), 4000];
 
 export function RepertoireDemo() {
-  const fixed = useSteps(HOLDS, 0);
+  const step = useSteps(HOLDS, 0);
+  const fixed = Math.floor(step / 2);
+  const current = step > 0 ? Math.floor((step - 1) / 2) : undefined;
   const left = SLIPPED.length - fixed;
   return (
     <figure className="why-demo why-demo-wide">
       <ul className="why-repertoire">
-        {LINES.map(({ name, squares }, i) => (
-          <li key={name} data-slipped={SLIPPED.indexOf(i) >= fixed}>
-            <span className="why-mini" aria-hidden="true">
-              {squares.map((piece, square) => (
-                <span
-                  key={square}
-                  data-dark={(Math.floor(square / 8) + square) % 2 === 1}
-                >
-                  {piece !== ' ' && <img src={PIECES[piece].image} alt="" />}
-                </span>
-              ))}
-            </span>
-            {name}
-          </li>
-        ))}
+        {LINES.map(({ name, before, after }, i) => {
+          const turn = SLIPPED.indexOf(i);
+          const known = turn < fixed;
+          const training = turn >= 0 && turn === current;
+          const state = training ? 'training' : known ? 'sharp' : 'rusty';
+          return (
+            <li key={name} data-state={state}>
+              <span className="why-mini" aria-hidden="true">
+                {(known ? after : before).map((piece, square) => (
+                  <span
+                    key={square}
+                    data-dark={(Math.floor(square / 8) + square) % 2 === 1}
+                    data-moved={
+                      training && known && before[square] !== after[square]
+                    }
+                  >
+                    {piece !== ' ' && <img src={PIECES[piece].image} alt="" />}
+                  </span>
+                ))}
+              </span>
+              {name}
+            </li>
+          );
+        })}
       </ul>
       <figcaption>
         <p className="why-note">
