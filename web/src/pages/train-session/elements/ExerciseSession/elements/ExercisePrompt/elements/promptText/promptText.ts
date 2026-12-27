@@ -3,8 +3,7 @@ import { otherSide } from '../../../../../../../../shared/otherSide/otherSide';
 import { Side } from '../../../../../../../../shared/Side/Side';
 
 type PromptText = {
-  /** The side being played, which isn't always the repertoire's. */
-  side: Side;
+  sideToPlay: Side;
   heading: string;
   detail: string;
   question: string;
@@ -31,7 +30,7 @@ export function promptText({
     case 'line':
       return {
         ...line,
-        side,
+        sideToPlay: side,
         heading: 'Your move',
         detail: `Play the line as ${SIDE_NAMES[side]}`,
         question: 'Play the move from your repertoire.',
@@ -39,7 +38,7 @@ export function promptText({
     case 'otherColour':
       return {
         ...line,
-        side: opponent,
+        sideToPlay: opponent,
         heading: "Opponent's move",
         detail: `Play the line as ${SIDE_NAMES[opponent]}`,
         question: `What does ${SIDE_NAMES[opponent]} play here?`,
@@ -47,7 +46,7 @@ export function promptText({
     case 'split':
       return {
         ...split,
-        side: opponent,
+        sideToPlay: opponent,
         heading: `Find ${total} replies`,
         detail: `${SIDE_NAMES[opponent]}'s moves in your repertoire`,
         question: `What can ${SIDE_NAMES[opponent]} play here?`,
@@ -55,7 +54,7 @@ export function promptText({
     case 'ownSplit':
       return {
         ...split,
-        side,
+        sideToPlay: side,
         heading: `Find your ${total} moves`,
         detail: `Your moves as ${SIDE_NAMES[side]} here`,
         question: 'Which moves do you play here?',

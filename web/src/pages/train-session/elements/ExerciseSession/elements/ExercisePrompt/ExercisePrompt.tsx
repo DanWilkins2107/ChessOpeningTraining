@@ -38,7 +38,7 @@ export function ExercisePrompt({
   return (
     <>
       <PromptTitle
-        side={text.side}
+        side={text.sideToPlay}
         heading={text.heading}
         detail={text.detail}
       />
