@@ -10,20 +10,17 @@
 
 .first-training-reason {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.35;
 }
 
-/* Fills the panel, so Start sits where the later buttons do. */
-.first-training-before {
+.first-training-note {
   display: grid;
-  flex: 1;
-  align-content: start;
-  gap: var(--gap-md);
+  gap: var(--gap-sm);
 }
 
-.first-training-aside {
+.first-training-next {
   color: var(--ink-muted);
 }
 
@@ -31,11 +28,6 @@
   align-self: center;
   color: var(--ink-muted);
   font-size: var(--text-md);
-}
-
-/* Smaller once there's a result above it, so the panel fits the board. */
-.line-feedback + .first-training-reason {
-  font-size: var(--text-base);
 }
 
 @media (max-width: 760px) {
@@ -58,7 +50,8 @@
     gap: var(--gap-sm);
   }
 
-  .first-training-reason {
-    font-size: var(--text-base);
+  /* Once an exercise is done, makes room for the note. */
+  .first-training .play-layout-prompt:has(.first-training-note) .prompt-title {
+    display: none;
   }
 }

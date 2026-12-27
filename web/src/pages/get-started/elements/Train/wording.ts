@@ -2,11 +2,8 @@ import type { ExerciseKind } from './exercisesFor';
 
 type Words = { name: string; why: string; us: string };
 
-export const INTRO =
-  "Now we've created a move tree, we need to learn it. Let's start a training session to help you remember your moves.";
-
-// Two sets to choose between: ?wording=b shows the second. `why` shows before
-// the exercise, `us` once it's done.
+// Two sets to choose between: ?wording=b shows the second. Both only show
+// between exercises: `us` once one is done, `why` to introduce the next.
 export const WORDING: Record<'a' | 'b', Record<ExerciseKind, Words>> = {
   a: {
     line: {
