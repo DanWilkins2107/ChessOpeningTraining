@@ -3,9 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { z } from '../../../../../../../../../../z';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { MovesCap } from '../../shared/MovesCap/MovesCap';
 import type { NewTreeState } from '../../shared/NewTreeState/NewTreeState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
+import { brokenCap } from './elements/brokenCap/brokenCap';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
 
@@ -18,6 +20,12 @@ const atStart = (tree: EditorState['tree']): EditorState => ({
 const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
   openAtLastMove: z.literal(true),
 });
+
+type ShownCapError = {
+  // A new id for each error, so a repeat of the same cap can be told apart.
+  id: number;
+  cap: MovesCap;
+};
 
 export function useEditorState(
   saved: SavedMoves,
@@ -39,6 +47,9 @@ export function useEditorState(
   );
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
+  const [shownCapError, setShownCapError] = useState<ShownCapError>();
+
+  const dismissCapError = () => setShownCapError(undefined);
 
   const show = (next: EditorState) => {
     latest.current = next;
@@ -49,6 +60,12 @@ export function useEditorState(
     const next = update(latest.current);
     if (next.tree !== latest.current.tree) {
       if (lock) return;
+      const cap = brokenCap(next.tree);
+      if (cap) {
+        setShownCapError((previous) => ({ id: (previous?.id ?? 0) + 1, cap }));
+        return cap;
+      }
+      dismissCapError();
       autosave(next.tree);
     }
     show(next);
@@ -59,9 +76,13 @@ export function useEditorState(
     setState,
     line,
     position,
+    capError: { shownCapError, dismiss: dismissCapError },
     lock,
     retrySave: () => retry(latest.current.tree),
     overwriteSaved: () => overwrite(latest.current.tree),
-    revertToSaved: () => show(atStart(revert())),
+    revertToSaved: () => {
+      dismissCapError();
+      show(atStart(revert()));
+    },
   };
 }
