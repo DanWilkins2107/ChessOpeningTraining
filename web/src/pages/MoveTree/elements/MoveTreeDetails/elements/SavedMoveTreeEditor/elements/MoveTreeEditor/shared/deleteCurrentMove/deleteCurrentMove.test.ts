@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
-import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
+import { move } from '../../../../../../../../../../tests-shared/moveNode';
 import {
   editorState,
   ITALIAN,
-} from '../../../../../../../../../../tests-shared/editorState';
+} from '../../../../../../../../tests-shared/editorState';
 import { deleteCurrentMove } from './deleteCurrentMove';
 
 it('deletes the current move and everything after it, stepping back to its parent', () => {
