@@ -8,7 +8,7 @@ exports[`RepertoireHeader > matches snapshot 1`] = `
     <h2
       class="repertoire-header-title"
     >
-      Repertoire
+      Move trees
     </h2>
     <div
       class="repertoire-header-actions"
