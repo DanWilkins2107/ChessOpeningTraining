@@ -31,10 +31,9 @@ it('goes from the welcome to signing up', () => {
     ['Train', 'Train: Italian Game'],
     ['Keep it', 'Great job!'],
   ]);
-  expect(screen.getByRole('link', { name: 'Sign up free' })).toHaveAttribute(
-    'href',
-    '/sign-up',
-  );
+  expect(
+    screen.getByRole('link', { name: 'Sign up for free' }),
+  ).toHaveAttribute('href', '/sign-up');
 });
 
 it('highlights the rating the landing page asked for', () => {
