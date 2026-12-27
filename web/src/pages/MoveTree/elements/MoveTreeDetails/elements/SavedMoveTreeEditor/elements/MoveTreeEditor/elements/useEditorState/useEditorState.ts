@@ -31,6 +31,7 @@ export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
   fetchVersion: () => Promise<number>,
+  startFen?: string | null,
 ) {
   const openAtLastMove = newTreeStateSchema.safeParse(
     useLocation().state,
@@ -39,7 +40,7 @@ export function useEditorState(
     const start = atStart(saved.moves);
     return openAtLastMove ? goToEnd(start) : start;
   });
-  const { line, position } = useCurrentPosition(state);
+  const { line, position } = useCurrentPosition(state, startFen);
   const {
     lock,
     autosave,
