@@ -5,6 +5,7 @@ type ToggleSwitchProps = {
   id?: string;
   label?: string;
   small?: boolean;
+  disabled?: boolean;
   checked: boolean;
   onChange: (checked: boolean) => void;
 };
@@ -13,6 +14,7 @@ export function ToggleSwitch({
   id,
   label,
   small = false,
+  disabled = false,
   checked,
   onChange,
 }: ToggleSwitchProps) {
@@ -26,6 +28,7 @@ export function ToggleSwitch({
       className={small ? 'toggle-switch toggle-switch-small' : 'toggle-switch'}
       aria-label={label}
       aria-checked={checked}
+      disabled={disabled}
       onClick={() => onChange(!checked)}
     />
   );
