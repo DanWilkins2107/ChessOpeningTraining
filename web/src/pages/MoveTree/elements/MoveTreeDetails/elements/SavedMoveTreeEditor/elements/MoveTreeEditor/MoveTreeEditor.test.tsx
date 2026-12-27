@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
@@ -903,6 +904,26 @@ it("doesn't save when only stepping through the moves", async () => {
   await act(() => vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 5));
 
   expect(save).not.toHaveBeenCalled();
+});
+
+it('refuses a move over a cap and says why, until dismissed', async () => {
+  // Given a tree with no room for another move
+  const comment = 'a'.repeat(MAX_MOVES_BYTES - 60);
+  await renderEditor([{ ...move('e4'), comment }]);
+
+  // When one is played
+  await play('d2', 'd4');
+
+  // Then it isn't added, and the notice says why
+  expect(listedMoves()).toEqual(['e4']);
+  const firstAlert = screen.getByRole('alert');
+  expect(firstAlert).toHaveTextContent('This move tree is full');
+
+  // And a second refusal gives a new alert, there until dismissed
+  await play('c2', 'c4');
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
+  fireEvent.click(nav('Dismiss'));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 const SAVED = { ...move('e4', move('e5')), comment: 'Best by test' };

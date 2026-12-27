@@ -2,13 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { setReducedMotion } from '../../../../../../../../tests-shared/setReducedMotion';
 import { useFlip } from './useFlip';
 
 const flipJobava = buildRepertoireMoveTree({ id: 't1', name: 'Jobava' });
 const flipScotch = buildRepertoireMoveTree({ id: 't2', name: 'Scotch' });
 const flipSicilian = buildRepertoireMoveTree({ id: 't3', name: 'Sicilian' });
 
-let reducedMotion = false;
 let rowLeft = 10;
 
 beforeEach(() => {
@@ -20,16 +20,13 @@ beforeEach(() => {
       return new DOMRect(rowLeft, index * 40, 300, 40);
     },
   );
-  // jsdom has no media queries or Web Animations.
-  window.matchMedia = (query) =>
-    // as-reason: the slide only reads matches.
-    ({ matches: reducedMotion && query.includes('reduce') }) as MediaQueryList;
+  setReducedMotion(false);
+  // jsdom has no Web Animations.
   Element.prototype.animate = vi.fn();
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
-  reducedMotion = false;
   rowLeft = 10;
 });
 
@@ -119,7 +116,7 @@ it('slides nothing unless the rows were noted first', () => {
 
 it('slides nothing for someone who prefers reduced motion', () => {
   // Given reduced motion, and Jobava then Scotch noted
-  reducedMotion = true;
+  setReducedMotion(true);
   const { rerender } = render(
     <FlipList moveTrees={[flipJobava, flipScotch]} />,
   );
