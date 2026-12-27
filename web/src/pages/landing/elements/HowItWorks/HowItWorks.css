@@ -120,8 +120,7 @@
 }
 
 /* Daily test */
-.how-daily,
-.how-end {
+.how-daily {
   text-align: center;
 }
 
@@ -174,24 +173,6 @@
 .daily-run-score {
   margin-top: var(--gap-md);
   font-weight: 700;
-}
-
-/* End */
-.how-cta {
-  display: inline-block;
-  margin-top: var(--gap-lg);
-  padding: 0.875rem var(--gap-xl);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--surface-raised);
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.how-cta:hover {
-  background: var(--accent-hover);
-  color: var(--surface-raised);
 }
 
 @media (width <= 760px) {

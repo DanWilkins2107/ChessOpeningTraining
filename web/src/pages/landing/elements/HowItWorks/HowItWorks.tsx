@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import { DailyRun } from './DailyRun';
 import { GrowingTree } from './GrowingTree';
 import { TrainingDemo } from './TrainingDemo';
@@ -34,13 +32,6 @@ export function HowItWorks() {
         <h2>Take a short test every day</h2>
         <p>Ten lines from your own trees, to see what’s stuck.</p>
         <DailyRun />
-      </section>
-
-      <section className="how-end">
-        <h2>Start with one opening</h2>
-        <Link to={SIGN_UP_ROUTE_PATH} className="how-cta">
-          Get Started
-        </Link>
       </section>
     </div>
   );

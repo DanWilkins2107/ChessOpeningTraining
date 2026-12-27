@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersReducedMotion';
 import { useUser } from '../../shared/useUser/useUser';
 import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
+import { ClosingSection } from './elements/ClosingSection/ClosingSection';
 import { HowItWorks } from './elements/HowItWorks/HowItWorks';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
@@ -31,6 +32,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
         <SectionPlaceholder section="Why should you use ___" level={level} />
       </section>
       <HowItWorks />
+      <ClosingSection />
     </>
   );
 }

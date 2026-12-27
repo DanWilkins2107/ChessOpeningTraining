@@ -1,0 +1,160 @@
+.closing-band,
+.closing-move,
+.closing-pick {
+  margin-top: 4rem;
+}
+
+:is(.closing-band, .closing-move, .closing-pick) h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.closing-cta {
+  display: inline-block;
+  margin-top: var(--gap-xl);
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--surface-raised);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.closing-cta:hover {
+  background: var(--accent-hover);
+  color: var(--surface-raised);
+}
+
+/* A: green band */
+.closing-band {
+  /* Down to the bottom of the page, past the page frame's padding. */
+  margin-bottom: calc(-1 * var(--gap-xl));
+  padding-top: 6rem;
+  /* Paints edge to edge without making the page scroll sideways. */
+  border-image: conic-gradient(var(--accent) 0 0) fill 0 / 0 / 0 100vw;
+  color: var(--surface-raised);
+  text-align: center;
+}
+
+.closing-band .closing-cta {
+  background: var(--surface-raised);
+  color: var(--accent);
+}
+
+.closing-band .closing-cta:hover {
+  background: var(--accent-surface);
+  color: var(--accent-hover);
+}
+
+.closing-band .closing-cta:focus-visible {
+  outline-color: var(--surface-raised);
+}
+
+.closing-rank {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+  overflow: hidden;
+}
+
+.closing-rank img {
+  display: block;
+  width: min(12.5%, 6.5rem);
+  /* The piece images have a little space under the base. */
+  margin-bottom: min(-1.4%, -0.3rem);
+  transform: translateY(100%);
+}
+
+.closing-band[data-seen='true'] .closing-rank img {
+  animation: closing-stand 500ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes closing-stand {
+  to {
+    transform: none;
+  }
+}
+
+/* B: first move */
+.closing-move {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+  padding-block: 2rem 4rem;
+}
+
+.closing-move .board-piece {
+  transition-duration: 450ms;
+}
+
+/* C: pick an opening */
+.closing-pick {
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+
+.closing-openings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-xl);
+  max-width: 52rem;
+  margin: 3rem auto 0;
+}
+
+.closing-opening {
+  display: grid;
+  gap: var(--gap-md);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms ease;
+}
+
+.closing-opening :is(.board-file, .board-rank) {
+  display: none;
+}
+
+.closing-opening:hover {
+  color: var(--accent);
+  transform: translateY(-6px);
+}
+
+@media (width <= 760px) {
+  .closing-band {
+    padding-top: 4.5rem;
+  }
+
+  .closing-move {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .closing-openings {
+    gap: var(--gap-sm);
+    margin-top: var(--gap-xl);
+  }
+
+  .closing-opening {
+    align-content: start;
+    gap: var(--gap-sm);
+    font-size: var(--text-md);
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-rank img {
+    animation: none !important;
+    transform: none;
+  }
+
+  .closing-opening {
+    transition: none;
+  }
+}
