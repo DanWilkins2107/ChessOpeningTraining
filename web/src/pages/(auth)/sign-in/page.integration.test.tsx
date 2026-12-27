@@ -178,6 +178,17 @@ it('links to sign up', async () => {
   expect(pathOf(memoryRouter)).toBe('/sign-up');
 });
 
+it('keeps the picked move tree when switching to sign up', async () => {
+  // Given a signed-out visitor on sign in, with a picked move tree
+  const memoryRouter = await renderSettledAt('/sign-in?tree=italian');
+
+  // When they follow the sign up link
+  fireEvent.click(screen.getByRole('link', { name: 'Sign up' }));
+
+  // Then sign up has the tree too
+  expect(pathOf(memoryRouter)).toBe('/sign-up?tree=italian');
+});
+
 it('asks for email confirmation when the password matches', async () => {
   // Given a signed-out visitor on sign in, with an unconfirmed account
   const unconfirmed = await createTestUser({ emailConfirmed: false });

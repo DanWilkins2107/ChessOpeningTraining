@@ -1,14 +1,18 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { SIGN_IN_ROUTE_PATH } from '../sign-in/router.constants';
 import { useUser } from '../../../shared/useUser/useUser';
 import { CheckEmail } from './elements/CheckEmail/CheckEmail';
 import { SignUpForm } from './elements/SignUpForm/SignUpForm';
 import { PageCard } from '../../../shared/PageCard/PageCard';
+import { pickedMoveTree } from '../../../shared/pickedMoveTree/pickedMoveTree';
+import { withPickedMoveTree } from '../../../shared/withPickedMoveTree/withPickedMoveTree';
 import './page.css';
 
 export function SignUp() {
   const user = useUser();
+  const [searchParams] = useSearchParams();
+  const tree = pickedMoveTree(searchParams);
   const [signedUpEmail, setSignedUpEmail] = useState<string>();
 
   if (user) return <Navigate to="/" replace />;
@@ -16,9 +20,10 @@ export function SignUp() {
 
   return (
     <PageCard heading="Sign up">
-      <SignUpForm onSignedUp={setSignedUpEmail} />
+      <SignUpForm tree={tree} onSignedUp={setSignedUpEmail} />
       <p className="sign-up-switch">
-        Have an account? <Link to={SIGN_IN_ROUTE_PATH}>Sign in</Link>
+        Have an account?{' '}
+        <Link to={withPickedMoveTree(SIGN_IN_ROUTE_PATH, tree)}>Sign in</Link>
       </p>
     </PageCard>
   );
