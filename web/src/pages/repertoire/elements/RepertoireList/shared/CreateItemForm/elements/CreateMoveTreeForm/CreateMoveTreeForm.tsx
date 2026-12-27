@@ -6,11 +6,20 @@ import { NAME_MAX_LENGTH } from '../../../../../../../../shared/nameMaxLength/na
 import { Side } from '../../../../../../../../shared/Side/Side';
 import { TextInput } from '../../../../../../../../shared/TextInput/TextInput';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import { GearIcon } from '../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EnginePanel/elements/GearIcon/GearIcon';
+import { FolderChevron } from '../../../../../../../../shared/FolderToggle/elements/FolderChevron/FolderChevron';
 import { SidePicker } from '../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/NewTreeTool/elements/NewTreeDialog/elements/NewTreeForm/elements/SidePicker/SidePicker';
 import { Modal } from '../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/shared/Modal/Modal';
-import { StartPositionEditor } from './elements/StartPositionEditor/StartPositionEditor';
+import {
+  NORMAL_FEN,
+  StartPositionEditor,
+  tidyFen,
+} from './elements/StartPositionEditor/StartPositionEditor';
+import { startFenError } from './elements/startFenError/startFenError';
 import './CreateMoveTreeForm.css';
+
+// Prototype switch: ?start=shown always shows the start position.
+const alwaysShown = () =>
+  new URLSearchParams(window.location.search).get('start') === 'shown';
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
@@ -27,63 +36,86 @@ export function CreateMoveTreeForm({
   const dialog = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState('');
   const [side, setSide] = useState<Side>(Side.White);
-  const [startFen, setStartFen] = useState('');
-  // The start position takes over the same modal, then hands back to the form.
-  const [view, setView] = useState<'form' | 'start' | 'back'>('form');
+  const [fen, setFen] = useState(NORMAL_FEN);
+  const [fenError, setFenError] = useState<string>();
+  const [shown] = useState(alwaysShown);
+  const [open, setOpen] = useState(shown);
+  const start = useRef<HTMLDivElement>(null);
   const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree({ folderId, name, side, startFen: startFen || null });
+    const problem = startFenError(fen);
+    setFenError(problem);
+    if (problem) {
+      setOpen(true);
+      return;
+    }
+    const startFen = tidyFen(fen);
+    createMoveTree({
+      folderId,
+      name,
+      side,
+      startFen: startFen === NORMAL_FEN ? null : startFen,
+    });
+  }
+
+  function toggle() {
+    setOpen(!open);
+    // On a phone, the board opens below the fold.
+    if (!open)
+      requestAnimationFrame(() =>
+        start.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
+      );
   }
 
   return (
-    <Modal
-      ref={dialog}
-      titleId={titleId}
-      locked={pending || view === 'start'}
-      onClose={onCancel}
-    >
-      {view === 'start' ? (
-        <StartPositionEditor
-          startFen={startFen}
-          side={side}
-          titleId={titleId}
-          onDone={(fen) => {
-            setStartFen(fen);
-            setView('back');
-          }}
-          onClose={() => setView('back')}
+    <Modal ref={dialog} titleId={titleId} locked={pending} onClose={onCancel}>
+      <form
+        className={
+          open ? 'create-move-tree create-move-tree-open' : 'create-move-tree'
+        }
+        onSubmit={submit}
+      >
+        <h2 id={titleId} className="create-move-tree-title">
+          New move tree
+        </h2>
+        <TextInput
+          label="Name"
+          name="name"
+          type="text"
+          autoComplete="off"
+          maxLength={NAME_MAX_LENGTH}
+          onChange={setName}
         />
-      ) : (
-        <form className="create-move-tree" onSubmit={submit}>
-          <h2 id={titleId} className="create-move-tree-title">
-            New move tree
-          </h2>
-          <TextInput
-            label="Name"
-            name="name"
-            type="text"
-            autoComplete="off"
-            maxLength={NAME_MAX_LENGTH}
-            defaultValue={name}
-            onChange={setName}
+        <SidePicker side={side} onChange={setSide} />
+        <div ref={start} className="create-move-tree-start">
+          <span id={`${titleId}start`}>Start position</span>
+          {!shown && (
+            <button
+              type="button"
+              className="create-move-tree-toggle"
+              aria-describedby={`${titleId}start`}
+              aria-expanded={open}
+              onClick={toggle}
+            >
+              {fen === NORMAL_FEN ? 'Standard' : 'Custom'}
+              <FolderChevron open={false} />
+            </button>
+          )}
+        </div>
+        {open && (
+          <StartPositionEditor
+            fen={fen}
+            side={side}
+            onChange={(next) => {
+              setFen(next);
+              setFenError(undefined);
+            }}
           />
-          <SidePicker side={side} onChange={setSide} />
-          <button
-            type="button"
-            className="create-move-tree-settings"
-            autoFocus={view === 'back'}
-            onClick={() => setView('start')}
-          >
-            <GearIcon />
-            Additional settings
-            {startFen && (
-              <span className="create-move-tree-set">
-                Custom start position
-              </span>
-            )}
-          </button>
+        )}
+        <div className="create-move-tree-footer">
+          {fenError && <ErrorMessage>{fenError}</ErrorMessage>}
           {error && <ErrorMessage>{error}</ErrorMessage>}
           <div className="create-move-tree-buttons">
             <Button
@@ -97,8 +129,8 @@ export function CreateMoveTreeForm({
               Create tree
             </Button>
           </div>
-        </form>
-      )}
+        </div>
+      </form>
     </Modal>
   );
 }

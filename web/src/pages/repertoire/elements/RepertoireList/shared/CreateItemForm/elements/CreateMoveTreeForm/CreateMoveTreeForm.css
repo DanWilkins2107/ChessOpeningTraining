@@ -8,39 +8,99 @@
   font-size: var(--text-lg);
 }
 
-.create-move-tree-settings {
+.create-move-tree-start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  font-weight: 600;
+}
+
+.create-move-tree-toggle {
   display: flex;
   align-items: center;
-  gap: var(--gap-sm);
-  padding: var(--gap-xs) 0;
-  border: none;
-  background: none;
-  color: var(--ink-muted);
+  justify-content: space-between;
+  padding: var(--gap-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
   font: inherit;
-  font-size: var(--text-md);
+  font-weight: 400;
   cursor: pointer;
 }
 
-.create-move-tree-settings:hover {
-  color: var(--ink);
+.create-move-tree-toggle:hover {
+  background: var(--surface-muted);
 }
 
-.create-move-tree-settings svg {
-  width: 1.25rem;
-  height: 1.25rem;
+.create-move-tree-toggle svg {
+  transform: rotate(90deg);
 }
 
-.create-move-tree-set {
-  margin-left: auto;
-  padding: var(--gap-2xs) var(--gap-sm);
-  border-radius: var(--radius-pill);
-  background: var(--accent-surface);
-  color: var(--accent);
-  font-weight: 600;
+.create-move-tree-toggle[aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+
+/* In reach however far the form scrolls */
+.create-move-tree-footer {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  margin: 0 calc(-1 * var(--gap-md)) calc(-1 * var(--gap-md));
+  padding: var(--gap-sm) var(--gap-md) var(--gap-md);
+  background: var(--surface-raised);
 }
 
 .create-move-tree-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap-sm);
+}
+
+.create-move-tree-open {
+  --start-position-board: 100%;
+}
+
+/* Keeps a focused field clear of the footer */
+.modal:has(.create-move-tree-open) {
+  scroll-padding: var(--gap-sm) 0 9rem;
+}
+
+@media (width < 48rem) {
+  .create-move-tree-open .create-move-tree-footer {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* The board opens beside the form, which stays put */
+@media (width >= 48rem) {
+  .modal:has(.create-move-tree-open) {
+    width: 48rem;
+  }
+
+  .create-move-tree-open {
+    --start-position-board: min(100%, max(14rem, 100dvh - 12rem));
+
+    display: grid;
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    grid-template-columns: 1fr 27rem;
+    column-gap: var(--gap-lg);
+  }
+
+  .create-move-tree-open > * {
+    grid-column: 1;
+  }
+
+  .create-move-tree-open > .start-position-editor {
+    grid-row: 1 / 7;
+    grid-column: 2;
+  }
+
+  .create-move-tree-footer {
+    margin: 0 0 calc(-1 * var(--gap-md));
+    padding: 0 0 var(--gap-md);
+  }
 }

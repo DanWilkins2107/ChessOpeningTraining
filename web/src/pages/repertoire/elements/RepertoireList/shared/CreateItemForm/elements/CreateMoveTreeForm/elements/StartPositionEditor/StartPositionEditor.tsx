@@ -1,18 +1,16 @@
 import { Chess } from 'chess.ts';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
-import { Button } from '../../../../../../../../../../shared/Button/Button';
-import { ErrorMessage } from '../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { PIECES } from '../../../../../../../../../../shared/pieces/pieces.constants';
 import { Side } from '../../../../../../../../../../shared/Side/Side';
 import { BoardPieces } from '../../../../../../../../../../elements/Board/elements/LoadedBoard/elements/BoardPieces/BoardPieces';
 import { BoardSquares } from '../../../../../../../../../../elements/Board/elements/LoadedBoard/elements/BoardSquares/BoardSquares';
 import { FILES } from '../../../../../../../../../../shared/files/files.constants';
 import { DeleteIcon } from '../../../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/DeleteIcon/DeleteIcon';
-import { startFenError } from '../startFenError/startFenError';
 import './StartPositionEditor.css';
 
-const NORMAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+export const NORMAL_FEN =
+  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
 const PALETTE = {
   [Side.White]: ['K', 'Q', 'R', 'B', 'N', 'P'],
@@ -76,39 +74,39 @@ function writeFen(placement: Placement, turn: Turn, off: string[]) {
   return `${rows.join('/')} ${turn} ${castlingOf(placement, off)} - 0 1`;
 }
 
+// A typed FEN can allow castling the pieces don't.
+export function tidyFen(fen: string) {
+  const fields = fen.trim().split(' ');
+  fields[2] = castlingOf(readBoard(fen.trim()), castlingOffIn(fen.trim()));
+  return fields.join(' ');
+}
+
+const isFen = (fen: string) => new Chess().validateFen(fen.trim()).valid;
+
 type StartPositionEditorProps = {
-  // Empty for the normal start position.
-  startFen: string;
+  // May be an invalid FEN while it's being typed.
+  fen: string;
   side: Side;
-  titleId: string;
-  onDone: (startFen: string) => void;
-  onClose: () => void;
+  onChange: (fen: string) => void;
 };
 
 export function StartPositionEditor({
-  startFen,
+  fen,
   side,
-  titleId,
-  onDone,
-  onClose,
+  onChange: setFen,
 }: StartPositionEditorProps) {
   const ids = useId();
-  const title = useRef<HTMLHeadingElement>(null);
   const boardBox = useRef<HTMLDivElement>(null);
-  const [fen, setFen] = useState(startFen || NORMAL_FEN);
-  const [placement, setPlacement] = useState(() => readBoard(fen));
-  const [turn, setTurn] = useState(turnOf(fen));
-  const [castlingOff, setCastlingOff] = useState(() => castlingOffIn(fen));
-  const [showFen, setShowFen] = useState(false);
-  const [error, setError] = useState<string>();
+  const [firstFen] = useState(isFen(fen) ? fen.trim() : NORMAL_FEN);
+  const [placement, setPlacement] = useState(() => readBoard(firstFen));
+  const [turn, setTurn] = useState(turnOf(firstFen));
+  const [castlingOff, setCastlingOff] = useState(() => castlingOffIn(firstFen));
+  const [showFen, setShowFen] = useState(!isFen(fen));
   // What a tap on the board does: place this piece, or remove one ('bin').
   const [tool, setTool] = useState<string>();
   const [selected, setSelected] = useState<string>();
   const grip = useRef<Held | null>(null);
   const [dragged, setDragged] = useState<Held>();
-
-  // Focus was on the button this replaced.
-  useEffect(() => title.current?.focus(), []);
 
   const files = side === Side.White ? FILES : [...FILES].reverse();
   const ranks = side === Side.White ? RANKS : [...RANKS].reverse();
@@ -119,7 +117,6 @@ export function StartPositionEditor({
     setTurn(nextTurn);
     setCastlingOff(off);
     setFen(writeFen(next, nextTurn, off));
-    setError(undefined);
     setSelected(undefined);
   }
 
@@ -140,7 +137,6 @@ export function StartPositionEditor({
 
   function typeFen(text: string) {
     setFen(text);
-    setError(undefined);
     setSelected(undefined);
     const typed = text.trim();
     if (!new Chess().validateFen(typed).valid) return;
@@ -222,19 +218,6 @@ export function StartPositionEditor({
     if (to || dragged.from) put(dragged.symbol, to, dragged.from);
   }
 
-  function done() {
-    const problem = startFenError(fen);
-    if (problem) {
-      setError(problem);
-      return;
-    }
-    // A typed FEN can allow castling the pieces don't.
-    const fields = fen.trim().split(' ');
-    fields[2] = castlingOf(placement, castlingOff);
-    const checked = fields.join(' ');
-    onDone(checked === NORMAL_FEN ? '' : checked);
-  }
-
   const possible = possibleCastling(placement);
 
   const palette = (color: Side) => (
@@ -264,29 +247,7 @@ export function StartPositionEditor({
     }));
 
   return (
-    <div
-      className="start-position"
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
-        // Or the browser goes on to close the whole modal.
-        event.preventDefault();
-        onClose();
-      }}
-    >
-      <div className="start-position-heading">
-        <h2
-          ref={title}
-          tabIndex={-1}
-          id={titleId}
-          className="start-position-title"
-        >
-          Start position
-        </h2>
-        <p className="start-position-hint">
-          Drag pieces on or off the board, or tap a piece and then a square.
-        </p>
-      </div>
-
+    <>
       <div
         className="start-position-editor"
         onPointerDown={pickUp}
@@ -323,6 +284,9 @@ export function StartPositionEditor({
       </div>
 
       <div className="start-position-controls">
+        <p className="start-position-hint">
+          Drag pieces on or off the board, or tap a piece and then a square.
+        </p>
         <fieldset className="start-position-turn">
           <legend>Next to move</legend>
           {(['w', 'b'] as const).map((value) => (
@@ -419,18 +383,6 @@ export function StartPositionEditor({
           )}
         </div>
       </div>
-
-      <div className="start-position-footer">
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-        <div className="start-position-buttons">
-          <Button disabled={false} variant="secondary" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button disabled={false} onClick={done}>
-            Done
-          </Button>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }

@@ -1,17 +1,3 @@
-/* As big as fits: the screen less everything stacked around the board. */
-.start-position {
-  --start-position-board: min(100%, max(14rem, 100dvh - 32.75rem));
-
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-md);
-}
-
-.start-position-title {
-  outline: none;
-  font-size: var(--text-lg);
-}
-
 .start-position-hint {
   color: var(--ink-muted);
   font-size: var(--text-md);
@@ -22,8 +8,13 @@
   flex-direction: column;
   align-items: center;
   gap: var(--gap-xs);
-  touch-action: none;
   user-select: none;
+}
+
+/* Empty squares still scroll the form */
+.start-position-tool,
+.start-position-board [role='gridcell'][aria-label*=','] {
+  touch-action: none;
 }
 
 .start-position-board {
@@ -212,52 +203,7 @@
   resize: none;
 }
 
-.start-position-footer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-sm);
-}
-
-.start-position-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap-sm);
-}
-
-/* Room for the controls beside the board */
 @media (width >= 48rem) {
-  .modal:has(.start-position) {
-    width: 46rem;
-  }
-
-  .start-position {
-    --start-position-board: min(100%, max(14rem, 100dvh - 15rem));
-
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    grid-template-columns: 27rem 1fr;
-    gap: var(--gap-lg);
-  }
-
-  .start-position-editor {
-    grid-row: 1 / 4;
-    grid-column: 1;
-  }
-
-  .start-position-heading,
-  .start-position-controls,
-  .start-position-footer {
-    grid-column: 2;
-  }
-
-  .start-position-hint {
-    margin-top: var(--gap-xs);
-  }
-
-  .start-position-controls {
-    gap: var(--gap-md);
-  }
-
   .start-position-turn legend {
     float: none;
     margin-bottom: var(--gap-xs);
