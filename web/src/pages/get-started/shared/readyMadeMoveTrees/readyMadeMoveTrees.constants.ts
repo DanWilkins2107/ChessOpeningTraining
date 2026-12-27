@@ -35,8 +35,8 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// The trees below are placeholders until the real ones are written. The best
-// first pick for each level comes first.
+// TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
+// The best first pick for each level comes first.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
     id: 'najdorf',
@@ -99,6 +99,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
 ];
 
+// TODO 86c434b2 2027-02-25: replace these placeholders with the real endgames.
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
