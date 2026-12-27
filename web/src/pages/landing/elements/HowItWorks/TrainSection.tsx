@@ -16,19 +16,18 @@ type Frame = {
   note?: string;
 };
 
-// Placeholder text, to be replaced.
 const MODES = [
   {
     name: 'Play a line',
-    text: 'We play your opponent and you play your moves, from the start of the line to the end.',
+    text: 'Repeat your moves until you understand their patterns and can carry them over to real games.',
   },
   {
-    name: 'Swap sides',
-    text: 'Now you play your opponent’s moves, so you know what they’re up to and why.',
+    name: 'Train your opponent’s moves',
+    text: 'Know what your opponent should play too, so you can tell when they make a different move.',
   },
   {
-    name: 'Find every reply',
-    text: 'Play each move your opponent could try from one position, so none is a surprise.',
+    name: 'Know your opponent’s options',
+    text: 'Know how the game could go ahead of time, so it’s easier to calculate ahead when you play.',
   },
 ];
 
