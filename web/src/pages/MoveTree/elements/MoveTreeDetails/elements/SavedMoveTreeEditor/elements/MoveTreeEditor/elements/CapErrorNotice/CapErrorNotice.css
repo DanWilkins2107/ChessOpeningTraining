@@ -1,0 +1,39 @@
+/* Floats over the page, so it's seen at any scroll position and the board
+   doesn't move when it appears. */
+.cap-error-notice {
+  --icon-button-size: var(--size-sm);
+  --icon-button-hover: var(--surface-raised);
+
+  position: fixed;
+  z-index: 10;
+  bottom: calc(var(--gap-xl) + var(--gap-md));
+  /* Over the bottom of the panel, clear of the board and move buttons. */
+  right: max(
+    var(--gap-md),
+    (100vw - var(--content-width)) / 2 + 2 * var(--gap-md)
+  );
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-md);
+  width: min(22rem, 100vw - 2 * var(--gap-md));
+  padding: var(--gap-md) var(--gap-lg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  background: var(--danger-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.cap-error-notice-text {
+  flex: 1;
+}
+
+.cap-error-notice-title {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .cap-error-notice {
+    bottom: var(--gap-md);
+  }
+}
