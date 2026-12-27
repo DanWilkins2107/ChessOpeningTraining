@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { BoardPieces } from './elements/BoardPieces/BoardPieces';
 import { BoardSquares } from './elements/BoardSquares/BoardSquares';
 import { PromotionPicker } from './elements/PromotionPicker/PromotionPicker';
-import { FILES } from './shared/files/files.constants';
+import { FILES } from '../../../../shared/files/files.constants';
 import { useMoveSelection } from './elements/useMoveSelection/useMoveSelection';
 import { usePieceDrag } from './elements/usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from './elements/useTrackedPieces/useTrackedPieces';

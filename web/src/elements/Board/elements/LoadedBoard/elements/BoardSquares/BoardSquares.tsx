@@ -1,5 +1,5 @@
 import './BoardSquares.css';
-import { FILES } from '../../shared/files/files.constants';
+import { FILES } from '../../../../../../shared/files/files.constants';
 import type { PlacedPiece } from '../../shared/placedPiece/placedPiece';
 import { useRovingFocus } from './elements/useRovingFocus/useRovingFocus';
 
