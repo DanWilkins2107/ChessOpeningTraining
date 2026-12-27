@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { FolderChildren } from '../../../../../../shared/FolderChildren/FolderChildren';
-import { FolderReveal } from '../../../../../../shared/FolderReveal/FolderReveal';
+import { Reveal } from '../../../../../../shared/Reveal/Reveal';
 import { FolderToggle } from '../../../../../../shared/FolderToggle/FolderToggle';
 import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -49,7 +49,7 @@ export function FolderOption({
           />
         </label>
       </div>
-      <FolderReveal open={expanded}>
+      <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={folderId}>
           {folders
             .filter(({ parent_id }) => parent_id === folderId)
@@ -74,7 +74,7 @@ export function FolderOption({
               />
             ))}
         </FolderChildren>
-      </FolderReveal>
+      </Reveal>
     </li>
   );
 }

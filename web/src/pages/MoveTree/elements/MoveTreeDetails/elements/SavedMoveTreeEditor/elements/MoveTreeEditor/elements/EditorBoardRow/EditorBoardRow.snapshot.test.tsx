@@ -6,7 +6,7 @@ import { EditorBoardRow } from './EditorBoardRow';
 describe('EditorBoardRow', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <EditorBoardRow engine={buildEngine()} orientation="white">
+      <EditorBoardRow engine={buildEngine()} orientation="white" locked={false}>
         Board
       </EditorBoardRow>,
     );
