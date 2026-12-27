@@ -22,6 +22,8 @@ export function useSaveMoves(moveTreeId: string) {
   const { mutateAsync } = useMutation<number, PostgrestError, SavedMoves>({
     // useMoves waits for saves with this key.
     mutationKey: key,
+    // Fail while offline, rather than pausing unseen until back online.
+    networkMode: 'always',
     mutationFn: (edited) => saveMoves(moveTreeId, edited),
     onSuccess: (version, { moves }) =>
       queryClient.setQueryData<SavedMoves>(key, { moves, version }),

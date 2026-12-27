@@ -198,7 +198,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
           </div>
           <div
             aria-hidden="true"
-            class="folder-reveal"
+            class="reveal"
             inert=""
           >
             <ul
@@ -344,7 +344,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
                 </div>
                 <div
                   aria-hidden="true"
-                  class="folder-reveal"
+                  class="reveal"
                   inert=""
                 >
                   <ul

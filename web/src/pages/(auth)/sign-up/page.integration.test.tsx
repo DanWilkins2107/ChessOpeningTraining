@@ -35,11 +35,13 @@ const typePassword = (password: string) =>
     target: { value: password },
   });
 
-const unmetRules = () =>
-  within(screen.getByRole('list', { name: 'Password needs' }))
+function unmetRules() {
+  act(() => screen.getByLabelText('Password').focus());
+  return within(screen.getByRole('list', { name: 'Password needs' }))
     .getAllByRole('listitem')
     .map((item) => item.textContent)
     .filter((text) => !text?.endsWith('(done)'));
+}
 
 it('sends a signed-in user home', async () => {
   // Given a signed-in user
