@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react';
+import { Board } from '../../../../../../elements/Board/Board';
+import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
+import { CARDS } from './elements/cards/cards.constants';
+import './CardPile.css';
+
+const ASKED_MS = 1700;
+const ANSWERED_MS = 1500;
+
+export function CardPile() {
+  const [still] = useState(prefersReducedMotion);
+  const [{ turn, answered }, setStep] = useState({ turn: 0, answered: still });
+
+  useEffect(() => {
+    if (still) return;
+    const timer = setTimeout(
+      () => setStep({ turn: answered ? turn + 1 : turn, answered: !answered }),
+      answered ? ANSWERED_MS : ASKED_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [still, turn, answered]);
+
+  return (
+    // Decorative, so screen readers and the tab key skip it.
+    <div className="card-pile" inert>
+      {CARDS.map((card, index) => {
+        const depth = (index + turn * (CARDS.length - 1)) % CARDS.length;
+        const tucked = turn > 0 && depth === CARDS.length - 1;
+        // A card keeps its answer while it moves to the back.
+        const showAnswer = tucked || (depth === 0 && answered);
+        return (
+          <div
+            key={index}
+            className="card-pile-card"
+            data-depth={depth}
+            data-tucked={tucked}
+          >
+            <Board
+              position={showAnswer ? card.answered : card.asked}
+              orientation={card.side}
+              animatePieces
+              showMoveHints={false}
+            />
+            <p className="card-pile-question">
+              {card.question}
+              <span className="card-pile-tick" data-shown={showAnswer}>
+                ✓
+              </span>
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
