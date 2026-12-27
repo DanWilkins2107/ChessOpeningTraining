@@ -8,7 +8,10 @@ import {
   wait,
 } from '../../../../tests-shared/playBoard';
 import { parsePgn } from '../../shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
-import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type {
+  RatingLevel,
+  ReadyMadeMoveTree,
+} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { Build } from './Build';
 
 const WHITE_TREE: ReadyMadeMoveTree = {
@@ -32,10 +35,7 @@ beforeEach(() => {
   return () => vi.useRealTimers();
 });
 
-const renderBuild = (
-  tree = WHITE_TREE,
-  level: 'under_800' | '800_to_1200' = '800_to_1200',
-) => {
+const renderBuild = (tree = WHITE_TREE, level: RatingLevel = '800_to_1500') => {
   const onNext = vi.fn();
   render(<Build level={level} tree={tree} onNext={onNext} />, {
     wrapper: MemoryRouter,
@@ -158,14 +158,17 @@ it('leads into training once every line is built', () => {
   expect(onNext).toHaveBeenCalledOnce();
 });
 
-it('stops after the first line for under 800', () => {
-  renderBuild(WHITE_TREE, 'under_800');
-  expect(screen.getByText('Open Game')).toBeInTheDocument();
+it.each(['new_to_chess', 'under_800'] as const)(
+  'stops after the first line for %s',
+  (level) => {
+    renderBuild(WHITE_TREE, level);
+    expect(screen.getByText('Open Game')).toBeInTheDocument();
 
-  buildFirstLine();
+    buildFirstLine();
 
-  expect(promptHeading()).toBe('Your move tree is ready');
-});
+    expect(promptHeading()).toBe('Your move tree is ready');
+  },
+);
 
 it('lets White move first when they play Black', () => {
   renderBuild(BLACK_TREE);

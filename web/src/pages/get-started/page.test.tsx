@@ -7,8 +7,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const pressNext = () =>
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+const pressButton = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name }));
 
 // Found by text, as searching the whole board by role each time is slow.
 const buildTree = () => {
@@ -32,8 +32,10 @@ it('goes from the welcome to signing up', () => {
   renderAt('/get-started');
   const seen = [[currentStep(), heading()]];
 
-  // When every step is finished
-  for (const finish of [pressNext, pressNext, buildTree, pressNext]) {
+  // When they pick a rating, then finish every other step
+  const pressNext = () => pressButton('Next');
+  const pickRating = () => pressButton('Under 800');
+  for (const finish of [pickRating, pressNext, buildTree, pressNext]) {
     finish();
     seen.push([currentStep(), heading()]);
   }
@@ -52,18 +54,48 @@ it('goes from the welcome to signing up', () => {
   );
 });
 
-it('suggests a tree for the rating the landing page asked for', () => {
+it('highlights the rating the landing page asked for', () => {
   // Given a rating in the URL
-  const memoryRouter = renderAt('/get-started?rating=over_1700');
 
-  // When they press Next twice
-  pressNext();
-  pressNext();
+  // When onboarding opens
+  renderAt('/get-started?rating=over_1500');
+
+  // Then only that rating is highlighted
+  expect(
+    screen
+      .getAllByRole('button', { pressed: true })
+      .map(({ textContent }) => textContent),
+  ).toEqual(['1500+']);
+});
+
+it.each([
+  ['New to Chess', 'new_to_chess'],
+  ['Under 800', 'under_800'],
+  ['800–1500', '800_to_1500'],
+  ['1500+', 'over_1500'],
+])('moves on when they pick %s', (label, level) => {
+  // Given the start of onboarding
+  const memoryRouter = renderAt('/get-started');
+
+  // When they pick a rating
+  pressButton(label);
+
+  // Then they are picking a tree, and the URL holds their rating
+  expect(pathOf(memoryRouter)).toBe(`/get-started?level=${level}&step=pick`);
+});
+
+it('suggests a tree for their rating', () => {
+  // Given a rating in the URL
+  const memoryRouter = renderAt('/get-started?rating=over_1500');
+
+  // When they confirm it and press Next
+  pressButton('1500+');
+  pressButton('Next');
 
   // Then they build a tree for that rating, and the URL holds their answers
   expect(screen.getByText(/^Sicilian Najdorf/)).toBeInTheDocument();
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?rating=over_1700&level=over_1700&step=build&tree=najdorf',
+    '/get-started?rating=over_1500&level=over_1500&step=build&tree=najdorf',
   );
 });
 

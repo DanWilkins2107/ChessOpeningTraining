@@ -10,7 +10,7 @@ import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
 import './Build.css';
 
 // Several replies to one move is too much this early on.
-const FIRST_LINE_ONLY: string[] = ['new_to_chess', 'under_800'];
+const FIRST_LINE_ONLY: RatingLevel[] = ['new_to_chess', 'under_800'];
 
 type BuildProps = {
   level: RatingLevel;

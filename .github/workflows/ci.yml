@@ -16,6 +16,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # Stops outgoing connections taking the test Supabase stack's ports
+      # (supabase/.env.test) before it starts.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54621,54622,54624
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
