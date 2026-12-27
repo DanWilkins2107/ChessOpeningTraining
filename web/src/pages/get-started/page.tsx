@@ -31,6 +31,7 @@ export function GetStarted() {
       >
         {progress.step === 'welcome' && (
           <Welcome
+            alreadyAsked={params.has('rating')}
             level={progress.level}
             onNext={(level) => goTo('pick', { level })}
           />
