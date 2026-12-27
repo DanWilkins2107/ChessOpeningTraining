@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
-import { playMove } from '../../../../../../elements/playMove/playMove';
-import { showMove } from '../../../../../../elements/showMove/showMove';
-import { currentQuestion } from '../../../../../../shared/currentQuestion/currentQuestion';
-import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
-import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
-import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { playMove } from '../../../../../../../../elements/playMove/playMove';
+import { showMove } from '../../../../../../../../elements/showMove/showMove';
+import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
+import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
+import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
+import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 import { isSplit } from '../../shared/isSplit/isSplit';
 
 const PLAYED_PAUSE_MS = 700;
