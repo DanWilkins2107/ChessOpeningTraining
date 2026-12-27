@@ -40,6 +40,15 @@ it('reports what is typed', () => {
   expect(onComment).toHaveBeenCalledExactlyOnceWith('Best by test');
 });
 
+it('keeps its text when the comment is refused', () => {
+  const onComment = renderBox(['e4'], 'Best');
+  onComment.mockReturnValue('size');
+
+  fireEvent.change(box(), { target: { value: 'Best by test' } });
+
+  expect(box()).toHaveValue('Best');
+});
+
 it('is greyed out at the start, where there is no move', () => {
   renderBox([]);
 

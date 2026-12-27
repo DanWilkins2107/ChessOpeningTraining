@@ -3,13 +3,15 @@ import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMe
 import { maxCommentLength } from '../../../../../../../../../../../../shared/maxCommentLength/maxCommentLength';
 import { firstPly } from '../../../../shared/firstPly/firstPly';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
 import './CommentBox.css';
 
 type CommentBoxProps = {
   line: string[];
   startFen?: string | null;
   comment: string;
-  onComment: (text: string) => void;
+  // Returns the cap the comment would break, if it was refused.
+  onComment: (text: string) => MovesCap | void;
   inputRef?: RefObject<HTMLTextAreaElement | null>;
 };
 
@@ -41,8 +43,8 @@ export function CommentBox({
         placeholder={san ? 'Add a comment…' : 'Pick a move to comment on it'}
         value={text}
         onChange={(event) => {
-          setText(event.target.value);
-          onComment(event.target.value);
+          const refused = onComment(event.target.value);
+          if (!refused) setText(event.target.value);
         }}
       />
       {text.length >= maxCommentLength && (
