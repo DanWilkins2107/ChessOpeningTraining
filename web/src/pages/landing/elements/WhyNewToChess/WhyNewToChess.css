@@ -5,9 +5,18 @@
   gap: 4rem;
   padding-block: 4rem;
   text-align: left;
+  animation: why-new-to-chess-in 400ms ease-out;
+}
+
+@keyframes why-new-to-chess-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
 }
 
 .why-new-to-chess-text h2 {
+  margin-bottom: var(--gap-lg);
   font-size: clamp(1.75rem, 3.6vw, 2.625rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -25,5 +34,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gap-xl);
     padding-block: var(--gap-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-new-to-chess {
+    animation: none;
   }
 }
