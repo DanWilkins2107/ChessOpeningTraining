@@ -23,16 +23,18 @@ it.each([
 
 it.each([
   ['', undefined],
-  ['rating=over_1700', 'over_1700'],
+  ['rating=over_1500', 'over_1500'],
   ['rating=nonsense', undefined],
-  ['rating=over_1700&level=under_800', 'under_800'],
-  ['rating=over_1700&level=nonsense', 'over_1700'],
+  ['rating=over_1500&level=under_800', 'under_800'],
+  ['rating=over_1500&level=nonsense', 'over_1500'],
 ])('reads the level from "%s" as %s', (search, level) => {
   expect(progressAt(search)).toEqual({ step: 'welcome', level });
 });
 
 it('finds the picked tree', () => {
-  expect(progressAt('step=build&level=under_800&tree=london')).toMatchObject({
-    tree: { name: 'London System' },
+  expect(
+    progressAt('step=build&level=under_800&tree=scholars_mate'),
+  ).toMatchObject({
+    tree: { name: "Stopping Scholar's Mate" },
   });
 });
