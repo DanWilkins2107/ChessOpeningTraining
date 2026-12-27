@@ -36,79 +36,6 @@
   order: 2;
 }
 
-/* Move tree */
-.growing-tree {
-  display: block;
-  width: 100%;
-}
-
-.growing-tree path {
-  fill: none;
-  stroke: color-mix(in srgb, var(--accent) 45%, var(--surface-page));
-  stroke-width: 2.5;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.growing-tree g {
-  opacity: 0;
-}
-
-.growing-tree rect {
-  fill: var(--surface-raised);
-  stroke: var(--border);
-  stroke-width: 1.5;
-}
-
-.growing-tree text {
-  fill: var(--ink);
-  font-size: 17px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.growing-tree [data-yours='true'] rect {
-  fill: var(--accent);
-  stroke: var(--accent);
-}
-
-.growing-tree [data-yours='true'] text {
-  fill: var(--surface-raised);
-}
-
-.growing-tree [data-col='1'] {
-  --delay: 400ms;
-}
-.growing-tree [data-col='2'] {
-  --delay: 900ms;
-}
-.growing-tree [data-col='3'] {
-  --delay: 1400ms;
-}
-.growing-tree [data-col='4'] {
-  --delay: 1900ms;
-}
-
-.growing-tree[data-seen='true'] path {
-  animation: grow-branch 500ms var(--delay, 0ms) ease-out forwards;
-}
-
-.growing-tree[data-seen='true'] g {
-  animation: show-move 300ms calc(var(--delay, 0ms) + 300ms) ease-out forwards;
-}
-
-@keyframes grow-branch {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes show-move {
-  to {
-    opacity: 1;
-  }
-}
-
 /* Training */
 .training-demo {
   display: grid;
@@ -217,11 +144,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .growing-tree path,
-  .growing-tree g,
   .daily-run-lines span {
     animation: none !important;
     opacity: 1;
-    stroke-dashoffset: 0;
   }
 }

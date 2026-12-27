@@ -1,23 +1,14 @@
 import { Link } from 'react-router-dom';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
+import { MoveTreeSection } from '../MoveTreeSection/MoveTreeSection';
 import { DailyRun } from './DailyRun';
-import { GrowingTree } from './GrowingTree';
 import { TrainingDemo } from './TrainingDemo';
 import './HowItWorks.css';
 
 export function HowItWorks() {
   return (
     <div className="how">
-      <section className="how-row">
-        <div className="how-text">
-          <h2>Build your move tree</h2>
-          <p>
-            Add the moves you want to play, and your answer to each reply. It
-            branches as you go.
-          </p>
-        </div>
-        <GrowingTree />
-      </section>
+      <MoveTreeSection />
 
       <section className="how-row how-row-flip">
         <div className="how-text">
