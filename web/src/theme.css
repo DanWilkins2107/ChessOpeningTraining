@@ -28,6 +28,12 @@
   --result-black: #3a3a3a;
   --result-black-ink: #ffffff;
 
+  /* 800–1500: a trap, with the knight that springs it in the shadows. */
+  --why-trap-surface: #a33a26;
+  --why-trap-shadow: #8a2d1c;
+  --why-trap-ink: #ffffff;
+  --why-trap-ink-muted: #ffd9cc;
+
   --gap-2xs: 0.125rem;
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;

@@ -1,13 +1,17 @@
 import type { ComponentType } from 'react';
 import type { RatingLevel } from '../../router.constants';
-import { ForgetDemo } from './elements/ForgetDemo';
 import { LevelList } from './elements/LevelList';
 import { OnePieceDemo } from './elements/OnePieceDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
 import { TrapDemo } from './elements/TrapDemo';
 import './WhySection.css';
 
-type Why = { answer: string; body: string[]; Demo: ComponentType };
+type Why = {
+  answer: string;
+  body: string[];
+  Demo: ComponentType;
+  theme?: string;
+};
 
 const GENERAL: Why = {
   answer: 'So your moves are there when you need them.',
@@ -27,23 +31,16 @@ const BY_LEVEL: Record<string, Why> = {
     ],
     Demo: OnePieceDemo,
   },
-  '/800-1200': {
-    answer: 'So you stop losing to the same early traps.',
+  '/800-1500': {
+    answer: 'So you stop falling for the same traps.',
     body: [
-      'You’ve met this one: the knight jumps to g5, you take back on d5, and the game is as good as over.',
-      'Add the right reply once, then practise it until you play it without panicking.',
+      'You’ve met this one. The knight jumps to g5, you take back on d5, and two moves later your king is out in the open.',
+      'Add the right reply to your moves, and we’ll keep setting the trap until you answer it without thinking.',
     ],
     Demo: TrapDemo,
+    theme: 'trap',
   },
-  '/1200-1700': {
-    answer: 'So you still know your lines mid-game.',
-    body: [
-      'You’ve watched the video and you’ve read the course. Then it’s move five, the clock’s running, and it’s gone.',
-      'Here you play your lines from memory instead of reading them. The moves you miss come back more often.',
-    ],
-    Demo: ForgetDemo,
-  },
-  '/1700-plus': {
+  '/1500-plus': {
     answer: 'So a big repertoire stays sharp.',
     body: [
       'Learning a new line is the easy part. Keeping the other forty fresh is the work.',
@@ -54,9 +51,10 @@ const BY_LEVEL: Record<string, Why> = {
 };
 
 export function WhySection({ level }: { level?: RatingLevel }) {
-  const { answer, body, Demo } = level ? BY_LEVEL[level.path] : GENERAL;
+  const { answer, body, Demo, theme } =
+    (level && BY_LEVEL[level.path]) || GENERAL;
   return (
-    <div className="why" key={level?.path}>
+    <div className="why" key={level?.path} data-why-theme={theme}>
       <div className="why-text">
         <h2>
           <span>Why should you use Chess Opening Training?</span> {answer}

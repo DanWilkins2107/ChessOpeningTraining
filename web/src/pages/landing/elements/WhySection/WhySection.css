@@ -90,58 +90,6 @@
   stroke: var(--surface-raised);
 }
 
-.why-ways {
-  display: grid;
-  gap: var(--gap-sm);
-}
-.why-ways p {
-  opacity: 0.45;
-  transition: opacity 300ms ease;
-}
-.why-ways [data-now='true'] {
-  opacity: 1;
-}
-.why-ways b {
-  margin-right: var(--gap-xs);
-}
-.why-ways [data-way='falls'] b {
-  color: var(--danger);
-}
-.why-ways [data-way='answers'] b {
-  color: var(--accent);
-}
-
-.why-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--gap-sm);
-  margin-bottom: var(--gap-xs);
-}
-.why-line small {
-  color: var(--ink-muted);
-  font-size: inherit;
-}
-.why-line span {
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.why-line [data-played='true'] {
-  opacity: 1;
-}
-.why-line [data-gap='true'] {
-  min-width: 2rem;
-  padding-inline: var(--gap-sm);
-  border-radius: var(--radius-sm);
-  background: var(--highlight);
-  font-weight: 700;
-  text-align: center;
-  opacity: 1;
-}
-.why-line [data-gap='true'][data-played='true'] {
-  background: var(--accent);
-  color: var(--surface-raised);
-}
-
 .why-repertoire {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -227,5 +175,88 @@
 @media (prefers-reduced-motion: reduce) {
   .why {
     animation: none;
+  }
+}
+
+/* 800–1500: the trap */
+html:has([data-why-theme='trap']) {
+  overflow-x: clip;
+}
+.landing-why:has([data-why-theme='trap']) {
+  position: relative;
+  isolation: isolate;
+  color: var(--why-trap-ink);
+}
+/* The section sits in a centred column, so these reach the screen's edges. */
+.landing-why:has([data-why-theme='trap'])::before,
+.landing-why:has([data-why-theme='trap'])::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--why-trap-surface);
+}
+.landing-why:has([data-why-theme='trap'])::after {
+  background: var(--why-trap-shadow);
+  mask: url('../../../../shared/pieces/bN.svg') calc(50% - 14rem) 40% / auto
+    135% no-repeat;
+}
+[data-why-theme='trap'] h2 span {
+  color: var(--why-trap-ink-muted);
+}
+
+.why-trap-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--danger);
+  stroke: var(--danger);
+  stroke-width: 0.17;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.why-trap-arrow[data-arrow='a5c4'] {
+  fill: var(--highlight);
+  stroke: var(--highlight);
+}
+.why-trap figcaption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+}
+.why-trap figcaption p {
+  padding: var(--gap-sm) var(--gap-md) var(--gap-md);
+  border-radius: var(--radius-md);
+  background: var(--why-trap-shadow);
+  color: var(--why-trap-ink-muted);
+  box-shadow: inset 0 0 0 1px var(--why-trap-surface);
+  font-size: var(--text-md);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.why-trap figcaption [data-now='true'] {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink);
+}
+.why-trap small,
+.why-trap b {
+  display: block;
+}
+.why-trap b {
+  font-size: var(--text-lg);
+}
+.why-trap [data-now='true'][data-way='falls'] b {
+  color: var(--danger);
+}
+.why-trap [data-now='true'][data-way='answers'] b {
+  color: var(--accent);
+}
+@media (width <= 760px) {
+  .landing-why:has([data-why-theme='trap'])::after {
+    mask-position: 50% 1rem;
+    mask-size: 34rem;
   }
 }
