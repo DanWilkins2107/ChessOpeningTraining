@@ -1,4 +1,5 @@
 import { HomeCard } from '../../../../../../shared/HomeCard/HomeCard';
+import { movesTodayText } from '../../../../../../shared/movesTodayText/movesTodayText';
 import { TRAIN_ROUTE_PATH } from '../../../../../train/router.constants';
 import { TRAIN_CARD_HEADING } from './TrainCard.constants';
 
@@ -9,8 +10,7 @@ type TrainCardProps = {
 
 function progressText(days: number | null, movesToday: number) {
   if (days === null) return 'Get started by training your moves';
-  if (days === 0)
-    return `${movesToday} ${movesToday === 1 ? 'move' : 'moves'} trained today`;
+  if (days === 0) return movesTodayText(movesToday);
   if (days === 1) return 'Last trained yesterday';
   return `Last trained ${days} days ago`;
 }

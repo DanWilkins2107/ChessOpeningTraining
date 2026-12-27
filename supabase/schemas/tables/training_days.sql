@@ -7,7 +7,8 @@ create table public.training_days (
 );
 
 revoke all on table public.training_days from anon, authenticated;
--- Accessed by functions: none
+-- Accessed by functions:
+--   get_training_history (invoker)
 
 grant select on table public.training_days to authenticated;
 create policy "Owners read their training days" on public.training_days
