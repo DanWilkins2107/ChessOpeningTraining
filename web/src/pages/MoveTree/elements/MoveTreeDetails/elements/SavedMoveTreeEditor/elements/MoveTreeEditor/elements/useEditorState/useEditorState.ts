@@ -7,6 +7,13 @@ import type { NewTreeState } from '../../shared/NewTreeState/NewTreeState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { useAutosave } from './elements/useAutosave/useAutosave';
+import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
+
+const atStart = (tree: EditorState['tree']): EditorState => ({
+  tree,
+  path: [],
+  ply: 0,
+});
 
 const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
   openAtLastMove: z.literal(true),
@@ -15,24 +22,46 @@ const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
 export function useEditorState(
   saved: SavedMoves,
   save: (edited: SavedMoves) => Promise<number>,
-): [EditorState, SetEditorState] {
+  fetchVersion: () => Promise<number>,
+) {
   const openAtLastMove = newTreeStateSchema.safeParse(
     useLocation().state,
   ).success;
   const [state, setShownState] = useState(() => {
-    const atStart: EditorState = { tree: saved.moves, path: [], ply: 0 };
-    return openAtLastMove ? goToEnd(atStart) : atStart;
+    const start = atStart(saved.moves);
+    return openAtLastMove ? goToEnd(start) : start;
   });
-  const autosave = useAutosave(saved.version, save);
+  const { line, position } = useCurrentPosition(state);
+  const { lock, autosave, retry, overwrite, revert } = useAutosave(
+    saved,
+    save,
+    fetchVersion,
+  );
   // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
 
-  const setState: SetEditorState = (update) => {
-    const next = update(latest.current);
-    if (next.tree !== latest.current.tree) autosave(next.tree);
+  const show = (next: EditorState) => {
     latest.current = next;
     setShownState(next);
   };
 
-  return [state, setState];
+  const setState: SetEditorState = (update) => {
+    const next = update(latest.current);
+    if (next.tree !== latest.current.tree) {
+      if (lock) return;
+      autosave(next.tree);
+    }
+    show(next);
+  };
+
+  return {
+    state,
+    setState,
+    line,
+    position,
+    lock,
+    retrySave: () => retry(latest.current.tree),
+    overwriteSaved: () => overwrite(latest.current.tree),
+    revertToSaved: () => show(atStart(revert())),
+  };
 }

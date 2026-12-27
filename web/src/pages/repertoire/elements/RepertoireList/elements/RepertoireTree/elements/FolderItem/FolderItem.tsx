@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from '../../../../../../../../shared/FolderChildren/FolderChildren';
-import { FolderReveal } from '../../../../../../../../shared/FolderReveal/FolderReveal';
+import { Reveal } from '../../../../../../../../shared/Reveal/Reveal';
 import { FolderToggle } from '../../../../../../../../shared/FolderToggle/FolderToggle';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
@@ -74,7 +74,7 @@ export function FolderItem({
           />
         </RepertoireRow>
       </div>
-      <FolderReveal open={expanded}>
+      <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>
           {naming && (
             <li>
@@ -108,7 +108,7 @@ export function FolderItem({
               />
             ))}
         </FolderChildren>
-      </FolderReveal>
+      </Reveal>
     </li>
   );
 }
