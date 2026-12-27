@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { z } from '../../../../../../../../../../z';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditNow } from '../../shared/EditNow/EditNow';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { MovesCap } from '../../shared/MovesCap/MovesCap';
+import type { NewTreeState } from '../../shared/NewTreeState/NewTreeState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
+import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { brokenCap } from './elements/brokenCap/brokenCap';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
@@ -12,6 +16,10 @@ const atStart = (tree: EditorState['tree']): EditorState => ({
   tree,
   path: [],
   ply: 0,
+});
+
+const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
+  openAtLastMove: z.literal(true),
 });
 
 type ShownCapError = {
@@ -26,7 +34,13 @@ export function useEditorState(
   fetchVersion: () => Promise<number>,
   startFen?: string | null,
 ) {
-  const [state, setShownState] = useState(() => atStart(saved.moves));
+  const openAtLastMove = newTreeStateSchema.safeParse(
+    useLocation().state,
+  ).success;
+  const [state, setShownState] = useState(() => {
+    const start = atStart(saved.moves);
+    return openAtLastMove ? goToEnd(start) : start;
+  });
   const { line, position } = useCurrentPosition(state, startFen);
   const {
     lock,

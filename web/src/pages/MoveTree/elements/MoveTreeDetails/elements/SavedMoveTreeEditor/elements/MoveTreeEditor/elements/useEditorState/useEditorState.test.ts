@@ -1,5 +1,6 @@
 import { PostgrestError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
   leaves,
@@ -27,8 +28,10 @@ const add = (san: string) => (current: EditorState) => ({
 it('builds each edit on the one before, even between renders', async () => {
   // Given an editor on 1. e4
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  const { result } = renderHook(() =>
-    useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 3),
+  const { result } = renderHook(
+    () =>
+      useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 3),
+    { wrapper: MemoryRouter },
   );
 
   // When two edits are made before it renders again
@@ -48,8 +51,9 @@ it('builds each edit on the one before, even between renders', async () => {
 function renderFullState() {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
   const full = leaves(1000);
-  const { result } = renderHook(() =>
-    useEditorState({ moves: full, version: 3 }, save, async () => 3),
+  const { result } = renderHook(
+    () => useEditorState({ moves: full, version: 3 }, save, async () => 3),
+    { wrapper: MemoryRouter },
   );
   return { result, save, full };
 }
@@ -114,8 +118,10 @@ async function renderLockedState() {
       hint: '',
     }),
   );
-  const { result } = renderHook(() =>
-    useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 8),
+  const { result } = renderHook(
+    () =>
+      useEditorState({ moves: [move('e4')], version: 3 }, save, async () => 8),
+    { wrapper: MemoryRouter },
   );
   act(() =>
     result.current.setState((current) => ({
@@ -192,8 +198,10 @@ it('clears a cap error on reverting', async () => {
       hint: '',
     }),
   );
-  const { result } = renderHook(() =>
-    useEditorState({ moves: leaves(999), version: 3 }, save, async () => 8),
+  const { result } = renderHook(
+    () =>
+      useEditorState({ moves: leaves(999), version: 3 }, save, async () => 8),
+    { wrapper: MemoryRouter },
   );
   act(() => {
     result.current.setState(add('d4'));
