@@ -12,7 +12,7 @@ export function NothingToTrain() {
         disabled={false}
         onClick={() => void navigate(REPERTOIRE_ROUTE_PATH)}
       >
-        Go to repertoire
+        Go to move trees
       </Button>
     </EmptyRepertoireCard>
   );
