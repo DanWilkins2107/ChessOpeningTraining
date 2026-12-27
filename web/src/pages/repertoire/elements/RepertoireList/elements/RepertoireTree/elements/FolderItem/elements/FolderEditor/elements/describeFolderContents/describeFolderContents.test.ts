@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { buildRepertoireFolder } from '../../../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
-import { folderContents } from './folderContents';
+import { describeFolderContents } from './describeFolderContents';
 
 const folderIn = (parent_id: string | null, id: string) =>
   buildRepertoireFolder({ id, parent_id });
@@ -25,7 +25,7 @@ it('counts everything inside at any depth, and nothing outside', () => {
   ];
 
   // When its contents are counted
-  const contents = folderContents('top', folders, moveTrees);
+  const contents = describeFolderContents('top', folders, moveTrees);
 
   // Then only what is inside counts
   expect(contents).toBe('2 subfolders and 2 move trees');
@@ -44,7 +44,7 @@ it.each([
   const moveTrees = trees.map((id) => treeIn('top', id));
 
   // When its contents are counted
-  const contents = folderContents('top', folders, moveTrees);
+  const contents = describeFolderContents('top', folders, moveTrees);
 
   // Then it names only what is there
   expect(contents).toBe(says);

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ConfirmDeleteFolder } from './elements/ConfirmDeleteFolder/ConfirmDeleteFolder';
-import { folderContents } from './elements/folderContents/folderContents';
+import { describeFolderContents } from './elements/describeFolderContents/describeFolderContents';
 import type { FolderEdit } from '../../shared/FolderEdit/FolderEdit';
 import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import type { RepertoireFolder } from '../../../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
@@ -12,7 +12,7 @@ type FolderEditorProps = {
   folders: RepertoireFolder[];
   moveTrees: RepertoireMoveTree[];
   expanded: boolean;
-  onSaved: () => Promise<unknown>;
+  onRenamedOrDeleted: () => Promise<unknown>;
   onClose: () => void;
   // The folder's row, shown when it isn't being edited.
   children: ReactNode;
@@ -24,7 +24,7 @@ export function FolderEditor({
   folders,
   moveTrees,
   expanded,
-  onSaved,
+  onRenamedOrDeleted,
   onClose,
   children,
 }: FolderEditorProps) {
@@ -34,7 +34,7 @@ export function FolderEditor({
         id={id}
         name={name}
         expanded={expanded}
-        onRenamed={onSaved}
+        onRenamed={onRenamedOrDeleted}
         onClose={onClose}
       />
     );
@@ -44,8 +44,8 @@ export function FolderEditor({
       <ConfirmDeleteFolder
         id={id}
         name={name}
-        contents={folderContents(id, folders, moveTrees)}
-        onDeleted={onSaved}
+        contents={describeFolderContents(id, folders, moveTrees)}
+        onDeleted={onRenamedOrDeleted}
         onClose={onClose}
       />
     );

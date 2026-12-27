@@ -14,7 +14,7 @@ describe('FolderEditor', () => {
           folders={[]}
           moveTrees={[]}
           expanded={false}
-          onSaved={() => Promise.resolve()}
+          onRenamedOrDeleted={() => Promise.resolve()}
           onClose={() => {}}
         >
           row

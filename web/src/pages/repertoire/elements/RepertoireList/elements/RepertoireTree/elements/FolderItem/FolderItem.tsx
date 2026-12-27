@@ -90,7 +90,7 @@ export function FolderItem({
           folders={folders}
           moveTrees={moveTrees}
           expanded={expanded}
-          onSaved={refetch}
+          onRenamedOrDeleted={refetch}
           onClose={() => setEditing('done')}
         >
           {row}
