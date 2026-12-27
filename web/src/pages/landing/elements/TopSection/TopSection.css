@@ -2,12 +2,12 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
-  gap: 4rem;
-  padding-block: var(--gap-xl) 4rem;
+  gap: var(--gap-2xl);
+  padding-block: var(--gap-xl) var(--gap-2xl);
 }
 
 .top-section-tagline {
-  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+  font-size: var(--text-hero);
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -17,16 +17,16 @@
   max-width: 28rem;
   margin-block: var(--gap-md) var(--gap-xl);
   color: var(--ink-muted);
-  font-size: 1.125rem;
+  font-size: var(--text-hero-body);
 }
 
 .top-section-start {
   display: inline-block;
-  padding: 0.875rem var(--gap-xl);
+  padding: var(--gap-md) var(--gap-xl);
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--surface-raised);
-  font-size: 1.125rem;
+  font-size: var(--text-hero-body);
   font-weight: 700;
   text-decoration: none;
 }
