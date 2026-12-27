@@ -1,5 +1,5 @@
 import { IconButton } from '../IconButton/IconButton';
-import { PencilIcon } from './elements/PencilIcon/PencilIcon';
+import { PencilIcon } from '../PencilIcon/PencilIcon';
 import { useRefocus } from '../useRefocus/useRefocus';
 
 type RenameButtonProps = {
