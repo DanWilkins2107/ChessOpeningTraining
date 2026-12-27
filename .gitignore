@@ -19,3 +19,8 @@ npm-debug.log*
 
 # Built by npm run db:types
 supabase/database.types.ts
+
+# Terraform's working files. State can hold secrets.
+.terraform
+*.tfstate
+*.tfstate.*

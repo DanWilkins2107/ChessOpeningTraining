@@ -1,5 +1,4 @@
-// fallow-ignore-file unused-file -- 58d97b81 2027-01-29 landed ahead of onboarding's move tree picker (58d97b81), its first consumer.
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 
 const TOKENS = /\{([^}]*)\}|\d+\.+|[()]|[^\s(){}]+/g;
 const MOVE_NUMBER = /^\d+\.+$/;
