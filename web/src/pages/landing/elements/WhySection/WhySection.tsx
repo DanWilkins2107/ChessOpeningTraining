@@ -1,21 +1,29 @@
 import type { ComponentType } from 'react';
 import type { RatingLevel } from '../../router.constants';
 import { ForgetDemo } from './elements/ForgetDemo';
-import { LevelList } from './elements/LevelList';
 import { OnePieceDemo } from './elements/OnePieceDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
+import { SameStartDemo } from './elements/SameStartDemo';
 import { TrapDemo } from './elements/TrapDemo';
 import './WhySection.css';
 
-type Why = { answer: string; body: string[]; Demo: ComponentType };
+// `theme` names a [data-why-theme] block in theme.css, which sets the band's
+// background, text and accent colours. Leave it out for the plain page colours.
+type Why = {
+  answer: string;
+  body: string[];
+  Demo: ComponentType;
+  theme?: string;
+};
 
 const GENERAL: Why = {
-  answer: 'So your moves are there when you need them.',
+  answer: 'Every game starts with the opening.',
   body: [
-    'You choose the openings. We play the other side until you know your moves without thinking.',
-    'What trips people up depends on their rating. Which one sounds like you?',
+    'And it’s the part you can get ready before you sit down to play.',
+    'Choose the openings you like, and we’ll train you until your first moves come without thinking.',
   ],
-  Demo: LevelList,
+  Demo: SameStartDemo,
+  theme: 'general',
 };
 
 const BY_LEVEL: Record<string, Why> = {
@@ -54,18 +62,20 @@ const BY_LEVEL: Record<string, Why> = {
 };
 
 export function WhySection({ level }: { level?: RatingLevel }) {
-  const { answer, body, Demo } = level ? BY_LEVEL[level.path] : GENERAL;
+  const { answer, body, Demo, theme } = level ? BY_LEVEL[level.path] : GENERAL;
   return (
-    <div className="why" key={level?.path}>
-      <div className="why-text">
-        <h2>
-          <span>Why should you use Chess Opening Training?</span> {answer}
-        </h2>
-        {body.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+    <div className="why-band" data-why-theme={theme}>
+      <div className="why" key={level?.path}>
+        <div className="why-text">
+          <h2>
+            <span>Why should you use Chess Opening Training?</span> {answer}
+          </h2>
+          {body.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <Demo />
       </div>
-      <Demo />
     </div>
   );
 }

@@ -63,6 +63,25 @@
   --header-height: 3.5rem;
 }
 
+/* Landing page "why" section: the plain look, then one block per version that
+   has its own background. */
+.why-band {
+  --why-surface: var(--surface-page);
+  --why-pattern: transparent;
+  --why-ink: var(--ink);
+  --why-ink-muted: var(--ink-muted);
+  --why-accent: var(--accent);
+  --why-accent-ink: var(--surface-raised);
+}
+[data-why-theme='general'] {
+  --why-surface: #1d4a36;
+  --why-pattern: rgb(255 255 255 / 3%);
+  --why-ink: #ffffff;
+  --why-ink-muted: #bfd8cb;
+  --why-accent: #ffbf1f;
+  --why-accent-ink: #4f3824;
+}
+
 *,
 *::before,
 *::after {

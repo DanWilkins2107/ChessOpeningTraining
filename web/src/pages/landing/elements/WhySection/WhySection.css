@@ -1,3 +1,28 @@
+/* Full-width band behind the section. Each version's theme sets the colours. */
+.why-band {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 80vh;
+  color: var(--why-ink);
+}
+.why-band::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: repeating-conic-gradient(
+      var(--why-pattern) 0 25%,
+      transparent 0 50%
+    )
+    50% 0 / 20rem 20rem var(--why-surface);
+  transition: background-color 500ms ease;
+}
+/* 100vw includes the scrollbar, so the band would scroll sideways. */
+:root:has(.why-band) {
+  overflow-x: clip;
+}
+
 .why {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -24,7 +49,11 @@
 }
 .why-text h2 span {
   display: block;
-  color: var(--ink-muted);
+  margin-bottom: var(--gap-sm);
+  color: var(--why-ink-muted);
+  font-size: 0.6em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   font-weight: 500;
 }
 .why-text p {
@@ -52,7 +81,6 @@
 }
 
 .why-goals,
-.why-levels,
 .why-repertoire {
   margin: 0;
   padding: 0;
@@ -179,32 +207,59 @@
   height: 100%;
 }
 
-.why-levels a {
+.why-games {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--gap-md);
-  padding: var(--gap-md) var(--gap-sm);
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  text-decoration: none;
-}
-.why-levels a:hover {
-  background: var(--surface-muted);
-}
-.why-levels li + li {
-  border-top: 1px solid var(--border);
-}
-.why-levels img {
-  width: var(--size-xl);
-}
-.why-levels-problem {
-  font-size: 1.125rem;
+  gap: var(--gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-weight: 600;
 }
-.why-levels-rating {
-  color: var(--ink-muted);
+.why-games li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--gap-sm);
+  align-items: center;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.why-games [data-shown='true'] {
+  opacity: 1;
+}
+.why-games span {
+  display: flex;
+  gap: var(--gap-sm);
   white-space: nowrap;
+}
+.why-games i {
+  font-style: normal;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.why-games [data-played='true'] {
+  opacity: 1;
+}
+.why-games-start {
+  min-width: 11.5rem;
+  padding: var(--gap-xs) var(--gap-md);
+  border-radius: var(--radius-pill);
+  background: var(--why-accent);
+  color: var(--why-accent-ink);
+}
+.why-games-rest {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, black 55%, transparent);
+}
+.why-games .why-games-heads {
+  opacity: 1;
+  color: var(--why-ink-muted);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.why-games-heads .why-games-start {
+  padding-block: 0;
+  background: none;
+  color: inherit;
 }
 
 @media (width <= 760px) {
@@ -218,10 +273,6 @@
   }
   .why-repertoire {
     gap: var(--gap-sm);
-  }
-  .why-levels a {
-    gap: var(--gap-sm);
-    padding-inline: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
