@@ -1,9 +1,14 @@
 import type { ComponentType } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { RatingLevel } from '../../router.constants';
+import { Backdrop } from './elements/Backdrop';
+import { ClimbDemo } from './elements/ClimbDemo';
 import { LevelList } from './elements/LevelList';
 import { OnePieceDemo } from './elements/OnePieceDemo';
+import { PatternsDemo } from './elements/PatternsDemo';
 import { RepertoireDemo } from './elements/RepertoireDemo';
 import { TrapDemo } from './elements/TrapDemo';
+import { TreeDemo } from './elements/TreeDemo';
 import './WhySection.css';
 
 type Why = {
@@ -56,13 +61,26 @@ const BY_LEVEL: Record<string, Why> = {
   },
 };
 
+// Prototype only: ?option= swaps what sits beside the New to Chess prose.
+const NEW_TO_CHESS_OPTIONS: Record<string, ComponentType> = {
+  patterns: PatternsDemo,
+  tree: TreeDemo,
+  climb: ClimbDemo,
+  background: Backdrop,
+};
+
 export function WhySection({ level }: { level?: RatingLevel }) {
+  const [params] = useSearchParams();
   const {
     question = 'Why should you use Chess Opening Training?',
     answer,
     body,
-    Demo,
+    Demo: LevelDemo,
   } = level ? BY_LEVEL[level.path] : GENERAL;
+  const Demo =
+    level?.path === '/new-to-chess'
+      ? NEW_TO_CHESS_OPTIONS[params.get('option') ?? 'patterns']
+      : LevelDemo;
   return (
     <div className="why" key={level?.path} data-prose={!Demo}>
       <div className="why-text">

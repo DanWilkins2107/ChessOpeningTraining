@@ -241,3 +241,148 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
+
+/* New to Chess options, picked with ?option= while prototyping. */
+.why-attack {
+  position: absolute;
+  inset: 0;
+  animation: why-fade 300ms 250ms ease-out backwards;
+}
+.why-attack rect {
+  fill: var(--highlight);
+  opacity: 0.75;
+}
+.why-attack line {
+  stroke: var(--danger);
+  stroke-width: 0.14;
+  stroke-linecap: round;
+}
+.why-patterns figcaption {
+  min-height: 3.5rem;
+}
+@keyframes why-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.why-tree {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.why-tree path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: why-grow 500ms ease-out backwards;
+}
+.why-tree g {
+  animation: why-fade 400ms ease-out backwards;
+}
+.why-tree rect {
+  fill: var(--surface-raised);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.why-tree text {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.why-tree [data-root='true'] rect {
+  fill: var(--accent);
+}
+.why-tree [data-root='true'] text {
+  fill: var(--surface-raised);
+}
+@keyframes why-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.why-climb {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--gap-sm);
+}
+.why-climb div {
+  animation: why-in 500ms ease-out backwards;
+}
+.why-climb img {
+  display: block;
+  width: 100%;
+}
+.why-climb span {
+  display: block;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(var(--accent), var(--accent-surface));
+}
+
+/* The backdrop is placed against the section, so .why can't hold a transform. */
+.why:has(.why-backdrop) {
+  animation: none;
+}
+.landing-why:has(.why-backdrop) {
+  position: relative;
+  isolation: isolate;
+}
+html:has(.why-backdrop) {
+  overflow-x: clip;
+}
+.why-backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  overflow: hidden;
+  transform: translateX(-50%);
+  background: var(--accent-surface);
+}
+.why-backdrop > div {
+  position: absolute;
+  top: 50%;
+  left: 48%;
+  width: max(52rem, 60vw);
+  transform: translateY(-50%) rotate(-12deg);
+}
+.why-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--accent-surface) 46%,
+    transparent 85%
+  );
+  content: '';
+}
+
+@media (width <= 760px) {
+  .why:has(.why-backdrop) {
+    padding-bottom: 20rem;
+  }
+  .why-backdrop > div {
+    top: auto;
+    bottom: -14rem;
+    left: 5%;
+    width: 34rem;
+    transform: rotate(-12deg);
+  }
+  .why-backdrop::after {
+    background: linear-gradient(var(--accent-surface) 50%, transparent 85%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-attack,
+  .why-tree *,
+  .why-climb div {
+    animation: none;
+  }
+}
