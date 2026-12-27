@@ -7,7 +7,7 @@ it('offers only the trees for their rating, with openings first', () => {
   // Given a rating level
 
   // When its trees are offered
-  render(<Pick level="over_1700" onNext={() => {}} />, {
+  render(<Pick level="over_1500" onNext={() => {}} />, {
     wrapper: MemoryRouter,
   });
 

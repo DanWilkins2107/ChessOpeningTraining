@@ -2,10 +2,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { pathOf, renderAt } from '../../tests-shared/renderAt';
 
-const pressNext = () =>
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-
-const pickTree = (name: RegExp) =>
+const pressButton = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole('button', { name }));
 
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
@@ -20,14 +17,9 @@ it('goes from the welcome to signing up', () => {
   renderAt('/get-started');
   const seen = [[currentStep(), heading()]];
 
-  // When they pick a tree, and press Next on every other step
-  for (const goOn of [
-    pressNext,
-    () => pickTree(/Italian Game/),
-    pressNext,
-    pressNext,
-  ]) {
-    goOn();
+  // When they pick a rating and a tree, then press every other step's Next
+  for (const button of ['Under 800', /Italian Game/, 'Next', 'Next']) {
+    pressButton(button);
     seen.push([currentStep(), heading()]);
   }
 
@@ -39,24 +31,53 @@ it('goes from the welcome to signing up', () => {
     ['Train', 'Train: Italian Game'],
     ['Keep it', 'Great job!'],
   ]);
-  expect(screen.getByRole('link', { name: 'Sign up free' })).toHaveAttribute(
-    'href',
-    '/sign-up',
-  );
+  expect(
+    screen.getByRole('link', { name: 'Sign up for free' }),
+  ).toHaveAttribute('href', '/sign-up');
 });
 
-it('offers trees for the rating the landing page asked for', () => {
+it('highlights the rating the landing page asked for', () => {
   // Given a rating in the URL
-  const memoryRouter = renderAt('/get-started?rating=over_1700');
 
-  // When they press Next and pick a tree only that rating gets
-  pressNext();
-  pickTree(/Sicilian Najdorf/);
+  // When onboarding opens
+  renderAt('/get-started?rating=over_1500');
+
+  // Then only that rating is highlighted
+  expect(
+    screen
+      .getAllByRole('button', { pressed: true })
+      .map(({ textContent }) => textContent),
+  ).toEqual(['1500+']);
+});
+
+it.each([
+  ['New to Chess', 'new_to_chess'],
+  ['Under 800', 'under_800'],
+  ['800–1500', '800_to_1500'],
+  ['1500+', 'over_1500'],
+])('moves on when they pick %s', (label, level) => {
+  // Given the start of onboarding
+  const memoryRouter = renderAt('/get-started');
+
+  // When they pick a rating
+  pressButton(label);
+
+  // Then they are picking a tree, and the URL holds their rating
+  expect(pathOf(memoryRouter)).toBe(`/get-started?level=${level}&step=pick`);
+});
+
+it('offers trees for their rating', () => {
+  // Given a rating in the URL
+  const memoryRouter = renderAt('/get-started?rating=over_1500');
+
+  // When they confirm it and pick a tree only that rating gets
+  pressButton('1500+');
+  pressButton(/Sicilian Najdorf/);
 
   // Then they build a tree for that rating, and the URL holds their answers
   expect(heading()).toBe('Build: Sicilian Najdorf');
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?rating=over_1700&level=over_1700&step=build&tree=najdorf',
+    '/get-started?rating=over_1500&level=over_1500&step=build&tree=najdorf',
   );
 });
 
