@@ -1,4 +1,4 @@
-import { Side } from '../Side/Side';
+import { Side } from '../../../Side/Side';
 
 /** Measured in squares from the top left of the board. */
 export function squareCentre(square: string, orientation: Side) {

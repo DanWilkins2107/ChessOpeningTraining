@@ -1,25 +1,19 @@
-import { moveSquares } from '../../../../../../shared/moveSquares/moveSquares';
+import { arrowPlacement } from '../../../../../../shared/arrowPlacement/arrowPlacement';
 import type { Side } from '../../../../../../shared/Side/Side';
-import { squareCentre } from '../../../../../../shared/squareCentre/squareCentre';
 import './HintArrow.css';
 
 type HintArrowProps = { fen: string; san: string; orientation: Side };
 
 export function HintArrow({ fen, san, orientation }: HintArrowProps) {
-  const squares = moveSquares(fen, san);
-  if (!squares) return null;
+  const placement = arrowPlacement(fen, san, orientation);
+  if (!placement) return null;
 
-  const start = squareCentre(squares.from, orientation);
-  const end = squareCentre(squares.to, orientation);
-  const [dx, dy] = [end.x - start.x, end.y - start.y];
-  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-  const tip = Math.hypot(dx, dy);
-
+  const { length, transform } = placement;
   return (
     <svg className="hint-arrow" viewBox="0 0 8 8" aria-hidden="true">
       <path
-        transform={`translate(${start.x} ${start.y}) rotate(${angle})`}
-        d={`M0 0H${tip}m-0.25 -0.22L${tip} 0l-0.25 0.22`}
+        transform={transform}
+        d={`M0 0H${length}m-0.25 -0.22L${length} 0l-0.25 0.22`}
       />
     </svg>
   );
