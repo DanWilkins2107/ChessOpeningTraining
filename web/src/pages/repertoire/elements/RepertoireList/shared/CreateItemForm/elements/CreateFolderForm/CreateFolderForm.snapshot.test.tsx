@@ -6,7 +6,7 @@ describe('CreateFolderForm', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <CreateFolderForm
-        folder={null}
+        parentFolder={null}
         modal={false}
         onCreated={() => {}}
         onCancel={() => {}}

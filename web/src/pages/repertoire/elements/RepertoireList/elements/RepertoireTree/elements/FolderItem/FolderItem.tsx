@@ -81,7 +81,7 @@ export function FolderItem({
               <CreateItemForm
                 item={row}
                 nameRef={nameInput}
-                folder={{ id, name }}
+                parentFolder={{ id, name }}
                 onCreated={itemCreated}
                 onCancel={close}
               />
@@ -112,7 +112,7 @@ export function FolderItem({
       <CreateItemForm
         item={sheet}
         modal
-        folder={{ id, name }}
+        parentFolder={{ id, name }}
         onCreated={itemCreated}
         onCancel={close}
       />

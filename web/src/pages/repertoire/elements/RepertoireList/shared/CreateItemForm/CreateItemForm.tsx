@@ -7,8 +7,8 @@ import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder
 type CreateItemFormProps = {
   // Shows nothing without one.
   item: NamedItem | undefined;
-  // Where it's created. Null is the top level.
-  folder: Pick<RepertoireFolder, 'id' | 'name'> | null;
+  // Null is the top level.
+  parentFolder: Pick<RepertoireFolder, 'id' | 'name'> | null;
   modal?: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
@@ -17,7 +17,7 @@ type CreateItemFormProps = {
 
 export function CreateItemForm({
   item,
-  folder,
+  parentFolder,
   modal = false,
   nameRef,
   onCreated,
@@ -26,7 +26,7 @@ export function CreateItemForm({
   if (!item) return null;
   return item === 'folder' ? (
     <CreateFolderForm
-      folder={folder}
+      parentFolder={parentFolder}
       modal={modal}
       nameRef={nameRef}
       onCreated={onCreated}
@@ -34,7 +34,7 @@ export function CreateItemForm({
     />
   ) : (
     <CreateMoveTreeForm
-      folder={folder}
+      parentFolder={parentFolder}
       modal={modal}
       nameRef={nameRef}
       onCreated={onCreated}

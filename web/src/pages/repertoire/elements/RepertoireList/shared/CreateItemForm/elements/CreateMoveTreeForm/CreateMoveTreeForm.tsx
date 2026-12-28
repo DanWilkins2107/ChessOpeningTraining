@@ -11,7 +11,7 @@ import { SideSwitch } from './elements/SideSwitch/SideSwitch';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 
 type CreateMoveTreeFormProps = {
-  folder: Pick<RepertoireFolder, 'id' | 'name'> | null;
+  parentFolder: Pick<RepertoireFolder, 'id' | 'name'> | null;
   modal: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
@@ -19,7 +19,7 @@ type CreateMoveTreeFormProps = {
 };
 
 export function CreateMoveTreeForm({
-  folder,
+  parentFolder,
   modal,
   nameRef,
   onCreated,
@@ -34,14 +34,14 @@ export function CreateMoveTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree({ folderId: folder?.id ?? null, name, side });
+    createMoveTree({ folderId: parentFolder?.id ?? null, name, side });
   }
 
   if (modal)
     return (
       <CreateItemSheet
         title="New move tree"
-        folderName={folder?.name}
+        folderName={parentFolder?.name}
         name={name}
         pending={pending}
         error={error}

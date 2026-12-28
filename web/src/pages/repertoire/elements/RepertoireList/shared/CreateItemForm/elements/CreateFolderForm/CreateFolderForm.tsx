@@ -10,7 +10,7 @@ import { NamingRowActions } from '../../shared/NamingRowActions/NamingRowActions
 import type { RepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder';
 
 type CreateFolderFormProps = {
-  folder: Pick<RepertoireFolder, 'id' | 'name'> | null;
+  parentFolder: Pick<RepertoireFolder, 'id' | 'name'> | null;
   modal: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
@@ -18,7 +18,7 @@ type CreateFolderFormProps = {
 };
 
 export function CreateFolderForm({
-  folder,
+  parentFolder,
   modal,
   nameRef,
   onCreated,
@@ -33,7 +33,7 @@ export function CreateFolderForm({
     setPending(true);
     const { error } = await supabase
       .from('folders')
-      .insert({ parent_id: folder?.id ?? null, name: name.trim() });
+      .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() });
     setPending(false);
     if (error) {
       setError(createFolderErrorMessage(error));
@@ -48,7 +48,7 @@ export function CreateFolderForm({
     return (
       <CreateItemSheet
         title="New folder"
-        folderName={folder?.name}
+        folderName={parentFolder?.name}
         name={name}
         pending={pending}
         error={error}

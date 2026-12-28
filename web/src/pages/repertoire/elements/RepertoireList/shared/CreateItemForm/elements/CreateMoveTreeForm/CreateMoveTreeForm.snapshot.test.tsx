@@ -9,7 +9,7 @@ describe('CreateMoveTreeForm', () => {
     const { container } = render(
       <QueryClientProvider client={createQueryClient()}>
         <CreateMoveTreeForm
-          folder={null}
+          parentFolder={null}
           modal={false}
           onCreated={() => {}}
           onCancel={() => {}}

@@ -31,7 +31,7 @@ export function RepertoireList() {
         <CreateItemForm
           item={sheet}
           modal
-          folder={null}
+          parentFolder={null}
           onCreated={itemCreated}
           onCancel={close}
         />
@@ -68,7 +68,7 @@ export function RepertoireList() {
           <li>
             <CreateItemForm
               item={row}
-              folder={null}
+              parentFolder={null}
               onCreated={itemCreated}
               onCancel={close}
             />
@@ -78,7 +78,7 @@ export function RepertoireList() {
       <CreateItemForm
         item={sheet}
         modal
-        folder={null}
+        parentFolder={null}
         onCreated={itemCreated}
         onCancel={close}
       />

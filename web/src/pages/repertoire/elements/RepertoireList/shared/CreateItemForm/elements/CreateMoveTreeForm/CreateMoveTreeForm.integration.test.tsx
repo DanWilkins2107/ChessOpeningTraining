@@ -16,7 +16,7 @@ function renderMoveTreeForm() {
   render(
     <QueryClientProvider client={createQueryClient()}>
       <CreateMoveTreeForm
-        folder={null}
+        parentFolder={null}
         modal={false}
         onCreated={() => {
           events.push('created');
