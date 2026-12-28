@@ -4,6 +4,7 @@ import type { useExercises } from '../../../../../../elements/useExercises/useEx
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
 import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
+import { useBoardSettings } from '../../../../../../shared/useBoardSettings/useBoardSettings';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import { ExercisePrompt } from './elements/ExercisePrompt/ExercisePrompt';
 import { useExerciseSession } from './elements/useExerciseSession/useExerciseSession';
@@ -28,6 +29,7 @@ export function ExerciseSession({
     onShowMove,
     onNext,
   } = useExerciseSession(trees, exercises, onScore);
+  const { animatePieces, showMoveHints } = useBoardSettings();
   const position = useMemo(
     () => linePosition(moves, play.startFen),
     [moves, play.startFen],
@@ -40,8 +42,8 @@ export function ExerciseSession({
         <Board
           position={position}
           orientation={play.side}
-          animatePieces
-          showMoveHints
+          animatePieces={animatePieces}
+          showMoveHints={showMoveHints}
           onMove={onMove}
         />
       }
