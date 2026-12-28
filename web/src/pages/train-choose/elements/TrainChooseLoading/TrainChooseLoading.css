@@ -1,0 +1,8 @@
+/* The size of the "Select all" button, so the heading wraps the same way on
+   phones and the list doesn't move when the button appears. */
+.train-choose-loading-select-all {
+  flex: none;
+  width: 6.5rem;
+  height: 2.625rem;
+  border-radius: var(--radius-sm);
+}

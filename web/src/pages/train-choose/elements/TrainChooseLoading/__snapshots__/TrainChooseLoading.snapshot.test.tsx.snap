@@ -8,6 +8,9 @@ exports[`TrainChooseLoading > matches snapshot 1`] = `
     <h1>
       Select training content
     </h1>
+    <span
+      class="skeleton train-choose-loading-select-all"
+    />
   </header>
   <div
     aria-label="Loading move trees"
