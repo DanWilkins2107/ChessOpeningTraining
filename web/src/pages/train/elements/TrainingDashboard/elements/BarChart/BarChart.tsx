@@ -8,7 +8,7 @@ const TONE_CLASS = {
   ink: 'bar-chart bar-chart-ink',
 } as const;
 
-const LOADING_DAYS = Array.from({ length: 7 }, () => null);
+const LOADING_DAILY_VALUES = Array.from({ length: 7 }, () => null);
 // Draws as many lines as a max of 100.
 const LOADING_MAX = 4;
 
@@ -30,7 +30,7 @@ export function BarChart({
   max = values ? Math.max(...values.map((value) => value ?? 0)) : undefined,
   unit = '',
 }: BarChartProps) {
-  const days = values ?? LOADING_DAYS;
+  const dailyValues = values ?? LOADING_DAILY_VALUES;
   const ticks = axisTicks(max ?? LOADING_MAX);
   const share = (value: number) =>
     // as-reason: CSSProperties has no custom properties.
@@ -39,7 +39,8 @@ export function BarChart({
   return (
     <figure className={TONE_CLASS[tone]}>
       <figcaption className="bar-chart-title">
-        {title} <span className="bar-chart-range">Last {days.length} days</span>
+        {title}{' '}
+        <span className="bar-chart-range">Last {dailyValues.length} days</span>
       </figcaption>
       <div className="bar-chart-plot">
         {ticks.map((tick) => (
@@ -53,8 +54,8 @@ export function BarChart({
           </div>
         ))}
         <div className="bar-chart-bars">
-          {days.map((value, i) => {
-            const day = dayLabels(days.length - 1 - i);
+          {dailyValues.map((value, i) => {
+            const day = dayLabels(dailyValues.length - 1 - i);
             const dayName = <span className="bar-chart-day">{day.short}</span>;
             if (!values)
               return (

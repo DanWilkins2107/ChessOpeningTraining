@@ -9,7 +9,7 @@ it('totals the moves, and averages and counts only the days with a score', () =>
   // Given a day with no score between two with one
   render(
     <TrainingStats
-      training={{
+      history={{
         moves: [31, 0, 22],
         accuracy: 84,
         streakDays: 2,
@@ -28,7 +28,7 @@ it('shows a dash for the accuracy and average before any training', () => {
   // Given no moves or scores
   render(
     <TrainingStats
-      training={{
+      history={{
         moves: [0, 0],
         accuracy: null,
         streakDays: 0,
@@ -47,7 +47,7 @@ it('counts a one-day streak in the singular', () => {
   // Given a streak of one day
   render(
     <TrainingStats
-      training={{ moves: [5], accuracy: 80, streakDays: 1, scores: [null] }}
+      history={{ moves: [5], accuracy: 80, streakDays: 1, scores: [null] }}
     />,
   );
 

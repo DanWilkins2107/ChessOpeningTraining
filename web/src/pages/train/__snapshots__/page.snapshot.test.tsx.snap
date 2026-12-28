@@ -11,7 +11,7 @@ exports[`Training > matches snapshot 1`] = `
       Training
     </h1>
     <div
-      class="training-loading"
+      class="training-dashboard training-loading"
     >
       <p
         class="training-loading-status"

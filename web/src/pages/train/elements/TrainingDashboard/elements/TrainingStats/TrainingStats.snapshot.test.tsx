@@ -6,7 +6,7 @@ describe('TrainingStats', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <TrainingStats
-        training={{
+        history={{
           moves: [31, 54],
           accuracy: 84,
           streakDays: 2,
