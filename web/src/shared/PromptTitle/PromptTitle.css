@@ -23,8 +23,8 @@
   color: var(--ink-muted);
 }
 
-/* At the top, so it stays put as the detail changes length. */
-.prompt-title[data-wrap='true'] .king-tile {
+/* The king tile goes at the top, so it stays put as the detail changes length. */
+.prompt-title[data-wrap='true'] > :first-child {
   align-self: flex-start;
 }
 

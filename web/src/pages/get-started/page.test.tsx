@@ -149,11 +149,11 @@ it('leaves focus alone when it opens', () => {
 });
 
 it.each([
-  ['Next', 'button', 'Build'],
-  ['← Back', 'link', 'Welcome'],
+  ['Next', 'button', 'Keep it'],
+  ['← Back', 'link', 'Build'],
 ])('moves focus to the new step after %s', (name, role, step) => {
-  // Given a tree being picked, with focus on a control
-  renderAt('/get-started?level=under_800&step=pick');
+  // Given a tree being trained, with focus on a control
+  renderAt('/get-started?level=under_800&tree=scholars_mate&step=train');
   const control = screen.getByRole(role, { name });
   control.focus();
 

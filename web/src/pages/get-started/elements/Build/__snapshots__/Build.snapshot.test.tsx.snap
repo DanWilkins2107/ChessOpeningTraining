@@ -853,13 +853,13 @@ exports[`Build > matches snapshot 1`] = `
               <h2
                 class="prompt-title-heading"
               >
-                Take space in the centre
+                Introduction to the Queen's Gambit
               </h2>
               <p
                 class="prompt-title-detail"
-                title="Introduction to the Queen's Gambit"
+                title="Take space in the centre."
               >
-                Introduction to the Queen's Gambit
+                Take space in the centre.
               </p>
             </div>
           </div>
