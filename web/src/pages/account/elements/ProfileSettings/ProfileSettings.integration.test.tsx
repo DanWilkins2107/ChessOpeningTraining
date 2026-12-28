@@ -325,14 +325,9 @@ it('tries again after the settings failed to load on a board', async () => {
   failRequestsTo('/rest/v1/profiles', 'GET');
   await failedOnBoard.signIn();
   const memoryRouter = await renderSettledAt('/daily-test');
-  await vi.waitFor(() =>
-    expect(
-      vi
-        .mocked(window.fetch)
-        .mock.calls.some(([url]) => isProfilesRequest(url)),
-    ).toBe(true),
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load all the settings, try again",
   );
-  await pause(50);
 
   // When the server recovers and they open their account page
   vi.restoreAllMocks();
