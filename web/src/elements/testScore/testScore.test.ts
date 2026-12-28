@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { testScore, type TestLineResult } from './testScore';
+import type { TestLineResult } from './elements/TestLineResult/TestLineResult';
+import { testScore } from './testScore';
 
 it('weights each line move 1.05x the one before', () => {
   // Given a line with its first two moves right and its third wrong
