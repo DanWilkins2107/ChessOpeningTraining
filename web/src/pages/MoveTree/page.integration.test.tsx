@@ -3,7 +3,7 @@ import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { move } from '../../tests-shared/moveNode';
-import { renameMoveTree } from '../../tests-shared/renameMoveTree';
+import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
@@ -400,7 +400,8 @@ it('shows the new name once the move tree is renamed', async () => {
   await renderPageAt(`/tree/${data.id}`);
 
   // When they rename it
-  await renameMoveTree('Slav', 'Semi-Slav');
+  fireEvent.click(await screen.findByRole('button', { name: 'Rename Slav' }));
+  submitMoveTreeRename('Semi-Slav');
 
   // Then the title changes
   expect(

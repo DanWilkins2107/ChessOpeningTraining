@@ -1,10 +1,20 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import './RepertoireHeader.css';
 
-export function RepertoireHeader({ children }: { children?: ReactNode }) {
+type RepertoireHeaderProps = {
+  headingRef?: Ref<HTMLHeadingElement>;
+  children?: ReactNode;
+};
+
+export function RepertoireHeader({
+  headingRef,
+  children,
+}: RepertoireHeaderProps) {
   return (
     <header className="repertoire-header">
-      <h2 className="repertoire-header-title">Move trees</h2>
+      <h2 ref={headingRef} className="repertoire-header-title" tabIndex={-1}>
+        Move trees
+      </h2>
       <div className="repertoire-header-actions">{children}</div>
     </header>
   );

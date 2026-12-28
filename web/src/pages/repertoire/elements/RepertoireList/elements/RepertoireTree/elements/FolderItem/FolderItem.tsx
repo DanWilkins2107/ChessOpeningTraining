@@ -3,6 +3,7 @@ import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from '../../../../../../../../shared/FolderChildren/FolderChildren';
 import { Reveal } from '../../../../../../../../shared/Reveal/Reveal';
+import { FolderEditor } from './elements/FolderEditor/FolderEditor';
 import { FolderToggle } from '../../../../../../../../shared/FolderToggle/FolderToggle';
 import { MoveTreeItem } from '../../shared/MoveTreeItem/MoveTreeItem';
 import type { NamedItem } from '../../../../shared/NamedItem/NamedItem';
@@ -10,6 +11,7 @@ import type { RepertoireFolder } from '../../../../../../../../shared/Repertoire
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import { RepertoireRow } from '../../shared/RepertoireRow/RepertoireRow';
 import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
+import { useRowEdit } from '../../shared/useRowEdit/useRowEdit';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../shared/useNamingRow/useNamingRow';
 import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
@@ -22,12 +24,15 @@ type FolderItemProps = {
 };
 
 export function FolderItem({
-  folder: { id, name, parent_id },
+  folder,
   folders,
   moveTrees,
   refetch,
 }: FolderItemProps) {
+  const { id, name, parent_id } = folder;
   const [expanded, setExpanded] = useState(false);
+  const { editing, editJustClosed, startEdit, closeEdit, forgetClosedEdit } =
+    useRowEdit();
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
     useNamingRow();
   const childrenId = useId();
@@ -35,17 +40,54 @@ export function FolderItem({
   const { itemClass, rowClass } = useFolderDropClasses(id, expanded);
   useSpringOpen(id, expanded, setExpanded);
 
-  function toggleNaming(item: NamedItem) {
-    // If the folder is closed, its naming row is hidden: show it, don't close it.
-    const hidden = !expanded && naming === item;
-    if (!hidden) toggle(item);
+  function openNaming(item: NamedItem) {
+    // Already open, or hidden in a closed folder: keep the name typed so far.
+    if (naming === item) nameInput.current?.focus();
+    else toggle(item);
     setExpanded(true);
+    forgetClosedEdit();
+  }
+
+  function closeNaming() {
+    close();
+    forgetClosedEdit();
+  }
+
+  function toggleNaming(item: NamedItem) {
+    if (expanded && naming === item) closeNaming();
+    else openNaming(item);
   }
 
   async function itemCreated() {
     await refetch();
-    close();
+    closeNaming();
   }
+
+  const row = (
+    <RepertoireRow
+      item={{ id, kind: 'folder' }}
+      open={expanded}
+      actions={
+        <FolderActions
+          folderName={name}
+          expanded={expanded}
+          naming={naming}
+          closed={closed}
+          editJustClosed={editJustClosed}
+          onToggle={toggleNaming}
+          onOpenNaming={openNaming}
+          onEdit={startEdit}
+        />
+      }
+    >
+      <FolderToggle
+        name={name}
+        expanded={expanded}
+        controls={childrenId}
+        onToggle={() => setExpanded(!expanded)}
+      />
+    </RepertoireRow>
+  );
 
   return (
     <li className={itemClass} data-tree-folder={id}>
@@ -55,25 +97,17 @@ export function FolderItem({
         data-tree-id={id}
         data-tree-parent={parent_id}
       >
-        <RepertoireRow
-          item={{ id, kind: 'folder' }}
-          open={expanded}
-          actions={
-            <FolderActions
-              folderName={name}
-              naming={expanded ? naming : undefined}
-              closed={closed}
-              onToggle={toggleNaming}
-            />
-          }
+        <FolderEditor
+          editing={editing}
+          folder={folder}
+          folders={folders}
+          moveTrees={moveTrees}
+          expanded={expanded}
+          onRenamedOrDeleted={refetch}
+          onClose={closeEdit}
         >
-          <FolderToggle
-            name={name}
-            expanded={expanded}
-            controls={childrenId}
-            onToggle={() => setExpanded(!expanded)}
-          />
-        </RepertoireRow>
+          {row}
+        </FolderEditor>
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>
@@ -84,7 +118,7 @@ export function FolderItem({
                 nameRef={nameInput}
                 parentFolder={{ id, name }}
                 onCreated={itemCreated}
-                onCancel={close}
+                onCancel={closeNaming}
               />
             </li>
           )}
@@ -115,7 +149,7 @@ export function FolderItem({
         modal
         parentFolder={{ id, name }}
         onCreated={itemCreated}
-        onCancel={close}
+        onCancel={closeNaming}
       />
     </li>
   );

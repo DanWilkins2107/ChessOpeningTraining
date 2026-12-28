@@ -5,6 +5,7 @@ import { PlusIcon } from './shared/PlusIcon/PlusIcon';
 import { RepertoireAction } from './shared/RepertoireAction/RepertoireAction';
 import { RepertoireHeader } from '../../shared/RepertoireHeader/RepertoireHeader';
 import { RepertoireTree } from './elements/RepertoireTree/RepertoireTree';
+import { useFocusOnDelete } from './elements/useFocusOnDelete/useFocusOnDelete';
 import { useNamingRow } from './shared/useNamingRow/useNamingRow';
 import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
 
@@ -12,6 +13,7 @@ export function RepertoireList() {
   const { folders, move_trees, refetch } = useRepertoire();
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
     useNamingRow();
+  const heading = useFocusOnDelete(folders.length + move_trees.length);
   const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {
@@ -33,7 +35,7 @@ export function RepertoireList() {
   if (empty && !itemInRow) {
     return (
       <>
-        <RepertoireHeader />
+        <RepertoireHeader headingRef={heading} />
         <EmptyRepertoire
           onCreateMoveTree={() => toggle('moveTree')}
           onCreateFolder={() => toggle('folder')}
@@ -47,7 +49,7 @@ export function RepertoireList() {
 
   return (
     <>
-      <RepertoireHeader>
+      <RepertoireHeader headingRef={heading}>
         {!empty && (
           <>
             <RepertoireAction
