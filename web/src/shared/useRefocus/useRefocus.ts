@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-export function useRefocus(closed: boolean) {
+// Takes whether a row has closed, or which one if there are several.
+export function useRefocus(closed: boolean | string | undefined) {
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
