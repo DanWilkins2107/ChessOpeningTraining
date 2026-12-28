@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
-import { useInView } from './elements/useInView/useInView';
+import { useInView } from '../../shared/useInView/useInView';
 import './ClosingSection.css';
 
 const BACK_RANK = [...'RNBQKBNR'];
 const STAGGER_MS = 70;
 
 export function ClosingSection() {
-  const { ref, seen } = useInView();
+  const { ref, seen } = useInView<HTMLElement>();
 
   return (
     <section ref={ref} className="closing-section" data-seen={seen}>

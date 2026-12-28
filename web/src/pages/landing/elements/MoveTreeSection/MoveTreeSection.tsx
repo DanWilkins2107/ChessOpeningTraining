@@ -1,14 +1,14 @@
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { Side } from '../../../../shared/Side/Side';
+import { useInView } from '../../shared/useInView/useInView';
 import { GrowingTree } from './elements/GrowingTree/GrowingTree';
 import { useGrowth } from './elements/useGrowth/useGrowth';
-import { useInView } from './elements/useInView/useInView';
 import { EXAMPLE_MOVES } from './shared/exampleMoves/exampleMoves.constants';
 import './MoveTreeSection.css';
 
 export function MoveTreeSection() {
-  const { ref, seen } = useInView();
+  const { ref, seen } = useInView<HTMLDivElement>();
   const { movesInTree, lineIndexes, finished } = useGrowth(seen);
 
   return (
