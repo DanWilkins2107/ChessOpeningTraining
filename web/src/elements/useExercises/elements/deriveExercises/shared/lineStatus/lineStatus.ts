@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- d2b97713 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
 import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
 import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';

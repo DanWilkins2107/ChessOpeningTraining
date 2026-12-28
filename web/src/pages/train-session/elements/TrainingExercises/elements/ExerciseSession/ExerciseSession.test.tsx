@@ -1,25 +1,20 @@
+import type { ComponentProps } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import {
   playSquares,
   testSquare,
   wait,
 } from '../../../../../../tests-shared/playBoard';
-import { BLACK_FIRST_FEN } from '../../../../../../tests-shared/startPosition';
-import { STUB_EXERCISES } from '../../../stubExercises/stubExercises.constants';
+import {
+  BLACK_LINE,
+  BOTH_SPLITS,
+  LINE,
+  OTHER_COLOUR,
+  OWN_SPLIT,
+  SPLIT,
+} from '../../../../tests-shared/sessionExercises';
 import { ExerciseSession } from './ExerciseSession';
-
-const [LINE, OTHER_COLOUR, SPLIT, OWN_SPLIT] = STUB_EXERCISES;
-
-const BLACK_LINE: ExercisePlay = {
-  type: 'line',
-  side: 'black',
-  startFen: BLACK_FIRST_FEN,
-  toPlay: [['c5'], ['c5', 'Nf3', 'd6']],
-  done: [],
-  missed: false,
-};
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -27,10 +22,23 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
-const renderSession = (...exercises: ExercisePlay[]) =>
-  render(<ExerciseSession exercises={exercises} />);
+type Props = ComponentProps<typeof ExerciseSession>;
+
+function renderSession({ trees, exercises }: Omit<Props, 'onScore'>) {
+  const onScore = vi.fn<Props['onScore']>();
+  render(
+    <ExerciseSession trees={trees} exercises={exercises} onScore={onScore} />,
+  );
+  return onScore;
+}
+
+// Picks the first exercise first, then whichever wasn't just played.
+const makePicksAlternate = () =>
+  // mock-reason: the pick is random, and the test needs a known order.
+  vi.spyOn(Math, 'random').mockReturnValue(0.4);
 
 const sessionButton = (name: string) => screen.getByRole('button', { name });
 
@@ -59,7 +67,7 @@ describe('a line', () => {
       screen.getByRole('heading', { name: 'Your move' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(screen.getByText('0 moves trained')).toBeInTheDocument();
     expect(
       screen.queryByRole('list', { name: 'Moves in this split' }),
@@ -84,7 +92,7 @@ describe('a line', () => {
     expect(status()).toHaveTextContent('Correct');
     wait(1);
     expect(testSquare('c5')).toHaveAccessibleName('c5, black bishop');
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(sessionButton('Show move')).toHaveAttribute(
       'aria-disabled',
       'false',
@@ -207,7 +215,7 @@ describe('a split', () => {
       screen.getByRole('heading', { name: 'Find 3 replies' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Black's moves in your repertoire"),
+      screen.getByText("Black's moves in your move trees"),
     ).toBeInTheDocument();
     expect(status()).toHaveTextContent('What can Black play here?');
     expect(foundMoves()).toEqual([
@@ -293,8 +301,44 @@ it('asks for your own moves in an own split', () => {
   expect(status()).toHaveAttribute('data-tone', 'right');
 });
 
+it('scores each move as it is played or shown', () => {
+  // Given a line of three moves
+  const onScore = renderSession(LINE);
+  const scored = () =>
+    onScore.mock.calls.map(([{ path, correct }]) => [path.at(-1), correct]);
+
+  // When a wrong move is tried, then nothing is scored
+  playSquares('f1', 'b5');
+  expect(scored()).toEqual([]);
+
+  // When one is played after it, one is right and one is shown
+  answer('f1', 'c4');
+  answer('c2', 'c3');
+  showAndWait('Show move');
+
+  // Then each is scored once
+  expect(scored()).toEqual([
+    ['Bc4', false],
+    ['c3', true],
+    ['d3', false],
+  ]);
+});
+
+it('scores every move left when a split is shown', () => {
+  const onScore = renderSession(SPLIT);
+
+  showAndWait('Show moves');
+
+  expect(onScore.mock.calls.map(([{ path }]) => path.at(-1))).toEqual([
+    'Nc6',
+    'Nf6',
+    'd6',
+  ]);
+});
+
 it('starts the next split with every move left to find', () => {
-  renderSession(SPLIT, OWN_SPLIT);
+  makePicksAlternate();
+  renderSession(BOTH_SPLITS);
   showAndWait('Show moves');
 
   fireEvent.click(sessionButton('Next exercise'));
@@ -307,9 +351,13 @@ it('starts the next split with every move left to find', () => {
   expect(screen.getByText('3 moves trained')).toBeInTheDocument();
 });
 
-it('goes on to the next exercise, and round to the first again', () => {
+it('goes on to another exercise, and back to the first', () => {
   // Given a finished line, with another to follow
-  renderSession(BLACK_LINE, LINE);
+  makePicksAlternate();
+  renderSession({
+    trees: [...BLACK_LINE.trees, ...LINE.trees],
+    exercises: [...BLACK_LINE.exercises, ...LINE.exercises],
+  });
   act(() => sessionButton('Show move').focus());
   showAndWait('Show move');
   showAndWait('Show move');
@@ -319,7 +367,7 @@ it('goes on to the next exercise, and round to the first again', () => {
 
   // Then the next line opens, with the count carried over and focus kept
   expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-  expect(status()).toHaveTextContent('Play the move from your repertoire.');
+  expect(status()).toHaveTextContent('Play the move from your move tree.');
   expect(screen.getByText('2 moves trained')).toBeInTheDocument();
   expect(sessionButton('Show move')).toHaveFocus();
 
