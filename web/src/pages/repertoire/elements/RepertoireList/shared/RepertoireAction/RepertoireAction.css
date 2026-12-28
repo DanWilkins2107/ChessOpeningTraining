@@ -44,3 +44,11 @@
     height: 1.75rem;
   }
 }
+
+/* Touch has no hover, so these would always show. They're in the row's menu
+   instead, which leaves the room for its name. */
+@media (hover: none) {
+  .repertoire-action-quiet {
+    display: none;
+  }
+}

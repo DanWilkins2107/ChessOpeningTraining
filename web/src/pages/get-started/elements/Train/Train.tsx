@@ -1,5 +1,5 @@
 import { Button } from '../../../../shared/Button/Button';
-import type { ReadyMadeMoveTree } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 
 type TrainProps = { tree: ReadyMadeMoveTree; onNext: () => void };
 
