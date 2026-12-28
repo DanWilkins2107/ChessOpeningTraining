@@ -56,11 +56,11 @@ export const UNDER_800_PATTERNS = [
   ),
   pattern(
     'Learn Tactics',
-    'The knight is pinned: it can’t move, because its king is behind it.',
-    'r1bqkbnr/ppp2ppp/2np4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4',
-    'Bb5',
-    'b5',
-    ['c6', 'e8'],
+    'The queen can’t run away, because her king is behind her.',
+    'r3k2r/pp3ppp/8/4q3/8/8/PPP2PPP/R4RK1 w kq - 0 1',
+    'Rfe1',
+    'e1',
+    ['e5', 'e8'],
   ),
   pattern(
     'Learn Checkmates',
