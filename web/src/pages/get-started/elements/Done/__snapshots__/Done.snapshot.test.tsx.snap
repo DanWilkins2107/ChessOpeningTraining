@@ -382,7 +382,7 @@ exports[`Done > matches snapshot 1`] = `
       <a
         class="done-sign-up"
         data-discover="true"
-        href="/sign-up?tree=najdorf"
+        href="/sign-up?tree=queens_gambit"
       >
         Sign up for free
       </a>
@@ -393,7 +393,7 @@ exports[`Done > matches snapshot 1`] = `
          
         <a
           data-discover="true"
-          href="/sign-in?tree=najdorf"
+          href="/sign-in?tree=queens_gambit"
         >
           Sign in
         </a>
