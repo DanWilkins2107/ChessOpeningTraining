@@ -122,7 +122,9 @@ it('keeps the first picked move tree on the unconfirmed account', async () => {
     picked_move_tree_id: 'italian',
   });
 
-  // When they sign up again with another tree before confirming
+  // When they sign up again with another tree before confirming, once Supabase's
+  // one-second gap between emails to an account has passed
+  await new Promise((resolve) => setTimeout(resolve, 1100));
   await signUpAt('/sign-up?tree=caro_kann', pickedTreeEmail);
 
   // Then the account still has the first tree
