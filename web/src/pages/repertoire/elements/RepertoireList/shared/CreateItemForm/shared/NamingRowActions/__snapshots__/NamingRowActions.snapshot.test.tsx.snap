@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`NamingRowActions > matches snapshot 1`] = `
+<div>
+  <div
+    class="naming-row-actions"
+  >
+    <button
+      class="button button-secondary"
+      type="button"
+    >
+      Cancel
+    </button>
+    <button
+      class="button"
+      type="submit"
+    >
+      Create
+    </button>
+  </div>
+</div>
+`;

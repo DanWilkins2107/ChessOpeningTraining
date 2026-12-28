@@ -1,4 +1,4 @@
-import { Button } from '../../../../../../../../shared/Button/Button';
+import { CreateItemButtons } from '../CreateItemButtons/CreateItemButtons';
 import './NamingRowActions.css';
 
 type NamingRowActionsProps = {
@@ -14,10 +14,7 @@ export function NamingRowActions({
 }: NamingRowActionsProps) {
   return (
     <div className="naming-row-actions">
-      <Button disabled={pending} variant="secondary" onClick={onCancel}>
-        Cancel
-      </Button>
-      <Button disabled={pending || name.trim() === ''}>Create</Button>
+      <CreateItemButtons name={name} pending={pending} onCancel={onCancel} />
     </div>
   );
 }

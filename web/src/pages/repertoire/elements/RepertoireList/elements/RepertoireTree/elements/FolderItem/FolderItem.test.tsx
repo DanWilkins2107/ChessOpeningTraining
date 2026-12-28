@@ -6,7 +6,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
-import { setSmallScreen } from '../../../../tests-shared/setSmallScreen';
+import { setSmallScreen } from '../../../../../../tests-shared/setSmallScreen';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';

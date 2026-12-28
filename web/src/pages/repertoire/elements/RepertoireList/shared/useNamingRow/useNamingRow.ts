@@ -19,8 +19,10 @@ export function useNamingRow() {
 
   return {
     naming,
-    // Set on opening, so turning a phone doesn't swap the form and lose the name.
-    modal,
+    // Where the form shows. Picked on opening, so turning a phone doesn't swap
+    // the form and lose the name.
+    row: modal ? undefined : naming,
+    sheet: modal ? naming : undefined,
     closed,
     toggle: (item: NamedItem) =>
       setRow((row) =>

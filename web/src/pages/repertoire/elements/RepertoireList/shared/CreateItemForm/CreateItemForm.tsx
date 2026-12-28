@@ -5,10 +5,11 @@ import type { NamedItem } from '../NamedItem/NamedItem';
 import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder';
 
 type CreateItemFormProps = {
-  item: NamedItem;
+  // Shows nothing without one.
+  item: NamedItem | undefined;
   // Where it's created. Null is the top level.
   folder: Pick<RepertoireFolder, 'id' | 'name'> | null;
-  modal: boolean;
+  modal?: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
@@ -17,11 +18,12 @@ type CreateItemFormProps = {
 export function CreateItemForm({
   item,
   folder,
-  modal,
+  modal = false,
   nameRef,
   onCreated,
   onCancel,
 }: CreateItemFormProps) {
+  if (!item) return null;
   return item === 'folder' ? (
     <CreateFolderForm
       folder={folder}

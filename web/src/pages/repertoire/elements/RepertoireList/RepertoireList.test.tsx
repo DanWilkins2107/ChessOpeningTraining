@@ -10,7 +10,7 @@ import { buildRepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/R
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { REPERTOIRE_QUERY_KEY } from '../../../../shared/useRepertoire/useRepertoire.constants';
 import { RepertoireList } from './RepertoireList';
-import { setSmallScreen } from './tests-shared/setSmallScreen';
+import { setSmallScreen } from '../../tests-shared/setSmallScreen';
 import type { RepertoireFolder } from '../../../../shared/RepertoireFolder/RepertoireFolder';
 import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 
@@ -223,22 +223,7 @@ it('swaps the move tree form for the folder form', () => {
 it('keeps a reopened move tree form open when an earlier save finishes', async () => {
   // Given a move tree still saving when its form was closed, and the form
   // opened again with a new name typed in
-  let finishSave = () => {};
-  const saved = new Promise<Response>((resolve) => {
-    finishSave = () => resolve(new Response(null, { status: 201 }));
-  });
-  // mock-reason: the save has to finish after the form is reopened, and unit
-  // tests have no server.
-  vi.spyOn(window, 'fetch').mockImplementation((input) =>
-    String(input).includes('/rest/v1/move_trees')
-      ? saved
-      : Promise.resolve(
-          Response.json({
-            folders: [],
-            move_trees: [{ ...moveTree, name: 'Dutch' }],
-          }),
-        ),
-  );
+  const { finishSave } = holdMoveTreeSave();
   renderWith({ folders: [london], move_trees: [] });
   fireEvent.click(button('New move tree'));
   fireEvent.change(screen.getByLabelText('Move tree name'), {
@@ -338,23 +323,7 @@ it('keeps the modal and its name when the screen gets wider', () => {
 it('creates from the modal, which needs a name and stays open while saving', async () => {
   // Given the modal on a small screen, and a save that hasn't finished
   setSmallScreen(true);
-  let finishSave = () => {};
-  const saved = new Promise<Response>((resolve) => {
-    finishSave = () =>
-      resolve(Response.json({ id: 'new', name: 'Dutch' }, { status: 201 }));
-  });
-  // mock-reason: the test looks at the modal mid-save, and unit tests have no
-  // server.
-  const fetched = vi.spyOn(window, 'fetch').mockImplementation((input) =>
-    String(input).includes('/rest/v1/move_trees')
-      ? saved
-      : Promise.resolve(
-          Response.json({
-            folders: [],
-            move_trees: [{ ...moveTree, name: 'Dutch' }],
-          }),
-        ),
-  );
+  const { finishSave, fetched } = holdMoveTreeSave();
   renderWith({ folders: [], move_trees: [] });
   fireEvent.click(button('Create move tree'));
   const create = within(screen.getByRole('dialog')).getByRole('button', {
@@ -405,3 +374,24 @@ it('says in the modal when a folder cannot be created', async () => {
   );
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
+
+// Leaves saving a move tree unfinished until finishSave, then lists it.
+function holdMoveTreeSave() {
+  let finishSave = () => {};
+  const saved = new Promise<Response>((resolve) => {
+    finishSave = () => resolve(new Response(null, { status: 201 }));
+  });
+  // mock-reason: the tests act while the save is unfinished, and unit tests
+  // have no server.
+  const fetched = vi.spyOn(window, 'fetch').mockImplementation((input) =>
+    String(input).includes('/rest/v1/move_trees')
+      ? saved
+      : Promise.resolve(
+          Response.json({
+            folders: [],
+            move_trees: [{ ...moveTree, name: 'Dutch' }],
+          }),
+        ),
+  );
+  return { finishSave: () => finishSave(), fetched };
+}
