@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
-import { Board } from '../../../../../../../../elements/Board/Board';
 import { MoveList } from '../../../../../../../../shared/MoveList/MoveList';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
+import { EditorBoard } from './elements/EditorBoard/EditorBoard';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -78,11 +78,9 @@ export function MoveTreeEditor({
         <>
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
-            <Board
+            <EditorBoard
               position={position}
               orientation={side}
-              animatePieces
-              showMoveHints
               onMove={locked ? undefined : play}
             >
               <MoveArrows
@@ -91,7 +89,7 @@ export function MoveTreeEditor({
                 hoveredLine={hoveredLine}
                 orientation={side}
               />
-            </Board>
+            </EditorBoard>
             <SaveLockCard
               lock={lock}
               onRetry={retrySave}

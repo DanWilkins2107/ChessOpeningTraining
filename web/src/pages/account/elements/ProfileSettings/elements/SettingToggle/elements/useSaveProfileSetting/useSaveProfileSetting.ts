@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { ProfileSetting } from '../../../../shared/useProfileSettings/useProfileSettings.constants';
+import type { ProfileSetting } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { useUpdateProfileSetting } from './elements/useUpdateProfileSetting/useUpdateProfileSetting';
 
 const SAVE_DELAY_MS = 500;
