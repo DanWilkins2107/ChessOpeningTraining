@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { FORGOT_PASSWORD_ROUTE_PATH } from '../forgot-password/router.constants';
 import { newPasswordErrorMessage } from '../../../shared/newPasswordErrorMessage/newPasswordErrorMessage';
 import { NewPasswordForm } from '../../../shared/NewPasswordForm/NewPasswordForm';
+import { NewPasswordFormLoading } from '../../../shared/NewPasswordForm/elements/NewPasswordFormLoading/NewPasswordFormLoading';
 import { PageCard } from '../../../shared/PageCard/PageCard';
 import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { useUser } from '../../../shared/useUser/useUser';
@@ -19,7 +20,7 @@ export function SetNewPassword() {
 
   return (
     <PageCard heading="Set new password">
-      {user === undefined && <p>Checking your reset link</p>}
+      {user === undefined && <NewPasswordFormLoading />}
       {user === null && (
         <>
           <p>That reset link is invalid or has expired</p>
