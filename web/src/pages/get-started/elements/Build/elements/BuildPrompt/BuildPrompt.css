@@ -20,8 +20,6 @@
 
 @media (max-width: 760px) {
   .build-prompt-title {
-    --king-tile-size: var(--size-sm);
-
     min-height: 4.25rem;
   }
 
