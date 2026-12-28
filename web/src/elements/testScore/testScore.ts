@@ -11,29 +11,35 @@ export type TestLineResult = {
 type Question = { outcome: QuestionOutcome; weight: number };
 
 const WEIGHT_GROWTH_PER_MOVE = 1.05;
-const OTHER_COLOUR_WEIGHT = 0.8;
-const SPLIT_REPLY_WEIGHT = 2;
+const OTHER_COLOUR_WEIGHT_MULTIPLIER = 0.8;
+const SPLIT_MOVE_WEIGHT = 2;
 
 export function testScore(lines: TestLineResult[]): number {
-  const answered = lines
+  const answeredQuestions = lines
     .flatMap(weighQuestions)
     .filter(({ outcome }) => outcome !== 'unanswered');
-  if (answered.length === 0) return 100;
+  if (answeredQuestions.length === 0) return 100;
 
-  const right = answered.filter(({ outcome }) => outcome === 'rightFirstTry');
-  return floorPercent((100 * totalWeight(right)) / totalWeight(answered));
+  const rightQuestions = answeredQuestions.filter(
+    ({ outcome }) => outcome === 'rightFirstTry',
+  );
+  return floorPercent(
+    (100 * totalWeight(rightQuestions)) / totalWeight(answeredQuestions),
+  );
 }
 
 const weighQuestions = ({ type, outcomes }: TestLineResult): Question[] =>
-  outcomes.map((outcome, index) => ({
+  outcomes.map((outcome, moveIndex) => ({
     outcome,
-    weight: questionWeight(type, index),
+    weight: questionWeight(type, moveIndex),
   }));
 
-function questionWeight(type: Exercise['type'], index: number): number {
-  if (type === 'split' || type === 'ownSplit') return SPLIT_REPLY_WEIGHT;
-  const lineWeight = WEIGHT_GROWTH_PER_MOVE ** index;
-  return type === 'otherColour' ? OTHER_COLOUR_WEIGHT * lineWeight : lineWeight;
+function questionWeight(type: Exercise['type'], moveIndex: number): number {
+  if (type === 'split' || type === 'ownSplit') return SPLIT_MOVE_WEIGHT;
+  const lineMoveWeight = WEIGHT_GROWTH_PER_MOVE ** moveIndex;
+  return type === 'otherColour'
+    ? OTHER_COLOUR_WEIGHT_MULTIPLIER * lineMoveWeight
+    : lineMoveWeight;
 }
 
 const totalWeight = (questions: Question[]) =>
