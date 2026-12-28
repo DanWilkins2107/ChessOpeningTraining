@@ -8,42 +8,49 @@ exports[`TrainChooseLoading > matches snapshot 1`] = `
     <h1>
       Select training content
     </h1>
+    <button
+      class="button button-secondary"
+      disabled=""
+      type="submit"
+    >
+      Select all
+    </button>
   </header>
   <div
     aria-label="Loading move trees"
     role="status"
   >
     <div
-      class="repertoire-card"
+      class="move-trees-card"
     >
       <div
-        class="repertoire-card-loading-row"
+        class="move-trees-card-loading-row"
       >
         <span
-          class="skeleton repertoire-card-loading-tile"
+          class="skeleton move-trees-card-loading-tile"
         />
         <span
-          class="skeleton repertoire-card-loading-name"
+          class="skeleton move-trees-card-loading-name"
         />
       </div>
       <div
-        class="repertoire-card-loading-row"
+        class="move-trees-card-loading-row"
       >
         <span
-          class="skeleton repertoire-card-loading-tile"
+          class="skeleton move-trees-card-loading-tile"
         />
         <span
-          class="skeleton repertoire-card-loading-name"
+          class="skeleton move-trees-card-loading-name"
         />
       </div>
       <div
-        class="repertoire-card-loading-row"
+        class="move-trees-card-loading-row"
       >
         <span
-          class="skeleton repertoire-card-loading-tile"
+          class="skeleton move-trees-card-loading-tile"
         />
         <span
-          class="skeleton repertoire-card-loading-name"
+          class="skeleton move-trees-card-loading-name"
         />
       </div>
     </div>

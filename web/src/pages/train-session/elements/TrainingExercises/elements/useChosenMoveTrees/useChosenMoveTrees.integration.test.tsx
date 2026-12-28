@@ -81,7 +81,7 @@ it('loads only the chosen trees, with their moves', async () => {
   await expectLoaded([italian, french]);
 });
 
-it('loads the whole repertoire when there is no choice', async () => {
+it('loads every move tree when there is no choice', async () => {
   // Given a signed-in user with three trees
   const { italian, french, london } = await signedInTrainer();
 
@@ -92,7 +92,7 @@ it('loads the whole repertoire when there is no choice', async () => {
   await expectLoaded([italian, french, london]);
 });
 
-it('loads the whole repertoire when the choice is empty', async () => {
+it('loads every move tree when the choice is empty', async () => {
   // Given a signed-in user with three trees
   const { italian, french, london } = await signedInTrainer();
 
@@ -123,7 +123,7 @@ it('loads no trees when none of the chosen ones exist', async () => {
   // When only a tree that doesn't exist is chosen
   renderChosenMoveTrees({ chosenMoveTreeIds: [crypto.randomUUID()] });
 
-  // Then nothing loads, rather than the whole repertoire
+  // Then nothing loads, rather than every move tree
   await expectLoaded([]);
 });
 
