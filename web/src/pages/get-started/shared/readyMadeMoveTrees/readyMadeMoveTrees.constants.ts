@@ -34,56 +34,100 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
 // Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
+  // TODO e7701e86 2027-02-25: write a comment for each move.
   {
     id: 'queens_gambit',
     name: "Introduction to the Queen's Gambit",
     side: Side.White,
     levels: ['over_1500'],
     moves: parsePgn(`
-      1. d4 {Take space in the centre.} d5
-      2. c4 {Offer a pawn to pull theirs away from the centre.}
-      e6 (2... dxc4 3. e3 Nf6 4. Bxc4) 3. Nc3 Nf6 4. Bg5 Be7 5. e3
+      1. d4 d5
+      2. c4 e6
+        (2... dxc4
+        3. Nf3 Nf6
+        4. e3 e6
+        5. Bxc4 c5
+        6. O-O a6
+        7. Bb3 Nc6
+        8. Nc3)
+        (2... c6
+        3. Nf3 Nf6
+        4. Nc3 dxc4
+        5. a4 Bf5
+        6. e3 e6
+        7. Bxc4 Bb4
+        8. O-O)
+      3. Nc3 Nf6
+      4. Bg5 Be7
+      5. e3 O-O
+      6. Nf3 Nbd7
+      7. Rc1 c6
+      8. Bd3
     `),
   },
+  // TODO 592c1aa9 2027-02-25: write a comment for each move.
   {
     id: 'italian',
     name: 'Introduction to the Italian Game',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
-      1. e4 {Take space in the centre, and let your bishop out.} e5
-      2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
-      3. Bc4 {Point your bishop at f7, next to their king.} Bc5
-      (3... Nf6 4. d3 {They attacked e4, so protect it.} Be7
-      5. O-O {Tuck your king away safely.})
-      4. c3 {Get ready to push d4 and take the centre.} Nf6
-      5. d3 {Protect e4. You can castle next.}
+      1. e4 e5
+      2. Nf3 Nc6
+      3. Bc4 Bc5
+        (3... Nf6
+        4. d3 Be7
+        5. O-O)
+      4. c3 Nf6
+      5. d3 d6
+      6. O-O
     `),
   },
+  // TODO b8d362cb 2027-02-25: write a comment for each move.
   {
     id: 'scholars_mate',
     name: "Stopping Scholar's Mate",
     side: Side.Black,
     levels: ['new_to_chess', 'under_800'],
     moves: parsePgn(`
-      1. e4 e5 {Take your share of the centre.}
-      2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
-      3. Bc4 g6 {Block the queen from f7.} 4. Qf3 Nf6
+      1. e4 e5
+      2. Qh5
+        (2. Bc4 Nf6
+        3. Qf3 Nc6
+        4. Ne2 Bc5)
+      2... Nc6
+      3. Bc4 g6
+      4. Qf3 Nf6
+      5. Ne2
+        (5. g4 Nd4
+        6. Qd1 d5)
+      5... Bg7
     `),
   },
+  // TODO b876dcff 2027-02-25: write a comment for each move.
   {
     id: 'caro_kann',
     name: 'Introduction to the Caro-Kann',
     side: Side.Black,
     levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
-      1. e4 c6 {Get ready to challenge the centre with d5.}
-      2. d4 d5 {Challenge the pawn on e4 straight away.}
-      3. e5 (3. exd5 cxd5 4. Bd3 Nc6)
-      3... Bf5 {Bring your bishop out before you play e6.} 4. Nf3 e6
+      1. e4 c6
+      2. d4 d5
+      3. Nc3
+        (3. e5 Bf5
+        4. Nf3 e6
+        5. Be2 c5
+        6. O-O Nc6)
+        (3. exd5 cxd5
+        4. Bd3 Nc6
+        5. c3 Nf6
+        6. Bf4 Bg4)
+      3... dxe4
+      4. Nxe4 Bf5
+      5. Ng3 Bg6
+      6. Nf3 Nd7
     `),
   },
 ];
