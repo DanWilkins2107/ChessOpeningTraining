@@ -178,7 +178,7 @@ it('plays a line as Black, from its own start position', () => {
 });
 
 it("asks for the opponent's moves, from your side of the board", () => {
-  // Given a Black repertoire's line, played as White
+  // Given a Black move tree's line, played as White
   renderSession(OTHER_COLOUR);
   expect(
     screen.getByRole('heading', { name: "Opponent's move" }),

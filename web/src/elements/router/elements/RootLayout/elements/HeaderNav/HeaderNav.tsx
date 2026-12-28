@@ -5,7 +5,7 @@ import {
 } from '../../../../shared/routes/routes.constants';
 import { SIGN_IN_ROUTE_PATH } from '../../../../../../pages/(auth)/sign-in/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../../../../../pages/account/router.constants';
-import { REPERTOIRE_ROUTE_PATH } from '../../../../../../pages/repertoire/router.constants';
+import { MOVE_TREES_ROUTE_PATH } from '../../../../../../pages/move-trees/router.constants';
 import { TRAIN_ROUTE_PATH } from '../../../../../../pages/train/router.constants';
 import { useUser } from '../../../../../../shared/useUser/useUser';
 import './HeaderNav.css';
@@ -25,7 +25,7 @@ export function HeaderNav() {
       )}
       {onProtectedPage && (
         <>
-          <Link to={REPERTOIRE_ROUTE_PATH} className="header-nav-link">
+          <Link to={MOVE_TREES_ROUTE_PATH} className="header-nav-link">
             Move trees
           </Link>
           <Link to={TRAIN_ROUTE_PATH} className="header-nav-link">

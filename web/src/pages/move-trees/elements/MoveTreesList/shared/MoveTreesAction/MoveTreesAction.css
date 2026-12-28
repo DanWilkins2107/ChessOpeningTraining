@@ -1,0 +1,46 @@
+.move-trees-action {
+  --new-folder-icon-cutout: var(--accent-surface);
+
+  display: grid;
+  place-items: center;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent-surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.move-trees-action:hover,
+.move-trees-action[aria-expanded='true'] {
+  --new-folder-icon-cutout: var(--accent);
+
+  background: var(--accent);
+  color: var(--accent-surface);
+}
+
+/* Grey, for buttons repeated on every row. */
+.move-trees-action-quiet {
+  --plus-icon-weight: 1.8;
+
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+}
+
+.move-trees-action-quiet:hover,
+.move-trees-action-quiet[aria-expanded='true'] {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .move-trees-action-quiet {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

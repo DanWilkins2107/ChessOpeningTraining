@@ -3,11 +3,11 @@
 exports[`NothingToTrain > matches snapshot 1`] = `
 <div>
   <div
-    class="empty-repertoire-card"
+    class="empty-move-trees-card"
   >
     <div
       aria-hidden="true"
-      class="empty-repertoire-card-tiles"
+      class="empty-move-trees-card-tiles"
     >
       <span
         class="folder-tile folder-tile-large"
@@ -33,12 +33,12 @@ exports[`NothingToTrain > matches snapshot 1`] = `
       </span>
     </div>
     <h2
-      class="empty-repertoire-card-title"
+      class="empty-move-trees-card-title"
     >
       No move trees to train yet
     </h2>
     <div
-      class="empty-repertoire-card-actions"
+      class="empty-move-trees-card-actions"
     >
       <button
         class="button"
