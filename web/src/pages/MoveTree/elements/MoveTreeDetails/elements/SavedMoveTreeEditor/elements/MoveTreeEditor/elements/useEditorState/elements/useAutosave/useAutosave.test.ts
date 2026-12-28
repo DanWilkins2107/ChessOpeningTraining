@@ -898,3 +898,54 @@ it('has nothing unsaved once the edits stop counting', async () => {
 
   expect(isUnsaved()).toBe(false);
 });
+
+it('sends nothing for an edit made after unmounting', async () => {
+  // Given an editor that has closed
+  const save = vi.fn(nextVersion);
+  const { edit, saveNow, unmount } = renderAutosave(save);
+  unmount();
+
+  // When an edit is made and saved now
+  edit(FIRST_EDIT);
+  expect(await saveNow()).toBe('failed');
+
+  // Then it is not sent, even later
+  await advance(AUTOSAVE_DELAY_MS * 5);
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('says when the moves saved now are too big, without retrying', async () => {
+  const save = vi.fn(nextVersion).mockRejectedValueOnce(OVER_A_CAP);
+  const { edit, saveNow } = renderAutosave(save);
+  edit(FIRST_EDIT);
+
+  expect(await saveNow()).toBe('tooBig');
+
+  await advance(ALL_RETRIES_MS);
+  expect(save).toHaveBeenCalledOnce();
+});
+
+it.each([
+  ['retry', TIMED_OUT],
+  ['overwrite', CHANGED_ELSEWHERE],
+] as const)('saves now after a running %s', async (action, error) => {
+  // Given a locked editor, with the user's choice to save in flight
+  const autosave = await renderLockedAutosave(error);
+  const { save, edit, saveNow } = autosave;
+  let finish!: (version: number) => void;
+  save.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    }),
+  );
+  await autosave[action](FIRST_EDIT);
+
+  // When a newer edit is saved now, and that save works
+  edit(SECOND_EDIT);
+  const saved = saveNow();
+  await act(async () => finish(5));
+
+  // Then the newer edit is saved after it
+  expect(await saved).toBe('saved');
+  expect(save).toHaveBeenLastCalledWith({ moves: SECOND_EDIT, version: 5 });
+});

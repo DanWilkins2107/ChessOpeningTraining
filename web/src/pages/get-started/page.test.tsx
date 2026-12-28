@@ -7,7 +7,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const pressButton = (name: string) =>
+const pressButton = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole('button', { name }));
 
 // Found by text, as searching the whole board by role each time is slow.
@@ -32,10 +32,11 @@ it('goes from the welcome to signing up', () => {
   renderAt('/get-started');
   const seen = [[currentStep(), heading()]];
 
-  // When they pick a rating, then finish every other step
-  const pressNext = () => pressButton('Next');
+  // When they pick a rating and a tree, then finish every other step
   const pickRating = () => pressButton('Under 800');
-  for (const finish of [pickRating, pressNext, buildTree, pressNext]) {
+  const pickTree = () => pressButton(/Italian Game/);
+  const pressNext = () => pressButton('Next');
+  for (const finish of [pickRating, pickTree, buildTree, pressNext]) {
     finish();
     seen.push([currentStep(), heading()]);
   }
@@ -83,13 +84,13 @@ it.each([
   expect(pathOf(memoryRouter)).toBe(`/get-started?level=${level}&step=pick`);
 });
 
-it('suggests a tree for their rating', () => {
+it('offers trees for their rating', () => {
   // Given a rating in the URL
   const memoryRouter = renderAt('/get-started?rating=over_1500');
 
-  // When they confirm it and press Next
+  // When they confirm it and pick a tree only that rating gets
   pressButton('1500+');
-  pressButton('Next');
+  pressButton(/Queen's Gambit/);
 
   // Then they build a tree for that rating, and the URL holds their answers
   expect(
@@ -114,6 +115,17 @@ it('goes back a step and keeps the answers', () => {
   expect(pathOf(memoryRouter)).toBe(
     '/get-started?level=under_800&tree=scholars_mate&step=build',
   );
+});
+
+it('can be skipped to sign up instead of picking a tree', () => {
+  // Given trees to pick from
+  const memoryRouter = renderAt('/get-started?level=under_800&step=pick');
+
+  // When they skip
+  fireEvent.click(screen.getByRole('link', { name: 'Skip to sign up' }));
+
+  // Then they can sign up
+  expect(pathOf(memoryRouter)).toBe('/sign-up');
 });
 
 it('has no way back from the first step', () => {

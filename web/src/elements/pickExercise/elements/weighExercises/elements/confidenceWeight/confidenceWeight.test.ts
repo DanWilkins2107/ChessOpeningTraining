@@ -10,14 +10,17 @@ it.each([
   ['ownSplit', 50, 1.1],
   ['otherColour', 25, 1.05],
 ] as const)(
-  'weighs a %s when the repertoire is %i%% confident by %f',
-  (type, repertoirePercent, weight) => {
+  'weighs a %s when the move trees are %i%% confident by %f',
+  (type, moveTreesConfidencePercent, weight) => {
     // Given an exercise of that type
 
-    // When it is weighed with the repertoire at that confidence
-    const result = confidenceWeight(buildExercise({ type }), repertoirePercent);
+    // When it is weighed with the move trees at that confidence
+    const result = confidenceWeight(
+      buildExercise({ type }),
+      moveTreesConfidencePercent,
+    );
 
-    // Then lines get up to 20% more while the repertoire is new, the rest as it is learnt
+    // Then lines get up to 20% more while the move trees are new, the rest as they are learnt
     expect(result).toBeCloseTo(weight);
   },
 );

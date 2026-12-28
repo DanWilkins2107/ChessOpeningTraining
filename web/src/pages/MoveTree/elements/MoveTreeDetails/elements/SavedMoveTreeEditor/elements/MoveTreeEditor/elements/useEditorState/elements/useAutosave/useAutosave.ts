@@ -31,6 +31,7 @@ function createAutosave(
   let queued: MoveNode[] | undefined;
   let movesBeingSaved: MoveNode[] | undefined;
   let currentSave = Promise.resolve();
+  let movesTooBigToSave: MoveNode[] | undefined;
   let failures = 0;
   let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
@@ -102,7 +103,10 @@ function createAutosave(
   const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
     if (code === CONFLICT) return lock('conflict');
     // Only an edit can fix moves that break a cap, so let the user make one.
-    if (code === CHECK_VIOLATION) return unlock();
+    if (code === CHECK_VIOLATION) {
+      movesTooBigToSave = moves;
+      return unlock();
+    }
     failures += 1;
     if (lockedBy || failures >= MAX_FAILURES) return lock('failed');
     retryLater(moves);
@@ -133,7 +137,8 @@ function createAutosave(
   const autosave = (moves: MoveNode[]) => {
     unsaved = moves;
     // Retrying or overwriting sends the latest moves, so this edit is kept.
-    if (lockedBy) return;
+    // Once the editor closes, a save could land after the tree is reopened.
+    if (lockedBy || closed) return;
     cancel();
     queued = undefined;
     sendAfter(moves, AUTOSAVE_DELAY_MS);
@@ -170,19 +175,26 @@ function createAutosave(
   const isUnsaved = () => unsaved !== undefined;
 
   const sendNow = (moves: MoveNode[]) => {
-    // Only the user can choose which side of a conflict to keep.
-    if (lockedBy === 'conflict' || moves === movesBeingSaved) return;
+    if (moves === movesBeingSaved) return;
+    // Only the user can choose which side of a conflict to keep. Once they
+    // have, these moves are saved after that.
+    if (lockedBy === 'conflict' && !movesBeingSaved) return;
     if (lockedBy) retry(moves);
     else send(moves);
   };
 
-  // Saves the newest edit without waiting out any delay.
-  const saveNow = async (): Promise<SaveResult> => {
-    cancel();
-    if (unsaved) sendNow(unsaved);
-    while (movesBeingSaved) await currentSave;
+  const saveResult = (): SaveResult => {
     if (!isUnsaved()) return 'saved';
-    return lockedBy === 'conflict' ? 'conflict' : 'failed';
+    if (unsaved === movesTooBigToSave) return 'tooBig';
+    return lockedBy ?? 'failed';
+  };
+
+  // Saves the newest edit without waiting out any delay.
+  const saveNow = async () => {
+    cancel();
+    if (unsaved && !closed) sendNow(unsaved);
+    while (movesBeingSaved) await currentSave;
+    return saveResult();
   };
 
   const open = () => {
