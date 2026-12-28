@@ -1,25 +1,26 @@
-import { useState } from 'react';
+import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
+import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
-import { RenameButton } from '../../../../../../../../shared/RenameButton/RenameButton';
-import { RenameMoveTreeForm } from '../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
+import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { FolderTreeRow } from '../FolderTreeRow/FolderTreeRow';
+import { RowMenu } from '../RowMenu/RowMenu';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
+import { useRowEdit } from '../useRowEdit/useRowEdit';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
 
-export function MoveTreeItem({
-  moveTree: { id, name, side, folder_id },
-  refetch,
-}: {
+type MoveTreeItemProps = {
   moveTree: MoveTreeSummary;
   refetch: () => Promise<unknown>;
-}) {
+};
+
+export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
+  const { id, name, side, folder_id } = moveTree;
   const treeDrag = useTreeDrag();
-  // Undefined until first opened, so the pencil only takes focus on closing.
-  const [renaming, setRenaming] = useState<boolean>();
+  const { editing, editJustClosed, startEdit, closeEdit } = useRowEdit();
 
   return (
     <li
@@ -28,22 +29,31 @@ export function MoveTreeItem({
       data-tree-id={id}
       data-tree-parent={folder_id}
     >
-      {renaming ? (
-        <RenameMoveTreeForm
-          id={id}
-          name={name}
-          side={side}
-          onRenamed={refetch}
-          onClose={() => setRenaming(false)}
-        />
-      ) : (
+      <MoveTreeRowEditor
+        editing={editing}
+        moveTree={moveTree}
+        onRenamedOrDeleted={refetch}
+        onClose={closeEdit}
+      >
         <FolderTreeRow
           item={{ id, kind: 'move_tree' }}
           actions={
-            <RenameButton
+            <RowMenu
               name={name}
-              focus={renaming === false}
-              onClick={() => setRenaming(true)}
+              lastClosed={editJustClosed ? 'edit' : undefined}
+              actions={[
+                {
+                  label: 'Rename',
+                  icon: <PencilIcon />,
+                  onClick: () => startEdit('rename'),
+                },
+                {
+                  label: 'Delete',
+                  icon: <BinIcon />,
+                  variant: 'danger',
+                  onClick: () => startEdit('delete'),
+                },
+              ]}
             />
           }
         >
@@ -56,7 +66,7 @@ export function MoveTreeItem({
             <MoveTreeName name={name} side={side} />
           </Link>
         </FolderTreeRow>
-      )}
+      </MoveTreeRowEditor>
     </li>
   );
 }

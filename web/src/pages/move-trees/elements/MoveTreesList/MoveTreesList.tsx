@@ -5,12 +5,14 @@ import { PlusIcon } from './shared/PlusIcon/PlusIcon';
 import { MoveTreesAction } from './shared/MoveTreesAction/MoveTreesAction';
 import { MoveTreesHeader } from '../../shared/MoveTreesHeader/MoveTreesHeader';
 import { FolderTree } from './elements/FolderTree/FolderTree';
+import { useFocusOnDelete } from './elements/useFocusOnDelete/useFocusOnDelete';
 import { useNamingRow } from './shared/useNamingRow/useNamingRow';
 import { useSavedMoveTrees } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 
 export function MoveTreesList() {
   const { folders, move_trees, refetch } = useSavedMoveTrees();
   const { naming, closed, toggle, close } = useNamingRow();
+  const heading = useFocusOnDelete(folders.length + move_trees.length);
   const empty = folders.length === 0 && move_trees.length === 0;
 
   async function itemCreated() {
@@ -21,7 +23,7 @@ export function MoveTreesList() {
   if (empty && !naming) {
     return (
       <>
-        <MoveTreesHeader />
+        <MoveTreesHeader headingRef={heading} />
         <EmptyMoveTrees
           onCreateMoveTree={() => toggle('moveTree')}
           onCreateFolder={() => toggle('folder')}
@@ -34,7 +36,7 @@ export function MoveTreesList() {
 
   return (
     <>
-      <MoveTreesHeader>
+      <MoveTreesHeader headingRef={heading}>
         {!empty && (
           <>
             <MoveTreesAction

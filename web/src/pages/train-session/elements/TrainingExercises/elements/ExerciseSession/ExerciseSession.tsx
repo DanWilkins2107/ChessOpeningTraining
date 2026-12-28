@@ -1,13 +1,22 @@
 import { useMemo } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
-import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
+import type { useExercises } from '../../../../../../elements/useExercises/useExercises';
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
+import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import { ExercisePrompt } from './elements/ExercisePrompt/ExercisePrompt';
 import { useExerciseSession } from './elements/useExerciseSession/useExerciseSession';
 
-export function ExerciseSession({ exercises }: { exercises: ExercisePlay[] }) {
+type ExerciseSessionProps = ReturnType<typeof useExercises> & {
+  onScore: (move: TrainedMove) => void;
+};
+
+export function ExerciseSession({
+  trees,
+  exercises,
+  onScore,
+}: ExerciseSessionProps) {
   const {
     trained,
     play,
@@ -18,7 +27,7 @@ export function ExerciseSession({ exercises }: { exercises: ExercisePlay[] }) {
     onMove,
     onShowMove,
     onNext,
-  } = useExerciseSession(exercises);
+  } = useExerciseSession(trees, exercises, onScore);
   const position = useMemo(
     () => linePosition(moves, play.startFen),
     [moves, play.startFen],

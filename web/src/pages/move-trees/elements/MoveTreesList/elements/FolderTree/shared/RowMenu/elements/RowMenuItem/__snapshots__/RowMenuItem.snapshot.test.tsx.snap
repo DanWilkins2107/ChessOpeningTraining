@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RowMenuItem > matches snapshot 1`] = `
+<div>
+  <button
+    class="row-menu-item row-menu-item-danger"
+    popovertarget="menu"
+    popovertargetaction="hide"
+    type="button"
+  >
+    <span
+      class="row-menu-item-icon"
+    >
+      x
+    </span>
+    Delete
+  </button>
+</div>
+`;

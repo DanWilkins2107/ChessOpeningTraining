@@ -7,6 +7,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
   >
     <h2
       class="move-trees-header-title"
+      tabindex="-1"
     >
       Move trees
     </h2>
@@ -150,6 +151,40 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                       />
                     </svg>
                   </button>
+                  <button
+                    aria-label="More actions for London"
+                    class="icon-button"
+                    popovertarget="_r_1_"
+                    title="More"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="more-icon"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        cx="5"
+                        cy="12"
+                        r="1.8"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="1.8"
+                      />
+                      <circle
+                        cx="19"
+                        cy="12"
+                        r="1.8"
+                      />
+                    </svg>
+                  </button>
+                  <div
+                    class="row-menu"
+                    id="_r_1_"
+                    popover="auto"
+                  />
                 </div>
               </div>
               <span
@@ -219,7 +254,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                     data-open="false"
                   >
                     <button
-                      aria-controls="_r_1_"
+                      aria-controls="_r_2_"
                       aria-expanded="false"
                       class="folder-toggle"
                       type="button"
@@ -296,6 +331,40 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                             />
                           </svg>
                         </button>
+                        <button
+                          aria-label="More actions for Nested"
+                          class="icon-button"
+                          popovertarget="_r_3_"
+                          title="More"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="more-icon"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              cx="5"
+                              cy="12"
+                              r="1.8"
+                            />
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="1.8"
+                            />
+                            <circle
+                              cx="19"
+                              cy="12"
+                              r="1.8"
+                            />
+                          </svg>
+                        </button>
+                        <div
+                          class="row-menu"
+                          id="_r_3_"
+                          popover="auto"
+                        />
                       </div>
                     </div>
                     <span
@@ -349,7 +418,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                 >
                   <ul
                     class="folder-children"
-                    id="_r_1_"
+                    id="_r_2_"
                   >
                     <li
                       class="empty-folder"
@@ -396,24 +465,39 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                     class="folder-tree-row-actions"
                   >
                     <button
-                      aria-label="Rename Filed"
+                      aria-label="More actions for Filed"
                       class="icon-button"
-                      title="Rename"
+                      popovertarget="_r_4_"
+                      title="More"
                       type="button"
                     >
                       <svg
                         aria-hidden="true"
-                        class="pencil-icon"
+                        class="more-icon"
                         viewBox="0 0 24 24"
                       >
-                        <path
-                          d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                        <circle
+                          cx="5"
+                          cy="12"
+                          r="1.8"
                         />
-                        <path
-                          d="M14.5 6l3.5 3.5"
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="1.8"
+                        />
+                        <circle
+                          cx="19"
+                          cy="12"
+                          r="1.8"
                         />
                       </svg>
                     </button>
+                    <div
+                      class="row-menu"
+                      id="_r_4_"
+                      popover="auto"
+                    />
                   </div>
                   <span
                     aria-hidden="true"
@@ -496,24 +580,39 @@ exports[`MoveTreesList > matches snapshot 1`] = `
               class="folder-tree-row-actions"
             >
               <button
-                aria-label="Rename Scotch"
+                aria-label="More actions for Scotch"
                 class="icon-button"
-                title="Rename"
+                popovertarget="_r_5_"
+                title="More"
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="pencil-icon"
+                  class="more-icon"
                   viewBox="0 0 24 24"
                 >
-                  <path
-                    d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                  <circle
+                    cx="5"
+                    cy="12"
+                    r="1.8"
                   />
-                  <path
-                    d="M14.5 6l3.5 3.5"
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="1.8"
+                  />
+                  <circle
+                    cx="19"
+                    cy="12"
+                    r="1.8"
                   />
                 </svg>
               </button>
+              <div
+                class="row-menu"
+                id="_r_5_"
+                popover="auto"
+              />
             </div>
             <span
               aria-hidden="true"
@@ -593,24 +692,39 @@ exports[`MoveTreesList > matches snapshot 1`] = `
               class="folder-tree-row-actions"
             >
               <button
-                aria-label="Rename Sicilian"
+                aria-label="More actions for Sicilian"
                 class="icon-button"
-                title="Rename"
+                popovertarget="_r_6_"
+                title="More"
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="pencil-icon"
+                  class="more-icon"
                   viewBox="0 0 24 24"
                 >
-                  <path
-                    d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"
+                  <circle
+                    cx="5"
+                    cy="12"
+                    r="1.8"
                   />
-                  <path
-                    d="M14.5 6l3.5 3.5"
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="1.8"
+                  />
+                  <circle
+                    cx="19"
+                    cy="12"
+                    r="1.8"
                   />
                 </svg>
               </button>
+              <div
+                class="row-menu"
+                id="_r_6_"
+                popover="auto"
+              />
             </div>
             <span
               aria-hidden="true"

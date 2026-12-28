@@ -1,10 +1,20 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import './MoveTreesHeader.css';
 
-export function MoveTreesHeader({ children }: { children?: ReactNode }) {
+type MoveTreesHeaderProps = {
+  headingRef?: Ref<HTMLHeadingElement>;
+  children?: ReactNode;
+};
+
+export function MoveTreesHeader({
+  headingRef,
+  children,
+}: MoveTreesHeaderProps) {
   return (
     <header className="move-trees-header">
-      <h2 className="move-trees-header-title">Move trees</h2>
+      <h2 ref={headingRef} className="move-trees-header-title" tabIndex={-1}>
+        Move trees
+      </h2>
       <div className="move-trees-header-actions">{children}</div>
     </header>
   );

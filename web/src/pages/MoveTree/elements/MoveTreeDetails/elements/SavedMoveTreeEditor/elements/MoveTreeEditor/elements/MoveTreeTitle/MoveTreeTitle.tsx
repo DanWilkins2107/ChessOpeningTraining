@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RenameButton } from '../../../../../../../../../../shared/RenameButton/RenameButton';
+import { RenameButton } from './elements/RenameButton/RenameButton';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
 import { TitleName } from './elements/TitleName/TitleName';
 import './MoveTreeTitle.css';

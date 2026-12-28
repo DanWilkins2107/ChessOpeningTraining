@@ -62,6 +62,7 @@ exports[`MoveTrees > matches snapshot 1`] = `
       >
         <h2
           class="move-trees-header-title"
+          tabindex="-1"
         >
           Move trees
         </h2>
