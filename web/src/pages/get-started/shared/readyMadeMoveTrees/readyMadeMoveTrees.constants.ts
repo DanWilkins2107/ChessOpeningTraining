@@ -34,23 +34,12 @@ export type ReadyMadeMoveTree = {
   moves: MoveNode[];
 };
 
-// TODO 50b2aef3 2027-02-25: replace the placeholders with the real openings. Only
-// the Italian Game is written so far.
-// The best first pick for each level comes first.
+// TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
+// Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
-    id: 'najdorf',
-    name: 'Sicilian Najdorf',
-    side: Side.Black,
-    levels: ['over_1500'],
-    moves: parsePgn(`
-      1. e4 c5 {Fight for the centre from the side.} 2. Nf3 d6 3. d4 cxd4
-      4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (6. Bg5 e6) 6... e5
-    `),
-  },
-  {
     id: 'queens_gambit',
-    name: "Queen's Gambit",
+    name: "Introduction to the Queen's Gambit",
     side: Side.White,
     levels: ['over_1500'],
     moves: parsePgn(`
@@ -65,37 +54,29 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
-      1. e4 {Take space in the centre, and open the way for your queen and bishop.}
-      e5
-      2. Nf3 {Bring a knight out and attack the pawn on e5.}
-      Nc6 {Protects e5.}
-      3. Bc4 {The Italian Game. Point your bishop at f7, which only their king protects.}
-      Bc5 {Points at f2, which only your king protects.}
-        (3... Nf6 {Attacks your pawn on e4.}
-        4. d3 {Protect e4, and open the way for your other bishop.}
-        Be7 {Gets ready to castle.}
-        5. O-O {Tuck your king away safely, and bring your rook out of the corner.})
-      4. c3 {Get ready to push d4 and take the centre.}
-      Nf6 {Attacks your pawn on e4.}
-      5. d3 {Protect e4 first. You can still push d4 later.}
-      d6 {Protects e5 again, and opens the way for their other bishop.}
-      6. O-O {Tuck your king away safely, and bring your rook out of the corner.}
+      1. e4 {Take space in the centre, and let your bishop out.} e5
+      2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
+      3. Bc4 {Point your bishop at f7, next to their king.} Bc5
+      (3... Nf6 4. d3 {They attacked e4, so protect it.} Be7
+      5. O-O {Tuck your king away safely.})
+      4. c3 {Get ready to push d4 and take the centre.} Nf6
+      5. d3 {Protect e4. You can castle next.}
     `),
   },
   {
-    id: 'london',
-    name: 'London System',
-    side: Side.White,
-    levels: ['new_to_chess', 'under_800', '800_to_1500'],
+    id: 'scholars_mate',
+    name: "Stopping Scholar's Mate",
+    side: Side.Black,
+    levels: ['new_to_chess', 'under_800'],
     moves: parsePgn(`
-      1. d4 {Take space in the centre.} d5
-      2. Bf4 {Bring this bishop out before your pawns shut it in.}
-      Nf6 (2... c5 3. e3 Nc6 4. c3) 3. e3 c5 4. c3
+      1. e4 e5 {Take your share of the centre.}
+      2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
+      3. Bc4 g6 {Block the queen from f7.} 4. Qf3 Nf6
     `),
   },
   {
     id: 'caro_kann',
-    name: 'Caro-Kann Defence',
+    name: 'Introduction to the Caro-Kann',
     side: Side.Black,
     levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
@@ -111,7 +92,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
-    name: 'King and pawn',
+    name: 'King and pawn v king',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
@@ -122,8 +103,20 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     `),
   },
   {
+    id: 'queen_v_pawn',
+    name: 'Queen v pawn about to promote',
+    side: Side.White,
+    // Not offered at any level yet.
+    levels: [],
+    startFen: 'Q7/8/8/6K1/8/8/3kp3/8 w - - 0 1',
+    moves: parsePgn(`
+      1. Qd5+ {Check, so Black has no time to promote.}
+      Kc2 (1... Ke1 2. Kf4) 2. Qe4+ Kd2 3. Qd4+
+    `),
+  },
+  {
     id: 'lucena',
-    name: 'Rook endgame: the bridge',
+    name: 'Winning with rook and pawn v rook',
     side: Side.White,
     levels: ['over_1500'],
     startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
