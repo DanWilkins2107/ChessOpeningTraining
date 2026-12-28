@@ -68,7 +68,9 @@
   }
 
   .play-layout-prompt {
-    padding: var(--gap-md);
+    gap: var(--play-layout-prompt-gap, var(--gap-md));
+    min-height: var(--play-layout-prompt-min-height, auto);
+    padding: var(--play-layout-prompt-gap, var(--gap-md));
     border-top: 1px solid var(--border);
     border-radius: var(--radius-md);
   }

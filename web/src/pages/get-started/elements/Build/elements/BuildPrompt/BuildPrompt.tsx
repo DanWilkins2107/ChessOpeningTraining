@@ -41,7 +41,6 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
         aria-label="Your move tree"
         tabIndex={0}
         className="build-prompt-tree"
-        data-wrong={playedWrongMove}
       >
         <MoveList
           tree={treeOfLines(linesSoFar)}

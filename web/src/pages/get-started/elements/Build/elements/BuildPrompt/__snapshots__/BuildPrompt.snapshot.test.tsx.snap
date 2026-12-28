@@ -38,7 +38,6 @@ exports[`BuildPrompt > matches snapshot 1`] = `
   <div
     aria-label="Your move tree"
     class="build-prompt-tree"
-    data-wrong="false"
     role="region"
     tabindex="0"
   >
