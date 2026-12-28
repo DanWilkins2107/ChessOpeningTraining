@@ -3,10 +3,11 @@ import { findMoveNode } from '../../../../../../../../../../shared/findMoveNode/
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import type { MoveTree } from '../../../../../../shared/MoveTree/MoveTree';
 import { currentLine } from '../../shared/currentLine/currentLine';
+import { deleteCurrentMove } from '../../shared/deleteCurrentMove/deleteCurrentMove';
 import type { EditorState } from '../../shared/EditorState/EditorState';
+import type { NewTreeDialogControls } from '../../shared/NewTreeDialogControls/NewTreeDialogControls';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { CommentBox } from './elements/CommentBox/CommentBox';
-import { deleteCurrentMove } from './elements/deleteCurrentMove/deleteCurrentMove';
 import { DeleteIcon } from './elements/DeleteIcon/DeleteIcon';
 import { EditingToolsToggle } from './elements/EditingToolsToggle/EditingToolsToggle';
 import { MainLineIcon } from './elements/MainLineIcon/MainLineIcon';
@@ -21,9 +22,8 @@ import './EditingTools.css';
 type EditingToolsProps = {
   state: EditorState;
   setState: SetEditorState;
-  locked?: boolean;
-  open: boolean;
-  onToggle: () => void;
+  visibility: { hidden?: boolean; open: boolean; onToggle: () => void };
+  newTreeDialog: NewTreeDialogControls;
   moveTree: MoveTree;
   commentInput?: RefObject<HTMLTextAreaElement | null>;
 };
@@ -31,15 +31,14 @@ type EditingToolsProps = {
 export function EditingTools({
   state,
   setState,
-  locked = false,
-  open,
-  onToggle,
+  visibility: { hidden, open, onToggle },
+  newTreeDialog,
   moveTree,
   commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
-  if (locked) return null;
+  if (hidden) return null;
 
   const { tree, ply } = state;
   const line = currentLine(state);
@@ -99,6 +98,7 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
+              newTreeDialog={newTreeDialog}
               onClosedAfterCreating={closeToolsAndFocusToggle}
             />
             <ToolButton
