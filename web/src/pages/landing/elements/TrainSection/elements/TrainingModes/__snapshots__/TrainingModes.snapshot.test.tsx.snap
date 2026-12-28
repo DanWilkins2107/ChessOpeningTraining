@@ -15,7 +15,7 @@ exports[`TrainingModes > matches snapshot with a note on the open mode 1`] = `
           class="training-mode-toggle"
           type="button"
         >
-          Play a line
+          Play your own moves
           <svg
             aria-hidden="true"
             class="training-mode-chevron"
@@ -33,7 +33,7 @@ exports[`TrainingModes > matches snapshot with a note on the open mode 1`] = `
         id="_r_0_-0"
       >
         <p>
-          Repeat your moves until you understand their patterns and can carry them over to real games.
+          Play your moves until you can put them into practice in real games.
         </p>
       </div>
     </li>
@@ -97,7 +97,7 @@ exports[`TrainingModes > matches snapshot with a note on the open mode 1`] = `
         id="_r_0_-2"
       >
         <p>
-          Know how the game could go ahead of time, so it’s easier to calculate ahead when you play.
+          Know the different options your opponent has so you can predict the ways the game might go.
         </p>
       </div>
     </li>
