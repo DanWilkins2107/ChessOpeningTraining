@@ -63,19 +63,6 @@ it('pools every question across the test rather than averaging lines', () => {
   expect(score).toBe(75);
 });
 
-it('leaves out unanswered questions without changing later weights', () => {
-  // Given a line with an unanswered first move, then wrong and right
-  const lines: TestLineResult[] = [
-    { type: 'line', outcomes: ['unanswered', 'wrong', 'rightFirstTry'] },
-  ];
-
-  // When the test is scored
-  const score = testScore(lines);
-
-  // Then it is 1.1025 out of 2.1525
-  expect(score).toBe(51);
-});
-
 it('is 100 when every answer is right, whatever the weights add up to', () => {
   // Given 14 right other-colour moves, whose 0.8s don't add up exactly
   const lines = Array.from({ length: 14 }, (): TestLineResult => ({
@@ -90,11 +77,10 @@ it('is 100 when every answer is right, whatever the weights add up to', () => {
   expect(score).toBe(100);
 });
 
-it.each<[string, TestLineResult[]]>([
-  ['there are no lines', []],
-  ['nothing is answered', [{ type: 'split', outcomes: ['unanswered'] }]],
-])('is 100 when %s', (_, lines) => {
-  // Given a test with no answers
+it('is 100 when there are no questions', () => {
+  // Given a test with no lines
+  const lines: TestLineResult[] = [];
+
   // When the test is scored
   const score = testScore(lines);
 

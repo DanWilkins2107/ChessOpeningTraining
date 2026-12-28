@@ -14,13 +14,6 @@ Object.defineProperty(window, 'IntersectionObserver', {
   writable: true,
 });
 
-// jsdom has no media queries.
-Object.defineProperty(window, 'matchMedia', {
-  value: () => ({ matches: false }),
-  configurable: true,
-  writable: true,
-});
-
 // jsdom has no modal dialogs. Browsers focus the first control on opening one.
 HTMLDialogElement.prototype.showModal = function () {
   this.open = true;
@@ -30,6 +23,11 @@ HTMLDialogElement.prototype.close = function () {
   this.open = false;
   this.dispatchEvent(new Event('close'));
 };
+
+// jsdom has no media queries.
+window.matchMedia = () =>
+  // as-reason: the app only reads matches.
+  ({ matches: false }) as MediaQueryList;
 
 // jsdom loads no fonts, so it has no document.fonts.
 Object.defineProperty(document, 'fonts', { value: new EventTarget() });

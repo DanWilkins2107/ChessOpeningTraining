@@ -2,7 +2,7 @@
 
 exports[`MiniBoard > matches snapshot 1`] = `
 <div>
-  <div
+  <span
     aria-hidden="true"
     class="mini-board"
   >
@@ -213,6 +213,6 @@ exports[`MiniBoard > matches snapshot 1`] = `
     <span
       data-dark="false"
     />
-  </div>
+  </span>
 </div>
 `;

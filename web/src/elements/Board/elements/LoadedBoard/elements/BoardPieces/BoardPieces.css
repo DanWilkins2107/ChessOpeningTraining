@@ -4,7 +4,7 @@
   left: 0;
   width: 12.5%;
   height: 12.5%;
-  transition: transform var(--board-piece-time, 120ms) ease-out;
+  transition: transform var(--piece-move-time, 120ms) ease-out;
   pointer-events: none;
 }
 
