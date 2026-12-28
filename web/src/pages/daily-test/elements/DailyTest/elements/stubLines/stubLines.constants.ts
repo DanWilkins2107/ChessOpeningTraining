@@ -1,4 +1,4 @@
-import { Side } from '../../../../shared/Side/Side';
+import { Side } from '../../../../../../shared/Side/Side';
 import type { TestLine } from '../../shared/TestLine/TestLine';
 
 const line = (

@@ -1,9 +1,9 @@
-import { Button } from '../../../../shared/Button/Button';
-import { Side } from '../../../../shared/Side/Side';
-import { LineFeedback } from '../../../../shared/LineFeedback/LineFeedback';
-import type { LineFeedbackProps } from '../../../../shared/LineFeedback/LineFeedback';
-import { PromptTitle } from '../../../../shared/PromptTitle/PromptTitle';
-import { MovesSoFar } from '../../../../shared/MovesSoFar/MovesSoFar';
+import { Button } from '../../../../../../shared/Button/Button';
+import { Side } from '../../../../../../shared/Side/Side';
+import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
+import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
+import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
+import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
 import type { TestLine } from '../../shared/TestLine/TestLine';
 
 type LinePromptProps = {

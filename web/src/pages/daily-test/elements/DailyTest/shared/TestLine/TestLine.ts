@@ -1,4 +1,4 @@
-import type { Side } from '../../../../shared/Side/Side';
+import type { Side } from '../../../../../../shared/Side/Side';
 
 export type TestLine = {
   name: string;
