@@ -4,8 +4,9 @@ import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode
 import { MoveList } from '../../../../../../shared/MoveList/MoveList';
 import { otherSide } from '../../../../../../shared/otherSide/otherSide';
 import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
+import { withPickedMoveTree } from '../../../../../../shared/withPickedMoveTree/withPickedMoveTree';
 import { SIGN_UP_ROUTE_PATH } from '../../../../../(auth)/sign-up/router.constants';
-import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import type { useWalkthrough } from '../../shared/useWalkthrough/useWalkthrough';
 import { NextButton } from './elements/NextButton/NextButton';
 import { treeOfLines } from './elements/treeOfLines/treeOfLines';
@@ -52,7 +53,10 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
         />
       </div>
       <NextButton walkthrough={walkthrough} onNext={onNext} />
-      <Link to={SIGN_UP_ROUTE_PATH} className="build-prompt-skip">
+      <Link
+        to={withPickedMoveTree(SIGN_UP_ROUTE_PATH, tree)}
+        className="build-prompt-skip"
+      >
         Skip to sign up
       </Link>
     </>

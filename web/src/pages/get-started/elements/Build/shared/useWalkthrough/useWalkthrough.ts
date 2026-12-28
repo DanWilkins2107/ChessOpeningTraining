@@ -4,7 +4,7 @@ import type { PartialMove } from 'chess.ts';
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
-import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 
 const REPLY_MS = 900;
 // Longer, so they can read why the tree splits.

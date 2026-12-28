@@ -7,11 +7,11 @@ import {
   testSquare,
   wait,
 } from '../../../../tests-shared/playBoard';
-import { parsePgn } from '../../shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
+import { parsePgn } from '../../../../shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
 import type {
   RatingLevel,
   ReadyMadeMoveTree,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { Build } from './Build';
 
 const WHITE_TREE: ReadyMadeMoveTree = {
@@ -182,7 +182,7 @@ it('lets White move first when they play Black', () => {
 it('can be skipped to sign up at every point', () => {
   const skip = () => screen.getByRole('link', { name: 'Skip to sign up' });
   renderBuild();
-  expect(skip()).toHaveAttribute('href', '/sign-up');
+  expect(skip()).toHaveAttribute('href', '/sign-up?tree=open_game');
 
   playSquares('e2', 'e4');
   expect(skip()).toBeInTheDocument();

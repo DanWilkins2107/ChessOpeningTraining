@@ -885,7 +885,7 @@ exports[`Build > matches snapshot 1`] = `
         <a
           class="build-prompt-skip"
           data-discover="true"
-          href="/sign-up"
+          href="/sign-up?tree=queens_gambit"
         >
           Skip to sign up
         </a>

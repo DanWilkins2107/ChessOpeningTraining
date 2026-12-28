@@ -50,7 +50,7 @@ it('goes from the welcome to signing up', () => {
   ]);
   expect(
     screen.getByRole('link', { name: 'Sign up for free' }),
-  ).toHaveAttribute('href', '/sign-up');
+  ).toHaveAttribute('href', '/sign-up?tree=italian');
 });
 
 it('highlights the rating the landing page asked for', () => {

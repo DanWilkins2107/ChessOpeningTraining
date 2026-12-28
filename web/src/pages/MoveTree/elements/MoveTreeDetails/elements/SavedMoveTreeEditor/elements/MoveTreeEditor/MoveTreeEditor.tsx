@@ -21,7 +21,6 @@ import { useStockfish } from './elements/useStockfish/useStockfish';
 import { goToLine } from './shared/goToLine/goToLine';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
@@ -68,7 +67,7 @@ export function MoveTreeEditor({
     <MoveTreeLayout
       fullHeightPanel
       board={
-        <div className="move-tree-editor-board">
+        <>
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <Board
@@ -99,7 +98,7 @@ export function MoveTreeEditor({
             onDismiss={capError.dismiss}
           />
           <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
-        </div>
+        </>
       }
     >
       <MoveTreePanel

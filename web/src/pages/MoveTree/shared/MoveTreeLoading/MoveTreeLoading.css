@@ -1,0 +1,12 @@
+/* As tall as the title that replaces it, so the board doesn't move. */
+.move-tree-loading-title {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+}
+
+.move-tree-loading-name {
+  width: 50%;
+  height: var(--size-xs);
+  border-radius: var(--radius-sm);
+}

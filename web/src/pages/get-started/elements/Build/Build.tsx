@@ -3,7 +3,7 @@ import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
 import type {
   RatingLevel,
   ReadyMadeMoveTree,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { BuildPrompt } from './elements/BuildPrompt/BuildPrompt';
 import { HintArrow } from './elements/HintArrow/HintArrow';
 import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
