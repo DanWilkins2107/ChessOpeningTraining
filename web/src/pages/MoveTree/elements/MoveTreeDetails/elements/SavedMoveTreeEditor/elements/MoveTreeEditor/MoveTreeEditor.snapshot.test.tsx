@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import { withLoadedSettings } from '../../../../../../../../tests-shared/withLoadedSettings';
 import { withDataRouter } from '../../../../../../tests-shared/withDataRouter';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
@@ -21,7 +21,7 @@ describe('MoveTreeEditor', () => {
         refetch={() => Promise.resolve()}
       />,
     );
-    const { container } = render(withQueryClient(element));
+    const { container } = render(withLoadedSettings(element));
     expect(container).toMatchSnapshot();
   });
 });
