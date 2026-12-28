@@ -1,0 +1,11 @@
+.board-picture {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  /* Each tile is two squares by two, with a light one at its top left. */
+  background: repeating-conic-gradient(
+      var(--accent) 0 25%,
+      var(--surface-page) 0 50%
+    )
+    0 0 / 25% 25%;
+}

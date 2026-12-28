@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import { Board } from '../../../../elements/Board/Board';
+import { useInView } from '../../shared/useInView/useInView';
+import { BoardPicture } from './elements/BoardPicture/BoardPicture';
 import { EXAMPLE_TEST } from './elements/exampleTest/exampleTest.constants';
-import { useInView } from './elements/useInView/useInView';
 import './DailyTestSection.css';
 
 const MARK_START_MS = 300;
@@ -14,7 +14,7 @@ const markDelay = (index: number) => {
 };
 
 export function DailyTestSection() {
-  const { ref, seen } = useInView();
+  const { ref, seen } = useInView<HTMLDivElement>();
 
   return (
     <section className="daily-test-section">
@@ -24,19 +24,12 @@ export function DailyTestSection() {
         role="img"
         aria-label="An example test: ten openings, endgames and puzzles, each marked right or wrong"
       >
-        {/* Only pictures of boards, so nothing in them takes focus. */}
-        <div className="daily-test-boards" data-seen={seen} inert>
-          {EXAMPLE_TEST.map(({ name, side, correct, position }, i) => (
+        <div className="daily-test-boards" data-seen={seen}>
+          {EXAMPLE_TEST.map(({ name, side, correct, placement }, i) => (
             <div key={name} className="daily-test-item" style={markDelay(i)}>
               <div className="daily-test-board">
                 <div className="daily-test-picture">
-                  <Board
-                    position={position}
-                    orientation={side}
-                    animatePieces={false}
-                    showMoveHints={false}
-                    hideCoordinates
-                  />
+                  <BoardPicture placement={placement} side={side} />
                 </div>
                 <span className="daily-test-mark" data-correct={correct}>
                   {correct ? '✓' : '✕'}

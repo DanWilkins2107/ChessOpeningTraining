@@ -1,0 +1,63 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BoardPicture > matches snapshot from black 1`] = `
+<div>
+  <svg
+    class="board-picture"
+    viewBox="0 0 8 8"
+  >
+    <image
+      height="1"
+      href="/src/shared/pieces/bK.svg"
+      width="1"
+      x="7"
+      y="7"
+    />
+    <image
+      height="1"
+      href="/src/shared/pieces/wR.svg"
+      width="1"
+      x="1"
+      y="0"
+    />
+    <image
+      height="1"
+      href="/src/shared/pieces/wK.svg"
+      width="1"
+      x="0"
+      y="0"
+    />
+  </svg>
+</div>
+`;
+
+exports[`BoardPicture > matches snapshot from white 1`] = `
+<div>
+  <svg
+    class="board-picture"
+    viewBox="0 0 8 8"
+  >
+    <image
+      height="1"
+      href="/src/shared/pieces/bK.svg"
+      width="1"
+      x="0"
+      y="0"
+    />
+    <image
+      height="1"
+      href="/src/shared/pieces/wR.svg"
+      width="1"
+      x="6"
+      y="7"
+    />
+    <image
+      height="1"
+      href="/src/shared/pieces/wK.svg"
+      width="1"
+      x="7"
+      y="7"
+    />
+  </svg>
+</div>
+`;

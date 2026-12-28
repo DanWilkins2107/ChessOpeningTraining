@@ -1,6 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { linePosition } from '../../shared/linePosition/linePosition';
 import { Board } from './Board';
 
 const LONE_WHITE_KING = '8/8/8/8/8/8/8/4K3 w - - 0 1';
@@ -84,27 +83,4 @@ it('keeps the position drawn when the board re-renders', async () => {
   // Then it does not flash back to the loading board
   expect(chessBoard()).toBeInTheDocument();
   expect(loadingBoard()).not.toBeInTheDocument();
-});
-
-it.each([
-  { shown: 'shows', hideCoordinates: false, count: 1 },
-  { shown: 'hides', hideCoordinates: true, count: 0 },
-])('$shown the coordinates', ({ hideCoordinates, count }) => {
-  // Given a position
-  const position = linePosition([], LONE_WHITE_KING);
-
-  // When the board renders
-  render(
-    <Board
-      position={position}
-      orientation="white"
-      animatePieces={false}
-      showMoveHints={false}
-      hideCoordinates={hideCoordinates}
-    />,
-  );
-
-  // Then its files and ranks are labelled or not
-  expect(screen.queryAllByText('a')).toHaveLength(count);
-  expect(screen.queryAllByText('8')).toHaveLength(count);
 });

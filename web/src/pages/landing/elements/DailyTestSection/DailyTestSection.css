@@ -27,15 +27,6 @@
   position: relative;
 }
 
-.daily-test-picture {
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-}
-
-.daily-test-board .daily-test-picture > * {
-  border: 0;
-}
-
 /* Unmarked boards wait, faded, for their turn. */
 .daily-test-picture,
 .daily-test-name {

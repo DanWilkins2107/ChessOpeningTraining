@@ -27,17 +27,11 @@ const targetSquares = (selected?: { moves: Move[] }) =>
 const boardClass = (interactive: boolean) =>
   interactive ? 'board board-interactive' : 'board';
 
-const pointersFor = <Pointers extends object>(
-  interactive: boolean,
-  pointerProps: Pointers,
-): Partial<Pointers> => (interactive ? pointerProps : {});
-
 type LoadedBoardProps = {
   position: Promise<string>;
   orientation: Side;
   animatePieces: boolean;
   showMoveHints: boolean;
-  hideCoordinates?: boolean;
   onMove?: (move: PartialMove) => void;
   // Painted over the squares, but under the pieces.
   children?: ReactNode;
@@ -48,7 +42,6 @@ export function LoadedBoard({
   orientation,
   animatePieces,
   showMoveHints,
-  hideCoordinates,
   onMove,
   children,
 }: LoadedBoardProps) {
@@ -63,12 +56,11 @@ export function LoadedBoard({
     pickUp,
     drop: choose,
   });
-  const interactive = onMove !== undefined;
-  const pointers = pointersFor(interactive, pointerProps);
+  const pointers: Partial<typeof pointerProps> = onMove ? pointerProps : {};
 
   return (
     <div
-      className={boardClass(interactive)}
+      className={boardClass(onMove !== undefined)}
       onPointerDown={pointers.onPointerDown}
       onPointerMove={pointers.onPointerMove}
       onPointerUp={pointers.onPointerUp}
@@ -81,7 +73,6 @@ export function LoadedBoard({
         selected={selected?.square}
         targets={targetSquares(selected)}
         showHints={showMoveHints}
-        hideCoordinates={hideCoordinates}
         onSquareClick={onMove && choose}
       />
       {children}

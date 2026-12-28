@@ -1,7 +1,6 @@
 import './BoardSquares.css';
 import { FILES } from '../../../../../../shared/files/files.constants';
 import type { PlacedPiece } from '../../shared/placedPiece/placedPiece';
-import { EdgeCoordinates } from './elements/EdgeCoordinates/EdgeCoordinates';
 import { useRovingFocus } from './elements/useRovingFocus/useRovingFocus';
 
 type BoardSquaresProps = {
@@ -11,7 +10,6 @@ type BoardSquaresProps = {
   selected?: string;
   targets?: string[];
   showHints: boolean;
-  hideCoordinates?: boolean;
   onSquareClick?: (square: string) => void;
 };
 
@@ -44,7 +42,6 @@ export function BoardSquares({
   selected,
   targets,
   showHints,
-  hideCoordinates,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
@@ -82,13 +79,15 @@ export function BoardSquares({
                 onFocus={focus.onFocus}
                 onKeyDown={focus.onKeyDown}
               >
-                {!hideCoordinates && (
-                  <EdgeCoordinates
-                    file={file}
-                    rank={rank}
-                    row={row}
-                    column={column}
-                  />
+                {column === 0 && (
+                  <span aria-hidden className="board-rank">
+                    {rank}
+                  </span>
+                )}
+                {row === 7 && (
+                  <span aria-hidden className="board-file">
+                    {file}
+                  </span>
                 )}
               </div>
             );
