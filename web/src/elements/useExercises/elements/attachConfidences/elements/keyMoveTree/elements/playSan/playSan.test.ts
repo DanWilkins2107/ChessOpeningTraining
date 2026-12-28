@@ -13,28 +13,37 @@ it.each([
   // The knight on c3 could also reach e2, but it is pinned.
   ['the unpinned piece', '4k3/8/8/8/1b6/2N5/8/4K1N1 w - - 0 1', 'Ne2'],
   ['a check', '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', 'Ra8+'],
-  ['castling', '4k3/8/8/8/8/8/8/4K2R w K - 0 1', 'O-O'],
+  ['kingside castling', '4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1', 'O-O'],
+  ['queenside castling', '4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1', 'O-O-O'],
   ['a promotion', '8/P7/8/8/8/8/8/K6k w - - 0 1', 'a8=N'],
+  ['a promotion by capture', '1r6/P7/8/8/8/8/8/K6k w - - 0 1', 'axb8=Q'],
 ])('plays %s as chess.move does', (_, fen, san) => {
   // Given the position after chess.move plays it
   const expected = new Chess(fen);
   expect(expected.move(san)).not.toBeNull();
 
   // When it is played
-  const chess = new Chess(fen);
-  const played = playSan(chess, san);
+  const next = playSan(new Chess(fen).state, san);
 
   // Then the position is the same
-  expect(played).toBe(true);
-  expect(chess.fen()).toBe(expected.fen());
+  expect(next?.fen).toBe(expected.fen());
 });
 
 it.each(['e5', 'Nd4', 'Bb5', 'O-O', 'exd3', 'junk'])(
   'refuses %s from the start',
   (san) => {
-    const chess = new Chess();
-
-    expect(playSan(chess, san)).toBe(false);
-    expect(chess.fen()).toBe(START_FEN);
+    expect(playSan(new Chess().state, san)).toBeNull();
   },
 );
+
+it.each([
+  // The e-pawn is pinned to its king.
+  [
+    'a move that exposes the king',
+    '4r1k1/8/8/3p4/4P3/8/8/4K3 w - - 0 1',
+    'exd5',
+  ],
+  ['a pawn reaching the end unpromoted', '8/P7/8/8/8/8/8/K6k w - - 0 1', 'a8'],
+])('refuses %s', (_, fen, san) => {
+  expect(playSan(new Chess(fen).state, san)).toBeNull();
+});
