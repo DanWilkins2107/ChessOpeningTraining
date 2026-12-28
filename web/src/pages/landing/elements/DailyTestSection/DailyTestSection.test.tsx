@@ -1,31 +1,16 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import {
+  created,
+  disconnect,
+  fakeIntersectionObserver,
+  observe,
+  reportOnScreen,
+} from '../../tests-shared/fakeIntersectionObserver';
 import { DailyTestSection } from './DailyTestSection';
 
-const observe = vi.fn();
-const disconnect = vi.fn();
-let options: IntersectionObserverInit | undefined;
-let report: (...onScreen: boolean[]) => void;
-
 beforeEach(() => {
-  // mock-reason: jsdom lays nothing out, so nothing is ever on screen.
-  vi.stubGlobal(
-    'IntersectionObserver',
-    class {
-      observe = observe;
-      disconnect = disconnect;
-      constructor(
-        callback: (entries: { isIntersecting: boolean }[]) => void,
-        init?: IntersectionObserverInit,
-      ) {
-        options = init;
-        report = (...onScreen) =>
-          act(() =>
-            callback(onScreen.map((isIntersecting) => ({ isIntersecting }))),
-          );
-      }
-    },
-  );
+  fakeIntersectionObserver();
 });
 
 afterEach(() => {
@@ -41,12 +26,12 @@ it('waits to mark the boards until they are well on screen', () => {
   render(<DailyTestSection />);
 
   // When it is reported as still off screen
-  report(false);
+  reportOnScreen(false);
 
   // Then nothing is marked, and it keeps watching
   expect(boards()).toHaveAttribute('data-seen', 'false');
   expect(observe).toHaveBeenCalledExactlyOnceWith(exampleTest());
-  expect(options).toEqual({ threshold: 0.4 });
+  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 
@@ -55,7 +40,7 @@ it('marks the boards once on screen, and stops watching', () => {
   render(<DailyTestSection />);
 
   // When it comes on screen
-  report(false, true);
+  reportOnScreen(false, true);
 
   // Then the boards are marked
   expect(boards()).toHaveAttribute('data-seen', 'true');
