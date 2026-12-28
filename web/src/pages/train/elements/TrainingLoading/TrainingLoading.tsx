@@ -1,15 +1,13 @@
-import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
+import { TrainingCards } from '../../shared/TrainingCards/TrainingCards';
 import './TrainingLoading.css';
 
 export function TrainingLoading() {
   return (
-    <div
-      role="status"
-      aria-label="Loading training"
-      className="training-loading"
-    >
-      <Skeleton className="training-loading-card" />
-      <Skeleton className="training-loading-card" />
+    <div className="training-loading">
+      <p role="status" className="training-loading-status">
+        Loading training
+      </p>
+      <TrainingCards training={null} />
     </div>
   );
 }

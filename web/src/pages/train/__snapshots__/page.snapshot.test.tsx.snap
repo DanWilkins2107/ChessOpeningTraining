@@ -11,16 +11,406 @@ exports[`Training > matches snapshot 1`] = `
       Training
     </h1>
     <div
-      aria-label="Loading training"
       class="training-loading"
-      role="status"
     >
-      <span
-        class="skeleton training-loading-card"
-      />
-      <span
-        class="skeleton training-loading-card"
-      />
+      <p
+        class="training-loading-status"
+        role="status"
+      >
+        Loading training
+      </p>
+      <div
+        class="daily-test-waiting"
+      >
+        <section
+          aria-labelledby="_r_0_"
+          class="home-card home-card-ink"
+        >
+          <div
+            class="home-card-watermark"
+          >
+            <img
+              alt=""
+              class="home-card-piece home-card-rook"
+              src="/src/shared/pieces/bR.svg"
+            />
+          </div>
+          <h2
+            class="home-card-heading"
+            id="_r_0_"
+          >
+            Daily test
+          </h2>
+          <p
+            class="home-card-stat"
+          >
+            <span
+              class="skeleton skeleton-on-colour home-card-stat-loading"
+            />
+          </p>
+          <div
+            class="home-card-actions"
+          >
+            <span
+              class="skeleton skeleton-on-colour home-card-action-loading"
+            />
+          </div>
+        </section>
+      </div>
+      <section
+        aria-labelledby="_r_1_"
+        class="home-card home-card-accent"
+      >
+        <div
+          class="home-card-watermark"
+        >
+          <img
+            alt=""
+            class="home-card-piece home-card-knight"
+            src="/src/shared/pieces/bN.svg"
+          />
+        </div>
+        <h2
+          class="home-card-heading"
+          id="_r_1_"
+        >
+          Train
+        </h2>
+        <p
+          class="home-card-stat"
+        >
+          <span
+            class="skeleton skeleton-on-colour home-card-stat-loading"
+          />
+        </p>
+        <div
+          class="home-card-actions"
+        >
+          <a
+            class="home-card-action"
+            data-discover="true"
+            href="/train/choose"
+          >
+            Choose what to train
+          </a>
+          <a
+            class="home-card-secondary-action"
+            data-discover="true"
+            href="/train/session"
+          >
+            Train everything
+          </a>
+        </div>
+      </section>
+      <div
+        class="training-charts"
+      >
+        <figure
+          class="bar-chart bar-chart-accent"
+        >
+          <figcaption
+            class="bar-chart-title"
+          >
+            Moves trained
+             
+            <span
+              class="bar-chart-range"
+            >
+              Last 
+              7
+               days
+            </span>
+          </figcaption>
+          <div
+            class="bar-chart-plot"
+          >
+            <div
+              class="bar-chart-tick"
+              style="--share: 0;"
+            />
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.25;"
+            />
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.5;"
+            />
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.75;"
+            />
+            <div
+              class="bar-chart-tick"
+              style="--share: 1;"
+            />
+            <div
+              class="bar-chart-bars"
+            >
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Sat
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Sun
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Mon
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Tue
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Wed
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Thu
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Today
+                </span>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure
+          class="bar-chart bar-chart-ink"
+        >
+          <figcaption
+            class="bar-chart-title"
+          >
+            Daily test score
+             
+            <span
+              class="bar-chart-range"
+            >
+              Last 
+              7
+               days
+            </span>
+          </figcaption>
+          <div
+            class="bar-chart-plot"
+          >
+            <div
+              class="bar-chart-tick"
+              style="--share: 0;"
+            >
+              <span
+                class="bar-chart-tick-label"
+              >
+                0
+                %
+              </span>
+            </div>
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.25;"
+            >
+              <span
+                class="bar-chart-tick-label"
+              >
+                25
+                %
+              </span>
+            </div>
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.5;"
+            >
+              <span
+                class="bar-chart-tick-label"
+              >
+                50
+                %
+              </span>
+            </div>
+            <div
+              class="bar-chart-tick"
+              style="--share: 0.75;"
+            >
+              <span
+                class="bar-chart-tick-label"
+              >
+                75
+                %
+              </span>
+            </div>
+            <div
+              class="bar-chart-tick"
+              style="--share: 1;"
+            >
+              <span
+                class="bar-chart-tick-label"
+              >
+                100
+                %
+              </span>
+            </div>
+            <div
+              class="bar-chart-bars"
+            >
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Sat
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Sun
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Mon
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Tue
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Wed
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Thu
+                </span>
+              </div>
+              <div
+                class="bar-chart-column"
+              >
+                <span
+                  class="bar-chart-day"
+                >
+                  Today
+                </span>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <dl
+        class="training-stats"
+      >
+        <div>
+          <dt>
+            Moves trained
+          </dt>
+          <dd>
+            <span
+              class="skeleton training-stats-loading"
+            />
+          </dd>
+        </div>
+        <div>
+          <dt>
+            Move accuracy
+          </dt>
+          <dd>
+            <span
+              class="skeleton training-stats-loading"
+            />
+          </dd>
+        </div>
+        <div>
+          <dt>
+            Training streak
+          </dt>
+          <dd>
+            <span
+              class="skeleton training-stats-loading"
+            />
+          </dd>
+        </div>
+        <div>
+          <dt>
+            Average score
+          </dt>
+          <dd>
+            <span
+              class="skeleton training-stats-loading"
+            />
+          </dd>
+        </div>
+        <div>
+          <dt>
+            Tests completed
+          </dt>
+          <dd>
+            <span
+              class="skeleton training-stats-loading"
+            />
+          </dd>
+        </div>
+      </dl>
     </div>
   </div>
 </div>
