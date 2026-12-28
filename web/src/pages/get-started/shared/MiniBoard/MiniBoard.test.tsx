@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { PIECES } from '../../../../../../shared/pieces/pieces.constants';
-import { Side } from '../../../../../../shared/Side/Side';
+import { PIECES } from '../../../../shared/pieces/pieces.constants';
+import { Side } from '../../../../shared/Side/Side';
 import { MiniBoard } from './MiniBoard';
 
 // 1. a4 (1. a3) 1... Kf8, from a pawn on a2 and both kings at home.
