@@ -8,6 +8,13 @@ exports[`TrainChooseLoading > matches snapshot 1`] = `
     <h1>
       Select training content
     </h1>
+    <button
+      class="button button-secondary"
+      disabled=""
+      type="submit"
+    >
+      Select all
+    </button>
   </header>
   <div
     aria-label="Loading move trees"
