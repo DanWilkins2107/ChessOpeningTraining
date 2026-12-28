@@ -268,6 +268,25 @@ it('saves each edit, one after another', async () => {
   await expectStored([move('e4')]);
 }, 15_000);
 
+it('shuts the editing tools once a new tree is created and they stay', async () => {
+  // Given a new tree just created from 1. e4
+  await openOwnTree([move('e4')]);
+  fireEvent.click(await screen.findByRole('button', { name: '1. e4' }));
+  const toggle = screen.getByRole('button', { name: 'Editing tools' });
+  fireEvent.click(toggle);
+  fireEvent.click(screen.getByRole('button', { name: 'New tree' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
+  const stay = await screen.findByRole('button', { name: 'Stay here' });
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+  // When staying
+  fireEvent.click(stay);
+
+  // Then the tools are shut, and their heading has the focus
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle).toHaveFocus();
+});
+
 it('keeps this version over moves saved elsewhere, once asked to', async () => {
   // Given a move tree on 1. e4, since changed in another tab
   const { expectStored, saveElsewhere } = await openOwnTree([move('e4')]);

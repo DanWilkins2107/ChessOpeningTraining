@@ -9,7 +9,7 @@ exports[`RepertoireList > matches snapshot 1`] = `
       class="repertoire-header-title"
       tabindex="-1"
     >
-      Repertoire
+      Move trees
     </h2>
     <div
       class="repertoire-header-actions"

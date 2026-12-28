@@ -13,7 +13,7 @@ export function RepertoireHeader({
   return (
     <header className="repertoire-header">
       <h2 ref={headingRef} className="repertoire-header-title" tabIndex={-1}>
-        Repertoire
+        Move trees
       </h2>
       <div className="repertoire-header-actions">{children}</div>
     </header>

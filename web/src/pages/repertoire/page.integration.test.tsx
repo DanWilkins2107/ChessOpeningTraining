@@ -31,7 +31,7 @@ const isRepertoireRequest = (input: RequestInfo | URL) =>
   String(input).includes('/rest/v1/rpc/get_repertoire');
 
 const loadingRepertoire = () =>
-  screen.queryByRole('status', { name: 'Loading repertoire' });
+  screen.queryByRole('status', { name: 'Loading move trees' });
 
 const emptyHeading = () =>
   screen.findByRole('heading', { name: 'Nothing here yet' });
@@ -118,7 +118,7 @@ it('creates a first move tree from the empty state and lists it', async () => {
   // Given a signed-in user with nothing yet
   const starting = await createTestUser();
   await starting.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they create a move tree from the empty state
   fireEvent.click(
@@ -147,7 +147,7 @@ it('creates a move tree with New move tree, after the existing ones', async () =
   await insertRow(client, 'folders', { name: 'Slav' });
   await insertRow(client, 'move_trees', { name: 'Scotch', side: 'white' });
   await creating.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they open New move tree and name one
   fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
@@ -167,7 +167,7 @@ it('lists a move tree still being saved when New folder is opened', async () => 
   const client = await switching.signedInClient();
   await insertRow(client, 'folders', { name: 'Slav' });
   await switching.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   fireEvent.click(await screen.findByRole('button', { name: 'New move tree' }));
   await submitMoveTreeNamed('Dutch');
 
@@ -183,7 +183,7 @@ it('lists a move tree still being saved when New folder is opened', async () => 
 it('creates a first folder from the empty state and lists it', async () => {
   // Given a signed-in user with nothing yet
   await pageUser.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they create a folder from the empty state
   fireEvent.click(await screen.findByRole('button', { name: 'Create folder' }));
@@ -210,7 +210,7 @@ it('creates a folder with New folder, after the existing ones', async () => {
   const client = await creating.signedInClient();
   await insertRow(client, 'folders', { name: 'Slav' });
   await creating.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they open New folder and name one
   fireEvent.click(await screen.findByRole('button', { name: 'New folder' }));
@@ -231,7 +231,7 @@ it('lists a move tree that saves after its row was swapped for the folder one', 
   const client = await swapping.signedInClient();
   await insertRow(client, 'folders', { name: 'Slav' });
   await swapping.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   fireEvent.click(
     await screen.findByRole('button', { name: 'New move tree in Slav' }),
   );
@@ -254,7 +254,7 @@ it('leaves focus on a name being typed in one folder when a save in another fini
   await insertRow(client, 'folders', { name: 'Slav' });
   await insertRow(client, 'folders', { name: 'Benoni' });
   await moving.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   const newTree = await screen.findByRole('button', {
     name: 'New move tree in Slav',
   });
@@ -276,7 +276,7 @@ it('closes the naming row on Escape, back to the empty state', async () => {
   // Given a user with nothing yet, naming a first folder
   const escaping = await createTestUser();
   await escaping.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   fireEvent.click(await screen.findByRole('button', { name: 'Create folder' }));
 
   // When they press Escape in the name field
@@ -299,7 +299,7 @@ it('closes the naming row on Escape, back to New folder', async () => {
   const client = await escaping.signedInClient();
   await insertRow(client, 'folders', { name: 'Slav' });
   await escaping.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   const newFolder = await screen.findByRole('button', { name: 'New folder' });
   fireEvent.click(newFolder);
 
@@ -318,7 +318,7 @@ it('closes the naming row when New folder is pressed again', async () => {
   const client = await closing.signedInClient();
   await insertRow(client, 'folders', { name: 'Slav' });
   await closing.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   const newFolder = await screen.findByRole('button', { name: 'New folder' });
   fireEvent.click(newFolder);
   expect(newFolder).toHaveAttribute('aria-expanded', 'true');
@@ -338,7 +338,7 @@ it('says so when the user has no folders or move trees', async () => {
   await empty.signIn();
 
   // When the page renders
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then it shows the empty state once loaded, without the New folder button
   expect(await emptyHeading()).toBeInTheDocument();
@@ -356,7 +356,7 @@ it('lists top-level folders, then top-level move trees with a pawn for their sid
   await listing.signIn();
 
   // When the page renders
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then folders come first, then move trees, each in the order they were added
   expect(await listedRows()).toEqual([
@@ -380,7 +380,7 @@ it('expands a folder in place to show its move trees', async () => {
   const client = await expanding.signedInClient();
   await seedRepertoire(client);
   await expanding.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they click the London folder
   const london = await screen.findByRole('button', { name: 'London' });
@@ -443,7 +443,7 @@ it('deletes a folder and everything inside it from its menu', async () => {
   await waitFor(async () =>
     expect(await listedRows()).toEqual(['Caro-Kann', 'Scotch', 'Sicilian']),
   );
-  expect(screen.getByRole('heading', { name: 'Repertoire' })).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Move trees' })).toHaveFocus();
   const { data: folders } = await supabase.from('folders').select('name');
   expect(folders).toEqual([{ name: 'Caro-Kann' }]);
   const { data: moveTrees } = await supabase
@@ -470,7 +470,7 @@ it('deletes a move tree from its menu', async () => {
   await waitFor(async () =>
     expect(await listedRows()).toEqual(['Caro-Kann', 'London', 'Sicilian']),
   );
-  expect(screen.getByRole('heading', { name: 'Repertoire' })).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Move trees' })).toHaveFocus();
   const { data } = await supabase.from('move_trees').select('name');
   expect(data?.map(({ name }) => name).sort()).toEqual(['Filed', 'Sicilian']);
 });
@@ -481,7 +481,7 @@ it('creates a subfolder inside a folder, then a move tree inside that', async ()
   const client = await nesting.signedInClient();
   const londonId = await insertRow(client, 'folders', { name: 'London' });
   await nesting.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   const newSubfolder = await screen.findByRole('button', {
     name: 'New folder in London',
   });
@@ -521,7 +521,7 @@ it('lists move trees when there are no folders', async () => {
   await treesOnly.signIn();
 
   // When the page renders
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the move tree is listed, with New folder and no empty state
   expect(await listedRows()).toEqual(['Scotch']);
@@ -539,7 +539,7 @@ it('leaves focus alone when the page loads', async () => {
   await loading.signIn();
 
   // When the page renders
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then New folder doesn't take focus
   expect(
@@ -553,7 +553,7 @@ it("shows loading, not the previous user's repertoire, when the user changes", a
   const first = await createTestUser();
   const second = await createTestUser();
   await first.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   await emptyHeading();
   const realFetch = window.fetch;
   // mock-reason: the local server answers too fast to see the loading state
@@ -578,11 +578,11 @@ it('shows a generic message when the repertoire fails to load', async () => {
   failRequestsTo('/rest/v1/rpc/get_repertoire');
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then they see a generic message, not the server's
   expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load your repertoire",
+    "Couldn't load your move trees",
   );
   expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
 });
@@ -592,13 +592,13 @@ it("shows today's daily test above the repertoire", async () => {
   await pageUser.signIn();
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the daily test card offers to start it, ahead of the repertoire
   expect(await screen.findByText('Not started')).toBeInTheDocument();
   const card = screen.getByRole('heading', { name: 'Daily test' });
   expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
-  const repertoire = screen.getByRole('heading', { name: 'Repertoire' });
+  const repertoire = screen.getByRole('heading', { name: 'Move trees' });
   expect(card.compareDocumentPosition(repertoire)).toBe(
     Node.DOCUMENT_POSITION_FOLLOWING,
   );
@@ -611,7 +611,7 @@ it("shows a generic message when today's test fails to load, and the repertoire 
   failRequestsTo('/rest/v1/daily_tests');
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the card stays, with a generic message in place of its progress,
   // not the server's, and the repertoire still shows
@@ -629,7 +629,7 @@ it('shows a train card for a user who has never trained', async () => {
   await pageUser.signIn();
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the train card invites them to start
   expect(
@@ -651,7 +651,7 @@ it("counts today's moves on the train card", async () => {
   await trained.signIn();
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the card shows today's moves only, not when they last trained
   expect(await screen.findByText('12 moves trained today')).toBeInTheDocument();
@@ -669,7 +669,7 @@ it('counts the days since the last training day, ignoring a day ahead of local t
   await lapsed.signIn();
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the card counts from 3 days ago, with no count of today's moves
   expect(
@@ -685,7 +685,7 @@ it('shows a generic message on the train card when training progress fails to lo
   failRequestsTo('/rest/v1/training_days');
 
   // When they open the repertoire
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // Then the card stays, with a generic message in place of its progress,
   // and the repertoire still loads
@@ -721,7 +721,7 @@ it('shows the train and daily test cards together, once both have loaded', async
   });
 
   // When they open the repertoire and today's test arrives first
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   await act(() => testAnswered);
   await emptyHeading();
 
@@ -748,7 +748,7 @@ it('keeps a dragged order when the repertoire is opened again', async () => {
   const dragging = await createTestUser();
   await seedRepertoire(await dragging.signedInClient());
   await dragging.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   await screen.findByText('Sicilian');
 
   // When they drag Sicilian above Scotch
@@ -766,7 +766,7 @@ it('keeps a dragged order when the repertoire is opened again', async () => {
     expect(data).toEqual([{ name: 'Sicilian' }, { name: 'Scotch' }]);
   });
   cleanup();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   await screen.findByText('Sicilian');
   expect(await listedRows()).toEqual(reordered);
 });
@@ -782,7 +782,7 @@ it('drags a move tree out of its folder when the top level has none', async () =
     folder_id: london,
   });
   await filing.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   fireEvent.click(await screen.findByRole('button', { name: 'London' }));
 
   // When they drag it onto the row for moving it out
@@ -802,7 +802,7 @@ it('puts a dragged row back and says so when the move fails to save', async () =
   const failing = await createTestUser();
   await seedRepertoire(await failing.signedInClient());
   await failing.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
   await screen.findByText('Sicilian');
   failRequestsTo('/rest/v1/rpc/move_move_tree');
 
@@ -829,7 +829,7 @@ it('shows the new name once a move tree is renamed', async () => {
     side: 'black',
   });
   await renamingUser.signIn();
-  await renderSettledAt('/repertoire');
+  await renderSettledAt('/move-trees');
 
   // When they rename it from its row's menu
   await screen.findByRole('link', { name: /Slav/ });
