@@ -1,0 +1,16 @@
+.remove-line-option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.remove-line-option-label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-line-option-hint {
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+}

@@ -16,7 +16,7 @@ exports[`TreeChooser > matches snapshot 1`] = `
     </button>
   </header>
   <div
-    class="repertoire-card"
+    class="move-trees-card"
   >
     <ul
       class="tree-list"

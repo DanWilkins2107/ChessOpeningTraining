@@ -2,8 +2,8 @@ import { useId, useState } from 'react';
 import { FolderChildren } from '../../../../../../shared/FolderChildren/FolderChildren';
 import { Reveal } from '../../../../../../shared/Reveal/Reveal';
 import { FolderToggle } from '../../../../../../shared/FolderToggle/FolderToggle';
-import type { RepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder';
-import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { MoveTreeFolder } from '../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
+import type { MoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { Tick } from '../../shared/Tick/Tick';
 import { TreeOption } from '../../shared/TreeOption/TreeOption';
 import { treesInFolder } from './elements/treesInFolder/treesInFolder';
@@ -16,11 +16,11 @@ export function FolderOption({
   chosen,
   onToggle,
 }: {
-  folder: RepertoireFolder;
-  folders: RepertoireFolder[];
-  moveTrees: RepertoireMoveTree[];
+  folder: MoveTreeFolder;
+  folders: MoveTreeFolder[];
+  moveTrees: MoveTreeSummary[];
   chosen: ReadonlySet<string>;
-  onToggle: (moveTrees: RepertoireMoveTree[]) => void;
+  onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const childrenId = useId();

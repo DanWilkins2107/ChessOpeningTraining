@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { TreeOption } from './TreeOption';
 
-const najdorfTree = buildRepertoireMoveTree({ id: 't1', name: 'Najdorf' });
+const najdorfTree = buildMoveTreeSummary({ id: 't1', name: 'Najdorf' });
 
 it('toggles its move tree from anywhere on the row', () => {
   // Given a move tree that isn't chosen

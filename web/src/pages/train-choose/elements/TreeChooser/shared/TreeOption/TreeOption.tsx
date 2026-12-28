@@ -1,6 +1,6 @@
 import { LearnedMeter } from '../../../../../../shared/LearnedMeter/LearnedMeter';
 import { MoveTreeName } from '../../../../../../shared/MoveTreeName/MoveTreeName';
-import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { MoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { Tick } from '../Tick/Tick';
 import './TreeOption.css';
 
@@ -9,9 +9,9 @@ export function TreeOption({
   chosen,
   onToggle,
 }: {
-  moveTree: RepertoireMoveTree;
+  moveTree: MoveTreeSummary;
   chosen: ReadonlySet<string>;
-  onToggle: (moveTrees: RepertoireMoveTree[]) => void;
+  onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
   return (
     <li>

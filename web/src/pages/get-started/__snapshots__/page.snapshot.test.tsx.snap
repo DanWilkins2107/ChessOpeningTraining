@@ -75,6 +75,7 @@ exports[`GetStarted > matches snapshot 1`] = `
     <section
       aria-label="Welcome"
       class="get-started-step"
+      data-step="welcome"
       tabindex="-1"
     >
       <div
