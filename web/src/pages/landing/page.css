@@ -1,6 +1,7 @@
 .landing-section {
   display: grid;
-  place-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   min-height: 80vh;
   /* Leaves room for the docked rating picker when a pick scrolls here. */
   scroll-margin-top: var(--header-height);
@@ -9,10 +10,4 @@
 
 .landing-top {
   min-height: 50vh;
-}
-
-/* A grid sized to its content would squash the two columns. */
-.landing-why {
-  grid-template-columns: minmax(0, 1fr);
-  justify-content: stretch;
 }

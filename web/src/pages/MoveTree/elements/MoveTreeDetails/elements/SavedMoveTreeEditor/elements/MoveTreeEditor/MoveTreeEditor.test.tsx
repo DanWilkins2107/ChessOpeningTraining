@@ -1,15 +1,24 @@
 import { PostgrestError } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
+import { MAX_MOVES_BYTES } from '../../../../../../../../shared/movesCaps/movesCaps.constants';
 import { move } from '../../../../../../../../tests-shared/moveNode';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../tests-shared/startPosition';
 import { fakeStockfish } from '../../../../../../tests-shared/fakeStockfish';
 import {
   bookReply,
   stubLichessBook,
 } from '../../../../../../tests-shared/lichessBook';
+import { withDataRouter } from '../../../../../../tests-shared/withDataRouter';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { CONFLICT } from '../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import {
@@ -17,6 +26,7 @@ import {
   FIRST_RETRY_DELAY_MS,
   MAX_FAILURES,
 } from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
+import type { NewTreeState } from './shared/NewTreeState/NewTreeState';
 import { MoveTreeEditor } from './MoveTreeEditor';
 
 afterEach(() => {
@@ -39,29 +49,31 @@ const BOOK: Record<string, ReturnType<typeof bookReply>> = {
 
 const stubEditorBook = () => stubLichessBook((board) => BOOK[board]!);
 
-const renderEditor = async (moves: MoveNode[] = []) => {
+const renderEditor = async (
+  moves: MoveNode[] = [],
+  startFen: string | null = null,
+  state?: NewTreeState,
+) => {
   const save = vi.fn(async ({ version }: SavedMoves) => version + 1);
-  render(
-    withQueryClient(
-      <MemoryRouter>
-        <MoveTreeEditor
-          id="e5f6"
-          moveTree={{
-            name: 'Italian',
-            side: 'white',
-            start_fen: null,
-            folder_id: null,
-          }}
-          saved={{ moves, version: 0 }}
-          save={save}
-          fetchVersion={async () => 8}
-          refetch={() => Promise.resolve()}
-        />
-      </MemoryRouter>,
-    ),
+  const { router, element } = withDataRouter(
+    <MoveTreeEditor
+      id="e5f6"
+      moveTree={{
+        name: 'Italian',
+        side: 'white',
+        start_fen: startFen,
+        folder_id: null,
+      }}
+      saved={{ moves, version: 0 }}
+      save={save}
+      fetchVersion={async () => 8}
+      refetch={() => Promise.resolve()}
+    />,
+    state,
   );
+  render(withQueryClient(element));
   await screen.findByRole('grid', { name: 'Chess board' });
-  return save;
+  return { save, router };
 };
 
 const editorSquare = (name: string) =>
@@ -88,6 +100,12 @@ const currentMove = () =>
     ?.textContent;
 
 const nav = (name: string) => screen.getByRole('button', { name });
+
+it('opens a new tree at its last move', async () => {
+  await renderEditor([move('e4', move('e5'))], null, { openAtLastMove: true });
+  expect(currentMove()).toBe(moveButtons()[1]!.textContent);
+  expect(editorSquare('e5')).toHaveAccessibleName(/black pawn/);
+});
 
 it('titles the board with the move tree name', async () => {
   await renderEditor();
@@ -495,6 +513,7 @@ it('makes a line the main line from a move deep in a sideline', async () => {
   // Then e5 is the sideline, Nf3 is still current and there is no more to do
   expect(listedMoves()).toEqual(['e4', 'c5', 'e5', 'Nf3']);
   expect(currentMove()).toBe('Nf3');
+  fireEvent.click(nav('Editing tools'));
   expect(nav('Make main line')).toBeDisabled();
 });
 
@@ -528,6 +547,37 @@ it('greys out Delete at the start position', async () => {
   expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
 });
 
+it('plays from the start FEN on the board and in the book', async () => {
+  // Given a tree starting after 4. c3, with Black to move
+  stubLichessBook((board) =>
+    board === 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R'
+      ? bookReply(['d4', 2, 1, 1])
+      : bookReply(),
+  );
+  await renderEditor([], BLACK_MOVE_4_FEN);
+  expect(editorSquare('c4')).toHaveAccessibleName('c4, white bishop');
+
+  // When Black plays Nf6 on the board, then White the book's d4
+  await play('g8', 'f6');
+  fireEvent.click(screen.getByRole('tab', { name: 'Book' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Play d4' }));
+
+  // Then both are on the board, numbered on from move 4
+  expect(editorSquare('d4')).toHaveAccessibleName('d4, white pawn');
+  fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+  expect(
+    moveButtons().map((button) => button.getAttribute('aria-label')),
+  ).toEqual(['4... Nf6', '5. d4']);
+
+  // And so is the comment box
+  fireEvent.click(nav('Editing tools'));
+  expect(screen.getByRole('textbox')).toHaveAccessibleName('Comment on 5. d4');
+
+  // And so is a new tree's name
+  fireEvent.click(nav('New tree'));
+  expect(screen.getByLabelText('Name')).toHaveValue('Italian: 5. d4');
+});
+
 it('starts a new tree from the current move, not the last one', async () => {
   // Given 1. e4 e5, stepped back to e4, with the editing tools open
   await renderEditor();
@@ -547,6 +597,9 @@ it('starts a new tree from the current move, not the last one', async () => {
   fireEvent.click(nav('Cancel'));
   expect(dialog).not.toBeInTheDocument();
   expect(currentMove()).toBe('e4');
+
+  // And the tools are still open
+  expect(nav('Editing tools')).toHaveAttribute('aria-expanded', 'true');
 });
 
 it('greys out New tree at the start position', async () => {
@@ -672,7 +725,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 ])('saves the moves a second after %s', async (_, edit, edited) => {
   // Given 1. e4 e5 with the sideline 1... c5, on c5
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[2]!);
 
@@ -687,7 +740,7 @@ it.each<[string, () => unknown, MoveNode[]]>([
 
 it("doesn't save when only stepping through the moves", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([E4_WITH_REPLIES]);
+  const { save } = await renderEditor([E4_WITH_REPLIES]);
 
   fireEvent.click(nav('To end'));
   fireEvent.click(nav('Back'));
@@ -696,12 +749,48 @@ it("doesn't save when only stepping through the moves", async () => {
   expect(save).not.toHaveBeenCalled();
 });
 
+it('saves a move just played before leaving the page', async () => {
+  // Given a move played less than a second ago
+  const { save, router } = await renderEditor();
+  await play('e2', 'e4');
+
+  // When leaving
+  await act(() => router.navigate('/move-trees'));
+
+  // Then the move is saved first, then the page is left
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
+  await waitFor(() =>
+    expect(router.state.location.pathname).toBe('/move-trees'),
+  );
+});
+
+it('refuses a move over a cap and says why, until dismissed', async () => {
+  // Given a tree with no room for another move
+  const comment = 'a'.repeat(MAX_MOVES_BYTES - 60);
+  await renderEditor([{ ...move('e4'), comment }]);
+
+  // When one is played
+  await play('d2', 'd4');
+
+  // Then it isn't added, and the notice says why
+  expect(listedMoves()).toEqual(['e4']);
+  const firstAlert = screen.getByRole('alert');
+  expect(firstAlert).toHaveTextContent('This move tree is full');
+
+  // And a second refusal gives a new alert, there until dismissed
+  await play('c2', 'c4');
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
+  fireEvent.click(nav('Dismiss'));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 const SAVED = { ...move('e4', move('e5')), comment: 'Best by test' };
 const MOVES_WITH_D4 = [SAVED, move('d4')];
 
 async function renderLockedEditor(code: string) {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const save = await renderEditor([SAVED]);
+  const { save } = await renderEditor([SAVED]);
   save.mockRejectedValue(
     new PostgrestError({ code, message: 'Failed', details: '', hint: '' }),
   );

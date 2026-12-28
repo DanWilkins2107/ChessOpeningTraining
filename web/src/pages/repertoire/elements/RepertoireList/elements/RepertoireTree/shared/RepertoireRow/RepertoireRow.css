@@ -19,12 +19,11 @@ body:not([data-tree-dragging]) .repertoire-row:has(:focus-visible) {
 
 .repertoire-row:hover .repertoire-row-actions,
 .repertoire-row:has(:focus-visible) .repertoire-row-actions,
-.repertoire-row-actions:has([aria-expanded='true']) {
+.repertoire-row-actions:has([aria-expanded='true'], :popover-open) {
   opacity: 1;
 }
 
-/* Touch has no hover, so the actions always show, except on closed folders,
-   which leave the room for their names. */
+/* Touch has no hover, so the actions always show. */
 @media (hover: none) {
   body:not([data-tree-dragging]) .repertoire-row[data-open]:hover {
     background: none;
@@ -32,9 +31,5 @@ body:not([data-tree-dragging]) .repertoire-row:has(:focus-visible) {
 
   .repertoire-row-actions {
     opacity: 1;
-  }
-
-  .repertoire-row[data-open='false'] .repertoire-row-actions {
-    display: none;
   }
 }

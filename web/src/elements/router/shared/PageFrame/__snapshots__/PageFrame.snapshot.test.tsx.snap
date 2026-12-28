@@ -6,11 +6,20 @@ exports[`PageFrame > matches snapshot 1`] = `
     class="page-frame-header"
   >
     <a
-      class="page-frame-wordmark"
+      class="page-frame-home-link"
       data-discover="true"
       href="/"
     >
-      Chess Opening Training
+      <img
+        alt=""
+        class="page-frame-logo"
+        src="/src/elements/router/shared/PageFrame/logo.svg"
+      />
+      <span
+        class="page-frame-name"
+      >
+        ChessTrees
+      </span>
     </a>
     <nav>
       Links

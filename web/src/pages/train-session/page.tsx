@@ -1,6 +1,15 @@
-import { ExerciseSession } from './elements/ExerciseSession/ExerciseSession';
-import { STUB_EXERCISES } from './elements/stubExercises/stubExercises.constants';
+import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
+import { TrainingExercises } from './elements/TrainingExercises/TrainingExercises';
+import { TrainSessionLoadError } from './elements/TrainSessionLoadError/TrainSessionLoadError';
+import { TrainSessionLoading } from './shared/TrainSessionLoading/TrainSessionLoading';
 
 export function TrainSession() {
-  return <ExerciseSession exercises={STUB_EXERCISES} />;
+  return (
+    <LoadBoundary
+      Loading={TrainSessionLoading}
+      LoadError={TrainSessionLoadError}
+    >
+      <TrainingExercises />
+    </LoadBoundary>
+  );
 }

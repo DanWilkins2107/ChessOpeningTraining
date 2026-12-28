@@ -1,11 +1,14 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { ProtectedLayout } from './elements/ProtectedLayout/ProtectedLayout';
 import {
   LANDING_ROUTE_HANDLE,
   PROTECTED_ROUTE_HANDLE,
 } from './shared/routes/routes.constants';
 import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
-import { REPERTOIRE_ROUTE_PATH } from '../../pages/repertoire/router.constants';
+import {
+  OLD_REPERTOIRE_ROUTE_PATH,
+  REPERTOIRE_ROUTE_PATH,
+} from '../../pages/repertoire/router.constants';
 import { MOVE_TREE_ROUTE_PATH } from '../../pages/MoveTree/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../pages/account/router.constants';
 import { AppCrash } from './elements/AppCrash/AppCrash';
@@ -43,6 +46,8 @@ import { DailyTestPage } from '../../pages/daily-test/page';
 import { DAILY_TEST_ROUTE_PATH } from '../../pages/daily-test/router.constants';
 import { TrainSession } from '../../pages/train-session/page';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../pages/train-session/router.constants';
+import { GetStarted } from '../../pages/get-started/page';
+import { GET_STARTED_ROUTE_PATH } from '../../pages/get-started/router.constants';
 
 export const router = createBrowserRouter([
   {
@@ -71,6 +76,10 @@ export const router = createBrowserRouter([
               },
               { path: DELETE_ACCOUNT_ROUTE_PATH, element: <DeleteAccount /> },
               { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
+              {
+                path: OLD_REPERTOIRE_ROUTE_PATH,
+                element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
+              },
               { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
               { path: TRAIN_ROUTE_PATH, element: <Training /> },
               { path: TRAIN_CHOOSE_ROUTE_PATH, element: <TrainChoose /> },
@@ -78,6 +87,7 @@ export const router = createBrowserRouter([
               { path: TRAIN_SESSION_ROUTE_PATH, element: <TrainSession /> },
             ],
           },
+          { path: GET_STARTED_ROUTE_PATH, element: <GetStarted /> },
           {
             handle: LANDING_ROUTE_HANDLE,
             children: [

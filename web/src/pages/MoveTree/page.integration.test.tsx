@@ -3,7 +3,7 @@ import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { move } from '../../tests-shared/moveNode';
-import { renameMoveTree } from '../../tests-shared/renameMoveTree';
+import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
 import { renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
@@ -189,6 +189,36 @@ it('reopens with moves saved elsewhere since it was last open', async () => {
   ).not.toBeInTheDocument();
 });
 
+it('opens at the last move only when gone to as a new tree', async () => {
+  // Given a move tree holding 1. e4 e5, opened from its address
+  await moveTreeOwner.signIn();
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({
+      name: 'New tree',
+      side: 'white',
+      moves: [move('e4', move('e5'))],
+    })
+    .select('id')
+    .single();
+  if (error) throw error;
+  const memoryRouter = await renderPageAt(`/tree/${data.id}`);
+  const lastMove = () => screen.findByRole('button', { name: '1... e5' });
+  expect(await lastMove()).not.toHaveAttribute('aria-current', 'true');
+
+  // When it is left, then gone to as a new tree
+  await act(() => memoryRouter.navigate('/tree/ab12'));
+  await act(() =>
+    memoryRouter.navigate(`/tree/${data.id}`, {
+      state: { openAtLastMove: true },
+    }),
+  );
+
+  // Then it is on its last move
+  expect(await lastMove()).toHaveAttribute('aria-current', 'true');
+});
+
 async function openOwnTree(moves: MoveNode[]) {
   await moveTreeOwner.signIn();
   const client = await moveTreeOwner.signedInClient();
@@ -237,6 +267,25 @@ it('saves each edit, one after another', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
   await expectStored([move('e4')]);
 }, 15_000);
+
+it('shuts the editing tools once a new tree is created and they stay', async () => {
+  // Given a new tree just created from 1. e4
+  await openOwnTree([move('e4')]);
+  fireEvent.click(await screen.findByRole('button', { name: '1. e4' }));
+  const toggle = screen.getByRole('button', { name: 'Editing tools' });
+  fireEvent.click(toggle);
+  fireEvent.click(screen.getByRole('button', { name: 'New tree' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
+  const stay = await screen.findByRole('button', { name: 'Stay here' });
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+  // When staying
+  fireEvent.click(stay);
+
+  // Then the tools are shut, and their heading has the focus
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle).toHaveFocus();
+});
 
 it('keeps this version over moves saved elsewhere, once asked to', async () => {
   // Given a move tree on 1. e4, since changed in another tab
@@ -351,7 +400,8 @@ it('shows the new name once the move tree is renamed', async () => {
   await renderPageAt(`/tree/${data.id}`);
 
   // When they rename it
-  await renameMoveTree('Slav', 'Semi-Slav');
+  fireEvent.click(await screen.findByRole('button', { name: 'Rename Slav' }));
+  submitMoveTreeRename('Semi-Slav');
 
   // Then the title changes
   expect(
