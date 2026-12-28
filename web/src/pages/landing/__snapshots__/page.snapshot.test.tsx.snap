@@ -2243,7 +2243,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="g8, black knight"
+              aria-label="g8"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -2285,7 +2285,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="e7, black pawn"
+              aria-label="e7"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2342,7 +2342,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="f6"
+              aria-label="f6, black knight"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2389,7 +2389,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="e5"
+              aria-label="e5, white knight"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2648,7 +2648,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               </span>
             </div>
             <div
-              aria-label="g1, white knight"
+              aria-label="g1"
               class="board-square board-square-dark"
               role="gridcell"
             >
@@ -2712,12 +2712,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         <img
           alt=""
           class="board-piece"
-          src="/src/shared/pieces/bN.svg"
-          style="transform: translate(600%, 0%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
           src="/src/shared/pieces/bR.svg"
           style="transform: translate(700%, 0%);"
         />
@@ -2749,12 +2743,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
           alt=""
           class="board-piece"
           src="/src/shared/pieces/bP.svg"
-          style="transform: translate(400%, 100%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/bP.svg"
           style="transform: translate(500%, 100%);"
         />
         <img
@@ -2768,6 +2756,18 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
           class="board-piece"
           src="/src/shared/pieces/bP.svg"
           style="transform: translate(700%, 100%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/bN.svg"
+          style="transform: translate(500%, 200%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/wN.svg"
+          style="transform: translate(400%, 300%);"
         />
         <img
           alt=""
@@ -2856,12 +2856,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         <img
           alt=""
           class="board-piece"
-          src="/src/shared/pieces/wN.svg"
-          style="transform: translate(600%, 700%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
           src="/src/shared/pieces/wR.svg"
           style="transform: translate(700%, 700%);"
         />
@@ -2876,8 +2870,38 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         role="img"
         viewBox="0 0 480 200"
       >
+        <path
+          d="M36 100 C87 100 87 100 138 100"
+          data-lit="true"
+          pathLength="1"
+        />
+        <path
+          d="M138 100 C189 100 189 100 240 100"
+          data-lit="true"
+          pathLength="1"
+        />
+        <path
+          d="M240 100 C291 100 291 40 342 40"
+          data-lit="true"
+          pathLength="1"
+        />
+        <path
+          d="M342 40 C393 40 393 40 444 40"
+          data-lit="true"
+          pathLength="1"
+        />
+        <path
+          d="M240 100 C291 100 291 160 342 160"
+          data-lit="true"
+          pathLength="1"
+        />
+        <path
+          d="M342 160 C393 160 393 160 444 160"
+          data-lit="true"
+          pathLength="1"
+        />
         <g
-          data-current="true"
+          data-current="false"
           data-lit="true"
           data-yours="true"
         >
@@ -2894,6 +2918,126 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             y="106.5"
           >
             e4
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="false"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="105"
+            y="81"
+          />
+          <text
+            font-size="19"
+            x="138"
+            y="106.5"
+          >
+            e5
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="true"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="207"
+            y="81"
+          />
+          <text
+            font-size="19"
+            x="240"
+            y="106.5"
+          >
+            Nf3
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="false"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="309"
+            y="21"
+          />
+          <text
+            font-size="19"
+            x="342"
+            y="46.5"
+          >
+            Nc6
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="true"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="411"
+            y="21"
+          />
+          <text
+            font-size="19"
+            x="444"
+            y="46.5"
+          >
+            Bc4
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="false"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="309"
+            y="141"
+          />
+          <text
+            font-size="19"
+            x="342"
+            y="166.5"
+          >
+            Nf6
+          </text>
+        </g>
+        <g
+          data-current="false"
+          data-lit="true"
+          data-yours="true"
+        >
+          <rect
+            height="38"
+            rx="19"
+            width="66"
+            x="411"
+            y="141"
+          />
+          <text
+            font-size="19"
+            x="444"
+            y="166.5"
+          >
+            Nxe5
           </text>
         </g>
       </svg>
