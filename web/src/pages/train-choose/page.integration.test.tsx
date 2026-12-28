@@ -9,7 +9,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("starts a session with the ticked trees from the user's repertoire", async () => {
+it("starts a session with the ticked trees from the user's move trees", async () => {
   // Given a signed-in user with a filed move tree and one outside any folder
   const trainer = await createTestUser();
   const client = await trainer.signedInClient();
@@ -36,8 +36,8 @@ it("starts a session with the ticked trees from the user's repertoire", async ()
   });
 });
 
-it('says so when the repertoire fails to load', async () => {
-  // Given a signed-in user whose repertoire request fails
+it('says so when the move trees fail to load', async () => {
+  // Given a signed-in user whose move trees request fails
   const failing = await createTestUser();
   await failing.signIn();
   failRequestsTo('/rest/v1/rpc/get_repertoire');
@@ -45,7 +45,7 @@ it('says so when the repertoire fails to load', async () => {
   // When they open the page
   await renderSettledAt('/train/choose');
 
-  // Then it says the repertoire didn't load, under the page's title
+  // Then it says the move trees didn't load, under the page's title
   expect(await screen.findByRole('alert')).toHaveTextContent(
     "Couldn't load your move trees",
   );
