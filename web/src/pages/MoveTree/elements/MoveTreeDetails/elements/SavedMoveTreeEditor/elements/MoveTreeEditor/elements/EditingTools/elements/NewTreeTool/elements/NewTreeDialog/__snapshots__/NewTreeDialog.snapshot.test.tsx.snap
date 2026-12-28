@@ -11,13 +11,17 @@ exports[`NewTreeDialog > matches snapshot 1`] = `
     <div
       class="modal-content"
     >
-      <h2
+      <div
         aria-live="polite"
-        class="new-tree-dialog-title"
-        id="_r_0_"
+        class="new-tree-dialog-status"
       >
-        New move tree
-      </h2>
+        <h2
+          class="new-tree-dialog-title"
+          id="_r_0_"
+        >
+          New move tree
+        </h2>
+      </div>
       <form
         class="new-tree-form"
       >
@@ -106,6 +110,31 @@ exports[`NewTreeDialog > matches snapshot 1`] = `
             </label>
           </div>
         </fieldset>
+        <div
+          class="remove-line-option"
+        >
+          <label
+            class="remove-line-option-label"
+            for="_r_3_"
+          >
+            Remove this line from existing move tree
+          </label>
+          <button
+            aria-checked="false"
+            aria-describedby="_r_4_"
+            class="toggle-switch"
+            id="_r_3_"
+            role="switch"
+            type="button"
+          />
+          <p
+            class="remove-line-option-hint"
+            id="_r_4_"
+          >
+            Removes 1. e4.
+             The existing tree will be empty.
+          </p>
+        </div>
         <div
           class="dialog-actions"
         >

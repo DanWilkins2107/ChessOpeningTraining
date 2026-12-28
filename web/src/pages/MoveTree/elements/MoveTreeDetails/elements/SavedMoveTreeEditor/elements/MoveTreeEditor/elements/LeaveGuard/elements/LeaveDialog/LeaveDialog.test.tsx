@@ -48,28 +48,31 @@ it('shows a quick save for half a second, then leaves', async () => {
   expect(onLeave).toHaveBeenCalledOnce();
 });
 
-it('offers a retry when the save fails, and leaves once one works', async () => {
-  // Given a save that failed
-  const { saveNow, onLeave } = renderDialog('failed', 'saved');
-  await advance(MIN_SAVING_MS);
-  expect(screen.getByRole('dialog')).toHaveAccessibleName(
-    "Couldn't save your changes",
-  );
-  expect(buttons()).toEqual(['Retry', 'Leave anyway', 'Keep editing']);
-  expect(dialogButton('Retry')).toHaveFocus();
-  expect(onLeave).not.toHaveBeenCalled();
+it.each<SaveResult>(['failed', 'tooBig'])(
+  "offers a retry on '%s', and leaves once one works",
+  async (result) => {
+    // Given a save that failed
+    const { saveNow, onLeave } = renderDialog(result, 'saved');
+    await advance(MIN_SAVING_MS);
+    expect(screen.getByRole('dialog')).toHaveAccessibleName(
+      "Couldn't save your changes",
+    );
+    expect(buttons()).toEqual(['Retry', 'Leave anyway', 'Keep editing']);
+    expect(dialogButton('Retry')).toHaveFocus();
+    expect(onLeave).not.toHaveBeenCalled();
 
-  // When it is retried
-  fireEvent.click(dialogButton('Retry'));
+    // When it is retried
+    fireEvent.click(dialogButton('Retry'));
 
-  // Then it saves again, and leaves
-  expect(screen.getByRole('dialog')).toHaveAccessibleName(
-    'Saving your changes…',
-  );
-  await advance(MIN_SAVING_MS);
-  expect(saveNow).toHaveBeenCalledTimes(2);
-  expect(onLeave).toHaveBeenCalledOnce();
-});
+    // Then it saves again, and leaves
+    expect(screen.getByRole('dialog')).toHaveAccessibleName(
+      'Saving your changes…',
+    );
+    await advance(MIN_SAVING_MS);
+    expect(saveNow).toHaveBeenCalledTimes(2);
+    expect(onLeave).toHaveBeenCalledOnce();
+  },
+);
 
 it('offers no retry when the moves were changed elsewhere', async () => {
   const { onLeave } = renderDialog('conflict');

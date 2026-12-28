@@ -1,20 +1,20 @@
 import { expect, it } from 'vitest';
-import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { treesInFolder } from './treesInFolder';
 
 it('finds move trees at any depth, and none from elsewhere', () => {
   // Given a folder two deep, with a tree at each level and two outside it
   const folders = [
-    buildRepertoireFolder({ id: 'top' }),
-    buildRepertoireFolder({ id: 'inner', parent_id: 'top' }),
-    buildRepertoireFolder({ id: 'other' }),
+    buildMoveTreeFolder({ id: 'top' }),
+    buildMoveTreeFolder({ id: 'inner', parent_id: 'top' }),
+    buildMoveTreeFolder({ id: 'other' }),
   ];
-  const direct = buildRepertoireMoveTree({ id: 't1', folder_id: 'top' });
-  const nested = buildRepertoireMoveTree({ id: 't2', folder_id: 'inner' });
+  const direct = buildMoveTreeSummary({ id: 't1', folder_id: 'top' });
+  const nested = buildMoveTreeSummary({ id: 't2', folder_id: 'inner' });
   const elsewhere = [
-    buildRepertoireMoveTree({ id: 't3', folder_id: 'other' }),
-    buildRepertoireMoveTree({ id: 't4', folder_id: null }),
+    buildMoveTreeSummary({ id: 't3', folder_id: 'other' }),
+    buildMoveTreeSummary({ id: 't4', folder_id: null }),
   ];
 
   // When its trees are found
@@ -26,7 +26,7 @@ it('finds move trees at any depth, and none from elsewhere', () => {
 
 it('finds nothing in an empty folder', () => {
   // Given an empty folder
-  const folders = [buildRepertoireFolder({ id: 'top' })];
+  const folders = [buildMoveTreeFolder({ id: 'top' })];
 
   // When its trees are found
   // Then there are none

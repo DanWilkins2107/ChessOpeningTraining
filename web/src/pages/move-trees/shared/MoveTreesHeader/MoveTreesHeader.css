@@ -1,0 +1,15 @@
+.move-trees-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+
+.move-trees-header-title {
+  font-size: var(--text-xl);
+}
+
+.move-trees-header-actions {
+  display: flex;
+  gap: var(--gap-sm);
+}
