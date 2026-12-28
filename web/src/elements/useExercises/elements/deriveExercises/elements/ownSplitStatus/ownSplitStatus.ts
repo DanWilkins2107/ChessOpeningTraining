@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the line picker, which uses it through deriveExercises.
 import { allMovesStatus } from '../../shared/allMovesStatus/allMovesStatus';
 import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';

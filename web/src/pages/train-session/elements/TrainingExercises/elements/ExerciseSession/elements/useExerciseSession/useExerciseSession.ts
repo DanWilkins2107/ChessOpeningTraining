@@ -3,19 +3,27 @@ import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
 import { playMove } from '../../../../../../../../elements/playMove/playMove';
 import { showMove } from '../../../../../../../../elements/showMove/showMove';
+import type { useExercises } from '../../../../../../../../elements/useExercises/useExercises';
 import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 import { isSplit } from '../../shared/isSplit/isSplit';
+import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;
 // Longer, to leave time to read the move.
 const SHOWN_PAUSE_MS = 1500;
 
-export function useExerciseSession(exercises: ExercisePlay[]) {
-  const [index, setIndex] = useState(0);
-  const [play, setPlay] = useState(exercises[index]);
+type Exercises = ReturnType<typeof useExercises>;
+
+export function useExerciseSession(
+  trees: Exercises['trees'],
+  exercises: Exercises['exercises'],
+  onScore: (move: TrainedMove) => void,
+) {
+  const { firstPlay, pickNextPlay } = usePickedPlay(trees, exercises);
+  const [play, setPlay] = useState(firstPlay);
   const [results, setResults] = useState<TrainedMove[]>([]);
   const [trained, setTrained] = useState(0);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
@@ -31,6 +39,7 @@ export function useExerciseSession(exercises: ExercisePlay[]) {
     text: LineFeedbackProps,
     pauseMs: number,
   ) => {
+    next.scored.forEach(onScore);
     setPlay(next.play);
     setResults([...results, ...next.scored]);
     setTrained(trained + next.scored.length);
@@ -79,9 +88,7 @@ export function useExerciseSession(exercises: ExercisePlay[]) {
   };
 
   const onNext = () => {
-    const following = (index + 1) % exercises.length;
-    setIndex(following);
-    setPlay(exercises[following]);
+    setPlay(pickNextPlay());
     setResults([]);
   };
 
