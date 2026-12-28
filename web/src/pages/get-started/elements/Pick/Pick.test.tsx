@@ -16,6 +16,6 @@ it('offers only the trees for their rating, with openings first', () => {
   expect(cards).toEqual([
     "OpeningIntroduction to the Queen's GambitPlay as White",
     'OpeningIntroduction to the Caro-KannPlay as Black',
-    'EndgameWinning with rook and pawn v rookPlay as White',
+    'EndgameWinning with Rook and Pawn v RookPlay as White',
   ]);
 });

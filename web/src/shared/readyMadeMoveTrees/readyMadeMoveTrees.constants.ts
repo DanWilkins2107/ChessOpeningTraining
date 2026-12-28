@@ -92,7 +92,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
-    name: 'King and pawn v king',
+    name: 'King and Pawn v King',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
@@ -104,7 +104,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
   },
   {
     id: 'queen_v_pawn',
-    name: 'Queen v pawn about to promote',
+    name: 'Queen v Pawn about to promote',
     side: Side.White,
     // Not offered at any level yet.
     levels: [],
@@ -116,7 +116,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
   },
   {
     id: 'lucena',
-    name: 'Winning with rook and pawn v rook',
+    name: 'Winning with Rook and Pawn v Rook',
     side: Side.White,
     levels: ['over_1500'],
     startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
