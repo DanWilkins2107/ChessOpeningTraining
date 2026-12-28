@@ -4,7 +4,7 @@
 }
 
 .daily-test-section h2 {
-  font-size: calc(1.25 * var(--text-xl));
+  font-size: var(--text-section);
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -88,10 +88,6 @@
 }
 
 @media (width <= 760px) {
-  .daily-test-section h2 {
-    font-size: var(--text-xl);
-  }
-
   /* Still two rows of five, so the whole test fits on one screen. */
   .daily-test-boards {
     gap: var(--gap-lg) var(--gap-sm);
