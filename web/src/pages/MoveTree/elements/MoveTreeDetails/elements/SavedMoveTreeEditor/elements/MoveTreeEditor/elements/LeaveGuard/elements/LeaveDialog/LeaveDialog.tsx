@@ -46,7 +46,7 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
     void Promise.all([saveNow(), minimum]).then(([result]) => {
       if (ended) return;
       if (result === 'saved') onLeave();
-      else setStatus(result);
+      else setStatus(result === 'conflict' ? 'conflict' : 'failed');
     });
     return () => {
       ended = true;

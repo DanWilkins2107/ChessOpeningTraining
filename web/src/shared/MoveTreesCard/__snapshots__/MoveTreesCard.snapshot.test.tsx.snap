@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveTreesCard > matches snapshot 1`] = `
+<div>
+  <div
+    class="move-trees-card"
+  >
+    Contents
+  </div>
+</div>
+`;

@@ -60,7 +60,7 @@ it('leaves the crash page by a header link', () => {
   // When the Move trees link is followed
   fireEvent.click(screen.getByRole('link', { name: 'Move trees' }));
 
-  // Then the repertoire replaces the crash page
+  // Then the move trees replace the crash page
   expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(crashHeading()).not.toBeInTheDocument();
   expect(

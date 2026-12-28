@@ -1,1 +1,1 @@
-export type SaveResult = 'saved' | 'failed' | 'conflict';
+export type SaveResult = 'saved' | 'failed' | 'conflict' | 'tooBig';

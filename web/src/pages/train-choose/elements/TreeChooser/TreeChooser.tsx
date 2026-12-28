@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
 import type { ChosenMoveTreesState } from '../../../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
-import { RepertoireCard } from '../../../../shared/RepertoireCard/RepertoireCard';
-import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { MoveTreesCard } from '../../../../shared/MoveTreesCard/MoveTreesCard';
+import type { MoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { TreeList } from '../../../../shared/TreeList/TreeList';
-import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
+import { useSavedMoveTrees } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHeader';
 import { FolderOption } from './elements/FolderOption/FolderOption';
@@ -15,7 +15,7 @@ import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
-  const { folders, move_trees } = useRepertoire();
+  const { folders, move_trees } = useSavedMoveTrees();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
 
@@ -34,7 +34,7 @@ export function TreeChooser() {
     .filter((id) => ticked.has(id));
   const chosen = new Set(chosenMoveTreeIds);
 
-  function onToggle(moveTrees: RepertoireMoveTree[]) {
+  function onToggle(moveTrees: MoveTreeSummary[]) {
     setTicked(toggleTrees(chosen, moveTrees));
   }
 
@@ -54,7 +54,7 @@ export function TreeChooser() {
           {chosen.size === move_trees.length ? 'Clear all' : 'Select all'}
         </Button>
       </TrainChooseHeader>
-      <RepertoireCard>
+      <MoveTreesCard>
         <TreeList>
           {folders
             .filter(({ parent_id }) => parent_id === null)
@@ -79,7 +79,7 @@ export function TreeChooser() {
               />
             ))}
         </TreeList>
-      </RepertoireCard>
+      </MoveTreesCard>
       <div className="tree-chooser-start">
         <Button disabled={chosen.size === 0} onClick={startTraining}>
           Start training
