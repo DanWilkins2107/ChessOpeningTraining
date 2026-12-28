@@ -18,6 +18,11 @@ const card = (
 
 export const CARDS = [
   card(YOUR_MOVE, Side.White, ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'], 'c3'),
-  card(OPPONENTS_MOVE, Side.Black, ['e4', 'c6', 'd4', 'd5'], 'e5'),
+  card(
+    OPPONENTS_MOVE,
+    Side.Black,
+    ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4'],
+    'Nxe4',
+  ),
   card(YOUR_MOVE, Side.White, ['d4', 'd5', 'c4', 'e6', 'Nc3', 'Nf6'], 'Bg5'),
 ];

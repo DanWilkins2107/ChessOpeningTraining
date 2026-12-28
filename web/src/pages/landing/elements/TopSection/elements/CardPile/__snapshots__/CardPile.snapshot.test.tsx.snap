@@ -751,7 +751,7 @@ exports[`CardPile > matches snapshot 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="b1, white knight"
+              aria-label="b1"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -850,7 +850,7 @@ exports[`CardPile > matches snapshot 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="c3"
+              aria-label="c3, white knight"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -892,7 +892,7 @@ exports[`CardPile > matches snapshot 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="e4, white pawn"
+              aria-label="e4, black pawn"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -949,7 +949,7 @@ exports[`CardPile > matches snapshot 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="d5, black pawn"
+              aria-label="d5"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -1274,20 +1274,20 @@ exports[`CardPile > matches snapshot 1`] = `
         <img
           alt=""
           class="board-piece"
-          src="/src/shared/pieces/bP.svg"
-          style="transform: translate(400%, 400%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
           src="/src/shared/pieces/wP.svg"
           style="transform: translate(400%, 300%);"
         />
         <img
           alt=""
           class="board-piece"
-          src="/src/shared/pieces/wP.svg"
+          src="/src/shared/pieces/bP.svg"
           style="transform: translate(300%, 300%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/wN.svg"
+          style="transform: translate(500%, 200%);"
         />
         <img
           alt=""
@@ -1330,12 +1330,6 @@ exports[`CardPile > matches snapshot 1`] = `
           class="board-piece"
           src="/src/shared/pieces/wR.svg"
           style="transform: translate(700%, 0%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/wN.svg"
-          style="transform: translate(600%, 0%);"
         />
         <img
           alt=""
