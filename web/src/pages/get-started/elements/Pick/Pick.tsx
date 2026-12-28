@@ -1,6 +1,6 @@
 import { Button } from '../../../../shared/Button/Button';
-import { OPENINGS } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
-import type { RatingLevel } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { OPENINGS } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { RatingLevel } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 
 type PickProps = { level: RatingLevel; onNext: (treeId: string) => void };
 

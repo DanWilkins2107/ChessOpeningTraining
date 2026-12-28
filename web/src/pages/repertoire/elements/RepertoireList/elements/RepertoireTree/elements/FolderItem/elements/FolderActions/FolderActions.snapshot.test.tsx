@@ -5,7 +5,15 @@ import { FolderActions } from './FolderActions';
 describe('FolderActions', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FolderActions folderName="London" naming="folder" onToggle={() => {}} />,
+      <FolderActions
+        folderName="London"
+        expanded
+        naming="folder"
+        editJustClosed={false}
+        onToggle={() => {}}
+        onOpenNaming={() => {}}
+        onEdit={() => {}}
+      />,
     );
     expect(container).toMatchSnapshot();
   });
