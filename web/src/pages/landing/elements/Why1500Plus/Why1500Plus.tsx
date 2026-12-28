@@ -31,10 +31,10 @@ const LESSONS = [
   ),
   lesson(
     'Punish Mistakes',
-    'In the Petroff, the knight uncovers a check and wins the queen.',
-    'e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+',
-    'c6',
-    ['d8'],
+    'In the Stoltz Attack, the bishop gives itself up to drag the king out.',
+    'e4 c5 c3 Nf6 e5 Nd5 Nf3 d6 Bb5+ Bd7 Bc4 Nb6 Bxf7+',
+    'f7',
+    ['e8'],
   ),
   lesson(
     'Know Your Plans',
@@ -51,12 +51,14 @@ export function Why1500Plus() {
       <div className="why-new-to-chess-text">
         <h2>Why use ChessTrees?</h2>
         <p>
-          You already know your openings. The hard part is remembering every
-          line when it finally comes up in a game.
+          When your openings become more complex, it&rsquo;s hard to remember
+          what move applies to what response from your opponent.
         </p>
         <p>
-          Using ChessTrees, you&rsquo;ll be able to build your whole repertoire
-          in one place, and train it so your lines stay sharp over time.
+          ChessTrees deals with this by training you both against your own
+          responses but also against what your opponent is going to play, so you
+          have a clear picture of what is in your preparation and what
+          isn&rsquo;t.
         </p>
       </div>
       <PatternsDemo patterns={LESSONS} />
