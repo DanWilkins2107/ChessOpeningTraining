@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TreeCard > matches snapshot 1`] = `
+<div>
+  <button
+    class="tree-card"
+    type="button"
+  >
+    <span
+      class="tree-card-kind"
+    >
+      Endgame
+    </span>
+    <strong
+      class="tree-card-name"
+    >
+      King and Pawn v King
+    </strong>
+    <span
+      class="tree-card-side"
+    >
+      Play as 
+      White
+    </span>
+  </button>
+</div>
+`;
