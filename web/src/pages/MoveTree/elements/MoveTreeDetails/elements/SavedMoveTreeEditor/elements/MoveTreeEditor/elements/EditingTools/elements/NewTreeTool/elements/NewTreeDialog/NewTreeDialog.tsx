@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { Modal } from '../../../../../../shared/Modal/Modal';
+import { Modal } from '../../../../../../../../../../../../../../shared/Modal/Modal';
 import { NewTreeCreated } from './elements/NewTreeCreated/NewTreeCreated';
 import { NewTreeForm } from './elements/NewTreeForm/NewTreeForm';
 import { RemovalMessage } from './elements/RemovalMessage/RemovalMessage';
