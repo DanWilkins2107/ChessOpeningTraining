@@ -7,29 +7,35 @@ import { PATTERNS } from './elements/patterns/patterns.constants';
 import './PatternsDemo.css';
 
 const BEFORE_MOVE_MS = 1100;
+const BETWEEN_MOVES_MS = 900;
 const AFTER_MOVE_MS = 3400;
 
 export function PatternsDemo({ patterns = PATTERNS }) {
   const [reducedMotion] = useState(prefersReducedMotion);
-  const [{ index, played }, setStep] = useState({
+  const [{ index, movesPlayed }, setStep] = useState({
     index: 0,
-    played: reducedMotion,
+    movesPlayed: reducedMotion ? patterns[0].positions.length - 1 : 0,
   });
-  const { name, text, before, after, movedTo, attackedSquares } =
-    patterns[index];
+  const { name, text, positions, movedTo, attackedSquares } = patterns[index];
+  const played = movesPlayed === positions.length - 1;
 
   useEffect(() => {
     if (reducedMotion) return;
     const timer = setTimeout(
       () =>
-        setStep({
-          index: played ? (index + 1) % patterns.length : index,
-          played: !played,
-        }),
-      played ? AFTER_MOVE_MS : BEFORE_MOVE_MS,
+        setStep(
+          played
+            ? { index: (index + 1) % patterns.length, movesPlayed: 0 }
+            : { index, movesPlayed: movesPlayed + 1 },
+        ),
+      played
+        ? AFTER_MOVE_MS
+        : movesPlayed === 0
+          ? BEFORE_MOVE_MS
+          : BETWEEN_MOVES_MS,
     );
     return () => clearTimeout(timer);
-  }, [reducedMotion, index, played, patterns]);
+  }, [reducedMotion, index, movesPlayed, played, patterns]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
@@ -37,7 +43,7 @@ export function PatternsDemo({ patterns = PATTERNS }) {
       <Board
         // A new board per pattern, so pieces don't slide between positions.
         key={name}
-        position={played ? after : before}
+        position={positions[movesPlayed]}
         orientation={Side.White}
         animatePieces
         showMoveHints={false}

@@ -8,12 +8,14 @@ export function Why800To1500() {
       <div className="why-new-to-chess-text">
         <h2>Why use ChessTrees?</h2>
         <p>
-          You know how to play, but the same traps and missed chances keep
-          deciding your games. Playing more doesn&rsquo;t always fix that.
+          To reach the next level, you need to know your openings more deeply,
+          and the patterns that stop you throwing away good positions in the
+          middlegame and endgame.
         </p>
         <p>
-          Using ChessTrees, you&rsquo;ll be able to learn what to play in your
-          openings, and practise it until you remember it in a real game.
+          ChessTrees helps you learn both. Build them into move trees, and
+          spaced repetition brings each move back for practice just before you
+          forget it.
         </p>
       </div>
       <PatternsDemo patterns={PATTERNS_800_TO_1500} />
