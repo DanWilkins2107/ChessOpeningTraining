@@ -10,9 +10,13 @@ export function useNewTree(state: EditorState, editNow: EditNow) {
   const newTreeDialog: NewTreeDialogControls = {
     open,
     onOpenChange: setOpen,
-    onRemoveLine: (path) =>
+    onRemoveLines: (lines) =>
       editNow((current) =>
-        deleteCurrentMove({ ...current, path, ply: path.length }),
+        lines.reduce(
+          (edited, path) =>
+            deleteCurrentMove({ ...edited, path, ply: path.length }),
+          current,
+        ),
       ),
   };
   // Removing the line can empty the tree, and the dialog has to stay open.

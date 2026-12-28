@@ -4,21 +4,22 @@ import { Button } from '../../../../../../../../../../../../../../../../shared/B
 import { ErrorMessage } from '../../../../../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
-import { movesAfter } from '../../../../../../../../../../../../../../../../shared/movesAfter/movesAfter';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
+import { EarlierMovesOption } from './elements/EarlierMovesOption/EarlierMovesOption';
 import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
 import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from '../../shared/lineMoveName/lineMoveName';
-import { lineMoves } from './elements/lineMoves/lineMoves';
 import { newTreeName } from './elements/newTreeName/newTreeName';
+import { newTreeStart } from './elements/newTreeStart/newTreeStart';
+import type { NewTreeOptions } from '../../shared/NewTreeOptions/NewTreeOptions';
 import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
 import './NewTreeForm.css';
 
 type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   source: SourceTree;
-  removeLine: boolean;
-  onRemoveLineChange: (removeLine: boolean) => void;
+  options: NewTreeOptions;
+  onOptionsChange: (options: NewTreeOptions) => void;
   onCancel: () => void;
 };
 
@@ -27,8 +28,8 @@ export function NewTreeForm({
   createMoveTree,
   pending,
   error,
-  removeLine,
-  onRemoveLineChange,
+  options,
+  onOptionsChange,
   onCancel,
 }: NewTreeFormProps) {
   const moveName = lineMoveName(source.line, source.startFen);
@@ -37,20 +38,18 @@ export function NewTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const { moves, line } = source;
     createMoveTree({
       folderId: source.folderId,
       name,
       side,
-      startFen: source.startFen,
-      moves: lineMoves(moves, line, removeLine ? movesAfter(moves, line) : []),
+      ...newTreeStart(source, options),
     });
   }
 
   return (
     <form className="new-tree-form" onSubmit={submit}>
       <p className="new-tree-form-start">
-        Starts from <strong>{moveName}</strong>
+        From <strong>{moveName}</strong>
       </p>
       <TextInput
         label="Name"
@@ -62,11 +61,20 @@ export function NewTreeForm({
         onChange={setName}
       />
       <SidePicker side={side} onChange={setSide} />
+      <EarlierMovesOption
+        source={source}
+        checked={options.includeEarlierMoves}
+        disabled={pending}
+        onChange={(includeEarlierMoves) =>
+          onOptionsChange({ ...options, includeEarlierMoves })
+        }
+      />
       <RemoveLineOption
         source={source}
-        checked={removeLine}
+        includeEarlierMoves={options.includeEarlierMoves}
+        checked={options.removeLine}
         disabled={pending}
-        onChange={onRemoveLineChange}
+        onChange={(removeLine) => onOptionsChange({ ...options, removeLine })}
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>

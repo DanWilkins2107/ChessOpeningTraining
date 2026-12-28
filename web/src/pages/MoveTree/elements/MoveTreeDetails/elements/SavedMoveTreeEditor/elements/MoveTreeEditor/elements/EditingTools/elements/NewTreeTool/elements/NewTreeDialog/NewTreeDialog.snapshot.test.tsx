@@ -19,7 +19,7 @@ describe('NewTreeDialog', () => {
               moves: [move('e4')],
               line: ['e4'],
             }}
-            onRemoveLine={async () => 'saved'}
+            onRemoveLines={async () => 'saved'}
             onClose={() => {}}
           />
         </MemoryRouter>,

@@ -18,8 +18,8 @@ describe('NewTreeForm', () => {
         createMoveTree={() => {}}
         pending={false}
         error={undefined}
-        removeLine={false}
-        onRemoveLineChange={() => {}}
+        options={{ includeEarlierMoves: true, removeLine: false }}
+        onOptionsChange={() => {}}
         onCancel={() => {}}
       />,
     );

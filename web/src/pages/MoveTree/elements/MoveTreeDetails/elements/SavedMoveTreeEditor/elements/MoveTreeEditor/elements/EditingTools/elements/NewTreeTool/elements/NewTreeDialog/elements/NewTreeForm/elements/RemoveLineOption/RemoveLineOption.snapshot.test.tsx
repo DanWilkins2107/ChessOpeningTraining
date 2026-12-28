@@ -15,6 +15,7 @@ describe('RemoveLineOption', () => {
           moves: [move('e4')],
           line: ['e4'],
         }}
+        includeEarlierMoves
         checked={false}
         disabled={false}
         onChange={() => {}}

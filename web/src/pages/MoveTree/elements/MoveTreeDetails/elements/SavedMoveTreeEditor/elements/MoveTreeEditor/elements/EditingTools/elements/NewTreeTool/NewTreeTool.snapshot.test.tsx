@@ -17,7 +17,7 @@ describe('NewTreeTool', () => {
         newTreeDialog={{
           open: false,
           onOpenChange: () => {},
-          onRemoveLine: async () => 'saved',
+          onRemoveLines: async () => 'saved',
         }}
         onClosedAfterCreating={() => {}}
       />,

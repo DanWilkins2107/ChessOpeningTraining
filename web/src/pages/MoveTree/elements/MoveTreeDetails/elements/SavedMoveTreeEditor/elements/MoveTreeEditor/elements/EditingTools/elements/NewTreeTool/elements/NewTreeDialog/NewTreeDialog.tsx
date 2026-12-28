@@ -4,36 +4,35 @@ import { NewTreeCreated } from './elements/NewTreeCreated/NewTreeCreated';
 import { NewTreeForm } from './elements/NewTreeForm/NewTreeForm';
 import { RemovalMessage } from './elements/RemovalMessage/RemovalMessage';
 import { useCreateFromLine } from './elements/useCreateFromLine/useCreateFromLine';
-import { lineRemoval } from './shared/lineRemoval/lineRemoval';
 import type { NewTreeDialogControls } from '../../../../../../shared/NewTreeDialogControls/NewTreeDialogControls';
 import type { SourceTree } from '../../shared/SourceTree/SourceTree';
 import './NewTreeDialog.css';
 
 type NewTreeDialogProps = {
   source: SourceTree;
-  onRemoveLine: NewTreeDialogControls['onRemoveLine'];
+  onRemoveLines: NewTreeDialogControls['onRemoveLines'];
   onClose: (created: boolean) => void;
 };
 
 export function NewTreeDialog({
   source: currentSource,
-  onRemoveLine,
+  onRemoveLines,
   onClose,
 }: NewTreeDialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   // As it was on opening, since removing the line changes the current one.
   const [source] = useState(currentSource);
-  const { lineToFirstRemovedMove, removedMovesText } = lineRemoval(source);
   const {
     createMoveTree,
     pending,
     error,
-    removeLine,
-    setRemoveLine,
+    options,
+    setOptions,
+    removedMovesText,
     removalResult,
     created,
-  } = useCreateFromLine(lineToFirstRemovedMove, onRemoveLine);
+  } = useCreateFromLine(source, onRemoveLines);
 
   // Closed rather than just unmounted, so focus returns to the New tree tool.
   const close = () => dialog.current?.close();
@@ -65,8 +64,8 @@ export function NewTreeDialog({
           createMoveTree={createMoveTree}
           pending={pending}
           error={error}
-          removeLine={removeLine}
-          onRemoveLineChange={setRemoveLine}
+          options={options}
+          onOptionsChange={setOptions}
           onCancel={close}
         />
       )}

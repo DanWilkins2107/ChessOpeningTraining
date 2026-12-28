@@ -20,7 +20,7 @@ const openNewTreeDialog = () => {
             moves: [],
             line: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'],
           }}
-          onRemoveLine={async () => 'saved'}
+          onRemoveLines={async () => 'saved'}
           onClose={onClose}
         />
       </MemoryRouter>,
@@ -35,7 +35,7 @@ const newTreeNameField = () => screen.getByLabelText('Name');
 it("starts with a name from the tree and the move, and the tree's side", () => {
   openNewTreeDialog();
 
-  expect(dialog()).toHaveTextContent('Starts from 3. Bc4');
+  expect(dialog()).toHaveTextContent('From 3. Bc4');
   expect(newTreeNameField()).toHaveValue('Italian Game: 3. Bc4');
   expect(screen.getByRole('radio', { name: 'Black' })).toBeChecked();
 });

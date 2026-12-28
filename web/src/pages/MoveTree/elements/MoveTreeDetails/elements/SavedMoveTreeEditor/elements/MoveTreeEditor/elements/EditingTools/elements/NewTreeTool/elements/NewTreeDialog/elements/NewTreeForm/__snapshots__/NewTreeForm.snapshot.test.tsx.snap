@@ -8,7 +8,7 @@ exports[`NewTreeForm > matches snapshot 1`] = `
     <p
       class="new-tree-form-start"
     >
-      Starts from 
+      From 
       <strong>
         1. e4
       </strong>
@@ -91,16 +91,16 @@ exports[`NewTreeForm > matches snapshot 1`] = `
       </div>
     </fieldset>
     <div
-      class="remove-line-option"
+      class="switch-option"
     >
       <label
-        class="remove-line-option-label"
+        class="switch-option-label"
         for="_r_2_"
       >
-        Remove this line from existing move tree
+        Include earlier moves
       </label>
       <button
-        aria-checked="false"
+        aria-checked="true"
         aria-describedby="_r_3_"
         class="toggle-switch"
         id="_r_2_"
@@ -108,11 +108,34 @@ exports[`NewTreeForm > matches snapshot 1`] = `
         type="button"
       />
       <p
-        class="remove-line-option-hint"
+        class="switch-option-hint"
         id="_r_3_"
       >
-        Removes 1. e4.
-         The existing tree will be empty.
+        Starts at move 1 and includes the moves to 1. e4.
+      </p>
+    </div>
+    <div
+      class="switch-option"
+    >
+      <label
+        class="switch-option-label"
+        for="_r_4_"
+      >
+        Remove this line from existing move tree
+      </label>
+      <button
+        aria-checked="false"
+        aria-describedby="_r_5_"
+        class="toggle-switch"
+        id="_r_4_"
+        role="switch"
+        type="button"
+      />
+      <p
+        class="switch-option-hint"
+        id="_r_5_"
+      >
+        Removes 1. e4. The existing tree will be empty.
       </p>
     </div>
     <div
