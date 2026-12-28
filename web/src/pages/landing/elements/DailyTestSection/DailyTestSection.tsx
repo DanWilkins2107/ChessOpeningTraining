@@ -1,11 +1,18 @@
 import type { CSSProperties } from 'react';
+import type { RatingLevel } from '../../router.constants';
 import { useInView } from '../../shared/useInView/useInView';
 import { BoardPicture } from './elements/BoardPicture/BoardPicture';
-import { EXAMPLE_TEST } from './elements/exampleTest/exampleTest.constants';
+import {
+  GENERAL_TEST,
+  TESTS_BY_LEVEL_PATH,
+} from './elements/exampleTest/exampleTest.constants';
 import './DailyTestSection.css';
 
 const MARK_START_MS = 300;
 const MARK_EVERY_MS = 130;
+
+// The fifth and ninth, so the crosses don't line up in the two rows of five.
+const MISSED = [4, 8];
 
 const markDelay = (index: number) => {
   const delay = `${MARK_START_MS + index * MARK_EVERY_MS}ms`;
@@ -13,8 +20,9 @@ const markDelay = (index: number) => {
   return { '--mark-delay': delay } as CSSProperties;
 };
 
-export function DailyTestSection() {
+export function DailyTestSection({ level }: { level?: RatingLevel }) {
   const { ref, seen } = useInView<HTMLDivElement>();
+  const test = (level && TESTS_BY_LEVEL_PATH[level.path]) ?? GENERAL_TEST;
 
   return (
     <section className="daily-test-section">
@@ -25,14 +33,17 @@ export function DailyTestSection() {
         aria-label="An example test: ten openings, endgames and puzzles, each marked right or wrong"
       >
         <div className="daily-test-boards" data-seen={seen}>
-          {EXAMPLE_TEST.map(({ name, side, correct, placement }, i) => (
+          {test.map(({ name, side, placement }, i) => (
             <div key={name} className="daily-test-item" style={markDelay(i)}>
               <div className="daily-test-board">
                 <div className="daily-test-picture">
                   <BoardPicture placement={placement} side={side} />
                 </div>
-                <span className="daily-test-mark" data-correct={correct}>
-                  {correct ? '✓' : '✕'}
+                <span
+                  className="daily-test-mark"
+                  data-correct={!MISSED.includes(i)}
+                >
+                  {MISSED.includes(i) ? '✕' : '✓'}
                 </span>
               </div>
               <span className="daily-test-name">{name}</span>

@@ -790,9 +790,9 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-correct="false"
+              data-correct="true"
             >
-              ✕
+              ✓
             </span>
           </div>
           <span
@@ -1049,9 +1049,9 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
             <span
               class="daily-test-mark"
-              data-correct="true"
+              data-correct="false"
             >
-              ✓
+              ✕
             </span>
           </div>
           <span

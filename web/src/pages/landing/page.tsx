@@ -38,7 +38,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
       </section>
-      <DailyTestSection />
+      <DailyTestSection level={level} />
       <section className="landing-section">
         {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
         <SectionPlaceholder section="Rest of the page" level={level} />
