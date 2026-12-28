@@ -50,10 +50,3 @@
 .learned-meter + .tick {
   margin-left: var(--gap-sm);
 }
-
-/* The Repertoire list's rows also hold a menu and a handle, so no bar. */
-@media (max-width: 760px) {
-  .repertoire-row .learned-meter-track {
-    display: none;
-  }
-}
