@@ -24,14 +24,14 @@ const lesson = (
 const LESSONS = [
   lesson(
     'Remember Your Lines',
-    'Against the Najdorf, the bishop attacks the knight that guards d5.',
-    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5',
-    'g5',
-    ['f6'],
+    'In the Italian Game, the pawn attacks the bishop and the e5 pawn at once.',
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4',
+    'd4',
+    ['c5', 'e5'],
   ),
   lesson(
     'Punish Mistakes',
-    'In the Stoltz Attack, the bishop gives itself up to drag the king out.',
+    'The bishop gives itself up to drag the king out.',
     'e4 c5 c3 Nf6 e5 Nd5 Nf3 d6 Bb5+ Bd7 Bc4 Nb6 Bxf7+',
     'f7',
     ['e8'],

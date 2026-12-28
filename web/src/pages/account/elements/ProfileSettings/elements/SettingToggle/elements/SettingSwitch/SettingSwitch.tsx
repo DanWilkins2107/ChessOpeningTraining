@@ -1,5 +1,5 @@
-import { useProfileSettings } from '../../../../shared/useProfileSettings/useProfileSettings';
-import type { ProfileSetting } from '../../../../shared/useProfileSettings/useProfileSettings.constants';
+import { useProfileSettings } from './elements/useProfileSettings/useProfileSettings';
+import type { ProfileSetting } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { ToggleSwitch } from '../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
 
 type SettingSwitchProps = {

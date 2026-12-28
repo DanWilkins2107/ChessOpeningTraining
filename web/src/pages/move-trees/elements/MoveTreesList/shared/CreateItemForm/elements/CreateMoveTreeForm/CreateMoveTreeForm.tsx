@@ -1,22 +1,26 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
-import { Button } from '../../../../../../../../shared/Button/Button';
+import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { Side } from '../../../../../../../../shared/Side/Side';
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
 import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
+import { NamingRowActions } from '../../shared/NamingRowActions/NamingRowActions';
+import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
+import { SidePicker } from '../../../../../../../../shared/SidePicker/SidePicker';
 import { SideSwitch } from './elements/SideSwitch/SideSwitch';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import './CreateMoveTreeForm.css';
 
 type CreateMoveTreeFormProps = {
-  folderId: string | null;
+  parentFolder: Pick<MoveTreeFolder, 'id' | 'name'> | null;
+  modal: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateMoveTreeForm({
-  folderId,
+  parentFolder,
+  modal,
   nameRef,
   onCreated,
   onCancel,
@@ -30,8 +34,24 @@ export function CreateMoveTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree({ folderId, name, side });
+    createMoveTree({ folderId: parentFolder?.id ?? null, name, side });
   }
+
+  if (modal)
+    return (
+      <CreateItemSheet
+        title="New move tree"
+        folderName={parentFolder?.name}
+        name={name}
+        pending={pending}
+        error={error}
+        onNameChange={setName}
+        onSubmit={submit}
+        onCancel={onCancel}
+      >
+        <SidePicker side={side} onChange={setSide} />
+      </CreateItemSheet>
+    );
 
   return (
     <NamingRow onSubmit={submit} error={error}>
@@ -43,9 +63,7 @@ export function CreateMoveTreeForm({
         onChange={setName}
         onCancel={onCancel}
       />
-      <div className="create-move-tree-submit">
-        <Button disabled={pending || name.trim() === ''}>Create</Button>
-      </div>
+      <NamingRowActions name={name} pending={pending} onCancel={onCancel} />
     </NamingRow>
   );
 }
