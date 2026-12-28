@@ -6,6 +6,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   overflow: hidden;
+  animation: var(--value-fade-in, var(--home-card-fade-in));
   background: color-mix(in srgb, var(--surface-raised) 18%, transparent);
 }
 
