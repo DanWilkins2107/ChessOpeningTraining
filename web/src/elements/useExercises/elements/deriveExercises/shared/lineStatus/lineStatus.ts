@@ -1,8 +1,8 @@
-import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
-import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus.ts';
+import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence.ts';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
+import { ownConfidences } from '../../../../../../shared/ownConfidences/ownConfidences.ts';
+import type { Side } from '../../../../../../shared/Side/Side.ts';
 
 export const lineStatus = (
   side: Side,
