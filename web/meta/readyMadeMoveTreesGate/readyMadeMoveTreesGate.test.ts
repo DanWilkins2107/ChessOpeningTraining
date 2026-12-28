@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { parsePgn } from '../../src/pages/get-started/shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
+import { parsePgn } from '../../src/shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
 import { Side } from '../../src/shared/Side/Side';
 import { moveTreeProblems } from './readyMadeMoveTreesGate';
 

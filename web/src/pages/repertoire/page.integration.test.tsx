@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { supabase } from '../../supabase';
-import { renameMoveTree } from '../../tests-shared/renameMoveTree';
+import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
 import { renderSettledAt } from '../../tests-shared/renderAt';
 import { localDay } from '../../shared/localDay/localDay';
 import {
@@ -19,6 +19,7 @@ import {
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { insertRow } from '../../tests-shared/insertRow';
 import { newestMoveTree } from '../../tests-shared/newestMoveTree';
+import { pickFromRowMenu } from './tests-shared/pickFromRowMenu';
 
 const pageUser = registerTestUser();
 
@@ -395,6 +396,85 @@ it('expands a folder in place to show its move trees', async () => {
   ).toBeInTheDocument();
 });
 
+it('renames a folder from its menu', async () => {
+  // Given a user with two folders
+  const renaming = await createTestUser();
+  const client = await renaming.signedInClient();
+  await insertRow(client, 'folders', { name: 'Slav' });
+  await insertRow(client, 'folders', { name: 'Benoni' });
+  await renaming.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they rename one
+  await screen.findByRole('button', { name: 'Slav' });
+  pickFromRowMenu('Slav', 'Rename');
+  fireEvent.change(screen.getByLabelText('Folder name'), {
+    target: { value: '  Semi-Slav ' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  // Then only that one is renamed, in the list and in the database
+  expect(
+    await screen.findByRole('button', { name: 'Semi-Slav' }),
+  ).toBeInTheDocument();
+  expect(await listedRows()).toEqual(['Semi-Slav', 'Benoni']);
+  const { data } = await supabase
+    .from('folders')
+    .select('name')
+    .order('position');
+  expect(data).toEqual([{ name: 'Semi-Slav' }, { name: 'Benoni' }]);
+});
+
+it('deletes a folder and everything inside it from its menu', async () => {
+  // Given a user whose London folder holds a subfolder and a move tree
+  const deleting = await createTestUser();
+  const client = await deleting.signedInClient();
+  await seedRepertoire(client);
+  await deleting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they delete London and confirm
+  await screen.findByRole('button', { name: 'London' });
+  pickFromRowMenu('London', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then it goes, along with its contents, the rest stays, and focus is on
+  // the heading
+  await waitFor(async () =>
+    expect(await listedRows()).toEqual(['Caro-Kann', 'Scotch', 'Sicilian']),
+  );
+  expect(screen.getByRole('heading', { name: 'Move trees' })).toHaveFocus();
+  const { data: folders } = await supabase.from('folders').select('name');
+  expect(folders).toEqual([{ name: 'Caro-Kann' }]);
+  const { data: moveTrees } = await supabase
+    .from('move_trees')
+    .select('name')
+    .order('position');
+  expect(moveTrees).toEqual([{ name: 'Scotch' }, { name: 'Sicilian' }]);
+});
+
+it('deletes a move tree from its menu', async () => {
+  // Given a user with two top-level move trees, among others
+  const deleting = await createTestUser();
+  const client = await deleting.signedInClient();
+  await seedRepertoire(client);
+  await deleting.signIn();
+  await renderSettledAt('/repertoire');
+
+  // When they delete Scotch and confirm
+  await screen.findByRole('link', { name: /Scotch/ });
+  pickFromRowMenu('Scotch', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // Then only that one goes, and focus is on the heading
+  await waitFor(async () =>
+    expect(await listedRows()).toEqual(['Caro-Kann', 'London', 'Sicilian']),
+  );
+  expect(screen.getByRole('heading', { name: 'Move trees' })).toHaveFocus();
+  const { data } = await supabase.from('move_trees').select('name');
+  expect(data?.map(({ name }) => name).sort()).toEqual(['Filed', 'Sicilian']);
+});
+
 it('creates a subfolder inside a folder, then a move tree inside that', async () => {
   // Given a user with a London folder
   const nesting = await createTestUser();
@@ -751,8 +831,10 @@ it('shows the new name once a move tree is renamed', async () => {
   await renamingUser.signIn();
   await renderSettledAt('/move-trees');
 
-  // When they rename it from its row
-  await renameMoveTree('Slav', 'Semi-Slav');
+  // When they rename it from its row's menu
+  await screen.findByRole('link', { name: /Slav/ });
+  pickFromRowMenu('Slav', 'Rename');
+  submitMoveTreeRename('Semi-Slav');
 
   // Then the row changes
   expect(

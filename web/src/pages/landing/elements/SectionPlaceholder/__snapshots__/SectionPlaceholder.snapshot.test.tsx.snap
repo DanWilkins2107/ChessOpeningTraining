@@ -10,7 +10,7 @@ exports[`SectionPlaceholder > matches snapshot 1`] = `
   >
     Top section
     , 
-    Under 800 version
+    New to Chess version
   </p>
 </div>
 `;

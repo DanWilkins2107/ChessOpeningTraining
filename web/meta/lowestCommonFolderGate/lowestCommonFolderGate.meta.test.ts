@@ -39,6 +39,24 @@ const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
     reason:
       'The training session is its only consumer until the daily test plays by the same rules.',
   },
+  {
+    path: 'src/elements/combineMoveTrees',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
+  },
+  {
+    path: 'src/elements/pickExercise',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
+  },
+  {
+    path: 'src/elements/useExercises',
+    expiry: '2027-01-29',
+    reason:
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
+  },
 ];
 
 const sources = moduleSources();
