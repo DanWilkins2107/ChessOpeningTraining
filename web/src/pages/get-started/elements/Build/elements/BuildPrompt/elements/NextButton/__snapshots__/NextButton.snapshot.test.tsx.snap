@@ -3,7 +3,7 @@
 exports[`NextButton > matches snapshot 1`] = `
 <div>
   <button
-    aria-disabled="true"
+    aria-disabled="false"
     class="button button-secondary"
     type="button"
   >

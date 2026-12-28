@@ -29,7 +29,7 @@ exports[`Build > matches snapshot 1`] = `
               role="row"
             >
               <div
-                aria-label="h1, white rook"
+                aria-label="a8, black rook"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
@@ -39,53 +39,53 @@ exports[`Build > matches snapshot 1`] = `
                   aria-hidden="true"
                   class="board-rank"
                 >
-                  1
+                  8
                 </span>
               </div>
               <div
-                aria-label="g1, white knight"
+                aria-label="b8, black knight"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="f1, white bishop"
+                aria-label="c8, black bishop"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="e1, white king"
+                aria-label="d8, black queen"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="d1, white queen"
+                aria-label="e8, black king"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="c1, white bishop"
+                aria-label="f8, black bishop"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="b1, white knight"
+                aria-label="g8, black knight"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="a1, white rook"
+                aria-label="h8, black rook"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
@@ -97,349 +97,9 @@ exports[`Build > matches snapshot 1`] = `
               role="row"
             >
               <div
-                aria-label="h2, white pawn"
+                aria-label="a7, black pawn"
                 aria-selected="false"
                 class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-rank"
-                >
-                  2
-                </span>
-              </div>
-              <div
-                aria-label="g2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="c2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="b2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="a2, white pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-            </div>
-            <div
-              class="board-row"
-              role="row"
-            >
-              <div
-                aria-label="h3"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-rank"
-                >
-                  3
-                </span>
-              </div>
-              <div
-                aria-label="g3"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f3"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e3"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d3"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="c3"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="b3"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="a3"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-            </div>
-            <div
-              class="board-row"
-              role="row"
-            >
-              <div
-                aria-label="h4"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-rank"
-                >
-                  4
-                </span>
-              </div>
-              <div
-                aria-label="g4"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f4"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e4"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d4"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="c4"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="b4"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="a4"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-            </div>
-            <div
-              class="board-row"
-              role="row"
-            >
-              <div
-                aria-label="h5"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-rank"
-                >
-                  5
-                </span>
-              </div>
-              <div
-                aria-label="g5"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f5"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e5"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d5"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="c5"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="b5"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="a5"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-            </div>
-            <div
-              class="board-row"
-              role="row"
-            >
-              <div
-                aria-label="h6"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-rank"
-                >
-                  6
-                </span>
-              </div>
-              <div
-                aria-label="g6"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f6"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e6"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d6"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="c6"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="b6"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="a6"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-            </div>
-            <div
-              class="board-row"
-              role="row"
-            >
-              <div
-                aria-label="h7, black pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               >
@@ -451,28 +111,7 @@ exports[`Build > matches snapshot 1`] = `
                 </span>
               </div>
               <div
-                aria-label="g7, black pawn"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="f7, black pawn"
-                aria-selected="false"
-                class="board-square board-square-light"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="e7, black pawn"
-                aria-selected="false"
-                class="board-square board-square-dark"
-                role="gridcell"
-                tabindex="-1"
-              />
-              <div
-                aria-label="d7, black pawn"
+                aria-label="b7, black pawn"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
@@ -486,14 +125,103 @@ exports[`Build > matches snapshot 1`] = `
                 tabindex="-1"
               />
               <div
-                aria-label="b7, black pawn"
+                aria-label="d7, black pawn"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               />
               <div
-                aria-label="a7, black pawn"
+                aria-label="e7, black pawn"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f7, black pawn"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g7, black pawn"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h7, black pawn"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+            </div>
+            <div
+              class="board-row"
+              role="row"
+            >
+              <div
+                aria-label="a6"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-rank"
+                >
+                  6
+                </span>
+              </div>
+              <div
+                aria-label="b6"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="c6"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="d6"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="e6"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f6"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g6"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h6"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
@@ -505,7 +233,7 @@ exports[`Build > matches snapshot 1`] = `
               role="row"
             >
               <div
-                aria-label="h8, black rook"
+                aria-label="a5"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
@@ -515,17 +243,65 @@ exports[`Build > matches snapshot 1`] = `
                   aria-hidden="true"
                   class="board-rank"
                 >
-                  8
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="board-file"
-                >
-                  h
+                  5
                 </span>
               </div>
               <div
-                aria-label="g8, black knight"
+                aria-label="b5"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="c5"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="d5"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="e5"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f5"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g5"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h5"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+            </div>
+            <div
+              class="board-row"
+              role="row"
+            >
+              <div
+                aria-label="a4"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
@@ -533,13 +309,67 @@ exports[`Build > matches snapshot 1`] = `
               >
                 <span
                   aria-hidden="true"
-                  class="board-file"
+                  class="board-rank"
                 >
-                  g
+                  4
                 </span>
               </div>
               <div
-                aria-label="f8, black bishop"
+                aria-label="b4"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="c4"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="d4"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="e4"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f4"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g4"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h4"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+            </div>
+            <div
+              class="board-row"
+              role="row"
+            >
+              <div
+                aria-label="a3"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
@@ -547,13 +377,67 @@ exports[`Build > matches snapshot 1`] = `
               >
                 <span
                   aria-hidden="true"
-                  class="board-file"
+                  class="board-rank"
                 >
-                  f
+                  3
                 </span>
               </div>
               <div
-                aria-label="e8, black king"
+                aria-label="b3"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="c3"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="d3"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="e3"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f3"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g3"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h3"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+            </div>
+            <div
+              class="board-row"
+              role="row"
+            >
+              <div
+                aria-label="a2, white pawn"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
@@ -561,43 +445,89 @@ exports[`Build > matches snapshot 1`] = `
               >
                 <span
                   aria-hidden="true"
-                  class="board-file"
+                  class="board-rank"
                 >
-                  e
+                  2
                 </span>
               </div>
               <div
-                aria-label="d8, black queen"
+                aria-label="b2, white pawn"
                 aria-selected="false"
                 class="board-square board-square-dark"
                 role="gridcell"
                 tabindex="-1"
-              >
-                <span
-                  aria-hidden="true"
-                  class="board-file"
-                >
-                  d
-                </span>
-              </div>
+              />
               <div
-                aria-label="c8, black bishop"
+                aria-label="c2, white pawn"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
+              />
+              <div
+                aria-label="d2, white pawn"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="e2, white pawn"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="f2, white pawn"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="g2, white pawn"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              />
+              <div
+                aria-label="h2, white pawn"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              />
+            </div>
+            <div
+              class="board-row"
+              role="row"
+            >
+              <div
+                aria-label="a1, white rook"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
               >
+                <span
+                  aria-hidden="true"
+                  class="board-rank"
+                >
+                  1
+                </span>
                 <span
                   aria-hidden="true"
                   class="board-file"
                 >
-                  c
+                  a
                 </span>
               </div>
               <div
-                aria-label="b8, black knight"
+                aria-label="b1, white knight"
                 aria-selected="false"
-                class="board-square board-square-dark"
+                class="board-square board-square-light"
                 role="gridcell"
                 tabindex="-1"
               >
@@ -609,7 +539,21 @@ exports[`Build > matches snapshot 1`] = `
                 </span>
               </div>
               <div
-                aria-label="a8, black rook"
+                aria-label="c1, white bishop"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-file"
+                >
+                  c
+                </span>
+              </div>
+              <div
+                aria-label="d1, white queen"
                 aria-selected="false"
                 class="board-square board-square-light"
                 role="gridcell"
@@ -619,202 +563,268 @@ exports[`Build > matches snapshot 1`] = `
                   aria-hidden="true"
                   class="board-file"
                 >
-                  a
+                  d
+                </span>
+              </div>
+              <div
+                aria-label="e1, white king"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-file"
+                >
+                  e
+                </span>
+              </div>
+              <div
+                aria-label="f1, white bishop"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-file"
+                >
+                  f
+                </span>
+              </div>
+              <div
+                aria-label="g1, white knight"
+                aria-selected="false"
+                class="board-square board-square-dark"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-file"
+                >
+                  g
+                </span>
+              </div>
+              <div
+                aria-label="h1, white rook"
+                aria-selected="false"
+                class="board-square board-square-light"
+                role="gridcell"
+                tabindex="-1"
+              >
+                <span
+                  aria-hidden="true"
+                  class="board-file"
+                >
+                  h
                 </span>
               </div>
             </div>
           </div>
+          <svg
+            aria-hidden="true"
+            class="hint-arrow"
+            viewBox="0 0 8 8"
+          >
+            <path
+              d="M0 0H2m-0.25 -0.22L2 0l-0.25 0.22"
+              transform="translate(3.5 6.5) rotate(-90)"
+            />
+          </svg>
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bR.svg"
-            style="transform: translate(700%, 700%);"
+            style="transform: translate(0%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bN.svg"
-            style="transform: translate(600%, 700%);"
+            style="transform: translate(100%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bB.svg"
-            style="transform: translate(500%, 700%);"
+            style="transform: translate(200%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bQ.svg"
-            style="transform: translate(400%, 700%);"
+            style="transform: translate(300%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bK.svg"
-            style="transform: translate(300%, 700%);"
+            style="transform: translate(400%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bB.svg"
-            style="transform: translate(200%, 700%);"
+            style="transform: translate(500%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bN.svg"
-            style="transform: translate(100%, 700%);"
+            style="transform: translate(600%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bR.svg"
-            style="transform: translate(0%, 700%);"
+            style="transform: translate(700%, 0%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(700%, 600%);"
+            style="transform: translate(0%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(600%, 600%);"
+            style="transform: translate(100%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(500%, 600%);"
+            style="transform: translate(200%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(400%, 600%);"
+            style="transform: translate(300%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(300%, 600%);"
+            style="transform: translate(400%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(200%, 600%);"
+            style="transform: translate(500%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(100%, 600%);"
+            style="transform: translate(600%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/bP.svg"
-            style="transform: translate(0%, 600%);"
-          />
-          <img
-            alt=""
-            class="board-piece"
-            src="/src/shared/pieces/wP.svg"
             style="transform: translate(700%, 100%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(600%, 100%);"
+            style="transform: translate(0%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(500%, 100%);"
+            style="transform: translate(100%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(400%, 100%);"
+            style="transform: translate(200%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(300%, 100%);"
+            style="transform: translate(300%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(200%, 100%);"
+            style="transform: translate(400%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(100%, 100%);"
+            style="transform: translate(500%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wP.svg"
-            style="transform: translate(0%, 100%);"
+            style="transform: translate(600%, 600%);"
+          />
+          <img
+            alt=""
+            class="board-piece"
+            src="/src/shared/pieces/wP.svg"
+            style="transform: translate(700%, 600%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wR.svg"
-            style="transform: translate(700%, 0%);"
+            style="transform: translate(0%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wN.svg"
-            style="transform: translate(600%, 0%);"
+            style="transform: translate(100%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wB.svg"
-            style="transform: translate(500%, 0%);"
+            style="transform: translate(200%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wQ.svg"
-            style="transform: translate(400%, 0%);"
+            style="transform: translate(300%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wK.svg"
-            style="transform: translate(300%, 0%);"
+            style="transform: translate(400%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wB.svg"
-            style="transform: translate(200%, 0%);"
+            style="transform: translate(500%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wN.svg"
-            style="transform: translate(100%, 0%);"
+            style="transform: translate(600%, 700%);"
           />
           <img
             alt=""
             class="board-piece"
             src="/src/shared/pieces/wR.svg"
-            style="transform: translate(0%, 0%);"
+            style="transform: translate(700%, 700%);"
           />
         </div>
       </div>
@@ -843,13 +853,13 @@ exports[`Build > matches snapshot 1`] = `
               <h2
                 class="prompt-title-heading"
               >
-                They play e4
+                Take space in the centre
               </h2>
               <p
                 class="prompt-title-detail"
-                title="Sicilian Najdorf"
+                title="Introduction to the Queen's Gambit"
               >
-                Sicilian Najdorf
+                Introduction to the Queen's Gambit
               </p>
             </div>
           </div>
@@ -866,7 +876,7 @@ exports[`Build > matches snapshot 1`] = `
           />
         </div>
         <button
-          aria-disabled="true"
+          aria-disabled="false"
           class="button button-secondary"
           type="button"
         >

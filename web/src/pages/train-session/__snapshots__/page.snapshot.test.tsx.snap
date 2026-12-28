@@ -935,7 +935,7 @@ exports[`TrainSession > matches snapshot 1`] = `
         data-tone="idle"
         role="status"
       >
-        Play the move from your repertoire.
+        Play the move from your move tree.
       </p>
       <button
         aria-disabled="false"

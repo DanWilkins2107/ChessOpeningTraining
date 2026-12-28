@@ -45,7 +45,7 @@ it('goes from the welcome to signing up', () => {
     ['Welcome', 'Let’s create your first move tree'],
     ['Pick', 'Pick your first move tree'],
     ['Build', 'Build your move tree'],
-    ['Train', 'Train: Italian Game'],
+    ['Train', 'Train: Introduction to the Italian Game'],
     ['Keep it', 'Great job!'],
   ]);
   expect(
@@ -92,25 +92,27 @@ it('suggests a tree for their rating', () => {
   pressButton('Next');
 
   // Then they build a tree for that rating, and the URL holds their answers
-  expect(screen.getByText(/^Sicilian Najdorf/)).toBeInTheDocument();
+  expect(
+    screen.getByText(/^Introduction to the Queen's Gambit/),
+  ).toBeInTheDocument();
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?rating=over_1500&level=over_1500&step=build&tree=najdorf',
+    '/get-started?rating=over_1500&level=over_1500&step=build&tree=queens_gambit',
   );
 });
 
 it('goes back a step and keeps the answers', () => {
   // Given a tree being trained
   const memoryRouter = renderAt(
-    '/get-started?level=under_800&tree=london&step=train',
+    '/get-started?level=under_800&tree=scholars_mate&step=train',
   );
 
   // When they go back
   fireEvent.click(screen.getByRole('link', { name: '← Back' }));
 
   // Then the same tree is being built
-  expect(screen.getByText('London System')).toBeInTheDocument();
+  expect(screen.getByText("Stopping Scholar's Mate")).toBeInTheDocument();
   expect(pathOf(memoryRouter)).toBe(
-    '/get-started?level=under_800&tree=london&step=build',
+    '/get-started?level=under_800&tree=scholars_mate&step=build',
   );
 });
 
