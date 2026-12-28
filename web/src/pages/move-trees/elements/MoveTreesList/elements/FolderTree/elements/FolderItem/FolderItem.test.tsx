@@ -1,15 +1,18 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { buildMoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { FolderItem } from './FolderItem';
 import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
+import { setSmallScreen } from '../../../../../../tests-shared/setSmallScreen';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
+
+afterEach(() => setSmallScreen(false));
 
 const londonFolder = buildMoveTreeFolder({ id: 'a4f1', name: 'London' });
 const sidelines = buildMoveTreeFolder({
@@ -348,3 +351,37 @@ it('stays faded as the lifted folder while open and marked', () => {
   // Then its row is still faded
   expect(row).toHaveClass('tree-row-lifted');
 });
+
+it.each(['New move tree', 'New folder'])(
+  'says which folder %s adds to, in a modal on a small screen',
+  (item) => {
+    // Given a folder on a small screen
+    setSmallScreen(true);
+    renderFolder([]);
+
+    // When something new is opened in it
+    fireEvent.click(screen.getByRole('button', { name: `${item} in London` }));
+
+    // Then the modal names the folder, and isn't inside the folder's contents
+    const modal = screen.getByRole('dialog', { name: item });
+    expect(modal).toHaveAccessibleDescription('In London');
+    expect(modal.closest('.reveal')).toBeNull();
+  },
+);
+
+it.each(['New move tree', 'New folder'])(
+  'opens the modal when %s is picked from its menu on a small screen',
+  (item) => {
+    // Given a folder on a small screen
+    setSmallScreen(true);
+    renderFolder([]);
+
+    // When something new is picked from its menu
+    pickFromRowMenu('London', item);
+
+    // Then the modal opens, and Cancel closes it
+    expect(screen.getByRole('dialog', { name: item })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  },
+);

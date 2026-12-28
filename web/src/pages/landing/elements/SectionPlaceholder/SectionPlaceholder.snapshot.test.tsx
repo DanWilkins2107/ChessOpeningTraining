@@ -6,7 +6,10 @@ import { SectionPlaceholder } from './SectionPlaceholder';
 describe('SectionPlaceholder', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <SectionPlaceholder section="Top section" level={RATING_LEVELS[0]} />,
+      <SectionPlaceholder
+        section="Rest of the page"
+        level={RATING_LEVELS[0]}
+      />,
     );
     expect(container).toMatchSnapshot();
   });

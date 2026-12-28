@@ -6,6 +6,7 @@ import { PageCard } from '../../../shared/PageCard/PageCard';
 import { PageCardLink } from '../../../shared/PageCardLink/PageCardLink';
 import { useUser } from '../../../shared/useUser/useUser';
 import { supabase } from '../../../supabase';
+import { NewPasswordFormLoading } from './elements/NewPasswordFormLoading/NewPasswordFormLoading';
 
 export function SetNewPassword() {
   const user = useUser();
@@ -19,7 +20,7 @@ export function SetNewPassword() {
 
   return (
     <PageCard heading="Set new password">
-      {user === undefined && <p>Checking your reset link</p>}
+      {user === undefined && <NewPasswordFormLoading />}
       {user === null && (
         <>
           <p>That reset link is invalid or has expired</p>

@@ -1,0 +1,9 @@
+.sheet-folder {
+  margin-top: calc(-1 * var(--gap-sm));
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}
+
+.sheet-folder strong {
+  color: var(--ink);
+}
