@@ -5,7 +5,7 @@ import { Side } from '../../../../../../../../../../shared/Side/Side';
 import { BoardPieces } from '../../../../../../../../../../elements/Board/elements/LoadedBoard/elements/BoardPieces/BoardPieces';
 import { BoardSquares } from '../../../../../../../../../../elements/Board/elements/LoadedBoard/elements/BoardSquares/BoardSquares';
 import { FILES } from '../../../../../../../../../../shared/files/files.constants';
-import { DeleteIcon } from '../../../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/DeleteIcon/DeleteIcon';
+import { BinIcon } from '../../../../../../elements/RepertoireTree/shared/BinIcon/BinIcon';
 import {
   CASTLING,
   castlingOffIn,
@@ -212,7 +212,7 @@ export function StartPositionEditor({
           aria-pressed={tool === 'bin'}
           onClick={() => tapTool('bin')}
         >
-          <DeleteIcon className="start-position-bin" />
+          <BinIcon />
         </button>
       </div>
       <div className="start-position-actions">

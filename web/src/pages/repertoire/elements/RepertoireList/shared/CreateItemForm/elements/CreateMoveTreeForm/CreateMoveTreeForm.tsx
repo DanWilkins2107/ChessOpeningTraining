@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../../../../../shared/Button/Button';
 import { ErrorMessage } from '../../../../../../../../shared/ErrorMessage/ErrorMessage';
@@ -46,6 +46,12 @@ export function CreateMoveTreeForm({
   const [typed, setTyped] = useState('');
   const [fenError, setFenError] = useState<string>();
   const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
+
+  // On a phone, keeps the banner from covering the settings above it.
+  useEffect(() => {
+    if (start === 'custom' && fenError)
+      dialog.current?.scrollTo({ top: dialog.current.scrollHeight });
+  }, [start, fenError]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
