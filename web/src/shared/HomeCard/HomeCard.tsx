@@ -44,8 +44,8 @@ export function HomeCard({
       heading={heading}
       watermark={<img src={src} alt="" className={className} />}
     >
-      {stats.map((stat) => (
-        <p key={stat} className="home-card-stat">
+      {stats.map((stat, i) => (
+        <p key={i} className="home-card-stat">
           {stat ?? (
             <Skeleton tone="onColour" className="home-card-stat-loading" />
           )}
