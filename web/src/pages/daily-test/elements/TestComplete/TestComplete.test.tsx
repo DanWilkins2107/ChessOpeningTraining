@@ -50,14 +50,14 @@ it('exits to the page the test was opened from', async () => {
   expect(router.state.location.pathname).toBe('/training');
 });
 
-it('exits to the repertoire when the test was opened directly', async () => {
+it('exits to the move trees page when the test was opened directly', async () => {
   // Given a test opened by its address
   const router = renderAtPath('/daily-test');
 
   // When the user exits
   await clickExit();
 
-  // Then they are on the repertoire
+  // Then they are on the move trees page
   expect(router.state.location.pathname).toBe('/move-trees');
 });
 
@@ -72,7 +72,7 @@ it('exits on Escape, rather than closing over the finished test', async () => {
     fireEvent(dialog, cancel);
   });
 
-  // Then the dialog doesn't close itself, and the user is on the repertoire
+  // Then the dialog doesn't close itself, and the user is on the move trees page
   expect(cancel.defaultPrevented).toBe(true);
   expect(router.state.location.pathname).toBe('/move-trees');
 });

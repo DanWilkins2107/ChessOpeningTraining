@@ -21,7 +21,7 @@ it('wraps pages in the root layout', () => {
 it('shows a protected page while the user is still loading', () => {
   // Given the user not yet loaded
 
-  // When the router renders the repertoire
+  // When the router renders the move trees page
   renderAt('/move-trees');
 
   // Then it shows the page
@@ -34,7 +34,7 @@ it('shows a protected page to a signed-in user', async () => {
   // Given a signed-in user
   await signIn();
 
-  // When the router renders the repertoire and the user loads
+  // When the router renders the move trees page and the user loads
   renderAt('/move-trees');
   await authSettled();
 
@@ -44,7 +44,7 @@ it('shows a protected page to a signed-in user', async () => {
   ).toBeInTheDocument();
 });
 
-it('lands a signed-in user on the repertoire from the home path', async () => {
+it('lands a signed-in user on the move trees page from the home path', async () => {
   // Given a signed-in user
   await signIn();
 
@@ -52,7 +52,7 @@ it('lands a signed-in user on the repertoire from the home path', async () => {
   const memoryRouter = renderAt('/');
   await authSettled();
 
-  // Then they are on the repertoire
+  // Then they are on the move trees page
   expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(
     screen.getByRole('heading', { name: 'Move trees' }),
@@ -71,7 +71,7 @@ it('shows the account page to a signed-in user', async () => {
   expect(screen.getByRole('heading', { name: 'Account' })).toBeInTheDocument();
 });
 
-it('opens the repertoire from the header link for a signed-in user', async () => {
+it('opens the move trees page from the header link for a signed-in user', async () => {
   // Given a signed-in user on the account page
   await signIn();
   const memoryRouter = renderAt('/account');
@@ -80,7 +80,7 @@ it('opens the repertoire from the header link for a signed-in user', async () =>
   // When they follow the Move trees link
   fireEvent.click(screen.getByRole('link', { name: 'Move trees' }));
 
-  // Then they are on the repertoire page
+  // Then they are on the move trees page
   expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(
     screen.getByRole('heading', { name: 'Move trees' }),

@@ -39,6 +39,11 @@
   transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
 }
 
+.toggle-switch:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toggle-switch,
   .toggle-switch::before {
