@@ -36,7 +36,7 @@ const renderChooser = (repertoire = REPERTOIRE) => {
     [
       { path: '/train/choose', element: <TreeChooser /> },
       { path: '/train/session', element: null },
-      { path: '/repertoire', element: null },
+      { path: '/move-trees', element: null },
     ],
     { initialEntries: ['/train/choose'] },
   );
@@ -128,9 +128,9 @@ it('sends a user with no move trees to their repertoire', () => {
     screen.queryByRole('button', { name: 'Start training' }),
   ).not.toBeInTheDocument();
 
-  // When they press Go to repertoire
-  fireEvent.click(pageButton('Go to repertoire'));
+  // When they press Go to move trees
+  fireEvent.click(pageButton('Go to move trees'));
 
   // Then their repertoire opens
-  expect(router.state.location.pathname).toBe('/repertoire');
+  expect(router.state.location.pathname).toBe('/move-trees');
 });

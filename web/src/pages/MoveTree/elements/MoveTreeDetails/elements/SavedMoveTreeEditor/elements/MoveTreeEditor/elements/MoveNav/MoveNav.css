@@ -28,3 +28,11 @@
   opacity: 0.4;
   cursor: default;
 }
+
+.move-nav-icon {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline: auto;
+  fill: currentColor;
+}

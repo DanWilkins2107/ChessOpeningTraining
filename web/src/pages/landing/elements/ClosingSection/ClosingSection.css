@@ -1,0 +1,81 @@
+.closing-section {
+  margin-top: calc(2 * var(--gap-xl));
+  /* Down to the bottom of the page, past the page frame's padding. */
+  margin-bottom: calc(-1 * var(--gap-xl));
+  padding-top: calc(3 * var(--gap-xl));
+  /* Paints edge to edge without making the page scroll sideways. */
+  border-image: conic-gradient(var(--accent) 0 0) fill 0 / 0 / 0 100vw;
+  color: var(--surface-raised);
+  text-align: center;
+}
+
+.closing-section h2 {
+  font-size: calc(1.625 * var(--text-xl));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.closing-section-link {
+  display: inline-block;
+  margin-top: var(--gap-xl);
+  padding: var(--gap-md) calc(2.5 * var(--gap-md));
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-size: calc(1.25 * var(--text-base));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.closing-section-link:hover {
+  background: var(--accent-surface);
+  color: var(--accent-hover);
+}
+
+.closing-section-link:focus-visible {
+  outline-color: var(--surface-raised);
+}
+
+.closing-section-pieces {
+  --space-below: var(--gap-xl);
+  display: flex;
+  justify-content: center;
+  margin-top: calc(1.5 * var(--gap-xl));
+  padding-bottom: var(--space-below);
+  overflow: hidden;
+}
+
+.closing-section-pieces img {
+  display: block;
+  width: min(12.5%, 6.5rem);
+  /* Starts just below the bottom of the page. */
+  transform: translateY(calc(100% + var(--space-below)));
+}
+
+.closing-section[data-seen='true'] img {
+  animation: closing-section-rise 500ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes closing-section-rise {
+  to {
+    transform: none;
+  }
+}
+
+@media (width <= 760px) {
+  .closing-section {
+    padding-top: calc(2 * var(--gap-xl));
+  }
+
+  .closing-section h2 {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-section[data-seen] img {
+    animation: none;
+    transform: none;
+  }
+}
