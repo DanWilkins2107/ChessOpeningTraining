@@ -6,23 +6,23 @@ type GrowthStep = {
   movesInTree: number;
   /** The indexes of the moves played on the board, in order. */
   lineIndexes: number[];
+  /** Whether the whole tree is built. */
+  finished: boolean;
   /** How long to wait before the next step. */
   msUntilNextStep: number;
 };
 
-const GO_BACK_MS = 1300;
-const YOUR_MOVE_MS = 1200;
-const THEIR_MOVE_MS = 900;
-// The first line grows slowly enough to follow, then the rest pick up.
-const FIRST_LINE_LENGTH = 5;
-const LATER_PACE = 0.7;
+const GO_BACK_MS = 400;
+const YOUR_MOVE_MS = 450;
+const THEIR_MOVE_MS = 350;
+const FINISHED_MS = 2000;
 
-export const growthSteps: GrowthStep[] = EXAMPLE_MOVES.flatMap((move, i) => {
-  const pace = i < FIRST_LINE_LENGTH ? 1 : LATER_PACE;
+const growingSteps: GrowthStep[] = EXAMPLE_MOVES.flatMap((move, i) => {
   const added = {
     movesInTree: i + 1,
     lineIndexes: lineTo(i),
-    msUntilNextStep: (isYours(move) ? YOUR_MOVE_MS : THEIR_MOVE_MS) * pace,
+    finished: false,
+    msUntilNextStep: isYours(move) ? YOUR_MOVE_MS : THEIR_MOVE_MS,
   };
   if (move.previousMoveIndex === undefined || move.previousMoveIndex === i - 1)
     return [added];
@@ -31,11 +31,22 @@ export const growthSteps: GrowthStep[] = EXAMPLE_MOVES.flatMap((move, i) => {
     {
       movesInTree: i,
       lineIndexes: lineTo(move.previousMoveIndex),
+      finished: false,
       msUntilNextStep: GO_BACK_MS,
     },
     added,
   ];
 });
+
+export const growthSteps: GrowthStep[] = [
+  ...growingSteps,
+  {
+    movesInTree: EXAMPLE_MOVES.length,
+    lineIndexes: lineTo(EXAMPLE_MOVES.length - 1),
+    finished: true,
+    msUntilNextStep: FINISHED_MS,
+  },
+];
 
 function lineTo(index: number): number[] {
   const { previousMoveIndex } = EXAMPLE_MOVES[index];
