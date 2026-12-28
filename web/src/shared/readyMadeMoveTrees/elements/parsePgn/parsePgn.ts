@@ -1,4 +1,4 @@
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../../../MoveNode/MoveNode';
 
 const TOKENS = /\{([^}]*)\}|\d+\.+|[()]|[^\s(){}]+/g;
 const MOVE_NUMBER = /^\d+\.+$/;

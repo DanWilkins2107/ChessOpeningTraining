@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AttackMarks > matches snapshot 1`] = `
+<div>
+  <svg
+    class="attack-marks"
+    viewBox="0 0 8 8"
+  >
+    <g
+      data-target="a8"
+    >
+      <rect
+        height="1"
+        width="1"
+        x="0"
+        y="0"
+      />
+      <line
+        x1="2.5"
+        x2="0.5"
+        y1="1.5"
+        y2="0.5"
+      />
+    </g>
+    <g
+      data-target="e8"
+    >
+      <rect
+        height="1"
+        width="1"
+        x="4"
+        y="0"
+      />
+      <line
+        x1="2.5"
+        x2="4.5"
+        y1="1.5"
+        y2="0.5"
+      />
+    </g>
+  </svg>
+</div>
+`;
