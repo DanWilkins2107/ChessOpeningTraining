@@ -1,0 +1,116 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FolderTreeRow > matches snapshot when open is true 1`] = `
+<div>
+  <div
+    class="folder-tree-row"
+    data-open="true"
+  >
+    London
+    <div
+      class="folder-tree-row-actions"
+    >
+      Actions
+    </div>
+    <span
+      aria-hidden="true"
+      class="drag-handle"
+      title="Drag to move"
+    >
+      <svg
+        aria-hidden="true"
+        class="drag-handle-icon"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="9"
+          cy="6"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="6"
+          r="1.6"
+        />
+        <circle
+          cx="9"
+          cy="12"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="12"
+          r="1.6"
+        />
+        <circle
+          cx="9"
+          cy="18"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="18"
+          r="1.6"
+        />
+      </svg>
+    </span>
+  </div>
+</div>
+`;
+
+exports[`FolderTreeRow > matches snapshot when open is undefined 1`] = `
+<div>
+  <div
+    class="folder-tree-row"
+  >
+    London
+    <div
+      class="folder-tree-row-actions"
+    >
+      Actions
+    </div>
+    <span
+      aria-hidden="true"
+      class="drag-handle"
+      title="Drag to move"
+    >
+      <svg
+        aria-hidden="true"
+        class="drag-handle-icon"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          cx="9"
+          cy="6"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="6"
+          r="1.6"
+        />
+        <circle
+          cx="9"
+          cy="12"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="12"
+          r="1.6"
+        />
+        <circle
+          cx="9"
+          cy="18"
+          r="1.6"
+        />
+        <circle
+          cx="15"
+          cy="18"
+          r="1.6"
+        />
+      </svg>
+    </span>
+  </div>
+</div>
+`;

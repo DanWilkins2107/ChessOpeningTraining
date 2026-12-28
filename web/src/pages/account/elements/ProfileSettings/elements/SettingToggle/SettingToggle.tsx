@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import { SettingNote } from './elements/SettingNote/SettingNote';
-import { SettingRow } from './elements/SettingRow/SettingRow';
+import { SettingRow } from '../../shared/SettingRow/SettingRow';
 import { SettingSwitch } from './elements/SettingSwitch/SettingSwitch';
-import { SettingSwitchLoading } from './elements/SettingSwitchLoading/SettingSwitchLoading';
+import { SettingSwitchLoading } from '../../shared/SettingSwitchLoading/SettingSwitchLoading';
 import type { ProfileSetting } from '../../shared/useProfileSettings/useProfileSettings.constants';
 import { useSaveProfileSetting } from './elements/useSaveProfileSetting/useSaveProfileSetting';
 

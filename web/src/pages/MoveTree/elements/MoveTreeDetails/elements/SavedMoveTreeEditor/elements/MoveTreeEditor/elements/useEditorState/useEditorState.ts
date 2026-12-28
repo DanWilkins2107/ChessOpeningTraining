@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { z } from '../../../../../../../../../../z';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
+import type { EditNow } from '../../shared/EditNow/EditNow';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { MovesCap } from '../../shared/MovesCap/MovesCap';
 import type { NewTreeState } from '../../shared/NewTreeState/NewTreeState';
@@ -77,9 +78,20 @@ export function useEditorState(
     show(next);
   };
 
+  // Saves without waiting out the delay. Goes ahead even while locked, as
+  // retrying or overwriting sends the latest moves.
+  const editNow: EditNow = (update) => {
+    const next = update(latest.current);
+    dismissCapError();
+    show(next);
+    autosave(next.tree);
+    return saveNow();
+  };
+
   return {
     state,
     setState,
+    editNow,
     line,
     position,
     capError: { shownCapError, dismiss: dismissCapError },

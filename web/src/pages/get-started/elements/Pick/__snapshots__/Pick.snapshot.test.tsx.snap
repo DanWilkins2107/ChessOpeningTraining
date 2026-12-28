@@ -2,14 +2,92 @@
 
 exports[`Pick > matches snapshot 1`] = `
 <div>
-  <h1>
-    Pick your first move tree
-  </h1>
-  <button
-    class="button"
-    type="button"
+  <div
+    class="pick"
   >
-    Next
-  </button>
+    <h1>
+      Pick your first move tree
+    </h1>
+    <ul
+      class="pick-trees"
+    >
+      <li>
+        <button
+          class="tree-card"
+          type="button"
+        >
+          <span
+            class="tree-card-kind"
+          >
+            Opening
+          </span>
+          <strong
+            class="tree-card-name"
+          >
+            Introduction to the Italian Game
+          </strong>
+          <span
+            class="tree-card-side"
+          >
+            Play as 
+            White
+          </span>
+        </button>
+      </li>
+      <li>
+        <button
+          class="tree-card"
+          type="button"
+        >
+          <span
+            class="tree-card-kind"
+          >
+            Opening
+          </span>
+          <strong
+            class="tree-card-name"
+          >
+            Stopping Scholar's Mate
+          </strong>
+          <span
+            class="tree-card-side"
+          >
+            Play as 
+            Black
+          </span>
+        </button>
+      </li>
+      <li>
+        <button
+          class="tree-card"
+          type="button"
+        >
+          <span
+            class="tree-card-kind"
+          >
+            Endgame
+          </span>
+          <strong
+            class="tree-card-name"
+          >
+            King and Pawn v King
+          </strong>
+          <span
+            class="tree-card-side"
+          >
+            Play as 
+            White
+          </span>
+        </button>
+      </li>
+    </ul>
+    <a
+      class="pick-skip"
+      data-discover="true"
+      href="/sign-up"
+    >
+      Skip to sign up
+    </a>
+  </div>
 </div>
 `;

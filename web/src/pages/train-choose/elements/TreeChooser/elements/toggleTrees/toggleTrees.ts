@@ -1,8 +1,8 @@
-import type { RepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import type { MoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 
 export function toggleTrees(
   chosen: ReadonlySet<string>,
-  moveTrees: RepertoireMoveTree[],
+  moveTrees: MoveTreeSummary[],
 ): ReadonlySet<string> {
   const ids = moveTrees.map(({ id }) => id);
   return ids.every((id) => chosen.has(id))

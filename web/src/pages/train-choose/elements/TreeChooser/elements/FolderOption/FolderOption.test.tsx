@@ -1,17 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { buildRepertoireFolder } from '../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeFolder } from '../../../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { FolderOption } from './FolderOption';
 
-const sicilian = buildRepertoireFolder({ id: 'f1', name: 'Sicilian' });
-const open = buildRepertoireFolder({ id: 'f2', name: 'Open', parent_id: 'f1' });
-const dragon = buildRepertoireMoveTree({
+const sicilian = buildMoveTreeFolder({ id: 'f1', name: 'Sicilian' });
+const open = buildMoveTreeFolder({ id: 'f2', name: 'Open', parent_id: 'f1' });
+const dragon = buildMoveTreeSummary({
   id: 't1',
   name: 'Dragon',
   folder_id: 'f1',
 });
-const najdorf = buildRepertoireMoveTree({
+const najdorf = buildMoveTreeSummary({
   id: 't2',
   name: 'Najdorf',
   folder_id: 'f2',
