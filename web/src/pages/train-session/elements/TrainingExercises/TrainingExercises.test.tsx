@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import type { ChosenMoveTree } from '../../../../shared/ChosenMoveTree/ChosenMoveTree';
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
 import { neverSettles } from '../../../../tests-shared/neverSettles';
-import { playSquares } from '../../../../tests-shared/playBoard';
+import { playSquares, testSquare } from '../../../../tests-shared/playBoard';
 import { queryClientWithTrees } from '../../tests-shared/queryClientWithTrees';
 import { TrainingExercises } from './TrainingExercises';
 
@@ -73,17 +73,41 @@ it.each([
   },
 );
 
-it('leaves out own splits', () => {
-  // Given a tree whose only choice is between the user's own moves
-  recordTrainMoves();
-
-  // When training opens
-  renderTraining([chosenTree('openings', [move('e4'), move('d4')])]);
-
-  // Then there is nothing to train
+it('asks for every first move, scoring each in the tree that holds it', async () => {
+  // Given two trees that start with different moves
+  const sentEvents = recordTrainMoves();
+  renderTraining([
+    chosenTree('e4_tree', [move('e4')]),
+    chosenTree('d4_tree', [move('d4')]),
+  ]);
   expect(
-    screen.getByRole('heading', { name: 'Nothing to train yet' }),
+    screen.getByRole('heading', { name: 'Find your 2 moves' }),
   ).toBeInTheDocument();
+
+  // When one is played
+  playSquares('d2', 'd4');
+
+  // Then the board goes back to the start, to ask for the other
+  await vi.waitFor(() =>
+    expect(testSquare('d2')).toHaveAccessibleName('d2, white pawn'),
+  );
+  playSquares('e2', 'e4');
+
+  // And each is scored in its own tree
+  await vi.waitFor(() =>
+    expect(sentEvents()).toEqual([
+      expect.objectContaining({
+        moveTreeId: 'd4_tree',
+        path: ['d4'],
+        correct: true,
+      }),
+      expect.objectContaining({
+        moveTreeId: 'e4_tree',
+        path: ['e4'],
+        correct: true,
+      }),
+    ]),
+  );
 });
 
 it('scores the move played, in the tree that holds it', async () => {

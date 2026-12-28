@@ -4,10 +4,12 @@ import { Button } from '../../../../../../../../../../../../../../../../shared/B
 import { ErrorMessage } from '../../../../../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
+import { movesAfter } from '../../../../../../../../../../../../../../../../shared/movesAfter/movesAfter';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
 import { DialogActions } from '../../shared/DialogActions/DialogActions';
+import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
 import { SidePicker } from './elements/SidePicker/SidePicker';
-import { lineMoveName } from './elements/lineMoveName/lineMoveName';
+import { lineMoveName } from '../../shared/lineMoveName/lineMoveName';
 import { lineMoves } from './elements/lineMoves/lineMoves';
 import { newTreeName } from './elements/newTreeName/newTreeName';
 import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
@@ -15,6 +17,8 @@ import './NewTreeForm.css';
 
 type NewTreeFormProps = ReturnType<typeof useCreateMoveTree> & {
   source: SourceTree;
+  removeLine: boolean;
+  onRemoveLineChange: (removeLine: boolean) => void;
   onCancel: () => void;
 };
 
@@ -23,6 +27,8 @@ export function NewTreeForm({
   createMoveTree,
   pending,
   error,
+  removeLine,
+  onRemoveLineChange,
   onCancel,
 }: NewTreeFormProps) {
   const moveName = lineMoveName(source.line, source.startFen);
@@ -31,12 +37,13 @@ export function NewTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const { moves, line } = source;
     createMoveTree({
       folderId: source.folderId,
       name,
       side,
       startFen: source.startFen,
-      moves: lineMoves(source.moves, source.line),
+      moves: lineMoves(moves, line, removeLine ? movesAfter(moves, line) : []),
     });
   }
 
@@ -55,6 +62,12 @@ export function NewTreeForm({
         onChange={setName}
       />
       <SidePicker side={side} onChange={setSide} />
+      <RemoveLineOption
+        source={source}
+        checked={removeLine}
+        disabled={pending}
+        onChange={onRemoveLineChange}
+      />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>
         <Button disabled={pending} variant="secondary" onClick={onCancel}>

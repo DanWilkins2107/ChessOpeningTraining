@@ -14,6 +14,11 @@ describe('NewTreeTool', () => {
           moves: [],
           line: ['e4'],
         }}
+        newTreeDialog={{
+          open: false,
+          onOpenChange: () => {},
+          onRemoveLine: async () => 'saved',
+        }}
         onClosedAfterCreating={() => {}}
       />,
     );

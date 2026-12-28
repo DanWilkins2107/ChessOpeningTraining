@@ -18,6 +18,8 @@ describe('NewTreeForm', () => {
         createMoveTree={() => {}}
         pending={false}
         error={undefined}
+        removeLine={false}
+        onRemoveLineChange={() => {}}
         onCancel={() => {}}
       />,
     );

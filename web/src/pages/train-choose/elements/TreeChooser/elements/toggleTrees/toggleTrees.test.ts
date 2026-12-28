@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { toggleTrees } from './toggleTrees';
 
-const trees = ['t1', 't2'].map((id) => buildRepertoireMoveTree({ id }));
+const trees = ['t1', 't2'].map((id) => buildMoveTreeSummary({ id }));
 
 it.each([
   ['chooses them all when none were chosen', ['x'], ['t1', 't2', 'x']],
