@@ -59,7 +59,7 @@ describe('a line', () => {
       screen.getByRole('heading', { name: 'Your move' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(screen.getByText('0 moves trained')).toBeInTheDocument();
     expect(
       screen.queryByRole('list', { name: 'Moves in this split' }),
@@ -84,7 +84,7 @@ describe('a line', () => {
     expect(status()).toHaveTextContent('Correct');
     wait(1);
     expect(testSquare('c5')).toHaveAccessibleName('c5, black bishop');
-    expect(status()).toHaveTextContent('Play the move from your repertoire.');
+    expect(status()).toHaveTextContent('Play the move from your move tree.');
     expect(sessionButton('Show move')).toHaveAttribute(
       'aria-disabled',
       'false',
@@ -207,7 +207,7 @@ describe('a split', () => {
       screen.getByRole('heading', { name: 'Find 3 replies' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Black's moves in your repertoire"),
+      screen.getByText("Black's moves in your move trees"),
     ).toBeInTheDocument();
     expect(status()).toHaveTextContent('What can Black play here?');
     expect(foundMoves()).toEqual([
@@ -319,7 +319,7 @@ it('goes on to the next exercise, and round to the first again', () => {
 
   // Then the next line opens, with the count carried over and focus kept
   expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-  expect(status()).toHaveTextContent('Play the move from your repertoire.');
+  expect(status()).toHaveTextContent('Play the move from your move tree.');
   expect(screen.getByText('2 moves trained')).toBeInTheDocument();
   expect(sessionButton('Show move')).toHaveFocus();
 

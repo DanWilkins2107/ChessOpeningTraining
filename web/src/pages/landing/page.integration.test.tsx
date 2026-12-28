@@ -16,9 +16,9 @@ it.each(RATING_LEVELS)(
     const memoryRouter = await renderSettledAt(path);
 
     // Then they are on their repertoire
-    expect(pathOf(memoryRouter)).toBe('/repertoire');
+    expect(pathOf(memoryRouter)).toBe('/move-trees');
     expect(
-      screen.getByRole('heading', { name: 'Repertoire' }),
+      screen.getByRole('heading', { name: 'Move trees' }),
     ).toBeInTheDocument();
   },
 );

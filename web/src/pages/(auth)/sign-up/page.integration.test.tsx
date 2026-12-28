@@ -52,7 +52,7 @@ it('sends a signed-in user home', async () => {
   await authSettled();
 
   // Then they are home
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
 });
 
 it('leaves sign up out of history when sending a signed-in user home', async () => {

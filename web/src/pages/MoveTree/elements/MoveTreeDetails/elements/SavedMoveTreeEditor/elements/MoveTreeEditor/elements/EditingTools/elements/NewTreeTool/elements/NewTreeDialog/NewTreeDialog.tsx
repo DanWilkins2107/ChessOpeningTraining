@@ -12,7 +12,7 @@ import './NewTreeDialog.css';
 type NewTreeDialogProps = {
   source: SourceTree;
   onRemoveLine: NewTreeDialogControls['onRemoveLine'];
-  onClose: () => void;
+  onClose: (created: boolean) => void;
 };
 
 export function NewTreeDialog({
@@ -39,7 +39,12 @@ export function NewTreeDialog({
   const close = () => dialog.current?.close();
 
   return (
-    <Modal ref={dialog} titleId={titleId} locked={pending} onClose={onClose}>
+    <Modal
+      ref={dialog}
+      titleId={titleId}
+      locked={pending}
+      onClose={() => onClose(created !== undefined)}
+    >
       <div className="new-tree-dialog-status" aria-live="polite">
         <h2 id={titleId} className="new-tree-dialog-title">
           {created ? `${created.name} has been created` : 'New move tree'}

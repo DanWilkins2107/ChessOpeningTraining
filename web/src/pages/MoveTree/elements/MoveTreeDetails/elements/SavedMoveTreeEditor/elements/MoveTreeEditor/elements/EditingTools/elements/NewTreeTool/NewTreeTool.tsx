@@ -7,10 +7,20 @@ import type { SourceTree } from './shared/SourceTree/SourceTree';
 type NewTreeToolProps = {
   source: SourceTree;
   newTreeDialog: NewTreeDialogControls;
+  onClosedAfterCreating: () => void;
 };
 
-export function NewTreeTool({ source, newTreeDialog }: NewTreeToolProps) {
+export function NewTreeTool({
+  source,
+  newTreeDialog,
+  onClosedAfterCreating,
+}: NewTreeToolProps) {
   const { open, onOpenChange, onRemoveLine } = newTreeDialog;
+
+  const closeDialog = (created: boolean) => {
+    onOpenChange(false);
+    if (created) onClosedAfterCreating();
+  };
 
   return (
     <>
@@ -25,7 +35,7 @@ export function NewTreeTool({ source, newTreeDialog }: NewTreeToolProps) {
         <NewTreeDialog
           source={source}
           onRemoveLine={onRemoveLine}
-          onClose={() => onOpenChange(false)}
+          onClose={closeDialog}
         />
       )}
     </>

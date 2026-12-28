@@ -521,6 +521,7 @@ it('makes a line the main line from a move deep in a sideline', async () => {
   // Then e5 is the sideline, Nf3 is still current and there is no more to do
   expect(listedMoves()).toEqual(['e4', 'c5', 'e5', 'Nf3']);
   expect(currentMove()).toBe('Nf3');
+  fireEvent.click(nav('Editing tools'));
   expect(nav('Make main line')).toBeDisabled();
 });
 
@@ -604,6 +605,9 @@ it('starts a new tree from the current move, not the last one', async () => {
   fireEvent.click(nav('Cancel'));
   expect(dialog).not.toBeInTheDocument();
   expect(currentMove()).toBe('e4');
+
+  // And the tools are still open
+  expect(nav('Editing tools')).toHaveAttribute('aria-expanded', 'true');
 });
 
 it('greys out New tree at the start position', async () => {
@@ -696,6 +700,11 @@ it('moves the line and the moves after it to the new tree', async () => {
   ]);
   expect(listedMoves()).toEqual(['e4', 'e5']);
   expect(currentMove()).toBe('e4');
+
+  // And staying shuts the tools, moving the focus to their heading
+  fireEvent.click(nav('Stay here'));
+  expect(nav('Editing tools')).toHaveAttribute('aria-expanded', 'false');
+  expect(nav('Editing tools')).toHaveFocus();
 });
 
 it('offers to go to the new tree only once the removal is saved', async () => {
@@ -801,6 +810,7 @@ it('keeps the result on show when removing the line conflicts', async () => {
     moves: [move('e4', move('e5'))],
     version: 8,
   });
+  fireEvent.click(nav('Editing tools'));
   expect(nav('New tree')).toBeInTheDocument();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
@@ -980,13 +990,13 @@ it('saves a move just played before leaving the page', async () => {
   await play('e2', 'e4');
 
   // When leaving
-  await act(() => router.navigate('/repertoire'));
+  await act(() => router.navigate('/move-trees'));
 
   // Then the move is saved first, then the page is left
   expect(screen.getByRole('dialog')).toBeInTheDocument();
   expect(save.mock.calls).toEqual([[{ moves: [move('e4')], version: 0 }]]);
   await waitFor(() =>
-    expect(router.state.location.pathname).toBe('/repertoire'),
+    expect(router.state.location.pathname).toBe('/move-trees'),
   );
 });
 

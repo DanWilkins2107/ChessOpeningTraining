@@ -19,6 +19,7 @@ describe('NewTreeTool', () => {
           onOpenChange: () => {},
           onRemoveLine: async () => 'saved',
         }}
+        onClosedAfterCreating={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();

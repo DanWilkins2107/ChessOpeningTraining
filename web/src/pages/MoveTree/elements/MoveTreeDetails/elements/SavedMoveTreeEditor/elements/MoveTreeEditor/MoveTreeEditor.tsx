@@ -116,9 +116,11 @@ export function MoveTreeEditor({
               <EditingTools
                 state={state}
                 setState={setState}
-                hidden={toolsHidden}
-                open={toolsOpen}
-                onToggle={toggleTools}
+                visibility={{
+                  hidden: toolsHidden,
+                  open: toolsOpen,
+                  onToggle: toggleTools,
+                }}
                 newTreeDialog={newTreeDialog}
                 moveTree={moveTree}
                 commentInput={commentInput}

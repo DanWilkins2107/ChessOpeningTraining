@@ -96,7 +96,7 @@ async function signBackIn() {
     screen.getByRole('button', { name: 'Sign in' }),
     credentials,
   );
-  await vi.waitFor(() => expect(pathOf(memoryRouter)).toBe('/repertoire'));
+  await vi.waitFor(() => expect(pathOf(memoryRouter)).toBe('/move-trees'));
   return memoryRouter;
 }
 
@@ -107,7 +107,7 @@ it('lets them sign straight back in', async () => {
   const memoryRouter = await signBackIn();
 
   // Then they are back in the app
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
 });
 
 it('leaves no way back to the sign-out notice once they sign back in', async () => {
@@ -118,7 +118,7 @@ it('leaves no way back to the sign-out notice once they sign back in', async () 
   await memoryRouter.navigate(-1);
 
   // Then the stale notice is not in their history
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
 });
 
 it('shows their email on the change email link', async () => {
