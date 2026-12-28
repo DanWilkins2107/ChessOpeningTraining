@@ -35,21 +35,11 @@ export type ReadyMadeMoveTree = {
 };
 
 // TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
-// The best first pick for each level comes first.
+// Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
-    id: 'najdorf',
-    name: 'Sicilian Najdorf',
-    side: Side.Black,
-    levels: ['over_1500'],
-    moves: parsePgn(`
-      1. e4 c5 {Fight for the centre from the side.} 2. Nf3 d6 3. d4 cxd4
-      4. Nxd4 Nf6 5. Nc3 a6 6. Be3 (6. Bg5 e6) 6... e5
-    `),
-  },
-  {
     id: 'queens_gambit',
-    name: "Queen's Gambit",
+    name: "Introduction to the Queen's Gambit",
     side: Side.White,
     levels: ['over_1500'],
     moves: parsePgn(`
@@ -60,7 +50,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
   {
     id: 'italian',
-    name: 'Italian Game',
+    name: 'Introduction to the Italian Game',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
@@ -74,19 +64,19 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     `),
   },
   {
-    id: 'london',
-    name: 'London System',
-    side: Side.White,
-    levels: ['new_to_chess', 'under_800', '800_to_1500'],
+    id: 'scholars_mate',
+    name: "Stopping Scholar's Mate",
+    side: Side.Black,
+    levels: ['new_to_chess', 'under_800'],
     moves: parsePgn(`
-      1. d4 {Take space in the centre.} d5
-      2. Bf4 {Bring this bishop out before your pawns shut it in.}
-      Nf6 (2... c5 3. e3 Nc6 4. c3) 3. e3 c5 4. c3
+      1. e4 e5 {Take your share of the centre.}
+      2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
+      3. Bc4 g6 {Block the queen from f7.} 4. Qf3 Nf6
     `),
   },
   {
     id: 'caro_kann',
-    name: 'Caro-Kann Defence',
+    name: 'Introduction to the Caro-Kann',
     side: Side.Black,
     levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
@@ -151,7 +141,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
   },
   {
     id: 'lucena',
-    name: 'Rook and pawn v rook: winning (Lucena)',
+    name: 'Winning with rook and pawn v rook',
     side: Side.White,
     levels: ['over_1500'],
     startFen: '1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1',

@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ToEndIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="icon"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M21 5h-2.5v14H21zM10 5v14l8-7zM2 5v14l8-7z"
+    />
+  </svg>
+</div>
+`;

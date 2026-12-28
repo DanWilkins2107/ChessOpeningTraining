@@ -25,6 +25,19 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
+it('sends the old repertoire link to the move trees page', () => {
+  // Given a link from before the page moved
+
+  // When the router renders it
+  const memoryRouter = renderAt('/repertoire');
+
+  // Then the page shows at its new path
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
+  expect(
+    screen.getByRole('heading', { name: 'Move trees' }),
+  ).toBeInTheDocument();
+});
+
 it('keeps the header and its links when a page crashes', () => {
   // Given an account page that crashes
   vi.mocked(Account).mockImplementation(crash);
@@ -35,7 +48,7 @@ it('keeps the header and its links when a page crashes', () => {
   // Then the crash page shows under the full header
   expect(crashHeading()).toBeInTheDocument();
   const header = within(screen.getByRole('banner'));
-  expect(header.getByRole('link', { name: 'Repertoire' })).toBeInTheDocument();
+  expect(header.getByRole('link', { name: 'Move trees' })).toBeInTheDocument();
   expect(header.getByRole('link', { name: 'Account' })).toBeInTheDocument();
 });
 
@@ -44,14 +57,14 @@ it('leaves the crash page by a header link', () => {
   vi.mocked(Account).mockImplementation(crash);
   const memoryRouter = renderAt('/account');
 
-  // When the Repertoire link is followed
-  fireEvent.click(screen.getByRole('link', { name: 'Repertoire' }));
+  // When the Move trees link is followed
+  fireEvent.click(screen.getByRole('link', { name: 'Move trees' }));
 
   // Then the repertoire replaces the crash page
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(crashHeading()).not.toBeInTheDocument();
   expect(
-    screen.getByRole('heading', { name: 'Repertoire' }),
+    screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
 });
 
