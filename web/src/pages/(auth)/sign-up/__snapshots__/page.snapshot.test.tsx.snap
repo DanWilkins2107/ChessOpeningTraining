@@ -132,7 +132,8 @@ exports[`SignUp > matches snapshot 1`] = `
     <p
       class="sign-up-switch"
     >
-      Have an account? 
+      Have an account?
+       
       <a
         data-discover="true"
         href="/sign-in"

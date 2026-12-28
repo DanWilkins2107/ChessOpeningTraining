@@ -3,8 +3,8 @@ import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import {
   ENDGAMES,
   OPENINGS,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
-import type { RatingLevel } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { RatingLevel } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { TreeCard } from './elements/TreeCard/TreeCard';
 import './Pick.css';
 

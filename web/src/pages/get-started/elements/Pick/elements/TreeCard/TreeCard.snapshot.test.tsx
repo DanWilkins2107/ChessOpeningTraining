@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ENDGAMES } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { ENDGAMES } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { TreeCard } from './TreeCard';
 
 describe('TreeCard', () => {

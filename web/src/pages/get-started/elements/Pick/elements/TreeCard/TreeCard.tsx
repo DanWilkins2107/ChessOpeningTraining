@@ -1,5 +1,5 @@
 import { Side } from '../../../../../../shared/Side/Side';
-import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import './TreeCard.css';
 
 type TreeCardProps = {

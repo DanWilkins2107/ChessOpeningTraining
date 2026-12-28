@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveTreeRowEditor > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Delete Scotch?"
+    class="confirm-delete"
+    role="group"
+  >
+    <p
+      class="confirm-delete-text"
+    >
+      Delete 
+      <strong>
+        Scotch
+      </strong>
+      ? This can’t be undone.
+    </p>
+    <div
+      class="confirm-delete-actions"
+    >
+      <button
+        aria-disabled="false"
+        class="button button-danger"
+        type="button"
+      >
+        Delete
+      </button>
+      <button
+        aria-disabled="false"
+        class="button button-secondary"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+`;
