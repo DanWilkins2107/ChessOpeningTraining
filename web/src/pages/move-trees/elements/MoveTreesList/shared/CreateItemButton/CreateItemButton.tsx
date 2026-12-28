@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { useRefocus } from '../../../../../../shared/useRefocus/useRefocus';
-import './MoveTreesAction.css';
+import './CreateItemButton.css';
 
-type MoveTreesActionProps = {
+type CreateItemButtonProps = {
   label: string;
   expanded: boolean;
   focus: boolean;
@@ -11,14 +11,14 @@ type MoveTreesActionProps = {
   children: ReactNode;
 };
 
-export function MoveTreesAction({
+export function CreateItemButton({
   label,
   expanded,
   focus,
   quiet = false,
   onClick,
   children,
-}: MoveTreesActionProps) {
+}: CreateItemButtonProps) {
   const button = useRefocus(focus);
 
   return (
@@ -27,8 +27,8 @@ export function MoveTreesAction({
       ref={button}
       className={
         quiet
-          ? 'move-trees-action move-trees-action-quiet'
-          : 'move-trees-action'
+          ? 'create-item-button create-item-button-quiet'
+          : 'create-item-button'
       }
       aria-label={label}
       title={label}

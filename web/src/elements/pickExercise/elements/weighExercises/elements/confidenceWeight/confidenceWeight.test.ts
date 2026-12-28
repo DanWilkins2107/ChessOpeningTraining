@@ -11,11 +11,14 @@ it.each([
   ['otherColour', 25, 1.05],
 ] as const)(
   'weighs a %s when the move trees are %i%% confident by %f',
-  (type, moveTreesPercent, weight) => {
+  (type, moveTreesConfidencePercent, weight) => {
     // Given an exercise of that type
 
     // When it is weighed with the move trees at that confidence
-    const result = confidenceWeight(buildExercise({ type }), moveTreesPercent);
+    const result = confidenceWeight(
+      buildExercise({ type }),
+      moveTreesConfidencePercent,
+    );
 
     // Then lines get up to 20% more while the move trees are new, the rest as they are learnt
     expect(result).toBeCloseTo(weight);

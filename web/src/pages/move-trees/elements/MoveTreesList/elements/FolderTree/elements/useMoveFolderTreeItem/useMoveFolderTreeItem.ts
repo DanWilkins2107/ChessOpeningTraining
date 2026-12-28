@@ -6,7 +6,7 @@ import { supabase } from '../../../../../../../../supabase';
 import type { SavedMoveTrees } from '../../../../../../../../shared/SavedMoveTrees/SavedMoveTrees';
 import type { TreeDrag } from '../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../shared/TreeDrop/TreeDrop';
-import { rearrangedMoveTrees } from './elements/rearrangedMoveTrees/rearrangedMoveTrees';
+import { rearrangeFolderTree } from './elements/rearrangeFolderTree/rearrangeFolderTree';
 import { useSavedMoveTrees } from '../../../../../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
 import { MOVE_FOLDER_TREE_ITEM } from './useMoveFolderTreeItem.constants';
@@ -70,7 +70,7 @@ export function useMoveFolderTreeItem(beforeMove: () => void) {
 
   async function move(drag: TreeDrag, drop: TreeDrop) {
     const previous = { folders, move_trees };
-    const moved = rearrangedMoveTrees(previous, drag, drop);
+    const moved = rearrangeFolderTree(previous, drag, drop);
     if (moved === null) return;
     const failureBefore = lastFailure.current;
     // A refetch already under way would put the old order back.

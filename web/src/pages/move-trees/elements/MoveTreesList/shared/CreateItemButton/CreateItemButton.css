@@ -1,4 +1,4 @@
-.move-trees-action {
+.create-item-button {
   --new-folder-icon-cutout: var(--accent-surface);
 
   display: grid;
@@ -13,8 +13,8 @@
   cursor: pointer;
 }
 
-.move-trees-action:hover,
-.move-trees-action[aria-expanded='true'] {
+.create-item-button:hover,
+.create-item-button[aria-expanded='true'] {
   --new-folder-icon-cutout: var(--accent);
 
   background: var(--accent);
@@ -22,7 +22,7 @@
 }
 
 /* Grey, for buttons repeated on every row. */
-.move-trees-action-quiet {
+.create-item-button-quiet {
   --plus-icon-weight: 1.8;
 
   width: 2rem;
@@ -32,14 +32,14 @@
   color: var(--ink-muted);
 }
 
-.move-trees-action-quiet:hover,
-.move-trees-action-quiet[aria-expanded='true'] {
+.create-item-button-quiet:hover,
+.create-item-button-quiet[aria-expanded='true'] {
   background: var(--surface-muted);
   color: var(--ink);
 }
 
 @media (max-width: 480px) {
-  .move-trees-action-quiet {
+  .create-item-button-quiet {
     width: 1.75rem;
     height: 1.75rem;
   }
@@ -48,7 +48,7 @@
 /* Touch has no hover, so these would always show. They're in the row's menu
    instead, which leaves the room for its name. */
 @media (hover: none) {
-  .move-trees-action-quiet {
+  .create-item-button-quiet {
     display: none;
   }
 }

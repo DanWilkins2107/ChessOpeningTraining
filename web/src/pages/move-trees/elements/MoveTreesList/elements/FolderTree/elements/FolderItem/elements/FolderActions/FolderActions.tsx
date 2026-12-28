@@ -3,7 +3,7 @@ import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { FolderMenu } from './elements/FolderMenu/FolderMenu';
 import { NewSubfolderIcon } from './shared/NewSubfolderIcon/NewSubfolderIcon';
 import { PlusIcon } from '../../../../../../shared/PlusIcon/PlusIcon';
-import { MoveTreesAction } from '../../../../../../shared/MoveTreesAction/MoveTreesAction';
+import { CreateItemButton } from '../../../../../../shared/CreateItemButton/CreateItemButton';
 import './FolderActions.css';
 
 type FolderActionsProps = {
@@ -35,7 +35,7 @@ export function FolderActions({
 
   return (
     <div className="folder-actions">
-      <MoveTreesAction
+      <CreateItemButton
         quiet
         label={`New move tree in ${folderName}`}
         expanded={shownNaming === 'moveTree'}
@@ -43,8 +43,8 @@ export function FolderActions({
         onClick={() => onToggle('moveTree')}
       >
         <PlusIcon />
-      </MoveTreesAction>
-      <MoveTreesAction
+      </CreateItemButton>
+      <CreateItemButton
         quiet
         label={`New folder in ${folderName}`}
         expanded={shownNaming === 'folder'}
@@ -52,7 +52,7 @@ export function FolderActions({
         onClick={() => onToggle('folder')}
       >
         <NewSubfolderIcon />
-      </MoveTreesAction>
+      </CreateItemButton>
       <FolderMenu
         folderName={folderName}
         // On touch the create buttons are hidden, so the menu takes their focus.

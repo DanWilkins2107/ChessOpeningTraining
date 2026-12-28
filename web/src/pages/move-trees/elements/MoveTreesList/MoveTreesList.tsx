@@ -2,7 +2,7 @@ import { CreateItemForm } from './shared/CreateItemForm/CreateItemForm';
 import { EmptyMoveTrees } from './elements/EmptyMoveTrees/EmptyMoveTrees';
 import { NewFolderIcon } from './elements/NewFolderIcon/NewFolderIcon';
 import { PlusIcon } from './shared/PlusIcon/PlusIcon';
-import { MoveTreesAction } from './shared/MoveTreesAction/MoveTreesAction';
+import { CreateItemButton } from './shared/CreateItemButton/CreateItemButton';
 import { MoveTreesHeader } from '../../shared/MoveTreesHeader/MoveTreesHeader';
 import { FolderTree } from './elements/FolderTree/FolderTree';
 import { useFocusOnDelete } from './elements/useFocusOnDelete/useFocusOnDelete';
@@ -39,22 +39,22 @@ export function MoveTreesList() {
       <MoveTreesHeader headingRef={heading}>
         {!empty && (
           <>
-            <MoveTreesAction
+            <CreateItemButton
               label="New move tree"
               expanded={naming === 'moveTree'}
               focus={closed === 'moveTree'}
               onClick={() => toggle('moveTree')}
             >
               <PlusIcon />
-            </MoveTreesAction>
-            <MoveTreesAction
+            </CreateItemButton>
+            <CreateItemButton
               label="New folder"
               expanded={naming === 'folder'}
               focus={closed === 'folder'}
               onClick={() => toggle('folder')}
             >
               <NewFolderIcon />
-            </MoveTreesAction>
+            </CreateItemButton>
           </>
         )}
       </MoveTreesHeader>

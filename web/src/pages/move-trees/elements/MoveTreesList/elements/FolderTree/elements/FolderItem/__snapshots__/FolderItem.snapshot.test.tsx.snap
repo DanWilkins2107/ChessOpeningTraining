@@ -59,7 +59,7 @@ exports[`FolderItem > matches snapshot 1`] = `
               <button
                 aria-expanded="false"
                 aria-label="New move tree in London"
-                class="move-trees-action move-trees-action-quiet"
+                class="create-item-button create-item-button-quiet"
                 title="New move tree in London"
                 type="button"
               >
@@ -76,7 +76,7 @@ exports[`FolderItem > matches snapshot 1`] = `
               <button
                 aria-expanded="false"
                 aria-label="New folder in London"
-                class="move-trees-action move-trees-action-quiet"
+                class="create-item-button create-item-button-quiet"
                 title="New folder in London"
                 type="button"
               >
@@ -255,7 +255,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
               <button
                 aria-expanded="false"
                 aria-label="New move tree in London"
-                class="move-trees-action move-trees-action-quiet"
+                class="create-item-button create-item-button-quiet"
                 title="New move tree in London"
                 type="button"
               >
@@ -272,7 +272,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
               <button
                 aria-expanded="false"
                 aria-label="New folder in London"
-                class="move-trees-action move-trees-action-quiet"
+                class="create-item-button create-item-button-quiet"
                 title="New folder in London"
                 type="button"
               >
@@ -434,7 +434,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
                     <button
                       aria-expanded="false"
                       aria-label="New move tree in Sidelines"
-                      class="move-trees-action move-trees-action-quiet"
+                      class="create-item-button create-item-button-quiet"
                       title="New move tree in Sidelines"
                       type="button"
                     >
@@ -451,7 +451,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
                     <button
                       aria-expanded="false"
                       aria-label="New folder in Sidelines"
-                      class="move-trees-action move-trees-action-quiet"
+                      class="create-item-button create-item-button-quiet"
                       title="New folder in Sidelines"
                       type="button"
                     >

@@ -1,18 +1,18 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { MoveTreesAction } from './MoveTreesAction';
+import { CreateItemButton } from './CreateItemButton';
 
-describe('MoveTreesAction', () => {
+describe('CreateItemButton', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <MoveTreesAction
+      <CreateItemButton
         label="New thing"
         expanded={false}
         focus={false}
         onClick={() => {}}
       >
         +
-      </MoveTreesAction>,
+      </CreateItemButton>,
     );
     expect(container).toMatchSnapshot();
   });

@@ -1,11 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MoveTreesAction > matches snapshot 1`] = `
+exports[`CreateItemButton > matches snapshot 1`] = `
 <div>
   <button
     aria-expanded="false"
     aria-label="New thing"
-    class="move-trees-action"
+    class="create-item-button"
     title="New thing"
     type="button"
   >

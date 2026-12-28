@@ -1,18 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { MoveTreesAction } from './MoveTreesAction';
+import { CreateItemButton } from './CreateItemButton';
 
 const actionBesideInput = (focus: boolean) => (
   <>
     <input aria-label="Other name" />
-    <MoveTreesAction
+    <CreateItemButton
       label="New folder"
       expanded={false}
       focus={focus}
       onClick={() => {}}
     >
       +
-    </MoveTreesAction>
+    </CreateItemButton>
   </>
 );
 

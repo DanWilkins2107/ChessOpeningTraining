@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { SavedMoveTrees } from '../../../../../../../../../../shared/SavedMoveTrees/SavedMoveTrees';
-import { rearrangedMoveTrees } from './rearrangedMoveTrees';
+import { rearrangeFolderTree } from './rearrangeFolderTree';
 
 const savedMoveTrees = (): SavedMoveTrees => ({
   folders: [
@@ -16,7 +16,7 @@ const savedMoveTrees = (): SavedMoveTrees => ({
 it('reorders a folder, leaving the move trees alone', () => {
   // Given London then Caro-Kann
   // When London is dropped after Caro-Kann
-  const moved = rearrangedMoveTrees(
+  const moved = rearrangeFolderTree(
     savedMoveTrees(),
     { id: 'f1', kind: 'folder' },
     { mode: 'after', targetId: 'f2', parentId: null },
@@ -34,7 +34,7 @@ it('reorders a folder, leaving the move trees alone', () => {
 it('moves a move tree into a folder, leaving the folders alone', () => {
   // Given Scotch at the top level
   // When it is dropped into London
-  const moved = rearrangedMoveTrees(
+  const moved = rearrangeFolderTree(
     savedMoveTrees(),
     { id: 't2', kind: 'move_tree' },
     { mode: 'into', targetId: 'f1', parentId: 'f1' },
@@ -54,14 +54,14 @@ it('returns null when the drop changes nothing', () => {
   // When Jobava is dropped into London, or Caro-Kann after London
   // Then nothing moves
   expect(
-    rearrangedMoveTrees(
+    rearrangeFolderTree(
       savedMoveTrees(),
       { id: 't1', kind: 'move_tree' },
       { mode: 'into', targetId: 'f1', parentId: 'f1' },
     ),
   ).toBeNull();
   expect(
-    rearrangedMoveTrees(
+    rearrangeFolderTree(
       savedMoveTrees(),
       { id: 'f2', kind: 'folder' },
       { mode: 'after', targetId: 'f1', parentId: null },

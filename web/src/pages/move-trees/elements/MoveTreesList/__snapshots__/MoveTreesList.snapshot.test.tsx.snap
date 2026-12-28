@@ -17,7 +17,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-label="New move tree"
-        class="move-trees-action"
+        class="create-item-button"
         title="New move tree"
         type="button"
       >
@@ -34,7 +34,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-label="New folder"
-        class="move-trees-action"
+        class="create-item-button"
         title="New folder"
         type="button"
       >
@@ -117,7 +117,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                   <button
                     aria-expanded="false"
                     aria-label="New move tree in London"
-                    class="move-trees-action move-trees-action-quiet"
+                    class="create-item-button create-item-button-quiet"
                     title="New move tree in London"
                     type="button"
                   >
@@ -134,7 +134,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                   <button
                     aria-expanded="false"
                     aria-label="New folder in London"
-                    class="move-trees-action move-trees-action-quiet"
+                    class="create-item-button create-item-button-quiet"
                     title="New folder in London"
                     type="button"
                   >
@@ -297,7 +297,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                         <button
                           aria-expanded="false"
                           aria-label="New move tree in Nested"
-                          class="move-trees-action move-trees-action-quiet"
+                          class="create-item-button create-item-button-quiet"
                           title="New move tree in Nested"
                           type="button"
                         >
@@ -314,7 +314,7 @@ exports[`MoveTreesList > matches snapshot 1`] = `
                         <button
                           aria-expanded="false"
                           aria-label="New folder in Nested"
-                          class="move-trees-action move-trees-action-quiet"
+                          class="create-item-button create-item-button-quiet"
                           title="New folder in Nested"
                           type="button"
                         >

@@ -600,8 +600,8 @@ it("shows today's daily test above the move trees", async () => {
   expect(await screen.findByText('Not started')).toBeInTheDocument();
   const card = screen.getByRole('heading', { name: 'Daily test' });
   expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
-  const savedMoveTrees = screen.getByRole('heading', { name: 'Move trees' });
-  expect(card.compareDocumentPosition(savedMoveTrees)).toBe(
+  const moveTreesHeading = screen.getByRole('heading', { name: 'Move trees' });
+  expect(card.compareDocumentPosition(moveTreesHeading)).toBe(
     Node.DOCUMENT_POSITION_FOLLOWING,
   );
 });

@@ -4,9 +4,9 @@ const MAX_BOOST = 0.2;
 
 export const confidenceWeight = (
   { type }: Exercise,
-  moveTreesPercent: number,
+  moveTreesConfidencePercent: number,
 ): number => {
-  const moveTreesConfidence = moveTreesPercent / 100;
+  const moveTreesConfidence = moveTreesConfidencePercent / 100;
   const boost =
     type === 'line'
       ? boostWhileMoveTreesAreNew(moveTreesConfidence)

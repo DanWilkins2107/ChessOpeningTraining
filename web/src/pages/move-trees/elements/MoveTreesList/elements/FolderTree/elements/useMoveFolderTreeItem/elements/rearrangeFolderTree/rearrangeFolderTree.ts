@@ -27,7 +27,7 @@ const moveTreeParentage = {
   }),
 };
 
-export function rearrangedMoveTrees(
+export function rearrangeFolderTree(
   savedMoveTrees: SavedMoveTrees,
   drag: TreeDrag,
   drop: TreeDrop,
