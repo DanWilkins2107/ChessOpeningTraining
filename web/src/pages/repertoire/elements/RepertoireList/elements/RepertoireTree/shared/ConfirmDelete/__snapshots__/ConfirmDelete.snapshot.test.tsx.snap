@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ConfirmDelete > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Delete London?"
+    class="confirm-delete"
+    role="group"
+  >
+    <p
+      class="confirm-delete-text"
+    >
+      Delete 
+      <strong>
+        London
+      </strong>
+       
+      and the 
+      <strong>
+        2 subfolders and 1 move tree
+      </strong>
+       inside
+      ? This can’t be undone.
+    </p>
+    <div
+      class="confirm-delete-actions"
+    >
+      <button
+        aria-disabled="false"
+        class="button button-danger"
+        type="button"
+      >
+        Delete
+      </button>
+      <button
+        aria-disabled="false"
+        class="button button-secondary"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+`;

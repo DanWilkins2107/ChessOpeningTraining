@@ -1,6 +1,6 @@
 import { moveSquares } from './elements/moveSquares/moveSquares';
 import type { Side } from '../Side/Side';
-import { squareCentre } from './elements/squareCentre/squareCentre';
+import { squareCentre } from '../squareCentre/squareCentre';
 
 /**
  * Where to draw a move's arrow, measured in squares. Draw it pointing right
