@@ -1,0 +1,58 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveTreesLoading > matches snapshot 1`] = `
+<div>
+  <header
+    class="move-trees-header"
+  >
+    <h2
+      class="move-trees-header-title"
+      tabindex="-1"
+    >
+      Move trees
+    </h2>
+    <div
+      class="move-trees-header-actions"
+    />
+  </header>
+  <div
+    aria-label="Loading move trees"
+    role="status"
+  >
+    <div
+      class="move-trees-card"
+    >
+      <div
+        class="move-trees-card-loading-row"
+      >
+        <span
+          class="skeleton move-trees-card-loading-tile"
+        />
+        <span
+          class="skeleton move-trees-card-loading-name"
+        />
+      </div>
+      <div
+        class="move-trees-card-loading-row"
+      >
+        <span
+          class="skeleton move-trees-card-loading-tile"
+        />
+        <span
+          class="skeleton move-trees-card-loading-name"
+        />
+      </div>
+      <div
+        class="move-trees-card-loading-row"
+      >
+        <span
+          class="skeleton move-trees-card-loading-tile"
+        />
+        <span
+          class="skeleton move-trees-card-loading-name"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+`;

@@ -14,7 +14,7 @@ import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTree
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { playInEditor } from './elements/playInEditor/playInEditor';
-import { useCommentEditing } from './elements/useCommentEditing/useCommentEditing';
+import { useEditingTools } from './elements/useEditingTools/useEditingTools';
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
@@ -42,6 +42,7 @@ export function MoveTreeEditor({
   const {
     state,
     setState,
+    editNow,
     line,
     position,
     capError,
@@ -59,8 +60,15 @@ export function MoveTreeEditor({
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
-  const { toolsOpen, toggleTools, commentInput, editComment } =
-    useCommentEditing(setState, locked);
+  const {
+    toolsOpen,
+    toolsHidden,
+    toggleTools,
+    commentInput,
+    editComment,
+    newTreeDialog,
+    showMoves,
+  } = useEditingTools(state, setState, editNow, locked);
 
   return (
     <MoveTreeLayout
@@ -100,14 +108,17 @@ export function MoveTreeEditor({
     >
       <MoveTreePanel
         moves={
-          state.tree.length > 0 ? (
+          showMoves ? (
             <>
               <EditingTools
                 state={state}
                 setState={setState}
-                locked={locked}
-                open={toolsOpen}
-                onToggle={toggleTools}
+                visibility={{
+                  hidden: toolsHidden,
+                  open: toolsOpen,
+                  onToggle: toggleTools,
+                }}
+                newTreeDialog={newTreeDialog}
                 moveTree={moveTree}
                 commentInput={commentInput}
               />

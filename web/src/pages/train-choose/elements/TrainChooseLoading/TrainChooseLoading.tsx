@@ -1,5 +1,5 @@
 import { Button } from '../../../../shared/Button/Button';
-import { RepertoireCardLoading } from '../../../../shared/RepertoireCardLoading/RepertoireCardLoading';
+import { MoveTreesCardLoading } from '../../../../shared/MoveTreesCardLoading/MoveTreesCardLoading';
 import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHeader';
 
 export function TrainChooseLoading() {
@@ -10,7 +10,7 @@ export function TrainChooseLoading() {
           Select all
         </Button>
       </TrainChooseHeader>
-      <RepertoireCardLoading />
+      <MoveTreesCardLoading />
     </>
   );
 }

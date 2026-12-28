@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ProfileSettingsLoading > matches snapshot 1`] = `
+<div>
+  <div
+    class="setting-row"
+  >
+    <label
+      class="setting-row-label"
+      for="animate_pieces"
+    >
+      Animate pieces
+    </label>
+    <span
+      aria-label="Loading your setting"
+      role="status"
+    >
+      <span
+        class="skeleton setting-placeholder"
+      />
+    </span>
+  </div>
+  <div
+    class="setting-row"
+  >
+    <label
+      class="setting-row-label"
+      for="show_move_hints"
+    >
+      Show move hints
+    </label>
+    <span
+      aria-label="Loading your setting"
+      role="status"
+    >
+      <span
+        class="skeleton setting-placeholder"
+      />
+    </span>
+  </div>
+</div>
+`;
