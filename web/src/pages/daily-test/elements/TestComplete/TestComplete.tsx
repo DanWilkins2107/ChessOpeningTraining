@@ -7,7 +7,7 @@ import {
 import { Button } from '../../../../shared/Button/Button';
 import { KingTile } from '../../../../shared/KingTile/KingTile';
 import { Side } from '../../../../shared/Side/Side';
-import { REPERTOIRE_ROUTE_PATH } from '../../../repertoire/router.constants';
+import { MOVE_TREES_ROUTE_PATH } from '../../../move-trees/router.constants';
 import './TestComplete.css';
 
 export function TestComplete() {
@@ -21,7 +21,7 @@ export function TestComplete() {
     // Only a link within the app is sure to have a page of ours to go back to.
     arrivedBy === NavigationType.Push
       ? navigate(-1)
-      : navigate(REPERTOIRE_ROUTE_PATH);
+      : navigate(MOVE_TREES_ROUTE_PATH);
 
   return (
     <dialog

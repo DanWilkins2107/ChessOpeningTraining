@@ -4,7 +4,7 @@ import { Button } from '../../../../../../shared/Button/Button';
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
 import { Side } from '../../../../../../shared/Side/Side';
-import { REPERTOIRE_ROUTE_PATH } from '../../../../../repertoire/router.constants';
+import { MOVE_TREES_ROUTE_PATH } from '../../../../../move-trees/router.constants';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import './NothingToTrain.css';
 
@@ -37,7 +37,7 @@ export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
           </p>
           <Button
             disabled={false}
-            onClick={() => void navigate(REPERTOIRE_ROUTE_PATH)}
+            onClick={() => void navigate(MOVE_TREES_ROUTE_PATH)}
           >
             Go to your move trees
           </Button>

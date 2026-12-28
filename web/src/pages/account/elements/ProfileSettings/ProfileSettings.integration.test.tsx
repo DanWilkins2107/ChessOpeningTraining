@@ -6,7 +6,7 @@ import {
   turnOffSettingFor,
 } from '../../tests-shared/profiles';
 import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
-import { renderSettledAt } from '../../../../tests-shared/renderAt';
+import { renderAt, renderSettledAt } from '../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { supabase } from '../../../../supabase';
 
@@ -68,6 +68,22 @@ async function savedSettings() {
 }
 
 const savedAnimatePieces = async () => (await savedSettings()).animate_pieces;
+
+it('shows every setting as loading before the user loads', async () => {
+  // Given a signed-in user
+  const arriving = await createTestUser();
+  await arriving.signIn();
+
+  // When the page first renders, before their session has been read
+  renderAt('/account');
+
+  // Then the labels show straight away, each with a sign that it is loading
+  expectBothLabels();
+  expect(
+    screen.getAllByRole('status', { name: 'Loading your setting' }),
+  ).toHaveLength(2);
+  expect(await loadedToggle()).toBeInTheDocument();
+});
 
 it('shows a placeholder until the setting loads', async () => {
   // Given a signed-in user, whose setting request is held

@@ -4,18 +4,18 @@ const MAX_BOOST = 0.2;
 
 export const confidenceWeight = (
   { type }: Exercise,
-  repertoirePercent: number,
+  moveTreesConfidencePercent: number,
 ): number => {
-  const repertoireConfidence = repertoirePercent / 100;
+  const moveTreesConfidence = moveTreesConfidencePercent / 100;
   const boost =
     type === 'line'
-      ? boostWhileRepertoireIsNew(repertoireConfidence)
-      : boostAsRepertoireIsLearnt(repertoireConfidence);
+      ? boostWhileMoveTreesAreNew(moveTreesConfidence)
+      : boostAsMoveTreesAreLearnt(moveTreesConfidence);
   return 1 + boost;
 };
 
-const boostWhileRepertoireIsNew = (repertoireConfidence: number) =>
-  MAX_BOOST * (1 - repertoireConfidence);
+const boostWhileMoveTreesAreNew = (moveTreesConfidence: number) =>
+  MAX_BOOST * (1 - moveTreesConfidence);
 
-const boostAsRepertoireIsLearnt = (repertoireConfidence: number) =>
-  MAX_BOOST * repertoireConfidence;
+const boostAsMoveTreesAreLearnt = (moveTreesConfidence: number) =>
+  MAX_BOOST * moveTreesConfidence;

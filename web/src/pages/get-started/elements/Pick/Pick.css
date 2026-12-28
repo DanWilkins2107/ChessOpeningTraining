@@ -1,0 +1,43 @@
+.pick {
+  display: grid;
+  gap: var(--gap-lg);
+}
+
+.pick h1 {
+  /* The font joins "fi" into one letter, which loses the dot in "first". */
+  font-variant-ligatures: no-common-ligatures;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pick-trees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick-skip {
+  justify-self: center;
+  padding: var(--gap-sm) var(--gap-md);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .pick {
+    gap: var(--gap-md);
+  }
+
+  .pick h1 {
+    font-size: var(--text-lg);
+  }
+
+  .pick-trees {
+    grid-template-columns: 1fr;
+    gap: var(--gap-md);
+  }
+}

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Navigate } from 'react-router-dom';
 import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersReducedMotion';
 import { useUser } from '../../shared/useUser/useUser';
-import { REPERTOIRE_ROUTE_PATH } from '../repertoire/router.constants';
+import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
 import { ClosingSection } from './elements/ClosingSection/ClosingSection';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
@@ -16,7 +16,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
   const whySection = useRef<HTMLElement>(null);
 
   if (user === undefined) return null;
-  if (user) return <Navigate to={REPERTOIRE_ROUTE_PATH} replace />;
+  if (user) return <Navigate to={MOVE_TREES_ROUTE_PATH} replace />;
 
   const scrollToWhy = () =>
     whySection.current?.scrollIntoView({
