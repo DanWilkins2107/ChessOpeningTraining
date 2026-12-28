@@ -14,7 +14,7 @@ export const weighExercises = (
   { exercises, history }: TrainingSession,
   pool: Exercise[],
 ): Candidate[] => {
-  const percent = repertoirePercent(trees);
+  const percent = moveTreesConfidencePercent(trees);
   return pool.map((exercise) => ({
     exercise,
     weight:
@@ -25,7 +25,7 @@ export const weighExercises = (
   }));
 };
 
-const repertoirePercent = (trees: CombinedMoveTrees[]) =>
+const moveTreesConfidencePercent = (trees: CombinedMoveTrees[]) =>
   confidencePercent(
     trees.flatMap((sharing) =>
       Object.values(Side).map((side) => ({
