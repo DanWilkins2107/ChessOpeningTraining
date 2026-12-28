@@ -61,6 +61,11 @@
 .start-position-remove svg {
   width: 1.5rem;
   height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .start-position-remove[aria-pressed='true'] {
@@ -164,4 +169,95 @@
   font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
+}
+
+.start-position-title {
+  display: none;
+}
+
+.start-position-controls {
+  align-self: stretch;
+  margin-top: var(--gap-sm);
+}
+
+/* A panel of its own, with the pieces beside the board */
+@media (width >= 48rem) {
+  .start-position-editor {
+    display: grid;
+    grid-template:
+      'title actions' auto
+      'board palette' auto
+      'controls controls' 1fr / minmax(0, 1fr) 6.75rem;
+    gap: var(--gap-sm) var(--gap-md);
+    align-items: stretch;
+    box-sizing: border-box;
+    padding: var(--gap-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-muted);
+  }
+
+  .start-position-title {
+    display: block;
+    grid-area: title;
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  .start-position-board {
+    grid-area: board;
+  }
+
+  .start-position-palette {
+    grid-area: palette;
+    grid-template-rows: repeat(7, 1fr);
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    width: auto;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+
+  .start-position-tool {
+    padding: 0;
+  }
+
+  .start-position-remove {
+    grid-row: 7;
+    grid-column: 1 / 3;
+  }
+
+  .start-position-actions {
+    grid-area: actions;
+    gap: var(--gap-md);
+    justify-content: flex-end;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .start-position-action {
+    padding: 0;
+  }
+
+  .start-position-controls {
+    flex-direction: row;
+    grid-area: controls;
+    gap: var(--gap-xl);
+    align-self: end;
+    margin: 0;
+  }
+
+  .start-position-turn {
+    flex-direction: column;
+    gap: var(--gap-xs);
+  }
+
+  .start-position-turn legend {
+    float: none;
+    margin-bottom: var(--gap-xs);
+  }
+
+  .start-position-castling {
+    flex: 1;
+  }
 }

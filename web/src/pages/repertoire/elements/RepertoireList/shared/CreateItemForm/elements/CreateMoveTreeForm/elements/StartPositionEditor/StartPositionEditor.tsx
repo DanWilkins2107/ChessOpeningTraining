@@ -163,81 +163,82 @@ export function StartPositionEditor({
     }));
 
   return (
-    <>
-      <div
-        className="start-position-editor"
-        onPointerDown={pickUp}
-        onPointerMove={drag}
-        onPointerUp={drop}
-        onPointerCancel={letGo}
-      >
-        <div ref={boardBox} className="start-position-board">
-          <BoardSquares
-            files={files}
-            ranks={ranks}
-            pieces={pieces}
-            selected={selected}
-            showHints
-            onSquareClick={tapSquare}
-          />
-          <BoardPieces
-            files={files}
-            ranks={ranks}
-            pieces={pieces}
-            animate={false}
-          />
-        </div>
-        <div className="start-position-palette">
-          {palette.map((symbol) => (
-            <button
-              key={symbol}
-              type="button"
-              className="start-position-tool"
-              data-symbol={symbol}
-              aria-label={`Place ${PIECES[symbol].name}`}
-              aria-pressed={tool === symbol}
-              onClick={() => tapTool(symbol)}
-            >
-              <img src={PIECES[symbol].image} alt="" draggable={false} />
-            </button>
-          ))}
-          <button
-            type="button"
-            className="start-position-tool start-position-remove"
-            aria-label="Remove a piece"
-            title="Remove a piece"
-            aria-pressed={tool === 'bin'}
-            onClick={() => tapTool('bin')}
-          >
-            <DeleteIcon className="start-position-bin" />
-          </button>
-        </div>
-        <div className="start-position-actions">
-          <button
-            type="button"
-            className="start-position-action"
-            onClick={() => change(new Map(), turn, [])}
-          >
-            Clear board
-          </button>
-          <button
-            type="button"
-            className="start-position-action"
-            onClick={() => change(readBoard(NORMAL_FEN), 'w', [])}
-          >
-            Reset
-          </button>
-        </div>
-        {dragged && (
-          <img
-            className="start-position-dragged"
-            src={PIECES[dragged.symbol].image}
-            alt=""
-            style={{ left: dragged.x, top: dragged.y }}
-          />
-        )}
+    <section
+      className="start-position-editor"
+      aria-labelledby={`${ids}title`}
+      onPointerDown={pickUp}
+      onPointerMove={drag}
+      onPointerUp={drop}
+      onPointerCancel={letGo}
+    >
+      <h3 id={`${ids}title`} className="start-position-title">
+        Set up the position
+      </h3>
+      <div ref={boardBox} className="start-position-board">
+        <BoardSquares
+          files={files}
+          ranks={ranks}
+          pieces={pieces}
+          selected={selected}
+          showHints
+          onSquareClick={tapSquare}
+        />
+        <BoardPieces
+          files={files}
+          ranks={ranks}
+          pieces={pieces}
+          animate={false}
+        />
       </div>
-
+      <div className="start-position-palette">
+        {palette.map((symbol) => (
+          <button
+            key={symbol}
+            type="button"
+            className="start-position-tool"
+            data-symbol={symbol}
+            aria-label={`Place ${PIECES[symbol].name}`}
+            aria-pressed={tool === symbol}
+            onClick={() => tapTool(symbol)}
+          >
+            <img src={PIECES[symbol].image} alt="" draggable={false} />
+          </button>
+        ))}
+        <button
+          type="button"
+          className="start-position-tool start-position-remove"
+          aria-label="Remove a piece"
+          title="Remove a piece"
+          aria-pressed={tool === 'bin'}
+          onClick={() => tapTool('bin')}
+        >
+          <DeleteIcon className="start-position-bin" />
+        </button>
+      </div>
+      <div className="start-position-actions">
+        <button
+          type="button"
+          className="start-position-action"
+          onClick={() => change(new Map(), turn, [])}
+        >
+          Clear board
+        </button>
+        <button
+          type="button"
+          className="start-position-action"
+          onClick={() => change(readBoard(NORMAL_FEN), 'w', [])}
+        >
+          Reset
+        </button>
+      </div>
+      {dragged && (
+        <img
+          className="start-position-dragged"
+          src={PIECES[dragged.symbol].image}
+          alt=""
+          style={{ left: dragged.x, top: dragged.y }}
+        />
+      )}
       <div className="start-position-controls">
         <fieldset className="start-position-turn">
           <legend>Next to move</legend>
@@ -286,6 +287,6 @@ export function StartPositionEditor({
           ))}
         </fieldset>
       </div>
-    </>
+    </section>
   );
 }

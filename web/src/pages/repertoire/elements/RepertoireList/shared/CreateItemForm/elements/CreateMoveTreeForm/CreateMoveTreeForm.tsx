@@ -50,8 +50,7 @@ export function CreateMoveTreeForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const chosen = { standard: NORMAL_FEN, custom: fen, fen: typed }[start];
-    const problem =
-      chosen.trim() === '' ? 'Enter a FEN.' : startFenError(chosen);
+    const problem = startFenError(chosen);
     setFenError(problem);
     if (problem) return;
     const startFen = tidyFen(chosen);
@@ -97,24 +96,37 @@ export function CreateMoveTreeForm({
               {label}
             </label>
           ))}
+          {start === 'fen' && (
+            <>
+              <input
+                type="text"
+                className="create-move-tree-fen"
+                aria-label="FEN"
+                aria-invalid={fenError !== undefined}
+                aria-describedby={fenError && `${titleId}fen-error`}
+                placeholder="Paste a FEN"
+                spellCheck={false}
+                autoComplete="off"
+                value={typed}
+                onChange={(event) => {
+                  const text = event.target.value;
+                  setTyped(text);
+                  setFenError(undefined);
+                  if (isFen(text)) setFen(text.trim());
+                }}
+              />
+              {fenError && (
+                <p
+                  id={`${titleId}fen-error`}
+                  className="create-move-tree-fen-error"
+                  role="alert"
+                >
+                  {fenError}
+                </p>
+              )}
+            </>
+          )}
         </fieldset>
-        {start === 'fen' && (
-          <textarea
-            className="create-move-tree-fen"
-            aria-label="FEN"
-            placeholder="Paste a FEN"
-            rows={2}
-            spellCheck={false}
-            autoComplete="off"
-            value={typed}
-            onChange={(event) => {
-              const text = event.target.value.replace(/\n/g, ' ');
-              setTyped(text);
-              setFenError(undefined);
-              if (isFen(text)) setFen(text.trim());
-            }}
-          />
-        )}
         {start === 'custom' ? (
           <StartPositionEditor
             fen={fen}
@@ -131,7 +143,9 @@ export function CreateMoveTreeForm({
           />
         )}
         <div className="create-move-tree-footer">
-          {fenError && <ErrorMessage>{fenError}</ErrorMessage>}
+          {start === 'custom' && fenError && (
+            <ErrorMessage>{fenError}</ErrorMessage>
+          )}
           {error && <ErrorMessage>{error}</ErrorMessage>}
           <div className="create-move-tree-buttons">
             <Button

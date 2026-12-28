@@ -4,8 +4,7 @@ import { Chess } from 'chess.ts';
 // the side that just moved isn't in check.
 export function startFenError(startFen: string): string | undefined {
   const fen = startFen.trim();
-  if (fen === '') return undefined;
-  if (!new Chess().validateFen(fen).valid) return "This isn't a valid FEN.";
+  if (!new Chess().validateFen(fen).valid) return 'Please enter a valid FEN.';
 
   const [board, turn, castling] = fen.split(' ');
   const ranks = board.split('/');
