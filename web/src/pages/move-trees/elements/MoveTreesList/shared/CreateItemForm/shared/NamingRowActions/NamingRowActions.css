@@ -1,0 +1,4 @@
+.naming-row-actions {
+  display: flex;
+  gap: var(--gap-sm);
+}

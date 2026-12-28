@@ -1,21 +1,21 @@
-import { LoadBoundary } from '../../../../shared/LoadBoundary/LoadBoundary';
+import { ProfileSettingsBoundary } from '../../../../shared/ProfileSettingsBoundary/ProfileSettingsBoundary';
 import { ProfileSettingsLoadError } from './elements/ProfileSettingsLoadError/ProfileSettingsLoadError';
 import { ProfileSettingsLoading } from './elements/ProfileSettingsLoading/ProfileSettingsLoading';
 import { SettingToggle } from './elements/SettingToggle/SettingToggle';
-import { PROFILE_SETTINGS } from './shared/useProfileSettings/useProfileSettings.constants';
+import { PROFILE_SETTINGS } from '../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import './ProfileSettings.css';
 
 export function ProfileSettings() {
   return (
     <div className="profile-settings">
-      <LoadBoundary
+      <ProfileSettingsBoundary
         Loading={ProfileSettingsLoading}
         LoadError={ProfileSettingsLoadError}
       >
         {PROFILE_SETTINGS.map((setting) => (
           <SettingToggle key={setting} setting={setting} />
         ))}
-      </LoadBoundary>
+      </ProfileSettingsBoundary>
     </div>
   );
 }

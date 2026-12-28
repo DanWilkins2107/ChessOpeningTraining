@@ -11,7 +11,8 @@ import { useSavedMoveTrees } from '../../../../shared/useSavedMoveTrees/useSaved
 
 export function MoveTreesList() {
   const { folders, move_trees, refetch } = useSavedMoveTrees();
-  const { naming, closed, toggle, close } = useNamingRow();
+  const { naming, itemInRow, itemInModal, closed, toggle, close } =
+    useNamingRow();
   const heading = useFocusOnDelete(folders.length + move_trees.length);
   const empty = folders.length === 0 && move_trees.length === 0;
 
@@ -20,7 +21,18 @@ export function MoveTreesList() {
     close();
   }
 
-  if (empty && !naming) {
+  // Third in both returns, so a half-typed name survives the switch between them.
+  const createItemModal = (
+    <CreateItemForm
+      item={itemInModal}
+      modal
+      parentFolder={null}
+      onCreated={itemCreated}
+      onCancel={close}
+    />
+  );
+
+  if (empty && !itemInRow) {
     return (
       <>
         <MoveTreesHeader headingRef={heading} />
@@ -30,6 +42,7 @@ export function MoveTreesList() {
           focusCreateMoveTree={closed === 'moveTree'}
           focusCreateFolder={closed === 'folder'}
         />
+        {createItemModal}
       </>
     );
   }
@@ -59,17 +72,18 @@ export function MoveTreesList() {
         )}
       </MoveTreesHeader>
       <FolderTree>
-        {naming && (
+        {itemInRow && (
           <li>
             <CreateItemForm
-              item={naming}
-              folderId={null}
+              item={itemInRow}
+              parentFolder={null}
               onCreated={itemCreated}
               onCancel={close}
             />
           </li>
         )}
       </FolderTree>
+      {createItemModal}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { withLoadedSettings } from '../../tests-shared/profiles';
+import { withLoadedSettings } from '../../../../tests-shared/withLoadedSettings';
 import { ProfileSettings } from './ProfileSettings';
 
 describe('ProfileSettings', () => {

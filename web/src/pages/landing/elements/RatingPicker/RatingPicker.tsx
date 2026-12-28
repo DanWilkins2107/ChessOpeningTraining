@@ -13,7 +13,6 @@ export function RatingPicker({ picked, onPick }: RatingPickerProps) {
   return (
     <div className="rating-picker">
       <h2>What&rsquo;s your rating?</h2>
-      <p className="rating-picker-note">On chess.com</p>
       <div ref={slot} className="rating-picker-slot">
         <nav
           ref={oval}
