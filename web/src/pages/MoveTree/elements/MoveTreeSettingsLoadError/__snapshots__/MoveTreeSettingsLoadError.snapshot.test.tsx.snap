@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveTreeSettingsLoadError > matches snapshot 1`] = `
+<div>
+  <section
+    aria-label="Move tree"
+    class="move-tree-layout"
+  >
+    <div
+      class="move-tree-layout-board"
+    >
+      <div
+        class="board-loading"
+      >
+        <div
+          aria-label="Loading board"
+          class="spinner"
+          role="status"
+        />
+      </div>
+    </div>
+    <div
+      class="move-tree-layout-panel"
+    >
+      <p
+        class="error-message"
+        role="alert"
+      >
+        Couldn't load all the settings, try again
+      </p>
+    </div>
+  </section>
+</div>
+`;

@@ -4,6 +4,7 @@ import { Button } from '../../../../../../shared/Button/Button';
 import { linePosition } from '../../../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
 import { Side } from '../../../../../../shared/Side/Side';
+import { useBoardSettings } from '../../../../../../shared/useBoardSettings/useBoardSettings';
 import { MOVE_TREES_ROUTE_PATH } from '../../../../../move-trees/router.constants';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
 import './NothingToTrain.css';
@@ -18,6 +19,7 @@ const NO_MOVES_DETAIL =
 
 export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
   const navigate = useNavigate();
+  const { animatePieces, showMoveHints } = useBoardSettings();
   return (
     <PlayLayout
       progress={<TrainingProgress trained={0} />}
@@ -25,8 +27,8 @@ export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
         <Board
           position={START_POSITION}
           orientation={Side.White}
-          animatePieces
-          showMoveHints
+          animatePieces={animatePieces}
+          showMoveHints={showMoveHints}
         />
       }
       prompt={

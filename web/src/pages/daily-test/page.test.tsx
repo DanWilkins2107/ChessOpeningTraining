@@ -1,15 +1,22 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
-import type { TestLine } from './shared/TestLine/TestLine';
-import { STUB_LINES } from './elements/stubLines/stubLines.constants';
+import type { TestLine } from './elements/DailyTest/shared/TestLine/TestLine';
+import { STUB_LINES } from './elements/DailyTest/elements/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
+import { withLoadedSettings } from '../../tests-shared/withLoadedSettings';
 
 beforeEach(async () => {
   vi.useFakeTimers();
   await act(async () => {
-    render(<DailyTestPage />, { wrapper: MemoryRouter });
+    render(withLoadedSettings(<DailyTestPage />), { wrapper: MemoryRouter });
   });
 });
 
@@ -192,4 +199,24 @@ it('ends after the last line, with its position still on the board', () => {
 
   // And the last move's feedback stays, rather than asking for another move
   expect(screen.getByRole('status')).toHaveTextContent('The move was');
+});
+
+it('follows the board settings', async () => {
+  cleanup();
+  await act(async () => {
+    render(
+      withLoadedSettings(<DailyTestPage />, {
+        animate_pieces: false,
+        show_move_hints: false,
+      }),
+      { wrapper: MemoryRouter },
+    );
+  });
+
+  fireEvent.click(testSquare('g1'));
+
+  expect(testSquare('g1')).not.toHaveClass('board-square-selected');
+  expect(document.querySelector('.board-piece')).toHaveClass(
+    'board-piece-still',
+  );
 });
