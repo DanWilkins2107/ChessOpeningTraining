@@ -34,7 +34,7 @@
 
 @media (width <= 760px) {
   .move-tree-section {
-    grid-template: 'text' auto 'board' auto 'tree' auto / minmax(0, 1fr);
+    grid-template: 'text' auto 'tree' auto 'board' auto / minmax(0, 1fr);
     gap: var(--gap-lg);
   }
 
