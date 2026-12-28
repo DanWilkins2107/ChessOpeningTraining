@@ -5,10 +5,10 @@ import { ErrorMessage } from '../../../../../../../../../../../../../../../../sh
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
 import { TextInput } from '../../../../../../../../../../../../../../../../shared/TextInput/TextInput';
 import type { useCreateMoveTree } from '../../../../../../../../../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import { DialogActions } from '../../shared/DialogActions/DialogActions';
 import { EarlierMovesOption } from './elements/EarlierMovesOption/EarlierMovesOption';
+import { DialogActions } from '../../../../../../../../../../../../../../../../shared/DialogActions/DialogActions';
+import { SidePicker } from '../../../../../../../../../../../../../../../../shared/SidePicker/SidePicker';
 import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
-import { SidePicker } from './elements/SidePicker/SidePicker';
 import { lineMoveName } from '../../shared/lineMoveName/lineMoveName';
 import { newTreeName } from './elements/newTreeName/newTreeName';
 import { newTreeStart } from './elements/newTreeStart/newTreeStart';

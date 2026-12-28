@@ -10,9 +10,35 @@ exports[`SetNewPassword > matches snapshot 1`] = `
     >
       Set new password
     </h1>
-    <p>
-      Checking your reset link
-    </p>
+    <div
+      aria-label="Checking your reset link"
+      class="new-password-loading"
+      role="status"
+    >
+      <div
+        class="new-password-loading-input"
+      >
+        <span
+          class="skeleton new-password-loading-label"
+        />
+        <span
+          class="skeleton new-password-loading-field"
+        />
+      </div>
+      <div
+        class="new-password-loading-input"
+      >
+        <span
+          class="skeleton new-password-loading-label new-password-loading-label-long"
+        />
+        <span
+          class="skeleton new-password-loading-field"
+        />
+      </div>
+      <span
+        class="skeleton new-password-loading-button"
+      />
+    </div>
   </section>
 </div>
 `;

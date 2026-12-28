@@ -15,6 +15,8 @@ import {
   SPLIT,
 } from '../../../../tests-shared/sessionExercises';
 import { ExerciseSession } from './ExerciseSession';
+import type { ProfileSettingValues } from '../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
+import { withLoadedSettings } from '../../../../../../tests-shared/withLoadedSettings';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -27,10 +29,16 @@ afterEach(() => {
 
 type Props = ComponentProps<typeof ExerciseSession>;
 
-function renderSession({ trees, exercises }: Omit<Props, 'onScore'>) {
+function renderSession(
+  { trees, exercises }: Omit<Props, 'onScore'>,
+  settings?: ProfileSettingValues,
+) {
   const onScore = vi.fn<Props['onScore']>();
   render(
-    <ExerciseSession trees={trees} exercises={exercises} onScore={onScore} />,
+    withLoadedSettings(
+      <ExerciseSession trees={trees} exercises={exercises} onScore={onScore} />,
+      settings,
+    ),
   );
   return onScore;
 }
@@ -379,4 +387,17 @@ it('goes on to another exercise, and back to the first', () => {
   answer('c7', 'c5');
   answer('d7', 'd6');
   expect(status()).toHaveTextContent('Line complete: 2 of 2 right');
+});
+
+it('follows the board settings', async () => {
+  await act(async () => {
+    renderSession(LINE, { animate_pieces: false, show_move_hints: false });
+  });
+
+  fireEvent.click(testSquare('b1'));
+
+  expect(testSquare('b1')).not.toHaveClass('board-square-selected');
+  expect(document.querySelector('.board-piece')).toHaveClass(
+    'board-piece-still',
+  );
 });

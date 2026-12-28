@@ -3,7 +3,7 @@ import { SIGN_IN_ROUTE_PATH } from '../../../(auth)/sign-in/router.constants';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { withPickedMoveTree } from '../../../../shared/withPickedMoveTree/withPickedMoveTree';
-import { MiniBoard } from './elements/MiniBoard/MiniBoard';
+import { MiniBoard } from '../../shared/MiniBoard/MiniBoard';
 import './Done.css';
 
 export function Done({ tree }: { tree: ReadyMadeMoveTree }) {

@@ -341,6 +341,29 @@ it('shows a load error when the request fails', async () => {
   await expectAlertBesideBoard("Couldn't load this move tree, try again");
 });
 
+it('says so when the board settings fail to load, and tries again on the next visit', async () => {
+  // Given a signed-in owner whose settings fail to load
+  await moveTreeOwner.signIn();
+  failRequestsTo('/rest/v1/profiles');
+
+  // When their move tree page renders
+  const memoryRouter = await renderPageAt(`/tree/${mainLineId}`);
+
+  // Then it says so beside the placeholder board
+  await expectAlertBesideBoard("Couldn't load all the settings, try again");
+
+  // When the server recovers and they come back to it
+  vi.restoreAllMocks();
+  await act(() => memoryRouter.navigate('/move-trees'));
+  await act(() => memoryRouter.navigate(`/tree/${mainLineId}`));
+
+  // Then it loads
+  expect(
+    await screen.findByRole('heading', { name: 'Main line' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 it("shows not found, without asking, for an id that isn't a move tree id", async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();

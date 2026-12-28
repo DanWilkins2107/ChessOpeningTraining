@@ -7,7 +7,3 @@
   scroll-margin-top: var(--header-height);
   text-align: center;
 }
-
-.landing-top {
-  min-height: 50vh;
-}

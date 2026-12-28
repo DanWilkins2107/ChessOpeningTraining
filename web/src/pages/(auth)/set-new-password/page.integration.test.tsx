@@ -44,7 +44,9 @@ it('says it is checking the link while the session resolves', () => {
   renderAt('/set-new-password');
 
   // Then it says it is checking
-  expect(screen.getByText('Checking your reset link')).toBeInTheDocument();
+  expect(
+    screen.getByRole('status', { name: 'Checking your reset link' }),
+  ).toBeInTheDocument();
 });
 
 it('stops saying it is checking once the session resolves', async () => {
@@ -56,7 +58,7 @@ it('stops saying it is checking once the session resolves', async () => {
 
   // Then it no longer says it is checking
   expect(
-    screen.queryByText('Checking your reset link'),
+    screen.queryByRole('status', { name: 'Checking your reset link' }),
   ).not.toBeInTheDocument();
 });
 

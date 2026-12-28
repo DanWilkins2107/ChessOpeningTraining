@@ -8,11 +8,6 @@ exports[`RatingPicker > matches snapshot 1`] = `
     <h2>
       What’s your rating?
     </h2>
-    <p
-      class="rating-picker-note"
-    >
-      On chess.com
-    </p>
     <div
       class="rating-picker-slot"
     >
