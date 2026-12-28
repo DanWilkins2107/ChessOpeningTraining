@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../../../../../../../tests-shared/startPosition';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../../../../../tests-shared/startPosition';
 import { lineMoveName } from './lineMoveName';
 
 it.each([

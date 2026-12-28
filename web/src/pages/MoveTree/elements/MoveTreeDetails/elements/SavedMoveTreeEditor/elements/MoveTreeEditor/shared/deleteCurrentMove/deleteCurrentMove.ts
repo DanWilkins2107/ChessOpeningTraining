@@ -1,5 +1,5 @@
-import { currentLine } from '../../../../shared/currentLine/currentLine';
-import type { EditorState } from '../../../../shared/EditorState/EditorState';
+import { currentLine } from '../currentLine/currentLine';
+import type { EditorState } from '../EditorState/EditorState';
 import { deleteMoveFromMoves } from './elements/deleteMoveFromMoves/deleteMoveFromMoves';
 
 export function deleteCurrentMove(state: EditorState): EditorState {
