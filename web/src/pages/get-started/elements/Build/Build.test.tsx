@@ -45,6 +45,8 @@ const renderBuild = (tree = WHITE_TREE, level: RatingLevel = '800_to_1500') => {
 
 const promptHeading = () =>
   screen.getByRole('heading', { level: 2 }).textContent;
+const promptDetail = () =>
+  document.querySelector('.prompt-title-detail')?.textContent;
 const arrow = () => document.querySelector('.hint-arrow');
 const clickButton = (name: string) =>
   fireEvent.click(screen.getByRole('button', { name }));
@@ -59,19 +61,19 @@ const buildFirstLine = () => {
   playSquares('g1', 'f3');
 };
 
-it('asks for their move with its reason and an arrow', () => {
+it('names the tree, and explains their move below with an arrow', () => {
   renderBuild();
 
-  expect(promptHeading()).toBe('Take space');
+  expect(promptHeading()).toBe('Open Game');
+  expect(promptDetail()).toBe('Take space.');
   expect(arrow()).not.toBeNull();
-  expect(screen.getByText('Open Game · line 1 of 2')).toBeInTheDocument();
 });
 
 it('replies by itself, then asks for a move that has no reason', () => {
   // Given their first move
   renderBuild();
   playSquares('e2', 'e4');
-  expect(promptHeading()).toBe('They play e5');
+  expect(promptDetail()).toBe('They play e5.');
   expect(arrow()).toBeNull();
 
   // When the opponent has had time to reply
@@ -79,7 +81,7 @@ it('replies by itself, then asks for a move that has no reason', () => {
 
   // Then it's their turn again, with both moves in the tree
   expect(testSquare('e5')).toHaveAccessibleName(/pawn/i);
-  expect(promptHeading()).toBe('Follow the arrow');
+  expect(promptDetail()).toBe('Follow the arrow.');
   expect(builtMoves()).toEqual(['e4', 'e5']);
 });
 
@@ -90,7 +92,7 @@ it('refuses another move until they follow the arrow', () => {
 
   // Then it isn't played, and an error says so
   expect(screen.getByRole('alert')).toHaveTextContent(
-    'Not that one. Follow the arrow.',
+    'Wrong move. Follow the arrow.',
   );
   expect(builtMoves()).toEqual([]);
 
@@ -129,13 +131,14 @@ it('goes back to the split for the next line', () => {
   renderBuild();
   buildFirstLine();
   expect(promptHeading()).toBe('First line added');
+  expect(promptDetail()).toBe('Open Game · line 1 of 2');
 
   // When they add another reply
   clickButton('Add another reply');
 
   // Then the board is back at the split, and waits longer to reply
-  expect(promptHeading()).toBe('What if they play c5?');
-  expect(screen.getByText('Open Game · line 2 of 2')).toBeInTheDocument();
+  expect(promptHeading()).toBe('Open Game');
+  expect(promptDetail()).toBe('What if they play c5?');
   wait(2199);
   expect(builtMoves()).toEqual(['e4', 'e5', 'Nf3']);
   wait(1);
@@ -162,21 +165,20 @@ it.each(['new_to_chess', 'under_800'] as const)(
   'stops after the first line for %s',
   (level) => {
     renderBuild(WHITE_TREE, level);
-    expect(screen.getByText('Open Game')).toBeInTheDocument();
-
     buildFirstLine();
 
     expect(promptHeading()).toBe('Your move tree is ready');
+    expect(promptDetail()).toBe('Open Game');
   },
 );
 
 it('lets White move first when they play Black', () => {
   renderBuild(BLACK_TREE);
-  expect(promptHeading()).toBe('They play e4');
+  expect(promptDetail()).toBe('They play e4.');
 
   wait(900);
 
-  expect(promptHeading()).toBe('Follow the arrow');
+  expect(promptDetail()).toBe('Follow the arrow.');
 });
 
 it('can be skipped to sign up at every point', () => {

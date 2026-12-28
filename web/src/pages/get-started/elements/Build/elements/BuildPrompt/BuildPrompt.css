@@ -1,10 +1,8 @@
-/* Room for a two-line reason, so the tree below doesn't jump about. */
+/* Room for a two-line name and reason, so the tree below doesn't jump about. */
 .build-prompt-title {
   --king-tile-size: var(--size-xl);
 
-  display: grid;
-  align-items: center;
-  min-height: 5.25rem;
+  min-height: 6.5rem;
 }
 
 /* Scrolls, so a long tree can't make the panel taller than the board. */
@@ -22,17 +20,17 @@
 
 @media (max-width: 760px) {
   .build-prompt-title {
-    min-height: 4rem;
+    min-height: 4.25rem;
   }
 
   .build-prompt-tree {
     flex: none;
-    height: 6rem;
+    height: 5.75rem;
+    min-height: 0;
   }
 
   /* Makes way for the error, so the buttons barely move. */
   .build-prompt-tree[data-wrong='true'] {
-    height: 2.25rem;
-    min-height: 0;
+    height: 2rem;
   }
 }

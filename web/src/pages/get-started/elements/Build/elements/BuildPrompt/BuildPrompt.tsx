@@ -21,23 +21,20 @@ type BuildPromptProps = {
 };
 
 export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
-  const { stage, playedWrongMove, moves, linesSoFar, lineCount } = walkthrough;
+  const { stage, playedWrongMove, moves, linesSoFar } = walkthrough;
+  const { heading, detail } = titleFor(tree, walkthrough);
   return (
     <>
       <div className="build-prompt-title" role="status">
         <PromptTitle
           wrap
           side={stage === 'theirs' ? otherSide(tree.side) : tree.side}
-          heading={headingFor(tree, walkthrough)}
-          detail={
-            lineCount > 1
-              ? `${tree.name} · line ${linesSoFar.length} of ${lineCount}`
-              : tree.name
-          }
+          heading={heading}
+          detail={detail}
         />
       </div>
       {playedWrongMove && (
-        <ErrorMessage>Not that one. Follow the arrow.</ErrorMessage>
+        <ErrorMessage>Wrong move. Follow the arrow.</ErrorMessage>
       )}
       <div
         role="region"
@@ -63,19 +60,27 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
   );
 }
 
-function headingFor(tree: ReadyMadeMoveTree, walkthrough: Walkthrough) {
-  const { stage, atSplit, nextMove, linesSoFar } = walkthrough;
+function titleFor(tree: ReadyMadeMoveTree, walkthrough: Walkthrough) {
+  const { stage, atSplit, nextMove, linesSoFar, lineCount } = walkthrough;
   return {
-    yours: reasonFor(tree, walkthrough),
-    theirs: atSplit
-      ? `What if they play ${nextMove}?`
-      : `They play ${nextMove}`,
-    lineAdded: linesSoFar.length === 1 ? 'First line added' : 'Line added',
-    ready: 'Your move tree is ready',
+    yours: { heading: tree.name, detail: reasonFor(tree, walkthrough) },
+    theirs: {
+      heading: tree.name,
+      detail: atSplit
+        ? `What if they play ${nextMove}?`
+        : `They play ${nextMove}.`,
+    },
+    lineAdded: {
+      heading: linesSoFar.length === 1 ? 'First line added' : 'Line added',
+      detail: `${tree.name} · line ${linesSoFar.length} of ${lineCount}`,
+    },
+    ready: { heading: 'Your move tree is ready', detail: tree.name },
   }[stage];
 }
 
 function reasonFor(tree: ReadyMadeMoveTree, { moves, nextMove }: Walkthrough) {
-  const reason = findMoveNode(tree.moves, [...moves, nextMove])?.comment;
-  return reason?.replace(/\.$/, '') ?? 'Follow the arrow';
+  return (
+    findMoveNode(tree.moves, [...moves, nextMove])?.comment ??
+    'Follow the arrow.'
+  );
 }

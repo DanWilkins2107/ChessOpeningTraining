@@ -23,6 +23,15 @@
   color: var(--ink-muted);
 }
 
+/* At the top, so it stays put as the detail changes length. */
+.prompt-title[data-wrap='true'] .king-tile {
+  align-self: flex-start;
+}
+
+.prompt-title[data-wrap='true'] .prompt-title-detail {
+  display: block;
+}
+
 @media (max-width: 760px) {
   .prompt-title {
     --king-tile-size: var(--size-xl);

@@ -6,7 +6,7 @@ type PromptTitleProps = {
   side: Side;
   heading: string;
   detail: string;
-  /** For headings too long for the one line they get on phones. */
+  /** Shows all the text, however many lines it takes. */
   wrap?: boolean;
 };
 
