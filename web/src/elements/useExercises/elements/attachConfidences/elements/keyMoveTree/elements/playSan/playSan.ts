@@ -7,7 +7,7 @@ import {
 import type { HexMove, State } from 'chess.ts/dist/types.js';
 import { algebraic } from 'chess.ts/dist/utils.js';
 
-const PIECE_MOVE =
+const ORDINARY_MOVE =
   /^([KQRBN]?)([a-h]?)([1-8]?)x?([a-h][1-8])(?:=([QRBN]))?[+#]?$/;
 const CASTLING = /^O-O(-O)?[+#]?$/;
 
@@ -23,13 +23,20 @@ export function playSan(state: State, san: string): State | null {
   return null;
 }
 
-function moveMatcher(san: string): (move: HexMove) => boolean {
+type MoveMatcher = (move: HexMove) => boolean;
+
+const moveMatcher = (san: string): MoveMatcher =>
+  castlingMatcher(san) ?? ordinaryMoveMatcher(san);
+
+function castlingMatcher(san: string): MoveMatcher | undefined {
   const castling = CASTLING.exec(san);
-  if (castling) {
-    const flag = castling[1] ? BITS.QSIDE_CASTLE : BITS.KSIDE_CASTLE;
-    return (move) => (move.flags & flag) !== 0;
-  }
-  const named = PIECE_MOVE.exec(san);
+  if (!castling) return undefined;
+  const flag = castling[1] ? BITS.QSIDE_CASTLE : BITS.KSIDE_CASTLE;
+  return (move) => (move.flags & flag) !== 0;
+}
+
+function ordinaryMoveMatcher(san: string): MoveMatcher {
+  const named = ORDINARY_MOVE.exec(san);
   if (!named) return () => false;
   const [, pieceLetter, namedFile, namedRank, to, promotion] = named;
   const piece = pieceLetter.toLowerCase() || 'p';
