@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoreIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="more-icon"
+    viewBox="0 0 24 24"
+  >
+    <circle
+      cx="5"
+      cy="12"
+      r="1.8"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="1.8"
+    />
+    <circle
+      cx="19"
+      cy="12"
+      r="1.8"
+    />
+  </svg>
+</div>
+`;
