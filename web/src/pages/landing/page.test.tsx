@@ -124,3 +124,17 @@ it('offers sign in from the header, on the landing page only', async () => {
     screen.queryByRole('link', { name: 'Sign in' }),
   ).not.toBeInTheDocument();
 });
+
+it.each(['/', ...RATING_LEVELS.map(({ path }) => path)])(
+  'ends %s with a link to sign up',
+  async (path) => {
+    // Given a signed-out visitor
+    const memoryRouter = await renderSettledAt(path);
+
+    // When they follow the Get Started link
+    followLink('Get Started');
+
+    // Then they are at sign up
+    expect(pathOf(memoryRouter)).toBe('/sign-up');
+  },
+);
