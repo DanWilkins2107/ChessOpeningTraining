@@ -8,7 +8,7 @@ exports[`Done > matches snapshot 1`] = `
     <div
       class="done-board"
     >
-      <div
+      <span
         aria-hidden="true"
         class="mini-board"
       >
@@ -364,7 +364,7 @@ exports[`Done > matches snapshot 1`] = `
             src="/src/shared/pieces/wR.svg"
           />
         </span>
-      </div>
+      </span>
     </div>
     <div
       class="done-text"
