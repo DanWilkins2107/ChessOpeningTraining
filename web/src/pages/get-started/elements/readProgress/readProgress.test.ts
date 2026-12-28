@@ -32,7 +32,9 @@ it.each([
 });
 
 it('finds the picked tree', () => {
-  expect(progressAt('step=build&level=under_800&tree=london')).toMatchObject({
-    tree: { name: 'London System' },
+  expect(
+    progressAt('step=build&level=under_800&tree=scholars_mate'),
+  ).toMatchObject({
+    tree: { name: "Stopping Scholar's Mate" },
   });
 });

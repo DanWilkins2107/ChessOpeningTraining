@@ -1,14 +1,14 @@
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { Side } from '../../../../shared/Side/Side';
+import { useInView } from '../../shared/useInView/useInView';
 import { MoveMark } from './elements/MoveMark/MoveMark';
 import { TrainingModes } from './elements/TrainingModes/TrainingModes';
 import { useDemo } from './elements/useDemo/useDemo';
-import { useInView } from './elements/useInView/useInView';
 import './TrainSection.css';
 
 export function TrainSection() {
-  const { ref, seen } = useInView();
+  const { ref, seen } = useInView<HTMLDivElement>();
   const { mode, note, frame, openMode } = useDemo(seen);
 
   return (

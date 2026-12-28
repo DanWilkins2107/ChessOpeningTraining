@@ -1,7 +1,14 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { wait } from '../../../../tests-shared/playBoard';
 import { setReducedMotion } from '../../../../tests-shared/setReducedMotion';
+import {
+  created,
+  disconnect,
+  fakeIntersectionObserver,
+  observe,
+  reportOnScreen,
+} from '../../tests-shared/fakeIntersectionObserver';
 import { TrainSection } from './TrainSection';
 
 const PLAY = 'Play a line';
@@ -13,32 +20,10 @@ const OPPONENTS_MOVES_MS = 7500;
 const OPPONENTS_OPTIONS_MS = 6700;
 const COMEBACK_MS = 5500;
 
-const observe = vi.fn();
-const disconnect = vi.fn();
-let options: IntersectionObserverInit | undefined;
-let report: (...onScreen: boolean[]) => void;
-
 beforeEach(() => {
   vi.useFakeTimers();
   setReducedMotion(false);
-  // mock-reason: jsdom lays nothing out, so nothing is ever on screen.
-  vi.stubGlobal(
-    'IntersectionObserver',
-    class {
-      observe = observe;
-      disconnect = disconnect;
-      constructor(
-        callback: (entries: { isIntersecting: boolean }[]) => void,
-        init?: IntersectionObserverInit,
-      ) {
-        options = init;
-        report = (...onScreen) =>
-          act(() =>
-            callback(onScreen.map((isIntersecting) => ({ isIntersecting }))),
-          );
-      }
-    },
-  );
+  fakeIntersectionObserver();
 });
 
 afterEach(() => {
@@ -70,7 +55,7 @@ function playFor(ms: number) {
 
 function renderOnScreen() {
   const view = render(<TrainSection />);
-  report(false, true);
+  reportOnScreen(false, true);
   return view;
 }
 
@@ -79,14 +64,14 @@ it('waits on the first mode until the board is well on screen', () => {
   render(<TrainSection />);
 
   // When time passes without it coming on screen
-  report(false);
+  reportOnScreen(false);
   playFor(PLAY_MS);
 
   // Then the board hasn't moved, and is still being watched for
   expect(openModes()).toEqual([PLAY]);
   expect(demoSquare('c5')).toHaveAccessibleName('c5');
   expect(observe).toHaveBeenCalledExactlyOnceWith(demoBoard());
-  expect(options).toEqual({ threshold: 0.4 });
+  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 
@@ -204,7 +189,7 @@ it('stops watching the screen once it has started', () => {
   render(<TrainSection />);
 
   // When it comes on screen
-  report(true);
+  reportOnScreen(true);
 
   // Then it no longer watches
   expect(disconnect).toHaveBeenCalledOnce();
