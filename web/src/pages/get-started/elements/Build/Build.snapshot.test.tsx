@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { OPENINGS } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { OPENINGS } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { Build } from './Build';
 
 describe('Build', () => {

@@ -3,7 +3,7 @@ import { linePosition } from '../../../../../../shared/linePosition/linePosition
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 import { readPlacement } from '../../../../../../shared/readPlacement/readPlacement';
 import { Side } from '../../../../../../shared/Side/Side';
-import type { ReadyMadeMoveTree } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import './MiniBoard.css';
 
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
