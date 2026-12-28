@@ -1,0 +1,28 @@
+.attack-marks {
+  position: absolute;
+  inset: 0;
+  animation: attack-marks-appear 300ms 250ms ease-out backwards;
+}
+
+@keyframes attack-marks-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The same colours as a marked square and an arrow on the app's boards. */
+.attack-marks rect {
+  fill: var(--highlight);
+}
+
+.attack-marks line {
+  stroke: var(--ink);
+  stroke-width: 0.14;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attack-marks {
+    animation: none;
+  }
+}

@@ -39,50 +39,50 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/under-800"
+          href="/new-to-chess"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wP.svg"
           />
-          Under 800
+          New to Chess
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/800-1200"
+          href="/under-800"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wN.svg"
           />
-          800–1200
+          Under 800
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/1200-1700"
+          href="/800-1500"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wR.svg"
           />
-          1200–1700
+          800–1500
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/1700-plus"
+          href="/1500-plus"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wQ.svg"
           />
-          1700+
+          1500+
         </a>
       </nav>
     </div>
@@ -114,6 +114,65 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
       , 
       general version
     </p>
+  </section>
+  <section
+    class="closing-section"
+    data-seen="false"
+  >
+    <h2>
+      Start your chess learning journey today
+    </h2>
+    <a
+      class="closing-section-link"
+      data-discover="true"
+      href="/sign-up"
+    >
+      Get Started
+    </a>
+    <div
+      class="closing-section-pieces"
+    >
+      <img
+        alt=""
+        src="/src/shared/pieces/wR.svg"
+        style="animation-delay: 0ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wN.svg"
+        style="animation-delay: 70ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wB.svg"
+        style="animation-delay: 140ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wQ.svg"
+        style="animation-delay: 210ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wK.svg"
+        style="animation-delay: 280ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wB.svg"
+        style="animation-delay: 350ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wN.svg"
+        style="animation-delay: 420ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wR.svg"
+        style="animation-delay: 490ms;"
+      />
+    </div>
   </section>
 </div>
 `;

@@ -35,7 +35,7 @@ it('opens on the first line, asking for its first move', () => {
   ).toBeInTheDocument();
   expect(screen.getByText('Scotch Game')).toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent(
-    'Play the move from your repertoire.',
+    'Play the move from your move tree.',
   );
 });
 
@@ -54,7 +54,7 @@ it('plays the reply after the right move', () => {
   wait(600);
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
   expect(screen.getByRole('status')).toHaveTextContent(
-    'Play the move from your repertoire.',
+    'Play the move from your move tree.',
   );
   expect(giveUpButton()).toHaveAttribute('aria-disabled', 'false');
 });

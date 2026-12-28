@@ -11,14 +11,31 @@
   border-bottom: 1px solid var(--border);
 }
 
-.page-frame-wordmark {
+.page-frame-home-link {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
-  /* On narrow screens the wordmark gives way to the nav, cut short with an ellipsis. */
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.page-frame-logo {
+  flex: none;
+  width: var(--size-md);
+  height: var(--size-md);
+}
+
+/* On phones the name gives way to several nav links, so it still shows on pages with none or one, like sign in.
+   It stays for screen readers, as the logo has no alt text. */
+@media (max-width: 760px) {
+  .page-frame-home-link:has(+ nav a + a) .page-frame-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .page-frame-main {

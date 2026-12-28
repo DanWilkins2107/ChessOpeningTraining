@@ -7,15 +7,16 @@ exports[`RepertoireLoading > matches snapshot 1`] = `
   >
     <h2
       class="repertoire-header-title"
+      tabindex="-1"
     >
-      Repertoire
+      Move trees
     </h2>
     <div
       class="repertoire-header-actions"
     />
   </header>
   <div
-    aria-label="Loading repertoire"
+    aria-label="Loading move trees"
     role="status"
   >
     <div

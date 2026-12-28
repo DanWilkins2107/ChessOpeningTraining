@@ -13,9 +13,15 @@ supabase/templates/built
 .env.*
 !.env.local
 !.env.test
+!.env.dev-site
 
 .DS_Store
 npm-debug.log*
 
 # Built by npm run db:types
 supabase/database.types.ts
+
+# Terraform's working files. State can hold secrets.
+.terraform
+*.tfstate
+*.tfstate.*

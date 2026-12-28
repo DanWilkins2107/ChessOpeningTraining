@@ -6,7 +6,7 @@ const PLACEHOLDER_ROWS = 3;
 
 export function RepertoireCardLoading() {
   return (
-    <div role="status" aria-label="Loading repertoire">
+    <div role="status" aria-label="Loading move trees">
       <RepertoireCard>
         {Array.from({ length: PLACEHOLDER_ROWS }, (_, row) => (
           <div key={row} className="repertoire-card-loading-row">

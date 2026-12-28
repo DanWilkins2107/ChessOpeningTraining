@@ -1,0 +1,344 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GetStarted > matches snapshot 1`] = `
+<div>
+  <div
+    class="get-started"
+  >
+    <div
+      class="step-progress"
+    >
+      <ol
+        aria-label="Your progress"
+        class="step-progress-list"
+      >
+        <li
+          aria-current="step"
+          class="step-progress-step"
+          data-reached="true"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Welcome
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Pick
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Build
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Train
+          </span>
+        </li>
+        <li
+          class="step-progress-step"
+          data-reached="false"
+        >
+          <span
+            class="step-progress-name"
+          >
+            Keep it
+          </span>
+        </li>
+      </ol>
+      <span
+        class="step-progress-count"
+      >
+        1
+         of 
+        5
+      </span>
+    </div>
+    <section
+      aria-label="Welcome"
+      class="get-started-step"
+      tabindex="-1"
+    >
+      <div
+        class="welcome"
+      >
+        <h1>
+          Let’s create your first move tree
+        </h1>
+        <svg
+          aria-hidden="true"
+          class="tree-sketch"
+          viewBox="0 0 410 140"
+        >
+          <path
+            class="tree-sketch-line"
+            d="M40 80C95 80 95 40 150 40"
+            pathLength="1"
+            style="animation-delay: 180ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M40 80C95 80 95 120 150 120"
+            pathLength="1"
+            style="animation-delay: 360ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M150 40C205 40 205 40 260 40"
+            pathLength="1"
+            style="animation-delay: 540ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M150 120C205 120 205 120 260 120"
+            pathLength="1"
+            style="animation-delay: 720ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M260 40C315 40 315 18 370 18"
+            pathLength="1"
+            style="animation-delay: 900ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M260 40C315 40 315 62 370 62"
+            pathLength="1"
+            style="animation-delay: 1080ms;"
+          />
+          <path
+            class="tree-sketch-line"
+            d="M260 120C315 120 315 120 370 120"
+            pathLength="1"
+            style="animation-delay: 1260ms;"
+          />
+          <g
+            class="tree-sketch-move"
+            data-mine="true"
+            style="animation-delay: 120ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="13"
+              y="65"
+            />
+            <text
+              x="40"
+              y="85"
+            >
+              e4
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            style="animation-delay: 300ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="123"
+              y="25"
+            />
+            <text
+              x="150"
+              y="45"
+            >
+              e5
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            style="animation-delay: 480ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="123"
+              y="105"
+            />
+            <text
+              x="150"
+              y="125"
+            >
+              c5
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            data-mine="true"
+            style="animation-delay: 660ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="233"
+              y="25"
+            />
+            <text
+              x="260"
+              y="45"
+            >
+              Nf3
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            data-mine="true"
+            style="animation-delay: 840ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="233"
+              y="105"
+            />
+            <text
+              x="260"
+              y="125"
+            >
+              Nf3
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            style="animation-delay: 1020ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="343"
+              y="3"
+            />
+            <text
+              x="370"
+              y="23"
+            >
+              Nc6
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            style="animation-delay: 1200ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="343"
+              y="47"
+            />
+            <text
+              x="370"
+              y="67"
+            >
+              Nf6
+            </text>
+          </g>
+          <g
+            class="tree-sketch-move"
+            style="animation-delay: 1380ms;"
+          >
+            <rect
+              height="30"
+              rx="15"
+              width="54"
+              x="343"
+              y="105"
+            />
+            <text
+              x="370"
+              y="125"
+            >
+              d6
+            </text>
+          </g>
+        </svg>
+        <div
+          class="welcome-rating"
+        >
+          <h2
+            id="welcome-rating"
+          >
+            What’s your rating?
+          </h2>
+          <div
+            aria-labelledby="welcome-rating"
+            class="welcome-choices"
+            role="group"
+          >
+            <button
+              aria-pressed="false"
+              class="welcome-choice"
+              type="button"
+            >
+              <img
+                alt=""
+                src="/src/shared/pieces/wP.svg"
+              />
+              New to Chess
+            </button>
+            <button
+              aria-pressed="false"
+              class="welcome-choice"
+              type="button"
+            >
+              <img
+                alt=""
+                src="/src/shared/pieces/wN.svg"
+              />
+              Under 800
+            </button>
+            <button
+              aria-pressed="false"
+              class="welcome-choice"
+              type="button"
+            >
+              <img
+                alt=""
+                src="/src/shared/pieces/wR.svg"
+              />
+              800–1500
+            </button>
+            <button
+              aria-pressed="false"
+              class="welcome-choice"
+              type="button"
+            >
+              <img
+                alt=""
+                src="/src/shared/pieces/wQ.svg"
+              />
+              1500+
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+`;

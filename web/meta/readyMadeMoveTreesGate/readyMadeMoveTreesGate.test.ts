@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { parsePgn } from '../../src/elements/readyMadeMoveTrees/elements/parsePgn/parsePgn';
+import { parsePgn } from '../../src/shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
 import { Side } from '../../src/shared/Side/Side';
 import { moveTreeProblems } from './readyMadeMoveTreesGate';
 
@@ -7,6 +7,7 @@ const KING_AND_PAWN = '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1';
 
 const problemsIn = (pgn: string, startFen?: string) =>
   moveTreeProblems({
+    id: 'test',
     name: 'Test tree',
     side: Side.White,
     levels: ['under_800'],
