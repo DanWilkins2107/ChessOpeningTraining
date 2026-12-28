@@ -31,7 +31,7 @@ const renderOnRouter = (folderId: string | null = null) => {
             moves: [COMMENTED_E4],
             line: ['e4', 'e5'],
           }}
-          onRemoveLine={async () => 'saved'}
+          onRemoveLines={async () => 'saved'}
           onClose={onClose}
         />
       ),
@@ -86,6 +86,31 @@ it('creates a tree of the line in the same folder, then offers to stay', async (
   fireEvent.click(screen.getByRole('button', { name: 'Stay here' }));
   expect(onClose).toHaveBeenCalledOnce();
   expect(router.state.location.pathname).toBe('/');
+});
+
+it('stores the current position as the start without the earlier moves', async () => {
+  // Given a signed-in user, starting a new tree after 1. e4 e5 at knight odds
+  const author = await createTestUser();
+  await author.signIn();
+  renderOnRouter();
+
+  // When they leave out the earlier moves, move the later ones and create it
+  fireEvent.click(
+    screen.getByRole('switch', { name: 'Include earlier moves' }),
+  );
+  fireEvent.click(
+    screen.getByRole('switch', {
+      name: 'Remove later moves from existing move tree',
+    }),
+  );
+  createTree();
+
+  // Then it starts from that position, holding only the later moves
+  await screen.findByRole('button', { name: 'Go to new tree' });
+  expect(await onlyMoveTree()).toMatchObject({
+    moves: [move('Nf3')],
+    start_fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/R1BQKBNR w KQkq e6 0 2',
+  });
 });
 
 it('goes to the new tree', async () => {
