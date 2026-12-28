@@ -3,7 +3,7 @@ import type { NamedItem } from '../NamedItem/NamedItem';
 
 type NamingRow = {
   naming?: NamedItem;
-  modal: boolean;
+  modal?: boolean;
   closed?: NamedItem;
   opening: number;
 };
@@ -13,7 +13,6 @@ const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
 
 export function useNamingRow() {
   const [{ naming, modal, closed, opening }, setRow] = useState<NamingRow>({
-    modal: false,
     opening: 0,
   });
 
@@ -28,10 +27,10 @@ export function useNamingRow() {
       setRow((row) =>
         row.naming === item
           ? { ...row, naming: undefined, closed: item }
-          : // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
-            {
+          : {
               naming: item,
               modal: isSmallScreen(),
+              // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
               opening: row.opening + 1,
             },
       ),
