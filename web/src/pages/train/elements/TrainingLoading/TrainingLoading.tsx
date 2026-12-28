@@ -1,40 +1,20 @@
-import { useQueryClient } from '@tanstack/react-query';
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import { DAILY_TEST_CARD_HEADING } from '../../../../shared/DailyTestCard/DailyTestCard.constants';
-import { DAILY_TEST_QUERY_KEY } from '../../../../shared/dailyTestQuery/dailyTestQuery.constants';
-import type { DailyTestState } from '../../../../shared/DailyTestState/DailyTestState';
 import { HomeCard } from '../../../../shared/HomeCard/HomeCard';
 import { HomeCardFrame } from '../../../../shared/HomeCardFrame/HomeCardFrame';
-import { localDay } from '../../../../shared/localDay/localDay';
 import rook from '../../../../shared/pieces/bR.svg';
 import { Skeleton } from '../../../../shared/Skeleton/Skeleton';
-import { DAILY_TEST_ROUTE_PATH } from '../../../daily-test/router.constants';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../../../train-choose/router.constants';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { dayLabels } from '../TrainingDashboard/elements/BarChart/elements/dayLabels/dayLabels';
-import { rememberedDailyTest } from '../rememberedDailyTest/rememberedDailyTest';
 import './TrainingLoading.css';
 
 const share = (value: number) => ({ '--share': value }) as CSSProperties;
 
-const BARS = [0.45, 0.7, 0.35, 0.6, 0.8, 0.5, 0.65];
+const DAYS_AGO = [6, 5, 4, 3, 2, 1, 0];
 const GRID = [0, 0.25, 0.5, 0.75, 1];
 
-function DailyTestLoading({ status }: { status: DailyTestState['status'] }) {
-  if (status === 'done')
-    return (
-      <section className="daily-test-done">
-        <h2>{DAILY_TEST_CARD_HEADING}</h2>
-        <p>
-          <Skeleton
-            tone="onColour"
-            className="training-loading-text training-loading-score"
-          />
-        </p>
-        <Link to={DAILY_TEST_ROUTE_PATH}>View result</Link>
-      </section>
-    );
+function DailyTestLoading() {
   return (
     <div className="daily-test-waiting">
       <HomeCardFrame
@@ -50,9 +30,6 @@ function DailyTestLoading({ status }: { status: DailyTestState['status'] }) {
             className="training-loading-text training-loading-status"
           />
         </p>
-        {status === 'in_progress' && (
-          <Skeleton tone="onColour" className="training-loading-progress" />
-        )}
         <div className="home-card-actions">
           <Skeleton tone="onColour" className="training-loading-button" />
         </div>
@@ -79,13 +56,10 @@ function ChartLoading({ title, unit }: { title: string; unit?: string }) {
           </div>
         ))}
         <div className="bar-chart-bars">
-          {BARS.map((bar, i) => {
-            const day = dayLabels(BARS.length - 1 - i);
+          {DAYS_AGO.map((daysAgo) => {
+            const day = dayLabels(daysAgo);
             return (
               <div key={day.long} className="bar-chart-column">
-                <div className="training-loading-bar" style={share(bar)}>
-                  <Skeleton className="training-loading-bar-fill" />
-                </div>
                 <span className="bar-chart-day">{day.short}</span>
               </div>
             );
@@ -105,18 +79,13 @@ const STATS = [
 ];
 
 export function TrainingLoading() {
-  const today = localDay(new Date());
-  const cached = useQueryClient()
-    .getQueriesData<DailyTestState>({ queryKey: [DAILY_TEST_QUERY_KEY] })
-    .find(([key, data]) => key[2] === today && data)?.[1];
-
   return (
     <div
       role="status"
       aria-label="Loading training"
       className="training-loading"
     >
-      <DailyTestLoading status={cached?.status ?? rememberedDailyTest()} />
+      <DailyTestLoading />
       <HomeCard
         tone="accent"
         piece="knight"

@@ -19,31 +19,10 @@
   width: 170px;
 }
 
-.training-loading-score {
-  width: 84px;
-}
-
-.training-loading-progress {
-  width: 60%;
-  height: 10px;
-  margin-top: var(--gap-md);
-  border-radius: var(--radius-pill);
-}
-
 .training-loading-button {
   width: 108px;
   height: calc(1lh + 2 * var(--gap-sm));
   border-radius: var(--radius-sm);
-}
-
-.training-loading-bar {
-  width: 24px;
-  height: calc(var(--share) * 100%);
-}
-
-.training-loading-bar-fill {
-  height: 100%;
-  border-radius: 4px 4px 0 0;
 }
 
 .training-loading-number {

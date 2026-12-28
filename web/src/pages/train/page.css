@@ -28,7 +28,7 @@
   animation: home-card-fade-in 0.4s ease-out backwards;
 }
 
-/* The loading bars and lines show at once. */
+/* The empty charts show at once. */
 .training .training-loading * {
   animation-name: none;
 }
