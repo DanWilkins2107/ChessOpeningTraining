@@ -109,13 +109,19 @@ it('offers sign in from the header, on the landing page only', async () => {
   ).not.toBeInTheDocument();
 });
 
-it('goes to sign up from Get Started', async () => {
-  // Given a signed-out visitor on the landing page
-  const memoryRouter = await renderSettledAt('/');
+it.each(['/', ...RATING_LEVELS.map(({ path }) => path)])(
+  'starts and ends %s with a link to sign up',
+  async (path) => {
+    // Given a signed-out visitor
 
-  // When they follow Get Started
-  followLink('Get Started');
+    // When they open that path
+    await renderSettledAt(path);
 
-  // Then they are at sign up
-  expect(pathOf(memoryRouter)).toBe('/sign-up');
-});
+    // Then both Get Started links go to sign up
+    expect(
+      screen
+        .getAllByRole('link', { name: 'Get Started' })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/sign-up', '/sign-up']);
+  },
+);

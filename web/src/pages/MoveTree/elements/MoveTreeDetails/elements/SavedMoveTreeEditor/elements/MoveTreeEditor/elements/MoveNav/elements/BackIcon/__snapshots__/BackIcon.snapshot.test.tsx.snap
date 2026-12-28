@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BackIcon > matches snapshot 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="icon"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M18 4v16L5 12z"
+    />
+  </svg>
+</div>
+`;

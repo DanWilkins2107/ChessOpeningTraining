@@ -140,6 +140,23 @@ it('deletes the current move, stepping back to its parent', () => {
   );
 });
 
+it.each(['Make main line', 'Promote', 'Delete'])(
+  'shuts after %s, moving the focus to its heading',
+  (name) => {
+    // Given the open section, on the sideline 1... c5
+    const tree = [move('e4', move('e5'), move('c5'))];
+    renderTools(editorState(tree, ['e4', 'c5']));
+    fireEvent.click(toolsToggle());
+
+    // When a tool is used
+    fireEvent.click(screen.getByRole('button', { name }));
+
+    // Then only the heading is left, with the focus
+    expect(toolsToggle()).toHaveAttribute('aria-expanded', 'false');
+    expect(toolsToggle()).toHaveFocus();
+  },
+);
+
 it('comments on the current move, keeping the line to come back along', () => {
   // Given 1. e4 e5 2. Nf3, back on 1. e4
   const held = renderTools(editorState(ITALIAN, ['e4', 'e5', 'Nf3'], 1));
@@ -150,7 +167,8 @@ it('comments on the current move, keeping the line to come back along', () => {
     target: { value: 'Best by test' },
   });
 
-  // Then e4 has it, and the board hasn't moved
+  // Then e4 has it, the board hasn't moved and the section is still open
+  expect(toolsToggle()).toHaveAttribute('aria-expanded', 'true');
   expect(held.state).toEqual(
     editorState(
       [{ ...ITALIAN[0]!, comment: 'Best by test' }],

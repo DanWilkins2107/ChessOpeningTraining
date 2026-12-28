@@ -123,17 +123,6 @@ it('disables forward and to end with nothing to come', () => {
   expect(screen.getByRole('button', { name: 'Back' })).toBeEnabled();
 });
 
-it.each([
-  ['To start', '⏮'],
-  ['Back', '◀'],
-  ['Forward', '▶'],
-  ['To end', '⏭'],
-])('shows %s as %s', (label, icon) => {
-  renderMoveNav();
-
-  expect(screen.getByRole('button', { name: label })).toHaveTextContent(icon);
-});
-
 it('stops the page scrolling on a key it uses', () => {
   renderMoveNav();
 
