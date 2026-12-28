@@ -2335,12 +2335,12 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="f8, black bishop"
+              aria-label="f8"
               class="board-square board-square-dark"
               role="gridcell"
             />
             <div
-              aria-label="g8, black knight"
+              aria-label="g8"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -2439,7 +2439,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="f6"
+              aria-label="f6, black knight"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2476,7 +2476,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="c5"
+              aria-label="c5, black bishop"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2580,12 +2580,12 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="c3"
+              aria-label="c3, white pawn"
               class="board-square board-square-dark"
               role="gridcell"
             />
             <div
-              aria-label="d3"
+              aria-label="d3, white pawn"
               class="board-square board-square-light"
               role="gridcell"
             />
@@ -2632,12 +2632,12 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
               role="gridcell"
             />
             <div
-              aria-label="c2, white pawn"
+              aria-label="c2"
               class="board-square board-square-light"
               role="gridcell"
             />
             <div
-              aria-label="d2, white pawn"
+              aria-label="d2"
               class="board-square board-square-dark"
               role="gridcell"
             />
@@ -2770,6 +2770,16 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             </div>
           </div>
         </div>
+        <svg
+          class="move-mark"
+          data-correct="true"
+          style="left: 50%; top: 62.5%;"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M4 8.5 7 11.5 12 5"
+          />
+        </svg>
         <img
           alt=""
           class="board-piece"
@@ -2793,18 +2803,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
           class="board-piece"
           src="/src/shared/pieces/bK.svg"
           style="transform: translate(400%, 0%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/bB.svg"
-          style="transform: translate(500%, 0%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/bN.svg"
-          style="transform: translate(600%, 0%);"
         />
         <img
           alt=""
@@ -2863,6 +2861,18 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         <img
           alt=""
           class="board-piece"
+          src="/src/shared/pieces/bN.svg"
+          style="transform: translate(500%, 200%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/bB.svg"
+          style="transform: translate(200%, 300%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
           src="/src/shared/pieces/bP.svg"
           style="transform: translate(400%, 300%);"
         />
@@ -2881,6 +2891,18 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
         <img
           alt=""
           class="board-piece"
+          src="/src/shared/pieces/wP.svg"
+          style="transform: translate(200%, 500%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
+          src="/src/shared/pieces/wP.svg"
+          style="transform: translate(300%, 500%);"
+        />
+        <img
+          alt=""
+          class="board-piece"
           src="/src/shared/pieces/wN.svg"
           style="transform: translate(500%, 500%);"
         />
@@ -2895,18 +2917,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
           class="board-piece"
           src="/src/shared/pieces/wP.svg"
           style="transform: translate(100%, 600%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/wP.svg"
-          style="transform: translate(200%, 600%);"
-        />
-        <img
-          alt=""
-          class="board-piece"
-          src="/src/shared/pieces/wP.svg"
-          style="transform: translate(300%, 600%);"
         />
         <img
           alt=""
