@@ -19,8 +19,6 @@
 /* Slower than when you play, so each move can be followed. */
 .train-section-board {
   --board-piece-time: 350ms;
-  display: grid;
-  gap: var(--gap-md);
 }
 
 @media (width <= 760px) {

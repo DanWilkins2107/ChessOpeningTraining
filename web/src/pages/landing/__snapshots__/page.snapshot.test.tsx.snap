@@ -888,13 +888,6 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
           style="transform: translate(700%, 700%);"
         />
       </div>
-      <p
-        class="line-feedback"
-        data-tone="idle"
-        role="status"
-      >
-        Play the move from your move tree.
-      </p>
     </div>
   </section>
   <section

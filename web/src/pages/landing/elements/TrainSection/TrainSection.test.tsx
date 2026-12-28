@@ -45,7 +45,10 @@ const demoSquare = (name: string) =>
 
 const demoBoard = () => demoSquare('a1').closest('[inert]')!;
 
-const feedback = () => demoBoard().querySelector('.line-feedback')?.textContent;
+const marks = () =>
+  [...demoBoard().querySelectorAll('.move-mark')].map((mark) =>
+    mark.getAttribute('data-correct') === 'true' ? 'tick' : 'cross',
+  );
 
 // A timer only sets the next one once React has rendered, so this goes in steps
 // no longer than the shortest frame.
@@ -75,7 +78,7 @@ it('waits on the first mode until the board is well on screen', () => {
   expect(disconnect).not.toHaveBeenCalled();
 });
 
-it('plays the opponent’s move, then says how you did', () => {
+it('plays the opponent’s move, then marks yours', () => {
   // Given the section on screen
   renderOnScreen();
 
@@ -84,19 +87,19 @@ it('plays the opponent’s move, then says how you did', () => {
   expect(demoSquare('c5')).toHaveAccessibleName('c5');
   playFor(100);
 
-  // Then the opponent's bishop comes out, with the next move yours to find
+  // Then the opponent's bishop comes out, with nothing marked
   expect(demoSquare('c5')).toHaveAccessibleName(/bishop/i);
-  expect(feedback()).toBe('Play the move from your move tree.');
+  expect(marks()).toEqual([]);
 
-  // And your knight move is wrong
+  // And your knight move gets a cross
   playFor(1500);
   expect(demoSquare('c3')).toHaveAccessibleName(/knight/i);
-  expect(feedback()).toBe('Wrong move, try again');
+  expect(marks()).toEqual(['cross']);
 
-  // And your second try is right
+  // And your second try gets a tick
   playFor(1500 + 900);
   expect(demoSquare('c3')).toHaveAccessibleName(/pawn/i);
-  expect(feedback()).toBe('Correct');
+  expect(marks()).toEqual(['tick']);
 });
 
 it('opens each mode in turn, brings back the missed move, then repeats', () => {
@@ -135,7 +138,6 @@ it('repeats a mode you open, starting from its first position', () => {
   // Then the board starts it, and keeps to it
   expect(openModes()).toEqual([OPPONENTS_MOVES]);
   expect(demoSquare('e5')).toHaveAccessibleName('e5');
-  expect(feedback()).toBe('What does Black play here?');
   playFor(OPPONENTS_MOVES_MS - 100);
   expect(demoSquare('e5')).toHaveAccessibleName(/pawn/i);
   playFor(100);
@@ -186,7 +188,7 @@ it('shows each mode’s last position, and never moves, with reduced motion', ()
   openMode(OPPONENTS_OPTIONS);
   expect(openModes()).toEqual([OPPONENTS_OPTIONS]);
   expect(demoSquare('d6')).toHaveAccessibleName(/pawn/i);
-  expect(feedback()).toBe('Correct');
+  expect(marks()).toEqual(['tick']);
   expect(vi.getTimerCount()).toBe(0);
 });
 

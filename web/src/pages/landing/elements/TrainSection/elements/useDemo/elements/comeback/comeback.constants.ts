@@ -15,6 +15,10 @@ export const COMEBACK: Comeback = {
   frames: [
     { line: 'e4 e5 Nf3 Nc6 Bc4', ms: 1400 },
     { line: 'e4 e5 Nf3 Nc6 Bc4 Bc5', ms: 1500 },
-    { line: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3', ms: 2600, answer: 'right' },
+    {
+      line: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3',
+      ms: 2600,
+      answer: { square: 'c3', correct: true },
+    },
   ],
 };
