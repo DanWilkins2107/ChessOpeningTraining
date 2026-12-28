@@ -26,7 +26,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const isMoveTreesRequest = (input: RequestInfo | URL) =>
+const isSavedMoveTreesRequest = (input: RequestInfo | URL) =>
   String(input).includes('/rest/v1/rpc/get_repertoire');
 
 const loadingMoveTrees = () =>
@@ -479,7 +479,9 @@ it("shows loading, not the previous user's move trees, when the user changes", a
   // mock-reason: the local server answers too fast to see the loading state
   // in between. Other requests are sent for real.
   vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
-    isMoveTreesRequest(input) ? new Promise(() => {}) : realFetch(input, init),
+    isSavedMoveTreesRequest(input)
+      ? new Promise(() => {})
+      : realFetch(input, init),
   );
 
   // When a different user signs in
