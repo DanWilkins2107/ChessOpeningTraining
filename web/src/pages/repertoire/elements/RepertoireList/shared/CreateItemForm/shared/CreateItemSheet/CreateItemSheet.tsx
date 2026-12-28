@@ -22,7 +22,7 @@ export function CreateItemSheet({
   children,
 }: CreateItemSheetProps) {
   const titleId = useId();
-  const folderId = useId();
+  const folderLineId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -30,14 +30,14 @@ export function CreateItemSheet({
       ref={dialog}
       titleId={titleId}
       // Ignored by browsers when there's no folder to name.
-      detailId={folderId}
+      detailId={folderLineId}
       locked={pending}
       onClose={onCancel}
     >
       <h2 id={titleId} className="create-item-sheet-title">
         {title}
       </h2>
-      <SheetFolder id={folderId} name={folderName} />
+      <SheetFolder id={folderLineId} name={folderName} />
       <SheetForm
         name={name}
         pending={pending}
