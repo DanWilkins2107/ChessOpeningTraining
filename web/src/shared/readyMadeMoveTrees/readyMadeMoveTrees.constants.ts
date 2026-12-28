@@ -88,18 +88,26 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
   },
 ];
 
-// TODO 86c434b2 2027-02-25: replace these placeholders with the real endgames.
 export const ENDGAMES: ReadyMadeMoveTree[] = [
   {
     id: 'king_and_pawn',
     name: 'King and pawn v king',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
-    startFen: '8/4k3/8/8/4K3/4P3/8/8 w - - 0 1',
+    startFen: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1',
     moves: parsePgn(`
-      1. Ke5 {Face their king, so it has to give way.}
-      Kd7 (1... Kf7 2. Kd6 {Step forward on the side they left.} Ke8 3. Ke6)
-      2. Kf6 {Step forward on the side they left.} Ke8 3. Ke6
+      1. Ke6 {The king goes in front of its pawn. The kings now face each other
+        with Black to move, so Black has to step aside. We call this taking the
+        opposition.}
+      Kd8
+        (1... Kf8 2. Kd7 {Black went right, so go left. The king now guards the
+          pawn's path.}
+        Kf7 3. e5 {Now the pawn can run.}
+        Kg6 4. e6 Kf6 5. e7 Kf7 6. e8=Q+)
+      2. Kf7 {Black went left, so go right. The king now guards the pawn's
+        path.}
+      Kd7 3. e5 {Now the pawn can run.}
+      Kd8 4. e6 Kc7 5. e7 Kd7 6. e8=Q+
     `),
   },
   {
@@ -108,10 +116,20 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     side: Side.White,
     // Not offered at any level yet.
     levels: [],
-    startFen: 'Q7/8/8/6K1/8/8/3kp3/8 w - - 0 1',
+    startFen: '8/Q7/8/6K1/8/8/2k1p3/8 w - - 0 1',
     moves: parsePgn(`
-      1. Qd5+ {Check, so Black has no time to promote.}
-      Kc2 (1... Ke1 2. Kf4) 2. Qe4+ Kd2 3. Qd4+
+      1. Qe3 {Attack the pawn, so Black's king has to defend it.}
+      Kd1 2. Qd3+ {This check forces the black king to block their own pawn.}
+      Ke1 3. Kf4 {Black is blocking their own pawn, so there's time to bring your
+        king closer.}
+      Kf2
+        (3... Kf1 4. Qf3+ {Attack the pawn again, and Black's king has to block it.}
+        Ke1 5. Ke3 {Blocked again, so bring your king closer.})
+      4. Qf3+ {Attack the pawn again, and Black's king has to block it.}
+      Ke1 5. Ke3 {Blocked again, so bring your king closer.}
+      Kd1 6. Qxe2+ {One thing to note is that this only works against b, d, e, or
+        g pawns. We won't get into the details, but against a, c, f, or h pawns,
+        Black has stalemate tricks they can use.}
     `),
   },
   {
@@ -119,11 +137,26 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     name: 'Winning with rook and pawn v rook',
     side: Side.White,
     levels: ['over_1500'],
-    startFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
+    startFen: '2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1',
     moves: parsePgn(`
-      1. Rd1+ {Push their king away from your pawn.}
-      Ke7 (1... Ke8 2. Rd4 Ra1 3. Kc7)
-      2. Rd4 {Put your rook here to block checks later.} Ra1 3. Kc7
+      1. Re1+ {Pushes the black king further from the pawn.}
+      Kf7
+        (1... Kd6 2. Kd8 {If Black tries to get closer to the pawn, they block the
+          d-file, and your king can step out without being checked by the rook.}
+        Rc2 3. c8=Q Rxc8+ 4. Kxc8)
+      2. Re4 {We move our rook to the fourth rank. We call this building the
+        bridge. From this position, we give the king an escape route where the
+        rook can help it block the checks from the opposition rook.}
+      Rb1 3. Kd7 Rd1+ 4. Kc6 Rc1+ 5. Kd6 {The king walks towards the black
+        rook, until White's rook can block a check.}
+      Rd1+
+        (5... Rc2 6. Re5 {Black stopped checking, so the rook heads for c5 to
+          block the c-file.}
+        Rd2+ 7. Rd5 {The bridge again, one rank higher.}
+        Rxd5+ 8. Kxd5 Ke7 9. c8=Q)
+      6. Kc5 Rc1+ 7. Rc4 {The bridge is complete: the rook blocks the last
+        check, and the pawn promotes.}
+      Rxc4+ 8. Kxc4 Ke7 9. c8=Q
     `),
   },
 ];
