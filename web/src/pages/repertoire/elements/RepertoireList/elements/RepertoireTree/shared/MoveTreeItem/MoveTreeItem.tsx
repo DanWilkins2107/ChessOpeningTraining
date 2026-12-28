@@ -2,6 +2,7 @@ import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';
+import { LearnedMeter } from '../../../../../../../../shared/LearnedMeter/LearnedMeter';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
 import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -64,6 +65,7 @@ export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
             to={generatePath(MOVE_TREE_ROUTE_PATH, { moveTreeId: id })}
           >
             <MoveTreeName name={name} side={side} />
+            <LearnedMeter name={name} />
           </Link>
         </RepertoireRow>
       </MoveTreeRowEditor>

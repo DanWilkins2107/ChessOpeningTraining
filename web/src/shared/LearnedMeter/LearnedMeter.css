@@ -1,0 +1,59 @@
+.learned-meter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gap-sm);
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.learned-meter-track {
+  width: 6rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.learned-meter-fill {
+  display: block;
+  width: calc(var(--share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.learned-meter-value {
+  min-width: 6.25rem;
+  text-align: right;
+}
+
+/* Phones keep the name readable: a short bar and the bare number. */
+@media (max-width: 760px) {
+  .learned-meter-track {
+    width: 2.5rem;
+  }
+
+  .learned-meter-word {
+    display: none;
+  }
+
+  .learned-meter-value {
+    min-width: 2.75rem;
+  }
+}
+
+.learned-meter + .tick {
+  margin-left: var(--gap-sm);
+}
+
+/* The Repertoire list's rows also hold a menu and a handle, so no bar. */
+@media (max-width: 760px) {
+  .repertoire-row .learned-meter-track {
+    display: none;
+  }
+}

@@ -8,6 +8,7 @@ import { TRAIN_CHOOSE_ROUTE_PATH } from '../../../train-choose/router.constants'
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { BarChart } from './elements/BarChart/BarChart';
 import { DailyTestPanel } from './elements/DailyTestPanel/DailyTestPanel';
+import { LearnedPanel } from './elements/LearnedPanel/LearnedPanel';
 import { trainingHistoryQuery } from './elements/trainingHistoryQuery/trainingHistoryQuery';
 import { TrainingStats } from './elements/TrainingStats/TrainingStats';
 import './TrainingDashboard.css';
@@ -40,6 +41,7 @@ export function TrainingDashboard() {
           label: 'Train everything',
         }}
       />
+      <LearnedPanel />
       <div className="training-charts">
         <BarChart
           tone="accent"
