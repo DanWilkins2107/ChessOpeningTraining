@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the line picker, which uses it through deriveExercises.
 import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
 
 export const branchingPaths = (

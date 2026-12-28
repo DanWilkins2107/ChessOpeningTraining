@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file -- b91f8908 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../useAuthenticatedUser/useAuthenticatedUser';
 import { supabase } from '../../supabase';

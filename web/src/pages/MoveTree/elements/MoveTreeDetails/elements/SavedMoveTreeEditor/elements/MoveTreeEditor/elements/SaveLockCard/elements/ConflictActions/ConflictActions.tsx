@@ -1,11 +1,26 @@
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
 
-type ConflictActionsProps = { busy: boolean; onOverwrite: () => void };
+type ConflictActionsProps = {
+  busy: boolean;
+  onOverwrite: () => void;
+  stopCountingAsUnsaved: () => void;
+};
 
-export function ConflictActions({ busy, onOverwrite }: ConflictActionsProps) {
+export function ConflictActions({
+  busy,
+  onOverwrite,
+  stopCountingAsUnsaved,
+}: ConflictActionsProps) {
   return (
     <>
-      <Button disabled={busy} onClick={() => window.location.reload()}>
+      <Button
+        disabled={busy}
+        onClick={() => {
+          // Or the browser would ask about leaving with unsaved edits.
+          stopCountingAsUnsaved();
+          window.location.reload();
+        }}
+      >
         Load the other version
       </Button>
       <Button

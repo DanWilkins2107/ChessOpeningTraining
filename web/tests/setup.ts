@@ -4,9 +4,20 @@ import { fakeCloudflare } from './fakeCloudflare';
 // jsdom doesn't lay pages out, so it has no scrollIntoView.
 Element.prototype.scrollIntoView = () => {};
 
-// jsdom has no modal dialogs.
+// Nor can it tell what's on screen.
+Object.defineProperty(window, 'IntersectionObserver', {
+  value: class {
+    observe() {}
+    disconnect() {}
+  },
+  configurable: true,
+  writable: true,
+});
+
+// jsdom has no modal dialogs. Browsers focus the first control on opening one.
 HTMLDialogElement.prototype.showModal = function () {
   this.open = true;
+  this.querySelector<HTMLElement>('button, input')?.focus();
 };
 HTMLDialogElement.prototype.close = function () {
   this.open = false;

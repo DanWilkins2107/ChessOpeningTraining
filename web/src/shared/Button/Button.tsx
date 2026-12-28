@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import './Button.css';
 
 const VARIANT_CLASS = {
@@ -8,6 +9,7 @@ const VARIANT_CLASS = {
 } as const;
 
 type ButtonProps = {
+  ref?: Ref<HTMLButtonElement>;
   disabled: boolean;
   // For a button that turns off just after it's pressed: disabled would drop
   // keyboard focus. Looks the same, but onClick still runs, so the caller
@@ -20,6 +22,7 @@ type ButtonProps = {
 };
 
 export function Button({
+  ref,
   disabled,
   'aria-disabled': ariaDisabled,
   variant = 'primary',
@@ -29,6 +32,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
+      ref={ref}
       className={VARIANT_CLASS[variant]}
       type={onClick ? 'button' : 'submit'}
       disabled={disabled}

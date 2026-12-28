@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { Board } from '../../../../../../../../elements/Board/Board';
+import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
+import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
 import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
@@ -18,7 +20,6 @@ import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
@@ -37,20 +38,24 @@ export function MoveTreeEditor({
   fetchVersion,
   refetch,
 }: MoveTreeEditorProps) {
-  const { name, side } = moveTree;
+  const { name, side, start_fen: startFen } = moveTree;
   const {
     state,
     setState,
     line,
     position,
+    capError,
     lock,
     retrySave,
     overwriteSaved,
     revertToSaved,
-  } = useEditorState(saved, save, fetchVersion);
+    stopCountingAsUnsaved,
+    isUnsaved,
+    saveNow,
+  } = useEditorState(saved, save, fetchVersion, startFen);
   const locked = lock !== undefined;
   const play = (move: string | PartialMove) =>
-    setState((current) => playInEditor(current, move));
+    setState((current) => playInEditor(current, move, startFen));
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
@@ -61,7 +66,7 @@ export function MoveTreeEditor({
     <MoveTreeLayout
       fullHeightPanel
       board={
-        <div className="move-tree-editor-board">
+        <>
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <Board
@@ -83,10 +88,16 @@ export function MoveTreeEditor({
               onRetry={retrySave}
               onRevert={revertToSaved}
               onOverwrite={overwriteSaved}
+              stopCountingAsUnsaved={stopCountingAsUnsaved}
             />
           </EditorBoardRow>
           <MoveNav state={state} setState={setState} />
-        </div>
+          <CapErrorNotice
+            error={capError.shownCapError}
+            onDismiss={capError.dismiss}
+          />
+          <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
+        </>
       }
     >
       <MoveTreePanel
@@ -105,12 +116,13 @@ export function MoveTreeEditor({
               <MoveList
                 state={state}
                 setState={setState}
+                startFen={startFen}
                 onEditComment={editComment}
               />
             </>
           ) : undefined
         }
-        book={<BookPanel line={line} onPlay={play} />}
+        book={<BookPanel line={line} startFen={startFen} onPlay={play} />}
         engine={
           <EnginePanel fen={fen} engine={engine} onHoverLine={setHoveredLine} />
         }
