@@ -98,16 +98,21 @@ export async function createTestUser({
   };
 }
 
+export async function userWithEmail(email: string) {
+  const { data, error } = await adminClient.auth.admin.generateLink({
+    type: 'magiclink',
+    email,
+  });
+  if (error) throw error;
+  return data.user;
+}
+
 export function registerSignUpEmail() {
   const email = `test-${crypto.randomUUID()}@example.test`;
 
   afterAll(async () => {
-    const { data, error } = await adminClient.auth.admin.generateLink({
-      type: 'magiclink',
-      email,
-    });
-    if (error) throw error;
-    const deleted = await adminClient.auth.admin.deleteUser(data.user.id);
+    const { id } = await userWithEmail(email);
+    const deleted = await adminClient.auth.admin.deleteUser(id);
     if (deleted.error) throw deleted.error;
   });
 
