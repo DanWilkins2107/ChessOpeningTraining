@@ -1,6 +1,6 @@
-import { IconButton } from '../IconButton/IconButton';
-import { PencilIcon } from './elements/PencilIcon/PencilIcon';
-import { useRefocus } from '../useRefocus/useRefocus';
+import { IconButton } from '../../../../../../../../../../../../shared/IconButton/IconButton';
+import { PencilIcon } from '../../../../../../../../../../../../shared/PencilIcon/PencilIcon';
+import { useRefocus } from '../../../../../../../../../../../../shared/useRefocus/useRefocus';
 
 type RenameButtonProps = {
   name: string;

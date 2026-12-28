@@ -1,11 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react';
 
-export async function renameMoveTree(from: string, to: string) {
-  fireEvent.click(
-    await screen.findByRole('button', { name: `Rename ${from}` }),
-  );
+export function submitMoveTreeRename(name: string) {
   fireEvent.change(screen.getByLabelText('Move tree name'), {
-    target: { value: to },
+    target: { value: name },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 }

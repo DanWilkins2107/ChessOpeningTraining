@@ -1,0 +1,25 @@
+.confirm-delete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-sm);
+  padding: var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--danger-surface);
+}
+
+.confirm-delete-text {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.confirm-delete-actions {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+.confirm-delete-error {
+  flex-basis: 100%;
+}

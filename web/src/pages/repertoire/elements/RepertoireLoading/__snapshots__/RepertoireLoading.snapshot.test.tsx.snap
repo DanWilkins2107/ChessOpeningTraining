@@ -7,6 +7,7 @@ exports[`RepertoireLoading > matches snapshot 1`] = `
   >
     <h2
       class="repertoire-header-title"
+      tabindex="-1"
     >
       Move trees
     </h2>
