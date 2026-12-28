@@ -19,7 +19,8 @@ type ExercisePromptProps = {
   feedback: LineFeedbackProps | undefined;
   onShowMove: () => void;
   onNext: () => void;
-  nextLabel?: string;
+  /** For when what follows starts by itself. */
+  hideNext?: boolean;
   /** Sits between the feedback and the button. */
   note?: ReactNode;
   /** Sits below the button. */
@@ -34,7 +35,7 @@ export function ExercisePrompt({
   feedback,
   onShowMove,
   onNext,
-  nextLabel = 'Next exercise',
+  hideNext = false,
   note,
   after,
 }: ExercisePromptProps) {
@@ -58,9 +59,9 @@ export function ExercisePrompt({
       <LineFeedback tone={message.tone} text={message.text} />
       {note}
       {/* React keeps the same button element, and so its keyboard focus. */}
-      {complete ? (
+      {complete && hideNext ? null : complete ? (
         <Button disabled={false} onClick={onNext}>
-          {nextLabel}
+          Next exercise
         </Button>
       ) : (
         <Button

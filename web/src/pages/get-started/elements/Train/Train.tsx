@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
@@ -15,6 +15,9 @@ import { WORDING } from './wording';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import './Train.css';
 
+// Long enough to see the last move land and the result.
+const LEAVE_AFTER_MS = 1500;
+
 type TrainProps = {
   level: RatingLevel;
   tree: ReadyMadeMoveTree;
@@ -23,7 +26,8 @@ type TrainProps = {
 
 export function Train({ level, tree, onNext }: TrainProps) {
   const [params] = useSearchParams();
-  const words = WORDING[params.get('wording') === 'b' ? 'b' : 'a'];
+  const asked = params.get('wording');
+  const words = WORDING[asked === 'b' || asked === 'c' ? asked : 'a'];
   const [planned] = useState(() => exercisesFor(tree, level));
   const [exercises] = useState(() => planned.map(({ play }) => play));
   const session = useExerciseSession(exercises);
@@ -32,10 +36,17 @@ export function Train({ level, tree, onNext }: TrainProps) {
     () => linePosition(moves, play.startFen),
     [moves, play.startFen],
   );
-  const { us } = words[planned[index].kind];
   const last = index === exercises.length - 1;
-  const next = last ? undefined : words[planned[index + 1].kind];
+  const next = planned[index + 1]?.kind;
   const complete = state === 'complete';
+  const finished = last && complete;
+
+  // The last exercise has no button: it goes straight on to signing up.
+  useEffect(() => {
+    if (!finished) return;
+    const timer = setTimeout(onNext, LEAVE_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [finished, onNext]);
 
   return (
     <div className="first-training">
@@ -69,23 +80,18 @@ export function Train({ level, tree, onNext }: TrainProps) {
             state={state}
             feedback={session.feedback}
             onShowMove={session.onShowMove}
-            onNext={last ? onNext : session.onNext}
-            nextLabel={last ? 'Finish' : 'Next exercise'}
+            onNext={session.onNext}
+            hideNext={last}
             after={
               <Link to={SIGN_UP_ROUTE_PATH} className="first-training-skip">
                 Skip to sign up
               </Link>
             }
             note={
-              complete && (
-                <div className="first-training-note">
-                  <p className="first-training-reason">{us}</p>
-                  {next && (
-                    <p className="first-training-next">
-                      <strong>Next: {next.name}.</strong> {next.why}
-                    </p>
-                  )}
-                </div>
+              complete &&
+              next &&
+              next !== 'line' && (
+                <p className="first-training-note">{words[next]}</p>
               )
             }
           />

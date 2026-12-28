@@ -8,20 +8,10 @@
   max-width: calc(100dvh - var(--header-height) - 9rem);
 }
 
-.first-training-reason {
+.first-training-note {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.first-training-note {
-  display: grid;
-  gap: var(--gap-sm);
-}
-
-.first-training-next {
-  color: var(--ink-muted);
+  line-height: 1.45;
 }
 
 .first-training-skip {
