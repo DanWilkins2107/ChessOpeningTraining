@@ -20,7 +20,7 @@ export function SignIn() {
   const user = useUser();
   const [searchParams] = useSearchParams();
   const notice = signOutNotice(searchParams);
-  const tree = pickedMoveTree(searchParams);
+  const pickedTree = pickedMoveTree(searchParams);
 
   if (sendsUserOn(user, notice)) {
     return <Navigate to={safeReturnPath(searchParams.get('next'))} replace />;
@@ -34,7 +34,9 @@ export function SignIn() {
       </PageCardLink>
       <p className="sign-in-switch">
         No account?{' '}
-        <Link to={withPickedMoveTree(SIGN_UP_ROUTE_PATH, tree)}>Sign up</Link>
+        <Link to={withPickedMoveTree(SIGN_UP_ROUTE_PATH, pickedTree)}>
+          Sign up
+        </Link>
       </p>
     </PageCard>
   );

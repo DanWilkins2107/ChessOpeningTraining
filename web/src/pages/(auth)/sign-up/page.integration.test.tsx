@@ -117,8 +117,8 @@ it('signs up a new email and asks them to check it', async () => {
 it('keeps the first picked move tree on the unconfirmed account', async () => {
   // Given a visitor who signed up with a picked move tree
   await signUpAt('/sign-up?tree=italian', pickedTreeEmail);
-  const signedUp = await userWithEmail(pickedTreeEmail);
-  expect(signedUp.user_metadata).toMatchObject({
+  const userAfterFirstSignUp = await userWithEmail(pickedTreeEmail);
+  expect(userAfterFirstSignUp.user_metadata).toMatchObject({
     picked_move_tree_id: 'italian',
   });
 
@@ -128,9 +128,9 @@ it('keeps the first picked move tree on the unconfirmed account', async () => {
   await signUpAt('/sign-up?tree=caro_kann', pickedTreeEmail);
 
   // Then the account still has the first tree
-  const again = await userWithEmail(pickedTreeEmail);
-  expect(again.id).toBe(signedUp.id);
-  expect(again.user_metadata).toMatchObject({
+  const userAfterSecondSignUp = await userWithEmail(pickedTreeEmail);
+  expect(userAfterSecondSignUp.id).toBe(userAfterFirstSignUp.id);
+  expect(userAfterSecondSignUp.user_metadata).toMatchObject({
     picked_move_tree_id: 'italian',
   });
 });

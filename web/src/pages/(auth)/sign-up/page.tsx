@@ -12,7 +12,7 @@ import './page.css';
 export function SignUp() {
   const user = useUser();
   const [searchParams] = useSearchParams();
-  const tree = pickedMoveTree(searchParams);
+  const pickedTree = pickedMoveTree(searchParams);
   const [signedUpEmail, setSignedUpEmail] = useState<string>();
 
   if (user) return <Navigate to="/" replace />;
@@ -20,10 +20,12 @@ export function SignUp() {
 
   return (
     <PageCard heading="Sign up">
-      <SignUpForm tree={tree} onSignedUp={setSignedUpEmail} />
+      <SignUpForm pickedTree={pickedTree} onSignedUp={setSignedUpEmail} />
       <p className="sign-up-switch">
         Have an account?{' '}
-        <Link to={withPickedMoveTree(SIGN_IN_ROUTE_PATH, tree)}>Sign in</Link>
+        <Link to={withPickedMoveTree(SIGN_IN_ROUTE_PATH, pickedTree)}>
+          Sign in
+        </Link>
       </p>
     </PageCard>
   );

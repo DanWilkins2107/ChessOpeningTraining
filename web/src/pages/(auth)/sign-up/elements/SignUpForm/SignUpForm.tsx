@@ -12,11 +12,11 @@ import { supabase } from '../../../../../supabase';
 import { signUpErrorMessage } from './elements/signUpErrorMessage/signUpErrorMessage';
 
 type SignUpFormProps = {
-  tree?: ReadyMadeMoveTree;
+  pickedTree?: ReadyMadeMoveTree;
   onSignedUp: (email: string) => void;
 };
 
-export function SignUpForm({ tree, onSignedUp }: SignUpFormProps) {
+export function SignUpForm({ pickedTree, onSignedUp }: SignUpFormProps) {
   const [pending, setPending] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string>();
   const [error, setError] = useState<string>();
@@ -36,7 +36,7 @@ export function SignUpForm({ tree, onSignedUp }: SignUpFormProps) {
         emailRedirectTo: window.location.origin,
         // Kept on the account, so it's there whichever device they confirm on.
         // Users can edit this, so check the ID again when reading it.
-        data: tree && { picked_move_tree_id: tree.id },
+        data: pickedTree && { picked_move_tree_id: pickedTree.id },
       },
     });
     setPending(false);
