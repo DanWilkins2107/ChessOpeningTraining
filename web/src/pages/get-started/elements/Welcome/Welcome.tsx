@@ -1,5 +1,5 @@
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
-import type { RatingLevel } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import type { RatingLevel } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { TreeSketch } from './elements/TreeSketch/TreeSketch';
 import './Welcome.css';
 

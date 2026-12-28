@@ -25,50 +25,50 @@ exports[`RatingPicker > matches snapshot 1`] = `
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/under-800"
+          href="/new-to-chess"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wP.svg"
           />
-          Under 800
+          New to Chess
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/800-1200"
+          href="/under-800"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wN.svg"
           />
-          800–1200
+          Under 800
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/1200-1700"
+          href="/800-1500"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wR.svg"
           />
-          1200–1700
+          800–1500
         </a>
         <a
           class="rating-picker-choice"
           data-discover="true"
-          href="/1700-plus"
+          href="/1500-plus"
         >
           <img
             alt=""
             class="rating-picker-piece"
             src="/src/shared/pieces/wQ.svg"
           />
-          1700+
+          1500+
         </a>
         <a
           aria-label="Clear your rating"
