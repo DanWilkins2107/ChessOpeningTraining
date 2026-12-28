@@ -6,6 +6,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildRepertoireFolder } from '../../../../../../../../shared/RepertoireFolder/RepertoireFolder.builder.test';
 import { buildRepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { FolderItem } from './FolderItem';
+import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -171,6 +172,114 @@ it.each([{ button: 'New folder in London' }, { button: 'London' }])(
     expect(row).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
     expect(screen.getByLabelText('Folder name')).toHaveFocus();
+  },
+);
+
+it.each([
+  { label: 'Rename', opened: () => screen.queryByLabelText('Folder name') },
+  {
+    label: 'Delete',
+    opened: () => screen.queryByRole('group', { name: 'Delete London?' }),
+  },
+])('swaps its row for $label, and back on Escape', ({ label, opened }) => {
+  // Given a folder whose New folder row was opened and closed
+  renderFolder([jobava]);
+  const newFolder = screen.getByRole('button', {
+    name: 'New folder in London',
+  });
+  fireEvent.click(newFolder);
+  fireEvent.click(newFolder);
+
+  // When the action is picked from its menu
+  pickFromRowMenu('London', label);
+
+  // Then it takes the row's place
+  expect(opened()).toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: 'London' }),
+  ).not.toBeInTheDocument();
+
+  // When Escape is pressed
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+
+  // Then the row is back, with focus on the menu's button
+  expect(opened()).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'London' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('button', { name: 'More actions for London' }),
+  ).toHaveFocus();
+});
+
+it('warns what deleting it would take with it', () => {
+  // Given a folder with a subfolder and a move tree
+  renderFolder([jobava]);
+
+  // When Delete is picked
+  pickFromRowMenu('London', 'Delete');
+
+  // Then both are counted
+  expect(
+    screen.getByRole('group', { name: 'Delete London?' }),
+  ).toHaveTextContent(
+    'Delete London and the 1 subfolder and 1 move tree inside? This can’t be undone.',
+  );
+});
+
+it('focuses a create button again after an earlier rename', () => {
+  // Given a folder whose rename was cancelled
+  renderFolder([]);
+  pickFromRowMenu('London', 'Rename');
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+  const newFolder = screen.getByRole('button', {
+    name: 'New folder in London',
+  });
+  fireEvent.click(newFolder);
+
+  // When its New folder row is closed
+  fireEvent.keyDown(screen.getByLabelText('Folder name'), { key: 'Escape' });
+
+  // Then the focus goes to New folder, not the menu
+  expect(newFolder).toHaveFocus();
+});
+
+it('focuses a create button when its row outlasts a rename', () => {
+  // Given a New folder row left open during a cancelled rename
+  renderFolder([]);
+  const newFolderButton = () =>
+    screen.getByRole('button', { name: 'New folder in London' });
+  fireEvent.click(newFolderButton());
+  pickFromRowMenu('London', 'Rename');
+  fireEvent.keyDown(screen.getByDisplayValue('London'), { key: 'Escape' });
+
+  // When the New folder row is closed
+  const newFolderInput = screen.getByLabelText('Folder name');
+  newFolderInput.focus();
+  fireEvent.keyDown(newFolderInput, { key: 'Escape' });
+
+  // Then the focus goes to New folder
+  expect(newFolderButton()).toHaveFocus();
+});
+
+it.each([
+  { label: 'New folder', field: 'Folder name' },
+  { label: 'New move tree', field: 'Move tree name' },
+])(
+  'keeps a half-typed name when $label is picked again',
+  ({ label, field }) => {
+    // Given a half-typed name in a row opened from the menu
+    renderFolder([]);
+    pickFromRowMenu('London', label);
+    fireEvent.change(screen.getByLabelText(field), {
+      target: { value: 'Side' },
+    });
+    screen.getByRole('button', { name: 'London' }).focus();
+
+    // When the same item is picked again
+    pickFromRowMenu('London', label);
+
+    // Then the name is still there, ready to type
+    expect(screen.getByLabelText(field)).toHaveValue('Side');
+    expect(screen.getByLabelText(field)).toHaveFocus();
   },
 );
 
