@@ -1,7 +1,7 @@
 .tree-card {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-xs);
+  gap: var(--gap-md);
   width: 100%;
   height: 100%;
   padding: var(--gap-md);
@@ -29,6 +29,18 @@
   transform: scale(0.98);
 }
 
+.tree-card-board {
+  flex: none;
+}
+
+.tree-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  min-width: 0;
+}
+
 .tree-card-kind {
   color: var(--accent);
   font-size: var(--text-sm);
@@ -45,6 +57,25 @@
   margin-top: auto;
   color: var(--ink-muted);
   font-size: var(--text-md);
+}
+
+@media (max-width: 760px) {
+  .tree-card {
+    flex-direction: row;
+    padding: var(--gap-sm);
+  }
+
+  .tree-card-board {
+    width: 8.5rem;
+  }
+
+  .tree-card-text {
+    justify-content: center;
+  }
+
+  .tree-card-side {
+    margin-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

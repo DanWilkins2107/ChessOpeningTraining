@@ -15,15 +15,22 @@ const SQUARES = RANKS.flatMap((rank) =>
   })),
 );
 
-/** A picture of the position at the end of a tree's main line. */
-export function MiniBoard({ tree }: { tree: ReadyMadeMoveTree }) {
+type MiniBoardProps = {
+  tree: ReadyMadeMoveTree;
+  // How far into the main line to go. Left out, it goes to the end.
+  movesShown?: number;
+};
+
+/** A picture of a position on a tree's main line. */
+export function MiniBoard({ tree, movesShown }: MiniBoardProps) {
   const placement = readPlacement(
-    linePosition(mainLine(tree.moves), tree.startFen).value,
+    linePosition(mainLine(tree.moves).slice(0, movesShown), tree.startFen)
+      .value,
   );
   const squares = tree.side === Side.Black ? [...SQUARES].reverse() : SQUARES;
 
   return (
-    <div className="mini-board" aria-hidden="true">
+    <span className="mini-board" aria-hidden="true">
       {squares.map(({ name, dark }) => {
         const piece = placement.get(name);
         return (
@@ -32,7 +39,7 @@ export function MiniBoard({ tree }: { tree: ReadyMadeMoveTree }) {
           </span>
         );
       })}
-    </div>
+    </span>
   );
 }
 
