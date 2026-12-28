@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
-import { Board } from '../../../../../../../../elements/Board/Board';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
+import { EditorBoard } from './elements/EditorBoard/EditorBoard';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -18,7 +18,6 @@ import { useCommentEditing } from './elements/useCommentEditing/useCommentEditin
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
-import { useBoardSettings } from '../../../../../../../../shared/useBoardSettings/useBoardSettings';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import './MoveTreeEditor.css';
@@ -60,7 +59,6 @@ export function MoveTreeEditor({
     setState((current) => playInEditor(current, move, startFen));
   const fen = position.value;
   const engine = useStockfish(fen);
-  const { animatePieces, showMoveHints } = useBoardSettings();
   const [hoveredLine, setHoveredLine] = useState<number>();
   const { toolsOpen, toggleTools, commentInput, editComment } =
     useCommentEditing(setState, locked);
@@ -72,11 +70,9 @@ export function MoveTreeEditor({
         <div className="move-tree-editor-board">
           <MoveTreeTitle id={id} name={name} refetch={refetch} />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
-            <Board
+            <EditorBoard
               position={position}
               orientation={side}
-              animatePieces={animatePieces}
-              showMoveHints={showMoveHints}
               onMove={locked ? undefined : play}
             >
               <MoveArrows
@@ -85,7 +81,7 @@ export function MoveTreeEditor({
                 hoveredLine={hoveredLine}
                 orientation={side}
               />
-            </Board>
+            </EditorBoard>
             <SaveLockCard
               lock={lock}
               onRetry={retrySave}
