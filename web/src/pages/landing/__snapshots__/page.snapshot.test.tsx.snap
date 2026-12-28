@@ -5369,5 +5369,64 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
       general version
     </p>
   </section>
+  <section
+    class="closing-section"
+    data-seen="false"
+  >
+    <h2>
+      Start your chess learning journey today
+    </h2>
+    <a
+      class="closing-section-link"
+      data-discover="true"
+      href="/sign-up"
+    >
+      Get Started
+    </a>
+    <div
+      class="closing-section-pieces"
+    >
+      <img
+        alt=""
+        src="/src/shared/pieces/wR.svg"
+        style="animation-delay: 0ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wN.svg"
+        style="animation-delay: 70ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wB.svg"
+        style="animation-delay: 140ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wQ.svg"
+        style="animation-delay: 210ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wK.svg"
+        style="animation-delay: 280ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wB.svg"
+        style="animation-delay: 350ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wN.svg"
+        style="animation-delay: 420ms;"
+      />
+      <img
+        alt=""
+        src="/src/shared/pieces/wR.svg"
+        style="animation-delay: 490ms;"
+      />
+    </div>
+  </section>
 </div>
 `;
