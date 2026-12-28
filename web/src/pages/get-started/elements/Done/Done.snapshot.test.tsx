@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { OPENINGS } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { OPENINGS } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { Done } from './Done';
 
 describe('Done', () => {

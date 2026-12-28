@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { authSettled } from '../../../tests-shared/authSettled';
 import {
@@ -17,11 +23,14 @@ import {
 import {
   registerSignUpEmail,
   registerTestUser,
+  userWithEmail,
 } from '../../../tests-shared/testUser';
 import { supabase } from '../../../supabase';
 
 const existing = registerTestUser();
 const newEmail = registerSignUpEmail();
+const pickedTreeEmail = registerSignUpEmail();
+const unknownTreeEmail = registerSignUpEmail();
 const strongPassword = `Aa1!${crypto.randomUUID()}`;
 
 afterEach(() => {
@@ -41,6 +50,13 @@ function unmetRules() {
     .getAllByRole('listitem')
     .map((item) => item.textContent)
     .filter((text) => !text?.endsWith('(done)'));
+}
+
+async function signUpAt(path: string, email: string) {
+  await renderSettledAt(path);
+  submitCredentials(signUpButton(), { email, password: strongPassword });
+  await screen.findByRole('heading', { name: 'Check your email' });
+  cleanup();
 }
 
 it('sends a signed-in user home', async () => {
@@ -96,6 +112,38 @@ it('signs up a new email and asks them to check it', async () => {
       emailRedirectTo: window.location.origin,
     },
   });
+});
+
+it('keeps the first picked move tree on the unconfirmed account', async () => {
+  // Given a visitor who signed up with a picked move tree
+  await signUpAt('/sign-up?tree=italian', pickedTreeEmail);
+  const userAfterFirstSignUp = await userWithEmail(pickedTreeEmail);
+  expect(userAfterFirstSignUp.user_metadata).toMatchObject({
+    picked_move_tree_id: 'italian',
+  });
+
+  // When they sign up again with another tree before confirming, once Supabase's
+  // one-second gap between emails to an account has passed
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  await signUpAt('/sign-up?tree=caro_kann', pickedTreeEmail);
+
+  // Then the account still has the first tree
+  const userAfterSecondSignUp = await userWithEmail(pickedTreeEmail);
+  expect(userAfterSecondSignUp.id).toBe(userAfterFirstSignUp.id);
+  expect(userAfterSecondSignUp.user_metadata).toMatchObject({
+    picked_move_tree_id: 'italian',
+  });
+});
+
+it('signs up without a move tree when the URL names an unknown one', async () => {
+  // Given a sign up link naming no ready-made move tree
+
+  // When a visitor signs up from it
+  await signUpAt('/sign-up?tree=nonsense', unknownTreeEmail);
+
+  // Then their account has no tree
+  const { user_metadata } = await userWithEmail(unknownTreeEmail);
+  expect(user_metadata).not.toHaveProperty('picked_move_tree_id');
 });
 
 it('treats an already registered email the same as a new one', async () => {
@@ -225,6 +273,17 @@ it('links to sign in', async () => {
 
   // Then they are at sign in
   expect(pathOf(memoryRouter)).toBe('/sign-in');
+});
+
+it('keeps the picked move tree when switching to sign in', async () => {
+  // Given a signed-out visitor on sign up, with a picked move tree
+  const memoryRouter = await renderSettledAt('/sign-up?tree=italian');
+
+  // When they follow the sign in link
+  fireEvent.click(screen.getByRole('link', { name: 'Sign in' }));
+
+  // Then sign in has the tree too
+  expect(pathOf(memoryRouter)).toBe('/sign-in?tree=italian');
 });
 
 it('keeps sign up disabled until the captcha passes', async () => {

@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveNavButtons > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Move navigation"
+    class="move-nav"
+    role="group"
+  >
+    <button
+      aria-label="To start"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="move-nav-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M3 5h2.5v14H3zM14 5v14l-8-7zM22 5v14l-8-7z"
+        />
+      </svg>
+    </button>
+    <button
+      aria-label="Back"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="move-nav-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M18 4v16L5 12z"
+        />
+      </svg>
+    </button>
+    <button
+      aria-label="Forward"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="move-nav-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M6 4v16l13-8z"
+        />
+      </svg>
+    </button>
+    <button
+      aria-label="To end"
+      class="move-nav-button"
+      disabled=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="move-nav-icon"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M21 5h-2.5v14H21zM10 5v14l8-7zM2 5v14l8-7z"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+`;
