@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { wait } from '../../../../tests-shared/playBoard';
 import { setReducedMotion } from '../../../../tests-shared/setReducedMotion';
 import {
-  created,
+  observerCreated,
   disconnect,
   fakeIntersectionObserver,
   observe,
@@ -71,7 +71,7 @@ it('waits on the first mode until the board is well on screen', () => {
   expect(openModes()).toEqual([PLAY]);
   expect(demoSquare('c5')).toHaveAccessibleName('c5');
   expect(observe).toHaveBeenCalledExactlyOnceWith(demoBoard());
-  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
+  expect(observerCreated).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 

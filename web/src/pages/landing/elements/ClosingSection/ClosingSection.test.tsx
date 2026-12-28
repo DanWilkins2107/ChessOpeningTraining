@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
-  created,
+  observerCreated,
   disconnect,
   fakeIntersectionObserver,
   observe,
@@ -34,7 +34,7 @@ it('keeps the pieces down until the section is well on screen', () => {
   // Then the pieces stay down, and it keeps watching
   expect(section()).toHaveAttribute('data-seen', 'false');
   expect(observe).toHaveBeenCalledExactlyOnceWith(section());
-  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
+  expect(observerCreated).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 

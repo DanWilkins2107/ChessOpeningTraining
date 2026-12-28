@@ -5,7 +5,7 @@ type Callback = (entries: { isIntersecting: boolean }[]) => void;
 
 export const observe = vi.fn();
 export const disconnect = vi.fn();
-export const created = vi.fn();
+export const observerCreated = vi.fn();
 
 let callback: Callback;
 
@@ -21,7 +21,7 @@ export const fakeIntersectionObserver = () =>
       disconnect = disconnect;
       constructor(onChange: Callback, options?: IntersectionObserverInit) {
         callback = onChange;
-        created(options);
+        observerCreated(options);
       }
     },
   );
