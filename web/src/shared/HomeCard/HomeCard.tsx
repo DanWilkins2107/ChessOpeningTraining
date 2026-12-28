@@ -19,7 +19,7 @@ type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
   piece: keyof typeof PIECES;
   heading: string;
-  stats: string[];
+  stats: ReactNode[];
   action: Action;
   secondaryAction?: Action;
   children?: ReactNode;
@@ -41,8 +41,8 @@ export function HomeCard({
       heading={heading}
       watermark={<img src={src} alt="" className={className} />}
     >
-      {stats.map((stat) => (
-        <p key={stat} className="home-card-stat">
+      {stats.map((stat, i) => (
+        <p key={i} className="home-card-stat">
           {stat}
         </p>
       ))}

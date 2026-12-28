@@ -13,3 +13,32 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The skeleton already shows the cards, so only what was loading fades in. */
+.training .home-card {
+  --home-card-fade-in: none;
+}
+
+.training .home-card .home-card-stat,
+.training .daily-test-waiting .home-card-actions,
+.training .daily-test-done p,
+.training .training-stats dd,
+.training .bar-chart-bar,
+.training .bar-chart-tick-label {
+  animation: home-card-fade-in 0.4s ease-out backwards;
+}
+
+/* The loading bars and lines show at once. */
+.training .training-loading * {
+  animation-name: none;
+}
+
+.training .training-loading .skeleton {
+  animation-name: skeleton-shimmer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training * {
+    animation: none !important;
+  }
+}
