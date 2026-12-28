@@ -13,8 +13,12 @@ describe('EditingTools', () => {
       <EditingTools
         state={editorState(tree, ['e4', 'e5'])}
         setState={() => {}}
-        open
-        onToggle={() => {}}
+        visibility={{ open: true, onToggle: () => {} }}
+        newTreeDialog={{
+          open: false,
+          onOpenChange: () => {},
+          onRemoveLine: async () => 'saved',
+        }}
         moveTree={{
           name: 'Italian',
           side: 'white',

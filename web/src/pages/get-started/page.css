@@ -10,3 +10,8 @@
   max-width: 36rem;
   margin-inline: auto;
 }
+
+/* Its cards need more room than the other steps. */
+.get-started-step[data-step='pick'] {
+  max-width: none;
+}

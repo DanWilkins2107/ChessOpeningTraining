@@ -15,18 +15,14 @@ export function TrainingExercises() {
   );
   const { trees, exercises } = useExercises(combinedTrees);
   const { trainMove, outOfSync } = useTrainMove(chosenTrees);
-  // TODO ffd90721 2027-02-25: include own splits once their design is agreed.
-  const trainableExercises = exercises.filter(
-    ({ type }) => type !== 'ownSplit',
-  );
 
   if (outOfSync) return <TrainSessionLoading />;
-  return trainableExercises.length === 0 ? (
+  return exercises.length === 0 ? (
     <NothingToTrain hasMoveTrees={chosenTrees.length > 0} />
   ) : (
     <ExerciseSession
       trees={trees}
-      exercises={trainableExercises}
+      exercises={exercises}
       onScore={(move) => void trainMove(move)}
     />
   );
