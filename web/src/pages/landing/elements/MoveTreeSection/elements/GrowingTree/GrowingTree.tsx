@@ -30,9 +30,9 @@ export function GrowingTree({
   return (
     <svg
       className="growing-tree"
-      viewBox="0 0 480 325"
+      viewBox="0 0 480 200"
       role="img"
-      aria-label="A move tree: your 1.e4, their replies, and your answer to each"
+      aria-label="A move tree: 1.e4 e5 2.Nf3, then two replies and your answer to each"
     >
       {moves.map(({ col, y, previousMoveIndex }, i) => {
         if (previousMoveIndex === undefined) return null;

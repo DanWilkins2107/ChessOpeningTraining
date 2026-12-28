@@ -3,33 +3,33 @@
 exports[`GrowingTree > matches snapshot part way through growing 1`] = `
 <div>
   <svg
-    aria-label="A move tree: your 1.e4, their replies, and your answer to each"
+    aria-label="A move tree: 1.e4 e5 2.Nf3, then two replies and your answer to each"
     class="growing-tree"
     role="img"
-    viewBox="0 0 480 325"
+    viewBox="0 0 480 200"
   >
     <path
-      d="M36 163 C87 163 87 85 138 85"
+      d="M36 100 C87 100 87 100 138 100"
       data-lit="true"
       pathLength="1"
     />
     <path
-      d="M138 85 C189 85 189 85 240 85"
+      d="M138 100 C189 100 189 100 240 100"
       data-lit="true"
       pathLength="1"
     />
     <path
-      d="M240 85 C291 85 291 35 342 35"
+      d="M240 100 C291 100 291 40 342 40"
       data-lit="false"
       pathLength="1"
     />
     <path
-      d="M342 35 C393 35 393 35 444 35"
+      d="M342 40 C393 40 393 40 444 40"
       data-lit="false"
       pathLength="1"
     />
     <path
-      d="M240 85 C291 85 291 135 342 135"
+      d="M240 100 C291 100 291 160 342 160"
       data-lit="true"
       pathLength="1"
     />
@@ -43,12 +43,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="3"
-        y="144"
+        y="81"
       />
       <text
         font-size="19"
         x="36"
-        y="169.5"
+        y="106.5"
       >
         e4
       </text>
@@ -63,12 +63,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="105"
-        y="66"
+        y="81"
       />
       <text
         font-size="19"
         x="138"
-        y="91.5"
+        y="106.5"
       >
         e5
       </text>
@@ -83,12 +83,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="207"
-        y="66"
+        y="81"
       />
       <text
         font-size="19"
         x="240"
-        y="91.5"
+        y="106.5"
       >
         Nf3
       </text>
@@ -103,12 +103,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="309"
-        y="16"
+        y="21"
       />
       <text
         font-size="19"
         x="342"
-        y="41.5"
+        y="46.5"
       >
         Nc6
       </text>
@@ -123,12 +123,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="411"
-        y="16"
+        y="21"
       />
       <text
         font-size="19"
         x="444"
-        y="41.5"
+        y="46.5"
       >
         Bc4
       </text>
@@ -143,12 +143,12 @@ exports[`GrowingTree > matches snapshot part way through growing 1`] = `
         rx="19"
         width="66"
         x="309"
-        y="116"
+        y="141"
       />
       <text
         font-size="19"
         x="342"
-        y="141.5"
+        y="166.5"
       >
         Nf6
       </text>

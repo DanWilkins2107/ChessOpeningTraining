@@ -796,10 +796,10 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
       class="move-tree-section-tree"
     >
       <svg
-        aria-label="A move tree: your 1.e4, their replies, and your answer to each"
+        aria-label="A move tree: 1.e4 e5 2.Nf3, then two replies and your answer to each"
         class="growing-tree"
         role="img"
-        viewBox="0 0 480 325"
+        viewBox="0 0 480 200"
       >
         <g
           data-current="true"
@@ -811,12 +811,12 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
             rx="19"
             width="66"
             x="3"
-            y="144"
+            y="81"
           />
           <text
             font-size="19"
             x="36"
-            y="169.5"
+            y="106.5"
           >
             e4
           </text>

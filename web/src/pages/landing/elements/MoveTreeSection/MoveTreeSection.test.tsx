@@ -11,11 +11,9 @@ import {
 } from '../../tests-shared/fakeIntersectionObserver';
 import { MoveTreeSection } from './MoveTreeSection';
 
-const FULL_TREE = 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nxe5 c5 Nf3 d6 d4 e6 d4 d5 Nc3'.split(
-  ' ',
-);
-// One for each move, and one for each of the 3 times the board goes back.
-const GROWING_STEPS = FULL_TREE.length + 3;
+const FULL_TREE = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'Nxe5'];
+// One for each move, and one for the board going back to the split.
+const GROWING_STEPS = FULL_TREE.length + 1;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -69,7 +67,7 @@ it('grows one move at a time once on screen, playing each on the board', () => {
   reportOnScreen(false, true);
 
   // When your first move has been up for its time
-  wait(399);
+  wait(599);
   expect(shownMoves()).toEqual(['e4']);
   wait(1);
 
@@ -79,7 +77,7 @@ it('grows one move at a time once on screen, playing each on the board', () => {
   expect(demoSquare('e5')).toHaveAccessibleName(/pawn/i);
 
   // And your answer follows sooner
-  wait(299);
+  wait(499);
   expect(shownMoves()).toEqual(['e4', 'e5']);
   wait(1);
   expect(shownMoves()).toEqual(['e4', 'e5', 'Nf3']);
@@ -89,11 +87,11 @@ it('goes back to the earlier move before adding another reply to it', () => {
   // Given a tree with its first line built
   render(<MoveTreeSection />);
   reportOnScreen(true);
-  for (const ms of [400, 300, 400, 300]) wait(ms);
+  for (const ms of [600, 500, 600, 500]) wait(ms);
   expect(shownMoves()).toEqual(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']);
 
   // When the line has been up for its time
-  wait(400);
+  wait(600);
 
   // Then the board goes back to the move they'll reply to
   expect(shownMoves()).toHaveLength(5);
@@ -101,7 +99,7 @@ it('goes back to the earlier move before adding another reply to it', () => {
   expect(currentMoves()).toEqual(['Nf3']);
 
   // And their other reply joins from there
-  wait(349);
+  wait(499);
   expect(shownMoves()).toHaveLength(5);
   wait(1);
   expect(litMoves()).toEqual(['e4', 'e5', 'Nf3', 'Nf6']);
@@ -121,11 +119,11 @@ it('holds the finished tree, then grows it again from the start', () => {
   expect(currentMoves()).toEqual([]);
 
   // And it stays up for a while before starting again
-  wait(1499);
+  wait(1999);
   expect(shownMoves()).toEqual(FULL_TREE);
   wait(1);
   expect(shownMoves()).toEqual(['e4']);
-  wait(400);
+  wait(600);
   expect(shownMoves()).toEqual(['e4', 'e5']);
 });
 
