@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CreateItemButtons > matches snapshot 1`] = `
+<div>
+  <button
+    class="button button-secondary"
+    type="button"
+  >
+    Cancel
+  </button>
+  <button
+    class="button"
+    type="submit"
+  >
+    Create
+  </button>
+</div>
+`;

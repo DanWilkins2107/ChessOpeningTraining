@@ -26,11 +26,10 @@ it.each([
     // When they open that path
     await renderSettledAt(path);
 
-    // Then every section shows that version, in order
+    // Then every section below the top one shows that version, in order
     expect(
       screen.getAllByText(/ version$/).map((note) => note.textContent),
     ).toEqual([
-      `Top section, ${version} version`,
       `Why should you use ___, ${version} version`,
       `Rest of the page, ${version} version`,
     ]);
@@ -126,15 +125,18 @@ it('offers sign in from the header, on the landing page only', async () => {
 });
 
 it.each(['/', ...RATING_LEVELS.map(({ path }) => path)])(
-  'ends %s with a link to sign up',
+  'starts and ends %s with a link to sign up',
   async (path) => {
     // Given a signed-out visitor
-    const memoryRouter = await renderSettledAt(path);
 
-    // When they follow the Get Started link
-    followLink('Get Started');
+    // When they open that path
+    await renderSettledAt(path);
 
-    // Then they are at sign up
-    expect(pathOf(memoryRouter)).toBe('/sign-up');
+    // Then both Get Started links go to sign up
+    expect(
+      screen
+        .getAllByRole('link', { name: 'Get Started' })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/sign-up', '/sign-up']);
   },
 );
