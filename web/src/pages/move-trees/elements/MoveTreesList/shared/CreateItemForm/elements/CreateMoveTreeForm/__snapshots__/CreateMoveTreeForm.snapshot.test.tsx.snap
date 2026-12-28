@@ -56,8 +56,14 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
         value=""
       />
       <div
-        class="create-move-tree-submit"
+        class="naming-row-actions"
       >
+        <button
+          class="button button-secondary"
+          type="button"
+        >
+          Cancel
+        </button>
         <button
           class="button"
           disabled=""

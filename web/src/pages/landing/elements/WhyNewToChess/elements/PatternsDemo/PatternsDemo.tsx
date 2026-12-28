@@ -8,6 +8,7 @@ import './PatternsDemo.css';
 
 const BEFORE_MOVE_MS = 1100;
 const BETWEEN_MOVES_MS = 900;
+const KEY_MOVE_MS = 2200;
 const AFTER_MOVE_MS = 3400;
 
 export function PatternsDemo({ patterns = PATTERNS }) {
@@ -16,8 +17,10 @@ export function PatternsDemo({ patterns = PATTERNS }) {
     index: 0,
     movesPlayed: reducedMotion ? patterns[0].positions.length - 1 : 0,
   });
-  const { name, text, positions, movedTo, attackedSquares } = patterns[index];
+  const { name, text, positions, movedTo, attackedSquares, keyMove } =
+    patterns[index];
   const played = movesPlayed === positions.length - 1;
+  const onKeyMove = movesPlayed === keyMove?.count;
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -32,10 +35,12 @@ export function PatternsDemo({ patterns = PATTERNS }) {
         ? AFTER_MOVE_MS
         : movesPlayed === 0
           ? BEFORE_MOVE_MS
-          : BETWEEN_MOVES_MS,
+          : onKeyMove
+            ? KEY_MOVE_MS
+            : BETWEEN_MOVES_MS,
     );
     return () => clearTimeout(timer);
-  }, [reducedMotion, index, movesPlayed, played, patterns]);
+  }, [reducedMotion, index, movesPlayed, played, onKeyMove, patterns]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
@@ -48,6 +53,12 @@ export function PatternsDemo({ patterns = PATTERNS }) {
         animatePieces
         showMoveHints={false}
       >
+        {onKeyMove && (
+          <AttackMarks
+            from={keyMove.movedTo}
+            targets={keyMove.attackedSquares}
+          />
+        )}
         {played && <AttackMarks from={movedTo} targets={attackedSquares} />}
       </Board>
       <figcaption>

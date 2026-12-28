@@ -9,13 +9,13 @@ export function Why800To1500() {
         <h2>Why use ChessTrees?</h2>
         <p>
           To reach the next level, you need to know your openings more deeply,
-          and the patterns that stop you throwing away good positions in the
-          middlegame and endgame.
+          as well as the patterns that stop you throwing away good positions in
+          the middlegame and endgame.
         </p>
         <p>
-          ChessTrees helps you learn both. Build them into move trees, and
-          spaced repetition brings each move back for practice just before you
-          forget it.
+          ChessTrees helps you learn both. You&rsquo;ll practise full opening
+          lines, the sacrifices and checkmates that win games, and the endgames
+          that finish them.
         </p>
       </div>
       <PatternsDemo patterns={PATTERNS_800_TO_1500} />

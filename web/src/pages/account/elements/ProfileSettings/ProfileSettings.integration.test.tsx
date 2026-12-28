@@ -334,6 +334,26 @@ it('says so when the setting fails to load', async () => {
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
 
+it('tries again after the settings failed to load on a board', async () => {
+  // Given a user whose saved settings failed to load on a board
+  const failedOnBoard = await createTestUser();
+  await turnOffSettingFor(failedOnBoard, 'animate_pieces');
+  failRequestsTo('/rest/v1/profiles', 'GET');
+  await failedOnBoard.signIn();
+  const memoryRouter = await renderSettledAt('/daily-test');
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load all the settings, try again",
+  );
+
+  // When the server recovers and they open their account page
+  vi.restoreAllMocks();
+  await act(() => memoryRouter.navigate('/account'));
+
+  // Then their saved settings load
+  expect(await loadedToggle()).not.toBeChecked();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 it('turns back on and says so when saving fails', async () => {
   // Given a user on the toggle, and a server that fails the save
   const failing = await createTestUser();

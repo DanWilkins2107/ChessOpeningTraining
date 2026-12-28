@@ -2,10 +2,14 @@ import type { Ref } from 'react';
 import { CreateFolderForm } from './elements/CreateFolderForm/CreateFolderForm';
 import { CreateMoveTreeForm } from './elements/CreateMoveTreeForm/CreateMoveTreeForm';
 import type { NamedItem } from '../NamedItem/NamedItem';
+import type { MoveTreeFolder } from '../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 
 type CreateItemFormProps = {
-  item: NamedItem;
-  folderId: string | null;
+  // Shows nothing without one.
+  item: NamedItem | undefined;
+  // Null is the top level.
+  parentFolder: Pick<MoveTreeFolder, 'id' | 'name'> | null;
+  modal?: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
@@ -13,21 +17,25 @@ type CreateItemFormProps = {
 
 export function CreateItemForm({
   item,
-  folderId,
+  parentFolder,
+  modal = false,
   nameRef,
   onCreated,
   onCancel,
 }: CreateItemFormProps) {
+  if (!item) return null;
   return item === 'folder' ? (
     <CreateFolderForm
-      parentId={folderId}
+      parentFolder={parentFolder}
+      modal={modal}
       nameRef={nameRef}
       onCreated={onCreated}
       onCancel={onCancel}
     />
   ) : (
     <CreateMoveTreeForm
-      folderId={folderId}
+      parentFolder={parentFolder}
+      modal={modal}
       nameRef={nameRef}
       onCreated={onCreated}
       onCancel={onCancel}
