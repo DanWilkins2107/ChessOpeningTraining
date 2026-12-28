@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { move } from '../../tests-shared/moveNode';
+import { move, rated } from '../../tests-shared/moveNode';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
 import { createTestUser } from '../../tests-shared/testUser';
 import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
@@ -22,7 +22,7 @@ it('derives the exercises again when a confidence changes', async () => {
   });
   const line = buildExercise({ path: ['e4'] });
   await waitFor(() =>
-    expect(result.current).toEqual([{ ...line, status: 'unseen' }]),
+    expect(result.current?.exercises).toEqual([{ ...line, status: 'unseen' }]),
   );
 
   // When its confidence reaches the max
@@ -33,8 +33,9 @@ it('derives the exercises again when a confidence changes', async () => {
     );
   });
 
-  // Then its line is finished
+  // Then its line is finished, and its tree holds the new confidence
   await waitFor(() =>
-    expect(result.current).toEqual([{ ...line, status: 'finished' }]),
+    expect(result.current.exercises).toEqual([{ ...line, status: 'finished' }]),
   );
+  expect(result.current.trees[0].white).toEqual([rated(5, 'e4')]);
 });
