@@ -1,4 +1,3 @@
-import { Chess } from 'chess.ts';
 import { useId, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { PIECES } from '../../../../../../../../../../shared/pieces/pieces.constants';
@@ -7,84 +6,28 @@ import { BoardPieces } from '../../../../../../../../../../elements/Board/elemen
 import { BoardSquares } from '../../../../../../../../../../elements/Board/elements/LoadedBoard/elements/BoardSquares/BoardSquares';
 import { FILES } from '../../../../../../../../../../shared/files/files.constants';
 import { DeleteIcon } from '../../../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/DeleteIcon/DeleteIcon';
+import {
+  CASTLING,
+  castlingOffIn,
+  NORMAL_FEN,
+  possibleCastling,
+  RANKS,
+  readBoard,
+  turnOf,
+  writeFen,
+} from './startPosition';
+import type { Placement } from './startPosition';
 import './StartPositionEditor.css';
 
-export const NORMAL_FEN =
-  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
 const PALETTE = {
   [Side.White]: ['K', 'Q', 'R', 'B', 'N', 'P'],
   [Side.Black]: ['k', 'q', 'r', 'b', 'n', 'p'],
 };
 const DRAG_THRESHOLD_PX = 4;
 
-type Placement = Map<string, string>;
-type Turn = 'w' | 'b';
 type Held = { symbol: string; from?: string; x: number; y: number };
 
-const turnOf = (fen: string): Turn => (fen.split(' ')[1] === 'b' ? 'b' : 'w');
-
-function readBoard(fen: string): Placement {
-  const placement: Placement = new Map();
-  for (const [index, row] of fen.split(' ')[0].split('/').entries()) {
-    let file = 0;
-    for (const symbol of row) {
-      if (/\d/.test(symbol)) file += Number(symbol);
-      else placement.set(`${FILES[file++]}${8 - index}`, symbol);
-    }
-  }
-  return placement;
-}
-
-const CASTLING = [
-  { right: 'K', king: 'e1', rook: 'h1', color: 'White', way: 'Kingside' },
-  { right: 'Q', king: 'e1', rook: 'a1', color: 'White', way: 'Queenside' },
-  { right: 'k', king: 'e8', rook: 'h8', color: 'Black', way: 'Kingside' },
-  { right: 'q', king: 'e8', rook: 'a8', color: 'Black', way: 'Queenside' },
-];
-
-// Castling needs the king and rook on their home squares.
-function possibleCastling(placement: Placement) {
-  return CASTLING.filter(({ king, rook, color }) => {
-    const white = color === 'White';
-    return (
-      placement.get(king) === (white ? 'K' : 'k') &&
-      placement.get(rook) === (white ? 'R' : 'r')
-    );
-  }).map(({ right }) => right);
-}
-
-// Every castling move that's possible, less the ones turned off.
-const castlingOf = (placement: Placement, off: string[]) =>
-  possibleCastling(placement)
-    .filter((right) => !off.includes(right))
-    .join('') || '-';
-
-const castlingOffIn = (fen: string) =>
-  possibleCastling(readBoard(fen)).filter(
-    (right) => !fen.split(' ')[2].includes(right),
-  );
-
-function writeFen(placement: Placement, turn: Turn, off: string[]) {
-  const rows = RANKS.map((rank) =>
-    FILES.map((file) => placement.get(`${file}${rank}`) ?? '1')
-      .join('')
-      .replace(/1+/g, (gap) => String(gap.length)),
-  );
-  return `${rows.join('/')} ${turn} ${castlingOf(placement, off)} - 0 1`;
-}
-
-// A typed FEN can allow castling the pieces don't.
-export function tidyFen(fen: string) {
-  const fields = fen.trim().split(' ');
-  fields[2] = castlingOf(readBoard(fen.trim()), castlingOffIn(fen.trim()));
-  return fields.join(' ');
-}
-
-const isFen = (fen: string) => new Chess().validateFen(fen.trim()).valid;
-
 type StartPositionEditorProps = {
-  // May be an invalid FEN while it's being typed.
   fen: string;
   side: Side;
   onChange: (fen: string) => void;
@@ -97,11 +40,9 @@ export function StartPositionEditor({
 }: StartPositionEditorProps) {
   const ids = useId();
   const boardBox = useRef<HTMLDivElement>(null);
-  const [firstFen] = useState(isFen(fen) ? fen.trim() : NORMAL_FEN);
-  const [placement, setPlacement] = useState(() => readBoard(firstFen));
-  const [turn, setTurn] = useState(turnOf(firstFen));
-  const [castlingOff, setCastlingOff] = useState(() => castlingOffIn(firstFen));
-  const [showFen, setShowFen] = useState(!isFen(fen));
+  const [placement, setPlacement] = useState(() => readBoard(fen));
+  const [turn, setTurn] = useState(turnOf(fen));
+  const [castlingOff, setCastlingOff] = useState(() => castlingOffIn(fen));
   // What a tap on the board does: place this piece, or remove one ('bin').
   const [tool, setTool] = useState<string>();
   const [selected, setSelected] = useState<string>();
@@ -110,7 +51,6 @@ export function StartPositionEditor({
 
   const files = side === Side.White ? FILES : [...FILES].reverse();
   const ranks = side === Side.White ? RANKS : [...RANKS].reverse();
-  const other = side === Side.White ? Side.Black : Side.White;
 
   function change(next: Placement, nextTurn = turn, off = castlingOff) {
     setPlacement(next);
@@ -133,16 +73,6 @@ export function StartPositionEditor({
       next.set(to, symbol);
     }
     change(next);
-  }
-
-  function typeFen(text: string) {
-    setFen(text);
-    setSelected(undefined);
-    const typed = text.trim();
-    if (!new Chess().validateFen(typed).valid) return;
-    setPlacement(readBoard(typed));
-    setTurn(turnOf(typed));
-    setCastlingOff(castlingOffIn(typed));
   }
 
   function tapSquare(square: string) {
@@ -220,22 +150,8 @@ export function StartPositionEditor({
 
   const possible = possibleCastling(placement);
 
-  const palette = (color: Side) => (
-    <div className="start-position-palette">
-      {PALETTE[color].map((symbol) => (
-        <button
-          key={symbol}
-          type="button"
-          className="start-position-tool"
-          data-symbol={symbol}
-          aria-label={`Place ${PIECES[symbol].name}`}
-          aria-pressed={tool === symbol}
-          onClick={() => tapTool(symbol)}
-        >
-          <img src={PIECES[symbol].image} alt="" draggable={false} />
-        </button>
-      ))}
-    </div>
+  const palette = [side, side === Side.White ? Side.Black : Side.White].flatMap(
+    (color) => PALETTE[color],
   );
 
   const pieces = [...placement]
@@ -255,7 +171,6 @@ export function StartPositionEditor({
         onPointerUp={drop}
         onPointerCancel={letGo}
       >
-        {palette(other)}
         <div ref={boardBox} className="start-position-board">
           <BoardSquares
             files={files}
@@ -272,7 +187,47 @@ export function StartPositionEditor({
             animate={false}
           />
         </div>
-        {palette(side)}
+        <div className="start-position-palette">
+          {palette.map((symbol) => (
+            <button
+              key={symbol}
+              type="button"
+              className="start-position-tool"
+              data-symbol={symbol}
+              aria-label={`Place ${PIECES[symbol].name}`}
+              aria-pressed={tool === symbol}
+              onClick={() => tapTool(symbol)}
+            >
+              <img src={PIECES[symbol].image} alt="" draggable={false} />
+            </button>
+          ))}
+          <button
+            type="button"
+            className="start-position-tool start-position-remove"
+            aria-label="Remove a piece"
+            title="Remove a piece"
+            aria-pressed={tool === 'bin'}
+            onClick={() => tapTool('bin')}
+          >
+            <DeleteIcon className="start-position-bin" />
+          </button>
+        </div>
+        <div className="start-position-actions">
+          <button
+            type="button"
+            className="start-position-action"
+            onClick={() => change(new Map(), turn, [])}
+          >
+            Clear board
+          </button>
+          <button
+            type="button"
+            className="start-position-action"
+            onClick={() => change(readBoard(NORMAL_FEN), 'w', [])}
+          >
+            Reset
+          </button>
+        </div>
         {dragged && (
           <img
             className="start-position-dragged"
@@ -284,9 +239,6 @@ export function StartPositionEditor({
       </div>
 
       <div className="start-position-controls">
-        <p className="start-position-hint">
-          Drag pieces on or off the board, or tap a piece and then a square.
-        </p>
         <fieldset className="start-position-turn">
           <legend>Next to move</legend>
           {(['w', 'b'] as const).map((value) => (
@@ -333,55 +285,6 @@ export function StartPositionEditor({
             </div>
           ))}
         </fieldset>
-        <div className="start-position-actions">
-          <button
-            type="button"
-            className="start-position-action"
-            aria-pressed={tool === 'bin'}
-            onClick={() => tapTool('bin')}
-          >
-            <DeleteIcon className="start-position-bin" />
-            Remove
-          </button>
-          <button
-            type="button"
-            className="start-position-action"
-            onClick={() => change(new Map(), turn, [])}
-          >
-            Clear
-          </button>
-          <button
-            type="button"
-            className="start-position-action"
-            onClick={() => change(readBoard(NORMAL_FEN), 'w', [])}
-          >
-            Reset
-          </button>
-        </div>
-        <div className="start-position-fen">
-          <button
-            type="button"
-            className="start-position-fen-toggle"
-            aria-expanded={showFen}
-            onClick={() => setShowFen(!showFen)}
-          >
-            {showFen ? 'Hide FEN' : 'Use a FEN instead'}
-          </button>
-          {showFen && (
-            <textarea
-              aria-label="FEN"
-              rows={2}
-              spellCheck={false}
-              autoComplete="off"
-              autoFocus
-              value={fen}
-              onFocus={(event) => event.target.select()}
-              onChange={(event) =>
-                typeFen(event.target.value.replace(/\n/g, ' '))
-              }
-            />
-          )}
-        </div>
       </div>
     </>
   );

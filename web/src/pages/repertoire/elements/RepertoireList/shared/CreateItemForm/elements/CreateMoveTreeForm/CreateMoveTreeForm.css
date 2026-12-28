@@ -12,33 +12,41 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.create-move-tree-start legend {
+  margin-bottom: var(--gap-xs);
+  padding: 0;
   font-weight: 600;
 }
 
-.create-move-tree-toggle {
+.create-move-tree-start label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--gap-sm);
+  cursor: pointer;
+}
+
+.create-move-tree-start input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.create-move-tree-fen {
   padding: var(--gap-sm);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--ink);
   font: inherit;
-  font-weight: 400;
-  cursor: pointer;
-}
-
-.create-move-tree-toggle:hover {
-  background: var(--surface-muted);
-}
-
-.create-move-tree-toggle svg {
-  transform: rotate(90deg);
-}
-
-.create-move-tree-toggle[aria-expanded='true'] svg {
-  transform: rotate(-90deg);
+  font-size: var(--text-md);
+  resize: none;
 }
 
 /* In reach however far the form scrolls */
@@ -60,46 +68,46 @@
   gap: var(--gap-sm);
 }
 
-.create-move-tree-open {
+.create-move-tree {
   --start-position-board: 100%;
 }
 
+.create-move-tree > .start-position-preview {
+  --start-position-board: 11rem;
+}
+
 /* Keeps a focused field clear of the footer */
-.modal:has(.create-move-tree-open) {
+.modal:has(.create-move-tree) {
   scroll-padding: var(--gap-sm) 0 9rem;
 }
 
-@media (width < 48rem) {
-  .create-move-tree-open .create-move-tree-footer {
-    border-top: 1px solid var(--border);
-  }
-}
-
-/* The board opens beside the form, which stays put */
+/* The board sits beside the form, the same size for every start */
 @media (width >= 48rem) {
-  .modal:has(.create-move-tree-open) {
-    width: 48rem;
+  .modal:has(.create-move-tree) {
+    width: 46rem;
   }
 
-  .create-move-tree-open {
-    --start-position-board: min(100%, max(14rem, 100dvh - 12rem));
-
+  .create-move-tree {
     display: grid;
-    grid-template-rows: repeat(4, auto) 1fr auto;
-    grid-template-columns: 1fr 27rem;
+    grid-template-rows: repeat(5, auto) 1fr auto;
+    grid-template-columns: 1fr 24rem;
     column-gap: var(--gap-lg);
   }
 
-  .create-move-tree-open > * {
+  .create-move-tree > * {
     grid-column: 1;
   }
 
-  .create-move-tree-open > .start-position-editor {
-    grid-row: 1 / 7;
+  .create-move-tree > .start-position-editor,
+  .create-move-tree > .start-position-preview {
+    --start-position-board: min(100%, max(14rem, 100dvh - 14rem));
+
+    grid-row: 1 / 8;
     grid-column: 2;
   }
 
-  .create-move-tree-footer {
+  .create-move-tree > .create-move-tree-footer {
+    grid-row: 7;
     margin: 0 0 calc(-1 * var(--gap-md));
     padding: 0 0 var(--gap-md);
   }

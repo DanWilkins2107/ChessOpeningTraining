@@ -1,8 +1,3 @@
-.start-position-hint {
-  color: var(--ink-muted);
-  font-size: var(--text-md);
-}
-
 .start-position-editor {
   display: flex;
   flex-direction: column;
@@ -27,7 +22,7 @@
 
 .start-position-palette {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   width: var(--start-position-board);
   border-radius: var(--radius-sm);
   background: var(--surface-muted);
@@ -56,6 +51,23 @@
   background: var(--highlight);
 }
 
+.start-position-remove {
+  grid-row: 1 / 3;
+  grid-column: 7;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.start-position-remove svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.start-position-remove[aria-pressed='true'] {
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
 .start-position-dragged {
   position: fixed;
   z-index: 3;
@@ -68,7 +80,7 @@
 .start-position-controls {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-sm);
+  gap: var(--gap-md);
 }
 
 .start-position-turn {
@@ -138,50 +150,13 @@
 }
 
 .start-position-actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap-sm);
+  display: flex;
+  justify-content: space-between;
+  width: var(--start-position-board);
 }
 
 .start-position-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gap-xs);
-  padding: var(--gap-xs) var(--gap-sm);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--text-md);
-  cursor: pointer;
-}
-
-.start-position-action svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-.start-position-action:hover {
-  background: var(--surface-muted);
-}
-
-.start-position-action[aria-pressed='true'] {
-  border-color: var(--danger);
-  background: var(--danger-surface);
-  color: var(--danger);
-}
-
-.start-position-fen {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gap-xs);
-}
-
-.start-position-fen-toggle {
-  padding: 0;
+  padding: var(--gap-xs) 0;
   border: none;
   background: none;
   color: var(--accent);
@@ -189,23 +164,4 @@
   font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
-}
-
-.start-position-fen textarea {
-  width: 100%;
-  padding: var(--gap-sm);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--text-md);
-  resize: none;
-}
-
-@media (width >= 48rem) {
-  .start-position-turn legend {
-    float: none;
-    margin-bottom: var(--gap-xs);
-  }
 }

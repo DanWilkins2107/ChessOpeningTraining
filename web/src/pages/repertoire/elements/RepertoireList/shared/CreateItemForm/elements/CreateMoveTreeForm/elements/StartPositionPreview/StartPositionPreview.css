@@ -1,0 +1,20 @@
+.start-position-preview {
+  display: flex;
+  justify-content: center;
+}
+
+.start-position-preview-board {
+  position: relative;
+  align-self: flex-start;
+  width: var(--start-position-board);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* The small board has no room for them beside the pieces */
+@media (width < 48rem) {
+  .start-position-preview-board :is(.board-rank, .board-file) {
+    display: none;
+  }
+}

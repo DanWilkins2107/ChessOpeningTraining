@@ -6,20 +6,24 @@ import { NAME_MAX_LENGTH } from '../../../../../../../../shared/nameMaxLength/na
 import { Side } from '../../../../../../../../shared/Side/Side';
 import { TextInput } from '../../../../../../../../shared/TextInput/TextInput';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import { FolderChevron } from '../../../../../../../../shared/FolderToggle/elements/FolderChevron/FolderChevron';
 import { SidePicker } from '../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/NewTreeTool/elements/NewTreeDialog/elements/NewTreeForm/elements/SidePicker/SidePicker';
 import { Modal } from '../../../../../../../MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/shared/Modal/Modal';
+import { StartPositionEditor } from './elements/StartPositionEditor/StartPositionEditor';
 import {
+  isFen,
   NORMAL_FEN,
-  StartPositionEditor,
   tidyFen,
-} from './elements/StartPositionEditor/StartPositionEditor';
+} from './elements/StartPositionEditor/startPosition';
+import { StartPositionPreview } from './elements/StartPositionPreview/StartPositionPreview';
 import { startFenError } from './elements/startFenError/startFenError';
 import './CreateMoveTreeForm.css';
 
-// Prototype switch: ?start=shown always shows the start position.
-const alwaysShown = () =>
-  new URLSearchParams(window.location.search).get('start') === 'shown';
+const STARTS = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'custom', label: 'Set up a position' },
+  { value: 'fen', label: 'Use a FEN' },
+] as const;
+type Start = (typeof STARTS)[number]['value'];
 
 type CreateMoveTreeFormProps = {
   folderId: string | null;
@@ -36,22 +40,21 @@ export function CreateMoveTreeForm({
   const dialog = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState('');
   const [side, setSide] = useState<Side>(Side.White);
+  const [start, setStart] = useState<Start>('standard');
+  // Kept through a change of option, so nothing set up is lost.
   const [fen, setFen] = useState(NORMAL_FEN);
+  const [typed, setTyped] = useState('');
   const [fenError, setFenError] = useState<string>();
-  const [shown] = useState(alwaysShown);
-  const [open, setOpen] = useState(shown);
-  const start = useRef<HTMLDivElement>(null);
   const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const problem = startFenError(fen);
+    const chosen = { standard: NORMAL_FEN, custom: fen, fen: typed }[start];
+    const problem =
+      chosen.trim() === '' ? 'Enter a FEN.' : startFenError(chosen);
     setFenError(problem);
-    if (problem) {
-      setOpen(true);
-      return;
-    }
-    const startFen = tidyFen(fen);
+    if (problem) return;
+    const startFen = tidyFen(chosen);
     createMoveTree({
       folderId,
       name,
@@ -60,23 +63,15 @@ export function CreateMoveTreeForm({
     });
   }
 
-  function toggle() {
-    setOpen(!open);
-    // On a phone, the board opens below the fold.
-    if (!open)
-      requestAnimationFrame(() =>
-        start.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
-      );
+  function choose(next: Start) {
+    if (next === 'fen') setTyped(fen === NORMAL_FEN ? '' : fen);
+    setStart(next);
+    setFenError(undefined);
   }
 
   return (
     <Modal ref={dialog} titleId={titleId} locked={pending} onClose={onCancel}>
-      <form
-        className={
-          open ? 'create-move-tree create-move-tree-open' : 'create-move-tree'
-        }
-        onSubmit={submit}
-      >
+      <form className="create-move-tree" onSubmit={submit}>
         <h2 id={titleId} className="create-move-tree-title">
           New move tree
         </h2>
@@ -89,22 +84,38 @@ export function CreateMoveTreeForm({
           onChange={setName}
         />
         <SidePicker side={side} onChange={setSide} />
-        <div ref={start} className="create-move-tree-start">
-          <span id={`${titleId}start`}>Start position</span>
-          {!shown && (
-            <button
-              type="button"
-              className="create-move-tree-toggle"
-              aria-describedby={`${titleId}start`}
-              aria-expanded={open}
-              onClick={toggle}
-            >
-              {fen === NORMAL_FEN ? 'Standard' : 'Custom'}
-              <FolderChevron open={false} />
-            </button>
-          )}
-        </div>
-        {open && (
+        <fieldset className="create-move-tree-start">
+          <legend>Start position</legend>
+          {STARTS.map(({ value, label }) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name={`${titleId}start`}
+                checked={start === value}
+                onChange={() => choose(value)}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        {start === 'fen' && (
+          <textarea
+            className="create-move-tree-fen"
+            aria-label="FEN"
+            placeholder="Paste a FEN"
+            rows={2}
+            spellCheck={false}
+            autoComplete="off"
+            value={typed}
+            onChange={(event) => {
+              const text = event.target.value.replace(/\n/g, ' ');
+              setTyped(text);
+              setFenError(undefined);
+              if (isFen(text)) setFen(text.trim());
+            }}
+          />
+        )}
+        {start === 'custom' ? (
           <StartPositionEditor
             fen={fen}
             side={side}
@@ -112,6 +123,11 @@ export function CreateMoveTreeForm({
               setFen(next);
               setFenError(undefined);
             }}
+          />
+        ) : (
+          <StartPositionPreview
+            fen={start === 'fen' ? fen : NORMAL_FEN}
+            side={side}
           />
         )}
         <div className="create-move-tree-footer">
