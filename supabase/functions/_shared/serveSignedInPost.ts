@@ -9,7 +9,7 @@ type Handler = (
   request: Request,
 ) => Promise<Response>;
 
-export const servePost = (handle: Handler) =>
+export const serveSignedInPost = (handle: Handler) =>
   Deno.serve(async (request) => {
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders });

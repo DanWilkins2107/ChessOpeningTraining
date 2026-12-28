@@ -4,13 +4,13 @@ import { admin } from '../_shared/admin.ts';
 import { daySchema } from '../_shared/daySchema.ts';
 import { env } from '../_shared/env.ts';
 import { respond } from '../_shared/respond.ts';
-import { servePost } from '../_shared/servePost.ts';
-import { startDailyTest } from './startDailyTest.ts';
+import { serveSignedInPost } from '../_shared/serveSignedInPost.ts';
+import { startOrResumeDailyTest } from './startOrResumeDailyTest.ts';
 
 const bodySchema = z.object({ day: daySchema });
 
 // Acts as the caller, so row-level security limits it to their rows.
-const callerClient = (request: Request) =>
+const createCallerClient = (request: Request) =>
   createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
@@ -18,12 +18,12 @@ const callerClient = (request: Request) =>
     },
   });
 
-servePost(async (userId, body, request) => {
+serveSignedInPost(async (userId, body, request) => {
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) return respond({ error: parsed.error.message }, 400);
 
-  const test = await startDailyTest(
-    { admin, caller: callerClient(request) },
+  const test = await startOrResumeDailyTest(
+    { admin, callerClient: createCallerClient(request) },
     userId,
     parsed.data.day,
   );

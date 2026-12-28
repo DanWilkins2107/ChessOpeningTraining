@@ -11,14 +11,14 @@ export function pickTestExercises(
 ): Exercise[] {
   const started = exercises.filter(({ status }) => status !== 'unseen');
   const untrained = exercises.filter(({ status }) => status === 'unseen');
-  const order = [
+  const startedThenUntrained = [
     ...weightedShuffle(started, random),
     ...weightedShuffle(untrained, random),
   ];
-  if (order.length === 0) return [];
+  if (startedThenUntrained.length === 0) return [];
   return Array.from(
     { length: LINES_PER_TEST },
-    (_, index) => order[index % order.length],
+    (_, index) => startedThenUntrained[index % startedThenUntrained.length],
   );
 }
 

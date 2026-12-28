@@ -6,17 +6,17 @@ import { pickTestExercises } from './pickTestExercises.ts';
 import type { TestLine } from './TestLine.ts';
 import { toTestLine } from './toTestLine.ts';
 
-type Clients = { admin: SupabaseClient; caller: SupabaseClient };
+type Clients = { admin: SupabaseClient; callerClient: SupabaseClient };
 
-export async function startDailyTest(
-  { admin, caller }: Clients,
+export async function startOrResumeDailyTest(
+  { admin, callerClient }: Clients,
   userId: string,
   day: string,
 ) {
-  const saved = await savedTest(caller, day);
+  const saved = await savedTest(callerClient, day);
   if (saved) return saved;
 
-  const lines = await generateLines(caller);
+  const lines = await generateLines(callerClient);
   if (lines.length === 0) return null;
 
   // Another tab may have saved one since. The first saved stands.
@@ -27,11 +27,11 @@ export async function startDailyTest(
       { onConflict: 'owner_id,day', ignoreDuplicates: true },
     )
     .throwOnError();
-  return savedTest(caller, day);
+  return savedTest(callerClient, day);
 }
 
-async function savedTest(caller: SupabaseClient, day: string) {
-  const { data } = await caller
+async function savedTest(callerClient: SupabaseClient, day: string) {
+  const { data } = await callerClient
     .from('daily_tests')
     .select('day, lines, line_index, move_index, results, score')
     .eq('day', day)
@@ -40,13 +40,15 @@ async function savedTest(caller: SupabaseClient, day: string) {
   return data;
 }
 
-async function generateLines(caller: SupabaseClient): Promise<TestLine[]> {
+async function generateLines(
+  callerClient: SupabaseClient,
+): Promise<TestLine[]> {
   const [{ data: moveTrees }, { data: confidences }] = await Promise.all([
-    caller
+    callerClient
       .from('move_trees')
       .select('id, side, moves, startFen:start_fen')
       .throwOnError(),
-    caller.rpc('get_confidences').throwOnError(),
+    callerClient.rpc('get_confidences').throwOnError(),
   ]);
   const trees = attachConfidences(combineMoveTrees(moveTrees), confidences);
   return pickTestExercises(deriveExercises(trees)).map((exercise) =>

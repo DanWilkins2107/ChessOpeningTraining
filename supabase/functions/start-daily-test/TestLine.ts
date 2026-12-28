@@ -4,8 +4,7 @@ import type { Exercise } from '../../../web/src/shared/Exercise/Exercise.ts';
 export type TestLine =
   | (Exercise & {
       type: 'line' | 'otherColour';
-      // Indexes in path of the moves asked.
-      asked: number[];
+      askedMoveIndexes: number[];
     })
   | (Exercise & {
       type: 'split' | 'ownSplit';

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { expect, it } from 'vitest';
 import type { TestLine } from '../functions/start-daily-test/TestLine';
-import { startDailyTest } from '../functions/start-daily-test/startDailyTest';
+import { startOrResumeDailyTest } from '../functions/start-daily-test/startOrResumeDailyTest';
 import { admin, signedInUser } from './tests-shared/testUsers';
 import { KEY_AT_START } from './tests-shared/positionKeys';
 import { utcDay } from './tests-shared/utcDay';
@@ -29,9 +29,9 @@ async function repertoireOwner(...trees: Tree[]) {
 const startTestFor = (
   { id, client }: { id: string; client: SupabaseClient },
   day = utcDay(),
-) => startDailyTest({ admin, caller: client }, id, day);
+) => startOrResumeDailyTest({ admin, callerClient: client }, id, day);
 
-const storedLines = async (ownerId: string) =>
+const savedTests = async (ownerId: string) =>
   (
     await admin
       .from('daily_tests')
@@ -68,15 +68,15 @@ it("saves and returns ten lines from all the user's trees", async () => {
   expect(lines).toHaveLength(10);
   expect(lines.slice(0, 4)).toEqual(
     expect.arrayContaining([
-      { type: 'line', ...white, asked: [0] },
-      { type: 'otherColour', ...white, asked: [1] },
-      { type: 'line', ...black, asked: [1] },
-      { type: 'otherColour', ...black, asked: [0] },
+      { type: 'line', ...white, askedMoveIndexes: [0] },
+      { type: 'otherColour', ...white, askedMoveIndexes: [1] },
+      { type: 'line', ...black, askedMoveIndexes: [1] },
+      { type: 'otherColour', ...black, askedMoveIndexes: [0] },
     ]),
   );
 
   // And it is stored
-  expect(await storedLines(user.id)).toEqual([{ day: utcDay(), lines }]);
+  expect(await savedTests(user.id)).toEqual([{ day: utcDay(), lines }]);
 });
 
 it('puts exercises the user has trained first', async () => {
@@ -145,7 +145,7 @@ it('gives two tabs starting at once the same test', async () => {
 
   // Then both get the one that is stored
   expect(two).toEqual(one);
-  expect(await storedLines(user.id)).toHaveLength(1);
+  expect(await savedTests(user.id)).toHaveLength(1);
 });
 
 it('starts a separate test each day', async () => {
@@ -161,7 +161,7 @@ it('starts a separate test each day', async () => {
 
   // Then both are stored
   expect(tomorrow?.day).toBe(utcDay(1));
-  expect(await storedLines(user.id)).toHaveLength(2);
+  expect(await savedTests(user.id)).toHaveLength(2);
 });
 
 it("saves nothing when the user has no moves, whatever is in others' trees", async () => {
@@ -174,5 +174,5 @@ it("saves nothing when the user has no moves, whatever is in others' trees", asy
 
   // Then there is none
   expect(test).toBeNull();
-  expect(await storedLines(user.id)).toEqual([]);
+  expect(await savedTests(user.id)).toEqual([]);
 });

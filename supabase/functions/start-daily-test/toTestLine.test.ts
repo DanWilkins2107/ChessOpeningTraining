@@ -29,12 +29,15 @@ it.each([
   ['line', [0, 4]],
   // 1... e5 has an alternative, so it isn't asked.
   ['otherColour', [3]],
-] as const)('stores which moves of a %s are asked', (type, asked) => {
-  expect(toTestLine(combinedTrees, exercise(type, MAIN_LINE))).toEqual({
-    ...exercise(type, MAIN_LINE),
-    asked,
-  });
-});
+] as const)(
+  'stores which moves of a %s are asked',
+  (type, askedMoveIndexes) => {
+    expect(toTestLine(combinedTrees, exercise(type, MAIN_LINE))).toEqual({
+      ...exercise(type, MAIN_LINE),
+      askedMoveIndexes,
+    });
+  },
+);
 
 it.each([
   ['split', ['e4'], ['e5', 'c5']],

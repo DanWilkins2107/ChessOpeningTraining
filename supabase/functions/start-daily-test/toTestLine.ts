@@ -9,13 +9,13 @@ export function toTestLine(
   exercise: Exercise,
 ): TestLine {
   const { type, side, startFen, path } = exercise;
-  const asked = movesToAsk(treeOf(trees, exercise), exercise).map(
+  const askedPaths = movesToAsk(treeOf(trees, exercise), exercise).map(
     (move) => move.path,
   );
   if (type === 'line' || type === 'otherColour') {
-    const indexes = asked.map((upTo) => upTo.length - 1);
-    return { type, side, startFen, path, asked: indexes };
+    const askedMoveIndexes = askedPaths.map((upTo) => upTo.length - 1);
+    return { type, side, startFen, path, askedMoveIndexes };
   }
-  const replies = asked.map((upTo) => upTo[path.length]);
+  const replies = askedPaths.map((upTo) => upTo[path.length]);
   return { type, side, startFen, path, replies };
 }
