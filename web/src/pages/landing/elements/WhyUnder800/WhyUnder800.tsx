@@ -8,12 +8,12 @@ export function WhyUnder800() {
       <div className="why-new-to-chess-text">
         <h2>Why use ChessTrees?</h2>
         <p>
-          You know how to play, but it&rsquo;s easy to lose a piece in the first
-          few moves and spend the rest of the game catching up.
+          ChessTrees will help you learn the patterns you need to know to reach
+          higher rating levels.
         </p>
         <p>
-          Using ChessTrees, you&rsquo;ll learn good opening moves and practise
-          them until you remember them, so you start each game with a plan.
+          That&rsquo;s not just openings. You&rsquo;ll also learn the tactics
+          that win pieces and the checkmates that finish games.
         </p>
       </div>
       <PatternsDemo patterns={UNDER_800_PATTERNS} />
