@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import {
   PROFILE_SETTING_LABELS,
   type ProfileSetting,
-} from '../../../../shared/useProfileSettings/useProfileSettings.constants';
+} from '../useProfileSettings/useProfileSettings.constants';
 import './SettingRow.css';
 
 type SettingRowProps = { setting: ProfileSetting; children?: ReactNode };

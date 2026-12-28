@@ -1,4 +1,4 @@
-import { Skeleton } from '../../../../../../../../shared/Skeleton/Skeleton';
+import { Skeleton } from '../../../../../../shared/Skeleton/Skeleton';
 import './SettingSwitchLoading.css';
 
 export function SettingSwitchLoading() {
