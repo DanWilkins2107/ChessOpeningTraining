@@ -10,7 +10,7 @@ exports[`TrainChooseLoading > matches snapshot 1`] = `
     </h1>
   </header>
   <div
-    aria-label="Loading repertoire"
+    aria-label="Loading move trees"
     role="status"
   >
     <div

@@ -22,11 +22,11 @@ it('shows a protected page while the user is still loading', () => {
   // Given the user not yet loaded
 
   // When the router renders the repertoire
-  renderAt('/repertoire');
+  renderAt('/move-trees');
 
   // Then it shows the page
   expect(
-    screen.getByRole('heading', { name: 'Repertoire' }),
+    screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
 });
 
@@ -35,12 +35,12 @@ it('shows a protected page to a signed-in user', async () => {
   await signIn();
 
   // When the router renders the repertoire and the user loads
-  renderAt('/repertoire');
+  renderAt('/move-trees');
   await authSettled();
 
   // Then it shows the page
   expect(
-    screen.getByRole('heading', { name: 'Repertoire' }),
+    screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
 });
 
@@ -53,9 +53,9 @@ it('lands a signed-in user on the repertoire from the home path', async () => {
   await authSettled();
 
   // Then they are on the repertoire
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(
-    screen.getByRole('heading', { name: 'Repertoire' }),
+    screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
 });
 
@@ -77,13 +77,13 @@ it('opens the repertoire from the header link for a signed-in user', async () =>
   const memoryRouter = renderAt('/account');
   await authSettled();
 
-  // When they follow the Repertoire link
-  fireEvent.click(screen.getByRole('link', { name: 'Repertoire' }));
+  // When they follow the Move trees link
+  fireEvent.click(screen.getByRole('link', { name: 'Move trees' }));
 
   // Then they are on the repertoire page
-  expect(pathOf(memoryRouter)).toBe('/repertoire');
+  expect(pathOf(memoryRouter)).toBe('/move-trees');
   expect(
-    screen.getByRole('heading', { name: 'Repertoire' }),
+    screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
 });
 
@@ -172,10 +172,10 @@ it('shows the header links on a protected page while the user is loading', () =>
   // Given the user not yet loaded
 
   // When the router renders a protected page
-  renderAt('/repertoire');
+  renderAt('/move-trees');
 
   // Then the header links show straight away
-  expect(screen.getByRole('link', { name: 'Repertoire' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Move trees' })).toBeInTheDocument();
   expect(accountLink()).toBeInTheDocument();
 });
 
@@ -189,7 +189,7 @@ it('leaves the header links off a public page, even when signed in', async () =>
 
   // Then neither header link is on offer
   expect(
-    screen.queryByRole('link', { name: 'Repertoire' }),
+    screen.queryByRole('link', { name: 'Move trees' }),
   ).not.toBeInTheDocument();
   expect(
     screen.queryByRole('link', { name: 'Account' }),
@@ -241,12 +241,12 @@ it('sends a signed-out visitor to sign in with their path and query', async () =
   // Given a signed-out visitor
 
   // When they open a protected page with a query
-  const memoryRouter = renderAt('/repertoire?folder=ab12');
+  const memoryRouter = renderAt('/move-trees?folder=ab12');
   await authSettled();
 
   // Then they are at sign in, carrying the path and query
   expect(pathOf(memoryRouter)).toBe(
-    '/sign-in?next=%2Frepertoire%3Ffolder%3Dab12',
+    '/sign-in?next=%2Fmove-trees%3Ffolder%3Dab12',
   );
 });
 

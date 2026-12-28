@@ -33,11 +33,11 @@ it('shows the form while the user is still loading', async () => {
   await confirmed.signIn();
 
   // When sign in renders
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees');
 
   // Then it shows the form without navigating
   expect(signInButton()).toBeInTheDocument();
-  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Frepertoire');
+  expect(pathOf(memoryRouter)).toBe('/sign-in?next=%2Fmove-trees');
 });
 
 it('sends a signed-in user to their return path', async () => {
@@ -45,17 +45,17 @@ it('sends a signed-in user to their return path', async () => {
   await confirmed.signIn();
 
   // When they open sign in with a return path and the user loads
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire%3Fline%3Dab12');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees%3Fline%3Dab12');
   await authSettled();
 
   // Then they are at the return path
-  expect(pathOf(memoryRouter)).toBe('/repertoire?line=ab12');
+  expect(pathOf(memoryRouter)).toBe('/move-trees?line=ab12');
 });
 
 it('leaves sign in out of history when sending a signed-in user on', async () => {
   // Given a signed-in user sent on from sign in
   await confirmed.signIn();
-  const memoryRouter = renderAt('/elsewhere', '/sign-in?next=%2Frepertoire');
+  const memoryRouter = renderAt('/elsewhere', '/sign-in?next=%2Fmove-trees');
   await authSettled();
 
   // When they go back
@@ -67,7 +67,7 @@ it('leaves sign in out of history when sending a signed-in user on', async () =>
 
 it('signs in and returns to the return path', async () => {
   // Given a signed-out visitor on sign in with a return path
-  const memoryRouter = renderAt('/sign-in?next=%2Frepertoire%3Ffolder%3Dab12');
+  const memoryRouter = renderAt('/sign-in?next=%2Fmove-trees%3Ffolder%3Dab12');
   await authSettled();
 
   // When they submit correct credentials
@@ -75,9 +75,9 @@ it('signs in and returns to the return path', async () => {
 
   // Then they are signed in at the return path
   expect(
-    await screen.findByRole('heading', { name: 'Repertoire' }),
+    await screen.findByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
-  expect(pathOf(memoryRouter)).toBe('/repertoire?folder=ab12');
+  expect(pathOf(memoryRouter)).toBe('/move-trees?folder=ab12');
 });
 
 it('signs in without the browser submitting the form', async () => {

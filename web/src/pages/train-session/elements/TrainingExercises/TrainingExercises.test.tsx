@@ -32,6 +32,6 @@ it.each([{ hasMoveTrees: false }, { hasMoveTrees: true }])(
     });
 
     // Then the page listing the move trees opens
-    expect(router.state.location.pathname).toBe('/repertoire');
+    expect(router.state.location.pathname).toBe('/move-trees');
   },
 );
