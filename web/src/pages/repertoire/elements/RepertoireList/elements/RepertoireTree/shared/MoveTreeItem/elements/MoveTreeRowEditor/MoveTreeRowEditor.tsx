@@ -4,7 +4,7 @@ import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameM
 import type { RepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
 import type { RowEdit } from '../../../RowEdit/RowEdit';
 
-type MoveTreeEditorProps = {
+type MoveTreeRowEditorProps = {
   editing?: RowEdit;
   moveTree: RepertoireMoveTree;
   onRenamedOrDeleted: () => Promise<unknown>;
@@ -13,13 +13,13 @@ type MoveTreeEditorProps = {
   children: ReactNode;
 };
 
-export function MoveTreeEditor({
+export function MoveTreeRowEditor({
   editing,
   moveTree: { id, name, side },
   onRenamedOrDeleted,
   onClose,
   children,
-}: MoveTreeEditorProps) {
+}: MoveTreeRowEditorProps) {
   if (editing === 'rename') {
     return (
       <RenameMoveTreeForm

@@ -2,20 +2,20 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { buildRepertoireMoveTree } from '../../../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
 import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
-import { MoveTreeEditor } from './MoveTreeEditor';
+import { MoveTreeRowEditor } from './MoveTreeRowEditor';
 
-describe('MoveTreeEditor', () => {
+describe('MoveTreeRowEditor', () => {
   it('matches snapshot', () => {
     const { container } = render(
       withQueryClient(
-        <MoveTreeEditor
+        <MoveTreeRowEditor
           editing="delete"
           moveTree={buildRepertoireMoveTree()}
           onRenamedOrDeleted={() => Promise.resolve()}
           onClose={() => {}}
         >
           row
-        </MoveTreeEditor>,
+        </MoveTreeRowEditor>,
       ),
     );
     expect(container).toMatchSnapshot();

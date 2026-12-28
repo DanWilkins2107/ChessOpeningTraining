@@ -1,7 +1,7 @@
 import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
-import { MoveTreeEditor } from './elements/MoveTreeEditor/MoveTreeEditor';
+import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
 import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
 import type { RepertoireMoveTree } from '../../../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
@@ -29,7 +29,7 @@ export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
       data-tree-id={id}
       data-tree-parent={folder_id}
     >
-      <MoveTreeEditor
+      <MoveTreeRowEditor
         editing={editing}
         moveTree={moveTree}
         onRenamedOrDeleted={refetch}
@@ -66,7 +66,7 @@ export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
             <MoveTreeName name={name} side={side} />
           </Link>
         </RepertoireRow>
-      </MoveTreeEditor>
+      </MoveTreeRowEditor>
     </li>
   );
 }

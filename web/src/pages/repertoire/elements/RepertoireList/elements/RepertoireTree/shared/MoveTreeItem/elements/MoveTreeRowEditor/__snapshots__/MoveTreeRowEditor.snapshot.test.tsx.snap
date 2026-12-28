@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MoveTreeEditor > matches snapshot 1`] = `
+exports[`MoveTreeRowEditor > matches snapshot 1`] = `
 <div>
   <div
     aria-label="Delete Scotch?"
