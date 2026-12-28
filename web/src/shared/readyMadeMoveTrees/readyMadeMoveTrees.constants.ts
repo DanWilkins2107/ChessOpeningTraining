@@ -119,8 +119,7 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     startFen: '8/Q7/8/6K1/8/8/2k1p3/8 w - - 0 1',
     moves: parsePgn(`
       1. Qe3 {Attack the pawn, so Black's king has to defend it.}
-      Kd1 2. Qd3+ {Keep attacking the pawn, until Black's king is forced to block
-        it.}
+      Kd1 2. Qd3+ {This check forces the black king to block their own pawn.}
       Ke1 3. Kf4 {Black is blocking their own pawn, so there's time to bring your
         king closer.}
       Kf2
@@ -128,8 +127,9 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
         Ke1 5. Ke3 {Blocked again, so bring your king closer.})
       4. Qf3+ {Attack the pawn again, and Black's king has to block it.}
       Ke1 5. Ke3 {Blocked again, so bring your king closer.}
-      Kd1 6. Qxe2+ {The pawn is lost, and queen v king is an easy win. This works
-        against a b, d, e or g-pawn. An a, c, f or h-pawn often draws.}
+      Kd1 6. Qxe2+ {One thing to note is that this only works against b, d, e, or
+        g pawns. We won't get into the details, but against a, c, f, or h pawns,
+        Black has stalemate tricks they can use.}
     `),
   },
   {
@@ -141,12 +141,12 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     moves: parsePgn(`
       1. Re1+ {Pushes the black king further from the pawn.}
       Kf7
-        (1... Kd6 2. Kd8 {This is why Black's king can't go to d6: it blocks the
-          d-file, so Black's rook can't check there. Your king steps out, and the
-          pawn is ready to promote.}
-        Rc2 3. c8=Q Rxc8+ 4. Kxc8 {Black had to give up the rook for the pawn,
-          and rook v king is an easy win.})
-      2. Re4 {Building the bridge: from here the rook can block checks later.}
+        (1... Kd6 2. Kd8 {If Black tries to get closer to the pawn, they block the
+          d-file, and your king can step out without being checked by the rook.}
+        Rc2 3. c8=Q Rxc8+ 4. Kxc8)
+      2. Re4 {We move our rook to the fourth rank. We call this building the
+        bridge. From this position, we give the king an escape route where the
+        rook can help it block the checks from the opposition rook.}
       Rb1 3. Kd7 Rd1+ 4. Kc6 Rc1+ 5. Kd6 {The king walks towards the black
         rook, until White's rook can block a check.}
       Rd1+
