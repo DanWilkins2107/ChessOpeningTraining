@@ -69,7 +69,7 @@ it('grows one move at a time once on screen, playing each on the board', () => {
   reportOnScreen(false, true);
 
   // When your first move has been up for its time
-  wait(449);
+  wait(399);
   expect(shownMoves()).toEqual(['e4']);
   wait(1);
 
@@ -79,7 +79,7 @@ it('grows one move at a time once on screen, playing each on the board', () => {
   expect(demoSquare('e5')).toHaveAccessibleName(/pawn/i);
 
   // And your answer follows sooner
-  wait(349);
+  wait(299);
   expect(shownMoves()).toEqual(['e4', 'e5']);
   wait(1);
   expect(shownMoves()).toEqual(['e4', 'e5', 'Nf3']);
@@ -89,11 +89,11 @@ it('goes back to the earlier move before adding another reply to it', () => {
   // Given a tree with its first line built
   render(<MoveTreeSection />);
   reportOnScreen(true);
-  for (const ms of [450, 350, 450, 350]) wait(ms);
+  for (const ms of [400, 300, 400, 300]) wait(ms);
   expect(shownMoves()).toEqual(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']);
 
   // When the line has been up for its time
-  wait(450);
+  wait(400);
 
   // Then the board goes back to the move they'll reply to
   expect(shownMoves()).toHaveLength(5);
@@ -101,7 +101,7 @@ it('goes back to the earlier move before adding another reply to it', () => {
   expect(currentMoves()).toEqual(['Nf3']);
 
   // And their other reply joins from there
-  wait(399);
+  wait(349);
   expect(shownMoves()).toHaveLength(5);
   wait(1);
   expect(litMoves()).toEqual(['e4', 'e5', 'Nf3', 'Nf6']);
@@ -121,11 +121,11 @@ it('holds the finished tree, then grows it again from the start', () => {
   expect(currentMoves()).toEqual([]);
 
   // And it stays up for a while before starting again
-  wait(1999);
+  wait(1499);
   expect(shownMoves()).toEqual(FULL_TREE);
   wait(1);
   expect(shownMoves()).toEqual(['e4']);
-  wait(450);
+  wait(400);
   expect(shownMoves()).toEqual(['e4', 'e5']);
 });
 

@@ -12,10 +12,10 @@ type GrowthStep = {
   msUntilNextStep: number;
 };
 
-const GO_BACK_MS = 400;
-const YOUR_MOVE_MS = 450;
-const THEIR_MOVE_MS = 350;
-const FINISHED_MS = 2000;
+const GO_BACK_MS = 350;
+const YOUR_MOVE_MS = 400;
+const THEIR_MOVE_MS = 300;
+const FINISHED_MS = 1500;
 
 const growingSteps: GrowthStep[] = EXAMPLE_MOVES.flatMap((move, i) => {
   const added = {

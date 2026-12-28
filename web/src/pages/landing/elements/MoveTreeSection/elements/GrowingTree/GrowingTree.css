@@ -19,7 +19,7 @@
 .growing-tree g {
   transform-box: fill-box;
   transform-origin: center;
-  animation: add-move 250ms 100ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation: add-move 200ms 100ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
 .growing-tree rect {
