@@ -28,7 +28,8 @@ export function FolderItem({
   refetch,
 }: FolderItemProps) {
   const [expanded, setExpanded] = useState(false);
-  const { naming, row, sheet, closed, toggle, close } = useNamingRow();
+  const { naming, itemInRow, itemInModal, closed, toggle, close } =
+    useNamingRow();
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
   const { itemClass, rowClass } = useFolderDropClasses(id, expanded);
@@ -76,10 +77,10 @@ export function FolderItem({
       </div>
       <Reveal open={expanded}>
         <FolderChildren id={childrenId} folderId={id}>
-          {row && (
+          {itemInRow && (
             <li>
               <CreateItemForm
-                item={row}
+                item={itemInRow}
                 nameRef={nameInput}
                 parentFolder={{ id, name }}
                 onCreated={itemCreated}
@@ -110,7 +111,7 @@ export function FolderItem({
         </FolderChildren>
       </Reveal>
       <CreateItemForm
-        item={sheet}
+        item={itemInModal}
         modal
         parentFolder={{ id, name }}
         onCreated={itemCreated}
