@@ -5,7 +5,7 @@ export function RepertoireLoadError() {
   return (
     <>
       <RepertoireHeader />
-      <ErrorMessage>Couldn't load your repertoire</ErrorMessage>
+      <ErrorMessage>Couldn't load your move trees</ErrorMessage>
     </>
   );
 }
