@@ -24,7 +24,7 @@ exports[`Pick > matches snapshot 1`] = `
           <strong
             class="tree-card-name"
           >
-            Italian Game
+            Introduction to the Italian Game
           </strong>
           <span
             class="tree-card-side"
@@ -47,13 +47,13 @@ exports[`Pick > matches snapshot 1`] = `
           <strong
             class="tree-card-name"
           >
-            London System
+            Stopping Scholar's Mate
           </strong>
           <span
             class="tree-card-side"
           >
             Play as 
-            White
+            Black
           </span>
         </button>
       </li>
@@ -70,7 +70,7 @@ exports[`Pick > matches snapshot 1`] = `
           <strong
             class="tree-card-name"
           >
-            King and pawn
+            King and pawn v king
           </strong>
           <span
             class="tree-card-side"

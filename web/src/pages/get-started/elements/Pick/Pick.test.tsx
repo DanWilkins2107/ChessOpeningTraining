@@ -14,9 +14,8 @@ it('offers only the trees for their rating, with openings first', () => {
   // Then each card shows its tree's kind, name and side
   const cards = screen.getAllByRole('button').map((card) => card.textContent);
   expect(cards).toEqual([
-    'OpeningSicilian NajdorfPlay as Black',
-    "OpeningQueen's GambitPlay as White",
-    'OpeningCaro-Kann DefencePlay as Black',
-    'EndgameRook endgame: the bridgePlay as White',
+    "OpeningIntroduction to the Queen's GambitPlay as White",
+    'OpeningIntroduction to the Caro-KannPlay as Black',
+    'EndgameWinning with rook and pawn v rookPlay as White',
   ]);
 });

@@ -72,7 +72,7 @@ it('offers trees for their rating', () => {
 
   // When they confirm it and pick a tree only that rating gets
   pressButton('1500+');
-  pressButton(/Sicilian Najdorf/);
+  pressButton(/Queen's Gambit/);
 
   // Then they build a tree for that rating, and the URL holds their answers
   expect(heading()).toBe("Build: Introduction to the Queen's Gambit");

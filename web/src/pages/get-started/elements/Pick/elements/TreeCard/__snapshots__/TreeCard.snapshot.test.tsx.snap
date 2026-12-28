@@ -14,7 +14,7 @@ exports[`TreeCard > matches snapshot 1`] = `
     <strong
       class="tree-card-name"
     >
-      King and pawn
+      King and pawn v king
     </strong>
     <span
       class="tree-card-side"
