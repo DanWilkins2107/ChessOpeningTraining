@@ -30,6 +30,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -283,6 +289,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -536,6 +548,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bK.svg"
@@ -628,6 +646,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/wK.svg"
@@ -692,6 +716,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -945,6 +975,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -1198,6 +1234,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -1437,6 +1479,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -1543,6 +1591,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bR.svg"
@@ -1782,6 +1836,12 @@ exports[`DailyTestSection > matches snapshot 1`] = `
                 class="board-picture"
                 viewBox="0 0 8 8"
               >
+                <path
+                  class="board-picture-dark"
+                  d="M1 0h1v8h-1zM0 1h8v1h-8zM3 0h1v8h-1zM0 3h8v1h-8zM5 0h1v8h-1zM0 5h8v1h-8zM7 0h1v8h-1zM0 7h8v1h-8z"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                />
                 <image
                   height="1"
                   href="/src/shared/pieces/bK.svg"
