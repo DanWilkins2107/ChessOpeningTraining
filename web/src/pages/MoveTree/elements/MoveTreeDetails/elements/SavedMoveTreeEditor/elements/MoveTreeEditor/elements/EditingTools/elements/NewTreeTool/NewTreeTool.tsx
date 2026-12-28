@@ -4,8 +4,21 @@ import { NewTreeDialog } from './elements/NewTreeDialog/NewTreeDialog';
 import { NewTreeIcon } from './elements/NewTreeIcon/NewTreeIcon';
 import type { SourceTree } from './shared/SourceTree/SourceTree';
 
-export function NewTreeTool({ source }: { source: SourceTree }) {
+type NewTreeToolProps = {
+  source: SourceTree;
+  onClosedAfterCreating: () => void;
+};
+
+export function NewTreeTool({
+  source,
+  onClosedAfterCreating,
+}: NewTreeToolProps) {
   const [open, setOpen] = useState(false);
+
+  const closeDialog = (created: boolean) => {
+    setOpen(false);
+    if (created) onClosedAfterCreating();
+  };
 
   return (
     <>
@@ -16,7 +29,7 @@ export function NewTreeTool({ source }: { source: SourceTree }) {
       >
         New tree
       </ToolButton>
-      {open && <NewTreeDialog source={source} onClose={() => setOpen(false)} />}
+      {open && <NewTreeDialog source={source} onClose={closeDialog} />}
     </>
   );
 }

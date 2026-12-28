@@ -1,0 +1,12 @@
+/* A popover, so the card can't clip it. Absolute, so it scrolls with its row. */
+.row-menu {
+  position: absolute;
+  inset: auto;
+  min-width: 10rem;
+  margin: 0;
+  padding: var(--gap-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}

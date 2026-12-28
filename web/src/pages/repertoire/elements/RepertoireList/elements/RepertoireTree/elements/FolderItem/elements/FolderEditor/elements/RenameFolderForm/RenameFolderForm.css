@@ -1,0 +1,7 @@
+/* Lines the chevron and tile up with the folder's row. */
+.rename-folder-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin-left: calc(var(--gap-xs) - var(--gap-sm));
+}

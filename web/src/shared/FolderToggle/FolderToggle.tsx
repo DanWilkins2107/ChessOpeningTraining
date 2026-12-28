@@ -1,4 +1,4 @@
-import { FolderChevron } from './elements/FolderChevron/FolderChevron';
+import { FolderChevron } from '../FolderChevron/FolderChevron';
 import { FolderTile } from '../FolderTile/FolderTile';
 import './FolderToggle.css';
 

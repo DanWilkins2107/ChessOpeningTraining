@@ -1,4 +1,4 @@
-import { useId, type RefObject } from 'react';
+import { useId, useRef, type RefObject } from 'react';
 import { findMoveNode } from '../../../../../../../../../../shared/findMoveNode/findMoveNode';
 import type { MoveNode } from '../../../../../../../../../../shared/MoveNode/MoveNode';
 import type { MoveTree } from '../../../../../../shared/MoveTree/MoveTree';
@@ -38,6 +38,7 @@ export function EditingTools({
   commentInput,
 }: EditingToolsProps) {
   const headingId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
   if (locked) return null;
 
   const { tree, ply } = state;
@@ -51,10 +52,20 @@ export function EditingTools({
       tree: change(current.tree, currentLine(current)),
     }));
 
+  const closeToolsAndFocusToggle = () => {
+    onToggle();
+    // The button just used goes with the tools, and would take the focus with it.
+    toggle.current?.focus();
+  };
+
   return (
     <section className="editing-tools" aria-labelledby={headingId}>
       <h2 id={headingId} className="editing-tools-heading">
-        <EditingToolsToggle open={open} onToggle={onToggle} />
+        <EditingToolsToggle
+          open={open}
+          onToggle={onToggle}
+          buttonRef={toggle}
+        />
       </h2>
       {open && (
         <>
@@ -62,14 +73,20 @@ export function EditingTools({
             <ToolButton
               icon={MainLineIcon}
               disabled={makeMainLine(tree, line) === tree}
-              onClick={() => changeTree(makeMainLine)}
+              onClick={() => {
+                changeTree(makeMainLine);
+                closeToolsAndFocusToggle();
+              }}
             >
               Make main line
             </ToolButton>
             <ToolButton
               icon={PromoteIcon}
               disabled={promoteMove(tree, line) === tree}
-              onClick={() => changeTree(promoteMove)}
+              onClick={() => {
+                changeTree(promoteMove);
+                closeToolsAndFocusToggle();
+              }}
             >
               Promote
             </ToolButton>
@@ -82,12 +99,16 @@ export function EditingTools({
                 moves: tree,
                 line,
               }}
+              onClosedAfterCreating={closeToolsAndFocusToggle}
             />
             <ToolButton
               icon={DeleteIcon}
               disabled={ply === 0}
               danger
-              onClick={() => setState(deleteCurrentMove)}
+              onClick={() => {
+                setState(deleteCurrentMove);
+                closeToolsAndFocusToggle();
+              }}
             >
               Delete
             </ToolButton>
@@ -95,6 +116,7 @@ export function EditingTools({
           <CommentBox
             key={line.join(' ')}
             line={line}
+            startFen={moveTree.start_fen}
             comment={findMoveNode(tree, line)?.comment ?? ''}
             onComment={(text) =>
               changeTree((moves, to) => setMoveComment(moves, to, text))

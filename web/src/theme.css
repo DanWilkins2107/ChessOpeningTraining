@@ -28,18 +28,13 @@
   --result-black: #3a3a3a;
   --result-black-ink: #ffffff;
 
-  /* 800–1500: a trap, with the knight that springs it in the shadows. */
-  --why-trap-surface: #a33a26;
-  --why-trap-shadow: #8a2d1c;
-  --why-trap-ink: #ffffff;
-  --why-trap-ink-muted: #ffd9cc;
-
   --gap-2xs: 0.125rem;
   --gap-xs: 0.25rem;
   --gap-sm: 0.5rem;
   --gap-md: 1rem;
   --gap-lg: 1.5rem;
   --gap-xl: 2rem;
+  --gap-2xl: 4rem;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -60,6 +55,8 @@
   --text-base: 1rem;
   --text-lg: 1.375rem;
   --text-xl: 2rem;
+  --text-section: clamp(1.75rem, 3.6vw, 2.625rem);
+  --text-hero-body: 1.125rem;
 
   --shadow: 0 1px 3px rgb(31 41 55 / 8%), 0 4px 12px rgb(31 41 55 / 6%);
   --shadow-raised: 0 10px 24px rgb(31 41 55 / 14%);

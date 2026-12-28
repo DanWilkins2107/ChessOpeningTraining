@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { goToEnd } from './elements/goToEnd/goToEnd';
+import { goToEnd } from '../../shared/goToEnd/goToEnd';
+import { MoveNavButtons } from '../../../../../../../../shared/MoveNavButtons/MoveNavButtons';
 import { stepForward } from './elements/stepForward/stepForward';
-import './MoveNav.css';
 
 type MoveNavProps = { state: EditorState; setState: SetEditorState };
 
@@ -23,21 +23,16 @@ const stepBack = (state: EditorState): EditorState => ({
   ply: Math.max(0, state.ply - 1),
 });
 
+const KEY_STEPS = new Map([
+  ['Home', goToStart],
+  ['ArrowLeft', stepBack],
+  ['ArrowRight', stepForward],
+  ['End', goToEnd],
+]);
+
 export function MoveNav({ state, setState }: MoveNavProps) {
   const canBack = state.ply > 0;
   const canForward = stepForward(state) !== state;
-  const controls = [
-    { label: 'To start', key: 'Home', icon: '⏮', go: goToStart, on: canBack },
-    { label: 'Back', key: 'ArrowLeft', icon: '◀', go: stepBack, on: canBack },
-    {
-      label: 'Forward',
-      key: 'ArrowRight',
-      icon: '▶',
-      go: stepForward,
-      on: canForward,
-    },
-    { label: 'To end', key: 'End', icon: '⏭', go: goToEnd, on: canForward },
-  ];
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -50,29 +45,21 @@ export function MoveNav({ state, setState }: MoveNavProps) {
         isTextField(event.target)
       )
         return;
-      const control = controls.find(({ key }) => key === event.key);
-      if (!control) return;
+      const step = KEY_STEPS.get(event.key);
+      if (!step) return;
       event.preventDefault();
-      setState(control.go);
+      setState(step);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
   return (
-    <div className="move-nav" role="group" aria-label="Move navigation">
-      {controls.map(({ label, icon, go, on }) => (
-        <button
-          key={label}
-          type="button"
-          className="move-nav-button"
-          aria-label={label}
-          onClick={() => setState(go)}
-          disabled={!on}
-        >
-          {icon}
-        </button>
-      ))}
-    </div>
+    <MoveNavButtons
+      onToStart={canBack ? () => setState(goToStart) : undefined}
+      onBack={canBack ? () => setState(stepBack) : undefined}
+      onForward={canForward ? () => setState(stepForward) : undefined}
+      onToEnd={canForward ? () => setState(goToEnd) : undefined}
+    />
   );
 }

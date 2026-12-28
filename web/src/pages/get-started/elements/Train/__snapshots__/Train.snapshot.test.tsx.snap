@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Train > matches snapshot 1`] = `
+<div>
+  <h1>
+    Train: 
+    Introduction to the Queen's Gambit
+  </h1>
+  <button
+    class="button"
+    type="button"
+  >
+    Next
+  </button>
+</div>
+`;

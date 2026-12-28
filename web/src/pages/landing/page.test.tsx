@@ -15,7 +15,9 @@ const followLink = (name: string) =>
 
 it.each([
   { path: '/', version: 'general' },
-  ...RATING_LEVELS.map(({ path, label }) => ({ path, version: label })),
+  ...RATING_LEVELS.filter(({ path }) => path !== '/new-to-chess').map(
+    ({ path, label }) => ({ path, version: label }),
+  ),
 ])(
   'shows a signed-out visitor the $version version at $path',
   async ({ path, version }) => {
@@ -35,6 +37,19 @@ it.each([
   },
 );
 
+it('shows a visitor new to chess their own "Why" section', async () => {
+  // Given a signed-out visitor
+
+  // When they open the New to Chess version
+  await renderSettledAt('/new-to-chess');
+
+  // Then its "Why" section replaces the placeholder
+  expect(
+    screen.getByRole('heading', { name: 'Why use ChessTrees?' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
+});
+
 it('shows nothing until it knows whether the visitor is signed in', () => {
   // Given a visitor whose session is still loading
 
@@ -52,19 +67,19 @@ it('switches from one rating to another', async () => {
   // Given a visitor on the under 800 version
   const memoryRouter = await renderSettledAt('/under-800');
 
-  // When they pick 1700+
-  followLink('1700+');
+  // When they pick 1500+
+  followLink('1500+');
 
-  // Then they are on the 1700+ version, with it marked as picked
-  expect(pathOf(memoryRouter)).toBe('/1700-plus');
+  // Then they are on the 1500+ version, with it marked as picked
+  expect(pathOf(memoryRouter)).toBe('/1500-plus');
   expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
-    '1700+',
+    '1500+',
   );
 });
 
 it('goes back to the general version when the rating is cleared', async () => {
-  // Given a visitor on the 800–1200 version
-  const memoryRouter = await renderSettledAt('/800-1200');
+  // Given a visitor on the 800–1500 version
+  const memoryRouter = await renderSettledAt('/800-1500');
 
   // When they clear their rating
   followLink('Clear your rating');
@@ -109,3 +124,17 @@ it('offers sign in from the header, on the landing page only', async () => {
     screen.queryByRole('link', { name: 'Sign in' }),
   ).not.toBeInTheDocument();
 });
+
+it.each(['/', ...RATING_LEVELS.map(({ path }) => path)])(
+  'ends %s with a link to sign up',
+  async (path) => {
+    // Given a signed-out visitor
+    const memoryRouter = await renderSettledAt(path);
+
+    // When they follow the Get Started link
+    followLink('Get Started');
+
+    // Then they are at sign up
+    expect(pathOf(memoryRouter)).toBe('/sign-up');
+  },
+);
