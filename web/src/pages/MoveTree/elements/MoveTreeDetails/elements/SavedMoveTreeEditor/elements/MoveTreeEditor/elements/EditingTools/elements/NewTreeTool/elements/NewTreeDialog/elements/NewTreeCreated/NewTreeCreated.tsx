@@ -2,7 +2,7 @@ import { generatePath, useNavigate } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../../../../../../../../router.constants';
 import { Button } from '../../../../../../../../../../../../../../../../shared/Button/Button';
 import type { NewTreeState } from '../../../../../../../../shared/NewTreeState/NewTreeState';
-import { DialogActions } from '../../shared/DialogActions/DialogActions';
+import { DialogActions } from '../../../../../../../../../../../../../../../../shared/DialogActions/DialogActions';
 
 type NewTreeCreatedProps = { moveTreeId: string; onStay: () => void };
 

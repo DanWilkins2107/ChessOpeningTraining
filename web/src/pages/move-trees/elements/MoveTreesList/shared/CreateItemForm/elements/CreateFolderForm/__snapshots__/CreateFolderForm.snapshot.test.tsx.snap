@@ -30,13 +30,23 @@ exports[`CreateFolderForm > matches snapshot 1`] = `
         type="text"
         value=""
       />
-      <button
-        class="button"
-        disabled=""
-        type="submit"
+      <div
+        class="naming-row-actions"
       >
-        Create
-      </button>
+        <button
+          class="button button-secondary"
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="button"
+          disabled=""
+          type="submit"
+        >
+          Create
+        </button>
+      </div>
     </div>
   </form>
 </div>

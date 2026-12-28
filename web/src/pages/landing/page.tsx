@@ -6,6 +6,7 @@ import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
 import { ClosingSection } from './elements/ClosingSection/ClosingSection';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
+import { TopSection } from './elements/TopSection/TopSection';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import { WhyUnder800 } from './elements/WhyUnder800/WhyUnder800';
 import type { RatingLevel } from './router.constants';
@@ -25,10 +26,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
 
   return (
     <>
-      <section className="landing-section landing-top">
-        {/* TODO f87968d2 2027-02-25: replace with the real top section. */}
-        <SectionPlaceholder section="Top section" level={level} heading="h1" />
-      </section>
+      <TopSection />
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
         {level?.path === '/new-to-chess' ? (

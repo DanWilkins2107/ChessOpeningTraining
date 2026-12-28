@@ -11,16 +11,14 @@ const OTHER_COLOUR_WEIGHT_MULTIPLIER = 0.8;
 const SPLIT_MOVE_WEIGHT = 2;
 
 export function testScore(lines: TestLineResult[]): number {
-  const answeredQuestions = lines
-    .flatMap(weighQuestions)
-    .filter(({ outcome }) => outcome !== 'unanswered');
-  if (answeredQuestions.length === 0) return 100;
+  const questions = lines.flatMap(weighQuestions);
+  if (questions.length === 0) return 100;
 
-  const rightQuestions = answeredQuestions.filter(
+  const rightQuestions = questions.filter(
     ({ outcome }) => outcome === 'rightFirstTry',
   );
   return floorPercent(
-    (100 * totalWeight(rightQuestions)) / totalWeight(answeredQuestions),
+    (100 * totalWeight(rightQuestions)) / totalWeight(questions),
   );
 }
 

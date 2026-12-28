@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SheetFolder > matches snapshot 1`] = `
+<div>
+  <p
+    class="sheet-folder"
+    id="folder"
+  >
+    In 
+    <strong>
+      London
+    </strong>
+  </p>
+</div>
+`;
