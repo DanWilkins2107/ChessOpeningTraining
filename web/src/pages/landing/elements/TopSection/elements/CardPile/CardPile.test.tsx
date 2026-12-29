@@ -8,15 +8,15 @@ import { CardPile } from './CardPile';
 const YOURS = 'What’s your move in this position?';
 const OPPONENTS = 'What’s your opponent’s move in this position?';
 
-let requested: HTMLImageElement[];
+let requestedImages: HTMLImageElement[];
 
 beforeEach(() => {
   vi.useFakeTimers();
-  requested = [];
+  requestedImages = [];
   // mock-reason: jsdom loads no images, so the tests say when each one arrives.
   vi.stubGlobal('Image', function () {
     const image = document.createElement('img');
-    requested.push(image);
+    requestedImages.push(image);
     return image;
   });
   setReducedMotion(false);
@@ -43,9 +43,9 @@ const settleImages = (
   how: 'load' | 'error' = 'load',
 ) => act(async () => images.forEach((image) => fireEvent[how](image)));
 
-const renderReady = async () => {
+const renderWithPiecesLoaded = async () => {
   render(<CardPile />);
-  await settleImages(requested);
+  await settleImages(requestedImages);
 };
 
 const boardsShown = () =>
@@ -61,19 +61,19 @@ const playTurn = () => {
 it('shows skeletons until every piece has loaded, then the boards', async () => {
   // Given the pile, with every piece image on its way
   render(<CardPile />);
-  expect(requested.map((image) => image.getAttribute('src'))).toEqual(
+  expect(requestedImages.map((image) => image.getAttribute('src'))).toEqual(
     Object.values(PIECES).map(({ image }) => image),
   );
 
   // When all but one have loaded
-  await settleImages(requested.slice(1));
+  await settleImages(requestedImages.slice(1));
 
   // Then each card still shows a skeleton
   expect(boardsShown()).toBe(false);
   expect(skeletons()).toBe(3);
 
   // And the last one brings in the boards
-  await settleImages(requested.slice(0, 1));
+  await settleImages(requestedImages.slice(0, 1));
   expect(boardsShown()).toBe(true);
   expect(skeletons()).toBe(0);
 });
@@ -83,8 +83,8 @@ it('shows the boards when an image fails to load', async () => {
   render(<CardPile />);
 
   // When one image fails and the rest load
-  await settleImages(requested.slice(0, 1), 'error');
-  await settleImages(requested.slice(1));
+  await settleImages(requestedImages.slice(0, 1), 'error');
+  await settleImages(requestedImages.slice(1));
 
   // Then the boards show anyway
   expect(boardsShown()).toBe(true);
@@ -108,7 +108,7 @@ it('stops waiting for the pieces after 4 seconds', () => {
 
 it('asks for your move, your opponent’s, then yours, and starts again', async () => {
   // Given the pile
-  await renderReady();
+  await renderWithPiecesLoaded();
 
   // When three cards have had their turn on top
   const questions = [cardAt(0).question];
@@ -124,7 +124,7 @@ it('asks for your move, your opponent’s, then yours, and starts again', async 
 
 it('plays the answer, then moves the card to the back still answered', async () => {
   // Given a card just asked
-  await renderReady();
+  await renderWithPiecesLoaded();
   expect(cardAt(0)).toMatchObject({ ticked: false, tucked: false });
   expect(cardAt(0).hasPieceOn('c3')).toBe(false);
   expect(cardAt(2).tucked).toBe(false);
@@ -147,7 +147,7 @@ it('plays the answer, then moves the card to the back still answered', async () 
 
 it('clears a card’s answer once the next one goes behind it', async () => {
   // Given the first card at the back
-  await renderReady();
+  await renderWithPiecesLoaded();
   playTurn();
 
   // When the second card joins it there
@@ -161,7 +161,7 @@ it('clears a card’s answer once the next one goes behind it', async () => {
 it('stays on the first card, answered, with reduced motion', async () => {
   // Given reduced motion
   setReducedMotion(true);
-  await renderReady();
+  await renderWithPiecesLoaded();
 
   // When time passes
   wait(10_000);
