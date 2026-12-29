@@ -341,6 +341,25 @@ it('carries a position between the board and the FEN', async () => {
   expect(await savedBody()).toMatchObject({ start_fen: withRook });
 });
 
+it('fixes a FEN with two kings of one colour on the board', async () => {
+  // Given a FEN with two white kings and uneven spaces
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/8/R3K2K  w   - - 0 1');
+  expect(shownSquare('h1, white king')).toBeInTheDocument();
+
+  // When one is removed on the board and the tree created
+  pickRadio('Set up a position');
+  tapSquare('h1, white king');
+  pressButton('Remove a piece');
+  pressCreate();
+
+  // Then it is sent with the other king
+  expect(await savedBody()).toMatchObject({
+    start_fen: ROOK_ENDING.replace(' Q ', ' - '),
+  });
+});
+
 it('leaves the FEN empty after a reset on the board', () => {
   // Given a cleared board
   pickRadio('Set up a position');

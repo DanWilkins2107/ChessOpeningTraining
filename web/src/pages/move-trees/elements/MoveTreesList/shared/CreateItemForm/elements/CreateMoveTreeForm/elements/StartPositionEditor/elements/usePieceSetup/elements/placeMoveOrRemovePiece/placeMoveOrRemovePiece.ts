@@ -1,9 +1,24 @@
-import { Chess } from 'chess.ts';
-import type { PieceSymbol } from 'chess.ts';
+import { boardAxes } from '../../../../../../../../../../../../../../shared/boardAxes/boardAxes';
 import { editFen } from '../../../../shared/editFen/editFen';
+import { pieceLetter } from '../../shared/pieceLetter/pieceLetter';
 import { PIECES } from '../../../../../../../../../../../../../../shared/pieces/pieces.constants';
 import { possibleCastling } from '../../../../../../shared/possibleCastling/possibleCastling';
 import { readPlacement } from '../../../../../../../../../../../../../../shared/readPlacement/readPlacement';
+import { Side } from '../../../../../../../../../../../../../../shared/Side/Side';
+
+const { files, ranks } = boardAxes(Side.White);
+
+// Not through chess.ts, which can't load two kings of one colour.
+function writeBoard(placement: ReturnType<typeof readPlacement>): string {
+  return ranks
+    .map((rank) =>
+      files
+        .map((file) => pieceLetter(placement.get(`${file}${rank}`)) ?? '1')
+        .join('')
+        .replace(/1+/g, (empty) => String(empty.length)),
+    )
+    .join('/');
+}
 
 // Castling that the pieces have just made possible is allowed. The rest stays
 // as it was, less any they now rule out.
@@ -15,27 +30,22 @@ function castlingAfter(fen: string, board: string): string[] {
   );
 }
 
-// Only one king each, so placing another moves it.
-function removeKing(chess: Chess, king: string) {
-  for (const [square, piece] of readPlacement(chess.fen())) {
-    if (piece === PIECES[king]) chess.remove(square);
-  }
-}
-
 /** Moves a piece. Without a from it's new, and without a to it's removed. */
 export function placeMoveOrRemovePiece(
   fen: string,
   symbol: string,
   { from, to }: { from?: string; to?: string },
 ): string {
-  const chess = new Chess(fen);
-  // as-reason: every FEN letter in lower case is a PieceSymbol.
-  const type = symbol.toLowerCase() as PieceSymbol;
-  if (from) chess.remove(from);
-  if (to) {
-    if (type === 'k') removeKing(chess, symbol);
-    chess.put({ type, color: symbol === type ? 'b' : 'w' }, to);
+  const placement = readPlacement(fen);
+  const piece = PIECES[symbol];
+  if (from) placement.delete(from);
+  else if (symbol.toLowerCase() === 'k') {
+    // Only one king each, so placing another moves it.
+    for (const [square, other] of placement) {
+      if (other === piece) placement.delete(square);
+    }
   }
-  const [board] = chess.fen().split(' ');
+  if (to) placement.set(to, piece);
+  const board = writeBoard(placement);
   return editFen(fen, { board, castling: castlingAfter(fen, board) });
 }

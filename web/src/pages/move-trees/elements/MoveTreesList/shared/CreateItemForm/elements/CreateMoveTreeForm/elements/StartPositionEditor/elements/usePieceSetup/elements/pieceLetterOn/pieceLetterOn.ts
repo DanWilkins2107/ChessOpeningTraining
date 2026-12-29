@@ -1,8 +1,6 @@
-import { Chess } from 'chess.ts';
+import { pieceLetter } from '../../shared/pieceLetter/pieceLetter';
+import { readPlacement } from '../../../../../../../../../../../../../../shared/readPlacement/readPlacement';
 
 /** The FEN letter of the piece on a square. */
-export function pieceLetterOn(fen: string, square: string): string | undefined {
-  const piece = new Chess(fen).get(square);
-  if (!piece) return undefined;
-  return piece.color === 'w' ? piece.type.toUpperCase() : piece.type;
-}
+export const pieceLetterOn = (fen: string, square: string) =>
+  pieceLetter(readPlacement(fen).get(square));

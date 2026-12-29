@@ -1,4 +1,3 @@
-import { Chess } from 'chess.ts';
 import { useState } from 'react';
 import { isSaveableFen } from './shared/isSaveableFen/isSaveableFen';
 import { startFenError } from './elements/startFenError/startFenError';
@@ -33,8 +32,8 @@ export function useStartPosition() {
     typeFen: (typed: string) => {
       setFen(typed);
       setProblem(undefined);
-      // chess.ts writes it back with single spaces.
-      if (isSaveableFen(typed)) setCustomFen(new Chess(typed.trim()).fen());
+      // Not loaded, as chess.ts throws on two kings of one colour.
+      if (isSaveableFen(typed)) setCustomFen(typed.trim().replace(/\s+/g, ' '));
     },
     // Whether a tree can start here. If not, the problem says why.
     checkCanStart: () => {

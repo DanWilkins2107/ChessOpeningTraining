@@ -38,6 +38,20 @@ it.each([
     '4k3/8/8/8/8/8/8/6K1 w - - 0 1',
   ],
   [
+    'replaces both kings of a colour with the one placed',
+    '4k3/8/8/8/8/8/8/K3K3 w - - 0 1',
+    'K',
+    { to: 'g1' },
+    '4k3/8/8/8/8/8/8/6K1 w - - 0 1',
+  ],
+  [
+    'moves one of two kings of a colour',
+    '4k3/8/8/8/8/8/8/K3K3 w - - 0 1',
+    'K',
+    { from: 'a1', to: 'a2' },
+    '4k3/8/8/8/8/8/K7/4K3 w - - 0 1',
+  ],
+  [
     'allows castling when a king and rook are put at home',
     '4k3/8/8/8/8/8/8/4K3 w - - 0 1',
     'R',
