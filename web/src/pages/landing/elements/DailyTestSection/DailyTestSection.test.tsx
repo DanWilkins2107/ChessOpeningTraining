@@ -31,14 +31,15 @@ const texts = (selector: string) =>
     ({ textContent }) => textContent,
   );
 const names = () => texts('.daily-test-name');
-const namesOf = (test?: { name: string }[]) => test?.map(({ name }) => name);
+const boardNamesOf = (test?: { name: string }[]) =>
+  test?.map(({ name }) => name);
 
 it('shows the general boards when no rating is picked', () => {
   // When the section shows without a rating
   render(<DailyTestSection />);
 
   // Then it has the general boards
-  expect(names()).toEqual(namesOf(GENERAL_TEST));
+  expect(names()).toEqual(boardNamesOf(GENERAL_TEST));
 });
 
 it.each(RATING_LEVELS)('shows $label its own ten boards', (level) => {
@@ -47,8 +48,8 @@ it.each(RATING_LEVELS)('shows $label its own ten boards', (level) => {
 
   // Then it has that rating's ten boards, not the general ones
   expect(new Set(names()).size).toBe(10);
-  expect(names()).toEqual(namesOf(TESTS_BY_LEVEL_PATH[level.path]));
-  expect(names()).not.toEqual(namesOf(GENERAL_TEST));
+  expect(names()).toEqual(boardNamesOf(TESTS_BY_LEVEL_PATH[level.path]));
+  expect(names()).not.toEqual(boardNamesOf(GENERAL_TEST));
 });
 
 it('marks only the fifth and ninth boards wrong', () => {
