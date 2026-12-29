@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryClient/createQueryClient.constants';
 import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import type { SavedMoveTrees } from '../../../../shared/SavedMoveTrees/SavedMoveTrees';
@@ -11,8 +11,13 @@ import { CONFIDENCES_QUERY_KEY } from '../../../../shared/confidencesQuery/confi
 import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
+import { queryWrapper } from '../../../../tests-shared/queryWrapper';
 import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery.constants';
 import { TreeChooser } from './TreeChooser';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const filedFolder = buildMoveTreeFolder({ id: 'sicilian', name: 'Sicilian' });
 const filedTree = buildMoveTreeSummary({
@@ -64,6 +69,30 @@ const pageButton = (name: string) => screen.getByRole('button', { name });
 const chooserBox = (name: string | RegExp) =>
   screen.getByRole('checkbox', { name });
 const everyBox = () => screen.getAllByRole('checkbox', { hidden: true });
+
+it('starts every load at once', async () => {
+  // Given a signed-in user with nothing loaded
+  // mock-reason: only the requests sent are under test, before any is answered.
+  const fetchSpy = vi
+    .spyOn(window, 'fetch')
+    .mockImplementation(() => new Promise(() => {}));
+  const client = new QueryClient();
+  client.setQueryData(authUserQuery.queryKey, buildUser());
+
+  // When the page renders
+  render(<TreeChooser />, { wrapper: queryWrapper(client) });
+
+  // Then no load waits for another's answer
+  await waitFor(() =>
+    expect(
+      fetchSpy.mock.calls.map(([input]) => new URL(String(input)).pathname),
+    ).toEqual([
+      '/rest/v1/move_trees',
+      '/rest/v1/rpc/get_confidences',
+      '/rest/v1/rpc/get_repertoire',
+    ]),
+  );
+});
 
 it('opens with nothing chosen, so training cannot start', () => {
   // Given some move trees
