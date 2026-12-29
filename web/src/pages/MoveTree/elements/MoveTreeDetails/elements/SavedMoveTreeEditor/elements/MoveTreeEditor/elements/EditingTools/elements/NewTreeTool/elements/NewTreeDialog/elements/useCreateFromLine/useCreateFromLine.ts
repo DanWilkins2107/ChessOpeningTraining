@@ -12,7 +12,7 @@ export function useCreateFromLine(
 ) {
   const [options, setOptions] = useState<NewTreeOptions>({
     includeEarlierMoves: true,
-    removeLine: false,
+    removeFromExistingTree: false,
   });
   const { linesToRemove, removedMovesText } = lineRemoval(
     source,
@@ -22,7 +22,7 @@ export function useCreateFromLine(
   const [created, setCreated] = useState<{ id: string; name: string }>();
   const creating = useCreateMoveTree(async (tree) => {
     // Saved before offering to go to the new tree, as leaving cancels autosave.
-    if (options.removeLine && linesToRemove.length > 0)
+    if (options.removeFromExistingTree && linesToRemove.length > 0)
       setRemovalResult(await onRemoveLines(linesToRemove));
     setCreated(tree);
   });

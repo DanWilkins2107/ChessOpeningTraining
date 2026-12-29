@@ -659,12 +659,12 @@ const anyRemoveSwitch = () => screen.getByRole('switch', { name: /^Remove/ });
 
 const createTreeFrom = (
   moveIndex: number,
-  { removeLine = true, includeEarlier = true } = {},
+  { removeFromExistingTree = true, includeEarlier = true } = {},
 ) => {
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[moveIndex]!);
   fireEvent.click(nav('New tree'));
-  if (removeLine) fireEvent.click(anyRemoveSwitch());
+  if (removeFromExistingTree) fireEvent.click(anyRemoveSwitch());
   if (!includeEarlier) fireEvent.click(includeEarlierSwitch());
   fireEvent.click(nav('Create tree'));
 };
@@ -680,7 +680,7 @@ it('leaves the line in the tree unless asked to remove it', async () => {
   const { save } = await renderEditor(SICILIAN);
 
   // When a new tree is created from c5
-  createTreeFrom(2, { removeLine: false });
+  createTreeFrom(2, { removeFromExistingTree: false });
 
   // Then it holds the line to c5, and nothing is removed
   expect(await createdDialog()).not.toHaveTextContent('Removed');
@@ -728,7 +728,7 @@ it('starts the new tree from the current position without the earlier moves', as
   const { save } = await renderEditor(SICILIAN);
 
   // When a new tree is created from c5, without the earlier moves
-  createTreeFrom(2, { removeLine: false, includeEarlier: false });
+  createTreeFrom(2, { removeFromExistingTree: false, includeEarlier: false });
 
   // Then it starts after c5 with no moves, and nothing is removed
   expect(await createdDialog()).not.toHaveTextContent('Removed');
@@ -745,7 +745,7 @@ it("starts the new tree further on from this one's own start position", async ()
   await renderEditor([move('Nf6')], BLACK_MOVE_4_FEN);
 
   // When a new tree is created from Nf6, without the earlier moves
-  createTreeFrom(0, { removeLine: false, includeEarlier: false });
+  createTreeFrom(0, { removeFromExistingTree: false, includeEarlier: false });
 
   // Then it starts after Nf6
   await createdDialog();

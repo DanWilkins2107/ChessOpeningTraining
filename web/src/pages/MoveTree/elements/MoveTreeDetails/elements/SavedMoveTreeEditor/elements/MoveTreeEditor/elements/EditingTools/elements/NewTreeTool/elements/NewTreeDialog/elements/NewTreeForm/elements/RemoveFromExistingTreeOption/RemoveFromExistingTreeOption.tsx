@@ -2,7 +2,7 @@ import type { SourceTree } from '../../../../../../shared/SourceTree/SourceTree'
 import { lineRemoval } from '../../../../shared/lineRemoval/lineRemoval';
 import { SwitchOption } from '../../shared/SwitchOption/SwitchOption';
 
-type RemoveLineOptionProps = {
+type RemoveFromExistingTreeOptionProps = {
   source: SourceTree;
   includeEarlierMoves: boolean;
   checked: boolean;
@@ -10,13 +10,13 @@ type RemoveLineOptionProps = {
   onChange: (checked: boolean) => void;
 };
 
-export function RemoveLineOption({
+export function RemoveFromExistingTreeOption({
   source,
   includeEarlierMoves,
   checked,
   disabled,
   onChange,
-}: RemoveLineOptionProps) {
+}: RemoveFromExistingTreeOptionProps) {
   const { linesToRemove, removedMovesText, hasLaterMoves, emptiesTree } =
     lineRemoval(source, includeEarlierMoves);
   if (linesToRemove.length === 0) return null;

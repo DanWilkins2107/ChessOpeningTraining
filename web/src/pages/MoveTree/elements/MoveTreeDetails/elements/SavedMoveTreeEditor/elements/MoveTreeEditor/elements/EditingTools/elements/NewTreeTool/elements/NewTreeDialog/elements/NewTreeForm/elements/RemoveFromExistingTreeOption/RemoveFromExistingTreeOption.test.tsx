@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { move } from '../../../../../../../../../../../../../../../../../../tests-shared/moveNode';
-import { RemoveLineOption } from './RemoveLineOption';
+import { RemoveFromExistingTreeOption } from './RemoveFromExistingTreeOption';
 
 const renderOption = (
   line: string[],
@@ -9,7 +9,7 @@ const renderOption = (
 ) => {
   const onChange = vi.fn();
   render(
-    <RemoveLineOption
+    <RemoveFromExistingTreeOption
       source={{
         name: 'Italian Game',
         side: 'white',

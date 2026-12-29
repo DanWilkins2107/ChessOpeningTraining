@@ -22,8 +22,8 @@ it.each([
   ['the later moves', false, true, AFTER_NF6_FEN, LATER_MOVES],
 ])(
   'starts with %s: earlier moves %s, removing %s',
-  (_, includeEarlierMoves, removeLine, startFen, moves) => {
-    expect(newTreeStart(SOURCE, { includeEarlierMoves, removeLine })).toEqual({
+  (_, includeEarlierMoves, removeFromExistingTree, startFen, moves) => {
+    expect(newTreeStart(SOURCE, { includeEarlierMoves, removeFromExistingTree })).toEqual({
       startFen,
       moves,
     });

@@ -8,7 +8,7 @@ import type { useCreateMoveTree } from '../../../../../../../../../../../../../.
 import { EarlierMovesOption } from './elements/EarlierMovesOption/EarlierMovesOption';
 import { DialogActions } from '../../../../../../../../../../../../../../../../shared/DialogActions/DialogActions';
 import { SidePicker } from '../../../../../../../../../../../../../../../../shared/SidePicker/SidePicker';
-import { RemoveLineOption } from './elements/RemoveLineOption/RemoveLineOption';
+import { RemoveFromExistingTreeOption } from './elements/RemoveFromExistingTreeOption/RemoveFromExistingTreeOption';
 import { lineMoveName } from '../../shared/lineMoveName/lineMoveName';
 import { newTreeName } from './elements/newTreeName/newTreeName';
 import { newTreeStart } from './elements/newTreeStart/newTreeStart';
@@ -69,12 +69,12 @@ export function NewTreeForm({
           onOptionsChange({ ...options, includeEarlierMoves })
         }
       />
-      <RemoveLineOption
+      <RemoveFromExistingTreeOption
         source={source}
         includeEarlierMoves={options.includeEarlierMoves}
-        checked={options.removeLine}
+        checked={options.removeFromExistingTree}
         disabled={pending}
-        onChange={(removeLine) => onOptionsChange({ ...options, removeLine })}
+        onChange={(removeFromExistingTree) => onOptionsChange({ ...options, removeFromExistingTree })}
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>

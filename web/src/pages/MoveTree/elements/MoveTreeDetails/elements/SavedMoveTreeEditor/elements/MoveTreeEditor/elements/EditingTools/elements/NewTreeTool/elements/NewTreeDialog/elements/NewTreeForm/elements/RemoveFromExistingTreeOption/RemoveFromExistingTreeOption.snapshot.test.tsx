@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../../../../../../../../../tests-shared/moveNode';
-import { RemoveLineOption } from './RemoveLineOption';
+import { RemoveFromExistingTreeOption } from './RemoveFromExistingTreeOption';
 
-describe('RemoveLineOption', () => {
+describe('RemoveFromExistingTreeOption', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <RemoveLineOption
+      <RemoveFromExistingTreeOption
         source={{
           name: 'Italian',
           side: 'white',

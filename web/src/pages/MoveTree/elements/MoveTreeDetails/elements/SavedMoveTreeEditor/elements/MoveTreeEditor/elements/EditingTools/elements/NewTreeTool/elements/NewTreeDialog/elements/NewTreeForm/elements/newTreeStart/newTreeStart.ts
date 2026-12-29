@@ -10,10 +10,10 @@ type NewTreeStart = { startFen: string | null; moves: MoveNode[] };
 // The position a new tree starts from, and the moves it starts with.
 export function newTreeStart(
   { moves, line, startFen }: SourceTree,
-  { includeEarlierMoves, removeLine }: NewTreeOptions,
+  { includeEarlierMoves, removeFromExistingTree }: NewTreeOptions,
 ): NewTreeStart {
   // Later moves only come along when they're removed from the existing tree.
-  const laterMoves = removeLine ? movesAfter(moves, line) : [];
+  const laterMoves = removeFromExistingTree ? movesAfter(moves, line) : [];
   if (includeEarlierMoves)
     return { startFen, moves: lineMoves(moves, line, laterMoves) };
 
