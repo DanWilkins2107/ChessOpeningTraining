@@ -72,6 +72,26 @@
   }
 }
 
+.card-pile-board {
+  display: grid;
+  /* The skeleton's colour, so it doesn't flash as the board fades in. */
+  background: var(--border);
+}
+
+.card-pile-board-loading,
+.card-pile-board-loaded {
+  grid-area: 1 / 1;
+}
+
+.card-pile-board-loaded {
+  transition: opacity 350ms ease-out;
+}
+
+/* Hidden until every piece is in place, so they don't pop in one by one. */
+.card-pile[data-ready='false'] .card-pile-board-loaded {
+  opacity: 0;
+}
+
 .card-pile-question {
   display: flex;
   flex: 1;
