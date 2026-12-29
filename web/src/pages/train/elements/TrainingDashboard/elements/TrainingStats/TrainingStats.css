@@ -26,6 +26,15 @@
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
+  animation: var(--value-fade-in);
+}
+
+/* Inline, so its line is as tall as the number's. */
+.training-stats-loading {
+  display: inline-block;
+  width: 60px;
+  height: 0.8em;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 760px) {
