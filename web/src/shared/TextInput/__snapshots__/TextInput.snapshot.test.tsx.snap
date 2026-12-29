@@ -64,13 +64,18 @@ exports[`TextInput > matches snapshot with an error and a hidden label 1`] = `
   <div
     class="text-input"
   >
+    <label
+      class="input-label-hidden"
+      for="_r_2_"
+    >
+      FEN
+    </label>
     <div
       class="text-input-control"
     >
       <input
         aria-describedby="_r_2_-error"
         aria-invalid="true"
-        aria-label="FEN"
         autocomplete="off"
         class="text-input-field"
         id="_r_2_"
@@ -82,7 +87,7 @@ exports[`TextInput > matches snapshot with an error and a hidden label 1`] = `
       />
     </div>
     <p
-      class="text-input-error"
+      class="input-error"
       id="_r_2_-error"
       role="alert"
     >
