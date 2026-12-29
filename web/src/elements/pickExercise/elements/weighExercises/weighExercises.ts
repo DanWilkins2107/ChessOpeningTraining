@@ -1,4 +1,4 @@
-import { confidencePercent } from './elements/confidencePercent/confidencePercent';
+import { confidencePercent } from '../../../../shared/confidencePercent/confidencePercent';
 import { confidenceWeight } from './elements/confidenceWeight/confidenceWeight';
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { levelWeight } from '../../shared/levelWeight/levelWeight';

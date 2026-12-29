@@ -1,5 +1,35 @@
-.sheet-form {
+.sheet-form,
+.sheet-form-fields {
   display: flex;
   flex-direction: column;
   gap: var(--gap-md);
+}
+
+/* Keeps a focused field and its error clear of the footer */
+.sheet-form-fields input {
+  scroll-margin-bottom: calc(2 * var(--gap-2xl));
+}
+
+.sheet-form-board {
+  align-self: center;
+  width: 11rem;
+}
+
+@media (width >= 48rem) {
+  .sheet-form-with-board {
+    /* As tall as the form, less where the window is short or narrow */
+    --sheet-board-size: min(30.5rem, 100dvh - 5rem, 100vw - 23rem);
+
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 17.5rem var(--sheet-board-size);
+    column-gap: var(--gap-lg);
+  }
+
+  .sheet-form-with-board .sheet-form-board {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: start;
+    width: 100%;
+  }
 }

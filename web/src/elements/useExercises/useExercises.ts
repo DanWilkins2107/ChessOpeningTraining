@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { attachConfidences } from './elements/attachConfidences/attachConfidences';
+import { attachConfidences } from '../../shared/attachConfidences/attachConfidences';
 import { deriveExercises } from './elements/deriveExercises/deriveExercises';
 import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import { useConfidences } from '../../shared/useConfidences/useConfidences';

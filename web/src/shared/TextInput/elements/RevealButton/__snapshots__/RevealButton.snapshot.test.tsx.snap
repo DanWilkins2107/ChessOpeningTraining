@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RevealButton > matches snapshot 1`] = `
+<div>
+  <button
+    aria-label="Show password"
+    class="text-input-reveal"
+    type="button"
+  >
+    Show
+  </button>
+</div>
+`;

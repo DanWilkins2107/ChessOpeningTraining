@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LearnedMeter > matches snapshot 1`] = `
+<div>
+  <span
+    class="learned-meter"
+    title="46% learned"
+  >
+    <span
+      aria-hidden="true"
+      class="learned-meter-track"
+    >
+      <span
+        class="learned-meter-fill"
+        style="width: 46%;"
+      />
+    </span>
+    <span
+      class="learned-meter-value"
+    >
+      46
+      %
+      <span
+        class="learned-meter-word"
+      >
+         learned
+      </span>
+    </span>
+  </span>
+</div>
+`;
+
+exports[`LearnedMeter > matches snapshot with no moves 1`] = `
+<div>
+  <span
+    class="learned-meter"
+  >
+    No moves
+  </span>
+</div>
+`;
