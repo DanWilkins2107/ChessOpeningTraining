@@ -9,6 +9,12 @@
   padding: 0 var(--overhang) var(--overhang) 0;
   /* Slower than in training, so the answer is easy to follow. */
   --piece-move-time: 400ms;
+  transition: opacity 350ms ease-out;
+}
+
+/* Holds its space, then fades in with every piece in place. */
+.card-pile[data-ready='false'] {
+  opacity: 0;
 }
 
 /* A card swings past the edge of a phone as it goes to the back. */
