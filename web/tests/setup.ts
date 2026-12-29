@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest';
+import { cachedStyle } from './cachedStyle';
 import { fakeCloudflare } from './fakeCloudflare';
 
 // jsdom doesn't lay pages out, so it has no scrollIntoView.
@@ -34,3 +35,6 @@ Object.defineProperty(document, 'fonts', { value: new EventTarget() });
 
 // jsdom loads no scripts, so Cloudflare's captcha never arrives.
 window.turnstile = fakeCloudflare.turnstile;
+
+// jsdom is slow to compute styles, and role queries ask for the same ones repeatedly.
+window.getComputedStyle = cachedStyle;
