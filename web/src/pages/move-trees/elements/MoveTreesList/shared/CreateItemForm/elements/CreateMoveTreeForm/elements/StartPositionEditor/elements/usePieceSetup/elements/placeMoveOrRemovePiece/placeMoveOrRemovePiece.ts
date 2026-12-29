@@ -23,7 +23,7 @@ function removeKing(chess: Chess, king: string) {
 }
 
 /** Moves a piece. Without a from it's new, and without a to it's removed. */
-export function putPiece(
+export function placeMoveOrRemovePiece(
   fen: string,
   symbol: string,
   { from, to }: { from?: string; to?: string },

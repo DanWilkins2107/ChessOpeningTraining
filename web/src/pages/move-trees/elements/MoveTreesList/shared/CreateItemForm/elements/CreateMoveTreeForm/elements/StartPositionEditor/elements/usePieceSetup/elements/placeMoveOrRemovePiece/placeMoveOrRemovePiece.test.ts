@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { putPiece } from './putPiece';
+import { placeMoveOrRemovePiece } from './placeMoveOrRemovePiece';
 
 it.each([
   [
@@ -70,5 +70,5 @@ it.each([
 
   // When a piece is put somewhere
   // Then only that piece, and the castling it affects, changes
-  expect(putPiece(fen, symbol, squares)).toBe(expected);
+  expect(placeMoveOrRemovePiece(fen, symbol, squares)).toBe(expected);
 });

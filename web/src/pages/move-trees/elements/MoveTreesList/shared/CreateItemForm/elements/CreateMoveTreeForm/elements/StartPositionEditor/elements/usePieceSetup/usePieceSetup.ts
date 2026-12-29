@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { pieceOn } from './elements/pieceOn/pieceOn';
-import { putPiece } from './elements/putPiece/putPiece';
+import { pieceLetterOn } from './elements/pieceLetterOn/pieceLetterOn';
+import { placeMoveOrRemovePiece } from './elements/placeMoveOrRemovePiece/placeMoveOrRemovePiece';
 
 export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
   // What a tap on the board does: place this piece, by its FEN letter, or
@@ -10,25 +10,31 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
   // Any change to the position deselects.
   const selected = selection?.fen === fen ? selection.square : undefined;
 
-  const put = (symbol: string, squares: { from?: string; to?: string }) =>
-    onChange(putPiece(fen, symbol, squares));
+  const placeMoveOrRemove = (
+    symbol: string,
+    squares: { from?: string; to?: string },
+  ) => onChange(placeMoveOrRemovePiece(fen, symbol, squares));
 
   const applyTool = (held: string, square: string) => {
-    const piece = pieceOn(fen, square);
-    if (held !== 'bin' && held !== piece) put(held, { to: square });
-    else if (piece) put(piece, { from: square });
+    const piece = pieceLetterOn(fen, square);
+    if (held !== 'bin' && held !== piece)
+      placeMoveOrRemove(held, { to: square });
+    else if (piece) placeMoveOrRemove(piece, { from: square });
   };
 
-  const tapPiece = (square: string) => {
+  const selectOrMovePiece = (square: string) => {
     if (selected === square) setSelection(undefined);
     else if (selected) {
       // Only a square with a piece on it is ever selected.
-      put(pieceOn(fen, selected)!, { from: selected, to: square });
-    } else if (pieceOn(fen, square)) setSelection({ fen, square });
+      placeMoveOrRemove(pieceLetterOn(fen, selected)!, {
+        from: selected,
+        to: square,
+      });
+    } else if (pieceLetterOn(fen, square)) setSelection({ fen, square });
   };
 
   const tapSquare = (square: string) =>
-    tool ? applyTool(tool, square) : tapPiece(square);
+    tool ? applyTool(tool, square) : selectOrMovePiece(square);
 
   const tapTool = (next: string) => {
     if (next === 'bin' && selected) {

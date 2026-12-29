@@ -26,7 +26,7 @@ export function CreateMoveTreeForm({
   const [side, setSide] = useState<Side>(Side.White);
   const startPosition = useStartPosition();
   const fenInput = useRef<HTMLInputElement>(null);
-  const setsUp = startPosition.option === 'setup';
+  const settingUpPosition = startPosition.option === 'setup';
   const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -34,7 +34,7 @@ export function CreateMoveTreeForm({
     const dialog = event.currentTarget.closest('dialog')!;
     // Any error is on the page before the focus or scroll, so it's in view.
     if (!flushSync(startPosition.checkCanStart)) {
-      if (setsUp) dialog.scrollTop = dialog.scrollHeight;
+      if (settingUpPosition) dialog.scrollTop = dialog.scrollHeight;
       else fenInput.current?.focus();
       return;
     }
@@ -52,13 +52,13 @@ export function CreateMoveTreeForm({
       folderName={parentFolder?.name}
       name={name}
       pending={pending}
-      error={(setsUp && startPosition.problem) || error}
+      error={(settingUpPosition && startPosition.problem) || error}
       createLabel="Create tree"
       onNameChange={setName}
       onSubmit={submit}
       onCancel={onCancel}
       board={
-        setsUp ? (
+        settingUpPosition ? (
           <StartPositionEditor
             fen={startPosition.shownFen}
             side={side}
