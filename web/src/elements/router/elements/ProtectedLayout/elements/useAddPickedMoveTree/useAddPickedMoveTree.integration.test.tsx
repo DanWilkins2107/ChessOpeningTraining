@@ -43,11 +43,11 @@ function stallFirstListAndAddAfterItStarts() {
   const firstListRequested = new Promise<void>((resolve) => {
     markFirstListRequested = resolve;
   });
-  let stalled = false;
+  let firstListStalled = false;
   // mock-reason: the local server cannot be made to answer in a set order.
   vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
-    if (String(input).includes(LIST_PATH) && !stalled) {
-      stalled = true;
+    if (String(input).includes(LIST_PATH) && !firstListStalled) {
+      firstListStalled = true;
       markFirstListRequested();
       return neverSettles();
     }
@@ -56,7 +56,7 @@ function stallFirstListAndAddAfterItStarts() {
   });
 }
 
-const addRequests = () =>
+const requestsToAddMoveTree = () =>
   vi
     .mocked(window.fetch)
     .mock.calls.filter(([input]) => String(input).includes(ADD_PATH));
@@ -101,7 +101,7 @@ it('tries again on the next load when adding fails', async () => {
   await signInWithPick(opening.id);
   failRequestsTo(ADD_PATH);
   await renderSettledAt('/move-trees');
-  await vi.waitFor(() => expect(addRequests()).toHaveLength(1));
+  await vi.waitFor(() => expect(requestsToAddMoveTree()).toHaveLength(1));
   cleanup();
   vi.restoreAllMocks();
   expect(await savedTrees()).toEqual([]);
@@ -123,5 +123,5 @@ it('ignores a pick that is not a ready-made move tree', async () => {
   await renderSettledAt('/move-trees');
 
   // Then it doesn't ask the server to add one
-  expect(addRequests()).toEqual([]);
+  expect(requestsToAddMoveTree()).toEqual([]);
 });
