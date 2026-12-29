@@ -5,18 +5,11 @@ import type { ReactNode } from 'react';
 import { BoardPieces } from '../../../../shared/BoardPieces/BoardPieces';
 import { BoardSquares } from '../../../../shared/BoardSquares/BoardSquares';
 import { PromotionPicker } from './elements/PromotionPicker/PromotionPicker';
-import { FILES } from '../../../../shared/files/files.constants';
+import { boardAxes } from '../../../../shared/boardAxes/boardAxes';
 import { useMoveSelection } from './elements/useMoveSelection/useMoveSelection';
 import { usePieceDrag } from './elements/usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from './elements/useTrackedPieces/useTrackedPieces';
-import { Side } from '../../../../shared/Side/Side';
-
-const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
-
-const axesFor = (orientation: Side) =>
-  orientation === Side.White
-    ? { files: FILES, ranks: RANKS }
-    : { files: [...FILES].reverse(), ranks: [...RANKS].reverse() };
+import type { Side } from '../../../../shared/Side/Side';
 
 const shownFen = (fen: string, promoting?: { shown: string }) =>
   promoting?.shown ?? fen;
@@ -46,7 +39,7 @@ export function LoadedBoard({
   children,
 }: LoadedBoardProps) {
   const fen = use(position);
-  const { files, ranks } = axesFor(orientation);
+  const { files, ranks } = boardAxes(orientation);
   const { selected, choose, pickUp, promoting, promote, cancelPromotion } =
     useMoveSelection(fen, onMove);
   const pieces = useTrackedPieces(shownFen(fen, promoting));
