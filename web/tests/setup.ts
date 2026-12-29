@@ -34,15 +34,3 @@ Object.defineProperty(document, 'fonts', { value: new EventTarget() });
 
 // jsdom loads no scripts, so Cloudflare's captcha never arrives.
 window.turnstile = fakeCloudflare.turnstile;
-
-// jsdom has no Web Locks. This one runs every request in turn.
-let lastLockRequest: Promise<unknown> = Promise.resolve();
-Object.defineProperty(navigator, 'locks', {
-  value: {
-    request: (_name: string, callback: () => Promise<unknown>) => {
-      const lockRequest = lastLockRequest.then(callback);
-      lastLockRequest = lockRequest.catch(() => {});
-      return lockRequest;
-    },
-  },
-});

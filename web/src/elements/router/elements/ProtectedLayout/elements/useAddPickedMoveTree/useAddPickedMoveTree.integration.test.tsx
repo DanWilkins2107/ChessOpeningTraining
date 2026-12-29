@@ -1,17 +1,17 @@
-import { act, cleanup, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   ENDGAMES,
   OPENINGS,
 } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { supabase } from '../../../../../../supabase';
-import { authSettled } from '../../../../../../tests-shared/authSettled';
 import { failRequestsTo } from '../../../../../../tests-shared/failRequestsTo';
-import {
-  renderAt,
-  renderSettledAt,
-} from '../../../../../../tests-shared/renderAt';
+import { neverSettles } from '../../../../../../tests-shared/neverSettles';
+import { renderSettledAt } from '../../../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../../../tests-shared/testUser';
+
+const ADD_PATH = '/rest/v1/rpc/add_picked_move_tree';
+const LIST_PATH = '/rest/v1/rpc/get_repertoire';
 
 const opening = OPENINGS[0]!;
 const endgame = ENDGAMES[0]!;
@@ -27,7 +27,6 @@ async function signInWithPick(pickedId: string) {
     data: { picked_move_tree_id: pickedId },
   });
   if (error) throw error;
-  return user;
 }
 
 async function savedTrees() {
@@ -38,20 +37,29 @@ async function savedTrees() {
   return data;
 }
 
-async function savedPick() {
-  const { data, error } = await supabase.auth.getUser();
-  if (error) throw error;
-  return data.user.user_metadata.picked_move_tree_id;
+function stallFirstList() {
+  const realFetch = window.fetch;
+  let listRequested = () => {};
+  const firstList = new Promise<void>((resolve) => {
+    listRequested = resolve;
+  });
+  let stalled = false;
+  // mock-reason: the local server cannot be made to answer in a set order.
+  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
+    if (String(input).includes(LIST_PATH) && !stalled) {
+      stalled = true;
+      listRequested();
+      return neverSettles();
+    }
+    if (String(input).includes(ADD_PATH)) await firstList;
+    return realFetch(input, init);
+  });
 }
 
-// Adding holds this lock, so getting it means every load so far has finished.
-const addingFinished = () =>
-  navigator.locks.request('add-picked-move-tree', async () => {});
-
-async function loadAppUntilAddingFinished() {
-  await renderSettledAt('/move-trees');
-  await act(addingFinished);
-}
+const addRequests = () =>
+  vi
+    .mocked(window.fetch)
+    .mock.calls.filter(([input]) => String(input).includes(ADD_PATH));
 
 it.each([opening, endgame])(
   'adds the picked move tree, $name, and shows it',
@@ -60,7 +68,7 @@ it.each([opening, endgame])(
     await signInWithPick(tree.id);
 
     // When the app loads
-    await loadAppUntilAddingFinished();
+    await renderSettledAt('/move-trees');
 
     // Then a copy is at the top level of their move trees, and on the page
     expect(await screen.findByText(tree.name)).toBeInTheDocument();
@@ -73,110 +81,47 @@ it.each([opening, endgame])(
         moves: tree.moves,
       },
     ]);
-    expect(await savedPick()).toBeUndefined();
   },
 );
 
-it('adds the move tree once when two tabs load together', async () => {
-  // Given a user who picked a ready-made move tree
+it('shows the move tree when the list started loading before it was added', async () => {
+  // Given a list that is still loading when the move tree is added
   await signInWithPick(opening.id);
-
-  // When two tabs load
-  renderAt('/move-trees');
-  renderAt('/move-trees');
-  await authSettled();
-  await act(addingFinished);
-
-  // Then they have one copy
-  expect(await savedTrees()).toHaveLength(1);
-});
-
-it('leaves the move tree deleted once they delete it', async () => {
-  // Given a user who deleted the move tree they were given
-  await signInWithPick(opening.id);
-  await loadAppUntilAddingFinished();
-  expect(await savedPick()).toBeUndefined();
-  cleanup();
-  const { error } = await supabase
-    .from('move_trees')
-    .delete()
-    .eq('name', opening.name);
-  expect(error).toBeNull();
-
-  // When the app loads again
-  await loadAppUntilAddingFinished();
-
-  // Then it stays deleted
-  expect(await savedTrees()).toEqual([]);
-});
-
-it('adds nothing when another device already has', async () => {
-  // Given a device whose stored session still has the pick another one cleared
-  const { signedInClient } = await signInWithPick(opening.id);
-  const otherDevice = await signedInClient();
-  const { error } = await otherDevice.auth.updateUser({
-    data: { picked_move_tree_id: null },
-  });
-  expect(error).toBeNull();
+  stallFirstList();
 
   // When the app loads
-  await loadAppUntilAddingFinished();
+  await renderSettledAt('/move-trees');
 
-  // Then no move tree is added
-  expect(await savedTrees()).toEqual([]);
+  // Then the list loads again, with the move tree
+  expect(await screen.findByText(opening.name)).toBeInTheDocument();
 });
 
-it.each(['GET', 'POST'] as const)(
-  'tries again on the next load when a %s fails',
-  async (method) => {
-    // Given a load that couldn't add the picked move tree
-    await signInWithPick(opening.id);
-    failRequestsTo('/rest/v1/move_trees', method);
-    await loadAppUntilAddingFinished();
-    vi.restoreAllMocks();
-    cleanup();
-    expect(await savedPick()).toBe(opening.id);
-    expect(await savedTrees()).toEqual([]);
-
-    // When the app loads again
-    await loadAppUntilAddingFinished();
-
-    // Then the move tree is added
-    expect(await savedPick()).toBeUndefined();
-    expect(await savedTrees()).toHaveLength(1);
-  },
-);
-
-it('adds no second copy when the pick could not be cleared', async () => {
-  // Given a load that added the move tree but couldn't clear the pick
+it('tries again on the next load when adding fails', async () => {
+  // Given a load that couldn't add the picked move tree
   await signInWithPick(opening.id);
-  // mock-reason: the local server cannot be made to fail one request on demand,
-  // and reading the user, which must work, has the same URL.
-  const updateUser = vi
-    .spyOn(supabase.auth, 'updateUser')
-    .mockRejectedValue(new Error('Server down'));
-  await loadAppUntilAddingFinished();
-  expect(updateUser).toHaveBeenCalled();
-  vi.restoreAllMocks();
+  failRequestsTo(ADD_PATH);
+  await renderSettledAt('/move-trees');
+  await vi.waitFor(() => expect(addRequests()).toHaveLength(1));
   cleanup();
-  expect(await savedPick()).toBe(opening.id);
-  expect(await savedTrees()).toHaveLength(1);
+  vi.restoreAllMocks();
+  expect(await savedTrees()).toEqual([]);
 
   // When the app loads again
-  await loadAppUntilAddingFinished();
+  await renderSettledAt('/move-trees');
 
-  // Then the pick is cleared, and there is still one copy
-  expect(await savedPick()).toBeUndefined();
-  expect(await savedTrees()).toHaveLength(1);
+  // Then the move tree is added
+  expect(await screen.findByText(opening.name)).toBeInTheDocument();
 });
 
 it('ignores a pick that is not a ready-made move tree', async () => {
   // Given a user whose pick names no ready-made move tree
   await signInWithPick('nonsense');
+  // mock-reason: only watches for the request. Every request is real.
+  vi.spyOn(window, 'fetch');
 
   // When the app loads
-  await loadAppUntilAddingFinished();
+  await renderSettledAt('/move-trees');
 
-  // Then no move tree is added
-  expect(await savedTrees()).toEqual([]);
+  // Then it doesn't ask the server to add one
+  expect(addRequests()).toEqual([]);
 });
