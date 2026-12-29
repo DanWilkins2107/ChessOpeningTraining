@@ -1,5 +1,5 @@
 import { Chess } from 'chess.ts';
-import { isFen } from '../../shared/isFen/isFen';
+import { isSaveableFen } from '../../shared/isSaveableFen/isSaveableFen';
 
 const countOf = (board: string, piece: string) => board.split(piece).length - 1;
 
@@ -34,7 +34,7 @@ const PROBLEMS: {
 ];
 
 export function startFenError(typed: string): string | undefined {
-  if (!isFen(typed)) return 'Please enter a valid FEN.';
+  if (!isSaveableFen(typed)) return 'Please enter a valid FEN.';
 
   const [board, turn] = typed.trim().split(/\s+/);
   return PROBLEMS.find(({ found }) => found(board, turn))?.message;

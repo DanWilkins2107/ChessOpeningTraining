@@ -23,14 +23,14 @@ export function CreateMoveTreeForm({
 }: CreateMoveTreeFormProps) {
   const [name, setName] = useState('');
   const [side, setSide] = useState<Side>(Side.White);
-  const start = useStartPosition();
+  const startPosition = useStartPosition();
   const fenInput = useRef<HTMLInputElement>(null);
   const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     // Any error is on the page before the focus, so both scroll into view.
-    if (!flushSync(start.check)) {
+    if (!flushSync(startPosition.checkCanStart)) {
       fenInput.current?.focus();
       return;
     }
@@ -38,7 +38,7 @@ export function CreateMoveTreeForm({
       folderId: parentFolder?.id ?? null,
       name,
       side,
-      startFen: start.startFen(),
+      startFen: startPosition.fenToSave(),
     });
   }
 
@@ -53,16 +53,16 @@ export function CreateMoveTreeForm({
       onNameChange={setName}
       onSubmit={submit}
       onCancel={onCancel}
-      board={<StartPositionPreview fen={start.shownFen} side={side} />}
+      board={<StartPositionPreview fen={startPosition.shownFen} side={side} />}
     >
       <SidePicker side={side} onChange={setSide} />
       <StartPositionPicker
-        option={start.option}
-        fen={start.fen}
-        fenError={start.fenError}
+        option={startPosition.option}
+        fen={startPosition.fen}
+        fenError={startPosition.fenError}
         fenRef={fenInput}
-        onOptionChange={start.pickOption}
-        onFenChange={start.typeFen}
+        onOptionChange={startPosition.pickOption}
+        onFenChange={startPosition.typeFen}
       />
     </CreateItemSheet>
   );

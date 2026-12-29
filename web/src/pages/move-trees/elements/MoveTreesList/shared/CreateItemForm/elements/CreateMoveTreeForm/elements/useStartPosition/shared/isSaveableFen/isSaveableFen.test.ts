@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { START_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
-import { isFen } from './isFen';
+import { isSaveableFen } from './isSaveableFen';
 
 it.each([
   ['a FEN', START_FEN, true],
@@ -15,5 +15,5 @@ it.each([
 
   // When it is checked
   // Then only a FEN that can be saved passes
-  expect(isFen(text)).toBe(expected);
+  expect(isSaveableFen(text)).toBe(expected);
 });
