@@ -3,7 +3,8 @@ import { confidencesQuery } from '../../../../../../shared/confidencesQuery/conf
 import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { moveTreesWithMovesQuery } from '../../shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery';
 
-// Starts useLearnedPercents' loads without waiting for them.
+// useLearnedPercents only runs once the repertoire has loaded. Starting its two
+// requests here means they load alongside the repertoire, not after it.
 export function usePrefetchLearnedPercents() {
   const userId = useAuthenticatedUser().id;
   usePrefetchQuery(moveTreesWithMovesQuery(userId));
