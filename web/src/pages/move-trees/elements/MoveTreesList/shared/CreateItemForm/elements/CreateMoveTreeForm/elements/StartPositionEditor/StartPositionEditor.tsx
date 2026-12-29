@@ -61,14 +61,14 @@ export function StartPositionEditor({
         <button
           type="button"
           className="start-position-editor-action"
-          onClick={() => onChange(editFen(fen, EMPTY))}
+          onClick={() => setup.changePosition(editFen(fen, EMPTY))}
         >
           Clear board
         </button>
         <button
           type="button"
           className="start-position-editor-action"
-          onClick={() => onChange(STANDARD_FEN)}
+          onClick={() => setup.changePosition(STANDARD_FEN)}
         >
           Reset
         </button>

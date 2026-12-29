@@ -360,6 +360,20 @@ it('fixes a FEN with two kings of one colour on the board', async () => {
   });
 });
 
+it('lets go of a tapped piece on Clear board and Reset', () => {
+  // Given a piece tapped, then the board cleared and reset
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  pressButton('Clear board');
+  pressButton('Reset');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece stays where it was
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+});
+
 it('leaves the FEN empty after a reset on the board', () => {
   // Given a cleared board
   pickRadio('Set up a position');

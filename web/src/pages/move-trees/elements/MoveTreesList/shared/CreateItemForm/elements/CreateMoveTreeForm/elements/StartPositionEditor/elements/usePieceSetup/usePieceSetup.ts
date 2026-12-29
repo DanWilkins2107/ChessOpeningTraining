@@ -6,14 +6,18 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
   // What a tap on the board does: place this piece, by its FEN letter, or
   // remove one ('bin'). Without a tool, taps move the pieces already there.
   const [tool, setTool] = useState<string>();
-  const [selection, setSelection] = useState<{ fen: string; square: string }>();
+  const [selected, setSelected] = useState<string>();
+
   // Any change to the position deselects.
-  const selected = selection?.fen === fen ? selection.square : undefined;
+  const changePosition = (next: string) => {
+    setSelected(undefined);
+    onChange(next);
+  };
 
   const placeMoveOrRemove = (
     symbol: string,
     squares: { from?: string; to?: string },
-  ) => onChange(placeMoveOrRemovePiece(fen, symbol, squares));
+  ) => changePosition(placeMoveOrRemovePiece(fen, symbol, squares));
 
   const applyTool = (held: string, square: string) => {
     const piece = pieceLetterOn(fen, square);
@@ -23,14 +27,14 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
   };
 
   const selectOrMovePiece = (square: string) => {
-    if (selected === square) setSelection(undefined);
+    if (selected === square) setSelected(undefined);
     else if (selected) {
       // Only a square with a piece on it is ever selected.
       placeMoveOrRemove(pieceLetterOn(fen, selected)!, {
         from: selected,
         to: square,
       });
-    } else if (pieceLetterOn(fen, square)) setSelection({ fen, square });
+    } else if (pieceLetterOn(fen, square)) setSelected(square);
   };
 
   const tapSquare = (square: string) =>
@@ -41,9 +45,9 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
       applyTool('bin', selected);
       return;
     }
-    setSelection(undefined);
+    setSelected(undefined);
     setTool(tool === next ? undefined : next);
   };
 
-  return { tool, selected, tapSquare, tapTool };
+  return { tool, selected, tapSquare, tapTool, changePosition };
 }
