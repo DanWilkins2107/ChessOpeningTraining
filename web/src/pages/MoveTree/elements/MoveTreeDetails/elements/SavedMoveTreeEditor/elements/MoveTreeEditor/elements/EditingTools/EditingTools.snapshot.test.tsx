@@ -17,7 +17,7 @@ describe('EditingTools', () => {
         newTreeDialog={{
           open: false,
           onOpenChange: () => {},
-          onRemoveLines: async () => 'saved',
+          onRemoveFromLastMoveOf: async () => 'saved',
         }}
         moveTree={{
           name: 'Italian',

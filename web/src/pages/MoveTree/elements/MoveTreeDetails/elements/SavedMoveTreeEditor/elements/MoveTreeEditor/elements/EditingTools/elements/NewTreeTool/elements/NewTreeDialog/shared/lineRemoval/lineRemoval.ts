@@ -29,7 +29,7 @@ export function lineRemoval(source: SourceTree, includeEarlierMoves: boolean) {
 
   if (!includeEarlierMoves)
     return {
-      linesToRemove: laterMoves.map(({ san }) => [...line, san]),
+      linesToFirstRemovedMoves: laterMoves.map(({ san }) => [...line, san]),
       hasLaterMoves,
       removedMovesText: `${laterMovesText} after ${last}`,
       emptiesTree: false,
@@ -42,7 +42,7 @@ export function lineRemoval(source: SourceTree, includeEarlierMoves: boolean) {
       : `${lineMoveName(lineToFirstRemovedMove, startFen)} to ${last}`;
 
   return {
-    linesToRemove: [lineToFirstRemovedMove],
+    linesToFirstRemovedMoves: [lineToFirstRemovedMove],
     hasLaterMoves,
     removedMovesText: hasLaterMoves
       ? `${range} and ${laterMovesText} after`

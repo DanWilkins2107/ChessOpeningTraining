@@ -23,7 +23,7 @@ function Tools({ state, setState }: ToolsProps) {
       newTreeDialog={{
         open: false,
         onOpenChange: () => {},
-        onRemoveLines: async () => 'saved',
+        onRemoveFromLastMoveOf: async () => 'saved',
       }}
       moveTree={{
         name: 'Italian',

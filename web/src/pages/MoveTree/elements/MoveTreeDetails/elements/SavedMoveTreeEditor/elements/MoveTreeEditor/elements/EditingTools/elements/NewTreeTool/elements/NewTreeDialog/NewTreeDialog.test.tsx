@@ -20,7 +20,7 @@ const openNewTreeDialog = () => {
             moves: [],
             line: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'],
           }}
-          onRemoveLines={async () => 'saved'}
+          onRemoveFromLastMoveOf={async () => 'saved'}
           onClose={onClose}
         />
       </MemoryRouter>,

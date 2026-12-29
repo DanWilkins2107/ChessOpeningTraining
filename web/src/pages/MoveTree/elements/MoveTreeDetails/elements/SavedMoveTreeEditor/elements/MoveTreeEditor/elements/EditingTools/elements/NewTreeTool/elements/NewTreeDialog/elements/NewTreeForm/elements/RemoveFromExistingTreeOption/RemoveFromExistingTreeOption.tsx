@@ -17,9 +17,9 @@ export function RemoveFromExistingTreeOption({
   disabled,
   onChange,
 }: RemoveFromExistingTreeOptionProps) {
-  const { linesToRemove, removedMovesText, hasLaterMoves, emptiesTree } =
+  const { linesToFirstRemovedMoves, removedMovesText, hasLaterMoves, emptiesTree } =
     lineRemoval(source, includeEarlierMoves);
-  if (linesToRemove.length === 0) return null;
+  if (linesToFirstRemovedMoves.length === 0) return null;
 
   const removal = hasLaterMoves
     ? `Moves ${removedMovesText} to the new tree.`

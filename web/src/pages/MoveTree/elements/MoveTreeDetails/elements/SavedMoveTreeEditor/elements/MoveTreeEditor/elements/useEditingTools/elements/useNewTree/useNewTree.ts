@@ -10,7 +10,7 @@ export function useNewTree(state: EditorState, editNow: EditNow) {
   const newTreeDialog: NewTreeDialogControls = {
     open,
     onOpenChange: setOpen,
-    onRemoveLines: (lines) =>
+    onRemoveFromLastMoveOf: (lines) =>
       editNow((current) =>
         lines.reduce(
           (edited, path) =>

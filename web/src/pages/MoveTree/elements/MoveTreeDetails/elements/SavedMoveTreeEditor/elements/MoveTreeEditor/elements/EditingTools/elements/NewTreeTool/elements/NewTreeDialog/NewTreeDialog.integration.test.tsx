@@ -31,7 +31,7 @@ const renderOnRouter = (folderId: string | null = null) => {
             moves: [COMMENTED_E4],
             line: ['e4', 'e5'],
           }}
-          onRemoveLines={async () => 'saved'}
+          onRemoveFromLastMoveOf={async () => 'saved'}
           onClose={onClose}
         />
       ),

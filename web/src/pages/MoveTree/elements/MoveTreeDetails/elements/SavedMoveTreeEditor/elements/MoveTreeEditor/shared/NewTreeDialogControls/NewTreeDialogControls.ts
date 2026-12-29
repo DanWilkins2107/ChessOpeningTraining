@@ -5,5 +5,5 @@ export type NewTreeDialogControls = {
   onOpenChange: (open: boolean) => void;
   // Removes the last move of each line, and every move after it, and says how
   // saving that went.
-  onRemoveLines: (lines: string[][]) => Promise<SaveResult>;
+  onRemoveFromLastMoveOf: (lines: string[][]) => Promise<SaveResult>;
 };

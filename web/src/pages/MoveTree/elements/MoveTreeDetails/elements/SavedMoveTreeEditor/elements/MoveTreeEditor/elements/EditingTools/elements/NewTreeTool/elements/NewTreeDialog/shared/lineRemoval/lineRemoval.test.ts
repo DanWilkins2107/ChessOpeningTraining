@@ -30,7 +30,7 @@ it('keeps the moves another line uses', () => {
   const line = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3'];
 
   expect(removalOf(GAME, line)).toEqual({
-    linesToRemove: [['e4', 'e5', 'Nf3', 'Nc6']],
+    linesToFirstRemovedMoves: [['e4', 'e5', 'Nf3', 'Nc6']],
     hasLaterMoves: false,
     removedMovesText: '2... Nc6 to 4. c3',
     emptiesTree: false,
@@ -41,7 +41,7 @@ it('names a single move alone', () => {
   const line = ['e4', 'e5', 'Nf3', 'd6'];
 
   expect(removalOf(GAME, line)).toMatchObject({
-    linesToRemove: [line],
+    linesToFirstRemovedMoves: [line],
     removedMovesText: '2... d6',
   });
 });
@@ -53,7 +53,7 @@ it.each([
   const line = ['e4', 'e5', 'Nf3', 'Nc6', ...rest];
 
   expect(removalOf(GAME, line)).toMatchObject({
-    linesToRemove: [['e4', 'e5', 'Nf3', 'Nc6']],
+    linesToFirstRemovedMoves: [['e4', 'e5', 'Nf3', 'Nc6']],
     hasLaterMoves: true,
     removedMovesText,
   });
@@ -61,7 +61,7 @@ it.each([
 
 it('counts the sidelines after the line, and says when nothing is left', () => {
   expect(removalOf(GAME, ['e4', 'e5'])).toEqual({
-    linesToRemove: [['e4']],
+    linesToFirstRemovedMoves: [['e4']],
     hasLaterMoves: true,
     removedMovesText: '1. e4 to 1... e5 and the 6 moves after',
     emptiesTree: true,
@@ -72,7 +72,7 @@ it('leaves the other first moves', () => {
   const moves = [move('e4', move('e5')), move('d4')];
 
   expect(removalOf(moves, ['e4', 'e5'])).toMatchObject({
-    linesToRemove: [['e4']],
+    linesToFirstRemovedMoves: [['e4']],
     emptiesTree: false,
   });
 });
@@ -89,7 +89,7 @@ it('takes only the moves after the line without the earlier moves', () => {
   const line = ['e4', 'e5', 'Nf3'];
 
   expect(removalOf(GAME, line, null, false)).toEqual({
-    linesToRemove: [
+    linesToFirstRemovedMoves: [
       [...line, 'Nc6'],
       [...line, 'd6'],
     ],
@@ -103,7 +103,7 @@ it('takes nothing from the end of a line without the earlier moves', () => {
   const line = ['e4', 'e5', 'Nf3', 'd6'];
 
   expect(removalOf(GAME, line, null, false)).toMatchObject({
-    linesToRemove: [],
+    linesToFirstRemovedMoves: [],
     hasLaterMoves: false,
   });
 });

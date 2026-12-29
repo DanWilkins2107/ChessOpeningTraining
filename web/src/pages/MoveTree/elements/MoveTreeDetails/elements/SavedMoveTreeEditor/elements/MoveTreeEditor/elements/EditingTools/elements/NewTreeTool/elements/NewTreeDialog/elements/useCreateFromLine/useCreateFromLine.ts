@@ -8,13 +8,13 @@ import type { SaveResult } from '../../../../../../../../shared/SaveResult/SaveR
 
 export function useCreateFromLine(
   source: SourceTree,
-  onRemoveLines: NewTreeDialogControls['onRemoveLines'],
+  onRemoveFromLastMoveOf: NewTreeDialogControls['onRemoveFromLastMoveOf'],
 ) {
   const [options, setOptions] = useState<NewTreeOptions>({
     includeEarlierMoves: true,
     removeFromExistingTree: false,
   });
-  const { linesToRemove, removedMovesText } = lineRemoval(
+  const { linesToFirstRemovedMoves, removedMovesText } = lineRemoval(
     source,
     options.includeEarlierMoves,
   );
@@ -22,8 +22,8 @@ export function useCreateFromLine(
   const [created, setCreated] = useState<{ id: string; name: string }>();
   const creating = useCreateMoveTree(async (tree) => {
     // Saved before offering to go to the new tree, as leaving cancels autosave.
-    if (options.removeFromExistingTree && linesToRemove.length > 0)
-      setRemovalResult(await onRemoveLines(linesToRemove));
+    if (options.removeFromExistingTree && linesToFirstRemovedMoves.length > 0)
+      setRemovalResult(await onRemoveFromLastMoveOf(linesToFirstRemovedMoves));
     setCreated(tree);
   });
 

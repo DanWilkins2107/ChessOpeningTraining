@@ -10,13 +10,13 @@ import './NewTreeDialog.css';
 
 type NewTreeDialogProps = {
   source: SourceTree;
-  onRemoveLines: NewTreeDialogControls['onRemoveLines'];
+  onRemoveFromLastMoveOf: NewTreeDialogControls['onRemoveFromLastMoveOf'];
   onClose: (created: boolean) => void;
 };
 
 export function NewTreeDialog({
   source: currentSource,
-  onRemoveLines,
+  onRemoveFromLastMoveOf,
   onClose,
 }: NewTreeDialogProps) {
   const titleId = useId();
@@ -32,7 +32,7 @@ export function NewTreeDialog({
     removedMovesText,
     removalResult,
     created,
-  } = useCreateFromLine(source, onRemoveLines);
+  } = useCreateFromLine(source, onRemoveFromLastMoveOf);
 
   // Closed rather than just unmounted, so focus returns to the New tree tool.
   const close = () => dialog.current?.close();
