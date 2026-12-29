@@ -8,15 +8,19 @@ const removalOf = (
   moves: MoveNode[],
   line: string[],
   startFen: string | null = null,
+  includeEarlierMoves = true,
 ) =>
-  lineRemoval({
-    name: 'Italian Game',
-    side: 'white',
-    startFen,
-    folderId: null,
-    moves,
-    line,
-  });
+  lineRemoval(
+    {
+      name: 'Italian Game',
+      side: 'white',
+      startFen,
+      folderId: null,
+      moves,
+      line,
+    },
+    includeEarlierMoves,
+  );
 
 // 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3, with 2... d6 as a sideline
 const NC6 = move('Nc6', move('Bc4', move('Bc5', move('c3'))));
@@ -26,7 +30,7 @@ it('keeps the moves another line uses', () => {
   const line = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3'];
 
   expect(removalOf(GAME, line)).toEqual({
-    lineToFirstRemovedMove: ['e4', 'e5', 'Nf3', 'Nc6'],
+    linesToFirstRemovedMoves: [['e4', 'e5', 'Nf3', 'Nc6']],
     hasLaterMoves: false,
     removedMovesText: '2... Nc6 to 4. c3',
     emptiesTree: false,
@@ -37,7 +41,7 @@ it('names a single move alone', () => {
   const line = ['e4', 'e5', 'Nf3', 'd6'];
 
   expect(removalOf(GAME, line)).toMatchObject({
-    lineToFirstRemovedMove: line,
+    linesToFirstRemovedMoves: [line],
     removedMovesText: '2... d6',
   });
 });
@@ -49,7 +53,7 @@ it.each([
   const line = ['e4', 'e5', 'Nf3', 'Nc6', ...rest];
 
   expect(removalOf(GAME, line)).toMatchObject({
-    lineToFirstRemovedMove: ['e4', 'e5', 'Nf3', 'Nc6'],
+    linesToFirstRemovedMoves: [['e4', 'e5', 'Nf3', 'Nc6']],
     hasLaterMoves: true,
     removedMovesText,
   });
@@ -57,7 +61,7 @@ it.each([
 
 it('counts the sidelines after the line, and says when nothing is left', () => {
   expect(removalOf(GAME, ['e4', 'e5'])).toEqual({
-    lineToFirstRemovedMove: ['e4'],
+    linesToFirstRemovedMoves: [['e4']],
     hasLaterMoves: true,
     removedMovesText: '1. e4 to 1... e5 and the 6 moves after',
     emptiesTree: true,
@@ -68,7 +72,7 @@ it('leaves the other first moves', () => {
   const moves = [move('e4', move('e5')), move('d4')];
 
   expect(removalOf(moves, ['e4', 'e5'])).toMatchObject({
-    lineToFirstRemovedMove: ['e4'],
+    linesToFirstRemovedMoves: [['e4']],
     emptiesTree: false,
   });
 });
@@ -78,5 +82,28 @@ it('numbers the moves on from a start FEN', () => {
 
   expect(removalOf(moves, ['Nf6', 'd4'], BLACK_MOVE_4_FEN)).toMatchObject({
     removedMovesText: '4... Nf6 to 5. d4',
+  });
+});
+
+it('takes only the moves after the line without the earlier moves', () => {
+  const line = ['e4', 'e5', 'Nf3'];
+
+  expect(removalOf(GAME, line, null, false)).toEqual({
+    linesToFirstRemovedMoves: [
+      [...line, 'Nc6'],
+      [...line, 'd6'],
+    ],
+    hasLaterMoves: true,
+    removedMovesText: 'the 5 moves after 2. Nf3',
+    emptiesTree: false,
+  });
+});
+
+it('takes nothing from the end of a line without the earlier moves', () => {
+  const line = ['e4', 'e5', 'Nf3', 'd6'];
+
+  expect(removalOf(GAME, line, null, false)).toMatchObject({
+    linesToFirstRemovedMoves: [],
+    hasLaterMoves: false,
   });
 });
