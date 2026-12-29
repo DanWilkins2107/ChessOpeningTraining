@@ -8,7 +8,7 @@ import { localDay } from '../../../../shared/localDay/localDay';
 import { authSettled } from '../../../../tests-shared/authSettled';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { queryWrapper } from '../../../../tests-shared/queryWrapper';
-import { trainingHistoryQuery } from './elements/trainingHistoryQuery/trainingHistoryQuery';
+import { trainingHistoryQuery } from './elements/useTraining/elements/trainingHistoryQuery/trainingHistoryQuery';
 import { TrainingDashboard } from './TrainingDashboard';
 
 async function renderLoading() {

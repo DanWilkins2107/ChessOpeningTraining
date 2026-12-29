@@ -4,7 +4,7 @@ import type { DailyTestState } from '../../../../../../shared/DailyTestState/Dai
 import { localDay } from '../../../../../../shared/localDay/localDay';
 import { useUser } from '../../../../../../shared/useUser/useUser';
 import type { TrainingHistory } from '../../shared/TrainingHistory/TrainingHistory';
-import { trainingHistoryQuery } from '../trainingHistoryQuery/trainingHistoryQuery';
+import { trainingHistoryQuery } from './elements/trainingHistoryQuery/trainingHistoryQuery';
 
 type Training =
   | { dailyTest: DailyTestState; history: TrainingHistory }
