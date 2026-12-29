@@ -36,11 +36,15 @@ it("starts a session with the ticked trees from the user's move trees", async ()
   });
 });
 
-it('says so when the move trees fail to load', async () => {
-  // Given a signed-in user whose move trees request fails
+it.each([
+  ['move trees', '/rest/v1/rpc/get_repertoire'],
+  ['moves', '/rest/v1/move_trees'],
+  ['confidences', '/rest/v1/rpc/get_confidences'],
+])('says so when the %s fail to load', async (_, path) => {
+  // Given a signed-in user with one failing request
   const failing = await createTestUser();
   await failing.signIn();
-  failRequestsTo('/rest/v1/rpc/get_repertoire');
+  failRequestsTo(path);
 
   // When they open the page
   await renderSettledAt('/train/choose');

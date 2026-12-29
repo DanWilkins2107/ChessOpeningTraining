@@ -1,4 +1,4 @@
-import type { Side } from '../Side/Side';
+import type { Side } from '../Side/Side.ts';
 
 export const whoseMove = (
   side: Side,

@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`InputError > matches snapshot 1`] = `
+<div>
+  <p
+    class="input-error"
+    id="fen-error"
+    role="alert"
+  >
+    Please enter a valid FEN.
+  </p>
+</div>
+`;

@@ -1,6 +1,10 @@
-.home-card {
+/* Pages can turn this off, or fade in only the values that were loading, with
+   --value-fade-in. */
+:root {
   --home-card-fade-in: home-card-fade-in 0.4s ease-out backwards;
+}
 
+.home-card {
   position: relative;
   overflow: hidden;
   display: flex;
@@ -25,8 +29,8 @@
 }
 
 /* Everything but the heading fades in, as the heading already showed while
-   the card loaded. */
-.home-card > :not(.home-card-heading, .home-card-watermark) {
+   the card loaded. :where, so that each part can fade in its own way. */
+:where(.home-card > :not(.home-card-heading, .home-card-watermark)) {
   animation: var(--home-card-fade-in);
 }
 
@@ -72,7 +76,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-card {
+  :root {
     --home-card-fade-in: none;
   }
 }
