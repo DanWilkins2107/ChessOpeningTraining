@@ -11,7 +11,7 @@ import { SidePicker } from '../../../../../../../../../../../../../../../../shar
 import { RemoveFromExistingTreeOption } from './elements/RemoveFromExistingTreeOption/RemoveFromExistingTreeOption';
 import { lineMoveName } from '../../shared/lineMoveName/lineMoveName';
 import { newTreeName } from './elements/newTreeName/newTreeName';
-import { newTreeStart } from './elements/newTreeStart/newTreeStart';
+import { newTreeStartFenAndMoves } from './elements/newTreeStartFenAndMoves/newTreeStartFenAndMoves';
 import type { NewTreeOptions } from '../../shared/NewTreeOptions/NewTreeOptions';
 import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
 import './NewTreeForm.css';
@@ -42,7 +42,7 @@ export function NewTreeForm({
       folderId: source.folderId,
       name,
       side,
-      ...newTreeStart(source, options),
+      ...newTreeStartFenAndMoves(source, options),
     });
   }
 

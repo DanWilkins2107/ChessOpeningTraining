@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../../../../../../../../../tests-shared/moveNode';
 import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../../../../../../../tests-shared/startPosition';
-import { newTreeStart } from './newTreeStart';
+import { newTreeStartFenAndMoves } from './newTreeStartFenAndMoves';
 
 const LATER_MOVES = [move('O-O', move('d6')), move('d3')];
 const SOURCE = {
@@ -23,7 +23,7 @@ it.each([
 ])(
   'starts with %s: earlier moves %s, removing %s',
   (_, includeEarlierMoves, removeFromExistingTree, startFen, moves) => {
-    expect(newTreeStart(SOURCE, { includeEarlierMoves, removeFromExistingTree })).toEqual({
+    expect(newTreeStartFenAndMoves(SOURCE, { includeEarlierMoves, removeFromExistingTree })).toEqual({
       startFen,
       moves,
     });
