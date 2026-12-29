@@ -1,29 +1,21 @@
 import type { Exercise } from '../../../web/src/shared/Exercise/Exercise.ts';
-import type { ExerciseStatus } from '../../../web/src/shared/ExerciseStatus/ExerciseStatus.ts';
-
-type Tracked = Exercise & { status: ExerciseStatus };
 
 const LINES_PER_TEST = 10;
 
 export function pickTestExercises(
-  exercises: Tracked[],
+  exercises: Exercise[],
   random: () => number = Math.random,
 ): Exercise[] {
-  const started = exercises.filter(({ status }) => status !== 'unseen');
-  const untrained = exercises.filter(({ status }) => status === 'unseen');
-  const startedThenUntrained = [
-    ...weightedShuffle(started, random),
-    ...weightedShuffle(untrained, random),
-  ];
-  if (startedThenUntrained.length === 0) return [];
+  if (exercises.length === 0) return [];
+  const shuffled = weightedShuffle(exercises, random);
   return Array.from(
     { length: LINES_PER_TEST },
-    (_, index) => startedThenUntrained[index % startedThenUntrained.length],
+    (_, index) => shuffled[index % shuffled.length],
   );
 }
 
 // Gives the same odds as drawing one at a time by weight, without putting any back (Efraimidis and Spirakis).
-const weightedShuffle = (exercises: Tracked[], random: () => number) =>
+const weightedShuffle = (exercises: Exercise[], random: () => number) =>
   exercises
     .map((exercise) => ({
       exercise,

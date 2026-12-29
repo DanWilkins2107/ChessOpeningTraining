@@ -79,31 +79,6 @@ it("saves and returns ten lines from all the user's trees", async () => {
   expect(await savedTests(user.id)).toEqual([{ day: utcDay(), lines }]);
 });
 
-it('puts exercises the user has trained first', async () => {
-  // Given a user with a white and a black tree, who has trained 1. h4
-  const user = await repertoireOwner(
-    { side: 'white', moves: soleLine(['h4']) },
-    { side: 'black', moves: soleLine(['e4', 'e5', 'Nf3', 'Nc6']) },
-  );
-  await admin
-    .from('training_events')
-    .insert({
-      owner_id: user.id,
-      side: 'white',
-      position: KEY_AT_START,
-      san: 'h4',
-      correct: true,
-      day: utcDay(),
-    })
-    .throwOnError();
-
-  // When they start today's test
-  const test = await startTestFor(user);
-
-  // Then it opens with 1. h4
-  expect(test?.lines[0].path).toEqual(['h4']);
-});
-
 it('returns the saved test, with its progress, when started again', async () => {
   // Given a user part way through today's test, who has since changed their tree
   const user = await repertoireOwner({
