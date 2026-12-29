@@ -4,6 +4,7 @@ import { Reveal } from '../../../../../../shared/Reveal/Reveal';
 import { FolderToggle } from '../../../../../../shared/FolderToggle/FolderToggle';
 import type { MoveTreeFolder } from '../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
+import type { LearnedPercents } from '../../shared/LearnedPercents/LearnedPercents';
 import { Tick } from '../../shared/Tick/Tick';
 import { TreeOption } from '../../shared/TreeOption/TreeOption';
 import { treesInFolder } from './elements/treesInFolder/treesInFolder';
@@ -13,12 +14,14 @@ export function FolderOption({
   folder: { id: folderId, name },
   folders,
   moveTrees,
+  learned,
   chosen,
   onToggle,
 }: {
   folder: MoveTreeFolder;
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
+  learned: LearnedPercents;
   chosen: ReadonlySet<string>;
   onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
@@ -59,6 +62,7 @@ export function FolderOption({
                 folder={folder}
                 folders={folders}
                 moveTrees={moveTrees}
+                learned={learned}
                 chosen={chosen}
                 onToggle={onToggle}
               />
@@ -69,6 +73,7 @@ export function FolderOption({
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
+                learned={learned}
                 chosen={chosen}
                 onToggle={onToggle}
               />

@@ -11,11 +11,13 @@ import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHea
 import { FolderOption } from './elements/FolderOption/FolderOption';
 import { NothingToTrain } from './elements/NothingToTrain/NothingToTrain';
 import { toggleTrees } from './elements/toggleTrees/toggleTrees';
+import { useLearnedPercents } from './elements/useLearnedPercents/useLearnedPercents';
 import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
   const { folders, move_trees } = useSavedMoveTrees();
+  const learned = useLearnedPercents();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
 
@@ -64,6 +66,7 @@ export function TreeChooser() {
                 folder={folder}
                 folders={folders}
                 moveTrees={move_trees}
+                learned={learned}
                 chosen={chosen}
                 onToggle={onToggle}
               />
@@ -74,6 +77,7 @@ export function TreeChooser() {
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
+                learned={learned}
                 chosen={chosen}
                 onToggle={onToggle}
               />

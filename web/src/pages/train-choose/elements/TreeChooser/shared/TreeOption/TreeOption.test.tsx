@@ -11,6 +11,7 @@ it('toggles its move tree from anywhere on the row', () => {
   render(
     <TreeOption
       moveTree={najdorfTree}
+      learned={new Map()}
       chosen={new Set()}
       onToggle={onToggle}
     />,
@@ -30,6 +31,7 @@ it('is ticked while chosen', () => {
   render(
     <TreeOption
       moveTree={najdorfTree}
+      learned={new Map()}
       chosen={new Set(['t1'])}
       onToggle={() => {}}
     />,
@@ -37,4 +39,24 @@ it('is ticked while chosen', () => {
 
   // Then it is ticked
   expect(screen.getByRole('checkbox', { name: /Najdorf/ })).toBeChecked();
+});
+
+it.each([
+  ['its percent', new Map([['t1', 46]]), 'Najdorf46% learned'],
+  ['that it has no moves', new Map([['t1', null]]), 'NajdorfNo moves'],
+  ['only its name before its moves load', new Map(), 'Najdorf'],
+])('shows %s', (_, learned, text) => {
+  // Given what is known of how well the tree is learned
+  // When its row renders
+  render(
+    <TreeOption
+      moveTree={najdorfTree}
+      learned={learned}
+      chosen={new Set()}
+      onToggle={() => {}}
+    />,
+  );
+
+  // Then the row says so
+  expect(screen.getByRole('listitem').textContent).toBe(text);
 });

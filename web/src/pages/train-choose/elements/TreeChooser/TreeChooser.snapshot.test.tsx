@@ -4,7 +4,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { buildMoveTreeFolder } from '../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
+import { CONFIDENCES_QUERY_KEY } from '../../../../shared/useConfidences/useConfidences.constants';
+import { chosenTree, move } from '../../../../tests-shared/moveNode';
 import { savedMoveTreesClient } from '../../../../tests-shared/savedMoveTreesClient';
+import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './elements/useLearnedPercents/useLearnedPercents.constants';
 import { TreeChooser } from './TreeChooser';
 
 describe('TreeChooser', () => {
@@ -21,6 +24,11 @@ describe('TreeChooser', () => {
         buildMoveTreeSummary({ id: 'e5f6', name: 'London', side: 'white' }),
       ],
     });
+    client.setQueryData(
+      [MOVE_TREES_WITH_MOVES_QUERY_KEY, 'user'],
+      [chosenTree('c3d4', [move('e4')], 'black'), chosenTree('e5f6', [])],
+    );
+    client.setQueryData([CONFIDENCES_QUERY_KEY, 'user'], []);
     const { container } = render(
       <QueryClientProvider client={client}>
         <MemoryRouter>
