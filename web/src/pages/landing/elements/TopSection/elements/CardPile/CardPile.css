@@ -87,6 +87,12 @@
   transition: opacity 350ms ease-out;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .card-pile-board-loaded {
+    transition: none;
+  }
+}
+
 /* Hidden until every piece is in place, so they don't pop in one by one. */
 .card-pile[data-ready='false'] .card-pile-board-loaded {
   opacity: 0;
