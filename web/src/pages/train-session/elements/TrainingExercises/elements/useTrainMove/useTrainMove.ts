@@ -9,7 +9,7 @@ import { holdingMoveTreeId } from './elements/holdingMoveTreeId/holdingMoveTreeI
 import { sendTrainingEvent } from './elements/sendTrainingEvent/sendTrainingEvent';
 import type { TrainedMove } from '../../../../../../shared/TrainedMove/TrainedMove';
 import { trainingEvent } from './shared/trainingEvent/trainingEvent';
-import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/confidencesQuery/confidencesQuery.constants';
 
 export function useTrainMove(trees: ChosenMoveTree[]) {
   const userId = useAuthenticatedUser().id;

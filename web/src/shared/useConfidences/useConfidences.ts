@@ -1,30 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { confidencesQuery } from '../confidencesQuery/confidencesQuery';
 import { useAuthenticatedUser } from '../useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../supabase';
-import { z } from '../../z';
-import type { Confidence } from '../Confidence/Confidence';
-import { Side } from '../Side/Side';
-import { CONFIDENCES_QUERY_KEY } from './useConfidences.constants';
-
-const confidencesSchema = z.array(
-  z.object({
-    side: z.enum(Side),
-    position: z.string(),
-    san: z.string(),
-    confidence: z.int(),
-  }),
-);
-
-async function fetchConfidences(): Promise<Confidence[]> {
-  const { data, error } = await supabase.rpc('get_confidences');
-  if (error) throw error;
-  return confidencesSchema.parse(data);
-}
 
 export function useConfidences() {
   const userId = useAuthenticatedUser().id;
-  return useSuspenseQuery({
-    queryKey: [CONFIDENCES_QUERY_KEY, userId],
-    queryFn: fetchConfidences,
-  }).data;
+  return useSuspenseQuery(confidencesQuery(userId)).data;
 }

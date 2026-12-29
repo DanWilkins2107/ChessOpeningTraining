@@ -22,6 +22,31 @@ exports[`TreeOption > matches snapshot 1`] = `
         >
           Scotch
         </span>
+        <span
+          class="learned-meter"
+          title="46% learned"
+        >
+          <span
+            aria-hidden="true"
+            class="learned-meter-track"
+          >
+            <span
+              class="learned-meter-fill"
+              style="width: 46%;"
+            />
+          </span>
+          <span
+            class="learned-meter-value"
+          >
+            46
+            %
+            <span
+              class="learned-meter-word"
+            >
+               learned
+            </span>
+          </span>
+        </span>
         <input
           class="tick"
           type="checkbox"

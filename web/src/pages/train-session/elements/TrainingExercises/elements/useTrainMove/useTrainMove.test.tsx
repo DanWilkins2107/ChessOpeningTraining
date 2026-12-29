@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { authUserQuery } from '../../../../../../shared/authUserQuery/authUserQuery';
 import { buildConfidence } from '../../../../../../shared/Confidence/Confidence.builder.test';
 import { Side } from '../../../../../../shared/Side/Side';
-import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../../../../../shared/confidencesQuery/confidencesQuery.constants';
 import { buildUser } from '../../../../../../tests-shared/buildUser';
 import { chosenTree, move } from '../../../../../../tests-shared/moveNode';
 import { neverSettles } from '../../../../../../tests-shared/neverSettles';

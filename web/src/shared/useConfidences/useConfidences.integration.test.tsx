@@ -9,7 +9,7 @@ import { ERROR, LoadError, Loading } from '../../tests-shared/loadStates';
 import { START_KEY } from '../../tests-shared/startPosition';
 import { adminClient, createTestUser } from '../../tests-shared/testUser';
 import { useConfidences } from './useConfidences';
-import { CONFIDENCES_QUERY_KEY } from './useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../confidencesQuery/confidencesQuery.constants';
 
 afterEach(() => {
   vi.restoreAllMocks();
