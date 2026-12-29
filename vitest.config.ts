@@ -33,7 +33,7 @@ export default defineConfig({
         ...web,
         test: {
           ...web.test,
-          name: 'web',
+          name: 'web-shared-jsdom',
           // Loads jsdom once per worker, not once per file. Each file still gets its own window.
           pool: 'vmThreads',
           exclude: [...webExclude, NODE_TESTS, ...OWN_PROCESS_TESTS],
