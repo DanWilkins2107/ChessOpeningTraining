@@ -36,13 +36,13 @@ Object.defineProperty(document, 'fonts', { value: new EventTarget() });
 window.turnstile = fakeCloudflare.turnstile;
 
 // jsdom has no Web Locks. This one runs every request in turn.
-let lastRequest: Promise<unknown> = Promise.resolve();
+let lastLockRequest: Promise<unknown> = Promise.resolve();
 Object.defineProperty(navigator, 'locks', {
   value: {
     request: (_name: string, callback: () => Promise<unknown>) => {
-      const request = lastRequest.then(callback);
-      lastRequest = request.catch(() => {});
-      return request;
+      const lockRequest = lastLockRequest.then(callback);
+      lastLockRequest = lockRequest.catch(() => {});
+      return lockRequest;
     },
   },
 });

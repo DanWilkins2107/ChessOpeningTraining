@@ -14,11 +14,11 @@ export function useAddPickedMoveTree() {
     mutationFn: addPickedMoveTree,
     onSuccess: () => queryClient.invalidateQueries(),
   });
-  const picked = readyMadeMoveTree(
+  const pickedMoveTree = readyMadeMoveTree(
     useUser()?.user_metadata.picked_move_tree_id,
   );
 
   useEffect(() => {
-    if (picked) mutate();
-  }, [picked, mutate]);
+    if (pickedMoveTree) mutate();
+  }, [pickedMoveTree, mutate]);
 }

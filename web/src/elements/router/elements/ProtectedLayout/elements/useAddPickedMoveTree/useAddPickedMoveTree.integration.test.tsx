@@ -48,7 +48,7 @@ async function savedPick() {
 const addingFinished = () =>
   navigator.locks.request('add-picked-move-tree', async () => {});
 
-async function load() {
+async function loadAppUntilAddingFinished() {
   await renderSettledAt('/move-trees');
   await act(addingFinished);
 }
@@ -60,7 +60,7 @@ it.each([opening, endgame])(
     await signInWithPick(tree.id);
 
     // When the app loads
-    await load();
+    await loadAppUntilAddingFinished();
 
     // Then a copy is at the top level of their move trees, and on the page
     expect(await screen.findByText(tree.name)).toBeInTheDocument();
@@ -94,7 +94,7 @@ it('adds the move tree once when two tabs load together', async () => {
 it('leaves the move tree deleted once they delete it', async () => {
   // Given a user who deleted the move tree they were given
   await signInWithPick(opening.id);
-  await load();
+  await loadAppUntilAddingFinished();
   expect(await savedPick()).toBeUndefined();
   cleanup();
   const { error } = await supabase
@@ -104,7 +104,7 @@ it('leaves the move tree deleted once they delete it', async () => {
   expect(error).toBeNull();
 
   // When the app loads again
-  await load();
+  await loadAppUntilAddingFinished();
 
   // Then it stays deleted
   expect(await savedTrees()).toEqual([]);
@@ -120,7 +120,7 @@ it('adds nothing when another device already has', async () => {
   expect(error).toBeNull();
 
   // When the app loads
-  await load();
+  await loadAppUntilAddingFinished();
 
   // Then no move tree is added
   expect(await savedTrees()).toEqual([]);
@@ -132,14 +132,14 @@ it.each(['GET', 'POST'] as const)(
     // Given a load that couldn't add the picked move tree
     await signInWithPick(opening.id);
     failRequestsTo('/rest/v1/move_trees', method);
-    await load();
+    await loadAppUntilAddingFinished();
     vi.restoreAllMocks();
     cleanup();
     expect(await savedPick()).toBe(opening.id);
     expect(await savedTrees()).toEqual([]);
 
     // When the app loads again
-    await load();
+    await loadAppUntilAddingFinished();
 
     // Then the move tree is added
     expect(await savedPick()).toBeUndefined();
@@ -155,7 +155,7 @@ it('adds no second copy when the pick could not be cleared', async () => {
   const updateUser = vi
     .spyOn(supabase.auth, 'updateUser')
     .mockRejectedValue(new Error('Server down'));
-  await load();
+  await loadAppUntilAddingFinished();
   expect(updateUser).toHaveBeenCalled();
   vi.restoreAllMocks();
   cleanup();
@@ -163,7 +163,7 @@ it('adds no second copy when the pick could not be cleared', async () => {
   expect(await savedTrees()).toHaveLength(1);
 
   // When the app loads again
-  await load();
+  await loadAppUntilAddingFinished();
 
   // Then the pick is cleared, and there is still one copy
   expect(await savedPick()).toBeUndefined();
@@ -175,7 +175,7 @@ it('ignores a pick that is not a ready-made move tree', async () => {
   await signInWithPick('nonsense');
 
   // When the app loads
-  await load();
+  await loadAppUntilAddingFinished();
 
   // Then no move tree is added
   expect(await savedTrees()).toEqual([]);
