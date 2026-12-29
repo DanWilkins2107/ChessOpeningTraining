@@ -1,12 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`RemoveLineOption > matches snapshot 1`] = `
+exports[`RemoveFromExistingTreeOption > matches snapshot 1`] = `
 <div>
   <div
-    class="remove-line-option"
+    class="switch-option"
   >
     <label
-      class="remove-line-option-label"
+      class="switch-option-label"
       for="_r_0_"
     >
       Remove this line from existing move tree
@@ -20,11 +20,10 @@ exports[`RemoveLineOption > matches snapshot 1`] = `
       type="button"
     />
     <p
-      class="remove-line-option-hint"
+      class="switch-option-hint"
       id="_r_1_"
     >
-      Removes 1. e4.
-       The existing tree will be empty.
+      Removes 1. e4. The existing tree will be empty.
     </p>
   </div>
 </div>

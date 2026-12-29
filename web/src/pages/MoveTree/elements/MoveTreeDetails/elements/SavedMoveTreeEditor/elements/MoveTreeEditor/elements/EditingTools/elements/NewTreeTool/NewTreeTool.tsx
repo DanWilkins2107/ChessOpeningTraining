@@ -15,7 +15,7 @@ export function NewTreeTool({
   newTreeDialog,
   onClosedAfterCreating,
 }: NewTreeToolProps) {
-  const { open, onOpenChange, onRemoveLine } = newTreeDialog;
+  const { open, onOpenChange, onRemoveFromLastMoveOf } = newTreeDialog;
 
   const closeDialog = (created: boolean) => {
     onOpenChange(false);
@@ -34,7 +34,7 @@ export function NewTreeTool({
       {open && (
         <NewTreeDialog
           source={source}
-          onRemoveLine={onRemoveLine}
+          onRemoveFromLastMoveOf={onRemoveFromLastMoveOf}
           onClose={closeDialog}
         />
       )}
