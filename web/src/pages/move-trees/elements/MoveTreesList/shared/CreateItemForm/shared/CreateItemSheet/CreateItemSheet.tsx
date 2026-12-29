@@ -5,7 +5,10 @@ import { SheetFolder } from './elements/SheetFolder/SheetFolder';
 import { SheetForm } from './elements/SheetForm/SheetForm';
 import './CreateItemSheet.css';
 
-type CreateItemSheetProps = ComponentProps<typeof SheetForm> & {
+type CreateItemSheetProps = Omit<
+  ComponentProps<typeof SheetForm>,
+  'heading'
+> & {
   title: string;
   folderName?: string;
 };
@@ -13,13 +16,8 @@ type CreateItemSheetProps = ComponentProps<typeof SheetForm> & {
 export function CreateItemSheet({
   title,
   folderName,
-  name,
-  pending,
-  error,
-  onNameChange,
-  onSubmit,
   onCancel,
-  children,
+  ...form
 }: CreateItemSheetProps) {
   const titleId = useId();
   const folderLineId = useId();
@@ -31,24 +29,31 @@ export function CreateItemSheet({
       titleId={titleId}
       // Ignored by browsers when there's no folder to name.
       detailId={folderLineId}
-      locked={pending}
+      locked={form.pending}
+      wide={form.board !== undefined}
       onClose={onCancel}
     >
-      <h2 id={titleId} className="create-item-sheet-title">
-        {title}
-      </h2>
-      <SheetFolder id={folderLineId} name={folderName} />
       <SheetForm
-        name={name}
-        pending={pending}
-        error={error}
-        onNameChange={onNameChange}
-        onSubmit={onSubmit}
+        heading={
+          <>
+            <h2 id={titleId} className="create-item-sheet-title">
+              {title}
+            </h2>
+            <SheetFolder id={folderLineId} name={folderName} />
+          </>
+        }
+        name={form.name}
+        pending={form.pending}
+        error={form.error}
+        createLabel={form.createLabel}
+        board={form.board}
+        onNameChange={form.onNameChange}
+        onSubmit={form.onSubmit}
         // Closed rather than just unmounted, so focus returns to the button
         // that opened it.
         onCancel={() => dialog.current?.close()}
       >
-        {children}
+        {form.children}
       </SheetForm>
     </Modal>
   );

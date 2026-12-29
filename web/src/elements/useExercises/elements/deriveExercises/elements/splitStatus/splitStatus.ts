@@ -1,7 +1,7 @@
-import { allMovesStatus } from '../../shared/allMovesStatus/allMovesStatus';
-import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import type { Side } from '../../../../../../shared/Side/Side';
+import { allMovesStatus } from '../../shared/allMovesStatus/allMovesStatus.ts';
+import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus.ts';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
+import type { Side } from '../../../../../../shared/Side/Side.ts';
 
 export const splitStatus = (
   side: Side,

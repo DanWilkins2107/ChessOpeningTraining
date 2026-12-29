@@ -1,4 +1,4 @@
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
 
 export const branchingPaths = (
   nodes: MoveNode[],

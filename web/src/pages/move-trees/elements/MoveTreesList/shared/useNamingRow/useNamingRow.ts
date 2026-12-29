@@ -29,7 +29,8 @@ export function useNamingRow() {
           ? { ...row, naming: undefined, closed: item }
           : {
               naming: item,
-              modal: isSmallScreen(),
+              // A move tree's form has a board, so it never fits in a row.
+              modal: item === 'moveTree' || isSmallScreen(),
               // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
               opening: row.opening + 1,
             },
