@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { PostgrestError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
