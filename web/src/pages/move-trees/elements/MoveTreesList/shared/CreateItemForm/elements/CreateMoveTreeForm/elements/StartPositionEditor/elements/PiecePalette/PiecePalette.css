@@ -1,0 +1,69 @@
+.piece-palette {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.piece-palette-tool {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: var(--gap-2xs);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.piece-palette-piece {
+  cursor: grab;
+  touch-action: none;
+}
+
+.piece-palette-image {
+  width: min(var(--size-xl), 100%);
+  height: min(var(--size-xl), 100%);
+}
+
+@media (hover: hover) {
+  .piece-palette-tool:hover {
+    background: var(--border);
+  }
+}
+
+.piece-palette-piece[aria-pressed='true'] {
+  background: var(--highlight);
+}
+
+.piece-palette-bin {
+  grid-row: 1 / 3;
+  grid-column: 7;
+  color: var(--danger);
+}
+
+.piece-palette-bin[aria-pressed='true'] {
+  background: var(--danger-surface);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+/* As tall as the board it's beside, however small that gets */
+@media (width >= 48rem) {
+  .piece-palette {
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    contain: size;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+
+  .piece-palette-tool {
+    padding: 0;
+  }
+
+  .piece-palette-bin {
+    grid-row: 7;
+    grid-column: 1 / 3;
+  }
+}

@@ -1,0 +1,10 @@
+.start-position-preview {
+  width: 11rem;
+  margin: 0 auto;
+}
+
+@media (width >= 48rem) {
+  .start-position-preview {
+    width: 100%;
+  }
+}
