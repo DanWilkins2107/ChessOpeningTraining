@@ -74,7 +74,9 @@ export function NewTreeForm({
         includeEarlierMoves={options.includeEarlierMoves}
         checked={options.removeFromExistingTree}
         disabled={pending}
-        onChange={(removeFromExistingTree) => onOptionsChange({ ...options, removeFromExistingTree })}
+        onChange={(removeFromExistingTree) =>
+          onOptionsChange({ ...options, removeFromExistingTree })
+        }
       />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <DialogActions>

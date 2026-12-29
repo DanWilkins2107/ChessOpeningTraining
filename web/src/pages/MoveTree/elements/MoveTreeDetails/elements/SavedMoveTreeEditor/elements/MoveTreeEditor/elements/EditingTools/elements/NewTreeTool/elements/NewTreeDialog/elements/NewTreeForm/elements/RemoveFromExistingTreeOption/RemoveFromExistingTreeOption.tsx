@@ -17,8 +17,12 @@ export function RemoveFromExistingTreeOption({
   disabled,
   onChange,
 }: RemoveFromExistingTreeOptionProps) {
-  const { linesToFirstRemovedMoves, removedMovesText, hasLaterMoves, emptiesTree } =
-    lineRemoval(source, includeEarlierMoves);
+  const {
+    linesToFirstRemovedMoves,
+    removedMovesText,
+    hasLaterMoves,
+    emptiesTree,
+  } = lineRemoval(source, includeEarlierMoves);
   if (linesToFirstRemovedMoves.length === 0) return null;
 
   const removal = hasLaterMoves

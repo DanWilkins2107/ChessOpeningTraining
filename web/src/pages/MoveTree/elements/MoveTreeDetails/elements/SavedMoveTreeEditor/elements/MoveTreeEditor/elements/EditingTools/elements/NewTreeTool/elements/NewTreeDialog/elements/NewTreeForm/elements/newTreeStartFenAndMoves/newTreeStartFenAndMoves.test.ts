@@ -23,7 +23,12 @@ it.each([
 ])(
   'starts with %s: earlier moves %s, removing %s',
   (_, includeEarlierMoves, removeFromExistingTree, startFen, moves) => {
-    expect(newTreeStartFenAndMoves(SOURCE, { includeEarlierMoves, removeFromExistingTree })).toEqual({
+    expect(
+      newTreeStartFenAndMoves(SOURCE, {
+        includeEarlierMoves,
+        removeFromExistingTree,
+      }),
+    ).toEqual({
       startFen,
       moves,
     });
