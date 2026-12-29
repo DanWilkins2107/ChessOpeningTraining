@@ -1,4 +1,4 @@
-import type { MoveNode } from '../../../../../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import type { MoveNode } from '../../../../../../../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
 
 export function lineMoves(
   tree: MoveNode[],
