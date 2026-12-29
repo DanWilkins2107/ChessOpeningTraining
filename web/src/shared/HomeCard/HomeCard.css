@@ -17,9 +17,19 @@
 .home-card-stat {
   margin-top: var(--gap-xs);
   opacity: 0.85;
+  animation: var(--value-fade-in, var(--home-card-fade-in));
+}
+
+/* Inline, so its line is as tall as the text's. */
+.home-card-stat-loading {
+  display: inline-block;
+  width: var(--home-card-stat-loading-width, 170px);
+  height: 0.8em;
+  border-radius: var(--radius-pill);
 }
 
 .home-card-actions {
+  animation: var(--home-card-actions-fade-in, var(--home-card-fade-in));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -40,6 +50,13 @@
 .home-card-action:hover {
   color: var(--ink);
   transform: translateY(-1px);
+}
+
+/* As tall as the button it stands in for. */
+.home-card-action-loading {
+  width: 108px;
+  height: calc(1lh + 2 * var(--gap-sm));
+  border-radius: var(--radius-sm);
 }
 
 .home-card-secondary-action,
