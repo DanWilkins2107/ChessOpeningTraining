@@ -33,3 +33,77 @@ jobs:
       - run: terraform init -backend=false -input=false
 
       - run: terraform validate
+
+  # Runs the PR's own code, so only give it the read-only R2 key: never the
+  # terraform environment, or a token that can write.
+  plan:
+    # Forks get no secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    outputs:
+      # GitHub drops an output that contains a secret, so one can't be commented.
+      plan: ${{ steps.show.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          # Keep in step with terraform/versions.tf.
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - run: ./terraform-with-r2.sh init -input=false
+
+      # The read-only key can't create the lock file.
+      - run: ./terraform-with-r2.sh plan -input=false -lock=false -out=tfplan
+
+      # Cut to fit GitHub's 65,536 character comment limit.
+      - id: show
+        run: |
+          ./terraform-with-r2.sh show -no-color tfplan > plan.txt
+          {
+            echo 'plan<<END_OF_TERRAFORM_PLAN'
+            head -c 60000 plan.txt
+            echo
+            echo 'END_OF_TERRAFORM_PLAN'
+          } >> "$GITHUB_OUTPUT"
+
+  comment:
+    needs: plan
+    # Also after a failed plan, so an old plan isn't left showing.
+    if: ${{ !cancelled() && needs.plan.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          PLAN: ${{ needs.plan.outputs.plan }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const marker = '<!-- terraform-plan -->';
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const plan = process.env.PLAN.trim();
+
+            const body = [
+              marker,
+              `**Terraform plan** for ${context.payload.pull_request.head.sha.slice(0, 7)} ([full log](${runUrl}))`,
+              plan ? `~~~~~~\n${plan}\n~~~~~~` : 'No plan to show. See the log for why.',
+            ].join('\n\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.user.login === 'github-actions[bot]' && c.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
