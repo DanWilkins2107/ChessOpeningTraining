@@ -23,6 +23,17 @@
   font-weight: 400;
 }
 
+.text-input-field[aria-invalid='true'] {
+  border-color: var(--danger);
+  outline-color: var(--danger);
+}
+
+.text-input-error {
+  color: var(--danger);
+  font-size: var(--text-md);
+  font-weight: 400;
+}
+
 .text-input-control:has(.text-input-reveal) .text-input-field {
   padding-right: calc(2 * var(--gap-xl));
 }
