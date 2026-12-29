@@ -6,10 +6,12 @@ describe('TrainingStats', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <TrainingStats
-        moves={[31, 54]}
-        accuracy={84}
-        streakDays={2}
-        scores={[70, 80]}
+        history={{
+          moves: [31, 54],
+          accuracy: 84,
+          streakDays: 2,
+          scores: [70, 80],
+        }}
       />,
     );
     expect(container).toMatchSnapshot();
