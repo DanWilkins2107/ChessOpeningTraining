@@ -37,21 +37,21 @@ async function savedTrees() {
   return data;
 }
 
-function stallFirstList() {
+function stallFirstListAndAddAfterItStarts() {
   const realFetch = window.fetch;
-  let listRequested = () => {};
-  const firstList = new Promise<void>((resolve) => {
-    listRequested = resolve;
+  let markFirstListRequested = () => {};
+  const firstListRequested = new Promise<void>((resolve) => {
+    markFirstListRequested = resolve;
   });
   let stalled = false;
   // mock-reason: the local server cannot be made to answer in a set order.
   vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
     if (String(input).includes(LIST_PATH) && !stalled) {
       stalled = true;
-      listRequested();
+      markFirstListRequested();
       return neverSettles();
     }
-    if (String(input).includes(ADD_PATH)) await firstList;
+    if (String(input).includes(ADD_PATH)) await firstListRequested;
     return realFetch(input, init);
   });
 }
@@ -87,7 +87,7 @@ it.each([opening, endgame])(
 it('shows the move tree when the list started loading before it was added', async () => {
   // Given a list that is still loading when the move tree is added
   await signInWithPick(opening.id);
-  stallFirstList();
+  stallFirstListAndAddAfterItStarts();
 
   // When the app loads
   await renderSettledAt('/move-trees');
