@@ -1,12 +1,13 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Side } from '../../../../../../../../../../shared/Side/Side';
-import { SideSwitch } from './SideSwitch';
+import { InputLabel } from './InputLabel';
 
-describe('SideSwitch', () => {
+describe('InputLabel', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <SideSwitch side={Side.White} onChange={() => {}} />,
+      <InputLabel htmlFor="fen" hidden>
+        FEN
+      </InputLabel>,
     );
     expect(container).toMatchSnapshot();
   });

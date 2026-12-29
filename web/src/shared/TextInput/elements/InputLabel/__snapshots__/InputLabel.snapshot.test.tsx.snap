@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`InputLabel > matches snapshot 1`] = `
+<div>
+  <label
+    class="input-label-hidden"
+    for="fen"
+  >
+    FEN
+  </label>
+</div>
+`;

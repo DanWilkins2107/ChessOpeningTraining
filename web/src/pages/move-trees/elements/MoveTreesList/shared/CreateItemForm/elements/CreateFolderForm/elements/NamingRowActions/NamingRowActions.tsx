@@ -1,4 +1,4 @@
-import { CreateItemButtons } from '../CreateItemButtons/CreateItemButtons';
+import { CreateItemButtons } from '../../../../shared/CreateItemButtons/CreateItemButtons';
 import './NamingRowActions.css';
 
 type NamingRowActionsProps = {
