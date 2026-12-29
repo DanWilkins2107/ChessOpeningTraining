@@ -8,7 +8,7 @@ const line = (
   startPly: number,
 ): TestLine => ({ name, side, moves: moves.split(' '), startPly });
 
-// TODO 4e24b108 2027-02-25: replace with lines generated from the user's move trees.
+// TODO 5fe722b7 2027-02-25: replace with the lines the start-daily-test edge function returns.
 export const STUB_LINES: TestLine[] = [
   line('Scotch Game', Side.White, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 0),
   line('Caro-Kann', Side.Black, 'e4 c6 d4 d5 e5 Bf5', 1),

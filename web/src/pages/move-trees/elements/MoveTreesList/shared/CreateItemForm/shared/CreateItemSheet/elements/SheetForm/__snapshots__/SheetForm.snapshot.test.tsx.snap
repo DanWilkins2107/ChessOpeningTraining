@@ -4,50 +4,126 @@ exports[`SheetForm > matches snapshot 1`] = `
 <div>
   <form
     class="sheet-form"
+    novalidate=""
   >
     <div
-      class="text-input"
+      class="sheet-form-fields"
     >
-      <label
-        for="_r_0_"
-      >
-        Name
-      </label>
+      <h2>
+        New folder
+      </h2>
       <div
-        class="text-input-control"
+        class="text-input"
       >
-        <input
-          autocomplete="off"
-          class="text-input-field"
-          id="_r_0_"
-          maxlength="100"
-          name="name"
-          required=""
-          type="text"
-        />
+        <label
+          for="_r_0_"
+        >
+          Name
+        </label>
+        <div
+          class="text-input-control"
+        >
+          <input
+            autocomplete="off"
+            class="text-input-field"
+            id="_r_0_"
+            maxlength="100"
+            name="name"
+            required=""
+            type="text"
+          />
+        </div>
       </div>
     </div>
-    <p
-      class="error-message"
-      role="alert"
-    >
-      Couldn't create your folder, try again
-    </p>
     <div
-      class="dialog-actions"
+      class="sheet-footer"
     >
-      <button
-        class="button button-secondary"
-        type="button"
+      <p
+        class="error-message"
+        role="alert"
       >
-        Cancel
-      </button>
-      <button
-        class="button"
-        type="submit"
+        Couldn't create your folder, try again
+      </p>
+      <div
+        class="dialog-actions"
       >
-        Create
-      </button>
+        <button
+          class="button button-secondary"
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="button"
+          type="submit"
+        >
+          Create
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+`;
+
+exports[`SheetForm > matches snapshot with a board 1`] = `
+<div>
+  <form
+    class="sheet-form sheet-form-with-board"
+    novalidate=""
+  >
+    <div
+      class="sheet-form-fields"
+    >
+      <h2>
+        New move tree
+      </h2>
+      <div
+        class="text-input"
+      >
+        <label
+          for="_r_1_"
+        >
+          Name
+        </label>
+        <div
+          class="text-input-control"
+        >
+          <input
+            autocomplete="off"
+            class="text-input-field"
+            id="_r_1_"
+            maxlength="100"
+            name="name"
+            required=""
+            type="text"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="sheet-form-board"
+    >
+      Board
+    </div>
+    <div
+      class="sheet-footer"
+    >
+      <div
+        class="dialog-actions"
+      >
+        <button
+          class="button button-secondary"
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="button"
+          type="submit"
+        >
+          Create tree
+        </button>
+      </div>
     </div>
   </form>
 </div>

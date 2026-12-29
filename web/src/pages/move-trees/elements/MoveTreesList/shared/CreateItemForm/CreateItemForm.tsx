@@ -9,6 +9,7 @@ type CreateItemFormProps = {
   item: NamedItem | undefined;
   // Null is the top level.
   parentFolder: Pick<MoveTreeFolder, 'id' | 'name'> | null;
+  // These two are for a folder only: a move tree's form is always a modal.
   modal?: boolean;
   nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
@@ -35,8 +36,6 @@ export function CreateItemForm({
   ) : (
     <CreateMoveTreeForm
       parentFolder={parentFolder}
-      modal={modal}
-      nameRef={nameRef}
       onCreated={onCreated}
       onCancel={onCancel}
     />

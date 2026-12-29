@@ -1,4 +1,5 @@
 .text-input {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--gap-sm);
@@ -23,26 +24,11 @@
   font-weight: 400;
 }
 
-.text-input-control:has(.text-input-reveal) .text-input-field {
+.text-input-field[aria-invalid='true'] {
+  border-color: var(--danger);
+  outline-color: var(--danger);
+}
+
+.text-input-control:has(button) .text-input-field {
   padding-right: calc(2 * var(--gap-xl));
-}
-
-.text-input-reveal {
-  position: absolute;
-  top: 50%;
-  right: var(--gap-sm);
-  transform: translateY(-50%);
-  padding: 0 var(--gap-sm);
-  border: none;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.text-input-reveal:hover {
-  color: var(--accent-hover);
 }

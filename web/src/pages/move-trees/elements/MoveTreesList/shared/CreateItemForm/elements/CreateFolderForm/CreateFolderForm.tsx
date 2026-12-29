@@ -6,7 +6,7 @@ import { createFolderErrorMessage } from './elements/createFolderErrorMessage/cr
 import { FolderTile } from '../../../../../../../../shared/FolderTile/FolderTile';
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
 import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
-import { NamingRowActions } from '../../shared/NamingRowActions/NamingRowActions';
+import { NamingRowActions } from './elements/NamingRowActions/NamingRowActions';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 
 type CreateFolderFormProps = {

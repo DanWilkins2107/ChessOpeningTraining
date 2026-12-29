@@ -1,6 +1,6 @@
-import { askedMoves } from '../askedMoves/askedMoves';
-import type { MoveNode } from '../MoveNode/MoveNode';
-import type { Side } from '../Side/Side';
+import { askedMoves } from '../askedMoves/askedMoves.ts';
+import type { MoveNode } from '../MoveNode/MoveNode.ts';
+import type { Side } from '../Side/Side.ts';
 
 export const ownConfidences = (
   side: Side,
