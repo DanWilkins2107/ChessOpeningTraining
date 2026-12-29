@@ -26,4 +26,20 @@ describe('TextInput', () => {
     );
     expect(container).toMatchSnapshot();
   });
+
+  it('matches snapshot with an error and a hidden label', () => {
+    const { container } = render(
+      <TextInput
+        label="FEN"
+        labelHidden
+        name="fen"
+        type="text"
+        autoComplete="off"
+        placeholder="Paste a FEN"
+        spellCheck={false}
+        error="Please enter a valid FEN."
+      />,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });

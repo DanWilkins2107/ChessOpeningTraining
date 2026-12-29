@@ -20,6 +20,12 @@
   padding: var(--gap-md);
 }
 
+@media (width >= 48rem) {
+  .modal-wide {
+    width: fit-content;
+  }
+}
+
 /* A bottom sheet */
 @media (width <= 600px) {
   .modal {

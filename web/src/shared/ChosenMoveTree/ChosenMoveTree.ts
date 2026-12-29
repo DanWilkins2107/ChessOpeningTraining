@@ -1,5 +1,5 @@
-import type { MoveNode } from '../MoveNode/MoveNode';
-import type { Side } from '../Side/Side';
+import type { MoveNode } from '../MoveNode/MoveNode.ts';
+import type { Side } from '../Side/Side.ts';
 
 export type ChosenMoveTree = {
   id: string;
