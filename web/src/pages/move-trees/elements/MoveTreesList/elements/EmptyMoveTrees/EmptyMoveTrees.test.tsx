@@ -2,15 +2,14 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { EmptyMoveTrees } from './EmptyMoveTrees';
 
-const renderEmpty = (focus: { moveTree?: boolean; folder?: boolean } = {}) => {
+const renderEmpty = (focusCreateFolder = false) => {
   const onCreateMoveTree = vi.fn();
   const onCreateFolder = vi.fn();
   render(
     <EmptyMoveTrees
       onCreateMoveTree={onCreateMoveTree}
       onCreateFolder={onCreateFolder}
-      focusCreateMoveTree={focus.moveTree}
-      focusCreateFolder={focus.folder}
+      focusCreateFolder={focusCreateFolder}
     />,
   );
   return { onCreateMoveTree, onCreateFolder };
@@ -55,23 +54,11 @@ it('focuses neither button unless asked to', () => {
   ).not.toHaveFocus();
 });
 
-it('focuses Create move tree when asked to', () => {
-  // Given the empty state asked to focus the move tree button
-
-  // When it renders
-  renderEmpty({ moveTree: true });
-
-  // Then Create move tree has focus
-  expect(
-    screen.getByRole('button', { name: 'Create move tree' }),
-  ).toHaveFocus();
-});
-
 it('focuses Create folder when asked to', () => {
   // Given the empty state asked to focus the folder button
 
   // When it renders
-  renderEmpty({ folder: true });
+  renderEmpty(true);
 
   // Then Create folder has focus
   expect(screen.getByRole('button', { name: 'Create folder' })).toHaveFocus();

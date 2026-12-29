@@ -1,4 +1,4 @@
-import type { Side } from '../Side/Side';
+import type { Side } from '../Side/Side.ts';
 
 export type Exercise = {
   type: 'line' | 'split' | 'ownSplit' | 'otherColour';
