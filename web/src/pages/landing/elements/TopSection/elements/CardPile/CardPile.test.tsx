@@ -51,14 +51,12 @@ const renderWithPiecesLoaded = async () => {
 const boardsShown = () =>
   document.querySelector('.card-pile')!.getAttribute('data-ready') === 'true';
 
-const skeletons = () => document.querySelectorAll('.skeleton').length;
-
 const playTurn = () => {
   wait(1700);
   wait(1500);
 };
 
-it('shows skeletons until every piece has loaded, then the boards', async () => {
+it('hides the boards until every piece has loaded', async () => {
   // Given the pile, with every piece image on its way
   render(<CardPile />);
   expect(requestedImages.map((image) => image.getAttribute('src'))).toEqual(
@@ -68,14 +66,12 @@ it('shows skeletons until every piece has loaded, then the boards', async () => 
   // When all but one have loaded
   await settleImages(requestedImages.slice(1));
 
-  // Then each card still shows a skeleton
+  // Then the boards are still hidden
   expect(boardsShown()).toBe(false);
-  expect(skeletons()).toBe(3);
 
   // And the last one brings in the boards
   await settleImages(requestedImages.slice(0, 1));
   expect(boardsShown()).toBe(true);
-  expect(skeletons()).toBe(0);
 });
 
 it('shows the boards when an image fails to load', async () => {
@@ -97,7 +93,7 @@ it('stops waiting for the pieces after 4 seconds', () => {
   // When just under 4 seconds pass
   wait(3999);
 
-  // Then the first card hasn't been answered behind its skeleton
+  // Then the first card hasn't been answered while hidden
   expect(boardsShown()).toBe(false);
   expect(cardAt(0)).toMatchObject({ question: YOURS, ticked: false });
 

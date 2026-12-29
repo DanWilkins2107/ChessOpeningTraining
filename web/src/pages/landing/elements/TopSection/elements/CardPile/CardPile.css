@@ -9,6 +9,18 @@
   padding: 0 var(--overhang) var(--overhang) 0;
   /* Slower than in training, so the answer is easy to follow. */
   --piece-move-time: 400ms;
+  transition: opacity 350ms ease-out;
+}
+
+/* Hidden until every piece is in place, so they don't pop in one by one. */
+.card-pile[data-ready='false'] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-pile {
+    transition: none;
+  }
 }
 
 /* A card swings past the edge of a phone as it goes to the back. */
@@ -70,32 +82,6 @@
     z-index: 0;
     transform: var(--resting-transform);
   }
-}
-
-.card-pile-board {
-  display: grid;
-  /* The skeleton's colour, so it doesn't flash as the board fades in. */
-  background: var(--border);
-}
-
-.card-pile-board-loading,
-.card-pile-board-loaded {
-  grid-area: 1 / 1;
-}
-
-.card-pile-board-loaded {
-  transition: opacity 350ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-pile-board-loaded {
-    transition: none;
-  }
-}
-
-/* Hidden until every piece is in place, so they don't pop in one by one. */
-.card-pile[data-ready='false'] .card-pile-board-loaded {
-  opacity: 0;
 }
 
 .card-pile-question {

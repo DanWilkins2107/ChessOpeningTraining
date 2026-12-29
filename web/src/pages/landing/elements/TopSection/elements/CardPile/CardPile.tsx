@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
 import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
-import { Skeleton } from '../../../../../../shared/Skeleton/Skeleton';
 import { CARDS } from './elements/cards/cards.constants';
 import { usePiecesReady } from './elements/usePiecesReady/usePiecesReady';
 import './CardPile.css';
@@ -41,19 +40,12 @@ export function CardPile() {
             data-depth={depth}
             data-tucked={tucked}
           >
-            <div className="card-pile-board">
-              {!piecesReady && <Skeleton className="card-pile-board-loading" />}
-              <div className="card-pile-board-loaded">
-                <Board
-                  position={
-                    showAnswer ? card.answeredPosition : card.askedPosition
-                  }
-                  orientation={card.side}
-                  animatePieces
-                  showMoveHints={false}
-                />
-              </div>
-            </div>
+            <Board
+              position={showAnswer ? card.answeredPosition : card.askedPosition}
+              orientation={card.side}
+              animatePieces
+              showMoveHints={false}
+            />
             <p className="card-pile-question">
               {card.question}
               <span className="card-pile-tick" data-shown={showAnswer}>
