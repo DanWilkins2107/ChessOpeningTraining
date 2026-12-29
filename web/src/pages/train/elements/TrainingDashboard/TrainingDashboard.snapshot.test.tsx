@@ -7,7 +7,7 @@ import { dailyTestQuery } from '../../../../shared/dailyTestQuery/dailyTestQuery
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { queryWrapper } from '../../../../tests-shared/queryWrapper';
 import { registerToday } from '../../tests-shared/registerToday';
-import { trainingHistoryQuery } from './elements/trainingHistoryQuery/trainingHistoryQuery';
+import { trainingHistoryQuery } from './elements/useTraining/elements/trainingHistoryQuery/trainingHistoryQuery';
 import { TrainingDashboard } from './TrainingDashboard';
 
 describe('TrainingDashboard', () => {
