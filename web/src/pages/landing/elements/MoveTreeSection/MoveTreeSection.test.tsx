@@ -48,8 +48,8 @@ it('waits at the first move until the board is well on screen', () => {
   // Given the section below the screen
   render(<MoveTreeSection />);
 
-  // When time passes without it coming on screen
-  reportOnScreen(false);
+  // When only 39% of the board is visible
+  reportOnScreen(0.39);
   wait(60_000);
 
   // Then the tree is still at its first move, watching for the board
@@ -64,7 +64,7 @@ it('waits at the first move until the board is well on screen', () => {
 it('grows one move at a time once on screen, playing each on the board', () => {
   // Given the section scrolled onto the screen
   render(<MoveTreeSection />);
-  reportOnScreen(false, true);
+  reportOnScreen(0, 0.4);
 
   // When your first move has been up for its time
   wait(599);
@@ -86,7 +86,7 @@ it('grows one move at a time once on screen, playing each on the board', () => {
 it('goes back to the earlier move before adding another reply to it', () => {
   // Given a tree with its first line built
   render(<MoveTreeSection />);
-  reportOnScreen(true);
+  reportOnScreen(1);
   for (const ms of [600, 500, 600, 500]) wait(ms);
   expect(shownMoves()).toEqual(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']);
 
@@ -108,7 +108,7 @@ it('goes back to the earlier move before adding another reply to it', () => {
 it('holds the finished tree, then grows it again from the start', () => {
   // Given the section on screen
   render(<MoveTreeSection />);
-  reportOnScreen(true);
+  reportOnScreen(1);
 
   // When the whole tree has been built
   runSteps(GROWING_STEPS);
@@ -130,7 +130,7 @@ it('holds the finished tree, then grows it again from the start', () => {
 it('takes 5 to 10 seconds to go round', () => {
   // Given the section on screen
   render(<MoveTreeSection />);
-  reportOnScreen(true);
+  reportOnScreen(1);
   const start = Date.now();
 
   // When it has gone round once
@@ -148,7 +148,7 @@ it('keeps to the finished tree with reduced motion', () => {
 
   // When the section comes on screen
   render(<MoveTreeSection />);
-  reportOnScreen(true);
+  reportOnScreen(1);
 
   // Then the tree is already built, and never starts again
   expect(litMoves()).toEqual(FULL_TREE);
@@ -161,7 +161,7 @@ it('stops watching the screen once it has started', () => {
   render(<MoveTreeSection />);
 
   // When it comes on screen
-  reportOnScreen(true);
+  reportOnScreen(1);
 
   // Then it no longer watches
   expect(disconnect).toHaveBeenCalledOnce();
@@ -170,7 +170,7 @@ it('stops watching the screen once it has started', () => {
 it('stops watching and growing once it is gone', () => {
   // Given a section part way through growing
   const { unmount } = render(<MoveTreeSection />);
-  reportOnScreen(true);
+  reportOnScreen(1);
   disconnect.mockClear();
 
   // When it leaves the page

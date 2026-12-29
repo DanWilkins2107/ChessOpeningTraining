@@ -10,7 +10,12 @@ export function useInView<T extends HTMLElement>() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
+        if (
+          !entries.some(
+            (entry) => entry.intersectionRatio >= MIN_SHARE_ON_SCREEN,
+          )
+        )
+          return;
         setSeen(true);
         observer.disconnect();
       },
