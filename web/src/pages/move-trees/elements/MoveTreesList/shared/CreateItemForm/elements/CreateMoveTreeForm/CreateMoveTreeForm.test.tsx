@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { START_FEN } from '../../../../../../../../tests-shared/startPosition';
 import { CreateMoveTreeForm } from './CreateMoveTreeForm';
+import { pressButton } from '../../../../../../../../tests-shared/pressButton';
 
 const ROOK_ENDING = '4k3/8/8/8/8/8/8/R3K3 w Q - 0 1';
 
@@ -30,10 +31,12 @@ const pickRadio = (name: string) =>
 const typeIn = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
-const pressCreate = () =>
-  fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
-
 const shownSquare = (name: string) => screen.queryByRole('gridcell', { name });
+
+const pressCreate = () => pressButton('Create tree');
+
+const tapSquare = (name: string) =>
+  fireEvent.click(screen.getByRole('gridcell', { name }));
 
 const savedBody = async () => {
   await vi.waitFor(() => expect(window.fetch).toHaveBeenCalled());
@@ -153,4 +156,200 @@ it('keeps the FEN, without its error, while Standard is picked', () => {
   expect(screen.getByLabelText('FEN')).toHaveValue(noWhiteKing);
   expect(shownSquare('e1')).toBeInTheDocument();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('starts from a position set up on the board', async () => {
+  // Given an empty board
+  typeIn('Name', 'Rook endings');
+  pickRadio('Set up a position');
+  pressButton('Clear board');
+
+  // When pieces are placed and the tree created
+  pressButton('Place white king');
+  tapSquare('e1');
+  pressButton('Place white rook');
+  tapSquare('a1');
+  pressButton('Place black king');
+  tapSquare('e8');
+  pressCreate();
+
+  // Then it is sent with White to move, and the castling they allow
+  expect(await savedBody()).toMatchObject({ start_fen: ROOK_ENDING });
+});
+
+it('moves a tapped piece to the next square tapped', () => {
+  // Given a piece tapped on the board
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece moves there, and nothing is left selected
+  expect(shownSquare('e4, white pawn')).toBeInTheDocument();
+  tapSquare('e2');
+  expect(shownSquare('e4, white pawn')).toBeInTheDocument();
+});
+
+it('lets go of a piece tapped twice', () => {
+  // Given a piece tapped twice
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  tapSquare('e2, white pawn');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece stays where it was
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+});
+
+it('removes a piece by placing the same one on it', () => {
+  // Given a white pawn picked to place
+  pickRadio('Set up a position');
+  pressButton('Place white pawn');
+
+  // When a square with a white pawn is tapped
+  tapSquare('e2, white pawn');
+
+  // Then the pawn goes
+  expect(shownSquare('e2')).toBeInTheDocument();
+});
+
+it('stops placing a piece once it is pressed again', () => {
+  // Given a piece pressed twice
+  pickRadio('Set up a position');
+  pressButton('Place white queen');
+  expect(
+    screen.getByRole('button', { name: 'Place white queen' }),
+  ).toBePressed();
+  pressButton('Place white queen');
+
+  // When a square is tapped
+  tapSquare('e4');
+
+  // Then nothing is placed
+  expect(shownSquare('e4')).toBeInTheDocument();
+});
+
+it('removes each piece tapped while the bin is on', () => {
+  // Given the bin turned on
+  pickRadio('Set up a position');
+  pressButton('Remove a piece');
+
+  // When two pieces and an empty square are tapped
+  tapSquare('e2, white pawn');
+  tapSquare('d8, black queen');
+  tapSquare('e4');
+
+  // Then only the pieces go
+  expect(shownSquare('e2')).toBeInTheDocument();
+  expect(shownSquare('d8')).toBeInTheDocument();
+  expect(shownSquare('e4')).toBeInTheDocument();
+});
+
+it('removes only the piece already tapped when the bin is pressed', () => {
+  // Given a piece tapped on the board
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+
+  // When the bin is pressed and another piece tapped
+  pressButton('Remove a piece');
+  tapSquare('d2, white pawn');
+
+  // Then only the first piece goes
+  expect(shownSquare('e2')).toBeInTheDocument();
+  expect(shownSquare('d2, white pawn')).toBeInTheDocument();
+});
+
+it('places a piece instead of moving the one already tapped', () => {
+  // Given a piece tapped on the board, then one picked to place
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  pressButton('Place black knight');
+
+  // When a square is tapped, and the knight put down
+  tapSquare('e4');
+  pressButton('Place black knight');
+  tapSquare('e5');
+
+  // Then the knight is placed and the tapped piece stays
+  expect(shownSquare('e4, black knight')).toBeInTheDocument();
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+  expect(shownSquare('e5')).toBeInTheDocument();
+});
+
+it('puts the standard position back on Reset, and saves it as standard', async () => {
+  // Given a cleared board
+  typeIn('Name', 'Dutch');
+  pickRadio('Set up a position');
+  pressButton('Clear board');
+  expect(shownSquare('e1')).toBeInTheDocument();
+
+  // When it is reset and the tree created
+  pressButton('Reset');
+  expect(shownSquare('e1, white king')).toBeInTheDocument();
+  pressCreate();
+
+  // Then no start position is sent
+  expect(await savedBody()).not.toHaveProperty('start_fen');
+});
+
+it('refuses an impossible position until it is changed', () => {
+  // Given a position without a black king
+  typeIn('Name', 'Rook endings');
+  pickRadio('Set up a position');
+  pressButton('Remove a piece');
+  tapSquare('e8, black king');
+
+  // When the tree is created
+  const dialog = screen.getByRole('dialog', { hidden: true });
+  // mock-reason: jsdom has no layout, so every height is 0.
+  vi.spyOn(dialog, 'scrollHeight', 'get').mockReturnValue(900);
+  pressCreate();
+
+  // Then it isn't saved, and the form scrolls down to what's wrong
+  expect(screen.getByRole('alert')).toHaveTextContent('Black needs one king.');
+  expect(dialog.scrollTop).toBe(900);
+  expect(window.fetch).not.toHaveBeenCalled();
+
+  // When the position is changed
+  pressButton('Remove a piece');
+  pressButton('Place black king');
+  tapSquare('e8');
+
+  // Then the error goes
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('carries a position between the board and the FEN', async () => {
+  // Given a FEN with Black to move
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/8/4K3 b - - 0 1');
+
+  // When a rook is added to it on the board
+  pickRadio('Set up a position');
+  pressButton('Place white rook');
+  tapSquare('a1');
+
+  // Then the FEN has the rook, with Black still to move
+  const withRook = ROOK_ENDING.replace(' w ', ' b ');
+  pickRadio('Use a FEN');
+  expect(screen.getByLabelText('FEN')).toHaveValue(withRook);
+  pressCreate();
+  expect(await savedBody()).toMatchObject({ start_fen: withRook });
+});
+
+it('leaves the FEN empty after a reset on the board', () => {
+  // Given a cleared board
+  pickRadio('Set up a position');
+  pressButton('Clear board');
+
+  // When it is reset
+  pressButton('Reset');
+
+  // Then there is no FEN to clear away
+  pickRadio('Use a FEN');
+  expect(screen.getByLabelText('FEN')).toHaveValue('');
 });

@@ -1,9 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { pathOf, renderAt } from '../../tests-shared/renderAt';
-
-const pressButton = (name: string | RegExp) =>
-  fireEvent.click(screen.getByRole('button', { name }));
+import { pressButton } from '../../tests-shared/pressButton';
 
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
 
