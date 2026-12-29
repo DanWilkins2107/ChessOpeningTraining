@@ -17,7 +17,7 @@ import './TreeChooser.css';
 
 export function TreeChooser() {
   const { folders, move_trees } = useSavedMoveTrees();
-  const learned = useLearnedPercents();
+  const learnedPercents = useLearnedPercents();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
 
@@ -66,7 +66,7 @@ export function TreeChooser() {
                 folder={folder}
                 folders={folders}
                 moveTrees={move_trees}
-                learned={learned}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />
@@ -77,7 +77,7 @@ export function TreeChooser() {
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
-                learned={learned}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />

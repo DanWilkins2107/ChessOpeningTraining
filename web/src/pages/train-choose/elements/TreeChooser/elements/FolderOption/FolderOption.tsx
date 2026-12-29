@@ -14,14 +14,14 @@ export function FolderOption({
   folder: { id: folderId, name },
   folders,
   moveTrees,
-  learned,
+  learnedPercents,
   chosen,
   onToggle,
 }: {
   folder: MoveTreeFolder;
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
-  learned: LearnedPercents;
+  learnedPercents: LearnedPercents;
   chosen: ReadonlySet<string>;
   onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
@@ -62,7 +62,7 @@ export function FolderOption({
                 folder={folder}
                 folders={folders}
                 moveTrees={moveTrees}
-                learned={learned}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />
@@ -73,7 +73,7 @@ export function FolderOption({
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
-                learned={learned}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />

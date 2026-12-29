@@ -27,7 +27,7 @@ const renderFolderOption = (
       folder={sicilian}
       folders={[sicilian, open]}
       moveTrees={moveTrees}
-      learned={new Map([['t1', 46]])}
+      learnedPercents={new Map([['t1', 46]])}
       chosen={new Set(chosen)}
       onToggle={onToggle}
     />,

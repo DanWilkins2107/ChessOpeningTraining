@@ -7,17 +7,17 @@ import './TreeOption.css';
 
 export function TreeOption({
   moveTree,
-  learned,
+  learnedPercents,
   chosen,
   onToggle,
 }: {
   moveTree: MoveTreeSummary;
-  learned: LearnedPercents;
+  learnedPercents: LearnedPercents;
   chosen: ReadonlySet<string>;
   onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
   // Undefined for a tree added since the moves loaded.
-  const percent = learned.get(moveTree.id);
+  const percent = learnedPercents.get(moveTree.id);
   return (
     <li>
       <label className="tree-option">

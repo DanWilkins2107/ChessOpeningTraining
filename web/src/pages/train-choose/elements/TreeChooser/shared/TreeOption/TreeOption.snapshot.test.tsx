@@ -9,7 +9,7 @@ describe('TreeOption', () => {
       <ul>
         <TreeOption
           moveTree={buildMoveTreeSummary()}
-          learned={new Map([['c3d4', 46]])}
+          learnedPercents={new Map([['c3d4', 46]])}
           chosen={new Set()}
           onToggle={() => {}}
         />

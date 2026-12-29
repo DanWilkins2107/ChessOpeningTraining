@@ -16,7 +16,7 @@ describe('FolderOption', () => {
             buildMoveTreeSummary({ id: 't1', folder_id: 'f1' }),
             buildMoveTreeSummary({ id: 't2', folder_id: 'f1' }),
           ]}
-          learned={new Map([['t1', 46]])}
+          learnedPercents={new Map([['t1', 46]])}
           chosen={new Set(['t1'])}
           onToggle={() => {}}
         />
