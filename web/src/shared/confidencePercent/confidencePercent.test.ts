@@ -1,12 +1,9 @@
 import { expect, it } from 'vitest';
 import { confidencePercent } from './confidencePercent';
-import { move, rated } from '../../../../../../tests-shared/moveNode';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { Side } from '../../../../../../shared/Side/Side';
-import {
-  START_FEN,
-  BLACK_FIRST_FEN,
-} from '../../../../../../tests-shared/startPosition';
+import { move, rated } from '../../tests-shared/moveNode';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import { Side } from '../Side/Side';
+import { START_FEN, BLACK_FIRST_FEN } from '../../tests-shared/startPosition';
 
 const sidedTree = (moves: MoveNode[], side: Side = Side.White) => ({
   side,
