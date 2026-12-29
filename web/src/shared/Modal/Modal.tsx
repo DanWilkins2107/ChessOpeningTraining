@@ -8,6 +8,8 @@ type ModalProps = {
   detailId?: string;
   // Keeps it open, whichever way the user tries to close it.
   locked: boolean;
+  // As wide as its contents, where the screen has room.
+  wide?: boolean;
   onClose: () => void;
   children: ReactNode;
 };
@@ -17,6 +19,7 @@ export function Modal({
   titleId,
   detailId,
   locked,
+  wide = false,
   onClose,
   children,
 }: ModalProps) {
@@ -27,7 +30,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={wide ? 'modal modal-wide' : 'modal'}
       aria-labelledby={titleId}
       aria-describedby={detailId}
       onClose={onClose}

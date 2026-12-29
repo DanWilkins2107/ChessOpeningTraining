@@ -58,3 +58,41 @@ exports[`TextInput > matches snapshot as a password 1`] = `
   </div>
 </div>
 `;
+
+exports[`TextInput > matches snapshot with an error and a hidden label 1`] = `
+<div>
+  <div
+    class="text-input"
+  >
+    <label
+      class="input-label-hidden"
+      for="_r_2_"
+    >
+      FEN
+    </label>
+    <div
+      class="text-input-control"
+    >
+      <input
+        aria-describedby="_r_2_-error"
+        aria-invalid="true"
+        autocomplete="off"
+        class="text-input-field"
+        id="_r_2_"
+        name="fen"
+        placeholder="Paste a FEN"
+        required=""
+        spellcheck="false"
+        type="text"
+      />
+    </div>
+    <p
+      class="input-error"
+      id="_r_2_-error"
+      role="alert"
+    >
+      Please enter a valid FEN.
+    </p>
+  </div>
+</div>
+`;

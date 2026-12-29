@@ -2,14 +2,16 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../tests-shared/startPosition';
+import { supabase } from '../../../../../../../../supabase';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
 import { newestMoveTree } from '../../../../../../../../tests-shared/newestMoveTree';
 import { CreateMoveTreeForm } from './CreateMoveTreeForm';
 
 const createMoveTreeButton = () =>
-  screen.getByRole('button', { name: 'Create' });
+  screen.getByRole('button', { name: 'Create tree' });
 
-const moveTreeNameField = () => screen.getByLabelText('Move tree name');
+const moveTreeNameField = () => screen.getByLabelText('Name');
 
 function renderMoveTreeForm() {
   const events: string[] = [];
@@ -17,7 +19,6 @@ function renderMoveTreeForm() {
     <QueryClientProvider client={createQueryClient()}>
       <CreateMoveTreeForm
         parentFolder={null}
-        modal={false}
         onCreated={() => {
           events.push('created');
         }}
@@ -57,30 +58,17 @@ it('creates a white move tree by default', async () => {
   });
 });
 
-it('creates a black move tree once switched to black', async () => {
+it('creates a black move tree once Black is picked', async () => {
   // Given a signed-in user on the form
   const events = await signedInMoveTreeForm();
 
-  // When they switch to black and create a move tree
-  fireEvent.click(sideSwitch('Playing White, switch to Black'));
+  // When they pick Black and create a move tree
+  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
   submitMoveTree('Caro-Kann');
   await waitFor(() => expect(events).toEqual(['created']));
 
   // Then it is stored as black
   expect((await newestMoveTree())?.side).toBe('black');
-});
-
-it('empties the name once the move tree is created', async () => {
-  // Given a signed-in user on the form
-  const events = await signedInMoveTreeForm();
-
-  // When they create a move tree
-  submitMoveTree('Benoni');
-  await waitFor(() => expect(events).toEqual(['created']));
-
-  // Then the name field is empty and create is disabled again
-  expect(moveTreeNameField()).toHaveValue('');
-  expect(createMoveTreeButton()).toBeDisabled();
 });
 
 it('shows a generic message when the move tree cannot be created', async () => {
@@ -97,28 +85,6 @@ it('shows a generic message when the move tree cannot be created', async () => {
   expect(events).toEqual([]);
 });
 
-it('starts on white', () => {
-  // Given the form
-
-  // When it renders
-  renderMoveTreeForm();
-
-  // Then the switch says white is played
-  expect(sideSwitch('Playing White, switch to Black')).toBeInTheDocument();
-});
-
-it('switches back to white after black', () => {
-  // Given the form switched to black
-  renderMoveTreeForm();
-  fireEvent.click(sideSwitch('Playing White, switch to Black'));
-
-  // When it is switched again
-  fireEvent.click(sideSwitch('Playing Black, switch to White'));
-
-  // Then white is played again
-  expect(sideSwitch('Playing White, switch to Black')).toBeInTheDocument();
-});
-
 it('keeps create disabled until a name other than spaces is typed', () => {
   // Given the form
   renderMoveTreeForm();
@@ -133,17 +99,19 @@ it('keeps create disabled until a name other than spaces is typed', () => {
   expect(createMoveTreeButton()).toBeEnabled();
 });
 
-it('cancels on Escape', () => {
-  // Given the form
-  const events = renderMoveTreeForm();
+it('stores the start position of a FEN', async () => {
+  // Given a signed-in user on the form
+  const events = await signedInMoveTreeForm();
 
-  // When Escape is pressed in the name field
-  fireEvent.keyDown(moveTreeNameField(), { key: 'Escape' });
+  // When they create a move tree from a FEN
+  fireEvent.click(screen.getByRole('radio', { name: 'Use a FEN' }));
+  fireEvent.change(screen.getByLabelText('FEN'), {
+    target: { value: BLACK_MOVE_4_FEN },
+  });
+  submitMoveTree('Italian');
+  await waitFor(() => expect(events).toEqual(['created']));
 
-  // Then it asks to cancel
-  expect(events).toEqual(['cancelled']);
+  // Then it is stored with that start
+  const { data } = await supabase.from('move_trees').select('start_fen');
+  expect(data).toEqual([{ start_fen: BLACK_MOVE_4_FEN }]);
 });
-
-function sideSwitch(name: string) {
-  return screen.getByRole('button', { name });
-}

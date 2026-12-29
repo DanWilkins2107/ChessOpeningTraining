@@ -114,13 +114,10 @@ it('says so when a folder is empty', () => {
   expect(screen.getAllByText('Empty folder')).toHaveLength(1);
 });
 
-it.each([
-  { button: 'New move tree in London', field: 'Move tree name' },
-  { button: 'New folder in London', field: 'Folder name' },
-])('names a new item inside the folder from $button', ({ button, field }) => {
+it('names a new folder inside the folder', () => {
   // Given a collapsed folder
   const row = renderFolder([]);
-  const opener = screen.getByRole('button', { name: button });
+  const opener = screen.getByRole('button', { name: 'New folder in London' });
 
   // When the button is pressed
   fireEvent.click(opener);
@@ -128,13 +125,13 @@ it.each([
   // Then the folder opens on the naming row, ready to type
   expect(row).toHaveAttribute('aria-expanded', 'true');
   expect(opener).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getByRole('textbox', { name: field })).toHaveFocus();
+  expect(screen.getByRole('textbox', { name: 'Folder name' })).toHaveFocus();
 
   // When Escape is pressed
-  fireEvent.keyDown(screen.getByLabelText(field), { key: 'Escape' });
+  fireEvent.keyDown(screen.getByLabelText('Folder name'), { key: 'Escape' });
 
   // Then the row closes, with focus back on the button and the folder open
-  expect(screen.queryByLabelText(field)).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Folder name')).not.toBeInTheDocument();
   expect(opener).toHaveFocus();
   expect(row).toHaveAttribute('aria-expanded', 'true');
 });
@@ -263,28 +260,22 @@ it('focuses a create button when its row outlasts a rename', () => {
   expect(newFolderButton()).toHaveFocus();
 });
 
-it.each([
-  { label: 'New folder', field: 'Folder name' },
-  { label: 'New move tree', field: 'Move tree name' },
-])(
-  'keeps a half-typed name when $label is picked again',
-  ({ label, field }) => {
-    // Given a half-typed name in a row opened from the menu
-    renderFolder([]);
-    pickFromRowMenu('London', label);
-    fireEvent.change(screen.getByLabelText(field), {
-      target: { value: 'Side' },
-    });
-    screen.getByRole('button', { name: 'London' }).focus();
+it('keeps a half-typed name when New folder is picked again', () => {
+  // Given a half-typed name in a row opened from the menu
+  renderFolder([]);
+  pickFromRowMenu('London', 'New folder');
+  fireEvent.change(screen.getByLabelText('Folder name'), {
+    target: { value: 'Side' },
+  });
+  screen.getByRole('button', { name: 'London' }).focus();
 
-    // When the same item is picked again
-    pickFromRowMenu('London', label);
+  // When the same item is picked again
+  pickFromRowMenu('London', 'New folder');
 
-    // Then the name is still there, ready to type
-    expect(screen.getByLabelText(field)).toHaveValue('Side');
-    expect(screen.getByLabelText(field)).toHaveFocus();
-  },
-);
+  // Then the name is still there, ready to type
+  expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
 
 function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(

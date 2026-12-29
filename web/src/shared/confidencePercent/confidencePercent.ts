@@ -1,0 +1,32 @@
+import { maxConfidence } from '../maxConfidence/maxConfidence';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import type { Side } from '../Side/Side';
+import { whoseMove } from '../whoseMove/whoseMove';
+
+type SidedTree = { side: Side; startFen: string; moves: MoveNode[] };
+type Score = { confidence: number; max: number };
+
+export function confidencePercent(trees: SidedTree[]): number {
+  const total = trees
+    .flatMap((tree) => scores(tree, 0))
+    .reduce(addScores, { confidence: 0, max: 0 });
+  if (total.max === 0) return 100;
+  return Math.floor((100 * total.confidence) / total.max);
+}
+
+const scores = (
+  { side, startFen, moves }: SidedTree,
+  movesPlayed: number,
+): Score[] =>
+  moves.flatMap((move) => [
+    {
+      confidence: move.confidence ?? 0,
+      max: maxConfidence(whoseMove(side, startFen, movesPlayed)),
+    },
+    ...scores({ side, startFen, moves: move.children }, movesPlayed + 1),
+  ]);
+
+const addScores = (total: Score, score: Score): Score => ({
+  confidence: total.confidence + score.confidence,
+  max: total.max + score.max,
+});

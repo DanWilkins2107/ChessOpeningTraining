@@ -1,0 +1,32 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SheetFooter > matches snapshot 1`] = `
+<div>
+  <div
+    class="sheet-footer"
+  >
+    <p
+      class="error-message"
+      role="alert"
+    >
+      Couldn't create your folder, try again
+    </p>
+    <div
+      class="dialog-actions"
+    >
+      <button
+        class="button button-secondary"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        class="button"
+        type="submit"
+      >
+        Create
+      </button>
+    </div>
+  </div>
+</div>
+`;

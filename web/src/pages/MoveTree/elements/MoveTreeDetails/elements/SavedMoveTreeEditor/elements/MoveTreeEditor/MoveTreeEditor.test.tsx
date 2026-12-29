@@ -649,14 +649,23 @@ const stubCreatingTree = () =>
       Response.json({ id: 'a1b2', name: 'Sicilian' }, { status: 201 }),
     );
 
-const createdMoves = (create: ReturnType<typeof stubCreatingTree>) =>
-  JSON.parse(String(create.mock.calls[0]![1]!.body)).moves;
+const createdTree = (create: ReturnType<typeof stubCreatingTree>) =>
+  JSON.parse(String(create.mock.calls[0]![1]!.body));
 
-const createTreeFrom = (moveIndex: number, { removeLine = true } = {}) => {
+const includeEarlierSwitch = () =>
+  screen.getByRole('switch', { name: 'Include earlier moves' });
+
+const anyRemoveSwitch = () => screen.getByRole('switch', { name: /^Remove/ });
+
+const createTreeFrom = (
+  moveIndex: number,
+  { removeFromExistingTree = true, includeEarlier = true } = {},
+) => {
   fireEvent.click(nav('Editing tools'));
   fireEvent.click(moveButtons()[moveIndex]!);
   fireEvent.click(nav('New tree'));
-  if (removeLine) fireEvent.click(screen.getByRole('switch'));
+  if (removeFromExistingTree) fireEvent.click(anyRemoveSwitch());
+  if (!includeEarlier) fireEvent.click(includeEarlierSwitch());
   fireEvent.click(nav('Create tree'));
 };
 
@@ -671,11 +680,11 @@ it('leaves the line in the tree unless asked to remove it', async () => {
   const { save } = await renderEditor(SICILIAN);
 
   // When a new tree is created from c5
-  createTreeFrom(2, { removeLine: false });
+  createTreeFrom(2, { removeFromExistingTree: false });
 
   // Then it holds the line to c5, and nothing is removed
   expect(await createdDialog()).not.toHaveTextContent('Removed');
-  expect(createdMoves(create)).toEqual([move('e4', move('c5'))]);
+  expect(createdTree(create).moves).toEqual([move('e4', move('c5'))]);
   expect(listedMoves()).toEqual(['e4', 'e5', 'c5', 'Nf3', 'd6']);
   expect(save).not.toHaveBeenCalled();
 });
@@ -692,7 +701,7 @@ it('moves the line and the moves after it to the new tree', async () => {
   expect(await createdDialog()).toHaveTextContent(
     'Removed 1... c5 and the 2 moves after from Italian.',
   );
-  expect(createdMoves(create)).toEqual([
+  expect(createdTree(create).moves).toEqual([
     move('e4', move('c5', move('Nf3', move('d6')))),
   ]);
 
@@ -709,6 +718,81 @@ it('moves the line and the moves after it to the new tree', async () => {
   expect(nav('Editing tools')).toHaveFocus();
 });
 
+// 1. e4 c5 played, so White moves next, on move 2.
+const AFTER_C5_FEN =
+  'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2';
+
+it('starts the new tree from the current position without the earlier moves', async () => {
+  // Given 1. e4 e5 with the sideline 1... c5 2. Nf3 d6
+  const create = stubCreatingTree();
+  const { save } = await renderEditor(SICILIAN);
+
+  // When a new tree is created from c5, without the earlier moves
+  createTreeFrom(2, { removeFromExistingTree: false, includeEarlier: false });
+
+  // Then it starts after c5 with no moves, and nothing is removed
+  expect(await createdDialog()).not.toHaveTextContent('Removed');
+  expect(createdTree(create)).toMatchObject({
+    start_fen: AFTER_C5_FEN,
+    moves: [],
+  });
+  expect(save).not.toHaveBeenCalled();
+});
+
+it("starts the new tree further on from this one's own start position", async () => {
+  // Given a tree that starts with Black to play move 4, and has 4... Nf6
+  const create = stubCreatingTree();
+  await renderEditor([move('Nf6')], BLACK_MOVE_4_FEN);
+
+  // When a new tree is created from Nf6, without the earlier moves
+  createTreeFrom(0, { removeFromExistingTree: false, includeEarlier: false });
+
+  // Then it starts after Nf6
+  await createdDialog();
+  expect(createdTree(create).start_fen).toBe(
+    'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5',
+  );
+});
+
+it('moves only the later moves without the earlier ones', async () => {
+  // Given 1. e4 c5 with the replies 2. Nf3 d6 and 2. c3
+  const create = stubCreatingTree();
+  const laterMoves = [move('Nf3', move('d6')), move('c3')];
+  const { save } = await renderEditor([move('e4', move('c5', ...laterMoves))]);
+
+  // When a new tree is created from c5, moving out the later moves
+  createTreeFrom(1, { includeEarlier: false });
+
+  // Then the new tree starts after c5, with both replies
+  expect(await createdDialog()).toHaveTextContent(
+    'Removed the 3 moves after 1... c5 from Italian.',
+  );
+  expect(createdTree(create)).toMatchObject({
+    start_fen: AFTER_C5_FEN,
+    moves: laterMoves,
+  });
+
+  // And the line to c5 stays, with the board still on it
+  expect(save.mock.calls).toEqual([
+    [{ moves: [move('e4', move('c5'))], version: 0 }],
+  ]);
+  expect(currentMove()).toBe('c5');
+});
+
+it('removes nothing when the remove switch was on, then hidden', async () => {
+  // Given only 1. e4
+  stubCreatingTree();
+  const { save } = await renderEditor([move('e4')]);
+
+  // When the line is to be removed, but then the earlier moves are left out
+  createTreeFrom(0, { includeEarlier: false });
+
+  // Then the tree keeps its move
+  expect(await createdDialog()).not.toHaveTextContent('Removed');
+  expect(listedMoves()).toEqual(['e4']);
+  expect(save).not.toHaveBeenCalled();
+});
+
 it('offers to go to the new tree only once the removal is saved', async () => {
   // Given a removal still being saved
   stubCreatingTree();
@@ -722,7 +806,8 @@ it('offers to go to the new tree only once the removal is saved', async () => {
   createTreeFrom(2);
   await vi.waitFor(() => expect(save).toHaveBeenCalledOnce());
   expect(nav('Create tree')).toBeDisabled();
-  expect(screen.getByRole('switch')).toBeDisabled();
+  expect(anyRemoveSwitch()).toBeDisabled();
+  expect(includeEarlierSwitch()).toBeDisabled();
 
   // When it is saved
   await act(async () => finish(1));

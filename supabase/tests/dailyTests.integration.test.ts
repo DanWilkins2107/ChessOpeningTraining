@@ -49,83 +49,35 @@ async function userWithTest(progress: object = {}) {
   return user;
 }
 
-describe('starting a test', () => {
+describe('creating a test', () => {
   it.each([
-    ['yesterday', -1],
-    ['today', 0],
-    ['tomorrow', 1],
-  ])("lets the owner start %s's test", async (_, offset) => {
-    // Given a signed-in user
-    const { id, client } = await signedInUser();
+    ['its owner', async () => (await signedInUser()).client],
+    ['a signed-out visitor', async () => anonClient()],
+  ])('refuses %s, as only the server can', async (_, browserClient) => {
+    // Given their browser
+    const client = await browserClient();
 
-    // When they start a test for that day
+    // When it creates a test
     const { error } = await client
-      .from('daily_tests')
-      .insert({ day: utcDay(offset), lines: tenLines });
-
-    // Then it is stored, not started, as theirs
-    expect(error).toBeNull();
-    expect(await storedTests(id)).toEqual([notStarted(id, utcDay(offset))]);
-  });
-
-  it.each([-2, 2])('refuses a test %i days from today', async (offset) => {
-    // Given a signed-in user
-    const { id, client } = await signedInUser();
-
-    // When they start a test for that day
-    const { error } = await client
-      .from('daily_tests')
-      .insert({ day: utcDay(offset), lines: tenLines });
-
-    // Then it is refused, and nothing is stored
-    expect(error?.code).toBe(PERMISSION_DENIED);
-    expect(await storedTests(id)).toEqual([]);
-  });
-
-  it.each([
-    ['owner_id', crypto.randomUUID()],
-    ['line_index', 1],
-    ['move_index', 1],
-    ['results', [['right']]],
-    ['score', 50],
-  ])('refuses a client-supplied %s', async (column, value) => {
-    // Given a signed-in user
-    const { id, client } = await signedInUser();
-
-    // When they start a test supplying that column
-    const { error } = await client
-      .from('daily_tests')
-      .insert({ day: utcDay(), lines: tenLines, [column]: value });
-
-    // Then it is refused, and nothing is stored
-    expect(error?.code).toBe(PERMISSION_DENIED);
-    expect(await storedTests(id)).toEqual([]);
-  });
-
-  it('refuses a second test for the same day', async () => {
-    // Given a user who started today's test
-    const { id, client } = await userWithTest();
-
-    // When they start another for today
-    const { error } = await client
-      .from('daily_tests')
-      .insert({ day: utcDay(), lines: linesOf('other') });
-
-    // Then it is refused, and the first is untouched
-    expect(error?.code).toBe(UNIQUE_VIOLATION);
-    expect(await storedTests(id)).toEqual([notStarted(id)]);
-  });
-
-  it('refuses a signed-out visitor', async () => {
-    // Given a signed-out visitor
-
-    // When they start a test
-    const { error } = await anonClient()
       .from('daily_tests')
       .insert({ day: utcDay(), lines: tenLines });
 
     // Then it is refused
     expect(error?.code).toBe(PERMISSION_DENIED);
+  });
+
+  it('refuses a second test for the same day', async () => {
+    // Given a user who started today's test
+    const { id } = await userWithTest();
+
+    // When the server creates another for today
+    const { error } = await admin
+      .from('daily_tests')
+      .insert({ owner_id: id, day: utcDay(), lines: linesOf('other') });
+
+    // Then it is refused, and the first is untouched
+    expect(error?.code).toBe(UNIQUE_VIOLATION);
+    expect(await storedTests(id)).toEqual([notStarted(id)]);
   });
 });
 
@@ -137,10 +89,10 @@ describe('lines', () => {
     ...blankLines(9),
   ];
   const startTestWith = async (lines: unknown) => {
-    const { id, client } = await signedInUser();
-    const { error } = await client
+    const { id } = await signedInUser();
+    const { error } = await admin
       .from('daily_tests')
-      .insert({ day: utcDay(), lines });
+      .insert({ owner_id: id, day: utcDay(), lines });
     return { id, error };
   };
 
@@ -148,7 +100,7 @@ describe('lines', () => {
     ['10 lines', blankLines(10)],
     ['just under 256 KB', paddedLines(256 * 1024 - 60)],
   ])('stores %s', async (_, lines) => {
-    // When a signed-in user starts a test with those lines
+    // When the server creates a test with those lines
     const { id, error } = await startTestWith(lines);
 
     // Then it is stored
@@ -164,7 +116,7 @@ describe('lines', () => {
     ['an object', { type: 'full' }],
     ['a string', 'full'],
   ])('refuses %s', async (_, lines) => {
-    // When a signed-in user starts a test with those lines
+    // When the server creates a test with those lines
     const { id, error } = await startTestWith(lines);
 
     // Then it is refused, and nothing is stored

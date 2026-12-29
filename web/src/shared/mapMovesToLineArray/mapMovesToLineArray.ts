@@ -1,4 +1,4 @@
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { MoveNode } from '../MoveNode/MoveNode.ts';
 
 export function mapMovesToLineArray(tree: MoveNode[]): string[][] {
   const found: string[][] = [];

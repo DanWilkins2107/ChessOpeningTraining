@@ -103,3 +103,36 @@ it('starts with its default value', () => {
   // Then it holds that value
   expect(screen.getByLabelText('Name')).toHaveValue('Italian Game');
 });
+
+it('says what is wrong with its value', () => {
+  // Given a field with an error
+  render(
+    <TextInput
+      label="FEN"
+      labelHidden
+      name="fen"
+      type="text"
+      autoComplete="off"
+      error="Please enter a valid FEN."
+    />,
+  );
+
+  // When it renders
+
+  // Then the field is marked invalid and described by the error
+  const field = screen.getByRole('textbox', { name: 'FEN' });
+  expect(field).toBeInvalid();
+  expect(field).toHaveAccessibleDescription('Please enter a valid FEN.');
+  expect(screen.getByRole('alert')).toBeInTheDocument();
+});
+
+it('is not marked invalid without an error', () => {
+  // Given a field without an error
+  render(<TextInput label="Name" name="name" type="text" autoComplete="off" />);
+
+  // When it renders
+
+  // Then nothing says it is wrong
+  expect(screen.getByLabelText('Name')).not.toHaveAttribute('aria-invalid');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
