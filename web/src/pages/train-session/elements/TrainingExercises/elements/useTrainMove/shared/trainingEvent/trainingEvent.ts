@@ -20,8 +20,8 @@ export function trainingEvent(
   const chess = new Chess(startFen);
   for (const played of move.path.slice(0, -1)) {
     if (chess.move(played) === null) {
-      throw new Error(`${played} is illegal from ${positionKey(chess.fen())}`);
+      throw new Error(`${played} is illegal from ${positionKey(chess)}`);
     }
   }
-  return { ...move, moveTreeId, position: positionKey(chess.fen()), san, day };
+  return { ...move, moveTreeId, position: positionKey(chess), san, day };
 }

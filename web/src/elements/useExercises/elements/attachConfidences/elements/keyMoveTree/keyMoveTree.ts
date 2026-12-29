@@ -1,8 +1,6 @@
 import { Chess } from 'chess.ts';
-import type { State } from 'chess.ts/dist/types.js';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
-import { positionKey } from '../../../../../../shared/positionKey/positionKey.ts';
-import { playSan } from './elements/playSan/playSan.ts';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
+import { positionKey } from '../../../../../../shared/positionKey/positionKey';
 
 export type KeyMoveTree = {
   san: string;
@@ -14,15 +12,17 @@ export function keyMoveTree(
   nodes: MoveNode[],
   startFen: string,
 ): KeyMoveTree[] {
-  return keyMoves(nodes, new Chess(startFen).state);
+  return keyMoves(nodes, new Chess(startFen));
 }
 
-function keyMoves(nodes: MoveNode[], state: State): KeyMoveTree[] {
-  if (nodes.length === 0) return [];
-  const position = positionKey(state.fen);
+function keyMoves(nodes: MoveNode[], chess: Chess): KeyMoveTree[] {
+  const position = positionKey(chess);
   return nodes.map((node) => {
-    const next = playSan(state, node.san);
-    if (!next) throw new Error(`${node.san} is illegal from ${position}`);
-    return { san: node.san, position, children: keyMoves(node.children, next) };
+    if (chess.move(node.san) === null) {
+      throw new Error(`${node.san} is illegal from ${position}`);
+    }
+    const children = keyMoves(node.children, chess);
+    chess.undo();
+    return { san: node.san, position, children };
   });
 }

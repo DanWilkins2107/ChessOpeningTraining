@@ -1,11 +1,11 @@
-import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees.ts';
-import type { Confidence } from '../../../../shared/Confidence/Confidence.ts';
+import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import type { Confidence } from '../../../../shared/Confidence/Confidence';
 import {
   keyMoveTree,
   type KeyMoveTree,
-} from './elements/keyMoveTree/keyMoveTree.ts';
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode.ts';
-import { Side } from '../../../../shared/Side/Side.ts';
+} from './elements/keyMoveTree/keyMoveTree';
+import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
+import { Side } from '../../../../shared/Side/Side';
 
 export function attachConfidences(
   combined: CombinedMoveTrees[],

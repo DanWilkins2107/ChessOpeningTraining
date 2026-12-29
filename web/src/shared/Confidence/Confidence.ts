@@ -1,4 +1,4 @@
-import type { Side } from '../Side/Side.ts';
+import type { Side } from '../Side/Side';
 
 // How well a move is known, folded from its training events by get_confidences.
 export type Confidence = {
