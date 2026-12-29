@@ -64,6 +64,21 @@ it('says so when the move trees fail to load', async () => {
   );
 });
 
+it('says so when the board settings fail to load', async () => {
+  // Given a signed-in user whose settings fail to load
+  const trainer = await createTestUser();
+  await trainer.signIn();
+  failRequestsTo('/rest/v1/profiles');
+
+  // When they open a session
+  await renderSettledAt('/train/session');
+
+  // Then it says so
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load all the settings, try again",
+  );
+});
+
 it('stays on the loading screen once out of sync', async () => {
   // Given a line whose move is no longer in the saved tree
   const trainer = await createTestUser();
