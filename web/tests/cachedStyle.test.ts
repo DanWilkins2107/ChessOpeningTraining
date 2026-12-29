@@ -7,7 +7,7 @@ const TAGS =
   'a address article aside blockquote button caption col colgroup datalist dd details dialog div dl dt embed fieldset figure footer form h1 header hr img input label li main nav noscript ol option p path pre rp rt ruby script section select slot span summary svg table tbody td template textarea tfoot th thead title tr ul'.split(
     ' ',
   );
-const ATTRIBUTES = [
+const ATTRIBUTE_SETS = [
   {},
   { hidden: '' },
   { hidden: 'until-found' },
@@ -62,7 +62,9 @@ const CHANGES: [string, () => void][] = [
   ['a stylesheet removed', () => find('style').remove()],
 ];
 
-function answers(getStyle: typeof window.getComputedStyle) {
+function displayAndVisibilityOfEveryElement(
+  getStyle: typeof window.getComputedStyle,
+) {
   return [...document.querySelectorAll('*')].map((element) => {
     const style = getStyle(element);
     return {
@@ -88,7 +90,7 @@ describe('gives the same display and visibility as jsdom', () => {
       const parent = document.createElement('div');
       parent.style.visibility = visibility;
       for (const tag of TAGS) {
-        for (const attributes of ATTRIBUTES) {
+        for (const attributes of ATTRIBUTE_SETS) {
           const element = document.createElement(tag);
           for (const [name, value] of Object.entries(attributes))
             element.setAttribute(name, value);
@@ -98,7 +100,9 @@ describe('gives the same display and visibility as jsdom', () => {
       }
       document.body.append(parent);
 
-      expect(answers(cachedStyle)).toEqual(answers(jsdomStyle));
+      expect(displayAndVisibilityOfEveryElement(cachedStyle)).toEqual(
+        displayAndVisibilityOfEveryElement(jsdomStyle),
+      );
     },
     60_000,
   );
@@ -108,7 +112,9 @@ describe('gives the same display and visibility as jsdom', () => {
 
     for (const [change, apply] of CHANGES) {
       apply();
-      expect(answers(cachedStyle), change).toEqual(answers(jsdomStyle));
+      expect(displayAndVisibilityOfEveryElement(cachedStyle), change).toEqual(
+        displayAndVisibilityOfEveryElement(jsdomStyle),
+      );
     }
   });
 

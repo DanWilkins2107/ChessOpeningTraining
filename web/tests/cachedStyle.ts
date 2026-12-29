@@ -1,8 +1,8 @@
 import { jsdomStyle } from './jsdomStyle';
 
-type Answers = Pick<CSSStyleDeclaration, 'display' | 'visibility'>;
+type DisplayAndVisibility = Pick<CSSStyleDeclaration, 'display' | 'visibility'>;
 
-const answersByKey = new Map<string, Answers>();
+const displayAndVisibilityByKey = new Map<string, DisplayAndVisibility>();
 
 /**
  * getComputedStyle, remembering jsdom's answers for display and visibility.
@@ -12,16 +12,19 @@ export function cachedStyle(element: Element, pseudoElement?: string | null) {
   if (pseudoElement || !element.isConnected)
     return jsdomStyle(element, pseudoElement);
 
-  const answers = answersFor(element);
-  const read = (name: string) =>
+  const displayAndVisibility = displayAndVisibilityOf(element);
+  const getPropertyValue = (name: string) =>
     name === 'display' || name === 'visibility'
-      ? answers[name]
+      ? displayAndVisibility[name]
       : jsdomStyle(element).getPropertyValue(name);
 
   // as-reason: the proxy below reads everything missing here from jsdom's style.
-  const known = { ...answers, getPropertyValue: read } as CSSStyleDeclaration;
+  const styleWithoutJsdom = {
+    ...displayAndVisibility,
+    getPropertyValue,
+  } as CSSStyleDeclaration;
 
-  return new Proxy(known, {
+  return new Proxy(styleWithoutJsdom, {
     get(target, name) {
       if (Object.hasOwn(target, name)) return Reflect.get(target, name);
       const style = jsdomStyle(element);
@@ -31,8 +34,8 @@ export function cachedStyle(element: Element, pseudoElement?: string | null) {
   });
 }
 
-function answersFor(element: Element): Answers {
-  if (needsJsdom(element)) return askJsdom(element);
+function displayAndVisibilityOf(element: Element): DisplayAndVisibility {
+  if (needsJsdom(element)) return askJsdomForDisplayAndVisibility(element);
 
   const parent = element.parentElement;
   // All that jsdom's default display and visibility rules look at.
@@ -42,12 +45,14 @@ function answersFor(element: Element): Answers {
     element.getAttribute('hidden'),
     element.getAttribute('open'),
     element.getAttribute('type'),
-    parent && answersFor(parent).visibility,
+    parent && displayAndVisibilityOf(parent).visibility,
   ]);
 
-  const known = answersByKey.get(key) ?? askJsdom(element);
-  answersByKey.set(key, known);
-  return known;
+  const cachedOrFromJsdom =
+    displayAndVisibilityByKey.get(key) ??
+    askJsdomForDisplayAndVisibility(element);
+  displayAndVisibilityByKey.set(key, cachedOrFromJsdom);
+  return cachedOrFromJsdom;
 }
 
 /** Whether stylesheets, inline styles, position or popover state could change the answers. */
@@ -60,7 +65,9 @@ function needsJsdom(element: Element) {
   );
 }
 
-function askJsdom(element: Element): Answers {
+function askJsdomForDisplayAndVisibility(
+  element: Element,
+): DisplayAndVisibility {
   const { display, visibility } = jsdomStyle(element);
   return { display, visibility };
 }
