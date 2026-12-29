@@ -48,10 +48,14 @@
   }
 
   .learned-meter-value {
+    /* Keeps the hidden word inside, so a closed folder clips it. */
+    position: relative;
     min-width: 0;
   }
 
+  /* Screen readers still get the word. */
   .learned-meter-word {
-    display: none;
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
