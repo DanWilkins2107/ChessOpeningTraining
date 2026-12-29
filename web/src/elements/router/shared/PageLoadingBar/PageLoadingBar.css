@@ -1,0 +1,44 @@
+/* Sits on the header's bottom edge, so nothing moves when it comes and goes. */
+.page-loading-bar {
+  position: absolute;
+  top: calc(var(--header-height) - 3px);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  background: var(--accent-surface);
+  opacity: 0;
+  /* Quick loads finish before it shows, so it never flashes. */
+  animation: page-loading-bar-show 150ms ease-out 200ms forwards;
+}
+
+.page-loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  /* Slows as it goes, never quite finishing until the page is ready. */
+  animation: page-loading-bar-grow 10s cubic-bezier(0.2, 0.6, 0.4, 1) 200ms both;
+}
+
+@keyframes page-loading-bar-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-loading-bar-grow {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading-bar::after {
+    animation: none;
+  }
+}
