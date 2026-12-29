@@ -1,4 +1,4 @@
-import type { whoseMove } from '../whoseMove/whoseMove';
+import type { whoseMove } from '../whoseMove/whoseMove.ts';
 
 const MAX_CONFIDENCE = { own: 5, opponent: 2 };
 
