@@ -7,11 +7,11 @@ import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
 import type { SavedMoveTrees } from '../../../../shared/SavedMoveTrees/SavedMoveTrees';
 import { buildMoveTreeFolder } from '../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
-import { CONFIDENCES_QUERY_KEY } from '../../../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../../../shared/confidencesQuery/confidencesQuery.constants';
 import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
 import { buildUser } from '../../../../tests-shared/buildUser';
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
-import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './elements/useLearnedPercents/useLearnedPercents.constants';
+import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery.constants';
 import { TreeChooser } from './TreeChooser';
 
 const filedFolder = buildMoveTreeFolder({ id: 'sicilian', name: 'Sicilian' });

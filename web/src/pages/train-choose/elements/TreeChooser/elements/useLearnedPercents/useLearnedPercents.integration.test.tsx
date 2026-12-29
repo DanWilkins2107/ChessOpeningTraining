@@ -19,7 +19,7 @@ import {
   createTestUser,
 } from '../../../../../../tests-shared/testUser';
 import { useLearnedPercents } from './useLearnedPercents';
-import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './useLearnedPercents.constants';
+import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from '../../shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery.constants';
 
 afterEach(() => {
   vi.restoreAllMocks();

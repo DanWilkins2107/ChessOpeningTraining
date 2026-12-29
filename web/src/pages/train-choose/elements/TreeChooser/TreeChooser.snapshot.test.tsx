@@ -4,10 +4,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { buildMoveTreeFolder } from '../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
-import { CONFIDENCES_QUERY_KEY } from '../../../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../../../shared/confidencesQuery/confidencesQuery.constants';
 import { chosenTree, move } from '../../../../tests-shared/moveNode';
 import { savedMoveTreesClient } from '../../../../tests-shared/savedMoveTreesClient';
-import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './elements/useLearnedPercents/useLearnedPercents.constants';
+import { MOVE_TREES_WITH_MOVES_QUERY_KEY } from './shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery.constants';
 import { TreeChooser } from './TreeChooser';
 
 describe('TreeChooser', () => {
