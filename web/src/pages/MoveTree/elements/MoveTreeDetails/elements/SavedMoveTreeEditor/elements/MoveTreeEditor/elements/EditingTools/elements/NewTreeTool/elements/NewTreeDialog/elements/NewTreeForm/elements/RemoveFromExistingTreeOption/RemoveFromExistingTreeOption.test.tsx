@@ -1,12 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { move } from '../../../../../../../../../../../../../../../../../../tests-shared/moveNode';
-import { RemoveLineOption } from './RemoveLineOption';
+import { RemoveFromExistingTreeOption } from './RemoveFromExistingTreeOption';
 
-const renderOption = (line: string[], disabled = false) => {
+const renderOption = (
+  line: string[],
+  { disabled = false, includeEarlierMoves = true } = {},
+) => {
   const onChange = vi.fn();
   render(
-    <RemoveLineOption
+    <RemoveFromExistingTreeOption
       source={{
         name: 'Italian Game',
         side: 'white',
@@ -15,6 +18,7 @@ const renderOption = (line: string[], disabled = false) => {
         moves: [move('e4', move('e5'), move('c5', move('Nf3')))],
         line,
       }}
+      includeEarlierMoves={includeEarlierMoves}
       checked={false}
       disabled={disabled}
       onChange={onChange}
@@ -41,6 +45,24 @@ it.each([
   expect(removeSwitch()).toHaveAccessibleDescription(hint);
 });
 
+it('offers to remove only the later moves without the earlier ones', () => {
+  renderOption(['e4', 'c5'], { includeEarlierMoves: false });
+
+  expect(
+    screen.getByRole('switch', {
+      name: 'Remove later moves from existing move tree',
+    }),
+  ).toHaveAccessibleDescription(
+    'Moves the move after 1... c5 to the new tree.',
+  );
+});
+
+it('is hidden when there would be nothing to remove', () => {
+  renderOption(['e4', 'e5'], { includeEarlierMoves: false });
+
+  expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+});
+
 it('switches on', () => {
   const onChange = renderOption(['e4']);
 
@@ -50,7 +72,7 @@ it('switches on', () => {
 });
 
 it("can't be switched while disabled", () => {
-  renderOption(['e4'], true);
+  renderOption(['e4'], { disabled: true });
 
   expect(removeSwitch()).toBeDisabled();
 });
