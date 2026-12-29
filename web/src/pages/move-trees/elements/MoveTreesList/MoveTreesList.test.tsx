@@ -41,6 +41,9 @@ const renderWith = (savedMoveTrees: {
   );
 };
 
+const typeName = (value: string) =>
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value } });
+
 it('says so when there are no top-level folders or move trees', () => {
   // Given no move trees or folders
 
@@ -224,15 +227,11 @@ it('keeps a reopened move tree form open when an earlier save finishes', async (
   const { finishSave } = holdMoveTreeSave();
   renderWith({ folders: [london], move_trees: [] });
   fireEvent.click(button('New move tree'));
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Dutch' },
-  });
+  typeName('Dutch');
   fireEvent.click(button('Create tree'));
   fireEvent.click(button('New move tree'));
   fireEvent.click(button('New move tree'));
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Najdorf' },
-  });
+  typeName('Najdorf');
 
   // When the first save finishes and its move tree is listed
   finishSave();
@@ -302,15 +301,11 @@ it('keeps the modal and its name when the screen gets wider', () => {
   setSmallScreen(true);
   renderWith({ folders: [london], move_trees: [] });
   fireEvent.click(button('New folder'));
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Slav' },
-  });
+  typeName('Slav');
 
   // When the screen gets wider and the user types on
   setSmallScreen(false);
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Slav lines' },
-  });
+  typeName('Slav lines');
 
   // Then the modal is still open, with the name
   expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -328,9 +323,7 @@ it('creates from the modal, which needs a name and stays open while saving', asy
   expect(create).toBeDisabled();
 
   // When the user names it, picks Black and creates it
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Dutch' },
-  });
+  typeName('Dutch');
   fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
   fireEvent.click(create);
 
@@ -360,9 +353,7 @@ it('says in the modal when a folder cannot be created', async () => {
   fireEvent.click(button('New folder'));
 
   // When the user creates a folder
-  fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Slav' },
-  });
+  typeName('Slav');
   fireEvent.click(button('Create'));
 
   // Then the modal stays open and says so

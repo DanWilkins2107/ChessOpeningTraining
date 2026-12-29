@@ -1,20 +1,13 @@
-import type { FormEvent, ReactNode } from 'react';
-import { CreateItemButtons } from '../../../CreateItemButtons/CreateItemButtons';
-import { DialogActions } from '../../../../../../../../../../shared/DialogActions/DialogActions';
-import { ErrorMessage } from '../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
+import type { ComponentProps, FormEvent, ReactNode } from 'react';
 import { NAME_MAX_LENGTH } from '../../../../../../../../../../shared/nameMaxLength/nameMaxLength.constants';
+import { SheetFooter } from './elements/SheetFooter/SheetFooter';
 import { TextInput } from '../../../../../../../../../../shared/TextInput/TextInput';
 import './SheetForm.css';
 
-type SheetFormProps = {
+type SheetFormProps = ComponentProps<typeof SheetFooter> & {
   heading: ReactNode;
-  name: string;
-  pending: boolean;
-  error?: string;
-  createLabel?: string;
   onNameChange: (name: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  onCancel: () => void;
   // Fields to show below the name.
   children?: ReactNode;
   // Beside the fields where there's room, and below them where there isn't.
@@ -23,15 +16,11 @@ type SheetFormProps = {
 
 export function SheetForm({
   heading,
-  name,
-  pending,
-  error,
-  createLabel,
   onNameChange,
   onSubmit,
-  onCancel,
   children,
   board,
+  ...footer
 }: SheetFormProps) {
   return (
     <form
@@ -53,17 +42,13 @@ export function SheetForm({
         {children}
       </div>
       {board && <div className="sheet-form-board">{board}</div>}
-      <div className="sheet-form-footer">
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-        <DialogActions>
-          <CreateItemButtons
-            name={name}
-            pending={pending}
-            createLabel={createLabel}
-            onCancel={onCancel}
-          />
-        </DialogActions>
-      </div>
+      <SheetFooter
+        name={footer.name}
+        pending={footer.pending}
+        error={footer.error}
+        createLabel={footer.createLabel}
+        onCancel={footer.onCancel}
+      />
     </form>
   );
 }

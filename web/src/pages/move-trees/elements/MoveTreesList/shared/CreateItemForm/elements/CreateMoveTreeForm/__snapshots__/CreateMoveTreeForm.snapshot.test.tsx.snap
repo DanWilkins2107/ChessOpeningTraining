@@ -810,7 +810,7 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
           </div>
         </div>
         <div
-          class="sheet-form-footer"
+          class="sheet-footer"
         >
           <div
             class="dialog-actions"

@@ -16,15 +16,8 @@ type CreateItemSheetProps = Omit<
 export function CreateItemSheet({
   title,
   folderName,
-  name,
-  pending,
-  error,
-  createLabel,
-  board,
-  onNameChange,
-  onSubmit,
   onCancel,
-  children,
+  ...form
 }: CreateItemSheetProps) {
   const titleId = useId();
   const folderLineId = useId();
@@ -36,8 +29,8 @@ export function CreateItemSheet({
       titleId={titleId}
       // Ignored by browsers when there's no folder to name.
       detailId={folderLineId}
-      locked={pending}
-      wide={board !== undefined}
+      locked={form.pending}
+      wide={form.board !== undefined}
       onClose={onCancel}
     >
       <SheetForm
@@ -49,18 +42,18 @@ export function CreateItemSheet({
             <SheetFolder id={folderLineId} name={folderName} />
           </>
         }
-        name={name}
-        pending={pending}
-        error={error}
-        createLabel={createLabel}
-        board={board}
-        onNameChange={onNameChange}
-        onSubmit={onSubmit}
+        name={form.name}
+        pending={form.pending}
+        error={form.error}
+        createLabel={form.createLabel}
+        board={form.board}
+        onNameChange={form.onNameChange}
+        onSubmit={form.onSubmit}
         // Closed rather than just unmounted, so focus returns to the button
         // that opened it.
         onCancel={() => dialog.current?.close()}
       >
-        {children}
+        {form.children}
       </SheetForm>
     </Modal>
   );

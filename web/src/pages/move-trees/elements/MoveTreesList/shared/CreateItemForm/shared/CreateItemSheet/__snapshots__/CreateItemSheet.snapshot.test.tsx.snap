@@ -58,7 +58,7 @@ exports[`CreateItemSheet > matches snapshot 1`] = `
           </div>
         </div>
         <div
-          class="sheet-form-footer"
+          class="sheet-footer"
         >
           <p
             class="error-message"

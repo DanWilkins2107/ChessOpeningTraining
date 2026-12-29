@@ -34,13 +34,18 @@ exports[`StartPositionPicker > matches snapshot 1`] = `
     <div
       class="text-input"
     >
+      <label
+        class="input-label-hidden"
+        for="_r_1_"
+      >
+        FEN
+      </label>
       <div
         class="text-input-control"
       >
         <input
           aria-describedby="_r_1_-error"
           aria-invalid="true"
-          aria-label="FEN"
           autocomplete="off"
           class="text-input-field"
           id="_r_1_"
@@ -53,7 +58,7 @@ exports[`StartPositionPicker > matches snapshot 1`] = `
         />
       </div>
       <p
-        class="text-input-error"
+        class="input-error"
         id="_r_1_-error"
         role="alert"
       >

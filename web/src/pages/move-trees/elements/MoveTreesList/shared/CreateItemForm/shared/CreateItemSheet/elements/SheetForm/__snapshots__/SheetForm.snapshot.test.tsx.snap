@@ -36,7 +36,7 @@ exports[`SheetForm > matches snapshot 1`] = `
       </div>
     </div>
     <div
-      class="sheet-form-footer"
+      class="sheet-footer"
     >
       <p
         class="error-message"
@@ -106,7 +106,7 @@ exports[`SheetForm > matches snapshot with a board 1`] = `
       Board
     </div>
     <div
-      class="sheet-form-footer"
+      class="sheet-footer"
     >
       <div
         class="dialog-actions"

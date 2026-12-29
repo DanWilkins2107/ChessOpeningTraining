@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { Side } from '../../../../../../../../shared/Side/Side';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
@@ -28,7 +29,8 @@ export function CreateMoveTreeForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!start.check()) {
+    // Any error is on the page before the focus, so both scroll into view.
+    if (!flushSync(start.check)) {
       fenInput.current?.focus();
       return;
     }
