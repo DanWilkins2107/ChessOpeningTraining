@@ -39,6 +39,9 @@ export function useStartPosition() {
     },
     // Undefined is the standard start. Only for a position that passes
     // checkCanStart.
-    fenToSave: () => (usesFen ? tidyStartFen(fen) : undefined),
+    fenToSave: () => {
+      const tidied = usesFen ? tidyStartFen(fen) : STANDARD_FEN;
+      return tidied === STANDARD_FEN ? undefined : tidied;
+    },
   };
 }

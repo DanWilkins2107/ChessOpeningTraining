@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { START_FEN } from '../../../../../../../../tests-shared/startPosition';
 import { CreateMoveTreeForm } from './CreateMoveTreeForm';
 
 const ROOK_ENDING = '4k3/8/8/8/8/8/8/R3K3 w Q - 0 1';
@@ -89,6 +90,19 @@ it('starts from a FEN, shown on the board and tidied when saved', async () => {
 
   // Then it is sent without that castling
   expect(await savedBody()).toMatchObject({ start_fen: ROOK_ENDING });
+});
+
+it('saves the standard position typed as a FEN as the standard start', async () => {
+  // Given the standard position typed as a FEN
+  typeIn('Name', 'Dutch');
+  pickRadio('Use a FEN');
+  typeIn('FEN', ` ${START_FEN} `);
+
+  // When the tree is created
+  pressCreate();
+
+  // Then no start position is sent
+  expect(await savedBody()).not.toHaveProperty('start_fen');
 });
 
 it('refuses a FEN that is not valid until it is changed', () => {
