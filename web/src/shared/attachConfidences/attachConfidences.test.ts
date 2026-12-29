@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest';
-import { buildConfidence } from '../../../../shared/Confidence/Confidence.builder.test';
-import { move, rated } from '../../../../tests-shared/moveNode';
+import { buildConfidence } from '../Confidence/Confidence.builder.test';
+import { move, rated } from '../../tests-shared/moveNode';
 import {
   START_KEY,
   START_FEN,
   BLACK_FIRST_FEN,
-} from '../../../../tests-shared/startPosition';
+} from '../../tests-shared/startPosition';
 import { attachConfidences } from './attachConfidences';
 
 const E4_PLAYED_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';

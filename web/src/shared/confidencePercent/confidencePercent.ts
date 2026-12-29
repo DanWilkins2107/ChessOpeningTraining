@@ -1,7 +1,7 @@
-import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import type { Side } from '../../../../../../shared/Side/Side';
-import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
+import { maxConfidence } from '../maxConfidence/maxConfidence';
+import type { MoveNode } from '../MoveNode/MoveNode';
+import type { Side } from '../Side/Side';
+import { whoseMove } from '../whoseMove/whoseMove';
 
 type SidedTree = { side: Side; startFen: string; moves: MoveNode[] };
 type Score = { confidence: number; max: number };

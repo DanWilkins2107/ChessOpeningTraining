@@ -3,8 +3,8 @@ import {
   START_KEY,
   START_FEN,
   BLACK_FIRST_FEN,
-} from '../../../../../../tests-shared/startPosition';
-import { move } from '../../../../../../tests-shared/moveNode';
+} from '../../../../tests-shared/startPosition';
+import { move } from '../../../../tests-shared/moveNode';
 import { keyMoveTree } from './keyMoveTree';
 
 it('keys each move by the position it is played from', () => {

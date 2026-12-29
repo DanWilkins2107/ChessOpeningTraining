@@ -1,6 +1,6 @@
 import { Chess } from 'chess.ts';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { positionKey } from '../../../../../../shared/positionKey/positionKey';
+import type { MoveNode } from '../../../MoveNode/MoveNode';
+import { positionKey } from '../../../positionKey/positionKey';
 
 export type KeyMoveTree = {
   san: string;
