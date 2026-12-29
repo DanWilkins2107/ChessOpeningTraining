@@ -10,7 +10,10 @@ import {
   LoadError,
   Loading,
 } from '../../../../../../../../tests-shared/loadStates';
-import { createTestUser } from '../../../../../../../../tests-shared/testUser';
+import {
+  adminClient,
+  createTestUser,
+} from '../../../../../../../../tests-shared/testUser';
 import { localDay } from '../../../../../../../../shared/localDay/localDay';
 import { useDailyTest } from './useDailyTest';
 import { failRequestsTo } from '../../../../../../../../tests-shared/failRequestsTo';
@@ -21,10 +24,11 @@ afterEach(() => {
 
 const dailyTestLines = Array.from({ length: 10 }, (_, line) => ({ line }));
 
-async function startTest(client: SupabaseClient, day = localDay(new Date())) {
-  const { error } = await client
+async function startTest(ownerId: string, day = localDay(new Date())) {
+  // Tests are created only by the server.
+  const { error } = await adminClient
     .from('daily_tests')
-    .insert({ day, lines: dailyTestLines });
+    .insert({ owner_id: ownerId, day, lines: dailyTestLines });
   if (error) throw error;
 }
 
@@ -64,7 +68,7 @@ it('reads a day with no test as not started', async () => {
   const user = await createTestUser();
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
-  await startTest(await user.signedInClient(), localDay(yesterday));
+  await startTest(user.user.id, localDay(yesterday));
   await user.signIn();
 
   // When the hook loads today's test
@@ -80,7 +84,7 @@ it('reads a started test with no score as in progress', async () => {
   // Given a signed-in user who has answered 3 lines of today's test
   const user = await createTestUser();
   const client = await user.signedInClient();
-  await startTest(client);
+  await startTest(user.user.id);
   await answerLines(client, 3);
   await user.signIn();
 
@@ -97,7 +101,7 @@ it('reads a scored test as done with its score', async () => {
   // Given a signed-in user who finished today's test with 80
   const user = await createTestUser();
   const client = await user.signedInClient();
-  await startTest(client);
+  await startTest(user.user.id);
   await finishTest(client, 80);
   await user.signIn();
 

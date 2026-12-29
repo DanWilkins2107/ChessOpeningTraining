@@ -1,3 +1,5 @@
+-- Rows are created only by the start-daily-test edge function (service role), so the browser can't choose the lines.
+-- Each of the ten lines is a TestLine (supabase/functions/start-daily-test/TestLine.ts).
 create table public.daily_tests (
   owner_id uuid not null default auth.uid() references auth.users on delete cascade,
   day date not null,
@@ -25,14 +27,6 @@ grant select on table public.daily_tests to authenticated;
 create policy "Owners read their daily tests" on public.daily_tests
   for select to authenticated
   using (owner_id = (select auth.uid()));
-
-grant insert (day, lines) on table public.daily_tests to authenticated;
-create policy "Owners start a daily test within a day of today" on public.daily_tests
-  for insert to authenticated
-  with check (
-    owner_id = (select auth.uid())
-    and day between current_date - 1 and current_date + 1
-  );
 
 grant update (line_index, move_index, results, score) on table public.daily_tests to authenticated;
 create policy "Owners progress their unfinished daily tests" on public.daily_tests

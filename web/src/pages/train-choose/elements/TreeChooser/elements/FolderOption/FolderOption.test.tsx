@@ -27,6 +27,7 @@ const renderFolderOption = (
       folder={sicilian}
       folders={[sicilian, open]}
       moveTrees={moveTrees}
+      learnedPercents={new Map([['t1', 46]])}
       chosen={new Set(chosen)}
       onToggle={onToggle}
     />,
@@ -47,7 +48,9 @@ it('starts closed, and opens to its folders and move trees', () => {
 
   // Then its own folder and tree show, with the inner folder still closed
   expect(screen.getByRole('button', { name: 'Open' })).toBeInTheDocument();
-  expect(screen.getByRole('checkbox', { name: /Dragon/ })).toBeInTheDocument();
+  expect(
+    screen.getByRole('checkbox', { name: /Dragon.*46%/ }),
+  ).toBeInTheDocument();
   expect(
     screen.queryByRole('checkbox', { name: /Najdorf/ }),
   ).not.toBeInTheDocument();

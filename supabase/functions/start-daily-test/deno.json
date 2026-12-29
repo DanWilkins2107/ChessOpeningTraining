@@ -1,0 +1,1 @@
+{ "imports": { "chess.ts": "npm:chess.ts@0.16.2" } }
