@@ -1,4 +1,4 @@
-import { BinIcon } from '../../../../../../shared/BinIcon/BinIcon';
+import { BinIcon } from '../../../../../../../../shared/BinIcon/BinIcon';
 import type { NamedItem } from '../../../../../../../../shared/NamedItem/NamedItem';
 import { NewSubfolderIcon } from '../../shared/NewSubfolderIcon/NewSubfolderIcon';
 import { PencilIcon } from '../../../../../../../../../../../../shared/PencilIcon/PencilIcon';
