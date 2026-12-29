@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { DAILY_TEST_LINES } from '../../../../shared/DailyTestCard/DailyTestCard.constants';
-import { DAILY_TEST_ROUTE_PATH } from '../../../daily-test/router.constants';
 import { TRAIN_ROUTE_PATH } from '../../../train/router.constants';
 import { useDailyTest } from '../HomeCards/elements/DailyTest/elements/useDailyTest/useDailyTest';
 import { HomeCardsPrefetch } from '../HomeCards/elements/HomeCardsPrefetch/HomeCardsPrefetch';
@@ -15,40 +14,34 @@ function useStatus() {
   if (test.status === 'not_started')
     return {
       text: "You've not started your daily test",
-      to: DAILY_TEST_ROUTE_PATH,
-      action: 'Start test',
     };
   if (test.status === 'in_progress')
     return {
       text: `You've done ${test.linesDone} of ${DAILY_TEST_LINES} lines in your daily test`,
-      to: DAILY_TEST_ROUTE_PATH,
-      action: 'Resume test',
     };
   if (moves === 0)
     return {
       text: "You've not trained any moves today",
-      to: TRAIN_ROUTE_PATH,
-      action: 'Start training',
     };
   return {
     text: `You've trained ${moves} ${moves === 1 ? 'move' : 'moves'} today`,
-    to: TRAIN_ROUTE_PATH,
-    action: 'Keep training',
   };
 }
 
 function Status() {
-  const { text, to, action } = useStatus();
+  const { text } = useStatus();
+  const card = new URLSearchParams(location.search).get('card') || 'compact';
   return (
-    <p className="status-line">
+    <Link to={TRAIN_ROUTE_PATH} className="status-line" data-card={card}>
+      {card === 'compact' && <strong>Training</strong>}
       <span>{text}</span>
-      <Link to={to} className="status-line-action">
-        {action}
-      </Link>
-    </p>
+      {card !== 'compact' && <strong>Go to Training</strong>}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M3 12h17m-7-7 7 7-7 7" />
+      </svg>
+    </Link>
   );
 }
-
 export function StatusLine() {
   return (
     <ErrorBoundary fallback={null}>
