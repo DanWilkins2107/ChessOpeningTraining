@@ -1,4 +1,4 @@
-import { BinIcon } from '../BinIcon/BinIcon';
+import { BinIcon } from '../../../../shared/BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';

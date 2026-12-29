@@ -1,5 +1,5 @@
 import './BoardPieces.css';
-import type { PlacedPiece } from '../../shared/placedPiece/placedPiece';
+import type { PlacedPiece } from '../placedPiece/placedPiece';
 
 type BoardPiecesProps = {
   files: string[];
