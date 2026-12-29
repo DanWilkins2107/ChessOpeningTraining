@@ -28,6 +28,7 @@ exports[`Landing > matches snapshot for a signed-out visitor 1`] = `
     </div>
     <div
       class="card-pile"
+      data-ready="false"
       inert=""
     >
       <div
