@@ -1,13 +1,10 @@
-import { usePrefetchQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
 import type { ChosenMoveTreesState } from '../../../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
 import { MoveTreesCard } from '../../../../shared/MoveTreesCard/MoveTreesCard';
-import { confidencesQuery } from '../../../../shared/confidencesQuery/confidencesQuery';
 import type { MoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { TreeList } from '../../../../shared/TreeList/TreeList';
-import { useAuthenticatedUser } from '../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { useSavedMoveTrees } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHeader';
@@ -15,15 +12,13 @@ import { FolderOption } from './elements/FolderOption/FolderOption';
 import { NothingToTrain } from './elements/NothingToTrain/NothingToTrain';
 import { toggleTrees } from './elements/toggleTrees/toggleTrees';
 import { useLearnedPercents } from './elements/useLearnedPercents/useLearnedPercents';
-import { moveTreesWithMovesQuery } from './shared/moveTreesWithMovesQuery/moveTreesWithMovesQuery';
+import { usePrefetchLearnedPercents } from './elements/usePrefetchLearnedPercents/usePrefetchLearnedPercents';
 import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
-  const userId = useAuthenticatedUser().id;
-  // Both start before useSavedMoveTrees suspends, so all three run in parallel.
-  usePrefetchQuery(moveTreesWithMovesQuery(userId));
-  usePrefetchQuery(confidencesQuery(userId));
+  // Before useSavedMoveTrees suspends, so every load runs in parallel.
+  usePrefetchLearnedPercents();
   const { folders, move_trees } = useSavedMoveTrees();
   const learnedPercents = useLearnedPercents();
   const navigate = useNavigate();
