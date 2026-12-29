@@ -1,35 +1,49 @@
 import { Button } from '../../../../../../shared/Button/Button';
-import { Side } from '../../../../../../shared/Side/Side';
+import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
-import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
 import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
-import type { TestLine } from '../../shared/TestLine/TestLine';
+import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
+import { promptText } from '../../../../../train-session/elements/TrainingExercises/elements/ExerciseSession/elements/ExercisePrompt/elements/promptText/promptText';
+import { isSplit } from '../../../../../train-session/elements/TrainingExercises/elements/ExerciseSession/shared/isSplit/isSplit';
+import { FoundMoves } from '../FoundMoves/FoundMoves';
 
 type LinePromptProps = {
-  line: TestLine;
+  play: ExercisePlay;
   moves: string[];
   asking: boolean;
-  feedback: LineFeedbackProps;
+  /** On the last answer. Without any, the prompt asks for a move. */
+  feedback: LineFeedbackProps | undefined;
   onGiveUp: () => void;
 };
 
 export function LinePrompt({
-  line,
+  play,
   moves,
   asking,
   feedback,
   onGiveUp,
 }: LinePromptProps) {
+  const text = promptText(play);
+  const message: LineFeedbackProps = feedback ?? {
+    tone: 'idle',
+    text: text.question,
+  };
   return (
     <>
       <PromptTitle
-        side={line.side}
-        heading={`${line.side === Side.White ? 'White' : 'Black'} to move`}
-        detail={line.name}
+        side={text.sideToPlay}
+        heading={text.heading}
+        detail={text.detail}
       />
       <MovesSoFar moves={moves} asking={asking} />
-      <LineFeedback tone={feedback.tone} text={feedback.text} />
+      {isSplit(play) && (
+        <FoundMoves
+          found={play.done.map((path) => path[path.length - 1])}
+          left={play.toPlay.length}
+        />
+      )}
+      <LineFeedback tone={message.tone} text={message.text} />
       <Button
         variant="secondary_danger"
         disabled={false}

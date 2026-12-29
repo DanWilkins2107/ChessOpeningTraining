@@ -1,9 +1,6 @@
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 
-export type TestLine = {
-  name: string;
-  side: Side;
-  moves: string[];
-  /** Moves already on the board when the line opens. The next is the user's. */
-  startPly: number;
-};
+// The same shape as the lines the start-daily-test edge function saves.
+export type TestLine =
+  | (Exercise & { type: 'line' | 'otherColour'; askedMoveIndexes: number[] })
+  | (Exercise & { type: 'split' | 'ownSplit'; replies: string[] });
