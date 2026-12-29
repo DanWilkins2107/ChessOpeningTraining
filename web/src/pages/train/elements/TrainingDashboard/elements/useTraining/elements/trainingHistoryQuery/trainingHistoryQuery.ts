@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
-import { supabase } from '../../../../../../supabase';
-import { z } from '../../../../../../z';
+import { supabase } from '../../../../../../../../supabase';
+import { z } from '../../../../../../../../z';
 import { TRAINING_HISTORY_QUERY_KEY } from './trainingHistoryQuery.constants';
 
 const trainingHistorySchema = z.object({
