@@ -121,23 +121,23 @@ it('opens the move tree form from the empty state', () => {
   // When the user presses Create move tree
   fireEvent.click(button('Create move tree'));
 
-  // Then the move tree form shows in place of the empty state
-  expect(screen.getByLabelText('Move tree name')).toHaveFocus();
-  expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
+  // Then the move tree form opens over the empty state
+  const modal = screen.getByRole('dialog', { name: 'New move tree' });
+  expect(within(modal).getByLabelText('Name')).toHaveFocus();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
 });
 
-it('returns to the empty state with Create move tree focused on cancel', () => {
+it('returns to the empty state when the move tree form is cancelled', () => {
   // Given the move tree form opened from the empty state
   renderWith({ folders: [], move_trees: [] });
   fireEvent.click(button('Create move tree'));
 
   // When the user cancels
-  fireEvent.keyDown(screen.getByLabelText('Move tree name'), {
-    key: 'Escape',
-  });
+  fireEvent.click(button('Cancel'));
 
-  // Then the empty state is back, focused on Create move tree
-  expect(button('Create move tree')).toHaveFocus();
+  // Then only the empty state is left
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
 });
 
 it('returns to the empty state with Create folder focused on cancel', () => {
@@ -160,7 +160,7 @@ it('opens the move tree form from the heading', () => {
   fireEvent.click(button('New move tree'));
 
   // Then the move tree form opens and the button shows it is open
-  expect(screen.getByLabelText('Move tree name')).toBeInTheDocument();
+  expect(screen.getByLabelText('Name')).toBeInTheDocument();
   expect(button('New move tree')).toHaveAttribute('aria-expanded', 'true');
 });
 
@@ -173,7 +173,7 @@ it('closes the move tree form when New move tree is pressed again', () => {
   fireEvent.click(button('New move tree'));
 
   // Then the form closes, with focus back on New move tree
-  expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
   expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
   expect(button('New move tree')).toHaveFocus();
 });
@@ -184,9 +184,7 @@ it('returns focus to New move tree when the form is cancelled', () => {
   fireEvent.click(button('New move tree'));
 
   // When the user cancels
-  fireEvent.keyDown(screen.getByLabelText('Move tree name'), {
-    key: 'Escape',
-  });
+  fireEvent.click(button('Cancel'));
 
   // Then focus goes back to New move tree
   expect(button('New move tree')).toHaveFocus();
@@ -201,7 +199,7 @@ it('swaps the folder form for the move tree form', () => {
   fireEvent.click(button('New move tree'));
 
   // Then only the move tree form is open
-  expect(screen.getByLabelText('Move tree name')).toHaveFocus();
+  expect(screen.getByLabelText('Name')).toHaveFocus();
   expect(screen.queryByLabelText('Folder name')).not.toBeInTheDocument();
   expect(button('New folder')).toHaveAttribute('aria-expanded', 'false');
 });
@@ -216,7 +214,7 @@ it('swaps the move tree form for the folder form', () => {
 
   // Then only the folder form is open
   expect(screen.getByLabelText('Folder name')).toHaveFocus();
-  expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
   expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
 });
 
@@ -226,15 +224,13 @@ it('keeps a reopened move tree form open when an earlier save finishes', async (
   const { finishSave } = holdMoveTreeSave();
   renderWith({ folders: [london], move_trees: [] });
   fireEvent.click(button('New move tree'));
-  fireEvent.change(screen.getByLabelText('Move tree name'), {
+  fireEvent.change(screen.getByLabelText('Name'), {
     target: { value: 'Dutch' },
   });
-  fireEvent.click(button('Create'));
-  fireEvent.keyDown(screen.getByLabelText('Move tree name'), {
-    key: 'Escape',
-  });
+  fireEvent.click(button('Create tree'));
   fireEvent.click(button('New move tree'));
-  fireEvent.change(screen.getByLabelText('Move tree name'), {
+  fireEvent.click(button('New move tree'));
+  fireEvent.change(screen.getByLabelText('Name'), {
     target: { value: 'Najdorf' },
   });
 
@@ -244,11 +240,11 @@ it('keeps a reopened move tree form open when an earlier save finishes', async (
   await act(() => new Promise((resolve) => setTimeout(resolve)));
 
   // Then the reopened form is still there with its text
-  expect(screen.getByLabelText('Move tree name')).toHaveValue('Najdorf');
+  expect(screen.getByLabelText('Name')).toHaveValue('Najdorf');
 });
 
 it.each([
-  { opener: 'New move tree', label: 'Move tree name' },
+  { opener: 'New move tree', label: 'Name' },
   { opener: 'New folder', label: 'Folder name' },
 ])('closes the $opener form with Cancel', ({ opener, label }) => {
   // Given the form open from the heading
@@ -293,8 +289,8 @@ it('keeps the empty state behind the modal on a small screen', () => {
   setSmallScreen(true);
   renderWith({ folders: [], move_trees: [] });
 
-  // When the user presses Create move tree
-  fireEvent.click(button('Create move tree'));
+  // When the user presses Create folder
+  fireEvent.click(button('Create folder'));
 
   // Then the modal opens over the empty state
   expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -302,32 +298,32 @@ it('keeps the empty state behind the modal on a small screen', () => {
 });
 
 it('keeps the modal and its name when the screen gets wider', () => {
-  // Given a name typed in the modal
+  // Given a folder name typed in the modal
   setSmallScreen(true);
   renderWith({ folders: [london], move_trees: [] });
-  fireEvent.click(button('New move tree'));
+  fireEvent.click(button('New folder'));
   fireEvent.change(screen.getByLabelText('Name'), {
-    target: { value: 'Dutch' },
+    target: { value: 'Slav' },
   });
 
-  // When the screen gets wider and the user picks a side
+  // When the screen gets wider and the user types on
   setSmallScreen(false);
-  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+  fireEvent.change(screen.getByLabelText('Name'), {
+    target: { value: 'Slav lines' },
+  });
 
-  // Then the modal is still open, with the name and side
+  // Then the modal is still open, with the name
   expect(screen.getByRole('dialog')).toBeInTheDocument();
-  expect(screen.getByLabelText('Name')).toHaveValue('Dutch');
-  expect(screen.getByRole('radio', { name: 'Black' })).toBeChecked();
+  expect(screen.getByLabelText('Name')).toHaveValue('Slav lines');
 });
 
 it('creates from the modal, which needs a name and stays open while saving', async () => {
-  // Given the modal on a small screen, and a save that hasn't finished
-  setSmallScreen(true);
+  // Given the modal, and a save that hasn't finished
   const { finishSave, fetched } = holdMoveTreeSave();
   renderWith({ folders: [], move_trees: [] });
   fireEvent.click(button('Create move tree'));
   const create = within(screen.getByRole('dialog')).getByRole('button', {
-    name: 'Create',
+    name: 'Create tree',
   });
   expect(create).toBeDisabled();
 
@@ -341,6 +337,7 @@ it('creates from the modal, which needs a name and stays open while saving', asy
   // Then the modal can't be closed until it has saved
   await vi.waitFor(() => expect(button('Cancel')).toBeDisabled());
   expect(create).toBeDisabled();
+  await vi.waitFor(() => expect(fetched).toHaveBeenCalled());
   expect(fetched.mock.calls[0][1]?.body).toBe(
     JSON.stringify({ folder_id: null, name: 'Dutch', side: 'black' }),
   );

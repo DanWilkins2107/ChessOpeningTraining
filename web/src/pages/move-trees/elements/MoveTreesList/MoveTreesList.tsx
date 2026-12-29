@@ -39,7 +39,6 @@ export function MoveTreesList() {
         <EmptyMoveTrees
           onCreateMoveTree={() => toggle('moveTree')}
           onCreateFolder={() => toggle('folder')}
-          focusCreateMoveTree={closed === 'moveTree'}
           focusCreateFolder={closed === 'folder'}
         />
         {createItemModal}

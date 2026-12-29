@@ -108,10 +108,10 @@ async function submitFolderNamed(name: string) {
 }
 
 async function submitMoveTreeNamed(name: string) {
-  fireEvent.change(await screen.findByLabelText('Move tree name'), {
+  fireEvent.change(await screen.findByLabelText('Name'), {
     target: { value: name },
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
 }
 
 it('creates a first move tree from the empty state and lists it', async () => {
@@ -126,10 +126,10 @@ it('creates a first move tree from the empty state and lists it', async () => {
   );
   await submitMoveTreeNamed('Najdorf');
 
-  // Then the naming row closes, the move tree is listed and saved outside any
+  // Then the modal closes, the move tree is listed and saved outside any
   // folder, and focus is on New move tree
   await waitFor(() =>
-    expect(screen.queryByLabelText('Move tree name')).not.toBeInTheDocument(),
+    expect(screen.queryByLabelText('Name')).not.toBeInTheDocument(),
   );
   expect(await listedRows()).toEqual(['Najdorf']);
   expect(screen.getByRole('button', { name: 'New move tree' })).toHaveFocus();

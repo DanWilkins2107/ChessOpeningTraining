@@ -2,77 +2,836 @@
 
 exports[`CreateMoveTreeForm > matches snapshot 1`] = `
 <div>
-  <form
-    class="naming-row"
+  <dialog
+    aria-describedby="_r_1_"
+    aria-labelledby="_r_0_"
+    class="modal modal-wide"
+    closedby="closerequest"
+    open=""
   >
     <div
-      class="naming-row-fields"
+      class="modal-content"
     >
-      <div
-        class="side-switch"
+      <form
+        class="sheet-form sheet-form-with-board"
+        novalidate=""
       >
-        <span
-          class="pawn-tile pawn-tile-bare"
+        <div
+          class="sheet-form-fields"
         >
-          <img
-            alt="white pawn"
-            class="pawn-tile-icon"
-            src="/src/shared/pieces/wP.svg"
-          />
-        </span>
-        <button
-          aria-label="Playing White, switch to Black"
-          class="side-switch-button"
-          title="Playing White, switch to Black"
-          type="button"
-        >
-          <svg
-            aria-hidden="true"
-            class="switch-side-icon"
-            viewBox="0 0 24 24"
+          <h2
+            class="create-item-sheet-title"
+            id="_r_0_"
           >
-            <path
-              d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
-            />
-            <path
-              d="M21 3v5h-5"
-            />
-            <path
-              d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
-            />
-            <path
-              d="M8 16H3v5"
-            />
-          </svg>
-        </button>
-      </div>
-      <input
-        aria-label="Move tree name"
-        autocomplete="off"
-        class="name-input"
-        maxlength="100"
-        required=""
-        type="text"
-        value=""
-      />
-      <div
-        class="naming-row-actions"
-      >
-        <button
-          class="button button-secondary"
-          type="button"
+            New move tree
+          </h2>
+          <div
+            class="text-input"
+          >
+            <label
+              for="_r_2_"
+            >
+              Name
+            </label>
+            <div
+              class="text-input-control"
+            >
+              <input
+                autocomplete="off"
+                class="text-input-field"
+                id="_r_2_"
+                maxlength="100"
+                name="name"
+                required=""
+                type="text"
+              />
+            </div>
+          </div>
+          <fieldset
+            class="side-picker"
+          >
+            <legend
+              class="side-picker-legend"
+            >
+              Side
+            </legend>
+            <div
+              class="side-picker-options"
+            >
+              <label
+                class="side-picker-option"
+              >
+                <input
+                  aria-label="White"
+                  checked=""
+                  class="side-picker-radio"
+                  name="_r_3_"
+                  type="radio"
+                />
+                <span
+                  class="pawn-tile"
+                >
+                  <img
+                    alt="white pawn"
+                    class="pawn-tile-icon"
+                    src="/src/shared/pieces/wP.svg"
+                  />
+                </span>
+                White
+              </label>
+              <label
+                class="side-picker-option"
+              >
+                <input
+                  aria-label="Black"
+                  class="side-picker-radio"
+                  name="_r_3_"
+                  type="radio"
+                />
+                <span
+                  class="pawn-tile"
+                >
+                  <img
+                    alt="black pawn"
+                    class="pawn-tile-icon"
+                    src="/src/shared/pieces/bP.svg"
+                  />
+                </span>
+                Black
+              </label>
+            </div>
+          </fieldset>
+          <fieldset
+            class="start-position-picker"
+          >
+            <legend
+              class="start-position-picker-legend"
+            >
+              Start position
+            </legend>
+            <label
+              class="start-position-picker-option"
+            >
+              <input
+                checked=""
+                class="start-position-picker-radio"
+                name="_r_4_"
+                type="radio"
+              />
+              Standard
+            </label>
+            <label
+              class="start-position-picker-option"
+            >
+              <input
+                class="start-position-picker-radio"
+                name="_r_4_"
+                type="radio"
+              />
+              Use a FEN
+            </label>
+          </fieldset>
+        </div>
+        <div
+          class="sheet-form-board"
         >
-          Cancel
-        </button>
-        <button
-          class="button"
-          disabled=""
-          type="submit"
+          <div
+            class="board"
+          >
+            <div
+              aria-label="Chess board"
+              class="board-grid"
+              role="grid"
+            >
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a8, black rook"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    8
+                  </span>
+                </div>
+                <div
+                  aria-label="b8, black knight"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c8, black bishop"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d8, black queen"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e8, black king"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f8, black bishop"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g8, black knight"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h8, black rook"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a7, black pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    7
+                  </span>
+                </div>
+                <div
+                  aria-label="b7, black pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c7, black pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d7, black pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e7, black pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f7, black pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g7, black pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h7, black pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a6"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    6
+                  </span>
+                </div>
+                <div
+                  aria-label="b6"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c6"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d6"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e6"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f6"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g6"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h6"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a5"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    5
+                  </span>
+                </div>
+                <div
+                  aria-label="b5"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c5"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d5"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e5"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f5"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g5"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h5"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a4"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    4
+                  </span>
+                </div>
+                <div
+                  aria-label="b4"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c4"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d4"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e4"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f4"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g4"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h4"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a3"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    3
+                  </span>
+                </div>
+                <div
+                  aria-label="b3"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c3"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d3"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e3"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f3"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g3"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h3"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a2, white pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    2
+                  </span>
+                </div>
+                <div
+                  aria-label="b2, white pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="c2, white pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="d2, white pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="e2, white pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="f2, white pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="g2, white pawn"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="h2, white pawn"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="board-row"
+                role="row"
+              >
+                <div
+                  aria-label="a1, white rook"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-rank"
+                  >
+                    1
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    a
+                  </span>
+                </div>
+                <div
+                  aria-label="b1, white knight"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    b
+                  </span>
+                </div>
+                <div
+                  aria-label="c1, white bishop"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    c
+                  </span>
+                </div>
+                <div
+                  aria-label="d1, white queen"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    d
+                  </span>
+                </div>
+                <div
+                  aria-label="e1, white king"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    e
+                  </span>
+                </div>
+                <div
+                  aria-label="f1, white bishop"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    f
+                  </span>
+                </div>
+                <div
+                  aria-label="g1, white knight"
+                  class="board-square board-square-dark"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    g
+                  </span>
+                </div>
+                <div
+                  aria-label="h1, white rook"
+                  class="board-square board-square-light"
+                  role="gridcell"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="board-file"
+                  >
+                    h
+                  </span>
+                </div>
+              </div>
+            </div>
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bR.svg"
+              style="transform: translate(0%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bN.svg"
+              style="transform: translate(100%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bB.svg"
+              style="transform: translate(200%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bQ.svg"
+              style="transform: translate(300%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bK.svg"
+              style="transform: translate(400%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bB.svg"
+              style="transform: translate(500%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bN.svg"
+              style="transform: translate(600%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bR.svg"
+              style="transform: translate(700%, 0%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(0%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(100%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(200%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(300%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(400%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(500%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(600%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/bP.svg"
+              style="transform: translate(700%, 100%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(0%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(100%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(200%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(300%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(400%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(500%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(600%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wP.svg"
+              style="transform: translate(700%, 600%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wR.svg"
+              style="transform: translate(0%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wN.svg"
+              style="transform: translate(100%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wB.svg"
+              style="transform: translate(200%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wQ.svg"
+              style="transform: translate(300%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wK.svg"
+              style="transform: translate(400%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wB.svg"
+              style="transform: translate(500%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wN.svg"
+              style="transform: translate(600%, 700%);"
+            />
+            <img
+              alt=""
+              class="board-piece board-piece-still"
+              src="/src/shared/pieces/wR.svg"
+              style="transform: translate(700%, 700%);"
+            />
+          </div>
+        </div>
+        <div
+          class="sheet-form-footer"
         >
-          Create
-        </button>
-      </div>
+          <div
+            class="dialog-actions"
+          >
+            <button
+              class="button button-secondary"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="button"
+              disabled=""
+              type="submit"
+            >
+              Create tree
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
-  </form>
+  </dialog>
 </div>
 `;

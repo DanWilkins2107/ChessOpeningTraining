@@ -1,69 +1,67 @@
-import { useState } from 'react';
-import type { FormEvent, Ref } from 'react';
+import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { Side } from '../../../../../../../../shared/Side/Side';
-import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
-import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
-import { NamingRowActions } from '../../shared/NamingRowActions/NamingRowActions';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import { SidePicker } from '../../../../../../../../shared/SidePicker/SidePicker';
-import { SideSwitch } from './elements/SideSwitch/SideSwitch';
+import { StartPositionPicker } from './elements/StartPositionPicker/StartPositionPicker';
+import { StartPositionPreview } from './elements/StartPositionPreview/StartPositionPreview';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
+import { useStartPosition } from './elements/useStartPosition/useStartPosition';
 
 type CreateMoveTreeFormProps = {
   parentFolder: Pick<MoveTreeFolder, 'id' | 'name'> | null;
-  modal: boolean;
-  nameRef?: Ref<HTMLInputElement>;
   onCreated: () => void | Promise<void>;
   onCancel: () => void;
 };
 
 export function CreateMoveTreeForm({
   parentFolder,
-  modal,
-  nameRef,
   onCreated,
   onCancel,
 }: CreateMoveTreeFormProps) {
   const [name, setName] = useState('');
   const [side, setSide] = useState<Side>(Side.White);
-  const { createMoveTree, pending, error } = useCreateMoveTree(async () => {
-    setName('');
-    await onCreated();
-  });
+  const start = useStartPosition();
+  const fenInput = useRef<HTMLInputElement>(null);
+  const { createMoveTree, pending, error } = useCreateMoveTree(onCreated);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    createMoveTree({ folderId: parentFolder?.id ?? null, name, side });
+    if (!start.check()) {
+      fenInput.current?.focus();
+      return;
+    }
+    createMoveTree({
+      folderId: parentFolder?.id ?? null,
+      name,
+      side,
+      startFen: start.startFen(),
+    });
   }
 
-  if (modal)
-    return (
-      <CreateItemSheet
-        title="New move tree"
-        folderName={parentFolder?.name}
-        name={name}
-        pending={pending}
-        error={error}
-        onNameChange={setName}
-        onSubmit={submit}
-        onCancel={onCancel}
-      >
-        <SidePicker side={side} onChange={setSide} />
-      </CreateItemSheet>
-    );
-
   return (
-    <NamingRow onSubmit={submit} error={error}>
-      <SideSwitch side={side} onChange={setSide} />
-      <NameInput
-        ref={nameRef}
-        label="Move tree name"
-        value={name}
-        onChange={setName}
-        onCancel={onCancel}
+    <CreateItemSheet
+      title="New move tree"
+      folderName={parentFolder?.name}
+      name={name}
+      pending={pending}
+      error={error}
+      createLabel="Create tree"
+      onNameChange={setName}
+      onSubmit={submit}
+      onCancel={onCancel}
+      board={<StartPositionPreview fen={start.shownFen} side={side} />}
+    >
+      <SidePicker side={side} onChange={setSide} />
+      <StartPositionPicker
+        option={start.option}
+        fen={start.fen}
+        fenError={start.fenError}
+        fenRef={fenInput}
+        onOptionChange={start.pickOption}
+        onFenChange={start.typeFen}
       />
-      <NamingRowActions name={name} pending={pending} onCancel={onCancel} />
-    </NamingRow>
+    </CreateItemSheet>
   );
 }

@@ -5,7 +5,10 @@ import { SheetFolder } from './elements/SheetFolder/SheetFolder';
 import { SheetForm } from './elements/SheetForm/SheetForm';
 import './CreateItemSheet.css';
 
-type CreateItemSheetProps = ComponentProps<typeof SheetForm> & {
+type CreateItemSheetProps = Omit<
+  ComponentProps<typeof SheetForm>,
+  'heading'
+> & {
   title: string;
   folderName?: string;
 };
@@ -16,6 +19,8 @@ export function CreateItemSheet({
   name,
   pending,
   error,
+  createLabel,
+  board,
   onNameChange,
   onSubmit,
   onCancel,
@@ -32,16 +37,23 @@ export function CreateItemSheet({
       // Ignored by browsers when there's no folder to name.
       detailId={folderLineId}
       locked={pending}
+      wide={board !== undefined}
       onClose={onCancel}
     >
-      <h2 id={titleId} className="create-item-sheet-title">
-        {title}
-      </h2>
-      <SheetFolder id={folderLineId} name={folderName} />
       <SheetForm
+        heading={
+          <>
+            <h2 id={titleId} className="create-item-sheet-title">
+              {title}
+            </h2>
+            <SheetFolder id={folderLineId} name={folderName} />
+          </>
+        }
         name={name}
         pending={pending}
         error={error}
+        createLabel={createLabel}
+        board={board}
         onNameChange={onNameChange}
         onSubmit={onSubmit}
         // Closed rather than just unmounted, so focus returns to the button
