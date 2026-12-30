@@ -9,7 +9,6 @@ const letters = new Map(
   Object.entries(PIECES).map(([letter, piece]) => [piece, letter]),
 );
 
-// A setup can contain two kings of one colour, which chess.ts cannot load.
 function writeBoard(placement: ReturnType<typeof readPlacement>): string {
   return ranks
     .map((rank) =>
