@@ -1,3 +1,4 @@
+import { TreeBatch } from '../../../../shared/TreeBatch';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
@@ -74,9 +75,8 @@ export function TreeChooser() {
                 onToggle={onToggle}
               />
             ))}
-          {move_trees
-            .filter(({ folder_id }) => folder_id === null)
-            .map((moveTree) => (
+          <TreeBatch trees={move_trees
+            .filter(({ folder_id }) => folder_id === null)}>{(moveTree) => (
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
@@ -84,7 +84,7 @@ export function TreeChooser() {
                 chosen={chosen}
                 onToggle={onToggle}
               />
-            ))}
+            )}</TreeBatch>
         </TreeList>
       </MoveTreesCard>
       <div className="tree-chooser-start">

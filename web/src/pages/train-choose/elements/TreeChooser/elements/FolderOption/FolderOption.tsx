@@ -1,3 +1,4 @@
+import { TreeBatch } from '../../../../../../shared/TreeBatch';
 import { useId, useState } from 'react';
 import { FolderChildren } from '../../../../../../shared/FolderChildren/FolderChildren';
 import { Reveal } from '../../../../../../shared/Reveal/Reveal';
@@ -67,9 +68,8 @@ export function FolderOption({
                 onToggle={onToggle}
               />
             ))}
-          {moveTrees
-            .filter(({ folder_id }) => folder_id === folderId)
-            .map((moveTree) => (
+          <TreeBatch trees={moveTrees
+            .filter(({ folder_id }) => folder_id === folderId)}>{(moveTree) => (
               <TreeOption
                 key={moveTree.id}
                 moveTree={moveTree}
@@ -77,7 +77,7 @@ export function FolderOption({
                 chosen={chosen}
                 onToggle={onToggle}
               />
-            ))}
+            )}</TreeBatch>
         </FolderChildren>
       </Reveal>
     </li>

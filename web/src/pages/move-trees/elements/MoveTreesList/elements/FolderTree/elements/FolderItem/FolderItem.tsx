@@ -1,3 +1,4 @@
+import { TreeBatch } from '../../../../../../../../shared/TreeBatch';
 import { useId, useState } from 'react';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
@@ -133,15 +134,14 @@ export function FolderItem({
                 refetch={refetch}
               />
             ))}
-          {moveTrees
-            .filter((moveTree) => moveTree.folder_id === id)
-            .map((moveTree) => (
+          <TreeBatch trees={moveTrees
+            .filter((moveTree) => moveTree.folder_id === id)}>{(moveTree) => (
               <MoveTreeItem
                 key={moveTree.id}
                 moveTree={moveTree}
                 refetch={refetch}
               />
-            ))}
+            )}</TreeBatch>
         </FolderChildren>
       </Reveal>
       <CreateItemForm

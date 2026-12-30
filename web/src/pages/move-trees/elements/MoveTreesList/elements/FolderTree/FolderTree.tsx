@@ -1,3 +1,4 @@
+import { TreeBatch } from '../../../../../../shared/TreeBatch';
 import type { ReactNode } from 'react';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
 import { FolderItem } from './elements/FolderItem/FolderItem';
@@ -37,13 +38,13 @@ export function FolderTree({ children }: { children: ReactNode }) {
                 refetch={savedMoveTrees.refetch}
               />
             ))}
-            {moveTrees.map((moveTree) => (
+            <TreeBatch trees={moveTrees}>{(moveTree) => (
               <MoveTreeItem
                 key={moveTree.id}
                 moveTree={moveTree}
                 refetch={savedMoveTrees.refetch}
               />
-            ))}
+            )}</TreeBatch>
             {moveTrees.length === 0 && <TopLevelDrop />}
           </TreeList>
         </TreeDragProvider>
