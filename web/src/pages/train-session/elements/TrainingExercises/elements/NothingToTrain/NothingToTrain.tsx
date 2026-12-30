@@ -7,7 +7,6 @@ import { Side } from '../../../../../../shared/Side/Side';
 import { useBoardSettings } from '../../../../../../shared/useBoardSettings/useBoardSettings';
 import { MOVE_TREES_ROUTE_PATH } from '../../../../../move-trees/router.constants';
 import { TrainingProgress } from '../../shared/TrainingProgress/TrainingProgress';
-import './NothingToTrain.css';
 
 const START_POSITION = linePosition([]);
 
@@ -32,9 +31,9 @@ export function NothingToTrain({ hasMoveTrees }: { hasMoveTrees: boolean }) {
         />
       }
       prompt={
-        <div className="nothing-to-train">
+        <div className="play-empty">
           <h2>Nothing to train yet</h2>
-          <p className="nothing-to-train-detail">
+          <p className="play-empty-detail">
             {hasMoveTrees ? NO_MOVES_DETAIL : NO_MOVE_TREES_DETAIL}
           </p>
           <Button
