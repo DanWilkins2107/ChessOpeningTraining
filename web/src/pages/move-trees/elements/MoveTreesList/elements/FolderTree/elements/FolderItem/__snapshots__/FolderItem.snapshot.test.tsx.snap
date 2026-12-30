@@ -181,15 +181,7 @@ exports[`FolderItem > matches snapshot 1`] = `
         <ul
           class="folder-children"
           id="_r_0_"
-        >
-          <li
-            class="empty-folder"
-            data-tree-id="a4f1"
-            data-tree-row="empty_folder"
-          >
-            Empty folder
-          </li>
-        </ul>
+        />
       </div>
     </li>
   </ul>
@@ -556,15 +548,7 @@ exports[`FolderItem > matches snapshot when expanded 1`] = `
               <ul
                 class="folder-children"
                 id="_r_4_"
-              >
-                <li
-                  class="empty-folder"
-                  data-tree-id="b2c3"
-                  data-tree-row="empty_folder"
-                >
-                  Empty folder
-                </li>
-              </ul>
+              />
             </div>
           </li>
           <li

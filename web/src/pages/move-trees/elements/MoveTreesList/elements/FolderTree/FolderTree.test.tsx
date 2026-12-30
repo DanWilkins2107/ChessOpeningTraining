@@ -31,6 +31,9 @@ it.each([
       </QueryClientProvider>,
     );
 
+    if (folder_id)
+      fireEvent.click(screen.getByRole('button', { name: 'London' }));
+
     // When the move tree is lifted
     const row = screen.getByText('Scotch').closest('[data-tree-row]')!;
     fireEvent.pointerDown(row.querySelector('.drag-handle')!, { button: 0 });
