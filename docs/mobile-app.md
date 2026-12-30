@@ -4,11 +4,11 @@
 
 ## Commands
 
-| Command                  | Does                                                     |
-| ------------------------ | -------------------------------------------------------- |
-| `npm run mobile:sync`    | Builds the site and copies it into `android/` and `ios/` |
-| `npm run mobile:android` | The same, then opens Android Studio                      |
-| `npm run mobile:ios`     | The same, then opens Xcode (Mac only)                    |
+| Command                                | Does                                                     |
+| -------------------------------------- | -------------------------------------------------------- |
+| `npm run mobile:sync`                  | Builds the site and copies it into `android/` and `ios/` |
+| `npm run mobile:sync-and-open:android` | The same, then opens Android Studio                      |
+| `npm run mobile:sync-and-open:ios`     | The same, then opens Xcode (Mac only)                    |
 
 - Rerun one after every change to `web/`: the apps don't hot reload.
 - They build with `web/.env.dev-site`, so the app uses the hosted dev Supabase project. `.env.local` points at `127.0.0.1`, which on a phone is the phone.
@@ -19,7 +19,7 @@
 Works on Windows, macOS or Linux.
 
 1. Install [Android Studio](https://developer.android.com/studio) 2025.2.1 or newer, with the Android 16 (API 36) SDK.
-2. `npm ci`, then `npm run mobile:android`.
+2. `npm ci`, then `npm run mobile:sync-and-open:android`.
 3. Pick an emulator, or a phone with USB debugging on, and press Run.
 
 To build an APK without Android Studio, set `JAVA_HOME` to JDK 21 and `ANDROID_HOME` to the SDK, then run `./gradlew assembleDebug` in `android/`. It lands in `android/app/build/outputs/apk/debug/`.
@@ -29,7 +29,7 @@ To build an APK without Android Studio, set `JAVA_HOME` to JDK 21 and `ANDROID_H
 Needs a Mac.
 
 1. Install Xcode 26 or newer.
-2. `npm ci`, then `npm run mobile:ios`. Xcode downloads the Swift packages; CocoaPods isn't used.
+2. `npm ci`, then `npm run mobile:sync-and-open:ios`. Xcode downloads the Swift packages; CocoaPods isn't used.
 3. Under App > Signing & Capabilities, choose your team. A free Apple ID is enough for your own phone.
 4. Pick a simulator or phone and press Run.
 
