@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 const MIN_SHARE_ON_SCREEN = 0.4;
 
-export function useInView() {
-  const ref = useRef<HTMLElement>(null);
+// Turns true the first time the element is well on screen, and stays true.
+export function useInView<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {

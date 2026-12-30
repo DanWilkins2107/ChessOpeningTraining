@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { ChevronIcon } from './elements/ChevronIcon/ChevronIcon';
+import { ChevronIcon } from '../../../../../../../../../../../../shared/ChevronIcon/ChevronIcon';
 import './EditingToolsToggle.css';
 
 type EditingToolsToggleProps = {

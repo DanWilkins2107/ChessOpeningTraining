@@ -1,0 +1,106 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingModes > matches snapshot with a note on the open mode 1`] = `
+<div>
+  <ul
+    class="training-modes"
+  >
+    <li
+      class="training-mode"
+    >
+      <h3>
+        <button
+          aria-controls="_r_0_-0"
+          aria-expanded="false"
+          class="training-mode-toggle"
+          type="button"
+        >
+          Play your own moves
+          <svg
+            aria-hidden="true"
+            class="training-mode-chevron"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+            />
+          </svg>
+        </button>
+      </h3>
+      <div
+        aria-hidden="true"
+        class="training-mode-body"
+        id="_r_0_-0"
+      >
+        <p>
+          Play your moves until you can put them into practice in real games.
+        </p>
+      </div>
+    </li>
+    <li
+      class="training-mode"
+    >
+      <h3>
+        <button
+          aria-controls="_r_0_-1"
+          aria-expanded="true"
+          class="training-mode-toggle"
+          type="button"
+        >
+          Train your opponent’s moves
+          <svg
+            aria-hidden="true"
+            class="training-mode-chevron"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+            />
+          </svg>
+        </button>
+      </h3>
+      <div
+        aria-hidden="false"
+        class="training-mode-body"
+        id="_r_0_-1"
+      >
+        <p>
+          A note
+        </p>
+      </div>
+    </li>
+    <li
+      class="training-mode"
+    >
+      <h3>
+        <button
+          aria-controls="_r_0_-2"
+          aria-expanded="false"
+          class="training-mode-toggle"
+          type="button"
+        >
+          Know your opponent’s options
+          <svg
+            aria-hidden="true"
+            class="training-mode-chevron"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+            />
+          </svg>
+        </button>
+      </h3>
+      <div
+        aria-hidden="true"
+        class="training-mode-body"
+        id="_r_0_-2"
+      >
+        <p>
+          Know the different options your opponent has so you can predict the ways the game might go.
+        </p>
+      </div>
+    </li>
+  </ul>
+</div>
+`;
