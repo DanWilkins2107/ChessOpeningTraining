@@ -1,0 +1,11 @@
+/* As tall as the card, so the move trees below do not jump when it loads. */
+.home-status-loading {
+  height: 160px;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 760px) {
+  .home-status-loading {
+    height: 140px;
+  }
+}
