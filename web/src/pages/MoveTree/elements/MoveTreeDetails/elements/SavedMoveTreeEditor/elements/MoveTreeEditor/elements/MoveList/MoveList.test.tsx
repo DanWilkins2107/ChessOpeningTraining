@@ -16,9 +16,10 @@ const TREE = [move('e4', move('e5', move('Nf3')), move('c5', move('Nf3')))];
 const listedSans = () =>
   screen.getAllByRole('button').map((button) => button.textContent);
 
-// jsdom doesn't lay pages out, so this puts one move 70 past the bottom of a
+// Puts one move 70 past the bottom of a
 // panel 100 tall, and the rest at its top. Each scroll to that move adds 70.
 const renderInPanel = (sanBelow: string, list: ReactNode) => {
+  // mock-reason: jsdom doesn't lay pages out.
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
     function (this: HTMLElement) {
       if (this.getAttribute('role') === 'tabpanel')
