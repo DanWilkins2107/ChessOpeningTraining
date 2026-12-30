@@ -705,13 +705,13 @@ exports[`TrainingExercises > matches snapshot 1`] = `
       class="play-layout-prompt"
     >
       <div
-        class="play-empty"
+        class="empty-play"
       >
         <h2>
           Nothing to train yet
         </h2>
         <p
-          class="play-empty-detail"
+          class="empty-play-detail"
         >
           Create a move tree, then come back to train its moves.
         </p>

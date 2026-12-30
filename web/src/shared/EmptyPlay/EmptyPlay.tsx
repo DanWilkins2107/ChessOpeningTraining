@@ -28,9 +28,9 @@ export function EmptyPlay({ progress, heading, detail }: EmptyPlayProps) {
         />
       }
       prompt={
-        <div className="play-empty">
+        <div className="empty-play">
           <h2>{heading}</h2>
-          <p className="play-empty-detail">{detail}</p>
+          <p className="empty-play-detail">{detail}</p>
           <Button
             disabled={false}
             onClick={() => void navigate(MOVE_TREES_ROUTE_PATH)}

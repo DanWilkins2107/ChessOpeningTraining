@@ -15,14 +15,14 @@ export function SaveAlert({
   children,
 }: SaveAlertProps) {
   return (
-    <div className="save-lock">
-      <div className="save-lock-card" role="alert">
-        <span className="save-lock-badge">
-          <Icon className="save-lock-icon" />
+    <div className="save-alert">
+      <div className="save-alert-card" role="alert">
+        <span className="save-alert-badge">
+          <Icon className="save-alert-icon" />
         </span>
-        <h2 className="save-lock-heading">{heading}</h2>
-        <p className="save-lock-message">{message}</p>
-        <div className="save-lock-actions">{children}</div>
+        <h2 className="save-alert-heading">{heading}</h2>
+        <p className="save-alert-message">{message}</p>
+        <div className="save-alert-actions">{children}</div>
       </div>
     </div>
   );

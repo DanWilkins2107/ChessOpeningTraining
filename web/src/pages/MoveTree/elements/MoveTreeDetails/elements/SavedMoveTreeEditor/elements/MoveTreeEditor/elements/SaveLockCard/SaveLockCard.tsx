@@ -25,7 +25,7 @@ export function SaveLockCard({
   if (reason === 'failed')
     return (
       <SaveFailedAlert
-        latest="changes"
+        unsavedWork="changes"
         busy={busy}
         onRetry={onRetry}
         onRevert={onRevert}

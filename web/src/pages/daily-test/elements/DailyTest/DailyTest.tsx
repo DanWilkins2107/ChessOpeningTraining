@@ -41,7 +41,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
             />
             {saveFailure && (
               <SaveFailedAlert
-                latest="answers"
+                unsavedWork="answers"
                 busy={saveFailure.busy}
                 onRetry={saveFailure.onRetry}
               />

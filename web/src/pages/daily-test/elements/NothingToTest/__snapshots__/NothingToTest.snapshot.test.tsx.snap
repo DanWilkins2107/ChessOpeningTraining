@@ -705,13 +705,13 @@ exports[`NothingToTest > matches snapshot 1`] = `
       class="play-layout-prompt"
     >
       <div
-        class="play-empty"
+        class="empty-play"
       >
         <h2>
           Nothing to test yet
         </h2>
         <p
-          class="play-empty-detail"
+          class="empty-play-detail"
         >
           Add some moves to a move tree, then come back for your daily test.
         </p>
