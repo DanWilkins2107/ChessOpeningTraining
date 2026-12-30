@@ -1,37 +1,54 @@
--- Adds the ready-made move tree the caller picked before signing up, clears the pick, and returns the new move tree's
--- ID. Returns null, adding nothing, when they have no pick.
-create function public.add_picked_move_tree(name text, side text, moves jsonb, start_fen text default null)
-returns uuid
+-- A copy of OPENINGS and ENDGAMES (web/src/shared/readyMadeMoveTrees/readyMadeMoveTrees.constants.ts), so sign up can
+-- add one to the new account. After changing those, run `npm run db:ready-made-move-trees` to write a migration that
+-- updates this. move_trees checks the values when one is added.
+create table public.ready_made_move_trees (
+  id text primary key,
+  name text not null,
+  side text not null,
+  moves jsonb not null,
+  start_fen text
+);
+
+revoke all on table public.ready_made_move_trees from anon, authenticated;
+
+-- Why add_picked_move_tree couldn't add the move tree a new user picked. Only read from the Supabase dashboard.
+create table public.picked_move_tree_errors (
+  user_id uuid primary key references auth.users on delete cascade,
+  message text not null,
+  created_at timestamptz not null default now()
+);
+
+revoke all on table public.picked_move_tree_errors from anon, authenticated;
+
+-- Copies the ready-made move tree a new user picked before signing up into their account.
+create function public.add_picked_move_tree()
+returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  move_tree_id uuid;
+  picked_id text := new.raw_user_meta_data ->> 'picked_move_tree_id';
 begin
-  -- Clearing the pick first locks the user, so a concurrent call waits, then finds no pick. If the insert fails, the
-  -- pick is kept.
-  update auth.users as u
-  set raw_user_meta_data = u.raw_user_meta_data - 'picked_move_tree_id'
-  where u.id = auth.uid() and u.raw_user_meta_data ? 'picked_move_tree_id';
+  insert into public.move_trees (owner_id, name, side, moves, start_fen)
+  select new.id, name, side, moves, start_fen
+  from public.ready_made_move_trees
+  where id = picked_id;
 
   if not found then
-    return null;
+    raise exception 'No ready-made move tree has the ID %', picked_id;
   end if;
 
-  insert into public.move_trees (owner_id, name, side, moves, start_fen)
-  values (
-    auth.uid(),
-    add_picked_move_tree.name,
-    add_picked_move_tree.side,
-    add_picked_move_tree.moves,
-    add_picked_move_tree.start_fen
-  )
-  returning id into move_tree_id;
-
-  return move_tree_id;
+  return null;
+exception when others then
+  -- An uncaught error would stop them signing up, so record it instead.
+  insert into public.picked_move_tree_errors (user_id, message) values (new.id, sqlerrm);
+  return null;
 end;
 $$;
-revoke all on function public.add_picked_move_tree(text, text, jsonb, text) from public, anon, authenticated;
+revoke all on function public.add_picked_move_tree() from public, anon, authenticated;
 
-grant execute on function public.add_picked_move_tree(text, text, jsonb, text) to authenticated;
+create trigger add_picked_move_tree
+  after insert on auth.users
+  for each row when (new.raw_user_meta_data ? 'picked_move_tree_id')
+  execute function public.add_picked_move_tree();

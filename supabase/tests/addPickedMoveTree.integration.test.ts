@@ -1,149 +1,126 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
+import { PERMISSION_DENIED } from './tests-shared/pgErrorCodes';
 import {
-  CHECK_VIOLATION,
-  PERMISSION_DENIED,
-} from './tests-shared/pgErrorCodes';
-import { admin, anonClient, signedInUser } from './tests-shared/testUsers';
+  admin,
+  anonClient,
+  deleteUser,
+  signedInUser,
+} from './tests-shared/testUsers';
 
-const tree = {
+const endgame = {
   name: 'King and Pawn v King',
   side: 'white',
   moves: [{ san: 'e4', children: [] }],
   start_fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1',
 };
 
-const addPickedMoveTree = (client: SupabaseClient, args = tree) =>
-  client.rpc('add_picked_move_tree', args);
+async function readyMadeTree(tree: typeof endgame) {
+  const id = `test-${crypto.randomUUID()}`;
+  const readyMadeTrees = admin.from('ready_made_move_trees');
+  const { error } = await readyMadeTrees.insert({ id, ...tree });
+  if (error) throw error;
+  onTestFinished(async () => {
+    const deleted = await readyMadeTrees.delete().eq('id', id);
+    if (deleted.error) throw deleted.error;
+  });
+  return id;
+}
 
-async function userWithPick() {
-  const user = await signedInUser();
-  const { error } = await admin.auth.admin.updateUserById(user.id, {
-    user_metadata: { picked_move_tree_id: 'king_and_pawn', theme: 'dark' },
+async function signUpWith(metadata?: { picked_move_tree_id: string }) {
+  const { data, error } = await admin.auth.admin.createUser({
+    email: `test-${crypto.randomUUID()}@example.test`,
+    password: crypto.randomUUID(),
+    user_metadata: metadata,
   });
   if (error) throw error;
-  return user;
+  const { id } = data.user;
+  onTestFinished(() => deleteUser(id));
+  return id;
 }
 
-async function savedMetadata(id: string) {
-  const { data, error } = await admin.auth.admin.getUserById(id);
-  if (error) throw error;
-  return data.user.user_metadata;
-}
-
-async function ownMoveTrees(client: SupabaseClient) {
-  const { data, error } = await client
+async function moveTreesOf(id: string) {
+  const { data, error } = await admin
     .from('move_trees')
-    .select('id, folder_id, name, side, moves, start_fen');
+    .select('folder_id, name, side, moves, start_fen')
+    .eq('owner_id', id);
   if (error) throw error;
   return data;
 }
 
-async function expectNothingAdded(
-  client: SupabaseClient,
-  { data, error }: Awaited<ReturnType<typeof addPickedMoveTree>>,
-) {
-  expect(error).toBeNull();
-  expect(data).toBeNull();
-  expect(await ownMoveTrees(client)).toEqual([]);
+async function errorsRecordedFor(id: string) {
+  const { data, error } = await admin
+    .from('picked_move_tree_errors')
+    .select('message')
+    .eq('user_id', id);
+  if (error) throw error;
+  return data;
 }
 
-it('adds the move tree at the top level and returns its ID', async () => {
-  // Given a user with a pick
-  const { client } = await userWithPick();
+it('adds the picked move tree at the top level on sign up', async () => {
+  // Given a ready-made move tree
+  const treeId = await readyMadeTree(endgame);
 
-  // When their picked move tree is added
-  const { data, error } = await addPickedMoveTree(client);
+  // When someone signs up having picked it
+  const id = await signUpWith({ picked_move_tree_id: treeId });
 
-  // Then it is at the top level, with the ID returned
-  expect(error).toBeNull();
-  expect(await ownMoveTrees(client)).toEqual([
-    { ...tree, id: data, folder_id: null },
+  // Then a copy is at the top level of their move trees, with no error recorded
+  expect(await moveTreesOf(id)).toEqual([{ ...endgame, folder_id: null }]);
+  expect(await errorsRecordedFor(id)).toEqual([]);
+});
+
+it('still signs them up when the move tree cannot be added, and records why', async () => {
+  // Given a ready-made move tree that move_trees refuses
+  const treeId = await readyMadeTree({ ...endgame, side: 'red' });
+
+  // When someone signs up having picked it
+  const id = await signUpWith({ picked_move_tree_id: treeId });
+
+  // Then they have an account with no move tree, and the error is recorded
+  expect(await moveTreesOf(id)).toEqual([]);
+  expect(await errorsRecordedFor(id)).toEqual([
+    { message: expect.stringContaining('move_trees_side_check') },
   ]);
 });
 
-it("clears only the caller's pick", async () => {
-  // Given two users with a pick
-  const other = await userWithPick();
-  const { id, client } = await userWithPick();
+it('still signs them up when no move tree has the picked ID, and records why', async () => {
+  // Given an ID that names no ready-made move tree
 
-  // When one adds their picked move tree
-  const { error } = await addPickedMoveTree(client);
+  // When someone signs up having picked it
+  const id = await signUpWith({ picked_move_tree_id: 'nonsense' });
 
-  // Then only their pick is cleared, and the rest of their metadata is kept
-  expect(error).toBeNull();
-  const metadata = await savedMetadata(id);
-  expect(metadata).not.toHaveProperty('picked_move_tree_id');
-  expect(metadata).toHaveProperty('theme', 'dark');
-  expect(await savedMetadata(other.id)).toHaveProperty(
-    'picked_move_tree_id',
-    'king_and_pawn',
-  );
-});
-
-it('adds one move tree when two devices ask together', async () => {
-  // Given a user with a pick
-  const { client } = await userWithPick();
-
-  // When two devices add it at the same moment
-  const results = await Promise.all([
-    addPickedMoveTree(client),
-    addPickedMoveTree(client),
+  // Then they have an account with no move tree, and the error is recorded
+  expect(await moveTreesOf(id)).toEqual([]);
+  expect(await errorsRecordedFor(id)).toEqual([
+    { message: 'No ready-made move tree has the ID nonsense' },
   ]);
-
-  // Then one adds it, and the other adds nothing
-  expect(results.map(({ error }) => error)).toEqual([null, null]);
-  expect(results.filter(({ data }) => data === null)).toHaveLength(1);
-  expect(await ownMoveTrees(client)).toHaveLength(1);
 });
 
-it('does not bring back a deleted move tree', async () => {
-  // Given a user who deleted the move tree they were given
-  const { client } = await userWithPick();
-  const added = await addPickedMoveTree(client);
-  expect(added.error).toBeNull();
-  const deleted = await client.from('move_trees').delete().eq('id', added.data);
-  expect(deleted.error).toBeNull();
+it('adds nothing when they picked no move tree', async () => {
+  // Given no picked move tree
 
-  // When it is asked for again
-  const result = await addPickedMoveTree(client);
+  // When someone signs up
+  const id = await signUpWith();
 
-  // Then nothing is added
-  await expectNothingAdded(client, result);
+  // Then they have no move trees, and no error is recorded
+  expect(await moveTreesOf(id)).toEqual([]);
+  expect(await errorsRecordedFor(id)).toEqual([]);
 });
 
-it('adds nothing for a user with no pick', async () => {
-  // Given a user who picked no move tree
-  const { client } = await signedInUser();
+it.each(['ready_made_move_trees', 'picked_move_tree_errors'])(
+  'hides %s from users',
+  async (table) => {
+    // Given a signed-in user and a signed-out visitor
+    const { client } = await signedInUser();
 
-  // When one is asked for
-  const result = await addPickedMoveTree(client);
+    // When each reads the table
+    const results = await Promise.all(
+      [client, anonClient()].map((reader) => reader.from(table).select()),
+    );
 
-  // Then nothing is added
-  await expectNothingAdded(client, result);
-});
-
-it('keeps the pick when the move tree cannot be added', async () => {
-  // Given a user with a pick
-  const { id, client } = await userWithPick();
-
-  // When adding it fails
-  const { error } = await addPickedMoveTree(client, { ...tree, side: 'red' });
-
-  // Then the pick is kept
-  expect(error?.code).toBe(CHECK_VIOLATION);
-  expect(await savedMetadata(id)).toHaveProperty(
-    'picked_move_tree_id',
-    'king_and_pawn',
-  );
-});
-
-it('refuses a signed-out visitor', async () => {
-  // Given a signed-out visitor
-
-  // When they ask for a picked move tree
-  const { error } = await addPickedMoveTree(anonClient());
-
-  // Then it is refused
-  expect(error?.code).toBe(PERMISSION_DENIED);
-});
+    // Then both are refused
+    expect(results.map(({ error }) => error?.code)).toEqual([
+      PERMISSION_DENIED,
+      PERMISSION_DENIED,
+    ]);
+  },
+);
