@@ -1,17 +1,17 @@
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import sharp from 'sharp';
 import type { Plugin } from 'vite';
 
 async function renderIcons() {
+  // Not new URL(..., import.meta.url), which Vite rewrites to a browser URL when
+  // a jsdom test loads this file.
   const theme = await readFile(
-    new URL('./src/theme.css', import.meta.url),
+    join(import.meta.dirname, '../../theme.css'),
     'utf8',
   );
-  const background = theme.match(/--surface-page:\s*([^;]+);/)?.[1];
-  if (!background)
-    throw new Error('Missing --surface-page for Apple touch icon');
-
-  const logo = await readFile(new URL('./public/logo.svg', import.meta.url));
+  const background = theme.split('--surface-page:')[1].split(';')[0].trim();
+  const logo = join(import.meta.dirname, '../../../public/logo.svg');
   const resize = (size: number) =>
     sharp(logo, { density: 1200 }).resize(size, size).png();
 

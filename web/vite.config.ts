@@ -1,7 +1,7 @@
-import { appIcons } from './appIcons.ts';
 import '../meta/testLog/testLog.js';
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { appIcons } from './src/elements/appIcons/appIcons.ts';
 import { csp } from './src/elements/csp/csp.ts';
 
 export default defineConfig({
