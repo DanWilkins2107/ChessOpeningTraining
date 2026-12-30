@@ -30,17 +30,7 @@ type ListedMove = NonNullable<MoveRow['white']>;
 
 const lineKey = (line: string[]) => JSON.stringify(line);
 
-const firstMoveOf = (item: MoveListItem): ListedMove => {
-  if (item.kind === 'row') return item.white ?? item.black;
-  if (item.kind === 'comment') return item.move;
-  if (item.kind === 'rows') return firstMoveOf(item.items[0]);
-  return item.tokens.flatMap((token) =>
-    token.kind === 'move' ? [token.move] : [],
-  )[0];
-};
-
-const itemKey = (item: MoveListItem) =>
-  `${item.kind}:${lineKey(firstMoveOf(item).line)}`;
+type Variation = Extract<MoveListItem, { kind: 'rows' | 'inline' }>;
 
 const PUNCTUATION = { openBracket: '(', closeBracket: ')' };
 const PAREN_CLASS = {
@@ -82,7 +72,7 @@ export function MoveList({
 
   return (
     <Moves
-      tree={tree}
+      source={tree}
       startFen={startFen}
       buttons={buttons}
       actions={actions}
@@ -92,15 +82,15 @@ export function MoveList({
 }
 
 type MovesProps = {
-  tree: EditorState['tree'];
+  source: EditorState['tree'] | Variation;
   startFen?: string | null;
   buttons: Map<string, HTMLButtonElement>;
   actions: RefObject<Pick<MoveListProps, 'setState' | 'onEditComment'>>;
   editable: boolean;
 };
 
-const Moves = memo(function Moves({
-  tree,
+const Moves = memo(function MoveBranch({
+  source,
   startFen,
   buttons,
   actions,
@@ -111,8 +101,7 @@ const Moves = memo(function Moves({
     return (
       <button
         type="button"
-        ref={(button) => {
-          if (!button) return;
+        ref={(button: HTMLButtonElement) => {
           buttons.set(key, button);
           return () => {
             buttons.delete(key);
@@ -142,7 +131,10 @@ const Moves = memo(function Moves({
   );
 
   const row = (entry: MoveRow) => (
-    <div key={itemKey(entry)} className="move-list-row">
+    <div
+      key={'row:' + lineKey((entry.white ?? entry.black).line)}
+      className="move-list-row"
+    >
       <span className="move-list-number">{entry.number}.</span>
       {entry.white ? (
         moveButton(entry.white)
@@ -174,24 +166,50 @@ const Moves = memo(function Moves({
   const item = (entry: MoveListItem) => {
     if (entry.kind === 'row') return row(entry);
     if (entry.kind === 'comment')
-      return <div key={itemKey(entry)}>{commentButton(entry.move)}</div>;
+      return (
+        <div key={'comment:' + lineKey(entry.move.line)}>
+          {commentButton(entry.move)}
+        </div>
+      );
     return (
-      <div
-        key={itemKey(entry)}
-        className={
-          entry.kind === 'rows'
-            ? 'move-list-variation'
-            : 'move-list-variation move-list-inline'
-        }
-      >
-        {entry.kind === 'rows'
-          ? entry.items.map(item)
-          : entry.tokens.map(token)}
-      </div>
+      <Moves
+        key={lineKey(entry.line)}
+        source={entry}
+        buttons={buttons}
+        actions={actions}
+        editable={editable}
+      />
     );
   };
 
+  if (Array.isArray(source))
+    return (
+      <div className="move-list">
+        {moveListItems(source, startFen).map(item)}
+      </div>
+    );
+  if (source.kind === 'rows')
+    return <div className="move-list-variation">{source.items.map(item)}</div>;
   return (
-    <div className="move-list">{moveListItems(tree, startFen).map(item)}</div>
+    <div className="move-list-variation move-list-inline">
+      {source.tokens.map(token)}
+    </div>
   );
-});
+}, sameMoves);
+
+function sameMoves(previous: MovesProps, next: MovesProps) {
+  if (
+    previous.editable !== next.editable ||
+    previous.startFen !== next.startFen ||
+    previous.buttons !== next.buttons ||
+    previous.actions !== next.actions
+  )
+    return false;
+  return sameSource(previous.source, next.source);
+}
+
+function sameSource(a: MovesProps['source'], b: MovesProps['source']) {
+  if (Array.isArray(a) || Array.isArray(b)) return a === b;
+  // The React key identifies the line. Edits copy only its changed ancestors.
+  return a.node === b.node && a.ply === b.ply && a.depth === b.depth;
+}

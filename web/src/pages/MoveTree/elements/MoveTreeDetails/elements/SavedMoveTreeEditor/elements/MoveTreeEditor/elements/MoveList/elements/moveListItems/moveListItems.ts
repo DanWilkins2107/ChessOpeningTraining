@@ -25,11 +25,18 @@ type InlineToken =
   | { kind: 'openBracket' }
   | { kind: 'closeBracket' };
 
+type Variation = {
+  node: MoveNode;
+  line: string[];
+  ply: number;
+  depth: number;
+};
+
 type MoveListItem =
   | MoveRow
   | CommentItem
-  | { kind: 'rows'; items: MoveListItem[] }
-  | { kind: 'inline'; tokens: InlineToken[] };
+  | (Variation & { kind: 'rows'; items: MoveListItem[] })
+  | (Variation & { kind: 'inline'; tokens: InlineToken[] });
 
 // Sidelines nested deeper than this are written inline, as PGN text, so they
 // don't indent off the side of the panel.
@@ -83,14 +90,28 @@ function inlineTokens(
 }
 
 function sideline(
-  nodes: MoveNode[],
+  node: MoveNode,
   line: string[],
   ply: number,
   depth: number,
 ): MoveListItem {
+  // Defer layout until the list knows this variation needs rendering.
+  const variation = { node, line: [...line, node.san], ply, depth };
   return depth > ROW_DEPTH
-    ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
-    : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
+    ? {
+        ...variation,
+        kind: 'inline',
+        get tokens() {
+          return inlineTokens([node], line, ply);
+        },
+      }
+    : {
+        ...variation,
+        kind: 'rows',
+        get items() {
+          return lineRows([node], line, ply, depth);
+        },
+      };
 }
 
 function lineRows(
@@ -116,7 +137,7 @@ function lineRows(
   // what it carries goes underneath.
   const commentsAndSidelines = [
     ...commentOn(move),
-    ...sides.map((side) => sideline([side], line, ply, depth + 1)),
+    ...sides.map((side) => sideline(side, line, ply, depth + 1)),
   ];
   if (isWhite(ply) && commentsAndSidelines.length === 0) {
     return lineRows(main.children, next, ply + 1, depth, row);
