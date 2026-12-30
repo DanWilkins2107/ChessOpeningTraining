@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows a daily test load error 1`] = `
+<div>
+  <p
+    class="error-message"
+    role="alert"
+  >
+    Couldn't load your daily test, try again
+  </p>
+</div>
+`;

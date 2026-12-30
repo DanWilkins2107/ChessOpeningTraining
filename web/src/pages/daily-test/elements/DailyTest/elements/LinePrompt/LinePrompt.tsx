@@ -4,7 +4,7 @@ import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
 import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
 import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
-import type { TestLine } from '../../shared/TestLine/TestLine';
+import type { TestLine } from '../../../../shared/TestLine/TestLine';
 
 type LinePromptProps = {
   line: TestLine;

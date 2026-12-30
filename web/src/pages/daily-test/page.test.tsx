@@ -8,8 +8,8 @@ import {
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
-import type { TestLine } from './elements/DailyTest/shared/TestLine/TestLine';
-import { STUB_LINES } from './elements/DailyTest/elements/stubLines/stubLines.constants';
+import type { TestLine } from './shared/TestLine/TestLine';
+import { STUB_LINES } from './shared/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
 import { withLoadedSettings } from '../../tests-shared/withLoadedSettings';
 
