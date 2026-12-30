@@ -1,4 +1,4 @@
-import type { ExercisePlay } from '../../shared/ExercisePlay/ExercisePlay';
+import type { ExercisePlay } from '../ExercisePlay/ExercisePlay';
 import { playMoveInOrder } from './elements/playMoveInOrder/playMoveInOrder';
 import { playSplitMove } from './elements/playSplitMove/playSplitMove';
 import type { Answer } from './shared/Answer/Answer';
