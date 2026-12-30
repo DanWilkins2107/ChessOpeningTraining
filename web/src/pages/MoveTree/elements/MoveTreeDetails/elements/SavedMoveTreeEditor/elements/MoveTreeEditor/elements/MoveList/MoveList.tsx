@@ -27,7 +27,9 @@ export function MoveList({
 }: MoveListProps) {
   const { tree } = state;
   const canEditComments = onEditComment !== undefined;
-  const [buttons] = useState(() => new Map<string, HTMLButtonElement>());
+  const [moveButtonsByLineKey] = useState(
+    () => new Map<string, HTMLButtonElement>(),
+  );
 
   // Entries call the latest handlers through this, so new ones don't redraw
   // the list.
@@ -42,14 +44,14 @@ export function MoveList({
         handlers.current.setState((current) => goToLine(current, line)),
       editComment: (line: string[]) => handlers.current.onEditComment?.(line),
       canEditComments,
-      registerButton: (line: string[], button: HTMLButtonElement) => {
-        buttons.set(lineKey(line), button);
+      registerMoveButton: (line: string[], button: HTMLButtonElement) => {
+        moveButtonsByLineKey.set(lineKey(line), button);
         return () => {
-          buttons.delete(lineKey(line));
+          moveButtonsByLineKey.delete(lineKey(line));
         };
       },
     }),
-    [buttons, canEditComments],
+    [moveButtonsByLineKey, canEditComments],
   );
 
   const currentKey = lineKey(currentLine(state));
@@ -63,14 +65,14 @@ export function MoveList({
   // Marks the current move without redrawing the list. Runs on edits too, as
   // they can give the move a new button.
   useLayoutEffect(() => {
-    const button = buttons.get(currentKey);
+    const button = moveButtonsByLineKey.get(currentKey);
     button?.setAttribute('aria-current', 'true');
     return () => button?.removeAttribute('aria-current');
-  }, [buttons, currentKey, tree, startFen]);
+  }, [moveButtonsByLineKey, currentKey, tree, startFen]);
 
   useEffect(() => {
-    buttons.get(currentKey)?.scrollIntoView({ block: 'nearest' });
-  }, [buttons, currentKey, movesKey]);
+    moveButtonsByLineKey.get(currentKey)?.scrollIntoView({ block: 'nearest' });
+  }, [moveButtonsByLineKey, currentKey, movesKey]);
 
   // Memoized so stepping, which leaves the tree alone, skips every entry.
   const entries = useMemo(

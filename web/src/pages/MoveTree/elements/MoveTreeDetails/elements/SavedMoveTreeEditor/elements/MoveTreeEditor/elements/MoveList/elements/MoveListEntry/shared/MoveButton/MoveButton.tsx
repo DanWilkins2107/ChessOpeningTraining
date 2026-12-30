@@ -7,11 +7,11 @@ type MoveButtonProps = { move: ListedMove };
 
 // MoveList sets aria-current, so stepping doesn't redraw any buttons.
 export function MoveButton({ move: { san, line, label } }: MoveButtonProps) {
-  const { goTo, registerButton } = useContext(MoveListContext);
+  const { goTo, registerMoveButton } = useContext(MoveListContext);
   return (
     <button
       type="button"
-      ref={(button: HTMLButtonElement) => registerButton(line, button)}
+      ref={(button: HTMLButtonElement) => registerMoveButton(line, button)}
       className="move-list-move"
       aria-label={label}
       onClick={() => goTo(line)}
