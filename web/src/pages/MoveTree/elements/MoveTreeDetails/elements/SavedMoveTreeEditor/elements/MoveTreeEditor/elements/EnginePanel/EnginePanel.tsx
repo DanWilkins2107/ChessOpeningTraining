@@ -4,7 +4,6 @@ import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
-import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import { IconButton } from '../../../../../../../../../../shared/IconButton/IconButton';
 import { ToggleSwitch } from '../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
@@ -53,7 +52,7 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
             <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
           </>
         ) : searching ? (
-          <EngineStatusLoading />
+          <EngineStatus downloadPercent={42} />
         ) : (
           <EngineNotice failed={failed} />
         ))}

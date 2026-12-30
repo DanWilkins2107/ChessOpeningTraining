@@ -15,7 +15,7 @@ const renderEnginePanel = (overrides: Partial<Engine> = {}) =>
 
 const linesList = () => screen.queryByRole('list', { name: 'Best lines' });
 const depth = () => screen.queryByText(/^Depth/);
-const loading = () => screen.queryByRole('status');
+const loading = () => screen.queryByRole('progressbar');
 const gameOver = () => screen.queryByText('No legal moves: the game is over.');
 
 const settingsWith = (on: boolean) => ({ ...buildEngine().settings, on });
@@ -80,9 +80,9 @@ it('says so when Stockfish fails', () => {
   expect(gameOver()).not.toBeInTheDocument();
 });
 
-it('shows a skeleton while searching for the first line', () => {
+it('shows download progress while searching for the first line', () => {
   renderEnginePanel({ searching: true, lines: [] });
 
-  expect(loading()).toHaveAccessibleName('Loading the score');
+  expect(loading()).toHaveAccessibleName('Downloading engine');
   expect(gameOver()).not.toBeInTheDocument();
 });
