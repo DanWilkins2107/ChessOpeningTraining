@@ -341,3 +341,67 @@ it.each([
   // Then it is still the same button
   expect(screen.getByRole('button', { name })).toBe(button);
 });
+
+it('moves the highlight between identical moves in different lines', () => {
+  const list = (path: string[]) => (
+    <MoveList state={editorState(deepSidelines, path)} setState={() => {}} />
+  );
+  const { container, rerender } = render(
+    list(['e4', 'c5', 'c3', 'Nf6', 'Nc3', 'e6', 'Nf3']),
+  );
+  const highlighted = () =>
+    Array.from(container.querySelectorAll('[aria-current="true"]'));
+  expect(highlighted()).toEqual([
+    screen.getByRole('button', { name: '4. Nf3' }),
+  ]);
+
+  rerender(list(['e4', 'e5', 'Nf3']));
+  expect(highlighted()).toEqual([
+    screen
+      .getAllByRole('button', { name: '2. Nf3' })
+      .find((button) => !button.closest('.move-list-variation')),
+  ]);
+
+  rerender(list([]));
+  expect(highlighted()).toEqual([]);
+});
+
+it('uses the latest click handlers and edit lock on an unchanged sideline', () => {
+  const tree = [move('e4'), { ...move('d4'), comment: 'Queen pawn' }];
+  const state = editorState(tree, []);
+  const { rerender } = render(
+    <MoveList state={state} setState={() => {}} onEditComment={() => {}} />,
+  );
+  const { held, setState } = heldEditorState(state);
+  const edits: string[][] = [];
+  rerender(
+    <MoveList
+      state={state}
+      setState={setState}
+      onEditComment={(line) => edits.push(line)}
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: '1. d4' }));
+  const comment = () => screen.getByRole('button', { name: /Queen pawn/ });
+  fireEvent.click(comment());
+  expect(held.state.path).toEqual(['d4']);
+  expect(edits).toEqual([['d4']]);
+
+  rerender(<MoveList state={state} setState={setState} />);
+  expect(comment()).toHaveAttribute('aria-disabled', 'true');
+  fireEvent.click(comment());
+  expect(edits).toHaveLength(1);
+});
+
+it('renumbers an unchanged sideline when the starting position changes', () => {
+  const state = editorState(TREE, []);
+  const { rerender } = render(<MoveList state={state} setState={() => {}} />);
+  rerender(
+    <MoveList
+      state={state}
+      setState={() => {}}
+      startFen="8/8/8/8/8/8/8/8 w - - 0 5"
+    />,
+  );
+  expect(screen.getByRole('button', { name: '5... c5' })).toBeInTheDocument();
+});
