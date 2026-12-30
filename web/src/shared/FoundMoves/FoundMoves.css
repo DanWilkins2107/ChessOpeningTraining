@@ -47,3 +47,8 @@
     font-size: var(--text-md);
   }
 }
+
+.found-move[data-state='found'] {
+  border-color: var(--border);
+  background: var(--surface-muted);
+}

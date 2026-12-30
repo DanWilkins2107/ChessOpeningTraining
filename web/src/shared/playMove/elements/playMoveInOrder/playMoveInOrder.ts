@@ -1,5 +1,5 @@
-import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
-import { scoreMoves } from '../../../../shared/scoreMoves/scoreMoves';
+import type { ExercisePlay } from '../../../ExercisePlay/ExercisePlay';
+import { scoreMoves } from '../../../scoreMoves/scoreMoves';
 import type { Answer } from '../../shared/Answer/Answer';
 
 export function playMoveInOrder(play: ExercisePlay, san: string): Answer {
