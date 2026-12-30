@@ -1,8 +1,8 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BoardSquares } from './BoardSquares';
-import { FILES } from '../../../../../../shared/files/files.constants';
-import { trackPieces } from '../useTrackedPieces/elements/trackPieces/trackPieces';
+import { FILES } from '../files/files.constants';
+import { trackPieces } from '../../elements/Board/elements/LoadedBoard/elements/useTrackedPieces/elements/trackPieces/trackPieces';
 
 describe('BoardSquares', () => {
   it('matches snapshot', () => {
