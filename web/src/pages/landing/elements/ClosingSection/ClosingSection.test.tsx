@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
-  created,
+  observerCreated,
   disconnect,
   fakeIntersectionObserver,
   observe,
@@ -29,12 +29,12 @@ it('keeps the pieces down until the section is well on screen', () => {
   renderSection();
 
   // When it is still not on screen
-  reportOnScreen(false);
+  reportOnScreen(0);
 
   // Then the pieces stay down, and it keeps watching
   expect(section()).toHaveAttribute('data-seen', 'false');
   expect(observe).toHaveBeenCalledExactlyOnceWith(section());
-  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
+  expect(observerCreated).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 
@@ -43,7 +43,7 @@ it('raises the pieces once, when the section comes on screen', () => {
   renderSection();
 
   // When it comes on screen
-  reportOnScreen(false, true);
+  reportOnScreen(0, 0.4);
 
   // Then the pieces rise, and it stops watching
   expect(section()).toHaveAttribute('data-seen', 'true');

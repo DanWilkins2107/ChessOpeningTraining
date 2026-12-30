@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
-  created,
+  observerCreated,
   disconnect,
   fakeIntersectionObserver,
   observe,
@@ -64,13 +64,13 @@ it('waits to mark the boards until they are well on screen', () => {
   // Given the section below the screen
   render(<DailyTestSection />);
 
-  // When it is reported as still off screen
-  reportOnScreen(false);
+  // When it is only 39% visible
+  reportOnScreen(0.39);
 
   // Then nothing is marked, and it keeps watching
   expect(boards()).toHaveAttribute('data-seen', 'false');
   expect(observe).toHaveBeenCalledExactlyOnceWith(exampleTest());
-  expect(created).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
+  expect(observerCreated).toHaveBeenCalledExactlyOnceWith({ threshold: 0.4 });
   expect(disconnect).not.toHaveBeenCalled();
 });
 
@@ -78,8 +78,8 @@ it('marks the boards once on screen, and stops watching', () => {
   // Given the section below the screen
   render(<DailyTestSection />);
 
-  // When it comes on screen
-  reportOnScreen(false, true);
+  // When it reaches 40% visibility
+  reportOnScreen(0, 0.4);
 
   // Then the boards are marked
   expect(boards()).toHaveAttribute('data-seen', 'true');

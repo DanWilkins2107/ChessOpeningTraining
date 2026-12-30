@@ -1,16 +1,23 @@
 import { act } from '@testing-library/react';
 import { vi } from 'vitest';
 
-type Callback = (entries: { isIntersecting: boolean }[]) => void;
+type Callback = (entries: { intersectionRatio: number }[]) => void;
 
 export const observe = vi.fn();
 export const disconnect = vi.fn();
-export const created = vi.fn();
+export const observerCreated = vi.fn();
 
 let callback: Callback;
 
-export const reportOnScreen = (...onScreen: boolean[]) =>
-  act(() => callback(onScreen.map((isIntersecting) => ({ isIntersecting }))));
+export const reportOnScreen = (...ratios: number[]) =>
+  act(() =>
+    callback(
+      ratios.map((intersectionRatio) => ({
+        intersectionRatio,
+        isIntersecting: intersectionRatio > 0,
+      })),
+    ),
+  );
 
 export const fakeIntersectionObserver = () =>
   // mock-reason: jsdom lays nothing out, so nothing is ever on screen.
@@ -21,7 +28,7 @@ export const fakeIntersectionObserver = () =>
       disconnect = disconnect;
       constructor(onChange: Callback, options?: IntersectionObserverInit) {
         callback = onChange;
-        created(options);
+        observerCreated(options);
       }
     },
   );
