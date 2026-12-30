@@ -1,4 +1,7 @@
+import { useKeepRow } from '../../shared/useKeepRow/useKeepRow';
+import type { KeepRows } from '../../shared/useKeepRow/useKeepRow';
 import { useId, useState } from 'react';
+import { useFolderReveal } from './elements/useFolderReveal/useFolderReveal';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
 import { FolderChildren } from '../../../../../../../../shared/FolderChildren/FolderChildren';
@@ -18,6 +21,8 @@ import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 
 type FolderItemProps = {
   folder: MoveTreeFolder;
+  hidden?: boolean;
+  keepRows?: KeepRows;
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
   refetch: () => Promise<unknown>;
@@ -25,16 +30,26 @@ type FolderItemProps = {
 
 export function FolderItem({
   folder,
+  hidden = false,
+  keepRows,
   folders,
   moveTrees,
   refetch,
 }: FolderItemProps) {
   const { id, name, parent_id } = folder;
-  const [expanded, setExpanded] = useState(false);
+  const { reveal, expanded, setExpanded, toggleExpanded, closing } =
+    useFolderReveal();
   const { editing, editJustClosed, startEdit, closeEdit, forgetClosedEdit } =
     useRowEdit();
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
     useNamingRow();
+  const [kept, setKept] = useState<string[]>([]);
+  useKeepRow(
+    id,
+    expanded || !!editing || !!naming || kept.length > 0,
+    keepRows,
+  );
+  const showRows = !hidden && (expanded || closing);
   const childrenId = useId();
   const nameInput = useNameFocus(expanded);
   const { itemClass, rowClass } = useFolderDropClasses(id, expanded);
@@ -84,33 +99,35 @@ export function FolderItem({
         name={name}
         expanded={expanded}
         controls={childrenId}
-        onToggle={() => setExpanded(!expanded)}
+        onToggle={toggleExpanded}
       />
     </FolderTreeRow>
   );
 
   return (
     <li className={itemClass} data-tree-folder={id}>
-      <div
-        className={rowClass}
-        data-tree-row="folder"
-        data-tree-id={id}
-        data-tree-parent={parent_id}
-      >
-        <FolderEditor
-          editing={editing}
-          folder={folder}
-          folders={folders}
-          moveTrees={moveTrees}
-          expanded={expanded}
-          onRenamedOrDeleted={refetch}
-          onClose={closeEdit}
+      {(!hidden || editing) && (
+        <div
+          className={rowClass}
+          data-tree-row="folder"
+          data-tree-id={id}
+          data-tree-parent={parent_id}
         >
-          {row}
-        </FolderEditor>
-      </div>
-      <Reveal open={expanded}>
-        <FolderChildren id={childrenId} folderId={id}>
+          <FolderEditor
+            editing={editing}
+            folder={folder}
+            folders={folders}
+            moveTrees={moveTrees}
+            expanded={expanded}
+            onRenamedOrDeleted={refetch}
+            onClose={closeEdit}
+          >
+            {row}
+          </FolderEditor>
+        </div>
+      )}
+      <Reveal ref={reveal} open={expanded}>
+        <FolderChildren showEmpty={showRows} id={childrenId} folderId={id}>
           {itemInRow && (
             <li>
               <CreateItemForm
@@ -122,26 +139,39 @@ export function FolderItem({
               />
             </li>
           )}
-          {folders
-            .filter((folder) => folder.parent_id === id)
-            .map((folder) => (
-              <FolderItem
-                key={folder.id}
-                folder={folder}
-                folders={folders}
-                moveTrees={moveTrees}
-                refetch={refetch}
-              />
-            ))}
-          {moveTrees
-            .filter((moveTree) => moveTree.folder_id === id)
-            .map((moveTree) => (
-              <MoveTreeItem
-                key={moveTree.id}
-                moveTree={moveTree}
-                refetch={refetch}
-              />
-            ))}
+          {(showRows || kept.length > 0) &&
+            folders
+              .filter(
+                (folder) =>
+                  folder.parent_id === id &&
+                  (showRows || kept.includes(folder.id)),
+              )
+              .map((folder) => (
+                <FolderItem
+                  key={folder.id}
+                  hidden={!showRows}
+                  keepRows={setKept}
+                  folder={folder}
+                  folders={folders}
+                  moveTrees={moveTrees}
+                  refetch={refetch}
+                />
+              ))}
+          {(showRows || kept.length > 0) &&
+            moveTrees
+              .filter(
+                (moveTree) =>
+                  moveTree.folder_id === id &&
+                  (showRows || kept.includes(moveTree.id)),
+              )
+              .map((moveTree) => (
+                <MoveTreeItem
+                  key={moveTree.id}
+                  keepRows={setKept}
+                  moveTree={moveTree}
+                  refetch={refetch}
+                />
+              ))}
         </FolderChildren>
       </Reveal>
       <CreateItemForm

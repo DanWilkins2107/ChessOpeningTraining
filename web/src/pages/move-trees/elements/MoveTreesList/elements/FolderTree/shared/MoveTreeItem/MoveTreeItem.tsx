@@ -1,3 +1,5 @@
+import { useKeepRow } from '../useKeepRow/useKeepRow';
+import type { KeepRows } from '../useKeepRow/useKeepRow';
 import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
@@ -14,13 +16,19 @@ import './MoveTreeItem.css';
 
 type MoveTreeItemProps = {
   moveTree: MoveTreeSummary;
+  keepRows?: KeepRows;
   refetch: () => Promise<unknown>;
 };
 
-export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
+export function MoveTreeItem({
+  moveTree,
+  refetch,
+  keepRows,
+}: MoveTreeItemProps) {
   const { id, name, side, folder_id } = moveTree;
   const treeDrag = useTreeDrag();
   const { editing, editJustClosed, startEdit, closeEdit } = useRowEdit();
+  useKeepRow(id, !!editing, keepRows);
 
   return (
     <li
