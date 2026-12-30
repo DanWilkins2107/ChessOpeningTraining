@@ -85,6 +85,18 @@ it('replies by itself, then asks for a move that has no reason', () => {
   expect(builtMoves()).toEqual(['e4', 'e5']);
 });
 
+it('announces the suggested move only on the player’s turn', () => {
+  renderBuild();
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('Play e4.');
+
+  playSquares('e2', 'e4');
+  expect(status).not.toHaveTextContent('Play ');
+
+  wait(900);
+  expect(status).toHaveTextContent('Play Nf3.');
+});
+
 it('refuses another move until they follow the arrow', () => {
   // Given a different move
   renderBuild();

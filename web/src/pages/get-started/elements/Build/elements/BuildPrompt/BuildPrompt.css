@@ -5,6 +5,15 @@
   min-height: 6.5rem;
 }
 
+/* The board arrow shows this move visually. */
+.build-prompt-move {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* Scrolls, so a long tree can't make the panel taller than the board. */
 .build-prompt-tree {
   flex: 1 1 0;

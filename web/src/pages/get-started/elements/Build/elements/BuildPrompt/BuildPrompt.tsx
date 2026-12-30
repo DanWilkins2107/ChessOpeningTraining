@@ -32,6 +32,11 @@ export function BuildPrompt({ tree, walkthrough, onNext }: BuildPromptProps) {
           heading={heading}
           detail={detail}
         />
+        {stage === 'yours' && (
+          <span className="build-prompt-move">
+            {`Play ${walkthrough.nextMove}.`}
+          </span>
+        )}
       </div>
       {playedWrongMove && (
         <ErrorMessage>Wrong move. Follow the arrow.</ErrorMessage>

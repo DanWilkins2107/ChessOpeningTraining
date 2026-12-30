@@ -863,6 +863,11 @@ exports[`Build > matches snapshot 1`] = `
               </p>
             </div>
           </div>
+          <span
+            class="build-prompt-move"
+          >
+            Play d4.
+          </span>
         </div>
         <div
           aria-label="Your move tree"
