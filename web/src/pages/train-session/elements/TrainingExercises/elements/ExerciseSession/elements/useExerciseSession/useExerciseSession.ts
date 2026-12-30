@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
-import { playMove } from '../../../../../../../../elements/playMove/playMove';
-import { showMove } from '../../../../../../../../elements/showMove/showMove';
+import { playMove } from '../../../../../../../../shared/playMove/playMove';
+import { showMove } from '../../../../../../../../shared/showMove/showMove';
 import type { useExercises } from '../../../../../../../../elements/useExercises/useExercises';
 import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
-import { isSplit } from '../../shared/isSplit/isSplit';
+import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
+import { sanFor } from '../../../../../../../../shared/sanFor/sanFor';
+import { shownText } from '../../../../../../../../shared/shownText/shownText';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;
@@ -107,20 +108,6 @@ export function useExerciseSession(
 
 const unheldState = (play: ExercisePlay) =>
   play.toPlay.length > 0 ? 'asking' : 'complete';
-
-const sanFor = (startFen: string, moves: string[], move: PartialMove) => {
-  const chess = new Chess(startFen);
-  for (const san of moves) chess.move(san);
-  // The board only hands over legal moves.
-  return chess.move(move)!.san;
-};
-
-const shownText = (shown: TrainedMove[]) => {
-  const names = shown.map(({ path }) => path.at(-1)).join(', ');
-  return shown.length === 1
-    ? `The move was ${names}`
-    : `The moves were ${names}`;
-};
 
 const movesOnBoard = (play: ExercisePlay) => {
   const question = currentQuestion(play);

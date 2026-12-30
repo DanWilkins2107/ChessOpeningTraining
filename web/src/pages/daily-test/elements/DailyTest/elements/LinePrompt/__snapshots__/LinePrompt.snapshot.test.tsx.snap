@@ -19,13 +19,13 @@ exports[`LinePrompt > matches snapshot 1`] = `
       <h2
         class="prompt-title-heading"
       >
-        Black to move
+        Find 4 replies
       </h2>
       <p
         class="prompt-title-detail"
-        title="Caro-Kann"
+        title="Black's moves in your move trees"
       >
-        Caro-Kann
+        Black's moves in your move trees
       </p>
     </div>
   </div>
@@ -62,12 +62,41 @@ exports[`LinePrompt > matches snapshot 1`] = `
       </li>
     </ol>
   </div>
+  <ul
+    aria-label="Moves in this split"
+    class="found-moves"
+  >
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+    <li
+      class="found-move"
+      data-state="left"
+    >
+      ?
+    </li>
+  </ul>
   <p
     class="line-feedback"
     data-tone="idle"
     role="status"
   >
-    Play the move from your move tree.
+    What can Black play here?
   </p>
   <button
     aria-disabled="false"
