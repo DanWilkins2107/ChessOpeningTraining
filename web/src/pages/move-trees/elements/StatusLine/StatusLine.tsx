@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+﻿import { Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { DAILY_TEST_LINES } from '../../../../shared/DailyTestCard/DailyTestCard.constants';
@@ -30,14 +30,31 @@ function useStatus() {
 
 function Status() {
   const { text } = useStatus();
-  const card = new URLSearchParams(location.search).get('card') || 'compact';
   return (
-    <Link to={TRAIN_ROUTE_PATH} className="status-line" data-card={card}>
-      {card === 'compact' && <strong>Training</strong>}
+    <Link
+      to={TRAIN_ROUTE_PATH}
+      className="move-trees-card status-line"
+      aria-label={text + '. Go to Training'}
+    >
+      <span className="folder-tile">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4" />
+        </svg>
+      </span>
       <span>{text}</span>
-      {card !== 'compact' && <strong>Go to Training</strong>}
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M3 12h17m-7-7 7 7-7 7" />
+      <svg className="folder-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9 6 6 6-6 6" />
       </svg>
     </Link>
   );
