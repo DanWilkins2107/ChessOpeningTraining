@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:meta": "vitest run --config vitest.meta.config.ts",
-    "test:unit": "vitest run --project web --project supabase-unit",
+    "test:unit": "vitest run --project web-shared-jsdom --project web-own-process --project web-node --project supabase-unit",
     "test:integration": "vitest run --project integration",
     "test:supabase": "vitest run --project supabase --project supabase-unit",
     "test:supabase:unit": "vitest run --project supabase-unit",

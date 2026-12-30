@@ -1,5 +1,11 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
@@ -52,7 +58,8 @@ it('shows the folder name beside a folder icon, collapsed', () => {
   // Then the row holds the name and the folder icon, and hides its trees
   expect(row.querySelector('.folder-tile')).toBeInTheDocument();
   expect(row).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  expect(screen.queryByText('Jobava')).not.toBeInTheDocument();
+  expect(screen.queryByText('Sidelines')).not.toBeInTheDocument();
 });
 
 it('expands in place to list its move trees, and collapses again', () => {
@@ -77,6 +84,58 @@ it('expands in place to list its move trees, and collapses again', () => {
   // Then the move trees are hidden
   expect(row).toHaveAttribute('aria-expanded', 'false');
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
+});
+
+it('keeps rows until the closing transition finishes', async () => {
+  // Given an open folder with a transition still running
+  const row = renderFolder([jobava]);
+  fireEvent.click(row);
+  const reveal = screen.getByText('Jobava').closest<HTMLElement>('.reveal')!;
+  let finish!: () => void;
+  const finished = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  // as-reason: jsdom has no CSS transitions. Only the finished promise is read.
+  reveal.getAnimations = () => [{ finished } as unknown as Animation];
+
+  // When the folder closes
+  fireEvent.click(row);
+
+  // Then its rows remain for the animation and unmount afterwards
+  expect(screen.getByText('Jobava')).toBeInTheDocument();
+  await act(async () => finish());
+  expect(screen.queryByText('Jobava')).not.toBeInTheDocument();
+  expect(screen.queryByText('Sidelines')).not.toBeInTheDocument();
+});
+
+it('removes closed rows but keeps a rename inside a subfolder', async () => {
+  // Given a rename in an open subfolder
+  const row = renderFolder([
+    jobava,
+    buildMoveTreeSummary({
+      id: 'd7e8',
+      folder_id: 'b2c3',
+      name: 'Gambit',
+    }),
+  ]);
+  fireEvent.click(row);
+  fireEvent.click(screen.getByRole('button', { name: 'Sidelines' }));
+  pickFromRowMenu('Gambit', 'Rename');
+  fireEvent.change(screen.getByLabelText('Move tree name'), {
+    target: { value: 'Side' },
+  });
+
+  // When the parent closes
+  fireEvent.click(row);
+
+  // Then unrelated rows unmount and the draft survives reopening
+  await waitFor(() =>
+    expect(screen.queryByText('Jobava')).not.toBeInTheDocument(),
+  );
+  fireEvent.click(row);
+  expect(screen.getByRole('textbox', { name: 'Move tree name' })).toHaveValue(
+    'Side',
+  );
 });
 
 it('lists its subfolders before its move trees, each opening in place', () => {
@@ -107,8 +166,10 @@ it('lists its subfolders before its move trees, each opening in place', () => {
 it('says so when a folder is empty', () => {
   // Given a folder holding only an empty subfolder
 
-  // When it renders
-  renderFolder([]);
+  // When the empty subfolder opens
+  fireEvent.click(renderFolder([]));
+  expect(screen.queryByText('Empty folder')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Sidelines' }));
 
   // Then only the subfolder says it is empty
   expect(screen.getAllByText('Empty folder')).toHaveLength(1);
