@@ -1,35 +1,43 @@
 import { Button } from '../../../../../../shared/Button/Button';
-import { Side } from '../../../../../../shared/Side/Side';
+import { FoundMoves } from '../../../../../../shared/FoundMoves/FoundMoves';
+import { isSplit } from '../../../../../../shared/isSplit/isSplit';
+import { promptText } from '../../../../../../shared/promptText/promptText';
 import { LineFeedback } from '../../../../../../shared/LineFeedback/LineFeedback';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
 import { PromptTitle } from '../../../../../../shared/PromptTitle/PromptTitle';
 import { MovesSoFar } from '../../../../../../shared/MovesSoFar/MovesSoFar';
-import type { TestLine } from '../../../../shared/TestLine/TestLine';
+import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
 
 type LinePromptProps = {
-  line: TestLine;
+  play: ExercisePlay;
   moves: string[];
   asking: boolean;
-  feedback: LineFeedbackProps;
+  feedback: LineFeedbackProps | undefined;
   onGiveUp: () => void;
 };
 
 export function LinePrompt({
-  line,
+  play,
   moves,
   asking,
   feedback,
   onGiveUp,
 }: LinePromptProps) {
+  const { sideToPlay, heading, detail, question } = promptText(play);
   return (
     <>
-      <PromptTitle
-        side={line.side}
-        heading={`${line.side === Side.White ? 'White' : 'Black'} to move`}
-        detail={line.name}
-      />
+      <PromptTitle side={sideToPlay} heading={heading} detail={detail} />
       <MovesSoFar moves={moves} asking={asking} />
-      <LineFeedback tone={feedback.tone} text={feedback.text} />
+      {isSplit(play) && (
+        <FoundMoves
+          results={play.done.map((path) => ({ path }))}
+          left={play.toPlay.length}
+        />
+      )}
+      <LineFeedback
+        tone={feedback?.tone ?? 'idle'}
+        text={feedback?.text ?? question}
+      />
       <Button
         variant="secondary_danger"
         disabled={false}

@@ -1,28 +1,57 @@
-import { Side } from '../../../../shared/Side/Side';
-import type { TestLine } from '../TestLine/TestLine';
+import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
+import { normaliseStartFen } from '../../../../shared/normaliseStartFen/normaliseStartFen';
+import type { Side } from '../../../../shared/Side/Side';
+
+const exercise = (
+  type: ExercisePlay['type'],
+  side: Side,
+  toPlay: string[][],
+): ExercisePlay => ({
+  type,
+  side,
+  startFen: normaliseStartFen(),
+  toPlay,
+  done: [],
+  missed: false,
+});
 
 const line = (
-  name: string,
+  type: 'line' | 'otherColour',
   side: Side,
   moves: string,
-  startPly: number,
-): TestLine => ({ name, side, moves: moves.split(' '), startPly });
+  firstQuestionPlyIndex: number,
+) => {
+  const path = moves.split(' ');
+  const questions = path
+    .map((_, i) => path.slice(0, i + 1))
+    .filter(
+      (_, i) =>
+        i >= firstQuestionPlyIndex && (i - firstQuestionPlyIndex) % 2 === 0,
+    );
+  return exercise(type, side, questions);
+};
 
-// TODO 5fe722b7 2027-02-25: replace with the lines the start-daily-test edge function returns.
-export const STUB_LINES: TestLine[] = [
-  line('Scotch Game', Side.White, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 0),
-  line('Caro-Kann', Side.Black, 'e4 c6 d4 d5 e5 Bf5', 1),
-  line('Italian Game', Side.White, 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3', 4),
-  line(
-    'Scotch Game',
-    Side.White,
-    'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5',
-    6,
-  ),
-  line('Slav Defence', Side.Black, 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5', 5),
-  line('Alapin Sicilian', Side.White, 'e4 c5 c3 d5 exd5 Qxd5 d4', 2),
-  line('Caro-Kann', Side.Black, 'e4 c6 Nc3 d5 Nf3 Bg4', 3),
-  line('French Advance', Side.White, 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3', 4),
-  line('Slav Defence', Side.Black, 'd4 d5 c4 c6 Nc3 Nf6 e3 e6', 3),
-  line('Vienna Game', Side.White, 'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3', 2),
+const split = (
+  type: 'split' | 'ownSplit',
+  side: Side,
+  moves: string,
+  replies: string[],
+) =>
+  exercise(
+    type,
+    side,
+    replies.map((reply) => [...moves.split(' '), reply]),
+  );
+
+export const STUB_LINES: ExercisePlay[] = [
+  line('line', 'white', 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 0),
+  split('split', 'white', 'e4', ['e5', 'c5', 'e6', 'c6']),
+  line('line', 'black', 'e4 c6 d4 d5 e5 Bf5', 1),
+  split('ownSplit', 'white', 'e4 e5 Nf3 Nc6', ['Bb5', 'Bc4', 'd4']),
+  line('otherColour', 'black', 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4', 2),
+  split('split', 'black', 'e4 c6 d4 d5', ['Nc3', 'e5', 'exd5']),
+  line('line', 'white', 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3', 4),
+  line('otherColour', 'white', 'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4', 1),
+  split('ownSplit', 'black', 'd4', ['d5', 'Nf6']),
+  line('line', 'white', 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3', 2),
 ];

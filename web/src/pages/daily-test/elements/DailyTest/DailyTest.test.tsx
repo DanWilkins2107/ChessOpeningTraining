@@ -37,7 +37,8 @@ it('blocks answers and give up until the save succeeds', async () => {
   expect(screen.getByRole('status')).toHaveTextContent('Correct');
 });
 
-it('holds a pending reply and resumes from the same move', () => {
+it('lets a pending reply land behind the card, then resumes from it', () => {
+  // Given a right answer whose save fails before the reply
   vi.useFakeTimers();
   const { rerender } = render(withLoadedSettings(<DailyTest />), {
     wrapper: MemoryRouter,
@@ -48,11 +49,17 @@ it('holds a pending reply and resumes from the same move', () => {
       <DailyTest saveFailure={{ busy: false, onRetry: () => {} }} />,
     ),
   );
-  wait(600);
-  expect(testSquare('e7')).toHaveAccessibleName('e7, black pawn');
-  rerender(withLoadedSettings(<DailyTest />));
-  wait(600);
+
+  // When the reply is due
+  wait(700);
+
+  // Then it is played, but the next move waits for the save
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
+  playSquares('g1', 'f3');
+  expect(testSquare('g1')).toHaveAccessibleName('g1, white knight');
+  rerender(withLoadedSettings(<DailyTest />));
+  playSquares('g1', 'f3');
+  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
 });
 
 it('cancels a drag on save failure and accepts a fresh drag after retry', () => {

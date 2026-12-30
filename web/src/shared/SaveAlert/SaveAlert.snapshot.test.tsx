@@ -2,9 +2,15 @@ import { render } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { SaveAlert } from './SaveAlert';
 
-it('offers retry alone for unsaved answers', () => {
+it('shows its icon, text and actions', () => {
   const { container } = render(
-    <SaveAlert latest="answers" busy={false} onRetry={() => {}} />,
+    <SaveAlert
+      Icon={({ className }) => <svg className={className} />}
+      heading="Heading"
+      message="Message"
+    >
+      <button type="button">Action</button>
+    </SaveAlert>,
   );
   expect(container).toMatchSnapshot();
 });

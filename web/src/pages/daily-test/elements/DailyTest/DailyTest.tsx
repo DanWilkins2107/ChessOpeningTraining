@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
-import { SaveAlert } from '../../../../shared/SaveAlert/SaveAlert';
+import { SaveFailedAlert } from '../../../../shared/SaveFailedAlert/SaveFailedAlert';
 import { useBoardSettings } from '../../../../shared/useBoardSettings/useBoardSettings';
 import { LinePrompt } from './elements/LinePrompt/LinePrompt';
 import { TestComplete } from './elements/TestComplete/TestComplete';
@@ -15,10 +15,13 @@ type DailyTestProps = {
 };
 
 export function DailyTest({ saveFailure }: DailyTestProps) {
-  const { linesDone, finished, line, moves, asking, feedback, play, giveUp } =
+  const { linesDone, finished, play, moves, asking, feedback, onMove, giveUp } =
     useTestLines(STUB_LINES, !!saveFailure);
   const { animatePieces, showMoveHints } = useBoardSettings();
-  const position = useMemo(() => linePosition(moves), [moves]);
+  const position = useMemo(
+    () => linePosition(moves, play.startFen),
+    [moves, play.startFen],
+  );
 
   return (
     <>
@@ -31,13 +34,13 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
             <Board
               key={saveFailure ? 'locked' : 'playable'}
               position={position}
-              orientation={line.side}
+              orientation={play.side}
               animatePieces={animatePieces}
               showMoveHints={showMoveHints}
-              onMove={saveFailure ? undefined : play}
+              onMove={saveFailure ? undefined : onMove}
             />
             {saveFailure && (
-              <SaveAlert
+              <SaveFailedAlert
                 latest="answers"
                 busy={saveFailure.busy}
                 onRetry={saveFailure.onRetry}
@@ -47,7 +50,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
         }
         prompt={
           <LinePrompt
-            line={line}
+            play={play}
             moves={moves}
             asking={asking}
             feedback={feedback}
