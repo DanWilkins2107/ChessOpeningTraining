@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
+import { EngineDownload } from './elements/EngineDownload/EngineDownload';
 import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
@@ -52,7 +53,8 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
             <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
           </>
         ) : searching ? (
-          <EngineStatus downloadPercent={42} />
+          // TODO b6ee6aec 2027-02-25: replace with the real download progress.
+          <EngineDownload percent={42} />
         ) : (
           <EngineNotice failed={failed} />
         ))}
