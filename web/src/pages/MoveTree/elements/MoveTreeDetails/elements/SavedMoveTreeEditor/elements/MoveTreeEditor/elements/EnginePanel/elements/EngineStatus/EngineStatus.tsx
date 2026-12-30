@@ -22,7 +22,7 @@ export function EngineStatus({
   return (
     <EngineRow
       value={formatScore(score)}
-      black={!isWhiteAhead(score)}
+      valueOnBlack={!isWhiteAhead(score)}
       label={
         <>
           Depth <strong>{depth}</strong>

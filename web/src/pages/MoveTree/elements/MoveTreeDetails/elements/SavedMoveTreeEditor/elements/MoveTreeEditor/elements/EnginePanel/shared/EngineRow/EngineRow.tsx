@@ -3,14 +3,14 @@ import './EngineRow.css';
 
 type EngineRowProps = {
   value: string;
-  black?: boolean;
+  valueOnBlack?: boolean;
   label: ReactNode;
   bar: ReactNode;
 };
 
 export function EngineRow({
   value,
-  black = false,
+  valueOnBlack = false,
   label,
   bar,
 }: EngineRowProps) {
@@ -18,7 +18,9 @@ export function EngineRow({
     <div className="engine-row">
       <span
         className={
-          black ? 'engine-row-value engine-row-value-black' : 'engine-row-value'
+          valueOnBlack
+            ? 'engine-row-value engine-row-value-black'
+            : 'engine-row-value'
         }
       >
         {value}
