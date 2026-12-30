@@ -30,10 +30,13 @@ const pickRadio = (name: string) =>
 const typeIn = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
+const shownSquare = (name: string) => screen.queryByRole('gridcell', { name });
+
 const pressCreate = () =>
   fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
 
-const shownSquare = (name: string) => screen.queryByRole('gridcell', { name });
+const tapSquare = (name: string) =>
+  fireEvent.click(screen.getByRole('gridcell', { name }));
 
 const savedBody = async () => {
   await vi.waitFor(() => expect(window.fetch).toHaveBeenCalled());
@@ -153,4 +156,111 @@ it('keeps the FEN, without its error, while Standard is picked', () => {
   expect(screen.getByLabelText('FEN')).toHaveValue(noWhiteKing);
   expect(shownSquare('e1')).toBeInTheDocument();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('starts from a position set up on the board', async () => {
+  // Given the standard board
+  typeIn('Name', 'King pawn');
+  pickRadio('Set up a position');
+
+  // When a pawn is moved and the tree created
+  tapSquare('e2, white pawn');
+  tapSquare('e4');
+  pressCreate();
+
+  // Then White still moves first
+  expect(await savedBody()).toMatchObject({
+    start_fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
+  });
+});
+
+it('moves a tapped piece to the next square tapped', () => {
+  // Given a piece tapped on the board
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece moves there, and nothing is left selected
+  expect(shownSquare('e4, white pawn')).toBeInTheDocument();
+  tapSquare('e2');
+  expect(shownSquare('e4, white pawn')).toBeInTheDocument();
+});
+
+it('lets go of a piece tapped twice', () => {
+  // Given a piece tapped twice
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  tapSquare('e2, white pawn');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece stays where it was
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+});
+
+it('refuses an impossible position until it is changed', () => {
+  // Given a position without a black king
+  typeIn('Name', 'Rook endings');
+  pickRadio('Set up a position');
+  tapSquare('d8, black queen');
+  tapSquare('e8, black king');
+
+  // When the tree is created
+  const dialog = screen.getByRole('dialog', { hidden: true });
+  // mock-reason: jsdom has no layout, so every height is 0.
+  vi.spyOn(dialog, 'scrollHeight', 'get').mockReturnValue(900);
+  pressCreate();
+
+  // Then it isn't saved, and the form scrolls down to what's wrong
+  expect(screen.getByRole('alert')).toHaveTextContent('Black needs one king.');
+  expect(dialog.scrollTop).toBe(900);
+  expect(window.fetch).not.toHaveBeenCalled();
+
+  // When the position is changed
+  tapSquare('e8, black queen');
+  tapSquare('d8');
+
+  // Then the error goes
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('carries a position between the board and the FEN', async () => {
+  // Given a FEN with Black to move
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/R7/4K3 b - - 0 1');
+
+  // When a rook is moved home on the board
+  pickRadio('Set up a position');
+  tapSquare('a2, white rook');
+  tapSquare('a1');
+
+  // Then the FEN has the rook, with Black still to move
+  const withRook = ROOK_ENDING.replace(' w ', ' b ');
+  pickRadio('Use a FEN');
+  expect(screen.getByLabelText('FEN')).toHaveValue(withRook);
+  pressCreate();
+  expect(await savedBody()).toMatchObject({ start_fen: withRook });
+});
+
+it('fixes a FEN with two kings of one colour on the board', async () => {
+  // Given a FEN with two white kings and uneven spaces
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/8/R3K2K  w   - - 0 1');
+  expect(shownSquare('h1, white king')).toBeInTheDocument();
+
+  // When the extra king moves onto the other king
+  pickRadio('Set up a position');
+  tapSquare('h1, white king');
+  tapSquare('e1, white king');
+  pressCreate();
+
+  // Then the original castling restriction stays in place
+  expect(await savedBody()).toMatchObject({
+    start_fen: ROOK_ENDING.replace(' Q ', ' - '),
+  });
 });

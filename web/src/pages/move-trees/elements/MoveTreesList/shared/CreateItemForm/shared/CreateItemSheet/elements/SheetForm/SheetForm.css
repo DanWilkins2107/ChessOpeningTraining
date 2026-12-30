@@ -11,8 +11,17 @@
 }
 
 .sheet-form-board {
-  align-self: center;
-  width: 11rem;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  align-items: center;
+}
+
+@media (width < 48rem) {
+  .sheet-form-board > .board {
+    width: 11rem;
+    justify-self: center;
+  }
 }
 
 @media (width >= 48rem) {
@@ -30,6 +39,6 @@
     grid-row: 1 / 3;
     grid-column: 2;
     align-self: start;
-    width: 100%;
+    align-items: stretch;
   }
 }

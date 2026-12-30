@@ -1,12 +1,6 @@
 import { Chess } from 'chess.ts';
+import { possibleCastling } from '../../../../shared/possibleCastling/possibleCastling';
 import { readPlacement } from '../../../../../../../../../../../../shared/readPlacement/readPlacement';
-
-const CASTLING_PIECES = Object.entries({
-  K: { e1: 'white king', h1: 'white rook' },
-  Q: { e1: 'white king', a1: 'white rook' },
-  k: { e8: 'black king', h8: 'black rook' },
-  q: { e8: 'black king', a8: 'black rook' },
-});
 
 // By side to move: where the other side's pawn lands after moving two squares,
 // and the ranks it leaves empty.
@@ -39,13 +33,9 @@ export function tidyStartFen(typed: string): string {
     .fen()
     .split(' ');
   const placement = readPlacement(board);
-  const possible = CASTLING_PIECES.filter(
-    ([right, pieces]) =>
-      castling.includes(right) &&
-      Object.entries(pieces).every(
-        ([square, piece]) => placement.get(square)?.name === piece,
-      ),
-  ).map(([right]) => right);
+  const possible = possibleCastling(board).filter((right) =>
+    castling.includes(right),
+  );
   return [
     board,
     turn,

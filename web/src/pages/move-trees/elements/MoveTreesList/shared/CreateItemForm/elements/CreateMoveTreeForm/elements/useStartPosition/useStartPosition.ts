@@ -11,36 +11,42 @@ export function useStartPosition() {
   const [option, setOption] = useState<StartOption>('standard');
   // Kept through a change of option, so nothing typed is lost.
   const [fen, setFen] = useState('');
-  const [lastValidFen, setLastValidFen] = useState(STANDARD_FEN);
-  const [fenError, setFenError] = useState<string>();
-  const usesFen = option === 'fen';
+  // The last position set up on the board or typed in full, so the board holds
+  // still while a FEN is edited, and each option carries on from the other.
+  const [customFen, setCustomFen] = useState(STANDARD_FEN);
+  const [problem, setProblem] = useState<string>();
+  const chosenFen = { standard: STANDARD_FEN, setup: customFen, fen }[option];
 
   return {
     option,
     fen,
-    fenError,
-    // The last position typed in full, so the board holds still while a FEN is
-    // edited.
-    shownFen: usesFen ? lastValidFen : STANDARD_FEN,
+    problem,
+    shownFen: option === 'standard' ? STANDARD_FEN : customFen,
     pickOption: (next: StartOption) => {
       setOption(next);
-      setFenError(undefined);
+      setProblem(undefined);
+    },
+    setUp: (next: string) => {
+      setCustomFen(next);
+      setFen(next === STANDARD_FEN ? '' : next);
+      setProblem(undefined);
     },
     typeFen: (typed: string) => {
       setFen(typed);
-      setFenError(undefined);
-      if (isSaveableFen(typed)) setLastValidFen(typed.trim());
+      setProblem(undefined);
+      // Not loaded, as chess.ts throws on two kings of one colour.
+      if (isSaveableFen(typed)) setCustomFen(typed.trim().replace(/\s+/g, ' '));
     },
-    // Whether a tree can start here. If not, the error says why.
+    // Whether a tree can start here. If not, the problem says why.
     checkCanStart: () => {
-      const problem = usesFen ? startFenError(fen) : undefined;
-      setFenError(problem);
-      return problem === undefined;
+      const found = startFenError(chosenFen);
+      setProblem(found);
+      return found === undefined;
     },
     // Undefined is the standard start. Only for a position that passes
     // checkCanStart.
     fenToSave: () => {
-      const tidied = usesFen ? tidyStartFen(fen) : STANDARD_FEN;
+      const tidied = tidyStartFen(chosenFen);
       return tidied === STANDARD_FEN ? undefined : tidied;
     },
   };
