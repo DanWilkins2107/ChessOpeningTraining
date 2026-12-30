@@ -10,7 +10,7 @@ import { appIcons } from './appIcons';
 const PAGE_BACKGROUND = [0xf7, 0xf9, 0xfc];
 const TRANSPARENT = [0, 0, 0, 0];
 
-const app: InlineConfig = {
+const iconsOnly: InlineConfig = {
   root: import.meta.dirname,
   configFile: false,
   logLevel: 'silent',
@@ -26,7 +26,7 @@ async function sizeAndCorner(icon: Buffer | ArrayBuffer) {
 
 it('serves the icons in development', async () => {
   // Given a dev server
-  const server = await createServer({ ...app, server: { port: 0 } });
+  const server = await createServer({ ...iconsOnly, server: { port: 0 } });
   await server.listen();
 
   // When the Apple touch icon is requested
@@ -48,9 +48,9 @@ it('adds the icons to the production build', async () => {
   // Given an empty output folder
   const outDir = await mkdtemp(join(tmpdir(), 'app-icons-'));
 
-  // When the app is built into it
+  // When a build runs into it
   await build({
-    ...app,
+    ...iconsOnly,
     build: {
       outDir,
       rollupOptions: { input: join(import.meta.dirname, '../../theme.css') },
