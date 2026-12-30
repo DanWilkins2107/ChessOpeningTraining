@@ -1,7 +1,6 @@
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
-import { useKeepRow } from '../../shared/useKeepRow/useKeepRow';
+import { useChildRows } from './elements/useChildRows/useChildRows';
 import type { KeepRows } from '../../shared/KeepRows/KeepRows';
-import { useId, useState } from 'react';
 import { useFolderReveal } from './elements/useFolderReveal/useFolderReveal';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
@@ -14,7 +13,6 @@ import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFold
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { FolderTreeRow } from '../../shared/FolderTreeRow/FolderTreeRow';
 import { useFolderDropClasses } from './elements/useFolderDropClasses/useFolderDropClasses';
-import { useRowEdit } from '../../shared/useRowEdit/useRowEdit';
 import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 
 type FolderItemProps = {
@@ -29,9 +27,26 @@ type FolderItemProps = {
 export function FolderItem(props: FolderItemProps) {
   const { folder, folders, moveTrees, refetch } = props;
   const { id, name, parent_id } = folder;
-  const { visibility, edit, creation, rows, classes, showHeader } =
-    useFolderState(props);
-  const { reveal, expanded, toggleExpanded, showRows } = visibility;
+  const {
+    childrenId,
+    reveal,
+    expanded,
+    setExpanded,
+    toggleExpanded,
+    showRows,
+  } = useFolderReveal(!!props.hidden);
+  const creation = useFolderNaming(expanded, setExpanded);
+  const { edit } = creation;
+  const rows = useChildRows({
+    id,
+    folders,
+    moveTrees,
+    showRows,
+    keepRows: props.keepRows,
+    active: [expanded, edit.editing, creation.naming].some(Boolean),
+  });
+  const showHeader = !props.hidden || !!edit.editing;
+  useSpringOpen(id, expanded, setExpanded);
   const { editing, editJustClosed, startEdit, closeEdit } = edit;
   const {
     naming,
@@ -44,8 +59,8 @@ export function FolderItem(props: FolderItemProps) {
     toggleNaming,
   } = creation;
   const { subfolders, trees, setKept } = rows;
-  const { rowClass, itemClass } = classes;
-  const childrenId = useId();
+  const { rowClass, itemClass } = useFolderDropClasses(id, expanded);
+
   async function itemCreated() {
     await refetch();
     closeNaming();
@@ -144,60 +159,4 @@ export function FolderItem(props: FolderItemProps) {
       />
     </li>
   );
-}
-
-function useChildRows({
-  id,
-  folders,
-  moveTrees,
-  showRows,
-  keepRows,
-  active,
-}: Pick<FolderItemProps, 'folders' | 'moveTrees' | 'keepRows'> & {
-  id: string;
-  showRows: boolean;
-  active: boolean;
-}) {
-  const [kept, setKept] = useState<string[]>([]);
-  useKeepRow(id, active || kept.length > 0, keepRows);
-  if (!showRows && kept.length === 0)
-    return { subfolders: [], trees: [], setKept };
-  const include = (childId: string) => showRows || kept.includes(childId);
-  const subfolders = folders.filter(
-    (folder) => folder.parent_id === id && include(folder.id),
-  );
-  const trees = moveTrees.filter(
-    (tree) => tree.folder_id === id && include(tree.id),
-  );
-  return { subfolders, trees, setKept };
-}
-
-function useFolderState({
-  folder,
-  hidden = false,
-  keepRows,
-  folders,
-  moveTrees,
-}: FolderItemProps) {
-  const { id } = folder;
-  const visibility = useFolderReveal(hidden);
-  const { expanded, setExpanded, showRows } = visibility;
-  const edit = useRowEdit();
-  const creation = useFolderNaming(
-    expanded,
-    setExpanded,
-    edit.forgetClosedEdit,
-  );
-  const rows = useChildRows({
-    id,
-    folders,
-    moveTrees,
-    showRows,
-    keepRows,
-    active: expanded || !!edit.editing || !!creation.naming,
-  });
-  const classes = useFolderDropClasses(id, expanded);
-  useSpringOpen(id, expanded, setExpanded);
-  const showHeader = !hidden || !!edit.editing;
-  return { visibility, edit, creation, rows, classes, showHeader };
 }

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 export function useFolderReveal(hidden: boolean) {
+  const childrenId = useId();
   const [expanded, setExpanded] = useState(false);
   const reveal = useRef<HTMLDivElement>(null);
   const [closing, setClosing] = useState(false);
@@ -26,5 +27,12 @@ export function useFolderReveal(hidden: boolean) {
   }
 
   const showRows = !hidden && (expanded || closing);
-  return { reveal, expanded, setExpanded, toggleExpanded, showRows };
+  return {
+    childrenId,
+    reveal,
+    expanded,
+    setExpanded,
+    toggleExpanded,
+    showRows,
+  };
 }

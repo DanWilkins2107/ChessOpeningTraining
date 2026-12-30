@@ -1,12 +1,14 @@
+import { useRowEdit } from '../../../../shared/useRowEdit/useRowEdit';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
-import { useNameFocus } from '../useNameFocus/useNameFocus';
+import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../../../shared/useNamingRow/useNamingRow';
 
 export function useFolderNaming(
   expanded: boolean,
   setExpanded: (open: boolean) => void,
-  forgetClosedEdit: () => void,
 ) {
+  const edit = useRowEdit();
+  const { forgetClosedEdit } = edit;
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
     useNamingRow();
   const nameInput = useNameFocus(expanded);
@@ -29,6 +31,7 @@ export function useFolderNaming(
   }
 
   return {
+    edit,
     naming,
     itemInRow,
     itemInModal,
