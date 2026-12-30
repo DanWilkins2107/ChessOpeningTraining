@@ -19,12 +19,15 @@ const line = (
   type: 'line' | 'otherColour',
   side: Side,
   moves: string,
-  first: number,
+  firstQuestionPlyIndex: number,
 ) => {
   const path = moves.split(' ');
   const questions = path
     .map((_, i) => path.slice(0, i + 1))
-    .filter((_, i) => i >= first && (i - first) % 2 === 0);
+    .filter(
+      (_, i) =>
+        i >= firstQuestionPlyIndex && (i - firstQuestionPlyIndex) % 2 === 0,
+    );
   return exercise(type, side, questions);
 };
 
