@@ -8,10 +8,12 @@ type MoveListActions = {
   registerMoveButton: (line: string[], button: HTMLButtonElement) => () => void;
 };
 
+const noop = () => {};
+
 // Outside a MoveList the buttons do nothing.
 export const MoveListContext = createContext<MoveListActions>({
-  goTo: () => {},
-  editComment: () => {},
+  goTo: noop,
+  editComment: noop,
   canEditComments: false,
-  registerMoveButton: () => () => {},
+  registerMoveButton: () => noop,
 });
