@@ -15,6 +15,7 @@
 }
 
 .play-layout-board {
+  position: relative;
   grid-area: board;
   /* Never taller than the screen below the header. */
   max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
@@ -75,17 +76,4 @@
     gap: var(--gap-sm);
     padding: var(--gap-sm);
   }
-}
-
-.play-empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--gap-md);
-  text-align: center;
-}
-
-.play-empty-detail {
-  color: var(--ink-muted);
 }
