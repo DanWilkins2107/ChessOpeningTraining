@@ -5,7 +5,8 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
 import type { TestLine } from './shared/TestLine/TestLine';
@@ -219,4 +220,31 @@ it('follows the board settings', async () => {
   expect(document.querySelector('.board-piece')).toHaveClass(
     'board-piece-still',
   );
+});
+
+it('takes the player to their move trees to add moves', ({
+  onTestFinished,
+}) => {
+  cleanup();
+  const lines = STUB_LINES.splice(0);
+  onTestFinished(() => {
+    STUB_LINES.push(...lines);
+  });
+  render(
+    withLoadedSettings(
+      <MemoryRouter initialEntries={['/daily-test']}>
+        <Routes>
+          <Route path="/daily-test" element={<DailyTestPage />} />
+          <Route path={MOVE_TREES_ROUTE_PATH} element={<h1>Move trees</h1>} />
+        </Routes>
+      </MemoryRouter>,
+    ),
+  );
+  expect(screen.getByText('No lines yet')).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Go to your move trees' }),
+  );
+  expect(
+    screen.getByRole('heading', { name: 'Move trees' }),
+  ).toBeInTheDocument();
 });
