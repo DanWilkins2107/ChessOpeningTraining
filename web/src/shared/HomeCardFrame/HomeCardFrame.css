@@ -9,6 +9,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   min-height: 160px;
   padding: var(--gap-lg);
   color: var(--surface-raised);
@@ -53,6 +54,8 @@
 }
 
 .home-card-heading {
+  /* Keeps a long heading clear of the watermark. */
+  max-width: calc(100% - 5rem);
   margin-bottom: var(--gap-xs);
   font-size: var(--text-xl);
   line-height: 1.1;
