@@ -41,7 +41,7 @@ function statusDetails(props: EngineStatusProps) {
     ),
     progress: maxDepth === null ? 100 : (100 * depth) / maxDepth,
     searching,
-    trackProps: {},
+    trackProps: undefined,
   };
 }
 
@@ -62,7 +62,12 @@ export function EngineStatus(props: EngineStatusProps) {
       </span>
       <div className="engine-status-progress">
         <span className="engine-status-depth">{label}</span>
-        <div className="engine-status-track" {...trackProps}>
+        <div
+          className="engine-status-track"
+          role={trackProps?.role}
+          aria-label={trackProps?.['aria-label']}
+          aria-valuenow={trackProps?.['aria-valuenow']}
+        >
           <div
             className={
               searching
