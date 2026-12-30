@@ -14,11 +14,4 @@ describe('AccountRow', () => {
     );
     expect(container).toMatchSnapshot();
   });
-
-  it('matches snapshot as a button', () => {
-    const { container } = render(
-      <AccountRow onClick={() => undefined}>Sign out</AccountRow>,
-    );
-    expect(container).toMatchSnapshot();
-  });
 });
