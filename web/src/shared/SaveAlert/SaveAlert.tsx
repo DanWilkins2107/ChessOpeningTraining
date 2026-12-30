@@ -1,8 +1,8 @@
 import type { ComponentType, ReactNode } from 'react';
 import { CloudIcon } from './elements/CloudIcon/CloudIcon';
 import { SaveFailedActions } from './elements/SaveFailedActions/SaveFailedActions';
-import './SaveLockCard.css';
-type SaveLockCardProps =
+import './SaveAlert.css';
+type SaveAlertProps =
   | {
       latest: 'changes' | 'answers';
       busy: boolean;
@@ -16,7 +16,7 @@ type SaveLockCardProps =
       children: ReactNode;
     };
 
-export function SaveLockCard(props: SaveLockCardProps) {
+export function SaveAlert(props: SaveAlertProps) {
   const conflict = 'conflictIcon' in props;
   const Icon = conflict ? props.conflictIcon : CloudIcon;
   const heading = conflict ? props.heading : "Can't save right now";

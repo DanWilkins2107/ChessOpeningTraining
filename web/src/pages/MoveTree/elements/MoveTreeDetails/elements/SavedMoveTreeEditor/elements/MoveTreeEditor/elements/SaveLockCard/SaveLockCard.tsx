@@ -1,7 +1,8 @@
-import { SaveLockCard as Card } from '../../../../../../../../../../shared/SaveLockCard/SaveLockCard';
+import { SaveAlert } from '../../../../../../../../../../shared/SaveAlert/SaveAlert';
 import type { SaveLock } from '../../shared/SaveLock/SaveLock';
 import { ConflictActions } from './elements/ConflictActions/ConflictActions';
 import { DevicesIcon } from './elements/DevicesIcon/DevicesIcon';
+
 type SaveLockCardProps = {
   lock: SaveLock | undefined;
   onRetry: () => void;
@@ -22,7 +23,7 @@ export function SaveLockCard({
 
   if (reason === 'failed')
     return (
-      <Card
+      <SaveAlert
         latest="changes"
         busy={busy}
         onRetry={onRetry}
@@ -30,7 +31,7 @@ export function SaveLockCard({
       />
     );
   return (
-    <Card
+    <SaveAlert
       conflictIcon={DevicesIcon}
       heading="Edited somewhere else"
       message="This move tree was changed in another tab or device. Keeping your version replaces those changes."
@@ -40,6 +41,6 @@ export function SaveLockCard({
         onOverwrite={onOverwrite}
         stopCountingAsUnsaved={stopCountingAsUnsaved}
       />
-    </Card>
+    </SaveAlert>
   );
 }

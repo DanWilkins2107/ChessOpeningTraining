@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
-import { SaveLockCard } from '../../../../shared/SaveLockCard/SaveLockCard';
+import { SaveAlert } from '../../../../shared/SaveAlert/SaveAlert';
 import { useBoardSettings } from '../../../../shared/useBoardSettings/useBoardSettings';
 import { LinePrompt } from './elements/LinePrompt/LinePrompt';
 import { TestComplete } from './elements/TestComplete/TestComplete';
@@ -36,7 +36,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
               onMove={saveFailure ? undefined : play}
             />
             {saveFailure && (
-              <SaveLockCard
+              <SaveAlert
                 latest="answers"
                 busy={saveFailure.busy}
                 onRetry={saveFailure.onRetry}
