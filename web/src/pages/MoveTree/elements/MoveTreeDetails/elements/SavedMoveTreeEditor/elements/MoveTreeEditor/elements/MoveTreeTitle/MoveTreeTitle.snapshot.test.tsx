@@ -8,6 +8,7 @@ describe('MoveTreeTitle', () => {
       <MoveTreeTitle
         id="e5f6"
         name="Italian"
+        onDeleted={() => Promise.resolve()}
         refetch={() => Promise.resolve()}
       />,
     );

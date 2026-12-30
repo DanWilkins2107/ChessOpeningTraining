@@ -1,10 +1,11 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { pickFromRowMenu } from '../../tests-shared/pickFromRowMenu';
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { move } from '../../tests-shared/moveNode';
 import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
-import { renderAt } from '../../tests-shared/renderAt';
+import { pathOf, renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
 const moveTreeOwner = registerTestUser();
@@ -423,11 +424,37 @@ it('shows the new name once the move tree is renamed', async () => {
   await renderPageAt(`/tree/${data.id}`);
 
   // When they rename it
-  fireEvent.click(await screen.findByRole('button', { name: 'Rename Slav' }));
+  await screen.findByRole('heading', { name: 'Slav' });
+  pickFromRowMenu('Slav', 'Rename');
   submitMoveTreeRename('Semi-Slav');
 
   // Then the title changes
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Semi-Slav' }),
   ).toBeInTheDocument();
+});
+
+it('returns to the move trees list after deleting the open tree', async () => {
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({ name: 'French', side: 'white' })
+    .select('id')
+    .single();
+  if (error) throw error;
+  await moveTreeOwner.signIn();
+  const router = await renderPageAt(`/tree/${data.id}`);
+  await screen.findByRole('heading', { name: 'French' });
+
+  await playOnBoard('e2', 'e4');
+  pickFromRowMenu('French', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  await vi.waitFor(() => expect(pathOf(router)).toBe('/move-trees'));
+  const remaining = await client
+    .from('move_trees')
+    .select('id')
+    .eq('id', data.id);
+  expect(remaining.error).toBeNull();
+  expect(remaining.data).toEqual([]);
 });
