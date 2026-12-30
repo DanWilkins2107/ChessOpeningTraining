@@ -29,6 +29,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
         board={
           <>
             <Board
+              key={saveFailure ? 'locked' : 'playable'}
               position={position}
               orientation={line.side}
               animatePieces={animatePieces}

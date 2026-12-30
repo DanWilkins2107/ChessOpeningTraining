@@ -54,3 +54,35 @@ it('holds a pending reply and resumes from the same move', () => {
   wait(600);
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
 });
+
+it('cancels a drag on save failure and accepts a fresh drag after retry', () => {
+  vi.useFakeTimers();
+  const { rerender, container } = render(withLoadedSettings(<DailyTest />), {
+    wrapper: MemoryRouter,
+  });
+  const board = () => screen.getByRole('grid').parentElement!;
+  const e2 = { pointerId: 1, clientX: 450, clientY: 650 };
+  const e4 = { ...e2, clientY: 450 };
+  const dragPawn = () => {
+    // jsdom has no layout or pointer capture.
+    board().getBoundingClientRect = () => new DOMRect(0, 0, 800, 800);
+    board().setPointerCapture = vi.fn();
+    fireEvent.pointerDown(board(), e2);
+    fireEvent.pointerMove(board(), e4);
+  };
+
+  dragPawn();
+  expect(container.querySelector('.board-piece-dragged')).toBeInTheDocument();
+  const onRetry = () => rerender(withLoadedSettings(<DailyTest />));
+  rerender(
+    withLoadedSettings(<DailyTest saveFailure={{ busy: false, onRetry }} />),
+  );
+  fireEvent.pointerUp(board(), e4);
+  fireEvent.click(screen.getByText('Try again'));
+  expect(container.querySelector('.board-piece-dragged')).toBeNull();
+  expect(testSquare('e2')).toHaveAccessibleName('e2, white pawn');
+
+  dragPawn();
+  fireEvent.pointerUp(board(), e4);
+  expect(screen.getByRole('status')).toHaveTextContent('Correct');
+});
