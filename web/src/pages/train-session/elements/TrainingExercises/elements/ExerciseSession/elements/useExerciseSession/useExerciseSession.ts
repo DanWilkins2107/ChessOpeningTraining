@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
-import { playMove } from '../../../../../../../../elements/playMove/playMove';
-import { showMove } from '../../../../../../../../elements/showMove/showMove';
+import { playMove } from '../../../../../../../../shared/playMove/playMove';
+import { showMove } from '../../../../../../../../shared/showMove/showMove';
 import type { useExercises } from '../../../../../../../../elements/useExercises/useExercises';
 import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
