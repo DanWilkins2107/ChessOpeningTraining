@@ -1,12 +1,17 @@
 import { useEffect } from 'react';
-import type { KeepRows } from '../KeepRows/KeepRows';
+import type { SetKeptRowIds } from '../SetKeptRowIds/SetKeptRowIds';
 
 // Keep the path to an open folder or an unfinished edit mounted when an
 // ancestor closes. Siblings can unmount without losing the draft.
-export function useKeepRow(id: string, keep: boolean, keepRows?: KeepRows) {
+export function useKeepRow(
+  id: string,
+  keep: boolean,
+  setKeptRowIds?: SetKeptRowIds,
+) {
   useEffect(() => {
-    if (!keep || !keepRows) return;
-    keepRows((rows) => [...rows, id]);
-    return () => keepRows((rows) => rows.filter((row) => row !== id));
-  }, [id, keep, keepRows]);
+    if (!keep || !setKeptRowIds) return;
+    setKeptRowIds((rowIds) => [...rowIds, id]);
+    return () =>
+      setKeptRowIds((rowIds) => rowIds.filter((rowId) => rowId !== id));
+  }, [id, keep, setKeptRowIds]);
 }

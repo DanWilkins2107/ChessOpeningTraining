@@ -1,5 +1,5 @@
 import { useKeepRow } from '../../../../shared/useKeepRow/useKeepRow';
-import type { KeepRows } from '../../../../shared/KeepRows/KeepRows';
+import type { SetKeptRowIds } from '../../../../shared/SetKeptRowIds/SetKeptRowIds';
 import type { MoveTreeFolder } from '../../../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { useState } from 'react';
@@ -9,26 +9,27 @@ export function useChildRows({
   folders,
   moveTrees,
   showRows,
-  keepRows,
-  active,
+  setKeptRowIds,
+  folderNeedsMount,
 }: {
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
-  keepRows?: KeepRows;
+  setKeptRowIds?: SetKeptRowIds;
   id: string;
   showRows: boolean;
-  active: boolean;
+  folderNeedsMount: boolean;
 }) {
-  const [kept, setKept] = useState<string[]>([]);
-  useKeepRow(id, active || kept.length > 0, keepRows);
-  if (!showRows && kept.length === 0)
-    return { subfolders: [], trees: [], setKept };
-  const include = (childId: string) => showRows || kept.includes(childId);
+  const [keptChildIds, setKeptChildIds] = useState<string[]>([]);
+  useKeepRow(id, folderNeedsMount || keptChildIds.length > 0, setKeptRowIds);
+  if (!showRows && keptChildIds.length === 0)
+    return { subfolders: [], trees: [], setKeptChildIds };
+  const include = (childId: string) =>
+    showRows || keptChildIds.includes(childId);
   const subfolders = folders.filter(
     (folder) => folder.parent_id === id && include(folder.id),
   );
   const trees = moveTrees.filter(
     (tree) => tree.folder_id === id && include(tree.id),
   );
-  return { subfolders, trees, setKept };
+  return { subfolders, trees, setKeptChildIds };
 }

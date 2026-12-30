@@ -1,6 +1,6 @@
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
 import { useChildRows } from './elements/useChildRows/useChildRows';
-import type { KeepRows } from '../../shared/KeepRows/KeepRows';
+import type { SetKeptRowIds } from '../../shared/SetKeptRowIds/SetKeptRowIds';
 import { useFolderReveal } from './elements/useFolderReveal/useFolderReveal';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
@@ -18,7 +18,7 @@ import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 type FolderItemProps = {
   folder: MoveTreeFolder;
   hidden?: boolean;
-  keepRows?: KeepRows;
+  setKeptRowIds?: SetKeptRowIds;
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
   refetch: () => Promise<unknown>;
@@ -35,15 +35,17 @@ export function FolderItem(props: FolderItemProps) {
     toggleExpanded,
     showRows,
   } = useFolderReveal(!!props.hidden);
-  const creation = useFolderNaming(expanded, setExpanded);
-  const { edit } = creation;
+  const folderActions = useFolderNaming(expanded, setExpanded);
+  const { edit } = folderActions;
   const rows = useChildRows({
     id,
     folders,
     moveTrees,
     showRows,
-    keepRows: props.keepRows,
-    active: [expanded, edit.editing, creation.naming].some(Boolean),
+    setKeptRowIds: props.setKeptRowIds,
+    folderNeedsMount: [expanded, edit.editing, folderActions.naming].some(
+      Boolean,
+    ),
   });
   const showHeader = !props.hidden || !!edit.editing;
   useSpringOpen(id, expanded, setExpanded);
@@ -57,8 +59,8 @@ export function FolderItem(props: FolderItemProps) {
     openNaming,
     closeNaming,
     toggleNaming,
-  } = creation;
-  const { subfolders, trees, setKept } = rows;
+  } = folderActions;
+  const { subfolders, trees, setKeptChildIds } = rows;
   const { rowClass, itemClass } = useFolderDropClasses(id, expanded);
 
   async function itemCreated() {
@@ -133,7 +135,7 @@ export function FolderItem(props: FolderItemProps) {
             <FolderItem
               key={folder.id}
               hidden={!showRows}
-              keepRows={setKept}
+              setKeptRowIds={setKeptChildIds}
               folder={folder}
               folders={folders}
               moveTrees={moveTrees}
@@ -143,7 +145,7 @@ export function FolderItem(props: FolderItemProps) {
           {trees.map((moveTree) => (
             <MoveTreeItem
               key={moveTree.id}
-              keepRows={setKept}
+              setKeptRowIds={setKeptChildIds}
               moveTree={moveTree}
               refetch={refetch}
             />
