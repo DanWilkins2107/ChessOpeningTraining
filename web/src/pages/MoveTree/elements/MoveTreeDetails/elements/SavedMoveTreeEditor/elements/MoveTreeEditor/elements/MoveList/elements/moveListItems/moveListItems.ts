@@ -28,8 +28,8 @@ type InlineToken =
 type MoveListItem =
   | MoveRow
   | CommentItem
-  | { kind: 'rows'; items: MoveListItem[] }
-  | { kind: 'inline'; tokens: InlineToken[] };
+  | { kind: 'rows'; node: MoveNode; items: MoveListItem[] }
+  | { kind: 'inline'; node: MoveNode; tokens: InlineToken[] };
 
 // Sidelines nested deeper than this are written inline, as PGN text, so they
 // don't indent off the side of the panel.
@@ -89,8 +89,12 @@ function sideline(
   depth: number,
 ): MoveListItem {
   return depth > ROW_DEPTH
-    ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
-    : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
+    ? { kind: 'inline', node: nodes[0], tokens: inlineTokens(nodes, line, ply) }
+    : {
+        kind: 'rows',
+        node: nodes[0],
+        items: lineRows(nodes, line, ply, depth),
+      };
 }
 
 function lineRows(
