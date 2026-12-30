@@ -12,45 +12,60 @@ type EngineStatusProps =
       searching: boolean;
     };
 
+function statusDetails(props: EngineStatusProps) {
+  if ('downloadPercent' in props) {
+    const label = 'Downloading engine';
+    return {
+      score: `${props.downloadPercent}%`,
+      blackAhead: false,
+      label,
+      progress: props.downloadPercent,
+      searching: false,
+      trackProps: {
+        role: 'progressbar',
+        'aria-label': label,
+        'aria-valuenow': props.downloadPercent,
+      },
+    };
+  }
+
+  const { score, depth, maxDepth, searching } = props;
+  return {
+    score: formatScore(score),
+    blackAhead: !isWhiteAhead(score),
+    label: (
+      <>
+        Depth <strong>{depth}</strong>
+        {maxDepth !== null && `/${maxDepth}`}
+      </>
+    ),
+    progress: maxDepth === null ? 100 : (100 * depth) / maxDepth,
+    searching,
+    trackProps: {},
+  };
+}
+
 export function EngineStatus(props: EngineStatusProps) {
-  const downloading = 'downloadPercent' in props;
-  const progress = downloading
-    ? props.downloadPercent
-    : props.maxDepth === null
-      ? 100
-      : (100 * props.depth) / props.maxDepth;
+  const { score, blackAhead, label, progress, searching, trackProps } =
+    statusDetails(props);
 
   return (
     <div className="engine-status">
       <span
         className={
-          downloading || isWhiteAhead(props.score)
-            ? 'engine-status-score'
-            : 'engine-status-score engine-status-score-black'
+          blackAhead
+            ? 'engine-status-score engine-status-score-black'
+            : 'engine-status-score'
         }
       >
-        {downloading ? `${progress}%` : formatScore(props.score)}
+        {score}
       </span>
       <div className="engine-status-progress">
-        <span className="engine-status-depth">
-          {downloading ? (
-            'Downloading engine'
-          ) : (
-            <>
-              Depth <strong>{props.depth}</strong>
-              {props.maxDepth !== null && `/${props.maxDepth}`}
-            </>
-          )}
-        </span>
-        <div
-          className="engine-status-track"
-          role={downloading ? 'progressbar' : undefined}
-          aria-label={downloading ? 'Downloading engine' : undefined}
-          aria-valuenow={downloading ? progress : undefined}
-        >
+        <span className="engine-status-depth">{label}</span>
+        <div className="engine-status-track" {...trackProps}>
           <div
             className={
-              !downloading && props.searching
+              searching
                 ? 'engine-status-fill engine-status-fill-searching'
                 : 'engine-status-fill'
             }
