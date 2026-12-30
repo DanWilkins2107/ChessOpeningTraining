@@ -1,6 +1,6 @@
 import process from 'node:process';
 import config from '../../stryker.config.json' with { type: 'json' };
-import { mutationFiles, splitFiles } from './shard.js';
+import { mutationFiles, splitFiles } from './shard.ts';
 
 const shardIndex = Number(process.env.SHARD_INDEX);
 const shardCount = Number(process.env.SHARD_COUNT);

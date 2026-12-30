@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, it } from 'vitest';
-import { mutationFiles, splitFiles } from './shard.js';
+import { mutationFiles, splitFiles } from './shard.ts';
 
 it('assigns every mutation target once, without test or constants files', () => {
   const files = mutationFiles();
