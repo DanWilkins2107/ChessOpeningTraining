@@ -1,0 +1,61 @@
+name: Mutation shards
+
+on: workflow_call
+
+permissions:
+  contents: read
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      # Stops outgoing connections taking the test Supabase stack's ports
+      # (supabase/.env.test) before it starts.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54621,54622,54624
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run email:build
+
+      - run: npx playwright install --with-deps chromium
+      - run: npm run mutation -- meta/mutation/stryker.config.js
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ strategy.job-total }}
+
+      # Stryker writes JSON before failing the 100% threshold.
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: mutation-${{ matrix.shard }}
+          path: reports/mutation/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+
+  report:
+    needs: shard
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: mutation-*
+          path: reports/mutation
+          merge-multiple: true
+      - run: node meta/mutation/report.js
+        env:
+          SHARD_COUNT: 4
