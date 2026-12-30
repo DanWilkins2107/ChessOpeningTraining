@@ -26,8 +26,14 @@ function writeBoard(placement: ReturnType<typeof readPlacement>): string {
 
 export function movePiece(fen: string, from: string, to: string): string {
   const placement = readPlacement(fen);
-  placement.set(to, placement.get(from)!);
+  const piece = placement.get(from)!;
   placement.delete(from);
+  if (piece === PIECES.K || piece === PIECES.k) {
+    for (const [square, other] of placement) {
+      if (other === piece) placement.delete(square);
+    }
+  }
+  placement.set(to, piece);
   const board = writeBoard(placement);
   const [, turn, castling] = fen.split(' ');
   // Keep existing rights and allow castling newly enabled by this edit.

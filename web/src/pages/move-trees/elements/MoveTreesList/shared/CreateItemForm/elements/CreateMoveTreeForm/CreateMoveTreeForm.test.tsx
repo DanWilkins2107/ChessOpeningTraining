@@ -264,6 +264,25 @@ it('carries the restored standard position into the FEN field', async () => {
   expect(await savedBody()).not.toHaveProperty('start_fen');
 });
 
+it('keeps only the moved king when two share a colour', async () => {
+  // Given a FEN with two white kings
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/8/R3K2K w - - 0 1');
+  pickRadio('Set up a position');
+
+  // When one king moves to an empty square
+  tapSquare('h1, white king');
+  tapSquare('h2');
+
+  // Then the tree can start with just the white king on h2
+  expect(shownSquare('e1')).toBeInTheDocument();
+  pressCreate();
+  expect(await savedBody()).toMatchObject({
+    start_fen: '4k3/8/8/8/8/8/7K/R7 w - - 0 1',
+  });
+});
+
 it('fixes a FEN with two kings of one colour on the board', async () => {
   // Given a FEN with two white kings and uneven spaces
   typeIn('Name', 'Rook endings');
