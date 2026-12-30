@@ -1,42 +1,12 @@
-import type { MoveNode } from '../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
-import { firstPly } from '../../../../../../shared/firstPly/firstPly';
-import { moveNumberText } from '../../../../../../shared/moveNumberText/moveNumberText';
+import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import { firstPly } from '../../../../shared/firstPly/firstPly';
+import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import type { InlineToken } from '../../shared/InlineToken/InlineToken';
+import type { ListedMove } from '../../shared/ListedMove/ListedMove';
+import type { MoveListItem } from '../../shared/MoveListItem/MoveListItem';
 
-// label names the move with its number, "2. Nf3" or "1... c5", for screen
-// readers.
-type ListedMove = {
-  san: string;
-  line: string[];
-  label: string;
-  comment?: string;
-};
-
-type CommentItem = { kind: 'comment'; move: ListedMove };
-
-type MoveRow = { kind: 'row'; number: number } & (
-  | { white: ListedMove; black?: ListedMove }
-  | { white?: undefined; black: ListedMove }
-);
-
-type InlineToken =
-  | { kind: 'number'; text: string }
-  | { kind: 'move'; move: ListedMove }
-  | CommentItem
-  | { kind: 'openBracket' }
-  | { kind: 'closeBracket' };
-
-type Variation = {
-  node: MoveNode;
-  line: string[];
-  ply: number;
-  depth: number;
-};
-
-type MoveListItem =
-  | MoveRow
-  | CommentItem
-  | (Variation & { kind: 'rows'; items: MoveListItem[] })
-  | (Variation & { kind: 'inline'; tokens: InlineToken[] });
+type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
+type CommentItem = Extract<MoveListItem, { kind: 'comment' }>;
 
 // Sidelines nested deeper than this are written inline, as PGN text, so they
 // don't indent off the side of the panel.

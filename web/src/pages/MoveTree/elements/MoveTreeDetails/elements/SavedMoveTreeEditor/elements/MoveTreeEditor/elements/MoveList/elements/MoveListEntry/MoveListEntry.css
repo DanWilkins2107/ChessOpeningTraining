@@ -1,0 +1,33 @@
+/* Sidelines: the same rows as plain, lighter text, a level further in each
+   time. Only the nested levels get a rule down the side. */
+.move-list-variation {
+  --move-list-number-width: 2.25rem;
+  --move-list-row-background: none;
+  --move-list-row-border: none;
+  --move-list-move-padding: var(--gap-2xs) var(--gap-sm);
+  --move-list-move-weight: 400;
+  --move-list-comment-padding: 0 var(--gap-sm) var(--gap-sm) var(--size-lg);
+
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap-2xs) 0 var(--gap-2xs) var(--size-sm);
+  font-size: var(--text-sm);
+}
+
+.move-list-variation .move-list-variation {
+  margin-left: var(--size-sm);
+  padding: 0;
+  border-left: 2px solid var(--border);
+}
+
+/* Past the deepest row level: PGN text, nested lines in brackets */
+.move-list-variation .move-list-inline {
+  --move-list-move-padding: 0 var(--gap-xs);
+  --move-list-comment-display: inline;
+  --move-list-comment-width: auto;
+  --move-list-comment-padding: 0 var(--gap-xs);
+
+  display: block;
+  padding: var(--gap-2xs) var(--gap-sm);
+  line-height: 1.7;
+}

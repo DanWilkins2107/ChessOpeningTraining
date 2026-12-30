@@ -1,0 +1,28 @@
+.move-list-comment {
+  display: var(--move-list-comment-display);
+  width: var(--move-list-comment-width);
+  padding: var(--move-list-comment-padding);
+  border: none;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.move-list-comment[aria-disabled='true'] {
+  cursor: default;
+}
+
+.move-list-comment:not([aria-disabled='true']):hover {
+  background: var(--accent-surface);
+}
+
+.move-list-comment:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

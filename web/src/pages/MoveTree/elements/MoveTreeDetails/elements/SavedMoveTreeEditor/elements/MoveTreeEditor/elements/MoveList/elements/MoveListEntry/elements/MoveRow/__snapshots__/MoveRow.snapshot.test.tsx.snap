@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a row starting with a black move 1`] = `
+<div>
+  <div
+    class="move-list-row"
+  >
+    <span
+      class="move-list-number"
+    >
+      1
+      .
+    </span>
+    <span
+      class="move-list-gap"
+    >
+      …
+    </span>
+    <button
+      aria-label="1... c5"
+      class="move-list-move"
+      type="button"
+    >
+      c5
+    </button>
+  </div>
+</div>
+`;

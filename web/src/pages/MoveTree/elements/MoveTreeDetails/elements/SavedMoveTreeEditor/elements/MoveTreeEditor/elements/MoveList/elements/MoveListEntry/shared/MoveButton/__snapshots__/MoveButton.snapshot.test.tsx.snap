@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a move 1`] = `
+<div>
+  <button
+    aria-label="1. e4"
+    class="move-list-move"
+    type="button"
+  >
+    e4
+  </button>
+</div>
+`;

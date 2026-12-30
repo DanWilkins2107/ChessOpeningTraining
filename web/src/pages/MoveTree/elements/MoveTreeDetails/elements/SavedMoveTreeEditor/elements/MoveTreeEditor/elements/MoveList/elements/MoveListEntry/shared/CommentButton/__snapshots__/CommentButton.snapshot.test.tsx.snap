@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a comment that cannot be edited 1`] = `
+<div>
+  <button
+    aria-disabled="true"
+    aria-label="Edit comment on 1. e4: Centre"
+    class="move-list-comment"
+    type="button"
+  >
+    Centre
+  </button>
+</div>
+`;

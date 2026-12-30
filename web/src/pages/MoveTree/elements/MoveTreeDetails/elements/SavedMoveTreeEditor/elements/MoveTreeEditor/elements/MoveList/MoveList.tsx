@@ -3,8 +3,13 @@ import { mapMovesToLineArray } from '../../../../../../../../../../shared/mapMov
 import { currentLine } from '../../shared/currentLine/currentLine';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { Moves } from './elements/Moves/Moves';
+import { goToLine } from '../../shared/goToLine/goToLine';
+import { MoveListEntry } from './elements/MoveListEntry/MoveListEntry';
+import { moveListItems } from './elements/moveListItems/moveListItems';
+import { MoveListContext } from './shared/MoveListContext/MoveListContext';
+import { itemKey } from './shared/itemKey/itemKey';
 import { lineKey } from './shared/lineKey/lineKey';
+import './MoveList.css';
 
 type MoveListProps = {
   state: EditorState;
@@ -21,11 +26,32 @@ export function MoveList({
   onEditComment,
 }: MoveListProps) {
   const { tree } = state;
+  const canEditComments = onEditComment !== undefined;
   const [buttons] = useState(() => new Map<string, HTMLButtonElement>());
-  const actions = useRef({ setState, onEditComment });
+
+  // Entries call the latest handlers through this, so new ones don't redraw
+  // the list.
+  const handlers = useRef({ setState, onEditComment });
   useLayoutEffect(() => {
-    actions.current = { setState, onEditComment };
+    handlers.current = { setState, onEditComment };
   }, [setState, onEditComment]);
+
+  const context = useMemo(
+    () => ({
+      goTo: (line: string[]) =>
+        handlers.current.setState((current) => goToLine(current, line)),
+      editComment: (line: string[]) => handlers.current.onEditComment?.(line),
+      canEditComments,
+      registerButton: (line: string[], button: HTMLButtonElement) => {
+        buttons.set(lineKey(line), button);
+        return () => {
+          buttons.delete(lineKey(line));
+        };
+      },
+    }),
+    [buttons, canEditComments],
+  );
+
   const currentKey = lineKey(currentLine(state));
   // Changes when moves do but not when a comment does, so typing one doesn't
   // scroll the page.
@@ -34,8 +60,8 @@ export function MoveList({
     [tree],
   );
 
-  // Selection belongs to the two affected buttons. An edit can also move
-  // the selected move to a new row without changing its line.
+  // Marks the current move without redrawing the list. Runs on edits too, as
+  // they can give the move a new button.
   useLayoutEffect(() => {
     const button = buttons.get(currentKey);
     button?.setAttribute('aria-current', 'true');
@@ -46,13 +72,18 @@ export function MoveList({
     buttons.get(currentKey)?.scrollIntoView({ block: 'nearest' });
   }, [buttons, currentKey, movesKey]);
 
+  // Memoized so stepping, which leaves the tree alone, skips every entry.
+  const entries = useMemo(
+    () =>
+      moveListItems(tree, startFen).map((item) => (
+        <MoveListEntry key={itemKey(item)} item={item} />
+      )),
+    [tree, startFen],
+  );
+
   return (
-    <Moves
-      source={tree}
-      startFen={startFen}
-      buttons={buttons}
-      actions={actions}
-      canEditComments={!!onEditComment}
-    />
+    <MoveListContext value={context}>
+      <div className="move-list">{entries}</div>
+    </MoveListContext>
   );
 }

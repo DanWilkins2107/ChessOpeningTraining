@@ -1,0 +1,15 @@
+/* Entries read these, and .move-list-variation changes them for sidelines */
+.move-list {
+  --move-list-number-width: 2.5rem;
+  --move-list-row-background: var(--surface-muted);
+  --move-list-row-border: 1px solid var(--surface-raised);
+  --move-list-move-padding: var(--gap-xs) var(--gap-sm);
+  --move-list-move-weight: 600;
+  --move-list-comment-display: block;
+  --move-list-comment-width: 100%;
+  --move-list-comment-padding: var(--gap-sm) var(--gap-sm) var(--gap-sm)
+    var(--move-list-number-width);
+
+  display: flex;
+  flex-direction: column;
+}
