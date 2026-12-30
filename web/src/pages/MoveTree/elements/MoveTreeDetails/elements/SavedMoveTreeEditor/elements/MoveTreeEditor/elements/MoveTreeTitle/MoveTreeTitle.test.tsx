@@ -2,22 +2,22 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
 import { pickFromRowMenu } from '../../../../../../../../../../tests-shared/pickFromRowMenu';
+import { withDataRouter } from '../../../../../../../../tests-shared/withDataRouter';
 import { MoveTreeTitle } from './MoveTreeTitle';
 
 const titleMenu = () =>
   screen.getByRole('button', { name: 'More actions for Italian' });
 
 function renderTitle() {
-  render(
-    withQueryClient(
-      <MoveTreeTitle
-        id="e5f6"
-        name="Italian"
-        onDeleted={() => Promise.resolve()}
-        refetch={() => Promise.resolve()}
-      />,
-    ),
+  const { element } = withDataRouter(
+    <MoveTreeTitle
+      id="e5f6"
+      name="Italian"
+      stopCountingAsUnsaved={() => {}}
+      refetch={() => Promise.resolve()}
+    />,
   );
+  render(withQueryClient(element));
 }
 
 it('swaps the title for a rename form, and back on cancel', () => {

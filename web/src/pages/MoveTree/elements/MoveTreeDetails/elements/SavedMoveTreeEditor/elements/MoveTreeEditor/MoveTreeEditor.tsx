@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router-dom';
-import { MOVE_TREES_ROUTE_PATH } from '../../../../../../../move-trees/router.constants';
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
@@ -40,7 +38,6 @@ export function MoveTreeEditor({
   fetchVersion,
   refetch,
 }: MoveTreeEditorProps) {
-  const navigate = useNavigate();
   const { name, side, start_fen: startFen } = moveTree;
   const {
     state,
@@ -82,10 +79,7 @@ export function MoveTreeEditor({
             id={id}
             name={name}
             refetch={refetch}
-            onDeleted={async () => {
-              stopCountingAsUnsaved();
-              await navigate(MOVE_TREES_ROUTE_PATH, { replace: true });
-            }}
+            stopCountingAsUnsaved={stopCountingAsUnsaved}
           />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <EditorBoard

@@ -1,14 +1,14 @@
-import { ConfirmDelete } from '../../../../../../../../../../shared/ConfirmDelete/ConfirmDelete';
 import { MoveTreeMenu } from '../../../../../../../../../../shared/MoveTreeMenu/MoveTreeMenu';
 import { useRowEdit } from '../../../../../../../../../../shared/useRowEdit/useRowEdit';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
+import { DeleteOpenTree } from './elements/DeleteOpenTree/DeleteOpenTree';
 import { TitleName } from './elements/TitleName/TitleName';
 import './MoveTreeTitle.css';
 
 type MoveTreeTitleProps = {
   id: string;
   name: string;
-  onDeleted: () => Promise<unknown>;
+  stopCountingAsUnsaved: () => void;
   refetch: () => Promise<unknown>;
 };
 
@@ -16,17 +16,16 @@ export function MoveTreeTitle({
   id,
   name,
   refetch,
-  onDeleted,
+  stopCountingAsUnsaved,
 }: MoveTreeTitleProps) {
   const { editing, editJustClosed, startEdit, closeEdit } = useRowEdit();
 
   if (editing === 'delete')
     return (
-      <ConfirmDelete
-        table="move_trees"
+      <DeleteOpenTree
         id={id}
         name={name}
-        onDeleted={onDeleted}
+        stopCountingAsUnsaved={stopCountingAsUnsaved}
         onClose={closeEdit}
       />
     );
