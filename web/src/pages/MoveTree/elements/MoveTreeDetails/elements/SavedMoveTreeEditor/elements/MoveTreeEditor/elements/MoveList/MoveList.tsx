@@ -1,4 +1,12 @@
-import { useEffect, useRef } from 'react';
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { mapMovesToLineArray } from '../../../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { currentLine } from '../../shared/currentLine/currentLine';
 import type { EditorState } from '../../shared/EditorState/EditorState';
@@ -47,26 +55,74 @@ export function MoveList({
   onEditComment,
 }: MoveListProps) {
   const { tree } = state;
-  const currentMove = useRef<HTMLButtonElement>(null);
+  const [buttons] = useState(() => new Map<string, HTMLButtonElement>());
+  const actions = useRef({ setState, onEditComment });
+  useLayoutEffect(() => {
+    actions.current = { setState, onEditComment };
+  }, [setState, onEditComment]);
   const currentKey = lineKey(currentLine(state));
   // Changes when moves do but not when a comment does, so typing one doesn't
   // scroll the page.
-  const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
+  const movesKey = useMemo(
+    () => mapMovesToLineArray(tree).map(lineKey).join(),
+    [tree],
+  );
+
+  // Selection belongs to the two affected buttons. An edit can also move
+  // the selected move to a new row without changing its line.
+  useLayoutEffect(() => {
+    const button = buttons.get(currentKey);
+    button?.setAttribute('aria-current', 'true');
+    return () => button?.removeAttribute('aria-current');
+  }, [buttons, currentKey, tree, startFen]);
 
   useEffect(() => {
-    currentMove.current?.scrollIntoView({ block: 'nearest' });
-  }, [currentKey, movesKey]);
+    buttons.get(currentKey)?.scrollIntoView({ block: 'nearest' });
+  }, [buttons, currentKey, movesKey]);
 
+  return (
+    <Moves
+      tree={tree}
+      startFen={startFen}
+      buttons={buttons}
+      actions={actions}
+      editable={!!onEditComment}
+    />
+  );
+}
+
+type MovesProps = {
+  tree: EditorState['tree'];
+  startFen?: string | null;
+  buttons: Map<string, HTMLButtonElement>;
+  actions: RefObject<Pick<MoveListProps, 'setState' | 'onEditComment'>>;
+  editable: boolean;
+};
+
+const Moves = memo(function Moves({
+  tree,
+  startFen,
+  buttons,
+  actions,
+  editable,
+}: MovesProps) {
   const moveButton = ({ san, line, label }: ListedMove) => {
-    const isCurrent = lineKey(line) === currentKey;
+    const key = lineKey(line);
     return (
       <button
         type="button"
-        ref={isCurrent ? currentMove : undefined}
+        ref={(button) => {
+          if (!button) return;
+          buttons.set(key, button);
+          return () => {
+            buttons.delete(key);
+          };
+        }}
         className="move-list-move"
         aria-label={label}
-        aria-current={isCurrent ? 'true' : undefined}
-        onClick={() => setState((current) => goToLine(current, line))}
+        onClick={() =>
+          actions.current.setState((current) => goToLine(current, line))
+        }
       >
         {san}
       </button>
@@ -78,8 +134,8 @@ export function MoveList({
       type="button"
       className="move-list-comment"
       aria-label={`Edit comment on ${label}: ${comment}`}
-      aria-disabled={onEditComment ? undefined : true}
-      onClick={() => onEditComment?.(line)}
+      aria-disabled={editable ? undefined : true}
+      onClick={() => actions.current.onEditComment?.(line)}
     >
       {comment}
     </button>
@@ -138,4 +194,4 @@ export function MoveList({
   return (
     <div className="move-list">{moveListItems(tree, startFen).map(item)}</div>
   );
-}
+});
