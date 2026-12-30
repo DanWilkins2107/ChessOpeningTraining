@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
-
-export type KeepRows = Dispatch<SetStateAction<string[]>>;
+import type { KeepRows } from '../KeepRows/KeepRows';
 
 // Keep the path to an open folder or an unfinished edit mounted when an
 // ancestor closes. Siblings can unmount without losing the draft.

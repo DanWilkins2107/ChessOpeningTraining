@@ -1,5 +1,5 @@
 import { useKeepRow } from '../../shared/useKeepRow/useKeepRow';
-import type { KeepRows } from '../../shared/useKeepRow/useKeepRow';
+import type { KeepRows } from '../../shared/KeepRows/KeepRows';
 import { useId, useState } from 'react';
 import { useFolderReveal } from './elements/useFolderReveal/useFolderReveal';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';

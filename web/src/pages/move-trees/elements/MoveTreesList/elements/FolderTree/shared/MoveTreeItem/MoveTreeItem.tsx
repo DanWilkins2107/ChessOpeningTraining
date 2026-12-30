@@ -1,5 +1,5 @@
 import { useKeepRow } from '../useKeepRow/useKeepRow';
-import type { KeepRows } from '../useKeepRow/useKeepRow';
+import type { KeepRows } from '../KeepRows/KeepRows';
 import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
