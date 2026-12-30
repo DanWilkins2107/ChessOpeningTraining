@@ -1,4 +1,4 @@
-import type { TrainedMove } from '../../../../../../../../../../shared/TrainedMove/TrainedMove';
+import type { TrainedMove } from '../TrainedMove/TrainedMove';
 import './FoundMoves.css';
 
 type FoundMovesProps = { results: TrainedMove[]; left: number };

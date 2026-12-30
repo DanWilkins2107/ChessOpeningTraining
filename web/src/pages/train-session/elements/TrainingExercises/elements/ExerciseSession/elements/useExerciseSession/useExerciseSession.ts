@@ -8,7 +8,7 @@ import { currentQuestion } from '../../../../../../../../shared/currentQuestion/
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
-import { isSplit } from '../../shared/isSplit/isSplit';
+import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;

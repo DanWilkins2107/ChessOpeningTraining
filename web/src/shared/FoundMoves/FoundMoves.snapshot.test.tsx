@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { normaliseStartFen } from '../../../../../../../../../../shared/normaliseStartFen/normaliseStartFen';
+import { normaliseStartFen } from '../normaliseStartFen/normaliseStartFen';
 import { FoundMoves } from './FoundMoves';
 
 describe('FoundMoves', () => {
