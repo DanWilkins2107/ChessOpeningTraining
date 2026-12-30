@@ -1,19 +1,22 @@
-﻿.move-trees-card.status-line {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--gap-sm);
-  padding: var(--gap-md);
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
+.status-line .home-card {
+  justify-content: center;
 }
 
-.status-line .folder-tile,
-.status-line:hover {
-  color: var(--accent);
-  text-decoration: none;
+.status-line .home-card-heading {
+  max-width: calc(100% - 5rem);
 }
 
-.status-line .folder-chevron {
-  margin-left: auto;
+.status-line .home-card-actions {
+  position: static;
+}
+
+.status-line .home-card-action::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.status-line .home-card-action:hover {
+  transform: none;
+  text-decoration: underline;
 }
