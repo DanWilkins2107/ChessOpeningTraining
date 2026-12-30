@@ -24,9 +24,9 @@ export function useTestLines(lines: ExercisePlay[], paused: boolean) {
     [heldMoves, play],
   );
 
-  const continueAfter = (delayMs: number, answered: ExercisePlay) => {
+  const continueAfter = (delayMs: number, playAfterAnswer: ExercisePlay) => {
     setTimeout(() => {
-      if (answered.toPlay.length === 0) {
+      if (playAfterAnswer.toPlay.length === 0) {
         setLinesDone(linesDone + 1);
         // Keep the final position and feedback behind the completion dialog.
         if (linesDone + 1 === lines.length) return;
