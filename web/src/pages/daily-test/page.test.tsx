@@ -190,6 +190,23 @@ it('rejects repeats and reveals only the remaining split replies', () => {
   );
 });
 
+it('shows the last reply without grading any of the split moves', () => {
+  giveUpLine(STUB_LINES[0]);
+  for (const to of ['e5', 'e6', 'c5']) {
+    playSquares(to === 'c5' ? 'c7' : 'e7', to);
+    wait(700);
+  }
+
+  fireEvent.click(giveUpButton());
+
+  expect(screen.getByRole('status')).toHaveTextContent('The move was c6');
+  const list = screen.getByRole('list', { name: 'Moves in this split' });
+  expect(list).toHaveTextContent('e5e6c5c6');
+  for (const move of list.children) {
+    expect(move).toHaveAttribute('data-state', 'found');
+  }
+});
+
 it('accepts own split moves in any order, then asks for the opponent move', () => {
   STUB_LINES.slice(0, 3).forEach(giveUpLine);
   expect(screen.getByText('Find your 3 moves')).toBeInTheDocument();
