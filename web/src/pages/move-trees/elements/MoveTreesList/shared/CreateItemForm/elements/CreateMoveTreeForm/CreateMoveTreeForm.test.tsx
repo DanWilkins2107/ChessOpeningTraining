@@ -246,6 +246,24 @@ it('carries a position between the board and the FEN', async () => {
   expect(await savedBody()).toMatchObject({ start_fen: withRook });
 });
 
+it('carries the restored standard position into the FEN field', async () => {
+  // Given a pawn moved from its starting square
+  typeIn('Name', 'Dutch');
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  tapSquare('e4');
+
+  // When the pawn moves back and the FEN is shown
+  tapSquare('e4, white pawn');
+  tapSquare('e2');
+  pickRadio('Use a FEN');
+
+  // Then the full FEN is shown and the tree saves with the default start
+  expect(screen.getByLabelText('FEN')).toHaveValue(START_FEN);
+  pressCreate();
+  expect(await savedBody()).not.toHaveProperty('start_fen');
+});
+
 it('fixes a FEN with two kings of one colour on the board', async () => {
   // Given a FEN with two white kings and uneven spaces
   typeIn('Name', 'Rook endings');

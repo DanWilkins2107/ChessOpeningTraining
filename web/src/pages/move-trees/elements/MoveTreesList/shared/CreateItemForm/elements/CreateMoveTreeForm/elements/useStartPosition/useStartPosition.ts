@@ -28,7 +28,7 @@ export function useStartPosition() {
     },
     setUp: (next: string) => {
       setCustomFen(next);
-      setFen(next === STANDARD_FEN ? '' : next);
+      setFen(next);
       setProblem(undefined);
     },
     typeFen: (typed: string) => {
@@ -39,9 +39,9 @@ export function useStartPosition() {
     },
     // Whether a tree can start here. If not, the problem says why.
     checkCanStart: () => {
-      const found = startFenError(chosenFen);
-      setProblem(found);
-      return found === undefined;
+      const validationError = startFenError(chosenFen);
+      setProblem(validationError);
+      return validationError === undefined;
     },
     // Undefined is the standard start. Only for a position that passes
     // checkCanStart.
