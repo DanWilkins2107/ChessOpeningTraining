@@ -3,41 +3,54 @@ import { formatScore } from '../../../../shared/formatScore/formatScore';
 import { isWhiteAhead } from '../../../../shared/isWhiteAhead/isWhiteAhead';
 import './EngineStatus.css';
 
-type EngineStatusProps = {
-  score: EngineScore;
-  depth: number;
-  maxDepth: number | null;
-  searching: boolean;
-};
+type EngineStatusProps =
+  | { downloadPercent: number }
+  | {
+      score: EngineScore;
+      depth: number;
+      maxDepth: number | null;
+      searching: boolean;
+    };
 
-export function EngineStatus({
-  score,
-  depth,
-  maxDepth,
-  searching,
-}: EngineStatusProps) {
-  const progress = maxDepth === null ? 100 : (100 * depth) / maxDepth;
+export function EngineStatus(props: EngineStatusProps) {
+  const downloading = 'downloadPercent' in props;
+  const progress = downloading
+    ? props.downloadPercent
+    : props.maxDepth === null
+      ? 100
+      : (100 * props.depth) / props.maxDepth;
 
   return (
     <div className="engine-status">
       <span
         className={
-          isWhiteAhead(score)
+          downloading || isWhiteAhead(props.score)
             ? 'engine-status-score'
             : 'engine-status-score engine-status-score-black'
         }
       >
-        {formatScore(score)}
+        {downloading ? `${progress}%` : formatScore(props.score)}
       </span>
       <div className="engine-status-progress">
         <span className="engine-status-depth">
-          Depth <strong>{depth}</strong>
-          {maxDepth !== null && `/${maxDepth}`}
+          {downloading ? (
+            'Downloading engine'
+          ) : (
+            <>
+              Depth <strong>{props.depth}</strong>
+              {props.maxDepth !== null && `/${props.maxDepth}`}
+            </>
+          )}
         </span>
-        <div className="engine-status-track">
+        <div
+          className="engine-status-track"
+          role={downloading ? 'progressbar' : undefined}
+          aria-label={downloading ? 'Downloading engine' : undefined}
+          aria-valuenow={downloading ? progress : undefined}
+        >
           <div
             className={
-              searching
+              !downloading && props.searching
                 ? 'engine-status-fill engine-status-fill-searching'
                 : 'engine-status-fill'
             }

@@ -52,3 +52,15 @@ it('puts the score in the colour of whoever is ahead', () => {
   rerender(status(-34));
   expect(screen.getByText('-0.34')).toHaveClass('engine-status-score-black');
 });
+
+it('shows the same download percentage in the score box and progress bar', () => {
+  const { container } = render(<EngineStatus downloadPercent={65} />);
+
+  expect(screen.getByText('65%')).toBeInTheDocument();
+  expect(screen.getByText('Downloading engine')).toBeInTheDocument();
+  expect(screen.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuenow',
+    '65',
+  );
+  expect(statusFill(container)).toHaveStyle({ width: '65%' });
+});
