@@ -1,12 +1,17 @@
 import { globSync, statSync } from 'node:fs';
 import config from '../../stryker.config.json' with { type: 'json' };
 
-export function mutationFiles() {
-  const [include, ...exclusions] = config.mutate;
-  const files = globSync(include, {
-    exclude: exclusions.map((pattern) => pattern.slice(1)),
-  });
-  return files.map((file) => file.replaceAll('\\', '/')).sort();
+export function mutationFiles(patterns = config.mutate) {
+  const files = new Set();
+  // Stryker applies patterns in order, so later patterns can re-include files.
+  for (const pattern of patterns) {
+    const exclude = pattern.startsWith('!');
+    for (const file of globSync(exclude ? pattern.slice(1) : pattern)) {
+      if (exclude) files.delete(file);
+      else files.add(file);
+    }
+  }
+  return [...files].map((file) => file.replaceAll('\\', '/')).sort();
 }
 
 export function splitFiles(files, count) {

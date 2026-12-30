@@ -79,3 +79,8 @@ it('fails on missing results but lists later survivors', () => {
   expect(result.stdout).toContain('source1.ts:7:2 Survived');
   expect(result.stdout).not.toContain('Mutation score');
 });
+
+it('applies overlapping includes and exclusions in order', () => {
+  const file = 'web/src/main.tsx';
+  expect(mutationFiles([file, file, '!' + file, file])).toEqual([file]);
+});

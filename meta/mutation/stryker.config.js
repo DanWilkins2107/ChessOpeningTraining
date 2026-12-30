@@ -10,6 +10,7 @@ if (!mutate?.length)
 
 export default {
   ...config,
+  plugins: ['@stryker-mutator/vitest-runner'],
   mutate,
   reporters: ['progress', 'json'],
   jsonReporter: { fileName: `reports/mutation/shard-${index}.json` },
