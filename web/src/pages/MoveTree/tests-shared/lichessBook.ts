@@ -20,7 +20,7 @@ export function stubLichessBook(
 ): MockInstance<typeof fetch> {
   // mock-reason: Lichess is a live third party. Its data changes, it limits
   // how often it's asked, and it can't be made to fail or stall on demand.
-  return vi.spyOn(window, 'fetch').mockImplementation(async (input) => {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
     const { searchParams } = new URL(String(input));
     return replyTo(searchParams.get('fen')!.split(' ')[0]!)();
   });

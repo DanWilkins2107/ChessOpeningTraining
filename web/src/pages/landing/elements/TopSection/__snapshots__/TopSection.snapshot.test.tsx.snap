@@ -28,6 +28,7 @@ exports[`TopSection > matches snapshot 1`] = `
     </div>
     <div
       class="card-pile"
+      data-ready="false"
       inert=""
     >
       <div
