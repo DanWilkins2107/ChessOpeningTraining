@@ -1,4 +1,4 @@
-import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
+import type { ExercisePlay } from '../ExercisePlay/ExercisePlay';
 
 export const isSplit = ({ type }: ExercisePlay) =>
   type === 'split' || type === 'ownSplit';
