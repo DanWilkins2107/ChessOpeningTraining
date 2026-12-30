@@ -76,7 +76,7 @@ export function MoveList({
       startFen={startFen}
       buttons={buttons}
       actions={actions}
-      editable={!!onEditComment}
+      canEditComments={!!onEditComment}
     />
   );
 }
@@ -86,7 +86,7 @@ type MovesProps = {
   startFen?: string | null;
   buttons: Map<string, HTMLButtonElement>;
   actions: RefObject<Pick<MoveListProps, 'setState' | 'onEditComment'>>;
-  editable: boolean;
+  canEditComments: boolean;
 };
 
 const Moves = memo(function MoveBranch({
@@ -94,7 +94,7 @@ const Moves = memo(function MoveBranch({
   startFen,
   buttons,
   actions,
-  editable,
+  canEditComments,
 }: MovesProps) {
   const moveButton = ({ san, line, label }: ListedMove) => {
     const key = lineKey(line);
@@ -123,7 +123,7 @@ const Moves = memo(function MoveBranch({
       type="button"
       className="move-list-comment"
       aria-label={`Edit comment on ${label}: ${comment}`}
-      aria-disabled={editable ? undefined : true}
+      aria-disabled={canEditComments ? undefined : true}
       onClick={() => actions.current.onEditComment?.(line)}
     >
       {comment}
@@ -177,7 +177,7 @@ const Moves = memo(function MoveBranch({
         source={entry}
         buttons={buttons}
         actions={actions}
-        editable={editable}
+        canEditComments={canEditComments}
       />
     );
   };
@@ -195,11 +195,11 @@ const Moves = memo(function MoveBranch({
       {source.tokens.map(token)}
     </div>
   );
-}, sameMoves);
+}, areMovesPropsEqual);
 
-function sameMoves(previous: MovesProps, next: MovesProps) {
+function areMovesPropsEqual(previous: MovesProps, next: MovesProps) {
   if (
-    previous.editable !== next.editable ||
+    previous.canEditComments !== next.canEditComments ||
     previous.startFen !== next.startFen ||
     previous.buttons !== next.buttons ||
     previous.actions !== next.actions
