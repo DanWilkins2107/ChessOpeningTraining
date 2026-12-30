@@ -4,13 +4,13 @@ import process from 'node:process';
 let detected = 0;
 let survived = 0;
 let uncovered = 0;
-const count = Number(process.env.SHARD_COUNT);
-if (!Number.isInteger(count) || count < 1)
+const shardCount = Number(process.env.SHARD_COUNT);
+if (!Number.isInteger(shardCount) || shardCount < 1)
   throw new Error('Invalid shard count');
 
-for (let index = 0; index < count; index++) {
+for (let shardIndex = 0; shardIndex < shardCount; shardIndex++) {
   try {
-    const path = `reports/mutation/shard-${index}.json`;
+    const path = `reports/mutation/shard-${shardIndex}.json`;
     const report = JSON.parse(readFileSync(path, 'utf8'));
     for (const [file, { mutants }] of Object.entries(report.files)) {
       for (const mutant of mutants) {
@@ -21,12 +21,12 @@ for (let index = 0; index < count; index++) {
         else uncovered++;
         const { line, column } = location.start;
         console.log(
-          `${file}:${line}:${column} ${status} ${mutatorName} #${index}/${mutant.id} -> ${JSON.stringify(replacement)}`,
+          `${file}:${line}:${column} ${status} ${mutatorName} #${shardIndex}/${mutant.id} -> ${JSON.stringify(replacement)}`,
         );
       }
     }
   } catch (error) {
-    console.error(`Incomplete mutation report for shard ${index}`, error);
+    console.error(`Incomplete mutation report for shard ${shardIndex}`, error);
     process.exitCode = 1;
   }
 }

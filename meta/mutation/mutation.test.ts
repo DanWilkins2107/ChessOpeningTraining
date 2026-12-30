@@ -18,11 +18,11 @@ it('assigns every mutation target once, without test or constants files', () => 
   expect(shards.flat().sort()).toEqual(files);
 });
 
-function report(...shards: (string[] | null)[]) {
+function runReportWithShardStatuses(...shards: (string[] | null)[]) {
   const cwd = mkdtempSync(path.join(tmpdir(), 'mutation-report-'));
   try {
     mkdirSync(path.join(cwd, 'reports/mutation'), { recursive: true });
-    shards.forEach((statuses, index) => {
+    shards.forEach((statuses, shardIndex) => {
       if (!statuses) return;
       const mutants = statuses.map((status, id) => ({
         id,
@@ -31,9 +31,9 @@ function report(...shards: (string[] | null)[]) {
         replacement: 'false',
         location: { start: { line: 7, column: 2 } },
       }));
-      const files = { [`source${index}.ts`]: { mutants } };
+      const files = { [`source${shardIndex}.ts`]: { mutants } };
       writeFileSync(
-        path.join(cwd, `reports/mutation/shard-${index}.json`),
+        path.join(cwd, `reports/mutation/shard-${shardIndex}.json`),
         JSON.stringify({ files }),
       );
     });
@@ -52,7 +52,10 @@ function report(...shards: (string[] | null)[]) {
 }
 
 it('weights by mutant count and prints misses from every shard', () => {
-  const result = report(['Killed', 'Survived', 'Timeout'], ['NoCoverage']);
+  const result = runReportWithShardStatuses(
+    ['Killed', 'Survived', 'Timeout'],
+    ['NoCoverage'],
+  );
   expect(result.status).toBe(1);
   expect(result.stdout).toContain(
     'source0.ts:7:2 Survived BooleanLiteral #0/1 -> "false"',
@@ -64,7 +67,7 @@ it('weights by mutant count and prints misses from every shard', () => {
 });
 
 it('passes at 100% with Stryker exclusions', () => {
-  const result = report(
+  const result = runReportWithShardStatuses(
     ['Killed', 'Ignored'],
     ['Timeout', 'CompileError', 'RuntimeError'],
   );
@@ -73,7 +76,7 @@ it('passes at 100% with Stryker exclusions', () => {
 });
 
 it('fails on missing results but lists later survivors', () => {
-  const result = report(null, ['Survived']);
+  const result = runReportWithShardStatuses(null, ['Survived']);
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('Incomplete mutation report for shard 0');
   expect(result.stdout).toContain('source1.ts:7:2 Survived');

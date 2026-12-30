@@ -14,12 +14,12 @@ export function mutationFiles(patterns = config.mutate) {
   return [...files].map((file) => file.replaceAll('\\', '/')).sort();
 }
 
-export function splitFiles(files, count) {
-  const shards = Array.from({ length: count }, () => []);
+export function splitFiles(files, shardCount) {
+  const shards = Array.from({ length: shardCount }, () => []);
   // Source size approximates mutant count. Spread large files across runners.
   files
     .map((file) => ({ file, size: statSync(file).size }))
     .sort((a, b) => b.size - a.size)
-    .forEach(({ file }, index) => shards[index % count].push(file));
+    .forEach(({ file }, index) => shards[index % shardCount].push(file));
   return shards;
 }
