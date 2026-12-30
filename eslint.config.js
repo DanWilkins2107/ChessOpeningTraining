@@ -5,31 +5,37 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import prettier from 'eslint-config-prettier';
 
+function propsBinding([props]) {
+  if (props?.type !== 'ObjectPattern') return props;
+  return props.properties.find((p) => p.type === 'RestElement')?.argument;
+}
+
+function isComponent(node) {
+  const name = node.id?.name ?? node.parent.id?.name;
+  return /^[A-Z]/.test(name);
+}
+
 const noPropPresence = {
   create(context) {
     function checkComponent(node) {
-      const name = node.id?.name ?? node.parent.id?.name;
-      if (!name || !/^[A-Z]/.test(name)) return;
-
-      const [props] = node.params;
-      const binding =
-        props?.type === 'ObjectPattern'
-          ? props.properties.find((p) => p.type === 'RestElement')?.argument
-          : props;
+      if (!isComponent(node)) return;
+      const binding = propsBinding(node.params);
       if (binding?.type !== 'Identifier') return;
 
       const variable = context.sourceCode
         .getDeclaredVariables(node)
         .find((v) => v.identifiers.includes(binding));
-      for (const { identifier } of variable?.references ?? []) {
-        const { parent } = identifier;
-        if (parent.operator === 'in' && parent.right === identifier) {
-          context.report({
-            node: parent,
-            message:
-              'Use separate components instead of testing which props were passed.',
-          });
-        }
+      variable?.references.forEach(checkReference);
+    }
+
+    function checkReference({ identifier }) {
+      const { parent } = identifier;
+      if (parent.operator === 'in' && parent.right === identifier) {
+        context.report({
+          node: parent,
+          message:
+            'Use separate components instead of testing which props were passed.',
+        });
       }
     }
 
