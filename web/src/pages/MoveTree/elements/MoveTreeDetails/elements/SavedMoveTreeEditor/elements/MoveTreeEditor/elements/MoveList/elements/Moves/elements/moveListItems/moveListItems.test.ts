@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
-import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../tests-shared/startPosition';
-import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
-import { deepSidelines } from '../../../../../../../../../../tests-shared/deepSidelines';
+import { move } from '../../../../../../../../../../../../../../tests-shared/moveNode';
+import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../../../../../tests-shared/startPosition';
+import type { MoveNode } from '../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
+import { deepSidelines } from '../../../../../../../../../../../../tests-shared/deepSidelines';
 import { moveListItems } from './moveListItems';
 
 type MoveListItem = ReturnType<typeof moveListItems>[number];
