@@ -1,22 +1,6 @@
-import { linePosition } from '../../../../../../../../shared/linePosition/linePosition';
+import { pattern } from '../../../../shared/pattern/pattern';
 
-const pattern = (
-  name: string,
-  text: string,
-  fen: string,
-  move: string,
-  movedTo: string,
-  attackedSquares: string[],
-) => ({
-  name,
-  text,
-  before: linePosition([], fen),
-  after: linePosition([move], fen),
-  movedTo,
-  attackedSquares,
-});
-
-export const PATTERNS = [
+export const NEW_TO_CHESS_PATTERNS = [
   pattern(
     'Learn Openings',
     'The best move is for the knight to attack the pawn.',
