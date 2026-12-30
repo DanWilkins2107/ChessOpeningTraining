@@ -1,5 +1,5 @@
 import { Chess } from 'chess.ts';
-import { possibleCastling } from '../../../../shared/possibleCastling/possibleCastling';
+import { castlingWithKingAndRookHome } from '../../../../shared/castlingWithKingAndRookHome/castlingWithKingAndRookHome';
 import { readPlacement } from '../../../../../../../../../../../../shared/readPlacement/readPlacement';
 
 // By side to move: where the other side's pawn lands after moving two squares,
@@ -33,7 +33,7 @@ export function tidyStartFen(typed: string): string {
     .fen()
     .split(' ');
   const placement = readPlacement(board);
-  const possible = possibleCastling(board).filter((right) =>
+  const possible = castlingWithKingAndRookHome(board).filter((right) =>
     castling.includes(right),
   );
   return [

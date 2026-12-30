@@ -7,8 +7,7 @@ const CASTLING_PIECES = Object.entries({
   q: { e8: 'black king', a8: 'black rook' },
 });
 
-/** The castling, as FEN letters, whose king and rook are both at home. */
-export function possibleCastling(fen: string): string[] {
+export function castlingWithKingAndRookHome(fen: string): string[] {
   const placement = readPlacement(fen);
   return CASTLING_PIECES.filter(([, pieces]) =>
     Object.entries(pieces).every(

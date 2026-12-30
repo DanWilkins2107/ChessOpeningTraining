@@ -1,6 +1,6 @@
 import { boardAxes } from '../../../../../../../../../../../../shared/boardAxes/boardAxes';
 import { PIECES } from '../../../../../../../../../../../../shared/pieces/pieces.constants';
-import { possibleCastling } from '../../../../shared/possibleCastling/possibleCastling';
+import { castlingWithKingAndRookHome } from '../../../../shared/castlingWithKingAndRookHome/castlingWithKingAndRookHome';
 import { readPlacement } from '../../../../../../../../../../../../shared/readPlacement/readPlacement';
 import { Side } from '../../../../../../../../../../../../shared/Side/Side';
 
@@ -35,10 +35,10 @@ export function movePiece(fen: string, from: string, to: string): string {
   placement.set(to, piece);
   const board = writeBoard(placement);
   const [, turn, castling] = fen.split(' ');
-  // Keep existing rights and allow castling newly enabled by this edit.
-  const before = possibleCastling(fen);
-  const rights = possibleCastling(board).filter(
-    (right) => castling.includes(right) || !before.includes(right),
+  const castlingPossibleBeforeMove = castlingWithKingAndRookHome(fen);
+  const rights = castlingWithKingAndRookHome(board).filter(
+    (right) =>
+      castling.includes(right) || !castlingPossibleBeforeMove.includes(right),
   );
   return [board, turn, rights.join('') || '-', '-', '0', '1'].join(' ');
 }

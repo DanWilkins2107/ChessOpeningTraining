@@ -37,7 +37,6 @@ export function useStartPosition() {
       // Not loaded, as chess.ts throws on two kings of one colour.
       if (isSaveableFen(typed)) setCustomFen(typed.trim().replace(/\s+/g, ' '));
     },
-    // Whether a tree can start here. If not, the problem says why.
     checkCanStart: () => {
       const validationError = startFenError(chosenFen);
       setProblem(validationError);
