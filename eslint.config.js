@@ -29,6 +29,8 @@ export default tseslint.config(
       '.stryker-tmp',
       'supabase/database.types.ts',
       'web/public/stockfish',
+      'android',
+      'ios',
     ],
   },
   {
