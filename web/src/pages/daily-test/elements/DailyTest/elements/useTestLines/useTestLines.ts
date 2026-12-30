@@ -1,72 +1,82 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.ts';
 import type { PartialMove } from 'chess.ts';
-import { Side } from '../../../../../../shared/Side/Side';
+import { playMove } from '../../../../../../elements/playMove/playMove';
+import { showMove } from '../../../../../../elements/showMove/showMove';
+import { currentQuestion } from '../../../../../../shared/currentQuestion/currentQuestion';
+import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
+import { isSplit } from '../../../../../../shared/isSplit/isSplit';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
-import type { TestLine } from '../../shared/TestLine/TestLine';
 
-const IDLE: LineFeedbackProps = {
-  tone: 'idle',
-  text: 'Play the move from your move tree.',
-};
-
-const REPLY_DELAY_MS = 600;
-// Longer, to leave time to read the move.
+const REPLY_DELAY_MS = 700;
 const REVEALED_REPLY_DELAY_MS = 1500;
 
-export function useTestLines(lines: TestLine[]) {
+export function useTestLines(lines: ExercisePlay[]) {
   const [linesDone, setLinesDone] = useState(0);
+  const [play, setPlay] = useState(lines[0]);
+  const [feedback, setFeedback] = useState<LineFeedbackProps>();
+  const [heldMoves, setHeldMoves] = useState<string[]>();
   const finished = linesDone === lines.length;
-  // The last line stays on the board once the test is finished.
-  const line = lines[finished ? linesDone - 1 : linesDone];
+  const asking = !finished && !heldMoves;
+  const moves = useMemo(
+    () => heldMoves ?? currentQuestion(play)!.position,
+    [heldMoves, play],
+  );
 
-  const [ply, setPly] = useState(line.startPly);
-  const [feedback, setFeedback] = useState(IDLE);
-  const moves = useMemo(() => line.moves.slice(0, ply), [line, ply]);
-  const asking = !finished && ply % 2 === (line.side === Side.White ? 0 : 1);
+  useEffect(() => {
+    if (!heldMoves || finished) return;
+    const timer = setTimeout(
+      () => {
+        if (play.toPlay.length === 0) {
+          setLinesDone(linesDone + 1);
+          // Keep the final position and feedback behind the completion dialog.
+          if (linesDone + 1 === lines.length) return;
+          setPlay(lines[linesDone + 1]);
+        }
+        setHeldMoves(undefined);
+        setFeedback(undefined);
+      },
+      feedback?.tone === 'revealed' ? REVEALED_REPLY_DELAY_MS : REPLY_DELAY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [heldMoves, finished, play, lines, linesDone, feedback]);
 
-  const advance = (moveFeedback: LineFeedbackProps, delayMs: number) => {
-    setFeedback(moveFeedback);
-    setPly(ply + 1);
-    setTimeout(() => {
-      if (ply + 2 < line.moves.length) {
-        setPly(ply + 2);
-        setFeedback(IDLE);
-        return;
-      }
-      setLinesDone(linesDone + 1);
-      // The last line's final position and feedback stay.
-      if (linesDone + 1 === lines.length) return;
-      setPly(lines[linesDone + 1].startPly);
-      setFeedback(IDLE);
-    }, delayMs);
-  };
-
-  const play = (move: PartialMove) => {
-    // The board and the give up button stay live while the reply is on its way,
-    // so that they keep keyboard focus.
+  const onMove = (move: PartialMove) => {
     if (!asking) return;
-    const chess = new Chess();
+    const chess = new Chess(play.startFen);
     for (const san of moves) chess.move(san);
     // The board only hands over legal moves.
     const { san } = chess.move(move)!;
-    if (san === line.moves[ply]) {
-      advance({ tone: 'right', text: 'Correct' }, REPLY_DELAY_MS);
-    } else {
-      setFeedback({
-        tone: 'wrong',
-        text: 'Wrong move, try again',
-      });
+    const answer = playMove(play, san);
+    setPlay(answer.play);
+    switch (answer.answer) {
+      case 'right':
+        setHeldMoves([...moves, san]);
+        setFeedback({ tone: 'right', text: 'Correct' });
+        break;
+      case 'wrong':
+        setFeedback({ tone: 'wrong', text: 'Wrong move, try again' });
+        break;
+      case 'repeat':
+        setFeedback({ tone: 'idle', text: "You've already found " + san });
+        break;
     }
   };
 
   const giveUp = () => {
     if (!asking) return;
-    advance(
-      { tone: 'revealed', text: `The move was ${line.moves[ply]}` },
-      REVEALED_REPLY_DELAY_MS,
-    );
+    const { play: next, scored } = showMove(play);
+    const names = scored.map(({ path }) => path.at(-1));
+    setPlay(next);
+    setHeldMoves(isSplit(play) ? moves : scored[0].path);
+    setFeedback({
+      tone: 'revealed',
+      text:
+        names.length === 1
+          ? 'The move was ' + names[0]
+          : 'The moves were ' + names.join(', '),
+    });
   };
 
-  return { linesDone, finished, line, moves, asking, feedback, play, giveUp };
+  return { linesDone, finished, play, moves, asking, feedback, onMove, giveUp };
 }

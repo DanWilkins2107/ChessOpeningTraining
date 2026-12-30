@@ -1,7 +1,9 @@
-import type { TrainedMove } from '../TrainedMove/TrainedMove';
 import './FoundMoves.css';
 
-type FoundMovesProps = { results: TrainedMove[]; left: number };
+type FoundMovesProps = {
+  results: { path: string[]; correct?: boolean }[];
+  left: number;
+};
 
 export function FoundMoves({ results, left }: FoundMovesProps) {
   return (
@@ -10,10 +12,14 @@ export function FoundMoves({ results, left }: FoundMovesProps) {
         <li
           key={path.join(' ')}
           className="found-move"
-          data-state={correct ? 'right' : 'missed'}
+          data-state={
+            correct === undefined ? 'found' : correct ? 'right' : 'missed'
+          }
         >
           {path.at(-1)}
-          {!correct && <span className="found-move-note"> missed</span>}
+          {correct === false && (
+            <span className="found-move-note"> missed</span>
+          )}
         </li>
       ))}
       {Array.from({ length: left }, (_, i) => (
