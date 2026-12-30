@@ -185,6 +185,7 @@ it('fades the ghost out where it was dropped', async () => {
 it('drops a move tree beside one in a folder, into that folder', () => {
   // Given Scotch is lifted
   const { onDrop } = renderTree();
+  fireEvent.click(screen.getByRole('button', { name: 'London' }));
   pick('Scotch');
 
   // When it is let go over the upper half of Jobava, in London
@@ -288,6 +289,7 @@ it('reorders folders among folders', () => {
 it('drops a folder beside a subfolder, into the folder that holds it', () => {
   // Given Caro-Kann is lifted
   const { onDrop } = renderTree();
+  fireEvent.click(screen.getByRole('button', { name: 'London' }));
   pick('Caro-Kann');
 
   // When it is let go over the lower half of Sidelines, in London
@@ -304,6 +306,7 @@ it('drops a folder beside a subfolder, into the folder that holds it', () => {
 it('never drops a folder inside itself', () => {
   // Given London is lifted over Caro-Kann
   const { onDrop } = renderTree();
+  fireEvent.click(screen.getByRole('button', { name: 'London' }));
   pick('London');
   hover('Caro-Kann', LOWER);
 
