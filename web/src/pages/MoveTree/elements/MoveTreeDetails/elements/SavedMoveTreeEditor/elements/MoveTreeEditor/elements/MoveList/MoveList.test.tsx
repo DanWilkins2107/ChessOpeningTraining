@@ -341,3 +341,83 @@ it.each([
   // Then it is still the same button
   expect(screen.getByRole('button', { name })).toBe(button);
 });
+
+it('steps without reading the tree again and uses the latest click handlers', () => {
+  let reads = 0;
+  const tree = [
+    {
+      san: 'e4',
+      comment: 'Centre',
+      get children() {
+        reads++;
+        return TREE[0].children;
+      },
+    },
+  ];
+  const { rerender } = render(
+    <MoveList
+      state={editorState(tree, ['e4'])}
+      setState={() => {}}
+      onEditComment={() => {}}
+    />,
+  );
+  const initialReads = reads;
+  const setState = vi.fn();
+  const edit = vi.fn();
+
+  rerender(
+    <MoveList
+      state={editorState(tree, ['e4', 'c5'])}
+      setState={setState}
+      onEditComment={edit}
+    />,
+  );
+
+  expect(reads).toBe(initialReads);
+  expect(screen.getByRole('button', { current: true })).toHaveTextContent('c5');
+  fireEvent.click(screen.getByRole('button', { name: '1. e4' }));
+  expect(setState).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole('button', { name: /Edit comment/ }));
+  expect(edit).toHaveBeenCalledWith(['e4']);
+});
+
+it('keeps the selection when a comment splits the row and skips untouched variations', () => {
+  let reads = 0;
+  const side = {
+    san: 'd4',
+    children: [move('d5')],
+    get comment() {
+      reads++;
+      return 'Queen pawn';
+    },
+  };
+  const list = (comment?: string) => (
+    <MoveList
+      state={editorState(
+        [{ ...move('e4', move('e5')), comment }, side],
+        ['e4', 'e5'],
+      )}
+      setState={() => {}}
+    />
+  );
+  const { rerender } = render(list());
+  const initialReads = reads;
+
+  rerender(list('Centre'));
+
+  expect(reads).toBe(initialReads);
+  expect(screen.getByRole('button', { current: true })).toHaveTextContent('e5');
+  expect(screen.getByText('Centre')).toBeInTheDocument();
+});
+
+it('disables a cached comment when editing locks', () => {
+  const state = editorState([{ ...move('e4'), comment: 'Centre' }], []);
+  const { rerender } = render(
+    <MoveList state={state} setState={() => {}} onEditComment={() => {}} />,
+  );
+  rerender(<MoveList state={state} setState={() => {}} />);
+  expect(screen.getByRole('button', { name: /Edit comment/ })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
+});
