@@ -3,8 +3,12 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { setReducedMotion } from '../../../../tests-shared/setReducedMotion';
 import { wait } from '../../../../tests-shared/playBoard';
 import {
+  demoSquare,
+  setUpDemo,
+  tearDownDemo,
+} from '../../tests-shared/demoSection';
+import {
   disconnect,
-  fakeIntersectionObserver,
   observe,
   observerCreated,
   reportOnScreen,
@@ -15,17 +19,8 @@ const FULL_TREE = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'Nxe5'];
 // One for each move, and one for the board going back to the split.
 const GROWING_STEPS = FULL_TREE.length + 1;
 
-beforeEach(() => {
-  vi.useFakeTimers();
-  setReducedMotion(false);
-  fakeIntersectionObserver();
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-  vi.clearAllMocks();
-});
+beforeEach(setUpDemo);
+afterEach(tearDownDemo);
 
 const tree = () => screen.getByRole('img', { name: /^A move tree/ });
 
@@ -40,9 +35,6 @@ const runSteps = (steps: number) => {
   for (let step = 0; step < steps; step += 1)
     act(() => vi.advanceTimersToNextTimer());
 };
-
-const demoSquare = (name: string) =>
-  screen.getByRole('gridcell', { name: new RegExp(`^${name}`), hidden: true });
 
 it('waits at the first move until the board is well on screen', () => {
   // Given the section below the screen
@@ -146,13 +138,13 @@ it('keeps to the finished tree with reduced motion', () => {
   // Given reduced motion
   setReducedMotion(true);
 
-  // When the section comes on screen
+  // When the section is shown
   render(<MoveTreeSection />);
-  reportOnScreen(1);
 
-  // Then the tree is already built, and never starts again
+  // Then the tree is already built, and nothing will start it again
   expect(litMoves()).toEqual(FULL_TREE);
   expect(currentMoves()).toEqual([]);
+  expect(observe).not.toHaveBeenCalled();
   expect(vi.getTimerCount()).toBe(0);
 });
 

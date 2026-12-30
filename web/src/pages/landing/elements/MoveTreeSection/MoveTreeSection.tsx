@@ -1,15 +1,13 @@
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { Side } from '../../../../shared/Side/Side';
-import { useInView } from '../../shared/useInView/useInView';
 import { GrowingTree } from './elements/GrowingTree/GrowingTree';
 import { useGrowth } from './elements/useGrowth/useGrowth';
 import { EXAMPLE_MOVES } from './shared/exampleMoves/exampleMoves.constants';
 import './MoveTreeSection.css';
 
 export function MoveTreeSection() {
-  const { ref, seen } = useInView<HTMLDivElement>();
-  const { movesInTree, lineIndexes, finished } = useGrowth(seen);
+  const { growOnceInView, movesInTree, lineIndexes, finished } = useGrowth();
 
   return (
     <section className="move-tree-section">
@@ -21,7 +19,7 @@ export function MoveTreeSection() {
         </p>
       </div>
       {/* Only a picture of the board, so nothing in it takes focus. */}
-      <div ref={ref} className="move-tree-section-board" inert>
+      <div ref={growOnceInView} className="move-tree-section-board" inert>
         <Board
           position={linePosition(lineIndexes.map((i) => EXAMPLE_MOVES[i].san))}
           orientation={Side.White}

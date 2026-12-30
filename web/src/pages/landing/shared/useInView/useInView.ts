@@ -1,29 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-
-const MIN_SHARE_ON_SCREEN = 0.4;
+import { onceInView } from '../onceInView/onceInView';
 
 // Turns true the first time the element is well on screen, and stays true.
 export function useInView<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (
-          !entries.some(
-            (entry) => entry.intersectionRatio >= MIN_SHARE_ON_SCREEN,
-          )
-        )
-          return;
-        setSeen(true);
-        observer.disconnect();
-      },
-      { threshold: MIN_SHARE_ON_SCREEN },
-    );
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, []);
+  useEffect(() => onceInView(ref.current!, () => setSeen(true)), []);
 
   return { ref, seen };
 }
