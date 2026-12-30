@@ -14,7 +14,7 @@ const endgame = {
   start_fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1',
 };
 
-async function readyMadeTree(tree: typeof endgame) {
+async function insertReadyMadeTree(tree: typeof endgame) {
   const id = `test-${crypto.randomUUID()}`;
   const readyMadeTrees = admin.from('ready_made_move_trees');
   const { error } = await readyMadeTrees.insert({ id, ...tree });
@@ -58,7 +58,7 @@ async function errorsRecordedFor(id: string) {
 
 it('adds the picked move tree at the top level on sign up', async () => {
   // Given a ready-made move tree
-  const treeId = await readyMadeTree(endgame);
+  const treeId = await insertReadyMadeTree(endgame);
 
   // When someone signs up having picked it
   const id = await signUpWith({ picked_move_tree_id: treeId });
@@ -70,7 +70,7 @@ it('adds the picked move tree at the top level on sign up', async () => {
 
 it('still signs them up when the move tree cannot be added, and records why', async () => {
   // Given a ready-made move tree that move_trees refuses
-  const treeId = await readyMadeTree({ ...endgame, side: 'red' });
+  const treeId = await insertReadyMadeTree({ ...endgame, side: 'red' });
 
   // When someone signs up having picked it
   const id = await signUpWith({ picked_move_tree_id: treeId });

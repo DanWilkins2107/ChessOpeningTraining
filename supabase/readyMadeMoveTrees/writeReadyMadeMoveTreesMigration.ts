@@ -16,11 +16,11 @@ const rows = [...module.OPENINGS, ...module.ENDGAMES].map(
     JSON.stringify({ id, name, side, moves, start_fen: startFen }),
 );
 
-const lastNumber = Math.max(
+const lastMigrationNumber = Math.max(
   ...readdirSync(MIGRATIONS).map((file) => Number.parseInt(file, 10)),
 );
-const number = String(lastNumber + 1).padStart(4, '0');
-const file = `${MIGRATIONS}/${number}_update_ready_made_move_trees.sql`;
+const nextMigrationNumber = String(lastMigrationNumber + 1).padStart(4, '0');
+const file = `${MIGRATIONS}/${nextMigrationNumber}_update_ready_made_move_trees.sql`;
 
 writeFileSync(
   file,
