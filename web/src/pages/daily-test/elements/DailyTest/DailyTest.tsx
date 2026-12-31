@@ -10,8 +10,17 @@ import { STUB_LINES } from './elements/stubLines/stubLines.constants';
 import { useTestLines } from './elements/useTestLines/useTestLines';
 
 export function DailyTest() {
-  const { linesDone, finished, play, moves, asking, feedback, onMove, giveUp } =
-    useTestLines(STUB_LINES);
+  const {
+    linesDone,
+    finished,
+    play,
+    missedPaths,
+    moves,
+    asking,
+    feedback,
+    onMove,
+    giveUp,
+  } = useTestLines(STUB_LINES);
   const { animatePieces, showMoveHints } = useBoardSettings();
   const position = useMemo(
     () => linePosition(moves, play.startFen),
@@ -36,6 +45,7 @@ export function DailyTest() {
         prompt={
           <LinePrompt
             play={play}
+            missedPaths={missedPaths}
             moves={moves}
             asking={asking}
             feedback={feedback}

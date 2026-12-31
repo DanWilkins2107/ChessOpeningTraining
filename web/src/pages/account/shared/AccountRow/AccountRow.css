@@ -1,9 +1,13 @@
 .account-row {
   display: flex;
+  min-height: var(--size-2xl);
+}
+
+.account-row > * {
+  display: flex;
   align-items: center;
   gap: var(--gap-md);
   width: 100%;
-  min-height: var(--size-2xl);
   padding: 0 var(--gap-md);
   border: 0;
   background: transparent;
@@ -19,18 +23,18 @@
   border-top: 1px solid var(--border);
 }
 
-.account-row:hover {
+.account-row > :hover {
   background: var(--accent-surface);
 }
 
-.account-row-danger {
+.account-row-danger > * {
   color: var(--danger);
 }
 
-.account-row-danger:hover {
+.account-row-danger > :hover {
   background: var(--danger-surface);
 }
 
-.account-row:focus-visible {
+.account-row > :focus-visible {
   outline-offset: -2px;
 }
