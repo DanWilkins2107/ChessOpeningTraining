@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
 import { Modal } from '../../../../../../../../../../../../shared/Modal/Modal';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import { useFocusOnOpen } from './elements/useFocusOnOpen/useFocusOnOpen';
-import { MIN_SAVING_MS } from './LeaveDialog.constants';
+import { useSaveThenLeave } from './elements/useSaveThenLeave/useSaveThenLeave';
 import './LeaveDialog.css';
 
 const TEXT = {
@@ -30,28 +30,9 @@ type LeaveDialogProps = {
 };
 
 export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
-  const [status, setStatus] = useState<keyof typeof TEXT>('saving');
-  const [attempt, setAttempt] = useState(1);
+  const { status, retry } = useSaveThenLeave(saveNow, onLeave);
   const dialog = useRef<HTMLDialogElement>(null);
   const keepEditing = useFocusOnOpen();
-
-  useEffect(() => {
-    let ended = false;
-    const minimum = new Promise((done) => setTimeout(done, MIN_SAVING_MS));
-    void Promise.all([saveNow(), minimum]).then(([result]) => {
-      if (ended) return;
-      if (result === 'saved') onLeave();
-      else setStatus(result === 'conflict' ? 'conflict' : 'failed');
-    });
-    return () => {
-      ended = true;
-    };
-  }, [saveNow, onLeave, attempt]);
-
-  const retry = () => {
-    setStatus('saving');
-    setAttempt(attempt + 1);
-  };
 
   const { title, detail } = TEXT[status];
   const canRetry = status === 'failed';
