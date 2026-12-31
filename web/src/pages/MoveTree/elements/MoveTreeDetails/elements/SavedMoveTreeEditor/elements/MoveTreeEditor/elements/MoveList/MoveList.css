@@ -1,5 +1,6 @@
 .move-list {
   --move-list-number-width: 2.5rem;
+  --move-list-rule-width: 2px;
 
   display: flex;
   flex-direction: column;
@@ -87,19 +88,19 @@
 }
 
 /* Sidelines: the same rows as plain, lighter text, a level further in each
-   time. Only the nested levels get a rule down the side. */
+   time, with a rule down the side. */
 .move-list-variation {
   display: flex;
   flex-direction: column;
   margin-left: var(--size-sm);
-  border-left: 2px solid var(--border);
+  border-left: var(--move-list-rule-width) solid var(--border);
   font-size: var(--text-sm);
 }
 
 .move-list > .move-list-variation {
-  margin: 0;
-  padding: var(--gap-2xs) 0 var(--gap-2xs) var(--size-sm);
-  border-left: none;
+  /* The rule's width comes out of the margin, so the moves start at --size-sm */
+  margin-left: calc(var(--size-sm) - var(--move-list-rule-width));
+  padding-block: var(--gap-2xs);
 }
 
 .move-list-variation .move-list-row {
