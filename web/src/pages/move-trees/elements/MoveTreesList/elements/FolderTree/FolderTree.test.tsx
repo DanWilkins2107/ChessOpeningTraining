@@ -1,4 +1,5 @@
 import { authUserQuery } from '../../../../../../shared/authUserQuery/authUserQuery';
+import type { SavedMoveTrees } from '../../../../../../shared/SavedMoveTrees/SavedMoveTrees';
 import { buildUser } from '../../../../../../tests-shared/buildUser';
 import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -14,6 +15,16 @@ beforeEach(() => {
   // jsdom has no pointer capture.
   HTMLElement.prototype.setPointerCapture = vi.fn();
 });
+
+// Never stale, or the signed-in user is refetched and lost mid-test.
+function lastingClient(savedMoveTrees: SavedMoveTrees) {
+  const client = new QueryClient({
+    defaultOptions: { queries: { staleTime: Infinity } },
+  });
+  client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
+  client.setQueryData([SAVED_MOVE_TREES_QUERY_KEY, 'user'], savedMoveTrees);
+  return client;
+}
 
 it.each([
   { place: 'at the top level', folder_id: null, dropRows: 0 },
@@ -56,11 +67,7 @@ it('keeps the folder batch and new trees across collapse without treating moves 
     }),
   );
   const moved = buildMoveTreeSummary({ id: 'existing', name: 'Existing' });
-  const client = new QueryClient({
-    defaultOptions: { queries: { staleTime: Infinity } },
-  });
-  client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
-  client.setQueryData([SAVED_MOVE_TREES_QUERY_KEY, 'user'], {
+  const client = lastingClient({
     folders,
     move_trees: [...trees, moved],
   });
@@ -95,4 +102,94 @@ it('keeps the folder batch and new trees across collapse without treating moves 
   expect(screen.queryByText(/Show more/)).toBeNull();
   expect(screen.getAllByText('New line')).toHaveLength(1);
   expect(screen.getByText('Existing')).toBeInTheDocument();
+});
+
+it("keeps a subfolder's batch when it and its parent close and reopen", async () => {
+  // Given a subfolder showing its second batch
+  const client = lastingClient({
+    folders: [
+      buildMoveTreeFolder({ id: 'parent', name: 'Parent' }),
+      buildMoveTreeFolder({ id: 'sub', name: 'Sub', parent_id: 'parent' }),
+    ],
+    move_trees: Array.from({ length: 41 }, (_, i) =>
+      buildMoveTreeSummary({
+        id: String(i),
+        name: 'Line ' + i,
+        folder_id: 'sub',
+      }),
+    ),
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <FolderTree>{null}</FolderTree>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  const toggle = (name: string) =>
+    fireEvent.click(screen.getByRole('button', { name }));
+  toggle('Parent');
+  toggle('Sub');
+  fireEvent.click(screen.getByText('Show more (20 of 41 shown)'));
+
+  // When the subfolder closes, then its parent, and both reopen
+  toggle('Sub');
+  await waitFor(() => expect(screen.queryByText('Line 0')).toBeNull());
+  toggle('Parent');
+  await waitFor(() => expect(screen.queryByText('Sub')).toBeNull());
+  toggle('Parent');
+  toggle('Sub');
+
+  // Then the second batch still shows
+  expect(screen.getByText('Line 39')).toBeInTheDocument();
+  expect(screen.getByText('Show more (40 of 41 shown)')).toBeInTheDocument();
+});
+
+it('focuses the first new tree after each Show more', () => {
+  // Given two more batches to show, the last of which removes the button
+  const client = savedMoveTreesClient({
+    folders: [],
+    move_trees: Array.from({ length: 41 }, (_, i) =>
+      buildMoveTreeSummary({ id: String(i), name: 'Line ' + i }),
+    ),
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <FolderTree>{null}</FolderTree>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+
+  // When each is shown, then its first tree has focus
+  fireEvent.click(screen.getByText('Show more (20 of 41 shown)'));
+  expect(screen.getByText('Line 20').closest('a')).toHaveFocus();
+  fireEvent.click(screen.getByText('Show more (40 of 41 shown)'));
+  expect(screen.queryByText(/Show more/)).toBeNull();
+  expect(screen.getByText('Line 40').closest('a')).toHaveFocus();
+});
+
+it('shows no button when only new trees are past the batch', async () => {
+  // Given a full first batch
+  const move_trees = Array.from({ length: 20 }, (_, i) =>
+    buildMoveTreeSummary({ id: String(i), name: 'Line ' + i }),
+  );
+  const client = lastingClient({ folders: [], move_trees });
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <FolderTree>{null}</FolderTree>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+
+  // When a tree is created
+  client.setQueryData([SAVED_MOVE_TREES_QUERY_KEY, 'user'], {
+    folders: [],
+    move_trees: [...move_trees, buildMoveTreeSummary({ name: 'New line' })],
+  });
+
+  // Then it shows, with nothing left to reveal
+  expect(await screen.findByText('New line')).toBeInTheDocument();
+  expect(screen.queryByText(/Show more/)).toBeNull();
 });

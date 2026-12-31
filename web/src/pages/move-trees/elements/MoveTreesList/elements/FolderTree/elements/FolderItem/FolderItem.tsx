@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from 'react';
 import { useTreeRows } from '../../../../../../../../shared/useTreeRows/useTreeRows';
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
 import { useChildRows } from './elements/useChildRows/useChildRows';
@@ -18,7 +19,12 @@ import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 
 type FolderItemProps = {
   folder: MoveTreeFolder;
-  initialIds?: ReadonlySet<string>;
+  batches?: {
+    initialIds: ReadonlySet<string>;
+    // By folder ID.
+    limits: Record<string, number>;
+    setLimits: Dispatch<SetStateAction<Record<string, number>>>;
+  };
   hidden?: boolean;
   setKeptRowIds?: SetKeptRowIds;
   folders: MoveTreeFolder[];
@@ -27,7 +33,7 @@ type FolderItemProps = {
 };
 
 export function FolderItem(props: FolderItemProps) {
-  const { folder, folders, moveTrees, refetch } = props;
+  const { folder, folders, moveTrees, refetch, batches } = props;
   const { id, name, parent_id } = folder;
   const {
     childrenId,
@@ -49,7 +55,7 @@ export function FolderItem(props: FolderItemProps) {
       Boolean,
     ),
   });
-  const showHeader = !props.hidden || !!edit.editing;
+  const showHeader = [!props.hidden, edit.editing].some(Boolean);
   useSpringOpen(id, expanded, setExpanded);
   const { editing, editJustClosed, startEdit, closeEdit } = edit;
   const {
@@ -75,7 +81,7 @@ export function FolderItem(props: FolderItemProps) {
         refetch={refetch}
       />
     ),
-    props.initialIds,
+    { ...batches, id },
   );
 
   async function itemCreated() {
@@ -148,7 +154,7 @@ export function FolderItem(props: FolderItemProps) {
           {form}
           {subfolders.map((folder) => (
             <FolderItem
-              initialIds={props.initialIds}
+              batches={batches}
               key={folder.id}
               hidden={!showRows}
               setKeptRowIds={setKeptChildIds}

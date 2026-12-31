@@ -25,6 +25,8 @@ export function FolderTree({ children }: { children: ReactNode }) {
   const [initialIds] = useState(
     () => new Set(savedMoveTrees.move_trees.map(({ id }) => id)),
   );
+  // Kept here because closing a folder unmounts its subfolders.
+  const [limits, setLimits] = useState<Record<string, number>>({});
   const treeRows = useTreeRows(
     moveTrees,
     (moveTree) => (
@@ -34,7 +36,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
         refetch={savedMoveTrees.refetch}
       />
     ),
-    initialIds,
+    { initialIds },
   );
 
   return (
@@ -46,7 +48,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
             {children}
             {folders.map((folder) => (
               <FolderItem
-                initialIds={initialIds}
+                batches={{ initialIds, limits, setLimits }}
                 key={folder.id}
                 folder={folder}
                 folders={savedMoveTrees.folders}
