@@ -1,3 +1,4 @@
+import { useTreeRows } from '../../../../../../../../shared/useTreeRows/useTreeRows';
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
 import { useChildRows } from './elements/useChildRows/useChildRows';
 import type { SetKeptRowIds } from '../../shared/SetKeptRowIds/SetKeptRowIds';
@@ -17,6 +18,7 @@ import { useSpringOpen } from './elements/useSpringOpen/useSpringOpen';
 
 type FolderItemProps = {
   folder: MoveTreeFolder;
+  initialIds?: ReadonlySet<string>;
   hidden?: boolean;
   setKeptRowIds?: SetKeptRowIds;
   folders: MoveTreeFolder[];
@@ -62,6 +64,19 @@ export function FolderItem(props: FolderItemProps) {
   } = folderActions;
   const { subfolders, trees, setKeptChildIds } = rows;
   const { rowClass, itemClass } = useFolderDropClasses(id, expanded);
+
+  const treeRows = useTreeRows(
+    trees,
+    (moveTree) => (
+      <MoveTreeItem
+        key={moveTree.id}
+        setKeptRowIds={setKeptChildIds}
+        moveTree={moveTree}
+        refetch={refetch}
+      />
+    ),
+    props.initialIds,
+  );
 
   async function itemCreated() {
     await refetch();
@@ -133,6 +148,7 @@ export function FolderItem(props: FolderItemProps) {
           {form}
           {subfolders.map((folder) => (
             <FolderItem
+              initialIds={props.initialIds}
               key={folder.id}
               hidden={!showRows}
               setKeptRowIds={setKeptChildIds}
@@ -142,14 +158,7 @@ export function FolderItem(props: FolderItemProps) {
               refetch={refetch}
             />
           ))}
-          {trees.map((moveTree) => (
-            <MoveTreeItem
-              key={moveTree.id}
-              setKeptRowIds={setKeptChildIds}
-              moveTree={moveTree}
-              refetch={refetch}
-            />
-          ))}
+          {treeRows}
         </FolderChildren>
       </Reveal>
       <CreateItemForm

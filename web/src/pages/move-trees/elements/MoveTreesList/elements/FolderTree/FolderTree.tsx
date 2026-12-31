@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useTreeRows } from '../../../../../../shared/useTreeRows/useTreeRows';
+import { useState, type ReactNode } from 'react';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
 import { FolderItem } from './elements/FolderItem/FolderItem';
 import { MoveTreeItem } from './shared/MoveTreeItem/MoveTreeItem';
@@ -21,6 +22,21 @@ export function FolderTree({ children }: { children: ReactNode }) {
     (moveTree) => moveTree.folder_id === null,
   );
 
+  const [initialIds] = useState(
+    () => new Set(savedMoveTrees.move_trees.map(({ id }) => id)),
+  );
+  const treeRows = useTreeRows(
+    moveTrees,
+    (moveTree) => (
+      <MoveTreeItem
+        key={moveTree.id}
+        moveTree={moveTree}
+        refetch={savedMoveTrees.refetch}
+      />
+    ),
+    initialIds,
+  );
+
   return (
     <>
       {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -30,6 +46,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
             {children}
             {folders.map((folder) => (
               <FolderItem
+                initialIds={initialIds}
                 key={folder.id}
                 folder={folder}
                 folders={savedMoveTrees.folders}
@@ -37,13 +54,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
                 refetch={savedMoveTrees.refetch}
               />
             ))}
-            {moveTrees.map((moveTree) => (
-              <MoveTreeItem
-                key={moveTree.id}
-                moveTree={moveTree}
-                refetch={savedMoveTrees.refetch}
-              />
-            ))}
+            {treeRows}
             {moveTrees.length === 0 && <TopLevelDrop />}
           </TreeList>
         </TreeDragProvider>
