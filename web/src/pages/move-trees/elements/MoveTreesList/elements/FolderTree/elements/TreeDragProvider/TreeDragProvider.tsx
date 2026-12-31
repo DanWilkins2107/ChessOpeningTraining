@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
+import { useOnRemoved } from '../../../../../../../../shared/useOnRemoved/useOnRemoved';
 import type { TreeDrag } from '../../shared/TreeDrag/TreeDrag';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
@@ -33,14 +34,10 @@ export function TreeDragProvider({
   const area = useRef<HTMLDivElement>(null);
 
   // Unmounting mid-drag leaves no ghost or grabbing cursor behind.
-  useEffect(
-    () => () => {
-      delete document.body.dataset.treeDragging;
-      document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
-    },
-    // Stryker disable next-line ArrayDeclaration: any constant dependency runs this once.
-    [],
-  );
+  useOnRemoved(() => {
+    delete document.body.dataset.treeDragging;
+    document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
+  });
 
   const heldBy = ({ pointerId }: PointerEvent) =>
     // Another finger neither moves nor drops what this pointer lifted.

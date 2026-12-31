@@ -1,35 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
-import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import { Side } from '../../../../../../shared/Side/Side';
 import { AttackMarks } from './elements/AttackMarks/AttackMarks';
 import { PATTERNS } from './elements/patterns/patterns.constants';
+import { usePatternSteps } from './elements/usePatternSteps/usePatternSteps';
 import './PatternsDemo.css';
 
-const BEFORE_MOVE_MS = 1100;
-const AFTER_MOVE_MS = 3400;
-
 export function PatternsDemo() {
-  const [reducedMotion] = useState(prefersReducedMotion);
-  const [{ index, played }, setStep] = useState({
-    index: 0,
-    played: reducedMotion,
-  });
+  const { index, played } = usePatternSteps(PATTERNS.length);
   const { name, text, before, after, movedTo, attackedSquares } =
     PATTERNS[index];
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = setTimeout(
-      () =>
-        setStep({
-          index: played ? (index + 1) % PATTERNS.length : index,
-          played: !played,
-        }),
-      played ? AFTER_MOVE_MS : BEFORE_MOVE_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [reducedMotion, index, played]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
