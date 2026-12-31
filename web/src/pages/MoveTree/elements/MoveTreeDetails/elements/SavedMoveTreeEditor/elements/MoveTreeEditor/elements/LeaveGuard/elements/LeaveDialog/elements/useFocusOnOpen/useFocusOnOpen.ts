@@ -4,11 +4,11 @@ import { useEffect, useRef } from 'react';
 // its children's, so this runs once Modal has opened. Opening focuses the first
 // button, whatever has autoFocus.
 export function useFocusOnOpen() {
-  const target = useRef<HTMLButtonElement>(null);
+  const buttonToFocus = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    target.current!.focus();
+    buttonToFocus.current!.focus();
   }, []);
 
-  return target;
+  return buttonToFocus;
 }

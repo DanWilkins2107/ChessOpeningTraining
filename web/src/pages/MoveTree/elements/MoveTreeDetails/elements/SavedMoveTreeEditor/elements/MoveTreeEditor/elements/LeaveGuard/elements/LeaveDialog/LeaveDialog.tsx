@@ -32,7 +32,7 @@ type LeaveDialogProps = {
 export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const { status, retry } = useSaveThenLeave(saveNow, onLeave);
   const dialog = useRef<HTMLDialogElement>(null);
-  const keepEditing = useFocusOnOpen();
+  const keepEditingButton = useFocusOnOpen();
 
   const { title, detail } = TEXT[status];
   const canRetry = status === 'failed';
@@ -66,7 +66,7 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
           Leave anyway
         </Button>
         <Button
-          ref={keepEditing}
+          ref={keepEditingButton}
           variant={canRetry ? 'secondary' : 'primary'}
           disabled={false}
           autoFocus={!canRetry}
