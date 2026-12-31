@@ -10,6 +10,7 @@ import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/Exercis
 
 type LinePromptProps = {
   play: ExercisePlay;
+  missedPaths: string[][];
   moves: string[];
   asking: boolean;
   feedback: LineFeedbackProps | undefined;
@@ -18,6 +19,7 @@ type LinePromptProps = {
 
 export function LinePrompt({
   play,
+  missedPaths,
   moves,
   asking,
   feedback,
@@ -30,7 +32,9 @@ export function LinePrompt({
       <MovesSoFar moves={moves} asking={asking} />
       {isSplit(play) && (
         <FoundMoves
-          results={play.done.map((path) => ({ path }))}
+          results={play.done.map((path) =>
+            missedPaths.includes(path) ? { path, correct: false } : { path },
+          )}
           left={play.toPlay.length}
         />
       )}

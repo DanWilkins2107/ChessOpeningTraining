@@ -1,1 +1,1 @@
-export type StartOption = 'standard' | 'fen';
+export type StartOption = 'standard' | 'setup' | 'fen';
