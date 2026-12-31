@@ -13,7 +13,7 @@ exports[`RootLayout > matches snapshot 1`] = `
       <img
         alt=""
         class="page-frame-logo"
-        src="/src/elements/router/shared/PageFrame/logo.svg"
+        src="/logo.svg"
       />
       <span
         class="page-frame-name"

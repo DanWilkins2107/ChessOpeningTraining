@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { ConfirmDelete } from '../../../../shared/ConfirmDelete/ConfirmDelete';
+import { ConfirmDelete } from '../../../../../../../../../../shared/ConfirmDelete/ConfirmDelete';
 import { describeFolderContents } from './elements/describeFolderContents/describeFolderContents';
 import { RenameFolderForm } from './elements/RenameFolderForm/RenameFolderForm';
 import type { MoveTreeFolder } from '../../../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-import type { RowEdit } from '../../../../shared/RowEdit/RowEdit';
+import type { RowEdit } from '../../../../../../../../../../shared/RowEdit/RowEdit';
 
 type FolderEditorProps = {
   editing?: RowEdit;

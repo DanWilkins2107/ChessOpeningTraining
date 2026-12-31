@@ -2,18 +2,24 @@
 
 exports[`AccountActions > matches snapshot 1`] = `
 <div>
-  <button
+  <div
     class="account-row"
-    type="button"
   >
-    Sign out
-  </button>
-  <a
+    <button
+      type="button"
+    >
+      Sign out
+    </button>
+  </div>
+  <div
     class="account-row account-row-danger"
-    data-discover="true"
-    href="/account/delete"
   >
-    Delete account
-  </a>
+    <a
+      data-discover="true"
+      href="/account/delete"
+    >
+      Delete account
+    </a>
+  </div>
 </div>
 `;
