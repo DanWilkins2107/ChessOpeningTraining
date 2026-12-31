@@ -1,6 +1,6 @@
-import { FILES } from '../../../../../../shared/files/files.constants';
+import { boardAxes } from '../../../../../../shared/boardAxes/boardAxes';
 import { readPlacement } from '../../../../../../shared/readPlacement/readPlacement';
-import { Side } from '../../../../../../shared/Side/Side';
+import type { Side } from '../../../../../../shared/Side/Side';
 import './BoardPicture.css';
 
 // Every other file and every other rank. Filled even-odd, the squares where they
@@ -14,7 +14,7 @@ type BoardPictureProps = { placement: string; side: Side };
 // A still picture of a position. Far lighter than a `Board`, so a page can show
 // many at once.
 export function BoardPicture({ placement, side }: BoardPictureProps) {
-  const fromSide = (index: number) => (side === Side.White ? index : 7 - index);
+  const { files, ranks } = boardAxes(side);
 
   return (
     <svg className="board-picture" viewBox="0 0 8 8">
@@ -28,8 +28,8 @@ export function BoardPicture({ placement, side }: BoardPictureProps) {
         <image
           key={square}
           href={image}
-          x={fromSide(FILES.indexOf(square[0]))}
-          y={fromSide(8 - Number(square[1]))}
+          x={files.indexOf(square[0])}
+          y={ranks.indexOf(Number(square[1]))}
           width={1}
           height={1}
         />
