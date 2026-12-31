@@ -1,11 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Captcha > matches snapshot once the widget shows 1`] = `
+exports[`Captcha > matches snapshot once the widget loads 1`] = `
 <div>
   <div
     class="captcha"
     tabindex="-1"
   >
+    <span
+      class="skeleton captcha-backdrop"
+    />
     <div
       id="cf-turnstile"
       style="min-width: 300px; width: 100%; height: 65px;"
@@ -47,11 +50,10 @@ exports[`Captcha > matches snapshot while loading 1`] = `
     <div
       aria-label="Loading security check"
       role="status"
-    >
-      <span
-        class="skeleton captcha-loading"
-      />
-    </div>
+    />
+    <span
+      class="skeleton captcha-backdrop"
+    />
     <div
       id="cf-turnstile"
       style="min-width: 300px; width: 100%; height: 65px;"
