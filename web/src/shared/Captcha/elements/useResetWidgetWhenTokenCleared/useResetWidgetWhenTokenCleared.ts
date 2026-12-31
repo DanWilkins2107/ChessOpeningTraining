@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 
 // Resets the widget when its token is cleared, so that it gives another.
-export function useResetWhenUsed(token: string | undefined) {
+export function useResetWidgetWhenTokenCleared(token: string | undefined) {
   const widget = useRef<TurnstileInstance>(null);
   const passed = useRef(false);
 

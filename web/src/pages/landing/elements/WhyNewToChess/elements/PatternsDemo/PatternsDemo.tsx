@@ -2,11 +2,11 @@ import { Board } from '../../../../../../elements/Board/Board';
 import { Side } from '../../../../../../shared/Side/Side';
 import { AttackMarks } from './elements/AttackMarks/AttackMarks';
 import { PATTERNS } from './elements/patterns/patterns.constants';
-import { usePatternSteps } from './elements/usePatternSteps/usePatternSteps';
+import { usePlayPatternsInTurn } from './elements/usePlayPatternsInTurn/usePlayPatternsInTurn';
 import './PatternsDemo.css';
 
 export function PatternsDemo() {
-  const { index, played } = usePatternSteps(PATTERNS.length);
+  const { index, played } = usePlayPatternsInTurn(PATTERNS.length);
   const { name, text, before, after, movedTo, attackedSquares } =
     PATTERNS[index];
 

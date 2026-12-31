@@ -11,8 +11,8 @@ const isTextField = (target: EventTarget | null) =>
     null ||
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-export function useStepKeys(
-  steps: Map<string, (state: EditorState) => EditorState>,
+export function useStepThroughMovesOnKeyDown(
+  stepsByKey: Map<string, (state: EditorState) => EditorState>,
   setState: SetEditorState,
 ) {
   useEffect(() => {
@@ -26,7 +26,7 @@ export function useStepKeys(
         isTextField(event.target)
       )
         return;
-      const step = steps.get(event.key);
+      const step = stepsByKey.get(event.key);
       if (!step) return;
       event.preventDefault();
       setState(step);

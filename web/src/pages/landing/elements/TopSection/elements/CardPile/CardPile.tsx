@@ -1,12 +1,12 @@
 import { Board } from '../../../../../../elements/Board/Board';
 import { CARDS } from './elements/cards/cards.constants';
-import { useCardTurns } from './elements/useCardTurns/useCardTurns';
+import { useAnswerCardsInTurn } from './elements/useAnswerCardsInTurn/useAnswerCardsInTurn';
 import { usePiecesReady } from './elements/usePiecesReady/usePiecesReady';
 import './CardPile.css';
 
 export function CardPile() {
   const piecesReady = usePiecesReady();
-  const { turn, answered } = useCardTurns(piecesReady);
+  const { turn, answered } = useAnswerCardsInTurn(piecesReady);
 
   return (
     // Decorative, so screen readers and the tab key skip it.

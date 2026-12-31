@@ -1,6 +1,6 @@
 import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 
-export function useCutShort(name: string, onFits: () => void) {
+export function useIsNameCutShort(name: string, onFits: () => void) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [cutShort, setCutShort] = useState(false);
   const handleFits = useEffectEvent(onFits);

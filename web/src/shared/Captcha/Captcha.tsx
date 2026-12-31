@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { DEFAULT_SCRIPT_ID, Turnstile } from '@marsidev/react-turnstile';
 import { Button } from '../Button/Button';
 import { Skeleton } from '../Skeleton/Skeleton';
-import { useResetWhenUsed } from './elements/useResetWhenUsed/useResetWhenUsed';
+import { useResetWidgetWhenTokenCleared } from './elements/useResetWidgetWhenTokenCleared/useResetWidgetWhenTokenCleared';
 import { CAPTCHA_OPTIONS, CAPTCHA_SITE_KEY } from './Captcha.constants';
 import './Captcha.css';
 
@@ -15,7 +15,7 @@ type CaptchaProps = {
 
 export function Captcha({ token, onToken }: CaptchaProps) {
   const box = useRef<HTMLDivElement>(null);
-  const { widget, markPassed } = useResetWhenUsed(token);
+  const { widget, markPassed } = useResetWidgetWhenTokenCleared(token);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>(
     'loading',
   );

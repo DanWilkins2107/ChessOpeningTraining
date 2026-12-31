@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 
-export function useSaveBeforeUnload(
+export function useWarnAndSaveBeforeUnload(
   isUnsaved: () => boolean,
   saveNow: () => Promise<SaveResult>,
 ) {

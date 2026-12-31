@@ -1,8 +1,7 @@
 import { useEffect, useEffectEvent } from 'react';
 import type { RefObject } from 'react';
 
-// Escape closes it too.
-export function useCloseOnPressElsewhere(
+export function useCloseOnEscapeOrPressElsewhere(
   isOpen: boolean,
   button: RefObject<HTMLButtonElement | null>,
   onClose: () => void,

@@ -6,7 +6,7 @@ const ANSWERED_MS = 1500;
 
 // Answers each card in turn. With reduced motion, it stays on the first card,
 // answered.
-export function useCardTurns(piecesReady: boolean) {
+export function useAnswerCardsInTurn(piecesReady: boolean) {
   const [reducedMotion] = useState(prefersReducedMotion);
   const [{ turn, answered }, setStep] = useState({
     turn: 0,

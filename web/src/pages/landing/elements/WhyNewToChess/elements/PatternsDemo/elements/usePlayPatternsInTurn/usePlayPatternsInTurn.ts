@@ -6,7 +6,7 @@ const AFTER_MOVE_MS = 3400;
 
 // Plays each pattern's move in turn. With reduced motion, it stays on the first
 // pattern with its move played.
-export function usePatternSteps(patternCount: number) {
+export function usePlayPatternsInTurn(patternCount: number) {
   const [reducedMotion] = useState(prefersReducedMotion);
   const [{ index, played }, setStep] = useState({
     index: 0,

@@ -3,7 +3,7 @@ import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState'
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { MoveNavButtons } from '../../../../../../../../shared/MoveNavButtons/MoveNavButtons';
 import { stepForward } from './elements/stepForward/stepForward';
-import { useStepKeys } from './elements/useStepKeys/useStepKeys';
+import { useStepThroughMovesOnKeyDown } from './elements/useStepThroughMovesOnKeyDown/useStepThroughMovesOnKeyDown';
 
 type MoveNavProps = { state: EditorState; setState: SetEditorState };
 
@@ -25,7 +25,7 @@ export function MoveNav({ state, setState }: MoveNavProps) {
   const canBack = state.ply > 0;
   const canForward = stepForward(state) !== state;
 
-  useStepKeys(KEY_STEPS, setState);
+  useStepThroughMovesOnKeyDown(KEY_STEPS, setState);
 
   return (
     <MoveNavButtons

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { useCloseOnPressElsewhere } from './elements/useCloseOnPressElsewhere/useCloseOnPressElsewhere';
-import { useCutShort } from './elements/useCutShort/useCutShort';
+import { useCloseOnEscapeOrPressElsewhere } from './elements/useCloseOnEscapeOrPressElsewhere/useCloseOnEscapeOrPressElsewhere';
+import { useIsNameCutShort } from './elements/useIsNameCutShort/useIsNameCutShort';
 import './TitleName.css';
 
 type TitleNameProps = {
@@ -10,9 +10,9 @@ type TitleNameProps = {
 export function TitleName({ name }: TitleNameProps) {
   const [showingFull, setShowingFull] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const closeFull = () => setShowingFull(false);
-  const { heading, cutShort } = useCutShort(name, closeFull);
-  useCloseOnPressElsewhere(showingFull, button, closeFull);
+  const hideFullName = () => setShowingFull(false);
+  const { heading, cutShort } = useIsNameCutShort(name, hideFullName);
+  useCloseOnEscapeOrPressElsewhere(showingFull, button, hideFullName);
 
   return (
     <>
@@ -25,7 +25,7 @@ export function TitleName({ name }: TitleNameProps) {
             title={name}
             aria-expanded={showingFull}
             onClick={() => setShowingFull(!showingFull)}
-            onBlur={closeFull}
+            onBlur={hideFullName}
           >
             {name}
           </button>
