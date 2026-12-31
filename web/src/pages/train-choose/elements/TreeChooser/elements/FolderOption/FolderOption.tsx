@@ -59,7 +59,7 @@ export function FolderOption({
           {partial && <span className="folder-option-count">{progress}</span>}
           <Tick
             label={`All of ${name}${partial ? `, ${progress} chosen` : ''}`}
-            checked={count > 0 && !partial}
+            checked={[count > 0, !partial].every(Boolean)}
             partial={partial}
             disabled={inside.length === 0}
             onChange={() => onToggle(inside)}
