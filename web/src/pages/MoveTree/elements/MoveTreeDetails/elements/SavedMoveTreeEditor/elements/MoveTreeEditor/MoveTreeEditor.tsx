@@ -76,7 +76,12 @@ export function MoveTreeEditor({
       fullHeightPanel
       board={
         <>
-          <MoveTreeTitle id={id} name={name} refetch={refetch} />
+          <MoveTreeTitle
+            id={id}
+            name={name}
+            refetch={refetch}
+            stopCountingAsUnsaved={stopCountingAsUnsaved}
+          />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
             <EditorBoard
               position={position}

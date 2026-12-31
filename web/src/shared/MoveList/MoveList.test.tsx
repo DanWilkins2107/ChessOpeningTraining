@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { expect, it, vi } from 'vitest';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { move } from '../../tests-shared/moveNode';
@@ -10,6 +11,29 @@ const TREE = [move('e4', move('e5', move('Nf3')), move('c5', move('Nf3')))];
 
 const listedSans = () =>
   screen.getAllByRole('button').map((button) => button.textContent);
+
+// Puts one move 70 past the bottom of a
+// panel 100 tall, and the rest at its top. Each scroll to that move adds 70.
+const renderInPanel = (
+  sanBelow: string,
+  list: ReactNode,
+  role = 'tabpanel',
+) => {
+  // mock-reason: jsdom doesn't lay pages out.
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+    function (this: HTMLElement) {
+      if (this.getAttribute('role') === role)
+        return new DOMRect(0, 0, 300, 100);
+      return new DOMRect(0, this.textContent === sanBelow ? 150 : 0, 50, 20);
+    },
+  );
+  const inPanel = (children: ReactNode) => <div role={role}>{children}</div>;
+  const { rerender } = render(inPanel(list));
+  return {
+    panel: screen.getByRole(role),
+    rerender: (next: ReactNode) => rerender(inPanel(next)),
+  };
+};
 
 it('lists the main line and its sidelines in order', () => {
   render(
@@ -108,10 +132,18 @@ it('writes deep sidelines inline, in brackets', () => {
   );
 });
 
+it('scrolls the read-only region to the current move', () => {
+  const { panel } = renderInPanel(
+    'c5',
+    <MoveList tree={TREE} line={['e4', 'c5']} />,
+    'region',
+  );
+  expect(panel.scrollTop).toBe(70);
+});
+
 it('scrolls the current move into view when it changes', () => {
-  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
-  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
-  const { rerender } = render(
+  const { panel, rerender } = renderInPanel(
+    'c5',
     <MoveList
       tree={TREE}
       line={['e4']}
@@ -129,14 +161,12 @@ it('scrolls the current move into view when it changes', () => {
     />,
   );
 
-  expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' });
-  expect(scroll.mock.contexts.at(-1)).toHaveTextContent('c5');
+  expect(panel.scrollTop).toBe(70);
 });
 
 it('scrolls the current move into view when the tree is reordered', () => {
-  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
-  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
-  const { rerender } = render(
+  const { panel, rerender } = renderInPanel(
+    'c5',
     <MoveList
       tree={TREE}
       line={['e4', 'c5']}
@@ -144,7 +174,7 @@ it('scrolls the current move into view when the tree is reordered', () => {
       onEditComment={() => {}}
     />,
   );
-  scroll.mockClear();
+  panel.scrollTop = 0;
 
   const reordered = [
     move('e4', move('c5', move('Nf3')), move('e5', move('Nf3'))),
@@ -158,8 +188,7 @@ it('scrolls the current move into view when the tree is reordered', () => {
     />,
   );
 
-  expect(scroll).toHaveBeenCalledOnce();
-  expect(scroll.mock.contexts[0]).toHaveTextContent('c5');
+  expect(panel.scrollTop).toBe(70);
 });
 
 it('shows a comment under its move, breaking the row', () => {
@@ -259,11 +288,9 @@ it('writes a comment in a deep sideline inline', () => {
 });
 
 it('stays put while a comment is typed', () => {
-  // mock-reason: jsdom doesn't lay pages out, so the call is all there is to see.
-  const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
-
   // Given the current move, already scrolled to
-  const { rerender } = render(
+  const { panel, rerender } = renderInPanel(
+    'e4',
     <MoveList
       tree={[move('e4')]}
       line={['e4']}
@@ -271,7 +298,7 @@ it('stays put while a comment is typed', () => {
       onEditComment={() => {}}
     />,
   );
-  scroll.mockClear();
+  panel.scrollTop = 0;
 
   // When its comment changes
   rerender(
@@ -284,7 +311,7 @@ it('stays put while a comment is typed', () => {
   );
 
   // Then nothing scrolls
-  expect(scroll).not.toHaveBeenCalled();
+  expect(panel.scrollTop).toBe(0);
 });
 
 it('writes only the deep sidelines inline', () => {

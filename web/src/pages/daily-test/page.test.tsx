@@ -37,6 +37,9 @@ const giveUpLine = (line: ExercisePlay) => {
   }
 };
 
+const moveStates = (list: HTMLElement) =>
+  [...list.children].map((move) => move.getAttribute('data-state'));
+
 it('opens on the first line, asking for its first move', () => {
   expect(screen.getByText('Line 1 of 10')).toBeInTheDocument();
   expect(
@@ -179,7 +182,8 @@ it('rejects repeats and reveals only the remaining split replies', () => {
   const list = screen.getByRole('list', { name: 'Moves in this split' });
   expect(list).toHaveTextContent('c5???');
   fireEvent.click(giveUpButton());
-  expect(list).toHaveTextContent('c5e5e6c6');
+  expect(list).toHaveTextContent('c5e5 missede6 missedc6 missed');
+  expect(moveStates(list)).toEqual(['found', 'missed', 'missed', 'missed']);
   expect(screen.getByRole('status')).toHaveTextContent(
     'The moves were e5, e6, c6',
   );
@@ -190,7 +194,7 @@ it('rejects repeats and reveals only the remaining split replies', () => {
   );
 });
 
-it('shows the last reply without grading any of the split moves', () => {
+it('marks only the given-up reply as missed', () => {
   giveUpLine(STUB_LINES[0]);
   for (const to of ['e5', 'e6', 'c5']) {
     playSquares(to === 'c5' ? 'c7' : 'e7', to);
@@ -201,10 +205,20 @@ it('shows the last reply without grading any of the split moves', () => {
 
   expect(screen.getByRole('status')).toHaveTextContent('The move was c6');
   const list = screen.getByRole('list', { name: 'Moves in this split' });
-  expect(list).toHaveTextContent('e5e6c5c6');
-  for (const move of list.children) {
-    expect(move).toHaveAttribute('data-state', 'found');
-  }
+  expect(list).toHaveTextContent('e5e6c5c6 missed');
+  expect(moveStates(list)).toEqual(['found', 'found', 'found', 'missed']);
+});
+
+it('marks the given-up moves of an own split as missed', () => {
+  STUB_LINES.slice(0, 3).forEach(giveUpLine);
+  playSquares('f1', 'c4');
+  wait(700);
+
+  fireEvent.click(giveUpButton());
+
+  const list = screen.getByRole('list', { name: 'Moves in this split' });
+  expect(list).toHaveTextContent('Bc4Bb5 missedd4 missed');
+  expect(moveStates(list)).toEqual(['found', 'missed', 'missed']);
 });
 
 it('accepts own split moves in any order, then asks for the opponent move', () => {

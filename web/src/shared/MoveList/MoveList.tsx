@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { moveListItems } from './elements/moveListItems/moveListItems';
+import { scrollPanelToMove } from './elements/scrollPanelToMove/scrollPanelToMove';
 import './MoveList.css';
 
 type MoveListProps = {
@@ -50,13 +51,12 @@ export function MoveList({
   const list = useRef<HTMLDivElement>(null);
   const currentKey = lineKey(shownLine);
   // Changes when moves do but not when a comment does, so typing one doesn't
-  // scroll the page.
+  // scroll the panel.
   const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
 
   useEffect(() => {
-    list.current
-      ?.querySelector('[aria-current]')
-      ?.scrollIntoView({ block: 'nearest' });
+    const currentMove = list.current?.querySelector('[aria-current]');
+    if (currentMove) scrollPanelToMove(currentMove);
   }, [currentKey, movesKey]);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
