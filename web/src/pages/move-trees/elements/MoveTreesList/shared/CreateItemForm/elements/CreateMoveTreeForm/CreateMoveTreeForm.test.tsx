@@ -222,6 +222,27 @@ it('starts from pieces placed on an empty board', async () => {
   expect(await savedBody()).toMatchObject({ start_fen: ROOK_ENDING });
 });
 
+it('keeps Black to move when the board is cleared', async () => {
+  // Given a FEN with Black to move, shown on the board
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/R7/4K3 b - - 0 1');
+  pickRadio('Set up a position');
+
+  // When the board is cleared, pieces are placed and the tree created
+  tapButton('Clear board');
+  tapButton('Place white king');
+  tapSquare('e1');
+  tapButton('Place black king');
+  tapSquare('e8');
+  pressCreate();
+
+  // Then Black still moves first
+  expect(await savedBody()).toMatchObject({
+    start_fen: '4k3/8/8/8/8/8/8/4K3 b - - 0 1',
+  });
+});
+
 it('removes a piece by placing the same one on it', () => {
   // Given a white pawn picked to place
   pickRadio('Set up a position');
