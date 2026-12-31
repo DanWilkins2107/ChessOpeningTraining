@@ -26,12 +26,25 @@ To build an APK without Android Studio, set `JAVA_HOME` to JDK 21 and `ANDROID_H
 
 ## iOS
 
-Needs a Mac.
+Needs a Mac, or see [Without a Mac](#without-a-mac).
 
 1. Install Xcode 26 or newer.
 2. `npm ci`, then `npm run mobile:sync-and-open:ios`. Xcode downloads the Swift packages; CocoaPods isn't used.
 3. Under App > Signing & Capabilities, choose your team. A free Apple ID is enough for your own phone.
 4. Pick a simulator or phone and press Run.
+
+### Without a Mac
+
+Nothing here has been tried yet. Prices checked December 2026.
+
+| Option                                                                                               | Gives you                                                | Cost                                                   |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| [GitHub's macOS runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Proof that it builds, and screenshots from a simulator   | Free, as this repo is public                           |
+| [Appetize](https://appetize.io/pricing)                                                              | The runner's simulator build, clickable in a browser     | Free for 30 minutes a month, 3 per session             |
+| TestFlight, from a cloud build                                                                       | The app on a real iPhone                                 | Apple Developer Program, $99 a year                    |
+| [Sideloadly](https://sideloadly.io/)                                                                 | A cloud build on your own iPhone, installed from Windows | Free, but unofficial, and the app expires after 7 days |
+
+Start with a runner build and Appetize. Before release, test on a real iPhone: a simulator doesn't show true speed or touch.
 
 ## Known gaps
 
@@ -45,4 +58,4 @@ Needs a Mac.
 
 - On Windows: `cap sync` for both platforms, and a debug APK built with Gradle. Both bundles point at the hosted dev Supabase project.
 - Not run: the APK on an emulator or phone, and `cap open` for either platform.
-- Not built: iOS, which needs a Mac.
+- Not built: iOS, which needs a Mac or a cloud build.
