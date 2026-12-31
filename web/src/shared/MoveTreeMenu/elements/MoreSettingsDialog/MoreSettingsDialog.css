@@ -1,0 +1,8 @@
+.more-settings-title {
+  font-size: var(--text-lg);
+}
+
+.more-settings-tree {
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}

@@ -37,7 +37,6 @@ export function TrainingSwitches({ name }: TrainingSwitchesProps) {
             {label}
           </label>
           <ToggleSwitch
-            small
             id={id + key}
             descriptionId={`${id}${key}-hint`}
             checked={on[key]}

@@ -1,9 +1,9 @@
 .training-switches {
-  width: 17rem;
-  margin: var(--gap-xs) 0;
-  padding: var(--gap-xs) 0;
-  border-block: 1px solid var(--border);
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  /* Lines the text up with the title, with room for the hover behind it. */
+  margin-inline: calc(-1 * var(--gap-sm));
 }
 
 .training-switch {

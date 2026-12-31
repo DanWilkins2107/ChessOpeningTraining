@@ -1,5 +1,5 @@
-import { Fragment, useId, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { menuPosition } from './elements/menuPosition/menuPosition';
 import { MoreIcon } from './elements/MoreIcon/MoreIcon';
 import { RowMenuItem } from './elements/RowMenuItem/RowMenuItem';
@@ -13,11 +13,9 @@ type RowMenuProps = {
   // Takes the focus each time this changes to something else that closed.
   lastClosed?: string;
   actions: RowMenuAction[];
-  // Shown above the last action.
-  settings?: ReactNode;
 };
 
-export function RowMenu({ name, lastClosed, actions, settings }: RowMenuProps) {
+export function RowMenu({ name, lastClosed, actions }: RowMenuProps) {
   const button = useRefocus(lastClosed);
   const menuId = useId();
   // Undefined while closed, when the items aren't rendered.
@@ -32,9 +30,7 @@ export function RowMenu({ name, lastClosed, actions, settings }: RowMenuProps) {
         aria-label={`More actions for ${name}`}
         title="More"
         popoverTarget={menuId}
-        onClick={(event) =>
-          setPosition(menuPosition(event.currentTarget, !!settings))
-        }
+        onClick={(event) => setPosition(menuPosition(event.currentTarget))}
       >
         <MoreIcon />
       </button>
@@ -48,11 +44,8 @@ export function RowMenu({ name, lastClosed, actions, settings }: RowMenuProps) {
         }}
       >
         {position &&
-          actions.map((action, index) => (
-            <Fragment key={action.label}>
-              {index === actions.length - 1 && settings}
-              <RowMenuItem menuId={menuId} action={action} />
-            </Fragment>
+          actions.map((action) => (
+            <RowMenuItem key={action.label} menuId={menuId} action={action} />
           ))}
       </div>
     </>
