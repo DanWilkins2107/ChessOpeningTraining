@@ -8,10 +8,10 @@ import type { MoveNode } from '../MoveNode/MoveNode';
 import { Side } from '../Side/Side';
 
 // Keying the trees replays every move, which is slow, so it's done once for any number of confidence changes.
-export function attachConfidences(
+export function confidenceAttacher(
   combined: CombinedMoveTrees[],
 ): (confidences: Confidence[]) => CombinedMoveTrees[] {
-  const keyed = combined.map(({ startFen, white, black }) => ({
+  const keyedTrees = combined.map(({ startFen, white, black }) => ({
     startFen,
     white: keyMoveTree(white, startFen),
     black: keyMoveTree(black, startFen),
@@ -31,7 +31,7 @@ export function attachConfidences(
           known.get(confidenceKey(side, node.position, node.san)) ?? 0,
         children: node.children.map(attach(side)),
       });
-    return keyed.map(({ startFen, white, black }) => ({
+    return keyedTrees.map(({ startFen, white, black }) => ({
       startFen,
       white: white.map(attach(Side.White)),
       black: black.map(attach(Side.Black)),

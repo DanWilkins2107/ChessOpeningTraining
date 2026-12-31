@@ -5,6 +5,9 @@ import { useConfidences } from '../../shared/useConfidences/useConfidences';
 
 export function useExercises(trees: CombinedMoveTrees[]) {
   const confidences = useConfidences();
-  const derive = useMemo(() => exerciseDeriver(trees), [trees]);
-  return useMemo(() => derive(confidences), [derive, confidences]);
+  const deriveFromConfidences = useMemo(() => exerciseDeriver(trees), [trees]);
+  return useMemo(
+    () => deriveFromConfidences(confidences),
+    [deriveFromConfidences, confidences],
+  );
 }

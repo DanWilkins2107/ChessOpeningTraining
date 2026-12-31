@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { attachConfidences } from '../../../../shared/attachConfidences/attachConfidences';
+import { confidenceAttacher } from '../../../../shared/confidenceAttacher/confidenceAttacher';
 import { buildConfidence } from '../../../../shared/Confidence/Confidence.builder.test';
 import { deriveExercises } from './elements/deriveExercises/deriveExercises';
 import { exerciseDeriver } from './exerciseDeriver';
@@ -40,41 +40,42 @@ const UNTRAINED = Object.values(Side).flatMap((side) =>
   ].map((played) => buildConfidence({ ...played, side, confidence: 0 })),
 );
 
-const attach = attachConfidences(TREES);
-const fullRebuild = (scores: Parameters<typeof attach>[0]) => {
-  const trees = attach(scores);
+const attachConfidences = confidenceAttacher(TREES);
+const fullRebuild = (scores: Parameters<typeof attachConfidences>[0]) => {
+  const trees = attachConfidences(scores);
   return { trees, exercises: deriveExercises(trees) };
 };
 
 it('matches a full rebuild after every score change', () => {
   // Given exercises derived before any training
-  const derive = exerciseDeriver(TREES);
-  derive(UNTRAINED);
+  const deriveFromConfidences = exerciseDeriver(TREES);
+  deriveFromConfidences(UNTRAINED);
 
   // When one move's score changes at a time
-  const steps = UNTRAINED.flatMap((_, changing) =>
+  const scoresAtEachStep = UNTRAINED.flatMap((_, changingIndex) =>
     [1, 2, 5, 0].map((confidence) =>
       UNTRAINED.map((score, index) => ({
         ...score,
-        confidence: index < changing ? 5 : index === changing ? confidence : 0,
+        confidence:
+          index < changingIndex ? 5 : index === changingIndex ? confidence : 0,
       })),
     ),
   );
 
   // Then each result is the one a full rebuild gives
-  for (const scores of steps) {
-    expect(derive(scores)).toEqual(fullRebuild(scores));
+  for (const scores of scoresAtEachStep) {
+    expect(deriveFromConfidences(scores)).toEqual(fullRebuild(scores));
   }
 });
 
 it('matches a full rebuild when many scores change at once', () => {
   // Given exercises derived before any training
-  const derive = exerciseDeriver(TREES);
-  derive([]);
+  const deriveFromConfidences = exerciseDeriver(TREES);
+  deriveFromConfidences([]);
 
   // When every score arrives together
   const scores = UNTRAINED.map((score) => ({ ...score, confidence: 5 }));
-  const derived = derive(scores);
+  const derived = deriveFromConfidences(scores);
 
   // Then the result is the one a full rebuild gives
   expect(derived).toEqual(fullRebuild(scores));

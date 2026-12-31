@@ -1,4 +1,4 @@
-import { changedMoves } from './elements/changedMoves/changedMoves';
+import { movesWithChangedConfidence } from './elements/movesWithChangedConfidence/movesWithChangedConfidence';
 import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import type { DerivedExercise } from '../../shared/DerivedExercise/DerivedExercise';
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
@@ -10,18 +10,18 @@ export function refreshExercises(
   before: CombinedMoveTrees,
   after: CombinedMoveTrees,
 ): DerivedExercise[] {
-  const changed = changedMoves(before, after);
+  const movesWithNewConfidence = movesWithChangedConfidence(before, after);
   return exercises.map((exercise) =>
-    changed.some((move) => mayUse(exercise, move))
+    movesWithNewConfidence.some((move) => statusMayUseMove(exercise, move))
       ? { ...exercise, status: exerciseStatus(after, exercise) }
       : exercise,
   );
 }
 
 // A status only uses moves on the way to its path's end, or after it for a split.
-const mayUse = (
+const statusMayUseMove = (
   { type, side, path }: Exercise,
-  move: ReturnType<typeof changedMoves>[number],
+  move: ReturnType<typeof movesWithChangedConfidence>[number],
 ) =>
   // An other-colour status uses both sides' trees.
   (side === move.side || type === 'otherColour') &&
