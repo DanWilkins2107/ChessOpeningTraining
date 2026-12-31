@@ -111,11 +111,10 @@ exports[`SignUp > matches snapshot 1`] = `
         <div
           aria-label="Loading security check"
           role="status"
-        >
-          <span
-            class="skeleton captcha-loading"
-          />
-        </div>
+        />
+        <span
+          class="skeleton captcha-backdrop"
+        />
         <div
           id="cf-turnstile"
           style="min-width: 300px; width: 100%; height: 65px;"
