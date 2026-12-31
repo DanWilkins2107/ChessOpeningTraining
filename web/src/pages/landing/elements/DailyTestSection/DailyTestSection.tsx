@@ -12,7 +12,7 @@ const MARK_START_MS = 300;
 const MARK_EVERY_MS = 130;
 
 // The fifth and ninth, so the crosses don't line up in the two rows of five.
-const MISSED = [4, 8];
+const MISSED_BOARDS = [4, 8];
 
 const markDelay = (index: number) => {
   const delay = `${MARK_START_MS + index * MARK_EVERY_MS}ms`;
@@ -41,9 +41,9 @@ export function DailyTestSection({ level }: { level?: RatingLevel }) {
                 </div>
                 <span
                   className="daily-test-mark"
-                  data-correct={!MISSED.includes(i)}
+                  data-correct={!MISSED_BOARDS.includes(i)}
                 >
-                  {MISSED.includes(i) ? '✕' : '✓'}
+                  {MISSED_BOARDS.includes(i) ? '✕' : '✓'}
                 </span>
               </div>
               <span className="daily-test-name">{name}</span>
