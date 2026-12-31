@@ -1,6 +1,6 @@
 .move-list {
   --move-list-number-width: 2.5rem;
-  --move-list-rule-width: 2px;
+  --move-list-variation-border-width: 2px;
 
   display: flex;
   flex-direction: column;
@@ -93,13 +93,13 @@
   display: flex;
   flex-direction: column;
   margin-left: var(--size-sm);
-  border-left: var(--move-list-rule-width) solid var(--border);
+  border-left: var(--move-list-variation-border-width) solid var(--border);
   font-size: var(--text-sm);
 }
 
 .move-list > .move-list-variation {
-  /* The rule's width comes out of the margin, so the moves start at --size-sm */
-  margin-left: calc(var(--size-sm) - var(--move-list-rule-width));
+  /* The border's width comes out of the margin, so the moves start at --size-sm */
+  margin-left: calc(var(--size-sm) - var(--move-list-variation-border-width));
   padding-block: var(--gap-2xs);
 }
 
