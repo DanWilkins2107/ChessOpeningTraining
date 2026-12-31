@@ -8,7 +8,10 @@ import { STUB_LINES } from './shared/stubLines/stubLines.constants';
 
 export function DailyTestPage() {
   return (
-    <BoardSettingsBoundary Loading={DailyTestLoading}>
+    <BoardSettingsBoundary
+      Loading={DailyTestLoading}
+      LoadError={DailyTestLoadError}
+    >
       <LoadBoundary Loading={DailyTestLoading} LoadError={DailyTestLoadError}>
         {STUB_LINES.length === 0 ? <NothingToTest /> : <DailyTest />}
       </LoadBoundary>

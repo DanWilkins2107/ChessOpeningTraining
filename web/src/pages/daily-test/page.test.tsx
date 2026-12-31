@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   act,
   cleanup,
@@ -8,6 +9,9 @@ import {
 import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { authUserQuery } from '../../shared/authUserQuery/authUserQuery';
+import { buildUser } from '../../tests-shared/buildUser';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
 import { isSplit } from '../../shared/isSplit/isSplit';
 import type { ExercisePlay } from '../../shared/ExercisePlay/ExercisePlay';
@@ -23,6 +27,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -290,4 +295,32 @@ it('takes the player to their move trees to add moves', ({
   expect(
     screen.getByRole('heading', { name: 'Move trees' }),
   ).toBeInTheDocument();
+});
+
+it('keeps the page around the error when it fails to load', async () => {
+  // Given settings that fail to load
+  cleanup();
+  vi.useRealTimers();
+  failRequestsTo('/rest/v1/profiles');
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  client.setQueryData(authUserQuery.queryKey, buildUser());
+
+  // When the page opens
+  render(
+    <QueryClientProvider client={client}>
+      <DailyTestPage />
+    </QueryClientProvider>,
+    { wrapper: MemoryRouter },
+  );
+
+  // Then the error shows beside the board, under the usual heading
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load your test",
+  );
+  expect(
+    screen.getByRole('heading', { name: 'Daily test' }),
+  ).toBeInTheDocument();
+  expect(testSquare('e2')).toHaveAccessibleName('e2, white pawn');
 });
