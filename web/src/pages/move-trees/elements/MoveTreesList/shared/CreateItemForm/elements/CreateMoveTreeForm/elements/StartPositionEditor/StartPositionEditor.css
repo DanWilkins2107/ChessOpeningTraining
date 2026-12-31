@@ -1,0 +1,45 @@
+.start-position-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+/* On a phone, the option picked just above already says it */
+.start-position-editor-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.start-position-editor-board {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+@media (width >= 48rem) {
+  .start-position-editor {
+    align-items: center;
+    gap: var(--gap-sm);
+    padding: var(--gap-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-muted);
+  }
+
+  .start-position-editor-title {
+    position: static;
+    align-self: start;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: var(--text-base);
+  }
+
+  .start-position-editor-board {
+    width: 80%;
+  }
+}
