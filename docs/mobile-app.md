@@ -46,16 +46,24 @@ Nothing here has been tried yet. Prices checked December 2026.
 
 Start with a runner build and Appetize. Before release, test on a real iPhone: a simulator doesn't show true speed or touch.
 
+## Stockfish
+
+The app runs the same engine files as the website, in a Web Worker inside the web view. They ship inside the app, so analysis needs no download or server.
+
+On the website, `web/public/_headers` lets the engine's worker compile WebAssembly. The app doesn't serve those headers, and doesn't need them: with no policy on its response, a worker has no restrictions. Don't add a Content-Security-Policy to the app's files without allowing `wasm-unsafe-eval` for the engine.
+
 ## Known gaps
 
 - **Training results don't save.** `train-moves` only accepts requests from `ALLOWED_ORIGIN`, the website. The app's origin is `https://localhost` on Android and `capacitor://localhost` on iOS, so the function must allow those too.
 - **Email links don't open the app.** Sign-up, password reset and email change send the app's own origin as the return address, which isn't an allowed redirect. They need deep links.
-- **Stockfish may not run.** Its permission to compile WebAssembly comes from `web/public/_headers`, which only Cloudflare reads.
+- **Stockfish is untested on a phone.** It should run unchanged, but its speed, heat and battery use there are unknown. See [Stockfish](#stockfish).
+- **Stockfish's licence.** It's GPLv3, and the app hands out a copy. Settle what that means for the app's own licence, and for Apple's terms, before a store release.
 - **Placeholders.** The icon and splash screen are Capacitor's. Settle the app ID, `com.chesstrees.app`, before the first store upload, because it can't change afterwards.
 - **Capacitor 8, not 9.** Version 9 needs Node 24, and this repo uses 22.
 
 ## Verified so far
 
 - On Windows: `cap sync` for both platforms, and a debug APK built with Gradle. Both bundles point at the hosted dev Supabase project.
+- On desktop Chromium and WebKit: the bundled Stockfish finishes a depth 14 search when served without the `_headers` policy, as in the app.
 - Not run: the APK on an emulator or phone, and `cap open` for either platform.
 - Not built: iOS, which needs a Mac or a cloud build.
