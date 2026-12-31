@@ -17,7 +17,7 @@ export function Captcha({ token, onToken }: CaptchaProps) {
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<TurnstileInstance>(null);
   const passed = useRef(false);
-  const [status, setStatus] = useState<'loading' | 'shown' | 'failed'>(
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>(
     'loading',
   );
 
@@ -69,7 +69,7 @@ export function Captcha({ token, onToken }: CaptchaProps) {
             siteKey={CAPTCHA_SITE_KEY}
             options={CAPTCHA_OPTIONS}
             scriptOptions={{ onError: failToLoad }}
-            onWidgetLoad={() => setStatus('shown')}
+            onWidgetLoad={() => setStatus('loaded')}
             onSuccess={pass}
             onExpire={() => onToken(undefined)}
             onError={fail}

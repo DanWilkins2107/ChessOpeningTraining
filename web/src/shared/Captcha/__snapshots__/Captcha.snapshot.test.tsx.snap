@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Captcha > matches snapshot once the widget shows 1`] = `
+exports[`Captcha > matches snapshot once the widget loads 1`] = `
 <div>
   <div
     class="captcha"
