@@ -185,3 +185,31 @@ it('sends a user with no move trees to their move trees page', () => {
   // Then their move trees page opens
   expect(router.state.location.pathname).toBe('/move-trees');
 });
+
+it.each(['Select all', 'All of Sicilian'])(
+  'includes undrawn trees when choosing %s',
+  (action) => {
+    const trees = Array.from({ length: 42 }, (_, i) =>
+      buildMoveTreeSummary({
+        id: String(i),
+        name: 'Line ' + i,
+        folder_id: i < 21 ? 'sicilian' : null,
+      }),
+    );
+    const { router } = renderChooser({
+      folders: [filedFolder],
+      move_trees: trees,
+    });
+    expect(screen.queryByText('Line 20')).toBeNull();
+    expect(screen.queryByText('Line 41')).toBeNull();
+    fireEvent.click(
+      action === 'Select all' ? pageButton(action) : chooserBox(action),
+    );
+    fireEvent.click(pageButton('Start training'));
+    expect(router.state.location.state).toEqual({
+      chosenMoveTreeIds: trees
+        .slice(0, action === 'Select all' ? 42 : 21)
+        .map(({ id }) => id),
+    });
+  },
+);

@@ -1,3 +1,4 @@
+import { useTreeRows } from '../../../../../../shared/useTreeRows/useTreeRows';
 import { useId, useState } from 'react';
 import { FolderChildren } from '../../../../../../shared/FolderChildren/FolderChildren';
 import { Reveal } from '../../../../../../shared/Reveal/Reveal';
@@ -31,6 +32,19 @@ export function FolderOption({
   const count = inside.filter(({ id }) => chosen.has(id)).length;
   const partial = count > 0 && count < inside.length;
   const progress = `${count} of ${inside.length}`;
+
+  const treeRows = useTreeRows(
+    moveTrees.filter(({ folder_id }) => folder_id === folderId),
+    (moveTree) => (
+      <TreeOption
+        key={moveTree.id}
+        moveTree={moveTree}
+        learnedPercents={learnedPercents}
+        chosen={chosen}
+        onToggle={onToggle}
+      />
+    ),
+  );
 
   return (
     <li>
@@ -67,17 +81,7 @@ export function FolderOption({
                 onToggle={onToggle}
               />
             ))}
-          {moveTrees
-            .filter(({ folder_id }) => folder_id === folderId)
-            .map((moveTree) => (
-              <TreeOption
-                key={moveTree.id}
-                moveTree={moveTree}
-                learnedPercents={learnedPercents}
-                chosen={chosen}
-                onToggle={onToggle}
-              />
-            ))}
+          {treeRows}
         </FolderChildren>
       </Reveal>
     </li>
