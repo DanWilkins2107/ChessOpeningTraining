@@ -12,7 +12,7 @@ import { createQueryClient } from '../../../../../../../../elements/createQueryC
 import { buildMoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { FolderItem } from './FolderItem';
-import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
+import { pickFromRowMenu } from '../../../../../../../../tests-shared/pickFromRowMenu';
 import { setSmallScreen } from '../../../../../../tests-shared/setSmallScreen';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';

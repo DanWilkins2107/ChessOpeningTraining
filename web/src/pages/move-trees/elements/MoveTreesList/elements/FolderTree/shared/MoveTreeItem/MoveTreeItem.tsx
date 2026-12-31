@@ -1,16 +1,14 @@
 import { useKeepRow } from '../useKeepRow/useKeepRow';
 import type { SetKeptRowIds } from '../SetKeptRowIds/SetKeptRowIds';
-import { BinIcon } from '../BinIcon/BinIcon';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';
 import { MoveTreeName } from '../../../../../../../../shared/MoveTreeName/MoveTreeName';
-import { PencilIcon } from '../../../../../../../../shared/PencilIcon/PencilIcon';
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { FolderTreeRow } from '../FolderTreeRow/FolderTreeRow';
-import { RowMenu } from '../RowMenu/RowMenu';
+import { MoveTreeMenu } from '../../../../../../../../shared/MoveTreeMenu/MoveTreeMenu';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
-import { useRowEdit } from '../useRowEdit/useRowEdit';
+import { useRowEdit } from '../../../../../../../../shared/useRowEdit/useRowEdit';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
 
@@ -46,22 +44,10 @@ export function MoveTreeItem({
         <FolderTreeRow
           item={{ id, kind: 'move_tree' }}
           actions={
-            <RowMenu
+            <MoveTreeMenu
               name={name}
-              lastClosed={editJustClosed ? 'edit' : undefined}
-              actions={[
-                {
-                  label: 'Rename',
-                  icon: <PencilIcon />,
-                  onClick: () => startEdit('rename'),
-                },
-                {
-                  label: 'Delete',
-                  icon: <BinIcon />,
-                  variant: 'danger',
-                  onClick: () => startEdit('delete'),
-                },
-              ]}
+              editJustClosed={editJustClosed}
+              startEdit={startEdit}
             />
           }
         >
