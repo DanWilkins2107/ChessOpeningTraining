@@ -8,6 +8,7 @@ describe('LinePrompt', () => {
     const { container } = render(
       <LinePrompt
         play={STUB_LINES[1]}
+        missedPaths={[]}
         moves={['e4']}
         asking
         feedback={undefined}

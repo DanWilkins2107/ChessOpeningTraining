@@ -15,8 +15,17 @@ type DailyTestProps = {
 };
 
 export function DailyTest({ saveFailure }: DailyTestProps) {
-  const { linesDone, finished, play, moves, asking, feedback, onMove, giveUp } =
-    useTestLines(STUB_LINES, !!saveFailure);
+  const {
+    linesDone,
+    finished,
+    play,
+    missedPaths,
+    moves,
+    asking,
+    feedback,
+    onMove,
+    giveUp,
+  } = useTestLines(STUB_LINES, !!saveFailure);
   const { animatePieces, showMoveHints } = useBoardSettings();
   const position = useMemo(
     () => linePosition(moves, play.startFen),
@@ -51,6 +60,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
         prompt={
           <LinePrompt
             play={play}
+            missedPaths={missedPaths}
             moves={moves}
             asking={asking}
             feedback={feedback}
