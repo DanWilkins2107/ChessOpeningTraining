@@ -6,7 +6,7 @@ import { useChosenMoveTreesQuery } from '../../shared/useChosenMoveTreesQuery/us
 // Starts both loads at once, and holds whichever arrives first until the
 // session can show. Nothing here suspends: a suspended component holds nothing,
 // so the trees would be dropped after a second and downloaded again.
-export function useSessionLoads() {
+export function useStartSessionLoads() {
   const userId = useUser()?.id;
   const enabled = userId !== undefined;
   useQuery({ ...useChosenMoveTreesQuery(String(userId)), enabled });
