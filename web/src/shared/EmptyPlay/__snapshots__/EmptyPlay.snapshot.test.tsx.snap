@@ -691,13 +691,13 @@ exports[`EmptyPlay > matches snapshot 1`] = `
       class="play-layout-prompt"
     >
       <div
-        class="empty-play"
+        class="play-message"
       >
         <h2>
           Nothing yet
         </h2>
         <p
-          class="empty-play-detail"
+          class="play-message-detail"
         >
           Add moves
         </p>

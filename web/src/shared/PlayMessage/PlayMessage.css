@@ -1,4 +1,4 @@
-.empty-play {
+.play-message {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -7,6 +7,6 @@
   text-align: center;
 }
 
-.empty-play-detail {
+.play-message-detail {
   color: var(--ink-muted);
 }
