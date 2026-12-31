@@ -1,3 +1,4 @@
+import { useTreeRows } from '../../../../../../shared/useTreeRows/useTreeRows';
 import { useId, useState } from 'react';
 import { FolderChildren } from '../../../../../../shared/FolderChildren/FolderChildren';
 import { Reveal } from '../../../../../../shared/Reveal/Reveal';
@@ -32,6 +33,19 @@ export function FolderOption({
   const partial = count > 0 && count < inside.length;
   const progress = `${count} of ${inside.length}`;
 
+  const treeRows = useTreeRows(
+    moveTrees.filter(({ folder_id }) => folder_id === folderId),
+    (moveTree) => (
+      <TreeOption
+        key={moveTree.id}
+        moveTree={moveTree}
+        learnedPercents={learnedPercents}
+        chosen={chosen}
+        onToggle={onToggle}
+      />
+    ),
+  );
+
   return (
     <li>
       <div className="folder-option">
@@ -45,7 +59,7 @@ export function FolderOption({
           {partial && <span className="folder-option-count">{progress}</span>}
           <Tick
             label={`All of ${name}${partial ? `, ${progress} chosen` : ''}`}
-            checked={count > 0 && !partial}
+            checked={[count > 0, !partial].every(Boolean)}
             partial={partial}
             disabled={inside.length === 0}
             onChange={() => onToggle(inside)}
@@ -67,17 +81,7 @@ export function FolderOption({
                 onToggle={onToggle}
               />
             ))}
-          {moveTrees
-            .filter(({ folder_id }) => folder_id === folderId)
-            .map((moveTree) => (
-              <TreeOption
-                key={moveTree.id}
-                moveTree={moveTree}
-                learnedPercents={learnedPercents}
-                chosen={chosen}
-                onToggle={onToggle}
-              />
-            ))}
+          {treeRows}
         </FolderChildren>
       </Reveal>
     </li>
