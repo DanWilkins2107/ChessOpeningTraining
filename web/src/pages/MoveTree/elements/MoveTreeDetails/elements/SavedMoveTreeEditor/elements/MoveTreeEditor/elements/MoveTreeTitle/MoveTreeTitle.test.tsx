@@ -1,33 +1,51 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { withQueryClient } from '../../../../../../../../../../tests-shared/withQueryClient';
+import { pickFromRowMenu } from '../../../../../../../../../../tests-shared/pickFromRowMenu';
+import { withDataRouter } from '../../../../../../../../tests-shared/withDataRouter';
 import { MoveTreeTitle } from './MoveTreeTitle';
 
-const titlePencil = () =>
-  screen.getByRole('button', { name: 'Rename Italian' });
+const titleMenu = () =>
+  screen.getByRole('button', { name: 'More actions for Italian' });
+
+function renderTitle() {
+  const { element } = withDataRouter(
+    <MoveTreeTitle
+      id="e5f6"
+      name="Italian"
+      stopCountingAsUnsaved={() => {}}
+      refetch={() => Promise.resolve()}
+    />,
+  );
+  render(withQueryClient(element));
+}
 
 it('swaps the title for a rename form, and back on cancel', () => {
-  // Given a title
-  render(
-    withQueryClient(
-      <MoveTreeTitle
-        id="e5f6"
-        name="Italian"
-        refetch={() => Promise.resolve()}
-      />,
-    ),
-  );
-  expect(titlePencil()).not.toHaveFocus();
+  renderTitle();
+  expect(titleMenu()).not.toHaveFocus();
 
-  // When its pencil is clicked
-  fireEvent.click(titlePencil());
+  // When Rename is selected
+  pickFromRowMenu('Italian', 'Rename');
 
   // Then the name is edited in its place
   expect(screen.getByLabelText('Move tree name')).toHaveValue('Italian');
   expect(screen.queryByRole('heading')).not.toBeInTheDocument();
 
-  // And cancelling brings the title back, with the pencil focused
+  // And cancelling brings the title back, with the menu button focused
   fireEvent.click(screen.getByRole('button', { name: 'Cancel rename' }));
   expect(screen.getByRole('heading', { name: 'Italian' })).toBeInTheDocument();
-  expect(titlePencil()).toHaveFocus();
+  expect(titleMenu()).toHaveFocus();
+});
+
+it('keeps the tree open when deletion is cancelled', () => {
+  renderTitle();
+  pickFromRowMenu('Italian', 'Delete');
+  expect(
+    screen.getByRole('group', { name: 'Delete Italian?' }),
+  ).toBeInTheDocument();
+  const cancel = screen.getByRole('button', { name: 'Cancel' });
+  expect(cancel).toHaveFocus();
+  fireEvent.click(cancel);
+  expect(screen.getByRole('heading', { name: 'Italian' })).toBeInTheDocument();
+  expect(titleMenu()).toHaveFocus();
 });
