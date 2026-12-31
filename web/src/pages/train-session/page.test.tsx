@@ -8,17 +8,17 @@ import { chosenTree, move } from '../../tests-shared/moveNode';
 import { queryWrapper } from '../../tests-shared/queryWrapper';
 import { TrainSession } from './page';
 
-const TREES = '/rest/v1/rpc/get_move_trees';
-const CONFIDENCES = '/rest/v1/rpc/get_confidences';
-const SETTINGS = '/rest/v1/profiles';
+const TREES_PATH = '/rest/v1/rpc/get_move_trees';
+const CONFIDENCES_PATH = '/rest/v1/rpc/get_confidences';
+const SETTINGS_PATH = '/rest/v1/profiles';
 
 const ANSWERS = new Map<string, unknown>([
-  [TREES, [chosenTree('e4_tree', [move('e4')])]],
-  [CONFIDENCES, []],
-  [SETTINGS, [{ animate_pieces: false, show_move_hints: true }]],
+  [TREES_PATH, [chosenTree('e4_tree', [move('e4')])]],
+  [CONFIDENCES_PATH, []],
+  [SETTINGS_PATH, [{ animate_pieces: false, show_move_hints: true }]],
 ]);
 
-const TRAINING_LOADS = [CONFIDENCES, TREES];
+const TRAINING_LOAD_PATHS = [CONFIDENCES_PATH, TREES_PATH];
 
 const SLOW_MS = 5000;
 
@@ -54,27 +54,27 @@ function openSession(slowPath: string) {
   return () =>
     fetchSpy.mock.calls
       .map(([input]) => new URL(String(input)).pathname)
-      .filter((pathname) => TRAINING_LOADS.includes(pathname))
+      .filter((pathname) => TRAINING_LOAD_PATHS.includes(pathname))
       .sort();
 }
 
 const elapse = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 it.each([
-  ['move trees', TREES],
-  ['confidences', CONFIDENCES],
-  ['settings', SETTINGS],
+  ['move trees', TREES_PATH],
+  ['confidences', CONFIDENCES_PATH],
+  ['settings', SETTINGS_PATH],
 ])(
   'loads the trees and confidences at once, and only once, when the %s are slow',
   async (_, slowPath) => {
     // Given a session where one load takes seconds
-    const requests = openSession(slowPath);
+    const requestedTrainingPaths = openSession(slowPath);
 
     // When it opens
     await elapse(100);
 
     // Then both have started, without waiting for the slow one
-    expect(requests()).toEqual(TRAINING_LOADS);
+    expect(requestedTrainingPaths()).toEqual(TRAINING_LOAD_PATHS);
     expect(
       screen.queryByText('Play the line as White'),
     ).not.toBeInTheDocument();
@@ -82,6 +82,6 @@ it.each([
     // And once the slow one arrives, training starts with nothing loaded again
     await elapse(SLOW_MS * 2);
     expect(screen.getByText('Play the line as White')).toBeInTheDocument();
-    expect(requests()).toEqual(TRAINING_LOADS);
+    expect(requestedTrainingPaths()).toEqual(TRAINING_LOAD_PATHS);
   },
 );
