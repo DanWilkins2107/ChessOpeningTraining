@@ -1,6 +1,7 @@
 import { Chess } from 'chess.ts';
 import type { MoveNode } from '../../../MoveNode/MoveNode';
 import { positionKey } from '../../../positionKey/positionKey';
+import { playSan } from './elements/playSan/playSan';
 
 export type KeyMoveTree = {
   san: string;
@@ -12,17 +13,16 @@ export function keyMoveTree(
   nodes: MoveNode[],
   startFen: string,
 ): KeyMoveTree[] {
-  return keyMoves(nodes, new Chess(startFen));
-}
-
-function keyMoves(nodes: MoveNode[], chess: Chess): KeyMoveTree[] {
+  if (nodes.length === 0) return [];
+  const chess = new Chess(startFen);
   const position = positionKey(chess);
   return nodes.map((node) => {
-    if (chess.move(node.san) === null) {
-      throw new Error(`${node.san} is illegal from ${position}`);
-    }
-    const children = keyMoves(node.children, chess);
-    chess.undo();
-    return { san: node.san, position, children };
+    const next = playSan(chess.state, node.san);
+    if (!next) throw new Error(`${node.san} is illegal from ${position}`);
+    return {
+      san: node.san,
+      position,
+      children: keyMoveTree(node.children, next.fen),
+    };
   });
 }
