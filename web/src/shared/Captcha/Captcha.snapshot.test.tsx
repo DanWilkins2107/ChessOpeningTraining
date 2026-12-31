@@ -15,7 +15,7 @@ describe('Captcha', () => {
     expect(renderCaptcha()).toMatchSnapshot();
   });
 
-  it('matches snapshot once the widget shows', async () => {
+  it('matches snapshot once the widget loads', async () => {
     holdCaptcha();
     const container = renderCaptcha();
     await vi.waitFor(() =>
