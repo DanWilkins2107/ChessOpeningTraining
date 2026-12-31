@@ -1,9 +1,9 @@
-import { render } from '@testing-library/react';
+import { renderInMoveList } from '../../tests-shared/renderInMoveList';
 import { expect, it } from 'vitest';
 import { MoveRow } from './MoveRow';
 
 it('renders a row starting with a black move', () => {
-  const { container } = render(
+  const { container } = renderInMoveList(
     <MoveRow
       row={{
         kind: 'row',

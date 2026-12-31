@@ -1,13 +1,12 @@
-import { useContext } from 'react';
 import type { ListedMove } from '../../../../shared/ListedMove/ListedMove';
-import { MoveListContext } from '../../../../shared/MoveListContext/MoveListContext';
+import { useMoveList } from '../useMoveList/useMoveList';
 import './MoveButton.css';
 
 type MoveButtonProps = { move: ListedMove };
 
 // MoveList sets aria-current, so stepping doesn't redraw any buttons.
 export function MoveButton({ move: { san, line, label } }: MoveButtonProps) {
-  const { goTo, registerMoveButton } = useContext(MoveListContext);
+  const { goTo, registerMoveButton } = useMoveList();
   return (
     <button
       type="button"

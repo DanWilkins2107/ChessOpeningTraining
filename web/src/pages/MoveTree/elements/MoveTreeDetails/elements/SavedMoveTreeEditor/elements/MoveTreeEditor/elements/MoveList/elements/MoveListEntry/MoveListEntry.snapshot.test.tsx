@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { renderInMoveList } from './tests-shared/renderInMoveList';
 import { expect, it } from 'vitest';
 import { move } from '../../../../../../../../../../../../tests-shared/moveNode';
 import { MoveListEntry } from './MoveListEntry';
@@ -7,7 +7,7 @@ const e5 = { san: 'e5', line: ['e4', 'e5'], label: '1... e5' };
 const variation = { node: move('e5'), line: e5.line, ply: 1 };
 
 it('renders a sideline as rows', () => {
-  const { container } = render(
+  const { container } = renderInMoveList(
     <MoveListEntry
       item={{
         ...variation,
@@ -21,7 +21,7 @@ it('renders a sideline as rows', () => {
 });
 
 it('renders a deep sideline as inline text', () => {
-  const { container } = render(
+  const { container } = renderInMoveList(
     <MoveListEntry
       item={{
         ...variation,

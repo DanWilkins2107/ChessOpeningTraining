@@ -1,6 +1,5 @@
-import { useContext } from 'react';
 import type { ListedMove } from '../../../../shared/ListedMove/ListedMove';
-import { MoveListContext } from '../../../../shared/MoveListContext/MoveListContext';
+import { useMoveList } from '../useMoveList/useMoveList';
 import './CommentButton.css';
 
 type CommentButtonProps = { move: ListedMove };
@@ -8,7 +7,7 @@ type CommentButtonProps = { move: ListedMove };
 export function CommentButton({
   move: { line, label, comment },
 }: CommentButtonProps) {
-  const { editComment, canEditComments } = useContext(MoveListContext);
+  const { editComment, canEditComments } = useMoveList();
   return (
     <button
       type="button"
