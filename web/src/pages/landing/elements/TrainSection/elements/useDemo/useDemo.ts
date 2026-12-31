@@ -42,13 +42,13 @@ export function useDemo(started: boolean) {
 
   // Clicking the open mode mustn't restart the timer, so the effect can't
   // depend on repeatsOpenMode.
-  const playOnFrom = useEffectEvent((from: Place) =>
-    setPlace(placeAfter(from, repeatsOpenMode)),
+  const showPlaceAfter = useEffectEvent((current: Place) =>
+    setPlace(placeAfter(current, repeatsOpenMode)),
   );
 
   useEffect(() => {
     if (!started || reducedMotion) return;
-    const timer = setTimeout(() => playOnFrom(place), frame.ms);
+    const timer = setTimeout(() => showPlaceAfter(place), frame.ms);
     return () => clearTimeout(timer);
   }, [started, reducedMotion, place, frame]);
 
