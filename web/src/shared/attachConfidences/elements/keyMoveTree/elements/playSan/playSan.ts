@@ -14,9 +14,9 @@ const CASTLING = /^O-O(-O)?[+#]?$/;
 // The same as chess.move(san), but much faster. That writes out every legal move's SAN to find a match, which takes
 // seconds over all of a user's move trees. Returns the state after the move, or null if it is illegal.
 export function playSan(state: State, san: string): State | null {
-  const isNamed = moveMatcher(san);
+  const matchesSan = moveMatcher(san);
   for (const move of generateMoves(state, { legal: false })) {
-    if (!isNamed(move)) continue;
+    if (!matchesSan(move)) continue;
     const next = makeMove(state, move);
     if (!isKingAttacked(next, state.turn)) return next;
   }
@@ -36,9 +36,9 @@ function castlingMatcher(san: string): MoveMatcher | undefined {
 }
 
 function ordinaryMoveMatcher(san: string): MoveMatcher {
-  const named = ORDINARY_MOVE.exec(san);
-  if (!named) return () => false;
-  const [, pieceLetter, namedFile, namedRank, to, promotion] = named;
+  const sanParts = ORDINARY_MOVE.exec(san);
+  if (!sanParts) return () => false;
+  const [, pieceLetter, namedFile, namedRank, to, promotion] = sanParts;
   const piece = pieceLetter.toLowerCase() || 'p';
   // A pawn move names its file only when it captures.
   const fromFile = piece === 'p' ? namedFile || to[0] : namedFile;

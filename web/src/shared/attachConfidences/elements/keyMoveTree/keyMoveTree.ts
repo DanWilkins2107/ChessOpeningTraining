@@ -17,12 +17,13 @@ export function keyMoveTree(
   const chess = new Chess(startFen);
   const position = positionKey(chess);
   return nodes.map((node) => {
-    const next = playSan(chess.state, node.san);
-    if (!next) throw new Error(`${node.san} is illegal from ${position}`);
+    const stateAfterMove = playSan(chess.state, node.san);
+    if (!stateAfterMove)
+      throw new Error(`${node.san} is illegal from ${position}`);
     return {
       san: node.san,
       position,
-      children: keyMoveTree(node.children, next.fen),
+      children: keyMoveTree(node.children, stateAfterMove.fen),
     };
   });
 }
