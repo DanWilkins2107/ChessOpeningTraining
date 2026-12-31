@@ -4,7 +4,7 @@ import { menuPosition } from './elements/menuPosition/menuPosition';
 import { MoreIcon } from './elements/MoreIcon/MoreIcon';
 import { RowMenuItem } from './elements/RowMenuItem/RowMenuItem';
 import type { RowMenuAction } from './shared/RowMenuAction/RowMenuAction';
-import { useRefocus } from '../../../../../../../../shared/useRefocus/useRefocus';
+import { useRefocus } from '../useRefocus/useRefocus';
 import './RowMenu.css';
 
 type RowMenuProps = {

@@ -1,4 +1,4 @@
-import { useRowEdit } from '../../../../shared/useRowEdit/useRowEdit';
+import { useRowEdit } from '../../../../../../../../../../shared/useRowEdit/useRowEdit';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../../../shared/useNamingRow/useNamingRow';
