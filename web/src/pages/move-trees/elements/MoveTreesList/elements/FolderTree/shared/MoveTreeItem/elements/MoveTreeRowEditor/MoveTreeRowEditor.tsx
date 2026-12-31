@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { ConfirmDelete } from '../../../ConfirmDelete/ConfirmDelete';
+import { ConfirmDelete } from '../../../../../../../../../../shared/ConfirmDelete/ConfirmDelete';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
 import type { MoveTreeSummary } from '../../../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-import type { RowEdit } from '../../../RowEdit/RowEdit';
+import type { RowEdit } from '../../../../../../../../../../shared/RowEdit/RowEdit';
 
 type MoveTreeRowEditorProps = {
   editing?: RowEdit;

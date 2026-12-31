@@ -24,6 +24,16 @@ exports[`StartPositionPicker > matches snapshot 1`] = `
       class="start-position-picker-option"
     >
       <input
+        class="start-position-picker-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Set up a position
+    </label>
+    <label
+      class="start-position-picker-option"
+    >
+      <input
         checked=""
         class="start-position-picker-radio"
         name="_r_0_"

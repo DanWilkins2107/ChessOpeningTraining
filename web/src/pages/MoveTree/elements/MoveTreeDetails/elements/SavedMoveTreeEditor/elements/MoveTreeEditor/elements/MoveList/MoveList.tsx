@@ -6,6 +6,7 @@ import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState'
 import { goToLine } from '../../shared/goToLine/goToLine';
 import { MoveListEntry } from './elements/MoveListEntry/MoveListEntry';
 import { moveListItems } from './elements/moveListItems/moveListItems';
+import { scrollPanelToMove } from './elements/scrollPanelToMove/scrollPanelToMove';
 import { MoveListContext } from './shared/MoveListContext/MoveListContext';
 import { itemKey } from './shared/itemKey/itemKey';
 import { lineKey } from './shared/lineKey/lineKey';
@@ -56,7 +57,7 @@ export function MoveList({
 
   const currentKey = lineKey(currentLine(state));
   // Changes when moves do but not when a comment does, so typing one doesn't
-  // scroll the page.
+  // scroll the panel.
   const movesKey = useMemo(
     () => mapMovesToLineArray(tree).map(lineKey).join(),
     [tree],
@@ -71,7 +72,8 @@ export function MoveList({
   }, [moveButtonsByLineKey, currentKey, tree, startFen]);
 
   useEffect(() => {
-    moveButtonsByLineKey.get(currentKey)?.scrollIntoView({ block: 'nearest' });
+    const button = moveButtonsByLineKey.get(currentKey);
+    if (button) scrollPanelToMove(button);
   }, [moveButtonsByLineKey, currentKey, movesKey]);
 
   // Memoized so stepping, which leaves the tree alone, skips every entry.
