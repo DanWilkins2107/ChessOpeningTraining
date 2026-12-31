@@ -1,0 +1,35 @@
+.engine-status-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: var(--gap-sm) var(--gap-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+/* The score's line of text, plus its padding and border. */
+.engine-status-loading-score {
+  width: 4.75rem;
+  height: calc(1lh + 2 * var(--gap-xs) + 2px);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-lg);
+}
+
+.engine-status-loading-progress {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.engine-status-loading-depth {
+  width: 5rem;
+  height: 1lh;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+}
+
+.engine-status-loading-track {
+  height: 3px;
+  border-radius: var(--radius-pill);
+}

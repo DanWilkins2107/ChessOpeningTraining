@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Loading the score"
+    class="engine-status-loading"
+    role="status"
+  >
+    <span
+      class="skeleton engine-status-loading-score"
+    />
+    <div
+      class="engine-status-loading-progress"
+    >
+      <span
+        class="skeleton engine-status-loading-depth"
+      />
+      <span
+        class="skeleton engine-status-loading-track"
+      />
+    </div>
+  </div>
+</div>
+`;
