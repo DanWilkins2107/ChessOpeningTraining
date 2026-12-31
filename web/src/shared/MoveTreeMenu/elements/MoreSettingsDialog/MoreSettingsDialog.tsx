@@ -12,12 +12,9 @@ export function MoreSettingsDialog({ name, onClose }: MoreSettingsDialogProps) {
 
   return (
     <Modal ref={dialog} titleId={titleId} locked={false} onClose={onClose}>
-      <div>
-        <h2 id={titleId} className="more-settings-title">
-          More settings
-        </h2>
-        <p className="more-settings-tree">{name}</p>
-      </div>
+      <h2 id={titleId} className="more-settings-title">
+        More settings for {name}
+      </h2>
       <TrainingSwitches name={name} />
       <Button disabled={false} onClick={() => dialog.current?.close()}>
         Done

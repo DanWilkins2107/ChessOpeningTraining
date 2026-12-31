@@ -17,34 +17,22 @@ export function TrainingSwitches({ name }: TrainingSwitchesProps) {
     setOn(next);
   };
   const rows = [
-    {
-      key: 'yours' as const,
-      label: 'Train your moves',
-      hint: 'Play your lines, and name all your moves where you have several',
-    },
-    {
-      key: 'opponents' as const,
-      label: "Train opponent's moves",
-      hint: 'Play their side, and name all their replies',
-    },
+    { key: 'yours' as const, label: 'Train your moves' },
+    { key: 'opponents' as const, label: "Train opponent's moves" },
   ];
 
   return (
     <div className="training-switches">
-      {rows.map(({ key, label, hint }) => (
+      {rows.map(({ key, label }) => (
         <div className="training-switch" key={key}>
           <label htmlFor={id + key} className="training-switch-label">
             {label}
           </label>
           <ToggleSwitch
             id={id + key}
-            descriptionId={`${id}${key}-hint`}
             checked={on[key]}
             onChange={(checked) => change({ ...on, [key]: checked })}
           />
-          <p id={`${id}${key}-hint`} className="training-switch-hint">
-            {hint}
-          </p>
         </div>
       ))}
     </div>
