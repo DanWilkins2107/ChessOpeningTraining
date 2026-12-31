@@ -17,6 +17,7 @@ export function useTestLines(lines: ExercisePlay[]) {
   const [play, setPlay] = useState(lines[0]);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
   const [heldMoves, setHeldMoves] = useState<string[]>();
+  const [missedPaths, setMissedPaths] = useState<string[][]>([]);
   const finished = linesDone === lines.length;
   const asking = !finished && !heldMoves;
   const moves = useMemo(
@@ -33,6 +34,7 @@ export function useTestLines(lines: ExercisePlay[]) {
           // Keep the final position and feedback behind the completion dialog.
           if (linesDone + 1 === lines.length) return;
           setPlay(lines[linesDone + 1]);
+          setMissedPaths([]);
         }
         setHeldMoves(undefined);
         setFeedback(undefined);
@@ -65,9 +67,20 @@ export function useTestLines(lines: ExercisePlay[]) {
     if (!asking) return;
     const { play: next, scored } = showMove(play);
     setPlay(next);
+    setMissedPaths(scored.map(({ path }) => path));
     setHeldMoves(isSplit(play) ? moves : scored[0].path);
     setFeedback({ tone: 'revealed', text: shownText(scored) });
   };
 
-  return { linesDone, finished, play, moves, asking, feedback, onMove, giveUp };
+  return {
+    linesDone,
+    finished,
+    play,
+    missedPaths,
+    moves,
+    asking,
+    feedback,
+    onMove,
+    giveUp,
+  };
 }
