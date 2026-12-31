@@ -1,33 +1,13 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import type { ReactElement } from 'react';
 import './AccountRow.css';
 
-type AccountRowProps = { children: ReactNode; danger?: boolean } & (
-  | { to: string; 'aria-label'?: string; 'aria-describedby'?: string }
-  | { onClick: () => void }
-);
+// The link or button inside fills the row, so all of it can be pressed.
+type AccountRowProps = { danger?: boolean; children: ReactElement };
 
-export function AccountRow({
-  children,
-  danger = false,
-  ...action
-}: AccountRowProps) {
-  const className = danger ? 'account-row account-row-danger' : 'account-row';
-  if ('to' in action) {
-    return (
-      <Link
-        className={className}
-        to={action.to}
-        aria-label={action['aria-label']}
-        aria-describedby={action['aria-describedby']}
-      >
-        {children}
-      </Link>
-    );
-  }
+export function AccountRow({ danger = false, children }: AccountRowProps) {
   return (
-    <button type="button" className={className} onClick={action.onClick}>
+    <div className={danger ? 'account-row account-row-danger' : 'account-row'}>
       {children}
-    </button>
+    </div>
   );
 }

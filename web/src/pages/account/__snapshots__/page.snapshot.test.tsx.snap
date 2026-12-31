@@ -72,43 +72,49 @@ exports[`Account > matches snapshot 1`] = `
       <div
         class="account-group"
       >
-        <a
-          aria-describedby="_r_0_"
-          aria-label="Change email"
+        <div
           class="account-row"
-          data-discover="true"
-          href="/account/email"
         >
-          <span>
-            Email
-          </span>
-          <span
-            class="account-link-row-value"
-            id="_r_0_"
-          />
-          <span
-            aria-hidden="true"
-            class="account-link-row-chevron"
+          <a
+            aria-describedby="_r_0_"
+            aria-label="Change email"
+            data-discover="true"
+            href="/account/email"
           >
-            ›
-          </span>
-        </a>
-        <a
-          aria-label="Change password"
+            <span>
+              Email
+            </span>
+            <span
+              class="account-link-row-value"
+              id="_r_0_"
+            />
+            <span
+              aria-hidden="true"
+              class="account-link-row-chevron"
+            >
+              ›
+            </span>
+          </a>
+        </div>
+        <div
           class="account-row"
-          data-discover="true"
-          href="/account/password"
         >
-          <span>
-            Password
-          </span>
-          <span
-            aria-hidden="true"
-            class="account-link-row-chevron"
+          <a
+            aria-label="Change password"
+            data-discover="true"
+            href="/account/password"
           >
-            ›
-          </span>
-        </a>
+            <span>
+              Password
+            </span>
+            <span
+              aria-hidden="true"
+              class="account-link-row-chevron"
+            >
+              ›
+            </span>
+          </a>
+        </div>
       </div>
     </section>
     <section
@@ -117,19 +123,25 @@ exports[`Account > matches snapshot 1`] = `
       <div
         class="account-group"
       >
-        <button
+        <div
           class="account-row"
-          type="button"
         >
-          Sign out
-        </button>
-        <a
+          <button
+            type="button"
+          >
+            Sign out
+          </button>
+        </div>
+        <div
           class="account-row account-row-danger"
-          data-discover="true"
-          href="/account/delete"
         >
-          Delete account
-        </a>
+          <a
+            data-discover="true"
+            href="/account/delete"
+          >
+            Delete account
+          </a>
+        </div>
       </div>
     </section>
   </section>
