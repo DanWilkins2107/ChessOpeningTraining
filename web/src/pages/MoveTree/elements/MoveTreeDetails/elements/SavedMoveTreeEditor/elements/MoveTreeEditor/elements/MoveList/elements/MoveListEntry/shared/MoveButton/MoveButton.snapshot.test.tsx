@@ -1,4 +1,4 @@
-import { renderInMoveList } from '../../tests-shared/renderInMoveList';
+import { renderInMoveList } from '../../../../../../../../../../../../tests-shared/renderInMoveList';
 import { expect, it } from 'vitest';
 import { MoveButton } from './MoveButton';
 
