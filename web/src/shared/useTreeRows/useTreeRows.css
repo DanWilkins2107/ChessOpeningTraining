@@ -1,0 +1,19 @@
+.tree-show-more {
+  display: flex;
+  padding-left: var(--gap-sm);
+}
+
+.tree-show-more button {
+  border: none;
+  background: transparent;
+  padding: var(--gap-sm) 0;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tree-show-more button:hover {
+  text-decoration: underline;
+}
