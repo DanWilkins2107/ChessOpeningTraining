@@ -84,6 +84,14 @@ export default defineConfig({
           exclude: [...configDefaults.exclude, 'meta/**', INTEGRATION_TESTS],
         },
       },
+      {
+        test: {
+          name: 'marketing',
+          root: './marketing/supabase',
+          include: [INTEGRATION_TESTS],
+          globalSetup: '../../vitest.testStack.setup.ts',
+        },
+      },
     ],
     coverage: {
       provider: 'istanbul',
