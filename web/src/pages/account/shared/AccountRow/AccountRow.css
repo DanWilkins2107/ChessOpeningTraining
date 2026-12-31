@@ -1,9 +1,13 @@
+.account-row {
+  display: flex;
+  min-height: var(--size-2xl);
+}
+
 .account-row > * {
   display: flex;
   align-items: center;
   gap: var(--gap-md);
   width: 100%;
-  min-height: var(--size-2xl);
   padding: 0 var(--gap-md);
   border: 0;
   background: transparent;
