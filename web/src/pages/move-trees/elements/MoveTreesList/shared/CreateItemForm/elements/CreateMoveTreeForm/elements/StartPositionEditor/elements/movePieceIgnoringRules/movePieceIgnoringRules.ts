@@ -23,7 +23,11 @@ function writeBoard(placement: ReturnType<typeof readPlacement>): string {
     .join('/');
 }
 
-export function movePiece(fen: string, from: string, to: string): string {
+export function movePieceIgnoringRules(
+  fen: string,
+  from: string,
+  to: string,
+): string {
   const placement = readPlacement(fen);
   const piece = placement.get(from)!;
   placement.delete(from);

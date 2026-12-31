@@ -4,7 +4,7 @@ import { BoardPieces } from '../../../../../../../../../../shared/BoardPieces/Bo
 import { BoardSquares } from '../../../../../../../../../../shared/BoardSquares/BoardSquares';
 import { readPlacement } from '../../../../../../../../../../shared/readPlacement/readPlacement';
 import type { Side } from '../../../../../../../../../../shared/Side/Side';
-import { movePiece } from './elements/movePiece/movePiece';
+import { movePieceIgnoringRules } from './elements/movePieceIgnoringRules/movePieceIgnoringRules';
 import './StartPositionEditor.css';
 
 type StartPositionEditorProps = {
@@ -33,7 +33,8 @@ export function StartPositionEditor({
       return;
     }
     setSelected(undefined);
-    if (square !== selected) onChange(movePiece(fen, selected, square));
+    if (square !== selected)
+      onChange(movePieceIgnoringRules(fen, selected, square));
   }
 
   return (
