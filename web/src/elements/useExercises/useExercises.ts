@@ -5,7 +5,9 @@ import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedM
 import { useConfidences } from '../../shared/useConfidences/useConfidences';
 
 export function useExercises(trees: CombinedMoveTrees[]) {
-  const confidences = useConfidences();
+  // The page loads these when it opens. Reading them later, once slower loads
+  // finish, shouldn't download them again.
+  const confidences = useConfidences({ staleTime: Infinity });
   return useMemo(() => {
     const treesWithConfidences = attachConfidences(trees, confidences);
     return {
