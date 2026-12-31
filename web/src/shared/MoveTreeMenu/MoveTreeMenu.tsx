@@ -1,6 +1,7 @@
 import { RowMenu } from '../RowMenu/RowMenu';
 import { PencilIcon } from '../PencilIcon/PencilIcon';
 import { BinIcon } from '../BinIcon/BinIcon';
+import { TrainingSwitches } from './elements/TrainingSwitches/TrainingSwitches';
 import type { RowEdit } from '../RowEdit/RowEdit';
 
 type MoveTreeMenuProps = {
@@ -18,6 +19,7 @@ export function MoveTreeMenu({
     <RowMenu
       name={name}
       lastClosed={editJustClosed ? 'edit' : undefined}
+      settings={<TrainingSwitches name={name} />}
       actions={[
         {
           label: 'Rename',
