@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
 import { Modal } from '../../../../../../../../../../../../shared/Modal/Modal';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
+import { useFocusOnOpen } from './elements/useFocusOnOpen/useFocusOnOpen';
 import { MIN_SAVING_MS } from './LeaveDialog.constants';
 import './LeaveDialog.css';
 
@@ -32,13 +33,7 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const [status, setStatus] = useState<keyof typeof TEXT>('saving');
   const [attempt, setAttempt] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
-  const keepEditing = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    // Modal has just opened, which focuses the first button, Leave anyway,
-    // whatever has autoFocus.
-    keepEditing.current!.focus();
-  }, []);
+  const keepEditing = useFocusOnOpen();
 
   useEffect(() => {
     let ended = false;
