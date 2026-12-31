@@ -1,8 +1,8 @@
 import { attachConfidences } from '../../../../shared/attachConfidences/attachConfidences';
 import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import type { Confidence } from '../../../../shared/Confidence/Confidence';
-import { deriveExercises } from '../deriveExercises/deriveExercises';
-import type { DerivedExercise } from '../../shared/DerivedExercise/DerivedExercise';
+import { deriveExercises } from './elements/deriveExercises/deriveExercises';
+import type { DerivedExercise } from './shared/DerivedExercise/DerivedExercise';
 import { refreshExercises } from './elements/refreshExercises/refreshExercises';
 
 type Derived = { trees: CombinedMoveTrees; exercises: DerivedExercise[] };

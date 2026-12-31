@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { deriveExercises } from '../../../deriveExercises/deriveExercises';
+import { deriveExercises } from '../deriveExercises/deriveExercises';
 import { refreshExercises } from './refreshExercises';
 import { move, rated } from '../../../../../../tests-shared/moveNode';
 import { START_FEN } from '../../../../../../tests-shared/startPosition';

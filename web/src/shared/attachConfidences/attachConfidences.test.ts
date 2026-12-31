@@ -4,13 +4,12 @@ import { move, rated } from '../../tests-shared/moveNode';
 import {
   START_KEY,
   START_FEN,
+  E4_PLAYED_KEY,
+  E5_PLAYED_KEY,
   BLACK_FIRST_FEN,
 } from '../../tests-shared/startPosition';
 import { attachConfidences } from './attachConfidences';
 
-const E4_PLAYED_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
-const E5_PLAYED_KEY =
-  'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -';
 
 it('gives each move the confidence of its side, position and SAN', () => {
   // Given 1. e4 e5 2. Nf3 with each move trained as white

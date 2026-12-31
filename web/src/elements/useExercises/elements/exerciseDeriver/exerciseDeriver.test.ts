@@ -1,30 +1,29 @@
 import { expect, it } from 'vitest';
 import { attachConfidences } from '../../../../shared/attachConfidences/attachConfidences';
 import { buildConfidence } from '../../../../shared/Confidence/Confidence.builder.test';
-import { deriveExercises } from '../deriveExercises/deriveExercises';
+import { deriveExercises } from './elements/deriveExercises/deriveExercises';
 import { exerciseDeriver } from './exerciseDeriver';
 import { move } from '../../../../tests-shared/moveNode';
 import { Side } from '../../../../shared/Side/Side';
 import {
   BLACK_FIRST_FEN,
   START_FEN,
+  E4_PLAYED_KEY,
+  E5_PLAYED_KEY,
   START_KEY,
 } from '../../../../tests-shared/startPosition';
 
-const E4_PLAYED_KEY = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
-const E5_PLAYED_KEY =
-  'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -';
 const KNIGHTS_OUT_KEY =
   'rnbqkb1r/pppppppp/5n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq -';
 
 // Two move orders reach 2... d5, and the second start's 1... e5 and 2. Nf3 are also in the first's trees.
-const MOVES = [
+const BOTH_SIDES_MOVES = [
   move('e4', move('e5', move('Nf3'))),
   move('Nf3', move('Nf6', move('Nc3', move('d5')))),
   move('Nc3', move('Nf6', move('Nf3', move('d5')))),
 ];
 const TREES = [
-  { startFen: START_FEN, white: MOVES, black: MOVES },
+  { startFen: START_FEN, white: BOTH_SIDES_MOVES, black: BOTH_SIDES_MOVES },
   {
     startFen: BLACK_FIRST_FEN,
     white: [move('e5', move('Nf3')), move('c5', move('Nf3'))],

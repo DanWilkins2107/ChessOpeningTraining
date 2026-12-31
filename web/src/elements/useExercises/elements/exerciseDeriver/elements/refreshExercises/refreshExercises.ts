@@ -1,8 +1,8 @@
 import { changedMoves } from './elements/changedMoves/changedMoves';
 import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import type { DerivedExercise } from '../../../../shared/DerivedExercise/DerivedExercise';
+import type { DerivedExercise } from '../../shared/DerivedExercise/DerivedExercise';
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
-import { exerciseStatus } from '../../../../shared/exerciseStatus/exerciseStatus';
+import { exerciseStatus } from '../../shared/exerciseStatus/exerciseStatus';
 
 // The trees must hold the same moves before and after, so only confidences differ.
 export function refreshExercises(
