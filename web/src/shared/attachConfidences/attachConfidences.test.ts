@@ -10,7 +10,6 @@ import {
 } from '../../tests-shared/startPosition';
 import { attachConfidences } from './attachConfidences';
 
-
 it('gives each move the confidence of its side, position and SAN', () => {
   // Given 1. e4 e5 2. Nf3 with each move trained as white
   const trees = {
