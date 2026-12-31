@@ -2,7 +2,7 @@
 import { expect, it } from 'vitest';
 import { menuPosition } from './menuPosition';
 
-function buttonAt(top: number) {
+function buttonAt(top: number, left = 300) {
   // jsdom has no layout, so this gives it a 400 by 800 screen, scrolled 100
   // down.
   Object.defineProperties(document.documentElement, {
@@ -11,7 +11,7 @@ function buttonAt(top: number) {
   });
   window.scrollY = 100;
   const button = document.createElement('button');
-  button.getBoundingClientRect = () => new DOMRect(300, top, 32, 32);
+  button.getBoundingClientRect = () => new DOMRect(left, top, 32, 32);
   return button;
 }
 
@@ -35,4 +35,8 @@ it('opens above a button too near the bottom of the screen', () => {
 
   // Then the menu ends above it
   expect(position).toEqual({ right: 68, bottom: 125 });
+});
+
+it('opens towards the right for a short title near the left edge', () => {
+  expect(menuPosition(buttonAt(40, 70))).toEqual({ left: 70, top: 176 });
 });

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
+import { withQueryClient } from '../../tests-shared/withQueryClient';
 import { ConfirmDelete } from './ConfirmDelete';
 
 afterEach(() => {

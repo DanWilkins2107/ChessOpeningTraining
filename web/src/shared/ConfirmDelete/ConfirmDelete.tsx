@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { Button } from '../../../../../../../../shared/Button/Button';
-import { ErrorMessage } from '../../../../../../../../shared/ErrorMessage/ErrorMessage';
-import { supabase } from '../../../../../../../../supabase';
+import { Button } from '../Button/Button';
+import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
+import { supabase } from '../../supabase';
 import './ConfirmDelete.css';
 
 const NOUN = { folders: 'folder', move_trees: 'move tree' };
