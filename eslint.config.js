@@ -22,6 +22,14 @@ const RESTRICTED_SYNTAX = [
 const DASHED_NAME =
   '/^(?!(aria|data)-|(http-equiv|current-password|new-password|one-time-code)$)[a-z0-9]+(-[a-z0-9]+)+$/';
 
+const TS_RESTRICTED_SYNTAX = [
+  ...RESTRICTED_SYNTAX,
+  {
+    selector: `:matches(TSLiteralType > Literal, Property > Literal.key, TSPropertySignature > Literal.key)[value=${DASHED_NAME}]`,
+    message: 'Use underscores, not dashes, in names we choose.',
+  },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -59,12 +67,19 @@ export default tseslint.config(
   {
     files: ['**/*.{ts,tsx}'],
     rules: {
+      'no-restricted-syntax': ['error', ...TS_RESTRICTED_SYNTAX],
+    },
+  },
+  {
+    files: ['**/*.tsx'],
+    rules: {
       'no-restricted-syntax': [
         'error',
-        ...RESTRICTED_SYNTAX,
+        ...TS_RESTRICTED_SYNTAX,
         {
-          selector: `:matches(TSLiteralType > Literal, Property > Literal.key, TSPropertySignature > Literal.key)[value=${DASHED_NAME}]`,
-          message: 'Use underscores, not dashes, in names we choose.',
+          selector: "BinaryExpression[operator='in']",
+          message:
+            "Use separate components, not 'x' in props, when a component takes different sets of props.",
         },
       ],
     },

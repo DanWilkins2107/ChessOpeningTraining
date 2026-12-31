@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
-import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
+import { pickFromRowMenu } from '../../../../../../../../tests-shared/pickFromRowMenu';
 import { MoveTreeItem } from './MoveTreeItem';
 
 it("links to the move tree's page, with a pawn for its side", () => {

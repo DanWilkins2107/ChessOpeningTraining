@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { SIGN_IN_ROUTE_PATH } from '../../../(auth)/sign-in/router.constants';
 import {
   SIGNED_OUT_DONE,
@@ -27,9 +27,13 @@ export function AccountActions() {
 
   return (
     <>
-      <AccountRow onClick={signOut}>Sign out</AccountRow>
-      <AccountRow to={DELETE_ACCOUNT_ROUTE_PATH} danger>
-        Delete account
+      <AccountRow>
+        <button type="button" onClick={signOut}>
+          Sign out
+        </button>
+      </AccountRow>
+      <AccountRow danger>
+        <Link to={DELETE_ACCOUNT_ROUTE_PATH}>Delete account</Link>
       </AccountRow>
     </>
   );

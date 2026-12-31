@@ -1,4 +1,4 @@
-import type { RowEdit } from '../../../../shared/RowEdit/RowEdit';
+import type { RowEdit } from '../../../../../../../../../../shared/RowEdit/RowEdit';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { FolderMenu } from './elements/FolderMenu/FolderMenu';
 import { NewSubfolderIcon } from './shared/NewSubfolderIcon/NewSubfolderIcon';
