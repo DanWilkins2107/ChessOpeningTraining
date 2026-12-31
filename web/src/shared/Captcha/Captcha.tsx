@@ -52,9 +52,7 @@ export function Captcha({ token, onToken }: CaptchaProps) {
   return (
     <div ref={box} tabIndex={-1} className="captcha">
       {status === 'loading' && (
-        <div role="status" aria-label="Loading security check">
-          <Skeleton className="captcha-loading" />
-        </div>
+        <div role="status" aria-label="Loading security check" />
       )}
       {status === 'failed' ? (
         <div role="alert" className="captcha-failed">
@@ -64,17 +62,20 @@ export function Captcha({ token, onToken }: CaptchaProps) {
           </Button>
         </div>
       ) : (
-        <Turnstile
-          ref={widget}
-          siteKey={CAPTCHA_SITE_KEY}
-          options={CAPTCHA_OPTIONS}
-          scriptOptions={{ onError: failToLoad }}
-          onWidgetLoad={() => setStatus('shown')}
-          onSuccess={pass}
-          onExpire={() => onToken(undefined)}
-          onError={fail}
-          onUnsupported={fail}
-        />
+        <>
+          <Skeleton className="captcha-backdrop" />
+          <Turnstile
+            ref={widget}
+            siteKey={CAPTCHA_SITE_KEY}
+            options={CAPTCHA_OPTIONS}
+            scriptOptions={{ onError: failToLoad }}
+            onWidgetLoad={() => setStatus('shown')}
+            onSuccess={pass}
+            onExpire={() => onToken(undefined)}
+            onError={fail}
+            onUnsupported={fail}
+          />
+        </>
       )}
     </div>
   );

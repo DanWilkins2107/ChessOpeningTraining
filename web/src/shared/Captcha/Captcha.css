@@ -3,21 +3,23 @@
    centring it in the form's column spills it evenly into the card's padding. */
 .captcha {
   position: relative;
+  isolation: isolate;
   width: max(100%, 300px);
   align-self: center;
   border-radius: var(--radius-sm);
 }
 
-.captcha-loading,
+.captcha-backdrop,
 .captcha-failed {
   height: 65px;
   border-radius: var(--radius-sm);
 }
 
-/* Covers the space the widget is about to fill. */
-.captcha-loading {
+/* Stays behind the widget, whose frame is blank for a moment after it loads. */
+.captcha-backdrop {
   position: absolute;
   inset: 0;
+  z-index: -1;
 }
 
 .captcha-failed {
