@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import type { Engine } from '../../shared/Engine/Engine';
-import { EngineDownload } from './elements/EngineDownload/EngineDownload';
 import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
+import { EngineSearching } from './elements/EngineSearching/EngineSearching';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
-import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import { IconButton } from '../../../../../../../../../../shared/IconButton/IconButton';
 import { ToggleSwitch } from '../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
@@ -54,11 +53,8 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
             />
             <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
           </>
-        ) : searching && loaded ? (
-          <EngineStatusLoading />
         ) : searching ? (
-          // TODO b6ee6aec 2027-02-25: replace with the real download progress.
-          <EngineDownload percent={42} />
+          <EngineSearching loaded={loaded} />
         ) : (
           <EngineNotice failed={failed} />
         ))}

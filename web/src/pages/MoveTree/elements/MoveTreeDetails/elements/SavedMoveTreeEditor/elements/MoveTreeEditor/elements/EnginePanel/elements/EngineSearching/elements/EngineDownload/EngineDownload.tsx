@@ -1,4 +1,4 @@
-import { EngineRow } from '../../shared/EngineRow/EngineRow';
+import { EngineRow } from '../../../../shared/EngineRow/EngineRow';
 import './EngineDownload.css';
 
 type EngineDownloadProps = { percent: number };
