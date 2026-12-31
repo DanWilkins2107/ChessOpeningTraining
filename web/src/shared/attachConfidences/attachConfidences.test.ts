@@ -26,7 +26,7 @@ it('gives each move the confidence of its side, position and SAN', () => {
   ];
 
   // When the confidences are attached
-  const [found] = attachConfidences([trees], confidences);
+  const [found] = attachConfidences([trees])(confidences);
 
   // Then every move carries its own
   expect(found).toEqual({
@@ -45,10 +45,9 @@ it('gives an untrained move 0', () => {
   };
 
   // When the confidences are attached
-  const [found] = attachConfidences(
-    [trees],
-    [buildConfidence({ position: START_KEY, san: 'e4', confidence: 4 })],
-  );
+  const [found] = attachConfidences([trees])([
+    buildConfidence({ position: START_KEY, san: 'e4', confidence: 4 }),
+  ]);
 
   // Then 1... d5 has 0
   expect(found.white).toEqual([rated(4, 'e4', rated(0, 'd5'))]);
@@ -63,17 +62,14 @@ it("keeps one side's confidence off the other side's moves", () => {
   };
 
   // When the confidences are attached
-  const [found] = attachConfidences(
-    [trees],
-    [
-      buildConfidence({
-        side: 'black',
-        position: START_KEY,
-        san: 'e4',
-        confidence: 2,
-      }),
-    ],
-  );
+  const [found] = attachConfidences([trees])([
+    buildConfidence({
+      side: 'black',
+      position: START_KEY,
+      san: 'e4',
+      confidence: 2,
+    }),
+  ]);
 
   // Then only black's 1. e4 carries it
   expect(found).toEqual({
@@ -97,10 +93,9 @@ it('shares a confidence between lines reaching the same position', () => {
     'rnbqkb1r/pppppppp/5n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq -';
 
   // When 2... d5 is known from that position
-  const [found] = attachConfidences(
-    [trees],
-    [buildConfidence({ position: transposed, san: 'd5', confidence: 1 })],
-  );
+  const [found] = attachConfidences([trees])([
+    buildConfidence({ position: transposed, san: 'd5', confidence: 1 }),
+  ]);
 
   // Then both lines' 2... d5 carry it
   const d5s = found.white.map(
@@ -117,7 +112,7 @@ it('shares a confidence between trees with different starts', () => {
   ];
 
   // When 1... e5 is known from that position
-  const found = attachConfidences(trees, [
+  const found = attachConfidences(trees)([
     buildConfidence({ position: E4_PLAYED_KEY, san: 'e5', confidence: 2 }),
   ]);
 
@@ -126,4 +121,17 @@ it('shares a confidence between trees with different starts', () => {
     [rated(0, 'e4', rated(2, 'e5'))],
     [rated(2, 'e5')],
   ]);
+});
+
+it('replays the moves before it is given any confidences', () => {
+  // Given a tree whose reply to e4 is illegal
+  const trees = {
+    startFen: START_FEN,
+    white: [move('e4', move('e4'))],
+    black: [],
+  };
+
+  // When only the trees are given
+  // Then the illegal move is already found
+  expect(() => attachConfidences([trees])).toThrow('e4 is illegal from');
 });
