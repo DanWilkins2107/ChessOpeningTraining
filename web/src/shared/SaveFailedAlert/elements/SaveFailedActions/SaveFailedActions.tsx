@@ -1,9 +1,9 @@
-import { Button } from '../../../../../../../../../../../../shared/Button/Button';
+import { Button } from '../../../Button/Button';
 
 type SaveFailedActionsProps = {
   busy: boolean;
   onRetry: () => void;
-  onRevert: () => void;
+  onRevert?: () => void;
 };
 
 export function SaveFailedActions({
@@ -22,9 +22,11 @@ export function SaveFailedActions({
       >
         {busy ? 'Trying…' : 'Try again'}
       </Button>
-      <Button disabled={busy} variant="secondary" onClick={onRevert}>
-        Revert to last saved
-      </Button>
+      {onRevert && (
+        <Button disabled={busy} variant="secondary" onClick={onRevert}>
+          Revert to last saved
+        </Button>
+      )}
     </>
   );
 }
