@@ -67,22 +67,31 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
       8. Bd3
     `),
   },
-  // TODO 592c1aa9 2027-02-25: write a comment for each move.
   {
     id: 'italian',
     name: 'Introduction to the Italian Game',
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
-      1. e4 e5
-      2. Nf3 Nc6
-      3. Bc4 Bc5
-        (3... Nf6
-        4. d3 Be7
-        5. O-O)
-      4. c3 Nf6
-      5. d3 d6
-      6. O-O
+      1. e4 {Take space in the centre, and open the way for your queen and
+        bishop.}
+      e5 {Takes space in the centre too.}
+      2. Nf3 {Bring a knight out and attack the pawn on e5.}
+      Nc6 {Protects e5.}
+      3. Bc4 {The Italian Game. Point your bishop at f7, which only their king
+        protects.}
+      Bc5 {Points at f2, which only your king protects.}
+        (3... Nf6 {Attacks your pawn on e4.}
+        4. d3 {Protect e4, and open the way for your other bishop.}
+        Be7 {Gets ready to castle.}
+        5. O-O {Tuck your king away safely, and bring your rook out of the
+          corner.})
+      4. c3 {Get ready to push d4 and take the centre.}
+      Nf6 {Attacks your pawn on e4.}
+      5. d3 {Protect e4 first. You can still push d4 later.}
+      d6 {Protects e5 again, and opens the way for their other bishop.}
+      6. O-O {Tuck your king away safely, and bring your rook out of the
+        corner.}
     `),
   },
   // TODO b8d362cb 2027-02-25: write a comment for each move.
