@@ -26,7 +26,13 @@ export function StartPositionEditor({
   const titleId = useId();
   const { files, ranks } = boardAxes(side);
   const setup = usePieceSetup(fen, onChange);
-  const drag = useSetupDrag({
+  const {
+    board: boardRef,
+    dragged,
+    grab,
+    squareAt,
+    pointerProps,
+  } = useSetupDrag({
     files,
     ranks,
     onLift: setup.lift,
@@ -49,18 +55,20 @@ export function StartPositionEditor({
     <section
       className="start-position-editor"
       aria-labelledby={titleId}
-      {...drag.pointerProps}
+      onPointerMove={pointerProps.onPointerMove}
+      onPointerUp={pointerProps.onPointerUp}
+      onPointerCancel={pointerProps.onPointerCancel}
     >
       <h3 id={titleId} className="start-position-editor-title">
         Set up the position
       </h3>
       <div
         className="start-position-editor-board"
-        ref={drag.board}
+        ref={boardRef}
         onPointerDown={(event) => {
-          const from = drag.squareAt(event);
+          const from = squareAt(event);
           const piece = from && placement.get(from);
-          if (piece) drag.grab(event, { piece, from });
+          if (piece) grab(event, { piece, from });
         }}
       >
         <BoardSquares
@@ -75,7 +83,7 @@ export function StartPositionEditor({
         <BoardPieces
           files={files}
           ranks={ranks}
-          pieces={pieces.filter(({ square }) => square !== drag.dragged?.from)}
+          pieces={pieces.filter(({ square }) => square !== dragged?.from)}
           animate={false}
         />
       </div>
@@ -84,7 +92,7 @@ export function StartPositionEditor({
           side={side}
           tool={setup.tool}
           onTap={setup.tapTool}
-          onGrab={(event, piece) => drag.grab(event, { piece })}
+          onGrab={(event, piece) => grab(event, { piece })}
         />
       </div>
       <div className="start-position-editor-actions">
@@ -115,10 +123,10 @@ export function StartPositionEditor({
           }
         />
       </div>
-      {drag.dragged && (
+      {dragged && (
         <img
           className="start-position-editor-dragged"
-          src={drag.dragged.piece.image}
+          src={dragged.piece.image}
           alt=""
         />
       )}
