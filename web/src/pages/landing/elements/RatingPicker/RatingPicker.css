@@ -83,39 +83,86 @@
 }
 
 @media (width <= 760px) {
-  .rating-picker-oval {
-    --piece-size: var(--size-lg);
-    --text-size: var(--text-md);
+  .rating-picker-slot {
+    height: 6.5rem;
   }
 
-  /* No room for the pieces once docked. */
+  /* The layout changes at once, as a row still shrinking would overflow the
+     screen. The oval still slides. */
+  .rating-picker-oval,
+  .rating-picker-piece {
+    transition: none;
+  }
+
+  .rating-picker-choice {
+    transition: background-color 200ms ease;
+  }
+
+  /* Two by two in the page. The corners nest: outer = inner + padding. */
+  .rating-picker-oval[data-docked='false'] {
+    --piece-size: var(--size-sm);
+    --pad: var(--gap-xs);
+    --text-size: var(--text-md);
+    --choice-radius: var(--radius-md);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-xs);
+    border-radius: calc(var(--choice-radius) + var(--pad));
+  }
+
+  .rating-picker-oval[data-docked='false'] .rating-picker-choice {
+    padding: var(--gap-sm) var(--gap-md) var(--gap-sm) var(--gap-sm);
+    border-radius: var(--choice-radius);
+  }
+
+  /* A badge on the corner, so the four choices stay an even grid. */
+  .rating-picker-oval[data-docked='false'] .rating-picker-clear {
+    position: absolute;
+    top: calc(var(--gap-md) * -1);
+    right: calc(var(--gap-md) * -1);
+    justify-content: center;
+    width: var(--size-md);
+    height: var(--size-md);
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+    font-size: var(--text-sm);
+  }
+
+  /* A bigger tap area than the badge looks. */
+  .rating-picker-oval[data-docked='false'] .rating-picker-clear::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size-xl);
+    height: var(--size-xl);
+    transform: translate(-50%, -50%);
+  }
+
+  /* One row once docked, with no room for the pieces. */
   .rating-picker-oval[data-docked='true'] {
     --piece-size: 0rem;
     --text-size: var(--text-sm);
   }
 
-  .rating-picker-choice {
-    flex-direction: column;
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice {
     gap: 0;
     padding: var(--gap-xs) var(--gap-sm);
-  }
-
-  .rating-picker-oval[data-docked='false'] .rating-picker-choice {
-    padding-bottom: var(--gap-sm);
-    border-radius: 1.25rem;
-  }
-
-  .rating-picker-clear {
-    padding-inline: var(--gap-xs);
   }
 }
 
 @media (width < 390px) {
-  .rating-picker-oval {
-    --text-size: var(--text-sm);
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice {
+    padding-inline: calc(var(--gap-xs) + var(--gap-2xs));
   }
+}
 
-  .rating-picker-choice {
+@media (width < 360px) {
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice,
+  .rating-picker-oval[data-docked='true'] .rating-picker-clear {
     padding-inline: var(--gap-xs);
   }
 }
