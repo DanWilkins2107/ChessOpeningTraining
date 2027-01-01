@@ -1,50 +1,34 @@
-import { useEffect, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
-import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import { Side } from '../../../../../../shared/Side/Side';
 import type { Pattern } from '../../../pattern/pattern';
 import { AttackMarks } from './elements/AttackMarks/AttackMarks';
-import { AFTER_MOVE_MS, BEFORE_MOVE_MS } from './PatternsDemo.constants';
+import { usePatternsDemo } from './elements/usePatternsDemo/usePatternsDemo';
 import './PatternsDemo.css';
 
 export function PatternsDemo({ patterns }: { patterns: Pattern[] }) {
-  const [reducedMotion] = useState(prefersReducedMotion);
-  const [{ index, played }, setStep] = useState({
-    index: 0,
-    played: reducedMotion,
-  });
-  const { name, text, before, after, movedTo, attackedSquares } =
-    patterns[index];
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = setTimeout(
-      () =>
-        setStep({
-          index: played ? (index + 1) % patterns.length : index,
-          played: !played,
-        }),
-      played ? AFTER_MOVE_MS : BEFORE_MOVE_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [reducedMotion, index, played, patterns]);
+  const { pattern, position, attackToMark } = usePatternsDemo(patterns);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
     <figure className="patterns-demo" inert>
       <Board
         // A new board per pattern, so pieces don't slide between positions.
-        key={name}
-        position={played ? after : before}
+        key={pattern.name}
+        position={position}
         orientation={Side.White}
         animatePieces
         showMoveHints={false}
       >
-        {played && <AttackMarks from={movedTo} targets={attackedSquares} />}
+        {attackToMark && (
+          <AttackMarks
+            from={attackToMark.movedTo}
+            targets={attackToMark.attackedSquares}
+          />
+        )}
       </Board>
       <figcaption>
-        <p className="patterns-demo-name">{name}</p>
-        <p>{text}</p>
+        <p className="patterns-demo-name">{pattern.name}</p>
+        <p>{pattern.text}</p>
       </figcaption>
     </figure>
   );
