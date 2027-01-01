@@ -16,7 +16,8 @@ create table public.move_trees (
   -- Set by append_move_tree_position on insert, then by move_move_tree. The default only lets inserts, and the
   -- generated types, leave it out.
   position int not null default 0 check (position >= 0),
-  -- Set by bump_moves_version, so save_moves can refuse a save based on out-of-date moves.
+  -- Set by bump_moves_version when moves or start_fen change, so save_moves and change_start_fen can refuse a save
+  -- based on out-of-date ones.
   moves_version int not null default 0 check (moves_version >= 0),
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
   unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
@@ -28,6 +29,7 @@ revoke all on table public.move_trees from anon, authenticated;
 -- Accessed by functions:
 --   append_move_tree_position (invoker)
 --   bump_moves_version (invoker)
+--   change_start_fen (definer)
 --   enforce_move_trees_per_owner_limit (invoker)
 --   get_move_trees (invoker)
 --   get_repertoire (invoker)
@@ -45,8 +47,8 @@ create policy "Owners create their move trees" on public.move_trees
   for insert to authenticated
   with check (owner_id = (select auth.uid()));
 
--- Moves go through move_move_tree, which renumbers both the old and new siblings. start_fen is set on insert only, as
--- changing it could make the saved moves illegal.
+-- Moves go through move_move_tree, which renumbers both the old and new siblings. start_fen goes
+-- through change_start_fen, which saves the moves that still fit it too.
 grant update (name, side, moves) on table public.move_trees to authenticated;
 create policy "Owners update their move trees" on public.move_trees
   for update to authenticated
