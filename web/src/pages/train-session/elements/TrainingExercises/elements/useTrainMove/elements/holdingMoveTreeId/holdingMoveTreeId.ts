@@ -1,7 +1,7 @@
 import type { ChosenMoveTree } from '../../../../../../../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { MoveNode } from '../../../../../../../../shared/MoveNode/MoveNode';
 import { normaliseStartFen } from '../../../../../../../../shared/normaliseStartFen/normaliseStartFen';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
+import { holds } from './elements/holds/holds';
 
 export function holdingMoveTreeId(
   trees: ChosenMoveTree[],
@@ -17,7 +17,3 @@ export function holdingMoveTreeId(
   if (!tree) throw new Error(`No ${side} move tree holds ${path.join(' ')}`);
   return tree.id;
 }
-
-const holds = (moves: MoveNode[], [san, ...rest]: string[]): boolean =>
-  san === undefined ||
-  moves.some((move) => move.san === san && holds(move.children, rest));

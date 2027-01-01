@@ -1,12 +1,10 @@
 import { Board } from '../../../../elements/Board/Board';
 import { Button } from '../../../../shared/Button/Button';
-import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
 import { PlayMessage } from '../../../../shared/PlayMessage/PlayMessage';
 import { PlayProgress } from '../../../../shared/PlayProgress/PlayProgress';
 import { Side } from '../../../../shared/Side/Side';
-
-const START_POSITION = linePosition([]);
+import { START_POSITION } from './DailyTestLoadError.constants';
 
 export function DailyTestLoadError() {
   return (

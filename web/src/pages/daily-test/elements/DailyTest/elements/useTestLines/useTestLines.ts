@@ -8,9 +8,10 @@ import { isSplit } from '../../../../../../shared/isSplit/isSplit';
 import { sanFor } from '../../../../../../shared/sanFor/sanFor';
 import { shownText } from '../../../../../../shared/shownText/shownText';
 import type { LineFeedbackProps } from '../../../../../../shared/LineFeedback/LineFeedback';
-
-const REPLY_DELAY_MS = 700;
-const REVEALED_REPLY_DELAY_MS = 1500;
+import {
+  REPLY_DELAY_MS,
+  REVEALED_REPLY_DELAY_MS,
+} from './useTestLines.constants';
 
 export function useTestLines(lines: ExercisePlay[], paused: boolean) {
   const [linesDone, setLinesDone] = useState(0);
