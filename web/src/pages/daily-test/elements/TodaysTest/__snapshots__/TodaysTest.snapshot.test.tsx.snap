@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TodaysTest > matches snapshot 1`] = `
+<div>
+  <div
+    class="play-layout"
+  >
+    <div
+      class="play-layout-progress"
+    >
+      <section
+        class="play-progress"
+        data-tone="ink"
+      >
+        <h1
+          class="play-progress-heading"
+        >
+          Daily test
+        </h1>
+        <p
+          class="play-progress-count"
+        >
+          Loading…
+        </p>
+      </section>
+    </div>
+    <div
+      class="play-layout-board"
+    >
+      <div
+        class="board-loading"
+      >
+        <div
+          aria-label="Loading board"
+          class="spinner"
+          role="status"
+        />
+      </div>
+    </div>
+    <section
+      class="play-layout-prompt"
+    />
+  </div>
+</div>
+`;
