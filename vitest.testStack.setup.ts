@@ -2,7 +2,6 @@ import { execSync } from 'node:child_process';
 import type { TestProject } from 'vitest/node';
 
 export default function setup(project: TestProject) {
-  // Vitest runs this only for projects with tests in the run, so other tests don't need the test stack up.
   const testStack = JSON.parse(
     execSync('npm run -s db:test -- status -o json', { encoding: 'utf8' }),
   );
