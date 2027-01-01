@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 import { attachConfidences } from '../../shared/attachConfidences/attachConfidences';
 import { deriveExercises } from './elements/deriveExercises/deriveExercises';
 import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import { useConfidences } from '../../shared/useConfidences/useConfidences';
+import type { Confidence } from '../../shared/Confidence/Confidence';
 
-export function useExercises(trees: CombinedMoveTrees[]) {
-  // The page loads these when it opens. Reading them later, once slower loads
-  // finish, shouldn't download them again.
-  const confidences = useConfidences({ staleTime: Infinity });
+export function useExercises(
+  trees: CombinedMoveTrees[],
+  confidences: Confidence[],
+) {
   return useMemo(() => {
     const treesWithConfidences = attachConfidences(trees, confidences);
     return {
