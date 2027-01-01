@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SuggestionInput > matches snapshot 1`] = `
+<div>
+  <div
+    class="suggestion-input"
+  >
+    <label
+      class="suggestion-input-label"
+      for="_r_0_"
+    >
+      What would make ChessTrees better?
+    </label>
+    <textarea
+      aria-describedby="_r_0_-count"
+      class="suggestion-input-field"
+      id="_r_0_"
+      maxlength="1000"
+      placeholder="Something missing, confusing or annoying…"
+      rows="6"
+    >
+      Dark mode
+    </textarea>
+    <p
+      class="suggestion-input-count"
+      id="_r_0_-count"
+    >
+      9
+       / 
+      1000
+    </p>
+  </div>
+</div>
+`;

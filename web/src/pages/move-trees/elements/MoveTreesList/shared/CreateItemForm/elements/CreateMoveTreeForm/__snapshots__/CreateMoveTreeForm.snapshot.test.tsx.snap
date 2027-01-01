@@ -102,39 +102,39 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
             </div>
           </fieldset>
           <fieldset
-            class="start-position-picker"
+            class="radio-group"
           >
             <legend
-              class="start-position-picker-legend"
+              class="radio-group-legend"
             >
               Start position
             </legend>
             <label
-              class="start-position-picker-option"
+              class="radio-group-option"
             >
               <input
                 checked=""
-                class="start-position-picker-radio"
+                class="radio-group-radio"
                 name="_r_4_"
                 type="radio"
               />
               Standard
             </label>
             <label
-              class="start-position-picker-option"
+              class="radio-group-option"
             >
               <input
-                class="start-position-picker-radio"
+                class="radio-group-radio"
                 name="_r_4_"
                 type="radio"
               />
               Set up a position
             </label>
             <label
-              class="start-position-picker-option"
+              class="radio-group-option"
             >
               <input
-                class="start-position-picker-radio"
+                class="radio-group-radio"
                 name="_r_4_"
                 type="radio"
               />
