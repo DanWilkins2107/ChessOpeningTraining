@@ -10,7 +10,6 @@
   box-shadow: var(--shadow);
 }
 
-/* The number reads first, with its label beneath. */
 .training-stats div {
   display: flex;
   flex-direction: column-reverse;
@@ -29,7 +28,6 @@
   animation: var(--value-fade-in);
 }
 
-/* Inline, so its line is as tall as the number's. */
 .training-stats-loading {
   display: inline-block;
   width: 60px;
@@ -42,7 +40,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Five stats in two columns: the first takes a row to itself. */
   .training-stats div:first-child {
     grid-column: 1 / -1;
   }

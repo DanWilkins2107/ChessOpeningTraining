@@ -21,7 +21,6 @@
   cursor: pointer;
 }
 
-/* Lies over the board, so showing it moves nothing. */
 .title-name-full {
   position: absolute;
   z-index: 10;
