@@ -1,9 +1,9 @@
 import ts from 'typescript';
 import { boundNames, hasModifier } from '../shared/declarations/declarations';
-import { groupsValues } from '../shared/groupsValues/groupsValues';
+import { mayHoldSeveralValues } from '../shared/mayHoldSeveralValues/mayHoldSeveralValues';
 
 export function oneValueExportProblems(file: string, text: string): string[] {
-  if (groupsValues(file)) return [];
+  if (mayHoldSeveralValues(file)) return [];
   const names = valueExports(file, text);
   if (names.length < 2) return [];
   return [

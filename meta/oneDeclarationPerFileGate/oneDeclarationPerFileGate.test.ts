@@ -7,7 +7,7 @@ import {
 const FILE = 'web/src/shared/a/a.ts';
 const HINT =
   'split it so each file declares one function or constant (constants can share a *.constants.ts file)';
-const TWO = 'const a = 1;\nconst b = 2;';
+const TWO_DECLARATIONS = 'const a = 1;\nconst b = 2;';
 
 const problemsIn = (text: string, file = FILE) =>
   oneDeclarationProblems({ [file]: text }, []);
@@ -35,7 +35,7 @@ describe('oneDeclarationProblems', () => {
   });
 
   const rejected: [string, string][] = [
-    [TWO, 'a, b'],
+    [TWO_DECLARATIONS, 'a, b'],
     ['let a;\nlet b;', 'a, b'],
     ['const LIMIT = 3;\nexport const a = () => LIMIT;', 'LIMIT, a'],
     ['function b() {}\nexport function a() { b(); }', 'b, a'],
@@ -72,15 +72,19 @@ describe('oneDeclarationProblems', () => {
   ];
 
   it.each(exempt)('skips %s', (file) => {
-    expect(problemsIn(TWO, file)).toEqual([]);
+    expect(problemsIn(TWO_DECLARATIONS, file)).toEqual([]);
   });
 
   it.each(['web/src/tests/a.ts', 'web/src/config.ts'])('checks %s', (file) => {
-    expect(problemsIn(TWO, file)).toEqual([`${file}: declares a, b — ${HINT}`]);
+    expect(problemsIn(TWO_DECLARATIONS, file)).toEqual([
+      `${file}: declares a, b — ${HINT}`,
+    ]);
   });
 
   it('skips excluded files', () => {
-    expect(oneDeclarationProblems({ [FILE]: TWO }, [FILE])).toEqual([]);
+    expect(
+      oneDeclarationProblems({ [FILE]: TWO_DECLARATIONS }, [FILE]),
+    ).toEqual([]);
   });
 });
 
@@ -88,7 +92,7 @@ describe('staleExcludes', () => {
   const STALE = `${FILE}: no longer breaks the rule — remove it from EXCLUDED_FILES`;
 
   it('accepts a file that still breaks the rule', () => {
-    expect(staleExcludes({ [FILE]: TWO }, [FILE])).toEqual([]);
+    expect(staleExcludes({ [FILE]: TWO_DECLARATIONS }, [FILE])).toEqual([]);
   });
 
   it('rejects a file that now follows the rule', () => {

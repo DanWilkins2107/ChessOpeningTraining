@@ -2,15 +2,13 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { boundNames, hasModifier } from '../shared/declarations/declarations';
-import { groupsValues } from '../shared/groupsValues/groupsValues';
+import { mayHoldSeveralValues } from '../shared/mayHoldSeveralValues/mayHoldSeveralValues';
 import { repoRoot } from '../shared/repoPaths/repoPaths';
 import { trackedTypeScript } from '../shared/trackedTypeScript/trackedTypeScript';
 
 type Sources = Record<string, string>;
 
-// node is the code the name stands for, used to find the functions that call
-// each other.
-type Declaration = { name: string; node?: ts.Node };
+type Declaration = { name: string; definition?: ts.Node };
 
 const TEST = /\.test\.tsx?$/;
 const TEST_SETUP = /^web\/tests\//;
@@ -31,7 +29,7 @@ export function oneDeclarationProblems(
 ): string[] {
   return Object.entries(sources)
     .filter(([file]) => !excluded.includes(file))
-    .map(([file, text]) => ({ file, names: crowdedNames(file, text) }))
+    .map(([file, text]) => ({ file, names: namesToSplitUp(file, text) }))
     .filter(({ names }) => names.length > 0)
     .map(
       ({ file, names }) =>
@@ -41,7 +39,7 @@ export function oneDeclarationProblems(
 
 export function staleExcludes(sources: Sources, excluded: string[]): string[] {
   return excluded
-    .filter((file) => crowdedNames(file, sources[file] ?? '').length === 0)
+    .filter((file) => namesToSplitUp(file, sources[file] ?? '').length === 0)
     .map(
       (file) =>
         `${file}: no longer breaks the rule — remove it from EXCLUDED_FILES`,
@@ -49,7 +47,7 @@ export function staleExcludes(sources: Sources, excluded: string[]): string[] {
 }
 
 // The names a file declares, if they should be in files of their own.
-function crowdedNames(file: string, text: string): string[] {
+function namesToSplitUp(file: string, text: string): string[] {
   if (isExempt(file)) return [];
   const declarations = topLevelDeclarations(file, text);
   if (declarations.length < 2 || callEachOther(declarations)) return [];
@@ -57,7 +55,7 @@ function crowdedNames(file: string, text: string): string[] {
 }
 
 const isExempt = (file: string) =>
-  groupsValues(file) ||
+  mayHoldSeveralValues(file) ||
   TEST.test(file) ||
   TEST_SETUP.test(file) ||
   CONFIG.test(file);
@@ -68,29 +66,29 @@ const topLevelDeclarations = (file: string, text: string): Declaration[] =>
     .statements.flatMap(declarationsIn);
 
 function declarationsIn(statement: ts.Statement): Declaration[] {
-  if (isTypeOnly(statement)) return [];
+  if (isDeclareOrOverload(statement)) return [];
   if (ts.isVariableStatement(statement)) return variablesIn(statement);
   if (isDefaultValue(statement)) return [{ name: 'default' }];
-  return isNamedDeclaration(statement)
-    ? [{ name: nameOf(statement), node: statement }]
+  return isFunctionClassOrEnum(statement)
+    ? [{ name: nameOf(statement), definition: statement }]
     : [];
 }
 
 // A function without a body is an overload of the one that follows it.
-const isTypeOnly = (statement: ts.Statement) =>
+const isDeclareOrOverload = (statement: ts.Statement) =>
   hasModifier(statement, ts.SyntaxKind.DeclareKeyword) ||
   (ts.isFunctionDeclaration(statement) && statement.body === undefined);
 
 const variablesIn = (statement: ts.VariableStatement): Declaration[] =>
   statement.declarationList.declarations.flatMap(({ name, initializer }) =>
-    boundNames(name).map((bound) => ({ name: bound, node: initializer })),
+    boundNames(name).map((bound) => ({ name: bound, definition: initializer })),
   );
 
 // `export default a` only exports a, which is counted where it's declared.
 const isDefaultValue = (statement: ts.Statement) =>
   ts.isExportAssignment(statement) && !ts.isIdentifier(statement.expression);
 
-const isNamedDeclaration = (statement: ts.Statement) =>
+const isFunctionClassOrEnum = (statement: ts.Statement) =>
   ts.isFunctionDeclaration(statement) ||
   ts.isClassDeclaration(statement) ||
   ts.isEnumDeclaration(statement);
@@ -100,12 +98,17 @@ const nameOf = ({ name }: ts.DeclarationStatement) => name?.text ?? 'default';
 // Functions that all lead back to each other would import in a circle if they
 // were split.
 function callEachOther(declarations: Declaration[]): boolean {
-  if (!declarations.every(({ node }) => node && isFunction(node))) return false;
-  const uses = new Map(
-    declarations.map(({ name, node }) => [name, namesUsed(node)]),
+  if (
+    !declarations.every(
+      ({ definition }) => definition && isFunction(definition),
+    )
+  )
+    return false;
+  const namesUsedByEach = new Map(
+    declarations.map(({ name, definition }) => [name, namesUsed(definition)]),
   );
   return declarations.every(({ name }) => {
-    const reached = reachableFrom(name, uses);
+    const reached = reachableFrom(name, namesUsedByEach);
     return declarations.every((other) => reached.has(other.name));
   });
 }
@@ -117,12 +120,12 @@ const isFunction = (node: ts.Node) =>
 
 function reachableFrom(
   start: string,
-  uses: Map<string, Set<string>>,
+  namesUsedByEach: Map<string, Set<string>>,
 ): Set<string> {
   const reached = new Set([start]);
   // The loop also visits names added while it runs.
   for (const name of reached) {
-    uses.get(name)?.forEach((used) => reached.add(used));
+    namesUsedByEach.get(name)?.forEach((used) => reached.add(used));
   }
   return reached;
 }
