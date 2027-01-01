@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
-import type { PostgrestError } from '@supabase/supabase-js';
-import { useMutation } from '@tanstack/react-query';
 import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
@@ -9,6 +7,7 @@ import { FolderTile } from '../../../../../../../../shared/FolderTile/FolderTile
 import { NameInput } from '../../../../../../../../shared/NameInput/NameInput';
 import { NamingRow } from '../../../../../../../../shared/NamingRow/NamingRow';
 import { NamingRowActions } from './elements/NamingRowActions/NamingRowActions';
+import { useSave } from '../../../../../../../../shared/useSave/useSave';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 
 type CreateFolderFormProps = {
@@ -28,26 +27,20 @@ export function CreateFolderForm({
 }: CreateFolderFormProps) {
   const [name, setName] = useState('');
   const {
-    mutate: saveFolder,
-    isPending: pending,
-    error: saveError,
-  } = useMutation<void, PostgrestError>({
-    mutationFn: async () => {
-      const { error } = await supabase
+    save: saveFolder,
+    pending,
+    error,
+  } = useSave({
+    request: () =>
+      supabase
         .from('folders')
-        .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() });
-      if (error) throw error;
-    },
-    // Here, not on the mutate call, so it still runs if the form closes before
-    // the save finishes.
-    onSuccess: () => {
+        .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() }),
+    onSaved: () => {
       setName('');
       return onCreated();
     },
+    errorMessage: createFolderErrorMessage,
   });
-  const errorMessage = saveError
-    ? createFolderErrorMessage(saveError)
-    : undefined;
 
   function createFolder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,7 +54,7 @@ export function CreateFolderForm({
         folderName={parentFolder?.name}
         name={name}
         pending={pending}
-        error={errorMessage}
+        error={error}
         onNameChange={setName}
         onSubmit={createFolder}
         onCancel={onCancel}
@@ -69,7 +62,7 @@ export function CreateFolderForm({
     );
 
   return (
-    <NamingRow onSubmit={createFolder} error={errorMessage}>
+    <NamingRow onSubmit={createFolder} error={error}>
       <FolderTile />
       <NameInput
         ref={nameRef}

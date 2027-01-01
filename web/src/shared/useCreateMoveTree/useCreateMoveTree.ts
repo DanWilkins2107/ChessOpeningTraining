@@ -1,6 +1,5 @@
-import type { PostgrestError } from '@supabase/supabase-js';
-import { useMutation } from '@tanstack/react-query';
 import { supabase } from '../../supabase';
+import { useSave } from '../useSave/useSave';
 import { createMoveTreeErrorMessage } from './elements/createMoveTreeErrorMessage/createMoveTreeErrorMessage';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import type { Side } from '../Side/Side';
@@ -15,14 +14,14 @@ type NewMoveTree = {
 
 type CreatedMoveTree = { id: string; name: string };
 
-async function insertMoveTree({
+function insertMoveTree({
   folderId,
   name,
   side,
   startFen,
   moves,
-}: NewMoveTree): Promise<CreatedMoveTree> {
-  const { data, error } = await supabase
+}: NewMoveTree) {
+  return supabase
     .from('move_trees')
     .insert({
       folder_id: folderId,
@@ -33,24 +32,16 @@ async function insertMoveTree({
     })
     .select('id, name')
     .single();
-  if (error) throw error;
-  return data;
 }
 
 export function useCreateMoveTree(
   onCreated: (created: CreatedMoveTree) => void | Promise<void>,
 ) {
-  // onCreated belongs to the mutation, not the mutate call, so it still runs if
-  // the form closes before the save finishes.
-  const { mutate, isPending, error } = useMutation<
-    CreatedMoveTree,
-    PostgrestError,
-    NewMoveTree
-  >({ mutationFn: insertMoveTree, onSuccess: onCreated });
+  const { save, pending, error } = useSave({
+    request: insertMoveTree,
+    onSaved: onCreated,
+    errorMessage: createMoveTreeErrorMessage,
+  });
 
-  return {
-    createMoveTree: mutate,
-    pending: isPending,
-    error: error ? createMoveTreeErrorMessage(error) : undefined,
-  };
+  return { createMoveTree: save, pending, error };
 }
