@@ -1,8 +1,8 @@
-# One-off setup
+# One off setup
 
 Run from a PC, to make what the main setup needs: its state bucket and keys, its Cloudflare tokens, and their GitHub secrets.
 
-**Run it before?** Use the same folder, as its `terraform.tfstate` records what already exists. Without that file, Terraform would try to make everything again.
+**Run it before?** Use the same checkout. If you used the old folder, move `terraform/state-setup/terraform.tfstate` into `terraform/one-off-setup/` first. Stop if the state file is missing or both folders have one. Without the original state, Terraform would try to make everything again.
 
 1. Turn on R2 in the Cloudflare dashboard.
 2. Install Terraform 1.17.3, and run `gh auth login` as a repo admin.
@@ -12,7 +12,7 @@ Run from a PC, to make what the main setup needs: its state bucket and keys, its
 4. In your main checkout, not a worktree, run this. It asks for the account ID, both tokens, and the email the dev site's login lets in.
 
    ```
-   cd terraform/state-setup
+   cd terraform/one-off-setup
    terraform init
    terraform apply
    ```
