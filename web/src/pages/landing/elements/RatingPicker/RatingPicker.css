@@ -80,7 +80,6 @@
 .rating-picker-clear {
   padding: var(--gap-xs) var(--gap-sm);
   color: var(--ink-muted);
-  font-weight: 600;
 }
 
 @media (width <= 760px) {
@@ -121,24 +120,26 @@
   .rating-picker-oval[data-docked='false'] .rating-picker-clear {
     position: absolute;
     top: calc(var(--gap-md) * -1);
-    right: calc((var(--gap-sm) + var(--gap-xs)) * -1);
+    right: calc(var(--gap-md) * -1);
+    justify-content: center;
+    width: var(--size-md);
     height: var(--size-md);
-    padding-block: 0;
+    padding: 0;
     border: 1px solid var(--border);
     background: var(--surface-raised);
     box-shadow: var(--shadow);
     font-size: var(--text-sm);
   }
 
-  /* A bigger tap area than the badge looks. It grows upwards, to stay off the
-     choice below. */
+  /* A bigger tap area than the badge looks. */
   .rating-picker-oval[data-docked='false'] .rating-picker-clear::after {
     content: '';
     position: absolute;
-    bottom: calc(var(--gap-2xs) * -1);
-    left: 0;
-    width: 100%;
+    top: 50%;
+    left: 50%;
+    width: var(--size-xl);
     height: var(--size-xl);
+    transform: translate(-50%, -50%);
   }
 
   /* One row once docked, with no room for the pieces. */
@@ -159,17 +160,10 @@
   }
 }
 
-@media (width < 375px) {
+@media (width < 360px) {
   .rating-picker-oval[data-docked='true'] .rating-picker-choice,
   .rating-picker-oval[data-docked='true'] .rating-picker-clear {
     padding-inline: var(--gap-xs);
-  }
-}
-
-/* Just small enough to fit a 320px screen, where --text-sm runs off it. */
-@media (width < 360px) {
-  .rating-picker-oval[data-docked='true'] {
-    --text-size: 0.6875rem;
   }
 }
 

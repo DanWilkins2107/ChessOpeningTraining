@@ -44,7 +44,7 @@ export function RatingPicker({ picked, onPick }: RatingPickerProps) {
               // Clearing removes this link, which would drop keyboard focus.
               onClick={() => oval.current?.focus({ preventScroll: true })}
             >
-              Clear
+              ✕
             </Link>
           )}
         </nav>
