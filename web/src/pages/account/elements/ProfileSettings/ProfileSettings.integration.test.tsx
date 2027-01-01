@@ -43,18 +43,30 @@ async function renderFor(user: Awaited<ReturnType<typeof createTestUser>>) {
 function recordSaves({ holdFirst = false } = {}) {
   const realFetch = window.fetch;
   const saves: boolean[] = [];
-  let release = () => {};
-  const released = new Promise<void>((resolve) => (release = resolve));
+  let release: (answer?: Response) => void = () => {};
+  const released = new Promise<Response | void>(
+    (resolve) => (release = resolve),
+  );
+  if (!holdFirst) release();
   // mock-reason: the local server keeps no count of requests, and answers too
   // fast for a save to still be in flight at the next click. Every request is
-  // sent for real.
+  // sent for real, unless the held one is released with its own answer.
   vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
     if (isProfilesRequest(input) && init?.method === 'POST') {
       saves.push(JSON.parse(String(init.body)).animate_pieces);
-      if (holdFirst && saves.length === 1) await released;
+      const answer = saves.length === 1 && (await released);
+      if (answer) return answer;
     }
     return realFetch(input, init);
   });
+  return { saves, release };
+}
+
+async function holdSaveOfOff(user: Awaited<ReturnType<typeof createTestUser>>) {
+  await renderFor(user);
+  const { saves, release } = recordSaves({ holdFirst: true });
+  fireEvent.click(await loadedToggle());
+  await vi.waitFor(() => expect(saves).toEqual([false]));
   return { saves, release };
 }
 
@@ -275,10 +287,7 @@ it('saves over a setting already saved', async () => {
 it('sends a later choice only after the save in flight', async () => {
   // Given a user whose save of off is in flight
   const clickingDuringSave = await createTestUser();
-  await renderFor(clickingDuringSave);
-  const { saves, release } = recordSaves({ holdFirst: true });
-  fireEvent.click(await loadedToggle());
-  await vi.waitFor(() => expect(saves).toEqual([false]));
+  const { saves, release } = await holdSaveOfOff(clickingDuringSave);
 
   // When they click on and off, then on, while it waits
   fireEvent.click(toggle());
@@ -293,6 +302,42 @@ it('sends a later choice only after the save in flight', async () => {
   // Then their last choice is sent once the first save returns
   await vi.waitFor(async () => expect(await savedAnimatePieces()).toBe(true));
   expect(saves).toEqual([false, true]);
+});
+
+it('keeps saying Saved after a click during a quick save', async () => {
+  // Given a user whose save of off is in flight
+  const clickingDuringSave = await createTestUser();
+  const { saves, release } = await holdSaveOfOff(clickingDuringSave);
+
+  // When they turn it back on just before the save returns
+  fireEvent.click(toggle());
+  release();
+
+  // Then it says Saved, and still does after the usual delay before a save
+  expect(await screen.findByRole('status')).toHaveTextContent('Saved');
+  await pause(700);
+  expect(screen.getByRole('status')).toHaveTextContent('Saved');
+  expect(toggle()).toBeChecked();
+  expect(await savedAnimatePieces()).toBe(true);
+  expect(saves).toEqual([false, true]);
+});
+
+it('shows what is stored after clicks during a save that fails', async () => {
+  // Given a user whose save of off is in flight
+  const clickingDuringFailure = await createTestUser();
+  const { saves, release } = await holdSaveOfOff(clickingDuringFailure);
+
+  // When they click on and off before it fails
+  fireEvent.click(toggle());
+  fireEvent.click(toggle());
+  release(Response.json({ message: 'Server down' }, { status: 500 }));
+
+  // Then it goes back on, says so, and sends nothing more
+  expect(await screen.findByRole('alert')).toHaveTextContent('Not saved');
+  await pause(700);
+  expect(screen.getByRole('alert')).toHaveTextContent('Not saved');
+  expect(toggle()).toBeChecked();
+  expect(saves).toEqual([false]);
 });
 
 it('shows a saved choice straight away on coming back', async () => {

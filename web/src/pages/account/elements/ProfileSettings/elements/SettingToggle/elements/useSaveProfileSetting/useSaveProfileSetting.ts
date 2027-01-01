@@ -1,48 +1,47 @@
 import { useRef, useState } from 'react';
 import type { ProfileSetting } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
+import { nextSaveState } from './elements/nextSaveState/nextSaveState';
 import { useUpdateProfileSetting } from './elements/useUpdateProfileSetting/useUpdateProfileSetting';
+import type { SaveEvent } from './shared/SaveEvent/SaveEvent';
+import type { SaveState } from './shared/SaveState/SaveState';
 
 const SAVE_DELAY_MS = 500;
 
-type SaveOutcome = 'saved' | 'failed';
-
 export function useSaveProfileSetting(setting: ProfileSetting) {
   const update = useUpdateProfileSetting(setting);
-  const [chosen, setChosen] = useState<boolean>();
-  const [outcome, setOutcome] = useState<SaveOutcome>();
-  const saved = useRef<boolean>(undefined);
-  const latest = useRef<boolean>(undefined);
-  const sending = useRef(false);
+  const [state, setState] = useState<SaveState>({ status: 'untouched' });
+  // React state stops updating on unmount, but a choice made just before
+  // leaving the page must still save.
+  const latest = useRef(state);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  function choose(value: boolean, loaded: boolean) {
-    saved.current ??= loaded;
-    latest.current = value;
-    setChosen(value);
-    setOutcome(undefined);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(saveLatest, SAVE_DELAY_MS);
+  function dispatch(event: SaveEvent) {
+    latest.current = nextSaveState(latest.current, event);
+    setState(latest.current);
+    return latest.current;
   }
 
-  async function saveLatest() {
-    if (sending.current) return;
-    sending.current = true;
-    let result: SaveOutcome | undefined;
-    while (latest.current !== saved.current) {
-      const value = latest.current!;
-      try {
-        await update(value);
-      } catch {
-        setChosen(saved.current);
-        result = 'failed';
-        break;
-      }
-      saved.current = value;
-      result = 'saved';
-    }
-    setOutcome(result);
-    sending.current = false;
+  function choose(value: boolean, loaded: boolean) {
+    const { status } = dispatch({ type: 'chose', value, loaded });
+    if (status !== 'waiting') return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(save, SAVE_DELAY_MS);
   }
+
+  async function save() {
+    let next = dispatch({ type: 'waited' });
+    while (next.status === 'saving') {
+      const type = await update(next.sending).then(
+        () => 'stored' as const,
+        () => 'refused' as const,
+      );
+      next = dispatch({ type });
+    }
+  }
+
+  const { status, chosen } = state;
+  const outcome =
+    status === 'saved' || status === 'failed' ? status : undefined;
 
   return { chosen, choose, outcome };
 }
