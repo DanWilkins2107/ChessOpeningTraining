@@ -26,7 +26,9 @@
 }
 
 @media (max-width: 760px) {
-  .page-frame-home-link:has(+ nav a + a) .page-frame-name {
+  .page-frame-home-link:has(+ nav a + a) .page-frame-name,
+  .page-frame-home-link:has(+ nav[data-maybe-signed-in='true'])
+    .page-frame-name {
     position: absolute;
     width: 1px;
     height: 1px;
