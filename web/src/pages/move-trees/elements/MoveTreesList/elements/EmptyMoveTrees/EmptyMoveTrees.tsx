@@ -4,21 +4,15 @@ import { EmptyMoveTreesCard } from '../../../../../../shared/EmptyMoveTreesCard/
 export function EmptyMoveTrees({
   onCreateMoveTree,
   onCreateFolder,
-  focusCreateMoveTree = false,
   focusCreateFolder = false,
 }: {
   onCreateMoveTree: () => void;
   onCreateFolder: () => void;
-  focusCreateMoveTree?: boolean;
   focusCreateFolder?: boolean;
 }) {
   return (
     <EmptyMoveTreesCard title="Nothing here yet">
-      <Button
-        disabled={false}
-        onClick={onCreateMoveTree}
-        autoFocus={focusCreateMoveTree}
-      >
+      <Button disabled={false} onClick={onCreateMoveTree}>
         Create move tree
       </Button>
       <Button

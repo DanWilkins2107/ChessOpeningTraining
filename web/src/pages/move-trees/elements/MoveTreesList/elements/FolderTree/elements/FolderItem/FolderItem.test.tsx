@@ -1,12 +1,18 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it } from 'vitest';
 import { createQueryClient } from '../../../../../../../../elements/createQueryClient/createQueryClient';
 import { buildMoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
 import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { FolderItem } from './FolderItem';
-import { pickFromRowMenu } from '../../../../../../tests-shared/pickFromRowMenu';
+import { pickFromRowMenu } from '../../../../../../../../tests-shared/pickFromRowMenu';
 import { setSmallScreen } from '../../../../../../tests-shared/setSmallScreen';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
@@ -52,7 +58,8 @@ it('shows the folder name beside a folder icon, collapsed', () => {
   // Then the row holds the name and the folder icon, and hides its trees
   expect(row.querySelector('.folder-tile')).toBeInTheDocument();
   expect(row).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  expect(screen.queryByText('Jobava')).not.toBeInTheDocument();
+  expect(screen.queryByText('Sidelines')).not.toBeInTheDocument();
 });
 
 it('expands in place to list its move trees, and collapses again', () => {
@@ -77,6 +84,58 @@ it('expands in place to list its move trees, and collapses again', () => {
   // Then the move trees are hidden
   expect(row).toHaveAttribute('aria-expanded', 'false');
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
+});
+
+it('keeps rows until the closing transition finishes', async () => {
+  // Given an open folder with a transition still running
+  const row = renderFolder([jobava]);
+  fireEvent.click(row);
+  const reveal = screen.getByText('Jobava').closest<HTMLElement>('.reveal')!;
+  let finish!: () => void;
+  const finished = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  // as-reason: jsdom has no CSS transitions. Only the finished promise is read.
+  reveal.getAnimations = () => [{ finished } as unknown as Animation];
+
+  // When the folder closes
+  fireEvent.click(row);
+
+  // Then its rows remain for the animation and unmount afterwards
+  expect(screen.getByText('Jobava')).toBeInTheDocument();
+  await act(async () => finish());
+  expect(screen.queryByText('Jobava')).not.toBeInTheDocument();
+  expect(screen.queryByText('Sidelines')).not.toBeInTheDocument();
+});
+
+it('removes closed rows but keeps a rename inside a subfolder', async () => {
+  // Given a rename in an open subfolder
+  const row = renderFolder([
+    jobava,
+    buildMoveTreeSummary({
+      id: 'd7e8',
+      folder_id: 'b2c3',
+      name: 'Gambit',
+    }),
+  ]);
+  fireEvent.click(row);
+  fireEvent.click(screen.getByRole('button', { name: 'Sidelines' }));
+  pickFromRowMenu('Gambit', 'Rename');
+  fireEvent.change(screen.getByLabelText('Move tree name'), {
+    target: { value: 'Side' },
+  });
+
+  // When the parent closes
+  fireEvent.click(row);
+
+  // Then unrelated rows unmount and the draft survives reopening
+  await waitFor(() =>
+    expect(screen.queryByText('Jobava')).not.toBeInTheDocument(),
+  );
+  fireEvent.click(row);
+  expect(screen.getByRole('textbox', { name: 'Move tree name' })).toHaveValue(
+    'Side',
+  );
 });
 
 it('lists its subfolders before its move trees, each opening in place', () => {
@@ -107,20 +166,19 @@ it('lists its subfolders before its move trees, each opening in place', () => {
 it('says so when a folder is empty', () => {
   // Given a folder holding only an empty subfolder
 
-  // When it renders
-  renderFolder([]);
+  // When the empty subfolder opens
+  fireEvent.click(renderFolder([]));
+  expect(screen.queryByText('Empty folder')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Sidelines' }));
 
   // Then only the subfolder says it is empty
   expect(screen.getAllByText('Empty folder')).toHaveLength(1);
 });
 
-it.each([
-  { button: 'New move tree in London', field: 'Move tree name' },
-  { button: 'New folder in London', field: 'Folder name' },
-])('names a new item inside the folder from $button', ({ button, field }) => {
+it('names a new folder inside the folder', () => {
   // Given a collapsed folder
   const row = renderFolder([]);
-  const opener = screen.getByRole('button', { name: button });
+  const opener = screen.getByRole('button', { name: 'New folder in London' });
 
   // When the button is pressed
   fireEvent.click(opener);
@@ -128,13 +186,13 @@ it.each([
   // Then the folder opens on the naming row, ready to type
   expect(row).toHaveAttribute('aria-expanded', 'true');
   expect(opener).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getByRole('textbox', { name: field })).toHaveFocus();
+  expect(screen.getByRole('textbox', { name: 'Folder name' })).toHaveFocus();
 
   // When Escape is pressed
-  fireEvent.keyDown(screen.getByLabelText(field), { key: 'Escape' });
+  fireEvent.keyDown(screen.getByLabelText('Folder name'), { key: 'Escape' });
 
   // Then the row closes, with focus back on the button and the folder open
-  expect(screen.queryByLabelText(field)).not.toBeInTheDocument();
+  expect(screen.queryByLabelText('Folder name')).not.toBeInTheDocument();
   expect(opener).toHaveFocus();
   expect(row).toHaveAttribute('aria-expanded', 'true');
 });
@@ -263,28 +321,22 @@ it('focuses a create button when its row outlasts a rename', () => {
   expect(newFolderButton()).toHaveFocus();
 });
 
-it.each([
-  { label: 'New folder', field: 'Folder name' },
-  { label: 'New move tree', field: 'Move tree name' },
-])(
-  'keeps a half-typed name when $label is picked again',
-  ({ label, field }) => {
-    // Given a half-typed name in a row opened from the menu
-    renderFolder([]);
-    pickFromRowMenu('London', label);
-    fireEvent.change(screen.getByLabelText(field), {
-      target: { value: 'Side' },
-    });
-    screen.getByRole('button', { name: 'London' }).focus();
+it('keeps a half-typed name when New folder is picked again', () => {
+  // Given a half-typed name in a row opened from the menu
+  renderFolder([]);
+  pickFromRowMenu('London', 'New folder');
+  fireEvent.change(screen.getByLabelText('Folder name'), {
+    target: { value: 'Side' },
+  });
+  screen.getByRole('button', { name: 'London' }).focus();
 
-    // When the same item is picked again
-    pickFromRowMenu('London', label);
+  // When the same item is picked again
+  pickFromRowMenu('London', 'New folder');
 
-    // Then the name is still there, ready to type
-    expect(screen.getByLabelText(field)).toHaveValue('Side');
-    expect(screen.getByLabelText(field)).toHaveFocus();
-  },
-);
+  // Then the name is still there, ready to type
+  expect(screen.getByLabelText('Folder name')).toHaveValue('Side');
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+});
 
 function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(

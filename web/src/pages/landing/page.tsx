@@ -8,6 +8,7 @@ import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
 import { Why1500Plus } from './elements/Why1500Plus/Why1500Plus';
+import { TrainSection } from './elements/TrainSection/TrainSection';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import type { RatingLevel } from './router.constants';
 import './page.css';
@@ -38,6 +39,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
       </section>
+      <TrainSection />
       <section className="landing-section">
         {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
         <SectionPlaceholder section="Rest of the page" level={level} />

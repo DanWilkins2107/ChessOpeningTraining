@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows the batch count on the button 1`] = `
+<button
+  type="button"
+>
+  Show more (
+  20
+   of 
+  21
+   shown)
+</button>
+`;

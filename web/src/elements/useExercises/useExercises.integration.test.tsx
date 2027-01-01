@@ -6,7 +6,7 @@ import { createTestUser } from '../../tests-shared/testUser';
 import { buildConfidence } from '../../shared/Confidence/Confidence.builder.test';
 import { createQueryClient } from '../createQueryClient/createQueryClient';
 import { buildExercise } from '../../shared/Exercise/Exercise.builder.test';
-import { CONFIDENCES_QUERY_KEY } from '../../shared/useConfidences/useConfidences.constants';
+import { CONFIDENCES_QUERY_KEY } from '../../shared/confidencesQuery/confidencesQuery.constants';
 import { useExercises } from './useExercises';
 import { START_FEN } from '../../tests-shared/startPosition';
 

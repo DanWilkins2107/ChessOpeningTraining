@@ -12,67 +12,76 @@ exports[`CreateItemSheet > matches snapshot 1`] = `
     <div
       class="modal-content"
     >
-      <h2
-        class="create-item-sheet-title"
-        id="_r_0_"
-      >
-        New folder
-      </h2>
-      <p
-        class="sheet-folder"
-        id="_r_1_"
-      >
-        In 
-        <strong>
-          London
-        </strong>
-      </p>
       <form
         class="sheet-form"
+        novalidate=""
       >
         <div
-          class="text-input"
+          class="sheet-form-fields"
         >
-          <label
-            for="_r_2_"
+          <h2
+            class="create-item-sheet-title"
+            id="_r_0_"
           >
-            Name
-          </label>
+            New folder
+          </h2>
+          <p
+            class="sheet-folder"
+            id="_r_1_"
+          >
+            In 
+            <strong>
+              London
+            </strong>
+          </p>
           <div
-            class="text-input-control"
+            class="text-input"
           >
-            <input
-              autocomplete="off"
-              class="text-input-field"
-              id="_r_2_"
-              maxlength="100"
-              name="name"
-              required=""
-              type="text"
-            />
+            <label
+              for="_r_2_"
+            >
+              Name
+            </label>
+            <div
+              class="text-input-control"
+            >
+              <input
+                autocomplete="off"
+                class="text-input-field"
+                id="_r_2_"
+                maxlength="100"
+                name="name"
+                required=""
+                type="text"
+              />
+            </div>
           </div>
         </div>
-        <p
-          class="error-message"
-          role="alert"
-        >
-          Couldn't create your folder, try again
-        </p>
         <div
-          class="dialog-actions"
+          class="sheet-footer"
         >
-          <button
-            class="button button-secondary"
-            type="button"
+          <p
+            class="error-message"
+            role="alert"
           >
-            Cancel
-          </button>
-          <button
-            class="button"
-            type="submit"
+            Couldn't create your folder, try again
+          </p>
+          <div
+            class="dialog-actions"
           >
-            Create
-          </button>
+            <button
+              class="button button-secondary"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="button"
+              type="submit"
+            >
+              Create
+            </button>
+          </div>
         </div>
       </form>
     </div>

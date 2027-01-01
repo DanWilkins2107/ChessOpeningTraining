@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <div
+    class="engine-row"
+  >
+    <span
+      class="engine-row-value"
+    >
+      42%
+    </span>
+    <div
+      class="engine-row-progress"
+    >
+      <span
+        class="engine-row-label"
+      >
+        Downloading engine
+      </span>
+      <progress
+        aria-label="Downloading engine"
+        class="engine-download-bar"
+        max="100"
+        value="42"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`matches snapshot once loaded 1`] = `
+<div>
+  <div
+    aria-label="Loading the score"
+    class="engine-status-loading"
+    role="status"
+  >
+    <span
+      class="skeleton engine-status-loading-score"
+    />
+    <div
+      class="engine-status-loading-progress"
+    >
+      <span
+        class="skeleton engine-status-loading-depth"
+      />
+      <span
+        class="skeleton engine-status-loading-track"
+      />
+    </div>
+  </div>
+</div>
+`;

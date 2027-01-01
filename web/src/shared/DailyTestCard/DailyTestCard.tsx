@@ -20,16 +20,23 @@ function statusText(test: DailyTestState) {
   return `Done · ${test.score}%`;
 }
 
-export function DailyTestCard({ test }: { test: DailyTestState }) {
+type DailyTestCardProps = {
+  // null: still loading.
+  test: DailyTestState | null;
+};
+
+export function DailyTestCard({ test }: DailyTestCardProps) {
   return (
     <HomeCard
       tone="ink"
       piece="rook"
       heading={DAILY_TEST_CARD_HEADING}
-      stats={[statusText(test)]}
-      action={{ to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[test.status] }}
+      stats={[test && statusText(test)]}
+      action={
+        test && { to: DAILY_TEST_ROUTE_PATH, label: ACTION_TEXT[test.status] }
+      }
     >
-      {test.status === 'in_progress' && (
+      {test?.status === 'in_progress' && (
         <progress
           className="daily-test-card-progress"
           value={test.linesDone}

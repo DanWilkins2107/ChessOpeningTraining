@@ -1,0 +1,12 @@
+.play-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-md);
+  text-align: center;
+}
+
+.play-message-detail {
+  color: var(--ink-muted);
+}

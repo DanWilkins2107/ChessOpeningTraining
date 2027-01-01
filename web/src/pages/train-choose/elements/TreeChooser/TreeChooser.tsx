@@ -1,3 +1,4 @@
+import { useTreeRows } from '../../../../shared/useTreeRows/useTreeRows';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
@@ -11,22 +12,18 @@ import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHea
 import { FolderOption } from './elements/FolderOption/FolderOption';
 import { NothingToTrain } from './elements/NothingToTrain/NothingToTrain';
 import { toggleTrees } from './elements/toggleTrees/toggleTrees';
+import { useLearnedPercents } from './elements/useLearnedPercents/useLearnedPercents';
+import { usePrefetchLearnedPercents } from './elements/usePrefetchLearnedPercents/usePrefetchLearnedPercents';
 import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
+  // Before useSavedMoveTrees suspends, so every load runs in parallel.
+  usePrefetchLearnedPercents();
   const { folders, move_trees } = useSavedMoveTrees();
+  const learnedPercents = useLearnedPercents();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
-
-  if (move_trees.length === 0) {
-    return (
-      <>
-        <TrainChooseHeader />
-        <NothingToTrain />
-      </>
-    );
-  }
 
   // A ticked tree may since have been deleted, e.g. in another tab.
   const chosenMoveTreeIds = move_trees
@@ -36,6 +33,28 @@ export function TreeChooser() {
 
   function onToggle(moveTrees: MoveTreeSummary[]) {
     setTicked(toggleTrees(chosen, moveTrees));
+  }
+
+  const treeRows = useTreeRows(
+    move_trees.filter(({ folder_id }) => folder_id === null),
+    (moveTree) => (
+      <TreeOption
+        key={moveTree.id}
+        moveTree={moveTree}
+        learnedPercents={learnedPercents}
+        chosen={chosen}
+        onToggle={onToggle}
+      />
+    ),
+  );
+
+  if (move_trees.length === 0) {
+    return (
+      <>
+        <TrainChooseHeader />
+        <NothingToTrain />
+      </>
+    );
   }
 
   function startTraining() {
@@ -64,20 +83,12 @@ export function TreeChooser() {
                 folder={folder}
                 folders={folders}
                 moveTrees={move_trees}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />
             ))}
-          {move_trees
-            .filter(({ folder_id }) => folder_id === null)
-            .map((moveTree) => (
-              <TreeOption
-                key={moveTree.id}
-                moveTree={moveTree}
-                chosen={chosen}
-                onToggle={onToggle}
-              />
-            ))}
+          {treeRows}
         </TreeList>
       </MoveTreesCard>
       <div className="tree-chooser-start">

@@ -1,0 +1,16 @@
+.switch-option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.switch-option-label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-option-hint {
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+}

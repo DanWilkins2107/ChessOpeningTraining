@@ -342,7 +342,7 @@ it('tries again after the settings failed to load on a board', async () => {
   await failedOnBoard.signIn();
   const memoryRouter = await renderSettledAt('/daily-test');
   expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load all the settings, try again",
+    "Couldn't load your test",
   );
 
   // When the server recovers and they open their account page

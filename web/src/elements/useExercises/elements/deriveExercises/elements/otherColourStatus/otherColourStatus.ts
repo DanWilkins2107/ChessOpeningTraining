@@ -1,10 +1,10 @@
-import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
-import { lineStatus } from '../../shared/lineStatus/lineStatus';
-import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
-import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import { otherSide } from '../../../../../../shared/otherSide/otherSide';
-import { quizzedConfidences } from '../../../../../../shared/quizzedConfidences/quizzedConfidences';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus.ts';
+import { lineStatus } from '../../shared/lineStatus/lineStatus.ts';
+import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence.ts';
+import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees.ts';
+import { otherSide } from '../../../../../../shared/otherSide/otherSide.ts';
+import { quizzedConfidences } from '../../../../../../shared/quizzedConfidences/quizzedConfidences.ts';
+import type { Side } from '../../../../../../shared/Side/Side.ts';
 
 export const otherColourStatus = (
   side: Side,
