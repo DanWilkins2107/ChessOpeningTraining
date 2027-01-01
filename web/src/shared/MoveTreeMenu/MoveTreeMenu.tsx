@@ -19,7 +19,7 @@ export function MoveTreeMenu({
 }: MoveTreeMenuProps) {
   const [settings, setSettings] = useState<'open' | 'closed'>();
   // TODO 3ef942d8 2027-02-25: load and save these with the move tree.
-  const [training, setTraining] = useState({
+  const [movesToTrain, setMovesToTrain] = useState({
     yourMoves: true,
     opponentsMoves: true,
   });
@@ -52,8 +52,8 @@ export function MoveTreeMenu({
       {settings === 'open' && (
         <MoreSettingsDialog
           name={name}
-          training={training}
-          onTrainingChange={setTraining}
+          movesToTrain={movesToTrain}
+          onMovesToTrainChange={setMovesToTrain}
           onClose={() => setSettings('closed')}
         />
       )}

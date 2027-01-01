@@ -7,8 +7,8 @@ describe('MoreSettingsDialog', () => {
     const { container } = render(
       <MoreSettingsDialog
         name="Italian"
-        training={{ yourMoves: true, opponentsMoves: false }}
-        onTrainingChange={() => {}}
+        movesToTrain={{ yourMoves: true, opponentsMoves: false }}
+        onMovesToTrainChange={() => {}}
         onClose={() => {}}
       />,
     );

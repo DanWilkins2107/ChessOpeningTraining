@@ -4,19 +4,19 @@ import { Modal } from '../../../Modal/Modal';
 import { TrainingSwitch } from './elements/TrainingSwitch/TrainingSwitch';
 import './MoreSettingsDialog.css';
 
-type Training = { yourMoves: boolean; opponentsMoves: boolean };
+type MovesToTrain = { yourMoves: boolean; opponentsMoves: boolean };
 
 type MoreSettingsDialogProps = {
   name: string;
-  training: Training;
-  onTrainingChange: (training: Training) => void;
+  movesToTrain: MovesToTrain;
+  onMovesToTrainChange: (movesToTrain: MovesToTrain) => void;
   onClose: () => void;
 };
 
 export function MoreSettingsDialog({
   name,
-  training,
-  onTrainingChange,
+  movesToTrain,
+  onMovesToTrainChange,
   onClose,
 }: MoreSettingsDialogProps) {
   const titleId = useId();
@@ -30,14 +30,16 @@ export function MoreSettingsDialog({
       <div className="more-settings-switches">
         <TrainingSwitch
           label="Train your moves"
-          checked={training.yourMoves}
-          onChange={(yourMoves) => onTrainingChange({ ...training, yourMoves })}
+          checked={movesToTrain.yourMoves}
+          onChange={(yourMoves) =>
+            onMovesToTrainChange({ ...movesToTrain, yourMoves })
+          }
         />
         <TrainingSwitch
           label="Train opponent's moves"
-          checked={training.opponentsMoves}
+          checked={movesToTrain.opponentsMoves}
           onChange={(opponentsMoves) =>
-            onTrainingChange({ ...training, opponentsMoves })
+            onMovesToTrainChange({ ...movesToTrain, opponentsMoves })
           }
         />
       </div>
