@@ -31,7 +31,6 @@ const moveProblems = (
     const chess = new Chess(fen);
     const played = chess.move(san);
     if (!played) return [`${line.join(' ')} is illegal`];
-    // The app finds moves by their exact SAN.
     if (played.san !== san) {
       return [`${line.join(' ')} should end in ${played.san}`];
     }

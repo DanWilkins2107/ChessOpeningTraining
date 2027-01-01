@@ -10,13 +10,11 @@ const NO_ACCESS = 'none';
 
 const BLOCK = new RegExp(`^${HEADER}(.*(?:\\n--   .*)*)`, 'm');
 const COMMENT = /--.*$/gm;
-// Bodies are indented, so only a top-level statement starts a line with create.
-const STATEMENT_START = /^(?=create )/m;
+const TOP_LEVEL_STATEMENT_START = /^(?=create )/m;
 const CREATE_TABLE = /^create table public\.(\w+)/gm;
 const CREATE_FUNCTION = /^create (?:or replace )?function public\.(\w+)/;
 const CREATE_TRIGGER =
   /^create (?:or replace )?(?:constraint )?trigger .*? on public\.(\w+).*? execute function public\.(\w+)/s;
-// Functions run with search_path = '', so they always name tables in full.
 const PUBLIC_NAME = /\bpublic\.(\w+)/g;
 
 export function repoSchemas(): Schemas {
@@ -56,7 +54,7 @@ export function accessedByProblems(schemas: Schemas): string[] {
 
 function schemaFunctions(sqls: string[]): SchemaFunction[] {
   const statements = sqls.flatMap((sql) =>
-    sql.replace(COMMENT, '').split(STATEMENT_START),
+    sql.replace(COMMENT, '').split(TOP_LEVEL_STATEMENT_START),
   );
   const triggers = statements.flatMap((statement) => {
     const [, table, name] = CREATE_TRIGGER.exec(statement) ?? [];

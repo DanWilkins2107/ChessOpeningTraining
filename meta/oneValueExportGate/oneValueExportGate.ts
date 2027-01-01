@@ -1,7 +1,5 @@
 import ts from 'typescript';
 
-// Constants files group related values; test helpers and meta gates export
-// several functions by design.
 const CONSTANTS = /\.constants\.ts$/;
 const META = /^((web|supabase)\/)?meta\//;
 const TEST_HELPER_FOLDER = 'tests-shared';
