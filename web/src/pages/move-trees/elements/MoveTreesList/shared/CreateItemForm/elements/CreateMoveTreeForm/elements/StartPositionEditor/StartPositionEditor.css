@@ -20,10 +20,31 @@
   border: 1px solid var(--border);
 }
 
+.start-position-editor-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.start-position-editor-action {
+  padding: var(--gap-xs) 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* A panel of its own, with the pieces beside the board */
 @media (width >= 48rem) {
   .start-position-editor {
-    align-items: center;
-    gap: var(--gap-sm);
+    display: grid;
+    grid-template:
+      'title actions' auto
+      'board palette' auto / minmax(0, 1fr) 6.75rem;
+    gap: var(--gap-sm) var(--gap-md);
+    align-content: start;
     padding: var(--gap-md);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -32,7 +53,7 @@
 
   .start-position-editor-title {
     position: static;
-    align-self: start;
+    grid-area: title;
     width: auto;
     height: auto;
     clip-path: none;
@@ -40,6 +61,22 @@
   }
 
   .start-position-editor-board {
-    width: 80%;
+    grid-area: board;
+  }
+
+  .start-position-editor-palette {
+    display: grid;
+    grid-area: palette;
+  }
+
+  .start-position-editor-actions {
+    grid-area: actions;
+    gap: var(--gap-md);
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+
+  .start-position-editor-action {
+    padding: 0;
   }
 }
