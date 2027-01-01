@@ -16,13 +16,11 @@ import {
   NOT_NULL_VIOLATION,
   PERMISSION_DENIED,
 } from './tests-shared/pgErrorCodes';
-import { KEY_AFTER_E4 } from './tests-shared/positionKeys';
+import { FEN_AFTER_E4, KEY_AFTER_E4 } from './tests-shared/positionKeys';
 import { randomTimestamp } from './tests-shared/randomTimestamp';
 import { SERVER_FILLED_COLUMNS } from './tests-shared/serverFilledColumns';
 
 const MAX_MOVES_BYTES = 512 * 1024;
-
-const FEN_AFTER_E4 = `${KEY_AFTER_E4} 0 1`;
 
 const MOVES = [move('e4', move('c6', move('d4'), move('Nc3')))];
 

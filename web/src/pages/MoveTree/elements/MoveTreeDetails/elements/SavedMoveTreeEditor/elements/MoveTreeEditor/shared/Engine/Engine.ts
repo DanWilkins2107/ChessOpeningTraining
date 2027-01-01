@@ -6,8 +6,8 @@ export type Engine = {
   changeSettings: (changes: Partial<EngineSettings>) => void;
   // Stockfish couldn't load, or crashed.
   failed: boolean;
-  // Has given its first lines, so it has downloaded.
-  loaded: boolean;
+  // Null once Stockfish has given its first lines.
+  downloadPercent: number | null;
   depth: number;
   searching: boolean;
   // Best first.

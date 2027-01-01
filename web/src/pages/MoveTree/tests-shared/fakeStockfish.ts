@@ -9,7 +9,12 @@ class FakeWorker {
   constructor(url: string) {
     this.url = url;
   }
-  postMessage(message: string) {
+  progressPort?: MessagePort;
+  postMessage(message: string | { progressPort: MessagePort }) {
+    if (typeof message !== 'string') {
+      this.progressPort = message.progressPort;
+      return;
+    }
     this.sent.push(message);
   }
   say(...messages: string[]) {
