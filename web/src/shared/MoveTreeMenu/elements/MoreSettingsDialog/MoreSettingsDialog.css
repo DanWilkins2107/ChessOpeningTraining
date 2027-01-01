@@ -3,7 +3,7 @@
   font-size: var(--text-lg);
 }
 
-.more-settings-switches {
+.more-settings-rows {
   display: flex;
   flex-direction: column;
   gap: var(--gap-xs);

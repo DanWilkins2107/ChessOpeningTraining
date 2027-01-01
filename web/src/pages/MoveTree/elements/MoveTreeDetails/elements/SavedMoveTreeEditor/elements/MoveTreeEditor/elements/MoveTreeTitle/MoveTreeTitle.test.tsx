@@ -8,6 +8,11 @@ import { MoveTreeTitle } from './MoveTreeTitle';
 const titleMenu = () =>
   screen.getByRole('button', { name: 'More actions for Italian' });
 
+function openStartPosition() {
+  pickFromRowMenu('Italian', 'More settings');
+  fireEvent.click(screen.getByRole('button', { name: 'Edit start position' }));
+}
+
 function renderTitle() {
   const { element } = withDataRouter(
     <MoveTreeTitle
@@ -55,7 +60,7 @@ it('keeps the tree open when deletion is cancelled', () => {
 
 it('edits the start position over the title, and refocuses the menu', () => {
   renderTitle();
-  pickFromRowMenu('Italian', 'Edit start position');
+  openStartPosition();
   expect(
     screen.getByRole('dialog', { name: 'Edit start position' }),
   ).toBeInTheDocument();
@@ -72,7 +77,7 @@ it('refocuses the menu after the settings, then the start position, close', () =
   fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 
   // When the start position edit is opened and cancelled
-  pickFromRowMenu('Italian', 'Edit start position');
+  openStartPosition();
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
   // Then the menu button has the focus again

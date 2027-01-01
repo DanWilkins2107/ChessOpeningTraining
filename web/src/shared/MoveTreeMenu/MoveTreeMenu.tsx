@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { RowMenu } from '../RowMenu/RowMenu';
-import { BoardIcon } from './elements/BoardIcon/BoardIcon';
 import { PencilIcon } from '../PencilIcon/PencilIcon';
 import { BinIcon } from '../BinIcon/BinIcon';
 import { GearIcon } from '../GearIcon/GearIcon';
@@ -39,19 +38,6 @@ export function MoveTreeMenu({
             icon: <PencilIcon />,
             onClick: () => startEdit('rename'),
           },
-          ...(canEditStartPosition
-            ? [
-                {
-                  label: 'Edit start position',
-                  icon: <BoardIcon />,
-                  onClick: () => {
-                    // So closing this edit counts as the last thing closed.
-                    setSettingsDialog(undefined);
-                    startEdit('start_position');
-                  },
-                },
-              ]
-            : []),
           {
             label: 'More settings',
             icon: <GearIcon />,
@@ -70,6 +56,16 @@ export function MoveTreeMenu({
           name={name}
           movesToTrain={movesToTrain}
           onMovesToTrainChange={setMovesToTrain}
+          onEditStartPosition={
+            canEditStartPosition
+              ? () => {
+                  // Not 'closed', so closing this edit counts as the last
+                  // thing closed.
+                  setSettingsDialog(undefined);
+                  startEdit('start_position');
+                }
+              : undefined
+          }
           onClose={() => setSettingsDialog('closed')}
         />
       )}
