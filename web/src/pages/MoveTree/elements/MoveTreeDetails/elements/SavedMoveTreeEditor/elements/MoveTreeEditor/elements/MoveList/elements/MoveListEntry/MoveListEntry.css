@@ -1,5 +1,3 @@
-/* Sidelines: the same rows as plain, lighter text, a level further in each
-   time. Only the nested levels get a rule down the side. */
 .move-list-variation {
   --move-list-number-width: 2.25rem;
   --move-list-row-background: none;
@@ -20,7 +18,6 @@
   border-left: 2px solid var(--border);
 }
 
-/* Past the deepest row level: PGN text, nested lines in brackets */
 .move-list-variation .move-list-inline {
   --move-list-move-padding: 0 var(--gap-xs);
   --move-list-comment-display: inline;

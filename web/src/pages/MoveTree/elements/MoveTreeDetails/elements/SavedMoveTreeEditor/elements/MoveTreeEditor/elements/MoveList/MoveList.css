@@ -1,4 +1,3 @@
-/* Entries read these, and .move-list-variation changes them for sidelines */
 .move-list {
   --move-list-number-width: 2.5rem;
   --move-list-row-background: var(--surface-muted);

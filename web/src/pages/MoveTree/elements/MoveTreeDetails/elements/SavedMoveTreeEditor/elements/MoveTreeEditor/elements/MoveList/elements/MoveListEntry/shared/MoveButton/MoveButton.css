@@ -8,7 +8,6 @@
   font-weight: var(--move-list-move-weight);
   text-align: left;
   cursor: pointer;
-  /* Keeps the current move clear of the editing tools when it scrolls in */
   scroll-margin-top: var(--editing-tools-clearance);
 }
 
