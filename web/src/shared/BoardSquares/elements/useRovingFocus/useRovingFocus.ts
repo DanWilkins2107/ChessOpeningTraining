@@ -1,14 +1,7 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-
-const ARROW_STEPS: Record<string, [row: number, column: number]> = {
-  ArrowUp: [-1, 0],
-  ArrowDown: [1, 0],
-  ArrowLeft: [0, -1],
-  ArrowRight: [0, 1],
-};
-
-const toEdge = (index: number) => Math.min(7, Math.max(0, index));
+import { ARROW_STEPS } from './useRovingFocus.constants';
+import { toEdge } from './elements/toEdge/toEdge';
 
 export function useRovingFocus(firstSquare: string) {
   const grid = useRef<HTMLDivElement>(null);

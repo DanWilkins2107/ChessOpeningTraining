@@ -6,17 +6,8 @@ import { IconButton } from '../IconButton/IconButton';
 import { NameInput } from '../NameInput/NameInput';
 import { NamingRow } from '../NamingRow/NamingRow';
 import { useRename } from './elements/useRename/useRename';
-
-const WORDING = {
-  folders: {
-    label: 'Folder name',
-    error: "Couldn't rename your folder, try again",
-  },
-  move_trees: {
-    label: 'Move tree name',
-    error: "Couldn't rename your move tree, try again",
-  },
-};
+import { WORDING } from './RenameForm.constants';
+import { selectText } from './elements/selectText/selectText';
 
 type RenameFormProps = {
   table: keyof typeof WORDING;
@@ -28,8 +19,6 @@ type RenameFormProps = {
   // Shown before the name.
   children: ReactNode;
 };
-
-const selectText = (input: HTMLInputElement | null) => input?.select();
 
 export function RenameForm({
   table,
