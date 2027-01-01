@@ -13,7 +13,7 @@ type BoardSquaresProps = {
   onSquareClick?: (square: string) => void;
 };
 
-function hintClass(
+function selectedOrTargetClass(
   square: string,
   occupied: boolean,
   selected?: string,
@@ -27,12 +27,12 @@ function hintClass(
 const squareLabel = (square: string, piece?: PlacedPiece['piece']) =>
   piece === undefined ? square : `${square}, ${piece.name}`;
 
-function squareClass(file: string, rank: number, hint?: string) {
+function squareClass(file: string, rank: number, markClass?: string) {
   const shade =
     (FILES.indexOf(file) + rank) % 2 === 1
       ? 'board-square-dark'
       : 'board-square-light';
-  return ['board-square', shade, hint].filter(Boolean).join(' ');
+  return ['board-square', shade, markClass].filter(Boolean).join(' ');
 }
 
 export function BoardSquares({
@@ -66,7 +66,7 @@ export function BoardSquares({
                 className={squareClass(
                   file,
                   rank,
-                  hintClass(
+                  selectedOrTargetClass(
                     square,
                     piece !== undefined,
                     selected,
