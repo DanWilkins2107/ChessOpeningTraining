@@ -1,7 +1,5 @@
 .title-name {
   min-width: 0;
-  /* The font sits low in its line. This lifts the letters level with the dots
-     of the menu button beside them. */
   padding-bottom: var(--gap-xs);
   font-size: var(--text-lg);
 }
