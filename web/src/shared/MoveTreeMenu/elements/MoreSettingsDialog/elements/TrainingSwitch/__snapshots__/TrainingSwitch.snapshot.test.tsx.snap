@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrainingSwitch > matches snapshot 1`] = `
+<div>
+  <div
+    class="training-switch"
+  >
+    <label
+      class="training-switch-label"
+      for="_r_0_"
+    >
+      Train your moves
+    </label>
+    <button
+      aria-checked="true"
+      class="toggle-switch"
+      id="_r_0_"
+      role="switch"
+      type="button"
+    />
+  </div>
+</div>
+`;
