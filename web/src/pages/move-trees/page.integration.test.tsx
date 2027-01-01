@@ -618,23 +618,34 @@ it("shows today's daily test above the move trees", async () => {
   );
 });
 
-it("shows a generic message when today's test fails to load, and the move trees still load", async () => {
-  // Given a user whose daily test request fails
-  const failing = await createTestUser();
-  await failing.signIn();
-  failRequestsTo('/rest/v1/daily_tests');
+it.each([
+  { failed: "today's test", path: '/rest/v1/daily_tests', testDone: false },
+  {
+    failed: 'training progress after the test',
+    path: '/rest/v1/training_days',
+    testDone: true,
+  },
+])(
+  'shows a generic message when $failed fails to load, and the move trees still load',
+  async ({ path, testDone }) => {
+    // Given a user whose request for the card's data fails
+    const failing = await createTestUser();
+    if (testDone) await seedFinishedTest(failing.user.id);
+    await failing.signIn();
+    failRequestsTo(path);
 
-  // When they open the move trees page
-  await renderSettledAt('/move-trees');
+    // When they open the move trees page
+    await renderSettledAt('/move-trees');
 
-  // Then the card shows a generic message, not the server's, and the move
-  // trees still show
-  expect(await screen.findByRole('alert')).toHaveTextContent(
-    "Couldn't load today's progress",
-  );
-  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
-  expect(await emptyHeading()).toBeInTheDocument();
-});
+    // Then the card shows a generic message, not the server's, and the move
+    // trees still show
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "Couldn't load today's progress",
+    );
+    expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
+    expect(await emptyHeading()).toBeInTheDocument();
+  },
+);
 
 it("counts today's moves once the daily test is done, ignoring a day ahead of local time", async () => {
   // Given a user who finished today's test and trained 12 moves today, plus
