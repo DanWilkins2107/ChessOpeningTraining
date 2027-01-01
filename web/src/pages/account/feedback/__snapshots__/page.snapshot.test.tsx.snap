@@ -1,0 +1,97 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Feedback > matches snapshot 1`] = `
+<div>
+  <section
+    class="page-card page-card-wide"
+  >
+    <h1
+      class="page-card-heading"
+    >
+      Suggest an improvement
+    </h1>
+    <form
+      class="form-column"
+    >
+      <fieldset
+        class="category-picker"
+      >
+        <legend
+          class="category-picker-legend"
+        >
+          What kind of suggestion is it?
+        </legend>
+        <label
+          class="category-picker-option"
+        >
+          <input
+            class="category-picker-radio"
+            name="_r_0_"
+            type="radio"
+          />
+          Improve an existing feature
+        </label>
+        <label
+          class="category-picker-option"
+        >
+          <input
+            class="category-picker-radio"
+            name="_r_0_"
+            type="radio"
+          />
+          New feature
+        </label>
+        <label
+          class="category-picker-option"
+        >
+          <input
+            class="category-picker-radio"
+            name="_r_0_"
+            type="radio"
+          />
+          Bug fix
+        </label>
+      </fieldset>
+      <div
+        class="suggestion-input"
+      >
+        <label
+          class="suggestion-input-label"
+          for="_r_1_"
+        >
+          What would make ChessTrees better?
+        </label>
+        <textarea
+          class="suggestion-input-field"
+          id="_r_1_"
+          maxlength="1000"
+          placeholder="Something missing, confusing or annoying…"
+          rows="6"
+        />
+        <p
+          class="suggestion-input-count"
+        >
+          0
+           / 
+          1000
+        </p>
+      </div>
+      <button
+        aria-disabled="false"
+        class="button"
+        disabled=""
+        type="submit"
+      >
+        Send suggestion
+      </button>
+    </form>
+    <a
+      class="page-card-link"
+      data-discover="true"
+      href="/account"
+    >
+      Back to account
+    </a>
+  </section>
+</div>
+`;
