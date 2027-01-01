@@ -38,18 +38,18 @@ exports[`EnginePanel > matches snapshot 1`] = `
       </button>
     </div>
     <div
-      class="engine-status"
+      class="engine-row"
     >
       <span
-        class="engine-status-score"
+        class="engine-row-value"
       >
         +0.34
       </span>
       <div
-        class="engine-status-progress"
+        class="engine-row-progress"
       >
         <span
-          class="engine-status-depth"
+          class="engine-row-label"
         >
           Depth 
           <strong>
