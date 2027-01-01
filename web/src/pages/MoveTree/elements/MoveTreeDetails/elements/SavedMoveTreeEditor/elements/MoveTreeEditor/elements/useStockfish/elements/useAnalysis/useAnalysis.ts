@@ -3,8 +3,6 @@ import type { EngineSearch } from '../../shared/EngineSearch/EngineSearch';
 import type { UciLine } from '../../shared/UciLine/UciLine';
 import { startStockfish } from './elements/startStockfish/startStockfish';
 
-const NO_LINES: UciLine[] = [];
-
 // Runs Stockfish while it is on, and gives what it has found for the search.
 export function useAnalysis(on: boolean, search: EngineSearch | null) {
   const [found, setFound] = useState<{
@@ -42,9 +40,8 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
 
   return {
     failed,
-    downloadPercent: found === null ? downloadPercent : null,
+    found,
+    downloadPercent,
     searching: search !== null && finished !== search && !failed,
-    // Lines found for an earlier search are out of date.
-    lines: found?.search === search ? found.lines : NO_LINES,
   };
 }
