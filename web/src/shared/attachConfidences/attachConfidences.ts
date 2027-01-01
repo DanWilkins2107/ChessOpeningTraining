@@ -6,6 +6,7 @@ import {
 } from './elements/keyMoveTree/keyMoveTree';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { Side } from '../Side/Side';
+import { confidenceKey } from './elements/confidenceKey/confidenceKey';
 
 export function attachConfidences(
   combined: CombinedMoveTrees[],
@@ -30,6 +31,3 @@ export function attachConfidences(
     black: keyMoveTree(black, startFen).map(attach(Side.Black)),
   }));
 }
-
-const confidenceKey = (side: Side, position: string, san: string) =>
-  `${side} ${position} ${san}`;
