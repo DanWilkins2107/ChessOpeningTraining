@@ -47,7 +47,7 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
     setTool(tool === next ? undefined : next);
   }
 
-  function lift() {
+  function clearSelectionAndTool() {
     setSelected(undefined);
     setTool(undefined);
   }
@@ -57,5 +57,13 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
       changePosition(placeMoveOrRemovePiece(fen, piece, { from, to }));
   }
 
-  return { tool, selected, tapSquare, tapTool, changePosition, lift, drop };
+  return {
+    tool,
+    selected,
+    tapSquare,
+    tapTool,
+    changePosition,
+    clearSelectionAndTool,
+    drop,
+  };
 }

@@ -26,16 +26,10 @@ export function StartPositionEditor({
   const titleId = useId();
   const { files, ranks } = boardAxes(side);
   const setup = usePieceSetup(fen, onChange);
-  const {
-    board: boardRef,
-    dragged,
-    grab,
-    squareAt,
-    pointerProps,
-  } = useSetupDrag({
+  const { boardRef, dragged, grab, squareAt, pointerProps } = useSetupDrag({
     files,
     ranks,
-    onLift: setup.lift,
+    onLift: setup.clearSelectionAndTool,
     onDrop: setup.drop,
   });
   const placement = readPlacement(fen);

@@ -7,15 +7,31 @@ const ROWS = [
   {
     side: Side.White,
     options: [
-      { right: 'K', way: 'Kingside', label: 'White kingside' },
-      { right: 'Q', way: 'Queenside', label: 'White queenside' },
+      {
+        right: 'K',
+        visibleLabel: 'Kingside',
+        accessibleLabel: 'White kingside',
+      },
+      {
+        right: 'Q',
+        visibleLabel: 'Queenside',
+        accessibleLabel: 'White queenside',
+      },
     ],
   },
   {
     side: Side.Black,
     options: [
-      { right: 'k', way: 'Kingside', label: 'Black kingside' },
-      { right: 'q', way: 'Queenside', label: 'Black queenside' },
+      {
+        right: 'k',
+        visibleLabel: 'Kingside',
+        accessibleLabel: 'Black kingside',
+      },
+      {
+        right: 'q',
+        visibleLabel: 'Queenside',
+        accessibleLabel: 'Black queenside',
+      },
     ],
   },
 ];
@@ -44,17 +60,17 @@ export function CastlingPicker({ fen, onChange }: CastlingPickerProps) {
       {ROWS.map(({ side, options }) => (
         <div key={side} className="castling-picker-row">
           <PawnTile side={side} bare />
-          {options.map(({ right, way, label }) => (
+          {options.map(({ right, visibleLabel, accessibleLabel }) => (
             <label key={right} className="castling-picker-option">
               <input
                 className="castling-picker-checkbox"
                 type="checkbox"
-                aria-label={label}
+                aria-label={accessibleLabel}
                 disabled={!possible.includes(right)}
                 checked={isAllowed(right)}
                 onChange={() => toggle(right)}
               />
-              {way}
+              {visibleLabel}
             </label>
           ))}
         </div>

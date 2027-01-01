@@ -20,7 +20,7 @@ export function useSetupDrag({
   onLift,
   onDrop,
 }: SetupDragOptions) {
-  const board = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const grip = useRef<
     (Held & { x: number; y: number; pointerId: number; lifted: boolean }) | null
   >(null);
@@ -29,7 +29,8 @@ export function useSetupDrag({
   const [dragged, setDragged] = useState<Held>();
 
   const squareAt = ({ clientX, clientY }: PointerEvent) => {
-    const { left, top, width, height } = board.current!.getBoundingClientRect();
+    const { left, top, width, height } =
+      boardRef.current!.getBoundingClientRect();
     const file = files[Math.floor(((clientX - left) / width) * 8)];
     const rank = ranks[Math.floor(((clientY - top) / height) * 8)];
     return file && rank ? `${file}${rank}` : undefined;
@@ -83,7 +84,7 @@ export function useSetupDrag({
   };
 
   return {
-    board,
+    boardRef,
     dragged,
     squareAt,
     grab,
