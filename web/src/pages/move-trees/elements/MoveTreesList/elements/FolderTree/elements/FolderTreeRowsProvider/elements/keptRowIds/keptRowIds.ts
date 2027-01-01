@@ -1,10 +1,5 @@
 import type { FolderTreeRowState } from '../../../../shared/FolderTreeRowState/FolderTreeRowState';
-
-const mustStayMounted = ({
-  expanded,
-  editing,
-  namingForm,
-}: FolderTreeRowState) => !!(expanded || editing || namingForm);
+import { mustStayMounted } from './elements/mustStayMounted/mustStayMounted';
 
 // The rows to keep mounted in a closed folder: open folders, unfinished edits,
 // and the folders above them. Siblings can unmount without losing a draft.

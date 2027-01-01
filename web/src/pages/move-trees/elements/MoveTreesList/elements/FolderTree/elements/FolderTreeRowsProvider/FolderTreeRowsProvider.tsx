@@ -3,14 +3,8 @@ import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFold
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import type { FolderTreeRowState } from '../../shared/FolderTreeRowState/FolderTreeRowState';
 import { FolderTreeRowsContext } from '../../shared/FolderTreeRowsContext/FolderTreeRowsContext';
+import { indexParents } from './elements/indexParents/indexParents';
 import { keptRowIds } from './elements/keptRowIds/keptRowIds';
-
-function indexParents(folders: MoveTreeFolder[], trees: MoveTreeSummary[]) {
-  const parentIds = new Map<string, string | null>();
-  for (const folder of folders) parentIds.set(folder.id, folder.parent_id);
-  for (const tree of trees) parentIds.set(tree.id, tree.folder_id);
-  return { folders, trees, parentIds };
-}
 
 export function FolderTreeRowsProvider({
   folders,
