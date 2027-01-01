@@ -2,6 +2,7 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { wait } from '../../../../../../tests-shared/playBoard';
 import { setReducedMotion } from '../../../../../../tests-shared/setReducedMotion';
+import { NEW_TO_CHESS_PATTERNS } from '../../../../elements/WhyNewToChess/elements/patterns/patterns.constants';
 import { PatternsDemo } from './PatternsDemo';
 
 beforeEach(() => {
@@ -25,7 +26,7 @@ const hasPieceOn = (square: string) =>
 
 it('plays the move after a moment, then marks what it attacks', () => {
   // Given the first pattern, before its move
-  render(<PatternsDemo />);
+  render(<PatternsDemo patterns={NEW_TO_CHESS_PATTERNS} />);
   wait(1099);
   expect(shown()).toEqual({ name: 'Learn Openings', attacked: [] });
   expect(hasPieceOn('f3')).toBe(false);
@@ -46,7 +47,7 @@ it('plays the move after a moment, then marks what it attacks', () => {
 
 it('goes through every pattern, then starts again', () => {
   // Given the demo
-  render(<PatternsDemo />);
+  render(<PatternsDemo patterns={NEW_TO_CHESS_PATTERNS} />);
 
   // When four patterns have been played
   const played = [];
@@ -68,7 +69,7 @@ it('goes through every pattern, then starts again', () => {
 it('stays on the first pattern, played, with reduced motion', () => {
   // Given reduced motion
   setReducedMotion(true);
-  render(<PatternsDemo />);
+  render(<PatternsDemo patterns={NEW_TO_CHESS_PATTERNS} />);
 
   // When time passes
   wait(10_000);
