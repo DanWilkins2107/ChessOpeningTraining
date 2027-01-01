@@ -10,7 +10,7 @@ type ConfirmDeleteProps = {
   table: keyof typeof NOUN;
   id: string;
   name: string;
-  contents?: string;
+  folderContents?: string;
   onDeleted: () => Promise<unknown>;
   onClose: () => void;
 };
@@ -19,7 +19,7 @@ export function ConfirmDelete({
   table,
   id,
   name,
-  contents,
+  folderContents,
   onDeleted,
   onClose,
 }: ConfirmDeleteProps) {
@@ -46,10 +46,10 @@ export function ConfirmDelete({
     >
       <p className="confirm-delete-text">
         Delete <strong>{name}</strong>
-        {contents && (
+        {folderContents && (
           <>
             {' '}
-            and the <strong>{contents}</strong> inside
+            and the <strong>{folderContents}</strong> inside
           </>
         )}
         ? This can’t be undone.

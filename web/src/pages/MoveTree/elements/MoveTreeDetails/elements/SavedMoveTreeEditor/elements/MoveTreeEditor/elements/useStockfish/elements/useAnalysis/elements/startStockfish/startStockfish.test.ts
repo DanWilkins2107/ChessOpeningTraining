@@ -15,7 +15,7 @@ const info = (depth: number, rank: number, bound = '') =>
 const found = (depth: number, rank: number) => ({
   rank,
   depth,
-  score: { centipawns: 5 },
+  sideToMoveScore: { centipawns: 5 },
   moves: ['e2e4'],
 });
 

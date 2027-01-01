@@ -38,7 +38,7 @@ it.each([
       tone="accent"
       title="Moves trained"
       values={[31, 54]}
-      max={max}
+      axisMax={max}
     />,
   );
 
@@ -59,7 +59,12 @@ it.each([
   (max, labels) => {
     // Given a chart whose values are still loading
     const { container } = render(
-      <BarChart tone="ink" title="Daily test score" values={null} max={max} />,
+      <BarChart
+        tone="ink"
+        title="Daily test score"
+        values={null}
+        axisMax={max}
+      />,
     );
 
     // When it renders

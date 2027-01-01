@@ -1,5 +1,5 @@
 const GAP = 4;
-const MENU_ROOM = 190;
+const LONGEST_MENU_HEIGHT = 190;
 
 export function menuPosition(button: Element) {
   const { top, bottom, left, right } = button.getBoundingClientRect();
@@ -7,7 +7,7 @@ export function menuPosition(button: Element) {
   const horizontal =
     right < clientWidth / 2 ? { left } : { right: clientWidth - right };
 
-  return clientHeight - bottom < MENU_ROOM
+  return clientHeight - bottom < LONGEST_MENU_HEIGHT
     ? { ...horizontal, bottom: clientHeight - top - window.scrollY + GAP }
     : { ...horizontal, top: bottom + window.scrollY + GAP };
 }

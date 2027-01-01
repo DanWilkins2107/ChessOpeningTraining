@@ -28,13 +28,13 @@ export function FolderMenu({
         {
           label: 'New move tree',
           icon: <PlusIcon />,
-          variant: 'touch',
+          variant: 'touchOnly',
           onClick: () => onCreate('moveTree'),
         },
         {
           label: 'New folder',
           icon: <NewSubfolderIcon />,
-          variant: 'touch',
+          variant: 'touchOnly',
           onClick: () => onCreate('folder'),
         },
         { label: 'Rename', icon: <PencilIcon />, onClick: onRename },

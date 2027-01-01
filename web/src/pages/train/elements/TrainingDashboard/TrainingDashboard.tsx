@@ -46,7 +46,7 @@ export function TrainingDashboard() {
           tone="ink"
           title="Daily test score"
           values={history && history.scores}
-          max={100}
+          axisMax={100}
           unit="%"
         />
       </div>

@@ -10,7 +10,7 @@ export function parseInfo(message: string): UciLine | null {
   return {
     rank: Number(rank),
     depth: Number(depth),
-    score:
+    sideToMoveScore:
       unit === 'mate' ? { mate: Number(value) } : { centipawns: Number(value) },
     moves: moves.split(' '),
   };

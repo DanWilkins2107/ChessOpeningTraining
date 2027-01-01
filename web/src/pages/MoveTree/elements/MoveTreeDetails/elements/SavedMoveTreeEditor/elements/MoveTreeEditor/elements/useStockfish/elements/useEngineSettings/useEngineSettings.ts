@@ -42,5 +42,7 @@ function saveSettings(changes: Partial<EngineSettings>) {
   const saved = savedSchema.parse({ ...loadSettings(), ...changes });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-  } catch {}
+  } catch {
+    return;
+  }
 }

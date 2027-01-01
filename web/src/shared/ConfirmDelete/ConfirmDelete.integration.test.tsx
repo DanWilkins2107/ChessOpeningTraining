@@ -22,7 +22,7 @@ function renderConfirmation(table: 'folders' | 'move_trees' = 'folders') {
         table={table}
         id={MISSING_ID}
         name="London"
-        contents=""
+        folderContents=""
         onDeleted={() => {
           events.push('deleted');
           return Promise.resolve();

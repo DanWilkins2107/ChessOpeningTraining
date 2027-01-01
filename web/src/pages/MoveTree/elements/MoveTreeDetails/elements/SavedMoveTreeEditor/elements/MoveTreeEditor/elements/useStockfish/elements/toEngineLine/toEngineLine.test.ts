@@ -8,7 +8,7 @@ const BLACK_TO_MOVE = '4k3/4p3/8/8/8/8/8/4K3 b - - 0 1';
 const lineOf = (moves: string[], score: EngineScore = { centipawns: 34 }) => ({
   rank: 1,
   depth: 9,
-  score,
+  sideToMoveScore: score,
   moves,
 });
 

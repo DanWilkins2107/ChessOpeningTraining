@@ -21,7 +21,6 @@ export type ReadyMadeMoveTree = {
 };
 
 // TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
-// Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
     id: 'queens_gambit',

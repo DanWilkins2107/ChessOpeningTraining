@@ -9,7 +9,7 @@ export function toEngineLine(fen: string, line: UciLine): EngineLine {
   const chess = new Chess(fen);
   const whiteToMove = chess.turn() === 'w';
   return {
-    score: whiteToMove ? line.score : negated(line.score),
+    score: whiteToMove ? line.sideToMoveScore : negated(line.sideToMoveScore),
     moves: line.moves.slice(0, MOVES_SHOWN).flatMap((uci) => {
       const move = chess.move(uci, { sloppy: true });
       return move === null ? [] : [move.san];

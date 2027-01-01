@@ -13,7 +13,7 @@ import { shownText } from '../../../../../../../../shared/shownText/shownText';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;
-const SHOWN_PAUSE_MS = 1500;
+const SHOWN_MOVE_PAUSE_MS = 1500;
 
 type Exercises = ReturnType<typeof useExercises>;
 
@@ -27,10 +27,13 @@ export function useExerciseSession(
   const [results, setResults] = useState<TrainedMove[]>([]);
   const [trained, setTrained] = useState(0);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
-  const [held, setHeld] = useState<string[]>();
+  const [heldMoves, setHeldMoves] = useState<string[]>();
 
-  const moves = useMemo(() => held ?? movesOnBoard(play), [held, play]);
-  const state = held ? 'paused' : unheldState(play);
+  const moves = useMemo(
+    () => heldMoves ?? movesOnBoard(play),
+    [heldMoves, play],
+  );
+  const state = heldMoves ? 'paused' : unheldState(play);
 
   const score = (
     next: { play: ExercisePlay; scored: TrainedMove[] },
@@ -42,10 +45,10 @@ export function useExerciseSession(
     setPlay(next.play);
     setResults([...results, ...next.scored]);
     setTrained(trained + next.scored.length);
-    setHeld(hold);
+    setHeldMoves(hold);
     setFeedback(text);
     setTimeout(() => {
-      setHeld(undefined);
+      setHeldMoves(undefined);
       setFeedback(undefined);
     }, pauseMs);
   };
@@ -80,7 +83,7 @@ export function useExerciseSession(
       shown,
       isSplit(play) ? moves : shown.scored[0].path,
       { tone: 'revealed', text: shownText(shown.scored) },
-      SHOWN_PAUSE_MS,
+      SHOWN_MOVE_PAUSE_MS,
     );
   };
 

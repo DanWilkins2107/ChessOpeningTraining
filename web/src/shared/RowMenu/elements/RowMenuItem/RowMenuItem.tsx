@@ -4,7 +4,7 @@ import './RowMenuItem.css';
 const VARIANT_CLASS = {
   plain: 'row-menu-item',
   danger: 'row-menu-item row-menu-item-danger',
-  touch: 'row-menu-item row-menu-item-touch',
+  touchOnly: 'row-menu-item row-menu-item-touch',
 } as const;
 
 type RowMenuItemProps = {

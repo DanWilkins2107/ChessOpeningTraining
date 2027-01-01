@@ -29,7 +29,7 @@ type MoveListItem =
   | { kind: 'rows'; items: MoveListItem[] }
   | { kind: 'inline'; tokens: InlineToken[] };
 
-const ROW_DEPTH = 3;
+const MAX_ROW_DEPTH = 3;
 
 const isWhite = (ply: number) => ply % 2 === 0;
 const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
@@ -84,7 +84,7 @@ function sideline(
   ply: number,
   depth: number,
 ): MoveListItem {
-  return depth > ROW_DEPTH
+  return depth > MAX_ROW_DEPTH
     ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
     : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
 }

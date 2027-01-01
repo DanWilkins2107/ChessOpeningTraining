@@ -3,7 +3,7 @@ import { DEFAULT_SCRIPT_ID, Turnstile } from '@marsidev/react-turnstile';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Button } from '../Button/Button';
 import { Skeleton } from '../Skeleton/Skeleton';
-import { CAPTCHA_OPTIONS, CAPTCHA_SITE_KEY } from './Captcha.constants';
+import { CAPTCHA_OPTIONS, CAPTCHA_TEST_SITE_KEY } from './Captcha.constants';
 import './Captcha.css';
 
 type CaptchaProps = {
@@ -62,7 +62,7 @@ export function Captcha({ token, onToken }: CaptchaProps) {
           <Skeleton className="captcha-backdrop" />
           <Turnstile
             ref={widget}
-            siteKey={CAPTCHA_SITE_KEY}
+            siteKey={CAPTCHA_TEST_SITE_KEY}
             options={CAPTCHA_OPTIONS}
             scriptOptions={{ onError: failToLoad }}
             onWidgetLoad={() => setStatus('loaded')}

@@ -11,7 +11,7 @@ describe('ConfirmDelete', () => {
           table="folders"
           id="a4f1"
           name="London"
-          contents="2 subfolders and 1 move tree"
+          folderContents="2 subfolders and 1 move tree"
           onDeleted={() => Promise.resolve()}
           onClose={() => {}}
         />,

@@ -15,7 +15,7 @@ type BarChartProps = {
   tone: keyof typeof TONE_CLASS;
   title: string;
   values: (number | null)[] | null;
-  max?: number;
+  axisMax?: number;
   unit?: string;
 };
 
@@ -23,11 +23,11 @@ export function BarChart({
   tone,
   title,
   values,
-  max = values ? Math.max(...values.map((value) => value ?? 0)) : undefined,
+  axisMax = values ? Math.max(...values.map((value) => value ?? 0)) : undefined,
   unit = '',
 }: BarChartProps) {
   const dailyValues = values ?? LOADING_DAILY_VALUES;
-  const ticks = axisTicks(max ?? LOADING_MAX);
+  const ticks = axisTicks(axisMax ?? LOADING_MAX);
   const share = (value: number) =>
     // as-reason: CSSProperties has no custom properties.
     ({ '--share': value / ticks[ticks.length - 1] }) as CSSProperties;
@@ -41,7 +41,7 @@ export function BarChart({
       <div className="bar-chart-plot">
         {ticks.map((tick) => (
           <div key={tick} className="bar-chart-tick" style={share(tick)}>
-            {max !== undefined && (
+            {axisMax !== undefined && (
               <span className="bar-chart-tick-label">
                 {tick}
                 {unit}

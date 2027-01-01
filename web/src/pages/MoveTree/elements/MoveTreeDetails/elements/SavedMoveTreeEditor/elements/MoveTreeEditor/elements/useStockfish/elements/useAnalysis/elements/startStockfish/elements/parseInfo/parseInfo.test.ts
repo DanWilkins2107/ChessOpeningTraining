@@ -9,7 +9,7 @@ it('reads a line scored in centipawns', () => {
   ).toEqual({
     rank: 2,
     depth: 14,
-    score: { centipawns: 20 },
+    sideToMoveScore: { centipawns: 20 },
     moves: ['c2c4', 'e7e5', 'b1c3'],
   });
 });
@@ -19,7 +19,12 @@ it('reads a line that gets mated', () => {
     parseInfo(
       'info depth 5 seldepth 4 multipv 1 score mate -2 nodes 90 nps 9000 hashfull 0 time 10 pv g8h8',
     ),
-  ).toEqual({ rank: 1, depth: 5, score: { mate: -2 }, moves: ['g8h8'] });
+  ).toEqual({
+    rank: 1,
+    depth: 5,
+    sideToMoveScore: { mate: -2 },
+    moves: ['g8h8'],
+  });
 });
 
 it.each([

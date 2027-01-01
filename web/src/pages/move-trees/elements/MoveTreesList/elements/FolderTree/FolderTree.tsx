@@ -25,7 +25,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
   const [initialIds] = useState(
     () => new Set(savedMoveTrees.move_trees.map(({ id }) => id)),
   );
-  const [limits, setLimits] = useState<Record<string, number>>({});
+  const [limitsById, setLimitsById] = useState<Record<string, number>>({});
   const treeRows = useTreeRows(
     moveTrees,
     (moveTree) => (
@@ -47,7 +47,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
             {children}
             {folders.map((folder) => (
               <FolderItem
-                batches={{ initialIds, limits, setLimits }}
+                batches={{ initialIds, limitsById, setLimitsById }}
                 key={folder.id}
                 folder={folder}
                 folders={savedMoveTrees.folders}
