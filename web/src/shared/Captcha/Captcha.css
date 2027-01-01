@@ -33,6 +33,6 @@
   color: var(--danger);
 }
 
-.captcha-failed .button {
+.captcha-failed button {
   flex-shrink: 0;
 }
