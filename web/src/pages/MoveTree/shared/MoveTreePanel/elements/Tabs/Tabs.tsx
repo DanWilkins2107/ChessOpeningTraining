@@ -1,6 +1,6 @@
 import { Activity, useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { keyTarget } from './elements/keyTarget/keyTarget';
+import { tabIndexForKey } from './elements/tabIndexForKey/tabIndexForKey';
 import './Tabs.css';
 
 type Tab = { label: string; content: ReactNode };
@@ -12,7 +12,7 @@ export function Tabs({ label, tabs }: TabsProps) {
   const [selected, setSelected] = useState(0);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const target = keyTarget(event.key, selected, tabs.length);
+    const target = tabIndexForKey(event.key, selected, tabs.length);
     if (target === null) return;
     event.preventDefault();
     setSelected(target);

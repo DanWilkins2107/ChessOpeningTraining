@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Chess } from 'chess.ts';
 import { positionKey } from '../../../../../../../../../../../../shared/positionKey/positionKey';
-import { fetchAfterPause } from './elements/fetchAfterPause/fetchAfterPause';
+import { fetchBookMovesAfterPause } from './elements/fetchBookMovesAfterPause/fetchBookMovesAfterPause';
 import { BOOK_MOVES_QUERY_KEY } from './useBookMoves.constants';
 
 export function useBookMoves(line: string[], startFen?: string | null) {
@@ -11,7 +11,7 @@ export function useBookMoves(line: string[], startFen?: string | null) {
 
   return useQuery({
     queryKey: [BOOK_MOVES_QUERY_KEY, position],
-    queryFn: ({ signal }) => fetchAfterPause(position, signal),
+    queryFn: ({ signal }) => fetchBookMovesAfterPause(position, signal),
     staleTime: Infinity,
     gcTime: Infinity,
   });

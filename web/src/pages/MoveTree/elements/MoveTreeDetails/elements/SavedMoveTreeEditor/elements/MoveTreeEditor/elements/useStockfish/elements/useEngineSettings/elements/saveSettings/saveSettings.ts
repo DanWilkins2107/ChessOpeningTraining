@@ -1,10 +1,10 @@
 import type { EngineSettings } from '../../../../../../shared/EngineSettings/EngineSettings';
 import { loadSettings } from '../../shared/loadSettings/loadSettings';
-import { savedSchema } from '../../shared/savedSchema/savedSchema';
+import { savedSettingsSchema } from '../../shared/savedSettingsSchema/savedSettingsSchema';
 import { STORAGE_KEY } from '../../useEngineSettings.constants';
 
 export function saveSettings(changes: Partial<EngineSettings>) {
-  const saved = savedSchema.parse({ ...loadSettings(), ...changes });
+  const saved = savedSettingsSchema.parse({ ...loadSettings(), ...changes });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {

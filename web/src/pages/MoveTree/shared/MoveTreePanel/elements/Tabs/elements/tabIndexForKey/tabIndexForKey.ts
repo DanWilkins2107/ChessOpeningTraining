@@ -1,4 +1,4 @@
-export function keyTarget(key: string, selected: number, count: number) {
+export function tabIndexForKey(key: string, selected: number, count: number) {
   switch (key) {
     case 'ArrowLeft':
       return (selected - 1 + count) % count;
