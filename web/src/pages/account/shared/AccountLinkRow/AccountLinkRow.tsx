@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
-import { AccountRow } from '../../../../shared/AccountRow/AccountRow';
+import { AccountRow } from '../AccountRow/AccountRow';
 import './AccountLinkRow.css';
 
 type AccountLinkRowProps = {
