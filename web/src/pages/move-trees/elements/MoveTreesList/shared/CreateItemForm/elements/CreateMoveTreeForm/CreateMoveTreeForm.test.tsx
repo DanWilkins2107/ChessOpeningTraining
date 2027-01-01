@@ -32,8 +32,10 @@ const typeIn = (label: string, value: string) =>
 
 const shownSquare = (name: string) => screen.queryByRole('gridcell', { name });
 
-const pressCreate = () =>
-  fireEvent.click(screen.getByRole('button', { name: 'Create tree' }));
+const tapButton = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+
+const pressCreate = () => tapButton('Create tree');
 
 const tapSquare = (name: string) =>
   fireEvent.click(screen.getByRole('gridcell', { name }));
@@ -193,6 +195,151 @@ it('lets go of a piece tapped twice', () => {
   pickRadio('Set up a position');
   tapSquare('e2, white pawn');
   tapSquare('e2, white pawn');
+
+  // When another square is tapped
+  tapSquare('e4');
+
+  // Then the piece stays where it was
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+});
+
+it('starts from pieces placed on an empty board', async () => {
+  // Given an empty board
+  typeIn('Name', 'Rook endings');
+  pickRadio('Set up a position');
+  tapButton('Clear board');
+
+  // When pieces are placed and the tree created
+  tapButton('Place white king');
+  tapSquare('e1');
+  tapButton('Place white rook');
+  tapSquare('a1');
+  tapButton('Place black king');
+  tapSquare('e8');
+  pressCreate();
+
+  // Then it is sent with White to move, and the castling they allow
+  expect(await savedBody()).toMatchObject({ start_fen: ROOK_ENDING });
+});
+
+it('keeps Black to move when the board is cleared', async () => {
+  // Given a FEN with Black to move, shown on the board
+  typeIn('Name', 'Rook endings');
+  pickRadio('Use a FEN');
+  typeIn('FEN', '4k3/8/8/8/8/8/R7/4K3 b - - 0 1');
+  pickRadio('Set up a position');
+
+  // When the board is cleared, pieces are placed and the tree created
+  tapButton('Clear board');
+  tapButton('Place white king');
+  tapSquare('e1');
+  tapButton('Place black king');
+  tapSquare('e8');
+  pressCreate();
+
+  // Then Black still moves first
+  expect(await savedBody()).toMatchObject({
+    start_fen: '4k3/8/8/8/8/8/8/4K3 b - - 0 1',
+  });
+});
+
+it('removes a piece by placing the same one on it', () => {
+  // Given a white pawn picked to place
+  pickRadio('Set up a position');
+  tapButton('Place white pawn');
+
+  // When a square with a white pawn is tapped
+  tapSquare('e2, white pawn');
+
+  // Then the pawn goes
+  expect(shownSquare('e2')).toBeInTheDocument();
+});
+
+it('stops placing a piece once it is pressed again', () => {
+  // Given a piece pressed twice
+  pickRadio('Set up a position');
+  tapButton('Place white queen');
+  expect(
+    screen.getByRole('button', { name: 'Place white queen' }),
+  ).toBePressed();
+  tapButton('Place white queen');
+
+  // When a square is tapped
+  tapSquare('e4');
+
+  // Then nothing is placed
+  expect(shownSquare('e4')).toBeInTheDocument();
+});
+
+it('removes each piece tapped while the bin is on', () => {
+  // Given the bin turned on
+  pickRadio('Set up a position');
+  tapButton('Remove a piece');
+
+  // When two pieces and an empty square are tapped
+  tapSquare('e2, white pawn');
+  tapSquare('d8, black queen');
+  tapSquare('e4');
+
+  // Then only the pieces go
+  expect(shownSquare('e2')).toBeInTheDocument();
+  expect(shownSquare('d8')).toBeInTheDocument();
+  expect(shownSquare('e4')).toBeInTheDocument();
+});
+
+it('removes only the piece already tapped when the bin is pressed', () => {
+  // Given a piece tapped on the board
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+
+  // When the bin is pressed and another piece tapped
+  tapButton('Remove a piece');
+  tapSquare('d2, white pawn');
+
+  // Then only the first piece goes
+  expect(shownSquare('e2')).toBeInTheDocument();
+  expect(shownSquare('d2, white pawn')).toBeInTheDocument();
+});
+
+it('places a piece instead of moving the one already tapped', () => {
+  // Given a piece tapped on the board, then one picked to place
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  tapButton('Place black knight');
+
+  // When a square is tapped, and the knight put down
+  tapSquare('e4');
+  tapButton('Place black knight');
+  tapSquare('e5');
+
+  // Then the knight is placed and the tapped piece stays
+  expect(shownSquare('e4, black knight')).toBeInTheDocument();
+  expect(shownSquare('e2, white pawn')).toBeInTheDocument();
+  expect(shownSquare('e5')).toBeInTheDocument();
+});
+
+it('puts the standard position back on Reset, and saves it as standard', async () => {
+  // Given a cleared board
+  typeIn('Name', 'Dutch');
+  pickRadio('Set up a position');
+  tapButton('Clear board');
+  expect(shownSquare('e1')).toBeInTheDocument();
+
+  // When it is reset and the tree created
+  tapButton('Reset');
+  expect(shownSquare('e1, white king')).toBeInTheDocument();
+  pressCreate();
+
+  // Then no start position is sent
+  expect(await savedBody()).not.toHaveProperty('start_fen');
+});
+
+it('lets go of a tapped piece on Clear board and Reset', () => {
+  // Given a piece tapped, then the board cleared and reset
+  pickRadio('Set up a position');
+  tapSquare('e2, white pawn');
+  tapButton('Clear board');
+  tapButton('Reset');
 
   // When another square is tapped
   tapSquare('e4');
