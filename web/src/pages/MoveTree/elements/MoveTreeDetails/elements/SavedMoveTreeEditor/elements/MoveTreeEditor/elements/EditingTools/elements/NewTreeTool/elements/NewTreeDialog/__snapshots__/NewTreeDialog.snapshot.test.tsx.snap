@@ -11,20 +11,24 @@ exports[`NewTreeDialog > matches snapshot 1`] = `
     <div
       class="modal-content"
     >
-      <h2
+      <div
         aria-live="polite"
-        class="new-tree-dialog-title"
-        id="_r_0_"
+        class="new-tree-dialog-status"
       >
-        New move tree
-      </h2>
+        <h2
+          class="new-tree-dialog-title"
+          id="_r_0_"
+        >
+          New move tree
+        </h2>
+      </div>
       <form
         class="new-tree-form"
       >
         <p
           class="new-tree-form-start"
         >
-          Starts from 
+          From 
           <strong>
             1. e4
           </strong>
@@ -106,6 +110,54 @@ exports[`NewTreeDialog > matches snapshot 1`] = `
             </label>
           </div>
         </fieldset>
+        <div
+          class="switch-option"
+        >
+          <label
+            class="switch-option-label"
+            for="_r_3_"
+          >
+            Include earlier moves
+          </label>
+          <button
+            aria-checked="true"
+            aria-describedby="_r_4_"
+            class="toggle-switch"
+            id="_r_3_"
+            role="switch"
+            type="button"
+          />
+          <p
+            class="switch-option-hint"
+            id="_r_4_"
+          >
+            Starts at move 1 and includes the moves to 1. e4.
+          </p>
+        </div>
+        <div
+          class="switch-option"
+        >
+          <label
+            class="switch-option-label"
+            for="_r_5_"
+          >
+            Remove this line from existing move tree
+          </label>
+          <button
+            aria-checked="false"
+            aria-describedby="_r_6_"
+            class="toggle-switch"
+            id="_r_5_"
+            role="switch"
+            type="button"
+          />
+          <p
+            class="switch-option-hint"
+            id="_r_6_"
+          >
+            Removes 1. e4. The existing tree will be empty.
+          </p>
+        </div>
         <div
           class="dialog-actions"
         >

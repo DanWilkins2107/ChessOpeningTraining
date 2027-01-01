@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { TreeOption } from './TreeOption';
 
 describe('TreeOption', () => {
@@ -8,7 +8,8 @@ describe('TreeOption', () => {
     const { container } = render(
       <ul>
         <TreeOption
-          moveTree={buildRepertoireMoveTree()}
+          moveTree={buildMoveTreeSummary()}
+          learnedPercents={new Map([['c3d4', 46]])}
           chosen={new Set()}
           onToggle={() => {}}
         />

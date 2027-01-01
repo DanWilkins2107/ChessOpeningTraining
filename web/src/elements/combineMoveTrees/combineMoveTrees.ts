@@ -1,9 +1,8 @@
-// fallow-ignore-file unused-file -- 3c64798f 2027-01-29 landed ahead of Exercises (c42b3cac), its first consumer.
-import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree';
-import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import type { MoveNode } from '../../shared/MoveNode/MoveNode';
-import { normaliseStartFen } from '../../shared/normaliseStartFen/normaliseStartFen';
-import { Side } from '../../shared/Side/Side';
+import type { ChosenMoveTree } from '../../shared/ChosenMoveTree/ChosenMoveTree.ts';
+import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees.ts';
+import type { MoveNode } from '../../shared/MoveNode/MoveNode.ts';
+import { normaliseStartFen } from '../../shared/normaliseStartFen/normaliseStartFen.ts';
+import { Side } from '../../shared/Side/Side.ts';
 
 export const combineMoveTrees = (
   trees: ChosenMoveTree[],

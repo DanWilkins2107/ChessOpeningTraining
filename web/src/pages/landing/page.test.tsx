@@ -15,7 +15,9 @@ const followLink = (name: string) =>
 
 it.each([
   { path: '/', version: 'general' },
-  ...RATING_LEVELS.map(({ path, label }) => ({ path, version: label })),
+  ...RATING_LEVELS.filter(
+    ({ path }) => !['/new-to-chess', '/under-800'].includes(path),
+  ).map(({ path, label }) => ({ path, version: label })),
 ])(
   'shows a signed-out visitor the $version version at $path',
   async ({ path, version }) => {
@@ -24,16 +26,32 @@ it.each([
     // When they open that path
     await renderSettledAt(path);
 
-    // Then every section shows that version, in order
+    // Then every section below the top one shows that version, in order
     expect(
       screen.getAllByText(/ version$/).map((note) => note.textContent),
     ).toEqual([
-      `Top section, ${version} version`,
       `Why should you use ___, ${version} version`,
       `Rest of the page, ${version} version`,
     ]);
   },
 );
+
+it.each([
+  { path: '/new-to-chess', text: /^Chess has a lot to learn/ },
+  { path: '/under-800', text: /climbing the rating ladder/ },
+])('shows $path its own "Why" section', async ({ path, text }) => {
+  // Given a signed-out visitor
+
+  // When they open that level's version
+  await renderSettledAt(path);
+
+  // Then its "Why" section replaces the placeholder
+  expect(
+    screen.getByRole('heading', { name: 'Why use ChessTrees?' }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(text)).toBeInTheDocument();
+  expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
+});
 
 it('shows nothing until it knows whether the visitor is signed in', () => {
   // Given a visitor whose session is still loading
@@ -52,19 +70,19 @@ it('switches from one rating to another', async () => {
   // Given a visitor on the under 800 version
   const memoryRouter = await renderSettledAt('/under-800');
 
-  // When they pick 1700+
-  followLink('1700+');
+  // When they pick 1500+
+  followLink('1500+');
 
-  // Then they are on the 1700+ version, with it marked as picked
-  expect(pathOf(memoryRouter)).toBe('/1700-plus');
+  // Then they are on the 1500+ version, with it marked as picked
+  expect(pathOf(memoryRouter)).toBe('/1500-plus');
   expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
-    '1700+',
+    '1500+',
   );
 });
 
 it('goes back to the general version when the rating is cleared', async () => {
-  // Given a visitor on the 800–1200 version
-  const memoryRouter = await renderSettledAt('/800-1200');
+  // Given a visitor on the 800–1500 version
+  const memoryRouter = await renderSettledAt('/800-1500');
 
   // When they clear their rating
   followLink('Clear your rating');
@@ -87,7 +105,7 @@ it.each([
   await renderSettledAt('/');
 
   // When they pick a rating
-  followLink('Under 800');
+  followLink('800–1500');
 
   // Then the "Why" section scrolls into view
   expect(scroll.mock.contexts).toEqual([
@@ -111,15 +129,18 @@ it('offers sign in from the header, on the landing page only', async () => {
 });
 
 it.each(['/', ...RATING_LEVELS.map(({ path }) => path)])(
-  'ends %s with a link to sign up',
+  'starts and ends %s with a link to sign up',
   async (path) => {
     // Given a signed-out visitor
-    const memoryRouter = await renderSettledAt(path);
 
-    // When they follow the Get Started link
-    followLink('Get Started');
+    // When they open that path
+    await renderSettledAt(path);
 
-    // Then they are at sign up
-    expect(pathOf(memoryRouter)).toBe('/sign-up');
+    // Then both Get Started links go to sign up
+    expect(
+      screen
+        .getAllByRole('link', { name: 'Get Started' })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/sign-up', '/sign-up']);
   },
 );

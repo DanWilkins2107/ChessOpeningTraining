@@ -1,0 +1,86 @@
+.board-grid {
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  height: 100%;
+  container-type: inline-size;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.board-square {
+  position: relative;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.board-square-dark {
+  background: var(--accent);
+  color: var(--surface-page);
+}
+
+.board-square-light {
+  background: var(--surface-page);
+  color: var(--accent);
+}
+
+/* The transform on each piece gives it its own stacking context, so the edge
+   labels need a z-index to keep painting over them. */
+.board-rank,
+.board-file {
+  position: absolute;
+  z-index: 1;
+}
+
+.board-rank {
+  top: 0.2em;
+  left: 0.25em;
+}
+
+.board-file {
+  right: 0.25em;
+  bottom: 0.2em;
+}
+
+/* No room for them beside the pieces */
+@container (width < 12rem) {
+  .board-rank,
+  .board-file {
+    display: none;
+  }
+}
+
+.board-square-selected {
+  background: var(--highlight);
+}
+
+.board-square-target::after,
+.board-square-capture::after {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  content: '';
+}
+
+.board-square-target::after {
+  width: 30%;
+  height: 30%;
+  background: var(--highlight);
+}
+
+.board-square-capture::after {
+  background: radial-gradient(
+    closest-side,
+    transparent 80%,
+    var(--highlight) 81%
+  );
+}
+
+.board-square:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}

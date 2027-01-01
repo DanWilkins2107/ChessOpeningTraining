@@ -1,5 +1,4 @@
-// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import { confidencePercent } from './elements/confidencePercent/confidencePercent';
+import { confidencePercent } from '../../../../shared/confidencePercent/confidencePercent';
 import { confidenceWeight } from './elements/confidenceWeight/confidenceWeight';
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { levelWeight } from '../../shared/levelWeight/levelWeight';
@@ -15,7 +14,7 @@ export const weighExercises = (
   { exercises, history }: TrainingSession,
   pool: Exercise[],
 ): Candidate[] => {
-  const percent = repertoirePercent(trees);
+  const percent = moveTreesConfidencePercent(trees);
   return pool.map((exercise) => ({
     exercise,
     weight:
@@ -26,7 +25,7 @@ export const weighExercises = (
   }));
 };
 
-const repertoirePercent = (trees: CombinedMoveTrees[]) =>
+const moveTreesConfidencePercent = (trees: CombinedMoveTrees[]) =>
   confidencePercent(
     trees.flatMap((sharing) =>
       Object.values(Side).map((side) => ({

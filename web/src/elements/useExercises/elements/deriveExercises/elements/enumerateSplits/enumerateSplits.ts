@@ -1,10 +1,9 @@
-// fallow-ignore-file unused-file -- d57ac799 2027-01-29 landed ahead of deriveExercises (74a47fb0), its first consumer.
-import { branchingPaths } from '../../shared/branchingPaths/branchingPaths';
-import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { normaliseStartFen } from '../../../../../../shared/normaliseStartFen/normaliseStartFen';
-import type { Side } from '../../../../../../shared/Side/Side';
-import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
+import { branchingPaths } from '../../shared/branchingPaths/branchingPaths.ts';
+import type { Exercise } from '../../../../../../shared/Exercise/Exercise.ts';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
+import { normaliseStartFen } from '../../../../../../shared/normaliseStartFen/normaliseStartFen.ts';
+import type { Side } from '../../../../../../shared/Side/Side.ts';
+import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove.ts';
 
 export const enumerateSplits = (
   side: Side,

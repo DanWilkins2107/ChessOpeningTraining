@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <div
+    class="engine-row"
+  >
+    <span
+      class="engine-row-value"
+    >
+      65%
+    </span>
+    <div
+      class="engine-row-progress"
+    >
+      <span
+        class="engine-row-label"
+      >
+        Downloading engine
+      </span>
+      <progress
+        aria-label="Downloading engine"
+        class="engine-download-bar"
+        max="100"
+        value="65"
+      />
+    </div>
+  </div>
+</div>
+`;

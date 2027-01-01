@@ -8,9 +8,9 @@ exports[`SectionPlaceholder > matches snapshot 1`] = `
   <p
     class="section-placeholder-note"
   >
-    Top section
+    Rest of the page
     , 
-    Under 800 version
+    New to Chess version
   </p>
 </div>
 `;

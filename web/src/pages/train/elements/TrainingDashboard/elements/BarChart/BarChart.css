@@ -46,6 +46,11 @@
   transform: translateY(-50%);
 }
 
+/* This tone's axis depends on its values, so it loads with them. */
+.bar-chart-accent .bar-chart-tick-label {
+  animation: var(--value-fade-in);
+}
+
 .bar-chart-bars {
   position: absolute;
   inset: 0;
@@ -67,6 +72,7 @@
   height: calc(var(--share) * 100%);
   border-radius: 4px 4px 0 0;
   background: var(--tone);
+  animation: var(--value-fade-in);
 }
 
 /* The axis gives the rough value; hover or focus gives the exact one. */

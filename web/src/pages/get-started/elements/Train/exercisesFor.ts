@@ -2,26 +2,49 @@ import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay'
 import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
 import { normaliseStartFen } from '../../../../shared/normaliseStartFen/normaliseStartFen';
 import { Side } from '../../../../shared/Side/Side';
-import { ENDGAMES } from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { ENDGAMES } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import type {
   RatingLevel,
   ReadyMadeMoveTree,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 
-export type ExerciseKind = 'line' | 'again' | 'theirs' | 'second' | 'split';
+export type ExerciseKind =
+  | 'line'
+  | 'again'
+  | 'theirs'
+  | 'second'
+  | 'secondFromStart'
+  | 'split'
+  | 'splitAgain';
+
+export type PlannedExercise = { kind: ExerciseKind; play: ExercisePlay };
 
 function kindsFor(level: RatingLevel, endgame: boolean): ExerciseKind[] {
-  if (level === 'new_to_chess' || level === 'under_800')
-    return ['line', 'again'];
-  // In an endgame, their moves would mean practising the losing side.
-  const both: ExerciseKind[] = ['line', endgame ? 'second' : 'theirs'];
-  return level === 'over_1500' ? [...both, 'split'] : both;
+  switch (level) {
+    case 'new_to_chess':
+    case 'under_800':
+      return ['line', 'again', 'second', 'secondFromStart'];
+    case '800_to_1500':
+      // In an endgame, their moves would mean practising the losing side.
+      return endgame
+        ? ['line', 'again', 'second', 'secondFromStart', 'split']
+        : ['line', 'again', 'theirs', 'second', 'split'];
+    case 'over_1500':
+      return [
+        'line',
+        'again',
+        'second',
+        'split',
+        'secondFromStart',
+        'splitAgain',
+      ];
+  }
 }
 
 const mainLine = ([first]: MoveNode[]): string[] =>
   first ? [first.san, ...mainLine(first.children)] : [];
 
-/** Two lines through the tree, and how many moves they share. */
+/** The first two lines, and every move at the point where they split. */
 function linesIn(moves: MoveNode[]) {
   const shared: string[] = [];
   let level = moves;
@@ -34,14 +57,15 @@ function linesIn(moves: MoveNode[]) {
     san,
     ...mainLine(children),
   ]);
-  return { first, second, shared: shared.length };
+  const replies = level.map(({ san }) => [...shared, san]);
+  return { first, second, replies, shared: shared.length };
 }
 
 export function exercisesFor(
   tree: ReadyMadeMoveTree,
   level: RatingLevel,
-): { kind: ExerciseKind; play: ExercisePlay }[] {
-  const { first, second, shared } = linesIn(tree.moves);
+): PlannedExercise[] {
+  const { first, second, replies, shared } = linesIn(tree.moves);
   const paths = (line: string[], own: boolean, from = 0) =>
     line
       .map((_, i) => line.slice(0, i + 1))
@@ -66,8 +90,9 @@ export function exercisesFor(
     theirs: () => build('otherColour', paths(first, false)),
     // Picks up where it leaves the first line, so nothing is played twice.
     second: () => build('line', paths(second, true, shared)),
-    split: () =>
-      build('split', [first.slice(0, shared + 1), second.slice(0, shared + 1)]),
+    secondFromStart: () => build('line', paths(second, true)),
+    split: () => build('split', replies),
+    splitAgain: () => build('split', replies),
   };
   return kindsFor(level, ENDGAMES.includes(tree)).map((kind) => ({
     kind,

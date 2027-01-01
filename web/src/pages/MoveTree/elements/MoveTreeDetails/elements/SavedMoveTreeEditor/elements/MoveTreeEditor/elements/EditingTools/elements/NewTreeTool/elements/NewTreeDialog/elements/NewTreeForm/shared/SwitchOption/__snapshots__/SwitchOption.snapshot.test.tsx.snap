@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SwitchOption > matches snapshot 1`] = `
+<div>
+  <div
+    class="switch-option"
+  >
+    <label
+      class="switch-option-label"
+      for="_r_0_"
+    >
+      Include earlier moves
+    </label>
+    <button
+      aria-checked="false"
+      aria-describedby="_r_1_"
+      class="toggle-switch"
+      id="_r_0_"
+      role="switch"
+      type="button"
+    />
+    <p
+      class="switch-option-hint"
+      id="_r_1_"
+    >
+      Starts from the position after 1. e4.
+    </p>
+  </div>
+</div>
+`;

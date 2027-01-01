@@ -1,13 +1,12 @@
-// fallow-ignore-file unused-file -- cbef563b 2027-01-29 landed ahead of the line picker, which uses it through deriveExercises.
-import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus';
-import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode';
-import { lineStatus } from '../lineStatus/lineStatus';
-import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
-import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence';
-import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode';
-import { replyConfidences } from '../../../../../../shared/replyConfidences/replyConfidences';
-import type { Side } from '../../../../../../shared/Side/Side';
-import type { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
+import type { ExerciseStatus } from '../../../../../../shared/ExerciseStatus/ExerciseStatus.ts';
+import { findMoveNode } from '../../../../../../shared/findMoveNode/findMoveNode.ts';
+import { lineStatus } from '../lineStatus/lineStatus.ts';
+import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray.ts';
+import { maxConfidence } from '../../../../../../shared/maxConfidence/maxConfidence.ts';
+import type { MoveNode } from '../../../../../../shared/MoveNode/MoveNode.ts';
+import { replyConfidences } from '../../../../../../shared/replyConfidences/replyConfidences.ts';
+import type { Side } from '../../../../../../shared/Side/Side.ts';
+import type { whoseMove } from '../../../../../../shared/whoseMove/whoseMove.ts';
 
 export const allMovesStatus = (
   side: Side,

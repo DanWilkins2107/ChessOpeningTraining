@@ -1,23 +1,22 @@
 import { render } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AccountRow } from './AccountRow';
 
 describe('AccountRow', () => {
-  it('matches snapshot as a link', () => {
+  it('matches snapshot', () => {
     const { container } = render(
-      <MemoryRouter>
-        <AccountRow to="/somewhere" danger>
-          Delete account
-        </AccountRow>
-      </MemoryRouter>,
+      <AccountRow>
+        <button type="button">Sign out</button>
+      </AccountRow>,
     );
     expect(container).toMatchSnapshot();
   });
 
-  it('matches snapshot as a button', () => {
+  it('matches snapshot when dangerous', () => {
     const { container } = render(
-      <AccountRow onClick={() => undefined}>Sign out</AccountRow>,
+      <AccountRow danger>
+        <a href="/somewhere">Delete account</a>
+      </AccountRow>,
     );
     expect(container).toMatchSnapshot();
   });

@@ -1,14 +1,18 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
 import { useMemo } from 'react';
-import { attachConfidences } from './elements/attachConfidences/attachConfidences';
+import { attachConfidences } from '../../shared/attachConfidences/attachConfidences';
 import { deriveExercises } from './elements/deriveExercises/deriveExercises';
 import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import { useConfidences } from '../../shared/useConfidences/useConfidences';
+import type { Confidence } from '../../shared/Confidence/Confidence';
 
-export function useExercises(trees: CombinedMoveTrees[]) {
-  const confidences = useConfidences();
-  return useMemo(
-    () => deriveExercises(attachConfidences(trees, confidences)),
-    [trees, confidences],
-  );
+export function useExercises(
+  trees: CombinedMoveTrees[],
+  confidences: Confidence[],
+) {
+  return useMemo(() => {
+    const treesWithConfidences = attachConfidences(trees, confidences);
+    return {
+      trees: treesWithConfidences,
+      exercises: deriveExercises(treesWithConfidences),
+    };
+  }, [trees, confidences]);
 }

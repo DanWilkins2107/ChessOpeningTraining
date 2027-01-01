@@ -1,10 +1,12 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import type { MoveNode } from '../../shared/MoveNode/MoveNode';
+import { pickFromRowMenu } from '../../tests-shared/pickFromRowMenu';
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
+import { insertRow } from '../../tests-shared/insertRow';
 import { move } from '../../tests-shared/moveNode';
-import { renameMoveTree } from '../../tests-shared/renameMoveTree';
-import { renderAt } from '../../tests-shared/renderAt';
+import { submitMoveTreeRename } from '../../tests-shared/submitMoveTreeRename';
+import { pathOf, renderAt } from '../../tests-shared/renderAt';
 import { registerTestUser } from '../../tests-shared/testUser';
 
 const moveTreeOwner = registerTestUser();
@@ -100,6 +102,23 @@ function stallMoveTreeRequests() {
   vi.spyOn(window, 'fetch').mockImplementation((input, init) =>
     isMoveTreeRequest(input) ? new Promise(() => {}) : realFetch(input, init),
   );
+}
+
+function holdRequests(
+  isHeld: (input: RequestInfo | URL, init?: RequestInit) => boolean,
+) {
+  const realFetch = window.fetch;
+  let release!: () => void;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  // mock-reason: the local server answers too fast to act before its answer.
+  // Held requests are sent for real once released, and others straight away.
+  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
+    if (isHeld(input, init)) await released;
+    return realFetch(input, init);
+  });
+  return release;
 }
 
 it('shows the layout with a placeholder board and the panel tabs while the move tree loads', async () => {
@@ -341,6 +360,29 @@ it('shows a load error when the request fails', async () => {
   await expectAlertBesideBoard("Couldn't load this move tree, try again");
 });
 
+it('says so when the board settings fail to load, and tries again on the next visit', async () => {
+  // Given a signed-in owner whose settings fail to load
+  await moveTreeOwner.signIn();
+  failRequestsTo('/rest/v1/profiles');
+
+  // When their move tree page renders
+  const memoryRouter = await renderPageAt(`/tree/${mainLineId}`);
+
+  // Then it says so beside the placeholder board
+  await expectAlertBesideBoard("Couldn't load all the settings, try again");
+
+  // When the server recovers and they come back to it
+  vi.restoreAllMocks();
+  await act(() => memoryRouter.navigate('/move-trees'));
+  await act(() => memoryRouter.navigate(`/tree/${mainLineId}`));
+
+  // Then it loads
+  expect(
+    await screen.findByRole('heading', { name: 'Main line' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
 it("shows not found, without asking, for an id that isn't a move tree id", async () => {
   // Given a signed-in owner
   await moveTreeOwner.signIn();
@@ -400,10 +442,91 @@ it('shows the new name once the move tree is renamed', async () => {
   await renderPageAt(`/tree/${data.id}`);
 
   // When they rename it
-  await renameMoveTree('Slav', 'Semi-Slav');
+  await screen.findByRole('heading', { name: 'Slav' });
+  pickFromRowMenu('Slav', 'Rename');
+  submitMoveTreeRename('Semi-Slav');
 
   // Then the title changes
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Semi-Slav' }),
   ).toBeInTheDocument();
+});
+
+it('returns to the move trees list after deleting the open tree', async () => {
+  const client = await moveTreeOwner.signedInClient();
+  const { data, error } = await client
+    .from('move_trees')
+    .insert({ name: 'French', side: 'white' })
+    .select('id')
+    .single();
+  if (error) throw error;
+  await moveTreeOwner.signIn();
+  const router = await renderPageAt(`/tree/${data.id}`);
+  await screen.findByRole('heading', { name: 'French' });
+
+  await playOnBoard('e2', 'e4');
+  pickFromRowMenu('French', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  await vi.waitFor(() => expect(pathOf(router)).toBe('/move-trees'));
+  const remaining = await client
+    .from('move_trees')
+    .select('id')
+    .eq('id', data.id);
+  expect(remaining.error).toBeNull();
+  expect(remaining.data).toEqual([]);
+});
+
+it('never shows the deleted tree in the move trees list, even before the list reloads', async () => {
+  // Given a tree opened from the list, so the list is cached with it
+  const client = await moveTreeOwner.signedInClient();
+  const id = await insertRow(client, 'move_trees', {
+    name: 'Pirc',
+    side: 'black',
+  });
+  await moveTreeOwner.signIn();
+  const router = await renderPageAt('/move-trees');
+  await screen.findByRole('link', { name: /Pirc/ });
+  await act(() => router.navigate(`/tree/${id}`));
+  await screen.findByRole('heading', { name: 'Pirc' });
+
+  // When it's deleted, and the list's next load goes unanswered
+  holdRequests((input) => String(input).includes('/rpc/get_repertoire'));
+  pickFromRowMenu('Pirc', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+  await vi.waitFor(() => expect(moveTreeLayout()).not.toBeInTheDocument());
+
+  // Then the list opens without it
+  expect(pathOf(router)).toBe('/move-trees');
+  expect(screen.queryByRole('link', { name: /Pirc/ })).not.toBeInTheDocument();
+});
+
+it('stays on the page gone to during a slow delete, and removes the tree there', async () => {
+  // Given a delete still waiting for its answer
+  const client = await moveTreeOwner.signedInClient();
+  const id = await insertRow(client, 'move_trees', {
+    name: 'Benko',
+    side: 'black',
+  });
+  await moveTreeOwner.signIn();
+  const router = await renderPageAt(`/tree/${id}`);
+  await screen.findByRole('heading', { name: 'Benko' });
+  const release = holdRequests(
+    (input, init) => isMoveTreeRequest(input) && init?.method === 'DELETE',
+  );
+  pickFromRowMenu('Benko', 'Delete');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  // When they go to another page listing the tree, then the delete succeeds
+  await act(() => router.navigate('/train/choose'));
+  await screen.findByRole('checkbox', { name: /Benko/ });
+  await act(async () => release());
+
+  // Then the tree leaves the list, and they stay on that page
+  await vi.waitFor(() =>
+    expect(
+      screen.queryByRole('checkbox', { name: /Benko/ }),
+    ).not.toBeInTheDocument(),
+  );
+  expect(pathOf(router)).toBe('/train/choose');
 });

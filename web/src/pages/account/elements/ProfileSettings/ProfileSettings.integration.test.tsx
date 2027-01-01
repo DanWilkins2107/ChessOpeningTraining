@@ -6,7 +6,7 @@ import {
   turnOffSettingFor,
 } from '../../tests-shared/profiles';
 import { failRequestsTo } from '../../../../tests-shared/failRequestsTo';
-import { renderSettledAt } from '../../../../tests-shared/renderAt';
+import { renderAt, renderSettledAt } from '../../../../tests-shared/renderAt';
 import { createTestUser } from '../../../../tests-shared/testUser';
 import { supabase } from '../../../../supabase';
 
@@ -68,6 +68,22 @@ async function savedSettings() {
 }
 
 const savedAnimatePieces = async () => (await savedSettings()).animate_pieces;
+
+it('shows every setting as loading before the user loads', async () => {
+  // Given a signed-in user
+  const arriving = await createTestUser();
+  await arriving.signIn();
+
+  // When the page first renders, before their session has been read
+  renderAt('/account');
+
+  // Then the labels show straight away, each with a sign that it is loading
+  expectBothLabels();
+  expect(
+    screen.getAllByRole('status', { name: 'Loading your setting' }),
+  ).toHaveLength(2);
+  expect(await loadedToggle()).toBeInTheDocument();
+});
 
 it('shows a placeholder until the setting loads', async () => {
   // Given a signed-in user, whose setting request is held
@@ -316,6 +332,26 @@ it('says so when the setting fails to load', async () => {
   expect(screen.queryByText('Show move hints')).not.toBeInTheDocument();
   expect(screen.queryByRole('switch')).not.toBeInTheDocument();
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
+
+it('tries again after the settings failed to load on a board', async () => {
+  // Given a user whose saved settings failed to load on a board
+  const failedOnBoard = await createTestUser();
+  await turnOffSettingFor(failedOnBoard, 'animate_pieces');
+  failRequestsTo('/rest/v1/profiles', 'GET');
+  await failedOnBoard.signIn();
+  const memoryRouter = await renderSettledAt('/daily-test');
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load your test",
+  );
+
+  // When the server recovers and they open their account page
+  vi.restoreAllMocks();
+  await act(() => memoryRouter.navigate('/account'));
+
+  // Then their saved settings load
+  expect(await loadedToggle()).not.toBeChecked();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 it('turns back on and says so when saving fails', async () => {

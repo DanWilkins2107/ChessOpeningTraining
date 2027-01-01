@@ -22,22 +22,22 @@ const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
       'The move tree page is its only consumer until Training and Daily test (604a0091) reuse it.',
   },
   {
-    path: 'src/elements/playMove',
+    path: 'src/elements/combineMoveTrees',
     expiry: '2027-01-29',
     reason:
-      'The training session is its only consumer until the daily test plays by the same rules.',
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
   },
   {
-    path: 'src/elements/showMove',
+    path: 'src/elements/pickExercise',
     expiry: '2027-01-29',
     reason:
-      'The training session is its only consumer until the daily test plays by the same rules.',
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
   },
   {
-    path: 'src/shared/currentQuestion',
+    path: 'src/elements/useExercises',
     expiry: '2027-01-29',
     reason:
-      'The training session is its only consumer until the daily test plays by the same rules.',
+      'The training session is its only consumer until the daily test picks its lines from the same exercises.',
   },
 ];
 

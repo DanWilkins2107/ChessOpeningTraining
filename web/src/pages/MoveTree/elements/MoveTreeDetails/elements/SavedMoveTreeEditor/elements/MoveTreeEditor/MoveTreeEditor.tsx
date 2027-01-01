@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
-import { Board } from '../../../../../../../../elements/Board/Board';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
+import { EditorBoard } from './elements/EditorBoard/EditorBoard';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
 import { BookPanel } from './elements/BookPanel/BookPanel';
 import { EnginePanel } from './elements/EnginePanel/EnginePanel';
@@ -14,13 +14,12 @@ import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTree
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
 import { MoveTreeTitle } from './elements/MoveTreeTitle/MoveTreeTitle';
 import { playInEditor } from './elements/playInEditor/playInEditor';
-import { useCommentEditing } from './elements/useCommentEditing/useCommentEditing';
+import { useEditingTools } from './elements/useEditingTools/useEditingTools';
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
-import './MoveTreeEditor.css';
 
 type MoveTreeEditorProps = {
   id: string;
@@ -43,6 +42,7 @@ export function MoveTreeEditor({
   const {
     state,
     setState,
+    editNow,
     line,
     position,
     capError,
@@ -60,21 +60,31 @@ export function MoveTreeEditor({
   const fen = position.value;
   const engine = useStockfish(fen);
   const [hoveredLine, setHoveredLine] = useState<number>();
-  const { toolsOpen, toggleTools, commentInput, editComment } =
-    useCommentEditing(setState, locked);
+  const {
+    toolsOpen,
+    toolsHidden,
+    toggleTools,
+    commentInput,
+    editComment,
+    newTreeDialog,
+    showMoves,
+  } = useEditingTools(state, setState, editNow, locked);
 
   return (
     <MoveTreeLayout
       fullHeightPanel
       board={
-        <div className="move-tree-editor-board">
-          <MoveTreeTitle id={id} name={name} refetch={refetch} />
+        <>
+          <MoveTreeTitle
+            id={id}
+            name={name}
+            refetch={refetch}
+            stopCountingAsUnsaved={stopCountingAsUnsaved}
+          />
           <EditorBoardRow engine={engine} orientation={side} locked={locked}>
-            <Board
+            <EditorBoard
               position={position}
               orientation={side}
-              animatePieces
-              showMoveHints
               onMove={locked ? undefined : play}
             >
               <MoveArrows
@@ -83,7 +93,7 @@ export function MoveTreeEditor({
                 hoveredLine={hoveredLine}
                 orientation={side}
               />
-            </Board>
+            </EditorBoard>
             <SaveLockCard
               lock={lock}
               onRetry={retrySave}
@@ -98,19 +108,22 @@ export function MoveTreeEditor({
             onDismiss={capError.dismiss}
           />
           <LeaveGuard isUnsaved={isUnsaved} saveNow={saveNow} />
-        </div>
+        </>
       }
     >
       <MoveTreePanel
         moves={
-          state.tree.length > 0 ? (
+          showMoves ? (
             <>
               <EditingTools
                 state={state}
                 setState={setState}
-                locked={locked}
-                open={toolsOpen}
-                onToggle={toggleTools}
+                visibility={{
+                  hidden: toolsHidden,
+                  open: toolsOpen,
+                  onToggle: toggleTools,
+                }}
+                newTreeDialog={newTreeDialog}
                 moveTree={moveTree}
                 commentInput={commentInput}
               />

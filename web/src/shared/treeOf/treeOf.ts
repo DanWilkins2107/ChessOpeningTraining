@@ -1,7 +1,6 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import type { CombinedMoveTrees } from '../CombinedMoveTrees/CombinedMoveTrees';
-import type { Exercise } from '../Exercise/Exercise';
-import type { MoveNode } from '../MoveNode/MoveNode';
+import type { CombinedMoveTrees } from '../CombinedMoveTrees/CombinedMoveTrees.ts';
+import type { Exercise } from '../Exercise/Exercise.ts';
+import type { MoveNode } from '../MoveNode/MoveNode.ts';
 
 export const treeOf = (
   trees: CombinedMoveTrees[],

@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`StartPositionPicker > matches snapshot 1`] = `
+<div>
+  <fieldset
+    class="radio-group"
+  >
+    <legend
+      class="radio-group-legend"
+    >
+      Start position
+    </legend>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Standard
+    </label>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Set up a position
+    </label>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        checked=""
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Use a FEN
+    </label>
+    <div
+      class="start-position-picker-fen"
+    >
+      <div
+        class="text-input"
+      >
+        <label
+          class="input-label-hidden"
+          for="_r_1_"
+        >
+          FEN
+        </label>
+        <div
+          class="text-input-control"
+        >
+          <input
+            aria-describedby="_r_1_-error"
+            aria-invalid="true"
+            autocomplete="off"
+            class="text-input-field"
+            id="_r_1_"
+            name="fen"
+            placeholder="Paste a FEN"
+            required=""
+            spellcheck="false"
+            type="text"
+            value="8/8"
+          />
+        </div>
+        <p
+          class="input-error"
+          id="_r_1_-error"
+          role="alert"
+        >
+          Please enter a valid FEN.
+        </p>
+      </div>
+    </div>
+  </fieldset>
+</div>
+`;

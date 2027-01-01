@@ -1,56 +1,68 @@
 import { useId, useState } from 'react';
+import type { ComponentProps } from 'react';
+import { InputError } from './elements/InputError/InputError';
+import { InputLabel } from './elements/InputLabel/InputLabel';
+import { RevealButton } from './elements/RevealButton/RevealButton';
 import './TextInput.css';
 
-type TextInputProps = {
+type TextInputProps = Pick<
+  ComponentProps<'input'>,
+  'ref' | 'maxLength' | 'defaultValue' | 'placeholder' | 'spellCheck'
+> & {
   label: string;
+  // For a field whose surroundings already name it on screen.
+  labelHidden?: boolean;
   name: string;
   type: 'email' | 'password' | 'text';
   autoComplete:
     'email' | 'current-password' | 'new-password' | 'one-time-code' | 'off';
-  maxLength?: number;
-  defaultValue?: string;
+  error?: string;
   onChange?: (value: string) => void;
 };
 
 export function TextInput({
+  ref,
   label,
-  name,
+  labelHidden = false,
   type,
-  autoComplete,
-  maxLength,
-  defaultValue,
+  error,
   onChange,
+  ...input
 }: TextInputProps) {
   const id = useId();
+  const errorId = `${id}-error`;
   const [revealed, setRevealed] = useState(false);
-  const revealAction = revealed ? 'Hide' : 'Show';
 
   return (
     <div className="text-input">
-      <label htmlFor={id}>{label}</label>
+      <InputLabel htmlFor={id} hidden={labelHidden}>
+        {label}
+      </InputLabel>
       <div className="text-input-control">
         <input
+          ref={ref}
           id={id}
           className="text-input-field"
-          name={name}
+          name={input.name}
           type={revealed ? 'text' : type}
-          autoComplete={autoComplete}
-          maxLength={maxLength}
-          defaultValue={defaultValue}
+          autoComplete={input.autoComplete}
+          maxLength={input.maxLength}
+          defaultValue={input.defaultValue}
+          placeholder={input.placeholder}
+          spellCheck={input.spellCheck}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error && errorId}
           onChange={(event) => onChange?.(event.target.value)}
           required
         />
         {type === 'password' && (
-          <button
-            type="button"
-            className="text-input-reveal"
-            aria-label={`${revealAction} password`}
-            onClick={() => setRevealed(!revealed)}
-          >
-            {revealAction}
-          </button>
+          <RevealButton
+            revealed={revealed}
+            onToggle={() => setRevealed(!revealed)}
+          />
         )}
       </div>
+      <InputError id={errorId}>{error}</InputError>
     </div>
   );
 }

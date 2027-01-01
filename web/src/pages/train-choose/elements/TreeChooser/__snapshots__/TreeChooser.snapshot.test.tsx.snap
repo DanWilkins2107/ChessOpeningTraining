@@ -16,7 +16,7 @@ exports[`TreeChooser > matches snapshot 1`] = `
     </button>
   </header>
   <div
-    class="repertoire-card"
+    class="move-trees-card"
   >
     <ul
       class="tree-list"
@@ -98,6 +98,31 @@ exports[`TreeChooser > matches snapshot 1`] = `
                 >
                   Najdorf
                 </span>
+                <span
+                  class="learned-meter"
+                  title="0% learned"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="learned-meter-track"
+                  >
+                    <span
+                      class="learned-meter-fill"
+                      style="width: 0%;"
+                    />
+                  </span>
+                  <span
+                    class="learned-meter-value"
+                  >
+                    0
+                    %
+                    <span
+                      class="learned-meter-word"
+                    >
+                       learned
+                    </span>
+                  </span>
+                </span>
                 <input
                   class="tick"
                   type="checkbox"
@@ -125,6 +150,11 @@ exports[`TreeChooser > matches snapshot 1`] = `
             title="London"
           >
             London
+          </span>
+          <span
+            class="learned-meter"
+          >
+            No moves
           </span>
           <input
             class="tick"

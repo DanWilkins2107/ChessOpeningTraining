@@ -1,12 +1,9 @@
 .landing-section {
   display: grid;
-  place-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   min-height: 80vh;
   /* Leaves room for the docked rating picker when a pick scrolls here. */
   scroll-margin-top: var(--header-height);
   text-align: center;
-}
-
-.landing-top {
-  min-height: 50vh;
 }

@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { buildRepertoireMoveTree } from '../../../../../../shared/RepertoireMoveTree/RepertoireMoveTree.builder.test';
+import { buildMoveTreeSummary } from '../../../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
 import { TreeOption } from './TreeOption';
 
-const najdorfTree = buildRepertoireMoveTree({ id: 't1', name: 'Najdorf' });
+const najdorfTree = buildMoveTreeSummary({ id: 't1', name: 'Najdorf' });
 
 it('toggles its move tree from anywhere on the row', () => {
   // Given a move tree that isn't chosen
@@ -11,6 +11,7 @@ it('toggles its move tree from anywhere on the row', () => {
   render(
     <TreeOption
       moveTree={najdorfTree}
+      learnedPercents={new Map()}
       chosen={new Set()}
       onToggle={onToggle}
     />,
@@ -30,6 +31,7 @@ it('is ticked while chosen', () => {
   render(
     <TreeOption
       moveTree={najdorfTree}
+      learnedPercents={new Map()}
       chosen={new Set(['t1'])}
       onToggle={() => {}}
     />,
@@ -37,4 +39,24 @@ it('is ticked while chosen', () => {
 
   // Then it is ticked
   expect(screen.getByRole('checkbox', { name: /Najdorf/ })).toBeChecked();
+});
+
+it.each([
+  ['its percent', new Map([['t1', 46]]), 'Najdorf46% learned'],
+  ['that it has no moves', new Map([['t1', null]]), 'NajdorfNo moves'],
+  ['only its name before its moves load', new Map(), 'Najdorf'],
+])('shows %s', (_, learnedPercents, text) => {
+  // Given what is known of how well the tree is learned
+  // When its row renders
+  render(
+    <TreeOption
+      moveTree={najdorfTree}
+      learnedPercents={learnedPercents}
+      chosen={new Set()}
+      onToggle={() => {}}
+    />,
+  );
+
+  // Then the row says so
+  expect(screen.getByRole('listitem').textContent).toBe(text);
 });

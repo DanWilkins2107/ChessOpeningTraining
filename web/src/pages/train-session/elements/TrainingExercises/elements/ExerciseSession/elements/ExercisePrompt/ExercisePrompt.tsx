@@ -6,9 +6,9 @@ import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedb
 import { MovesSoFar } from '../../../../../../../../shared/MovesSoFar/MovesSoFar';
 import { PromptTitle } from '../../../../../../../../shared/PromptTitle/PromptTitle';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
-import { isSplit } from '../../shared/isSplit/isSplit';
-import { FoundMoves } from './elements/FoundMoves/FoundMoves';
-import { promptText } from './elements/promptText/promptText';
+import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
+import { FoundMoves } from '../../../../../../../../shared/FoundMoves/FoundMoves';
+import { promptText } from '../../../../../../../../shared/promptText/promptText';
 
 type ExercisePromptProps = {
   play: ExercisePlay;

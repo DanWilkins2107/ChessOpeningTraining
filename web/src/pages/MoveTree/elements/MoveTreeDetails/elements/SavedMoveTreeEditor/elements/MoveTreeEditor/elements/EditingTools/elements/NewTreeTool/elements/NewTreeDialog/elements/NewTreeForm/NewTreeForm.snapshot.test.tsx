@@ -18,6 +18,8 @@ describe('NewTreeForm', () => {
         createMoveTree={() => {}}
         pending={false}
         error={undefined}
+        options={{ includeEarlierMoves: true, removeFromExistingTree: false }}
+        onOptionsChange={() => {}}
         onCancel={() => {}}
       />,
     );

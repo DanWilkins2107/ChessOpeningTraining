@@ -1,0 +1,162 @@
+import type { MoveNode } from '../MoveNode/MoveNode';
+import { Side } from '../Side/Side';
+import { parsePgn } from './elements/parsePgn/parsePgn';
+
+export const RATING_LEVELS = [
+  'new_to_chess',
+  'under_800',
+  '800_to_1500',
+  'over_1500',
+] as const;
+
+export type RatingLevel = (typeof RATING_LEVELS)[number];
+
+// Write moves as PGN, which also pastes into any chess site. Sidelines go in
+// brackets after the move they replace, and a comment right after its move:
+//   {
+//     id: 'italian',
+//     name: 'Italian Game',
+//     side: Side.White,
+//     levels: ['under_800'],
+//     moves: parsePgn(`
+//       1. e4 {Takes the centre} e5 (1... c5 2. Nf3) 2. Nf3 Nc6 3. Bc4
+//     `),
+//   }
+// readyMadeMoveTreesGate checks every move is legal.
+export type ReadyMadeMoveTree = {
+  // Names the tree in the URL.
+  id: string;
+  name: string;
+  side: Side;
+  levels: RatingLevel[];
+  // Only for trees that don't begin at the normal start, such as endgames.
+  startFen?: string;
+  moves: MoveNode[];
+};
+
+// TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
+// Every level gets a White opening, a Black opening and an endgame.
+export const OPENINGS: ReadyMadeMoveTree[] = [
+  {
+    id: 'queens_gambit',
+    name: "Introduction to the Queen's Gambit",
+    side: Side.White,
+    levels: ['over_1500'],
+    moves: parsePgn(`
+      1. d4 {Take space in the centre.} d5
+      2. c4 {Offer a pawn to pull theirs away from the centre.}
+      e6 (2... dxc4 3. e3 Nf6 4. Bxc4) 3. Nc3 Nf6 4. Bg5 Be7 5. e3
+    `),
+  },
+  {
+    id: 'italian',
+    name: 'Introduction to the Italian Game',
+    side: Side.White,
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
+    moves: parsePgn(`
+      1. e4 {Take space in the centre, and let your bishop out.} e5
+      2. Nf3 {Bring a knight out and attack the pawn on e5.} Nc6
+      3. Bc4 {Point your bishop at f7, next to their king.} Bc5
+      (3... Nf6 4. d3 {They attacked e4, so protect it.} Be7
+      5. O-O {Tuck your king away safely.})
+      4. c3 {Get ready to push d4 and take the centre.} Nf6
+      5. d3 {Protect e4. You can castle next.}
+    `),
+  },
+  {
+    id: 'scholars_mate',
+    name: "Stopping Scholar's Mate",
+    side: Side.Black,
+    levels: ['new_to_chess', 'under_800'],
+    moves: parsePgn(`
+      1. e4 e5 {Take your share of the centre.}
+      2. Qh5 (2. Bc4 Nc6 3. Qh5 g6) 2... Nc6 {Protect the pawn on e5.}
+      3. Bc4 g6 {Block the queen from f7.} 4. Qf3 Nf6
+    `),
+  },
+  {
+    id: 'caro_kann',
+    name: 'Introduction to the Caro-Kann',
+    side: Side.Black,
+    levels: ['800_to_1500', 'over_1500'],
+    moves: parsePgn(`
+      1. e4 c6 {Get ready to challenge the centre with d5.}
+      2. d4 d5 {Challenge the pawn on e4 straight away.}
+      3. e5 (3. exd5 cxd5 4. Bd3 Nc6)
+      3... Bf5 {Bring your bishop out before you play e6.} 4. Nf3 e6
+    `),
+  },
+];
+
+export const ENDGAMES: ReadyMadeMoveTree[] = [
+  {
+    id: 'king_and_pawn',
+    name: 'King and Pawn v King',
+    side: Side.White,
+    levels: ['new_to_chess', 'under_800', '800_to_1500'],
+    startFen: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1',
+    moves: parsePgn(`
+      1. Ke6 {The king goes in front of its pawn. The kings now face each other
+        with Black to move, so Black has to step aside. We call this taking the
+        opposition.}
+      Kd8
+        (1... Kf8 2. Kd7 {Black went right, so go left. The king now guards the
+          pawn's path.}
+        Kf7 3. e5 {Now the pawn can run.}
+        Kg6 4. e6 Kf6 5. e7 Kf7 6. e8=Q+)
+      2. Kf7 {Black went left, so go right. The king now guards the pawn's
+        path.}
+      Kd7 3. e5 {Now the pawn can run.}
+      Kd8 4. e6 Kc7 5. e7 Kd7 6. e8=Q+
+    `),
+  },
+  {
+    id: 'queen_v_pawn',
+    name: 'Queen v Pawn about to promote',
+    side: Side.White,
+    // Not offered at any level yet.
+    levels: [],
+    startFen: '8/Q7/8/6K1/8/8/2k1p3/8 w - - 0 1',
+    moves: parsePgn(`
+      1. Qe3 {Attack the pawn, so Black's king has to defend it.}
+      Kd1 2. Qd3+ {This check forces the black king to block their own pawn.}
+      Ke1 3. Kf4 {Black is blocking their own pawn, so there's time to bring your
+        king closer.}
+      Kf2
+        (3... Kf1 4. Qf3+ {Attack the pawn again, and Black's king has to block it.}
+        Ke1 5. Ke3 {Blocked again, so bring your king closer.})
+      4. Qf3+ {Attack the pawn again, and Black's king has to block it.}
+      Ke1 5. Ke3 {Blocked again, so bring your king closer.}
+      Kd1 6. Qxe2+ {One thing to note is that this only works against b, d, e, or
+        g pawns. We won't get into the details, but against a, c, f, or h pawns,
+        Black has stalemate tricks they can use.}
+    `),
+  },
+  {
+    id: 'lucena',
+    name: 'Winning with Rook and Pawn v Rook',
+    side: Side.White,
+    levels: ['over_1500'],
+    startFen: '2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1',
+    moves: parsePgn(`
+      1. Re1+ {Pushes the black king further from the pawn.}
+      Kf7
+        (1... Kd6 2. Kd8 {If Black tries to get closer to the pawn, they block the
+          d-file, and your king can step out without being checked by the rook.}
+        Rc2 3. c8=Q Rxc8+ 4. Kxc8)
+      2. Re4 {We move our rook to the fourth rank. We call this building the
+        bridge. From this position, we give the king an escape route where the
+        rook can help it block the checks from the opposition rook.}
+      Rb1 3. Kd7 Rd1+ 4. Kc6 Rc1+ 5. Kd6 {The king walks towards the black
+        rook, until White's rook can block a check.}
+      Rd1+
+        (5... Rc2 6. Re5 {Black stopped checking, so the rook heads for c5 to
+          block the c-file.}
+        Rd2+ 7. Rd5 {The bridge again, one rank higher.}
+        Rxd5+ 8. Kxd5 Ke7 9. c8=Q)
+      6. Kc5 Rc1+ 7. Rc4 {The bridge is complete: the rook blocks the last
+        check, and the pawn promotes.}
+      Rxc4+ 8. Kxc4 Ke7 9. c8=Q
+    `),
+  },
+];

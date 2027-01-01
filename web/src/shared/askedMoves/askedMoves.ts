@@ -1,9 +1,8 @@
-// fallow-ignore-file unused-file -- aaf71c83 2027-01-29 landed ahead of the training session (aaf71c83), its first consumer.
-import { findMoveNode } from '../findMoveNode/findMoveNode';
-import type { MoveNode } from '../MoveNode/MoveNode';
-import { movesAfter } from '../movesAfter/movesAfter';
-import type { Side } from '../Side/Side';
-import { whoseMove } from '../whoseMove/whoseMove';
+import { findMoveNode } from '../findMoveNode/findMoveNode.ts';
+import type { MoveNode } from '../MoveNode/MoveNode.ts';
+import { movesAfter } from '../movesAfter/movesAfter.ts';
+import type { Side } from '../Side/Side.ts';
+import { whoseMove } from '../whoseMove/whoseMove.ts';
 
 type AskedMove = { path: string[]; confidence: number };
 

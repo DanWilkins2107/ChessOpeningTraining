@@ -1,23 +1,52 @@
+import { useTreeRows } from '../../../../shared/useTreeRows/useTreeRows';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/Button/Button';
 import type { ChosenMoveTreesState } from '../../../../shared/ChosenMoveTreesState/ChosenMoveTreesState';
-import { RepertoireCard } from '../../../../shared/RepertoireCard/RepertoireCard';
-import type { RepertoireMoveTree } from '../../../../shared/RepertoireMoveTree/RepertoireMoveTree';
+import { MoveTreesCard } from '../../../../shared/MoveTreesCard/MoveTreesCard';
+import type { MoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary';
 import { TreeList } from '../../../../shared/TreeList/TreeList';
-import { useRepertoire } from '../../../../shared/useRepertoire/useRepertoire';
+import { useSavedMoveTrees } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { TrainChooseHeader } from '../../shared/TrainChooseHeader/TrainChooseHeader';
 import { FolderOption } from './elements/FolderOption/FolderOption';
 import { NothingToTrain } from './elements/NothingToTrain/NothingToTrain';
 import { toggleTrees } from './elements/toggleTrees/toggleTrees';
+import { useLearnedPercents } from './elements/useLearnedPercents/useLearnedPercents';
+import { usePrefetchLearnedPercents } from './elements/usePrefetchLearnedPercents/usePrefetchLearnedPercents';
 import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
-  const { folders, move_trees } = useRepertoire();
+  // Before useSavedMoveTrees suspends, so every load runs in parallel.
+  usePrefetchLearnedPercents();
+  const { folders, move_trees } = useSavedMoveTrees();
+  const learnedPercents = useLearnedPercents();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+
+  // A ticked tree may since have been deleted, e.g. in another tab.
+  const chosenMoveTreeIds = move_trees
+    .map(({ id }) => id)
+    .filter((id) => ticked.has(id));
+  const chosen = new Set(chosenMoveTreeIds);
+
+  function onToggle(moveTrees: MoveTreeSummary[]) {
+    setTicked(toggleTrees(chosen, moveTrees));
+  }
+
+  const treeRows = useTreeRows(
+    move_trees.filter(({ folder_id }) => folder_id === null),
+    (moveTree) => (
+      <TreeOption
+        key={moveTree.id}
+        moveTree={moveTree}
+        learnedPercents={learnedPercents}
+        chosen={chosen}
+        onToggle={onToggle}
+      />
+    ),
+  );
 
   if (move_trees.length === 0) {
     return (
@@ -26,16 +55,6 @@ export function TreeChooser() {
         <NothingToTrain />
       </>
     );
-  }
-
-  // A ticked tree may since have been deleted, e.g. in another tab.
-  const chosenMoveTreeIds = move_trees
-    .map(({ id }) => id)
-    .filter((id) => ticked.has(id));
-  const chosen = new Set(chosenMoveTreeIds);
-
-  function onToggle(moveTrees: RepertoireMoveTree[]) {
-    setTicked(toggleTrees(chosen, moveTrees));
   }
 
   function startTraining() {
@@ -54,7 +73,7 @@ export function TreeChooser() {
           {chosen.size === move_trees.length ? 'Clear all' : 'Select all'}
         </Button>
       </TrainChooseHeader>
-      <RepertoireCard>
+      <MoveTreesCard>
         <TreeList>
           {folders
             .filter(({ parent_id }) => parent_id === null)
@@ -64,22 +83,14 @@ export function TreeChooser() {
                 folder={folder}
                 folders={folders}
                 moveTrees={move_trees}
+                learnedPercents={learnedPercents}
                 chosen={chosen}
                 onToggle={onToggle}
               />
             ))}
-          {move_trees
-            .filter(({ folder_id }) => folder_id === null)
-            .map((moveTree) => (
-              <TreeOption
-                key={moveTree.id}
-                moveTree={moveTree}
-                chosen={chosen}
-                onToggle={onToggle}
-              />
-            ))}
+          {treeRows}
         </TreeList>
-      </RepertoireCard>
+      </MoveTreesCard>
       <div className="tree-chooser-start">
         <Button disabled={chosen.size === 0} onClick={startTraining}>
           Start training

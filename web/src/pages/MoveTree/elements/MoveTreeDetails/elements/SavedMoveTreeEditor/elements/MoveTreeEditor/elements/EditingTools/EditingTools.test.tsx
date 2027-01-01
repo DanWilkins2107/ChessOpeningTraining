@@ -19,8 +19,12 @@ function Tools({ state, setState }: ToolsProps) {
     <EditingTools
       state={state}
       setState={setState}
-      open={open}
-      onToggle={() => setOpen(!open)}
+      visibility={{ open, onToggle: () => setOpen(!open) }}
+      newTreeDialog={{
+        open: false,
+        onOpenChange: () => {},
+        onRemoveFromLastMoveOf: async () => 'saved',
+      }}
       moveTree={{
         name: 'Italian',
         side: 'white',

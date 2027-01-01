@@ -2,10 +2,6 @@
   text-align: center;
 }
 
-.rating-picker-note {
-  color: var(--ink-muted);
-}
-
 /* Holds the oval's space in the page while it is docked. */
 .rating-picker-slot {
   display: flex;
@@ -114,7 +110,7 @@
   }
 }
 
-@media (width < 375px) {
+@media (width < 390px) {
   .rating-picker-oval {
     --text-size: var(--text-sm);
   }

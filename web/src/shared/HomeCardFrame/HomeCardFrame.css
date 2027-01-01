@@ -1,10 +1,15 @@
-.home-card {
+/* Pages can turn this off, or fade in only the values that were loading, with
+   --value-fade-in. */
+:root {
   --home-card-fade-in: home-card-fade-in 0.4s ease-out backwards;
+}
 
+.home-card {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   min-height: 160px;
   padding: var(--gap-lg);
   color: var(--surface-raised);
@@ -24,9 +29,8 @@
   position: relative;
 }
 
-/* Everything but the heading fades in, as the heading already showed while
-   the card loaded. */
-.home-card > :not(.home-card-heading, .home-card-watermark) {
+/* :where, so that each part can fade in its own way. */
+:where(.home-card > :not(.home-card-watermark)) {
   animation: var(--home-card-fade-in);
 }
 
@@ -49,6 +53,8 @@
 }
 
 .home-card-heading {
+  /* Keeps a long heading clear of the watermark. */
+  max-width: calc(100% - 5rem);
   margin-bottom: var(--gap-xs);
   font-size: var(--text-xl);
   line-height: 1.1;
@@ -72,7 +78,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-card {
+  :root {
     --home-card-fade-in: none;
   }
 }

@@ -1,3 +1,9 @@
+/* While the test loads, its status and action are both unknown. */
+.daily-test-waiting {
+  --home-card-actions-fade-in: var(--value-fade-in);
+  --home-card-stat-loading-width: 90px;
+}
+
 .daily-test-waiting h2 {
   font-size: var(--text-xl);
 }
@@ -20,6 +26,11 @@
 
 .daily-test-done h2 {
   font-size: var(--text-base);
+}
+
+.daily-test-done p,
+.daily-test-done a {
+  animation: var(--value-fade-in);
 }
 
 .daily-test-done p {

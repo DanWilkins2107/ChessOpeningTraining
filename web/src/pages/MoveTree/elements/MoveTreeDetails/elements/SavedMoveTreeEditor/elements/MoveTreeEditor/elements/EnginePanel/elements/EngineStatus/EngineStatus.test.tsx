@@ -45,10 +45,8 @@ it('puts the score in the colour of whoever is ahead', () => {
     />
   );
   const { rerender } = render(status(34));
-  expect(screen.getByText('+0.34')).not.toHaveClass(
-    'engine-status-score-black',
-  );
+  expect(screen.getByText('+0.34')).not.toHaveClass('engine-row-value-black');
 
   rerender(status(-34));
-  expect(screen.getByText('-0.34')).toHaveClass('engine-status-score-black');
+  expect(screen.getByText('-0.34')).toHaveClass('engine-row-value-black');
 });

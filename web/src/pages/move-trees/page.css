@@ -1,0 +1,27 @@
+.move-trees-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xl);
+}
+
+/* Heads the page for screen readers, ahead of the card's own heading. */
+.move-trees-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .move-trees-page {
+    gap: var(--gap-md);
+  }
+}
+
+.move-trees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}

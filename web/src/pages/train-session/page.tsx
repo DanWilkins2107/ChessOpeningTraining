@@ -1,7 +1,21 @@
-import { STUB_EXERCISES } from './elements/stubExercises/stubExercises.constants';
+import { BoardSettingsBoundary } from '../../shared/BoardSettingsBoundary/BoardSettingsBoundary';
+import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
 import { TrainingExercises } from './elements/TrainingExercises/TrainingExercises';
+import { TrainSessionLoadError } from './elements/TrainSessionLoadError/TrainSessionLoadError';
+import { useStartSessionLoads } from './elements/useStartSessionLoads/useStartSessionLoads';
+import { TrainSessionLoading } from './shared/TrainSessionLoading/TrainSessionLoading';
 
 export function TrainSession() {
-  // TODO bb2ed448 2027-02-25: replace both props with the user's own data.
-  return <TrainingExercises exercises={STUB_EXERCISES} hasMoveTrees />;
+  // Outside the boundaries, which hold nothing while they load.
+  useStartSessionLoads();
+  return (
+    <BoardSettingsBoundary Loading={TrainSessionLoading}>
+      <LoadBoundary
+        Loading={TrainSessionLoading}
+        LoadError={TrainSessionLoadError}
+      >
+        <TrainingExercises />
+      </LoadBoundary>
+    </BoardSettingsBoundary>
+  );
 }

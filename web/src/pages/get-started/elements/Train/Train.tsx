@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Board } from '../../../../elements/Board/Board';
 import { linePosition } from '../../../../shared/linePosition/linePosition';
 import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
@@ -9,9 +9,9 @@ import { useExerciseSession } from '../../../train-session/elements/TrainingExer
 import type {
   RatingLevel,
   ReadyMadeMoveTree,
-} from '../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { exercisesFor } from './exercisesFor';
-import { WORDING } from './wording';
+import { noteBefore } from './wording';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
 import './Train.css';
 
@@ -25,19 +25,24 @@ type TrainProps = {
 };
 
 export function Train({ level, tree, onNext }: TrainProps) {
-  const [params] = useSearchParams();
-  const asked = params.get('wording');
-  const words = WORDING[asked === 'b' || asked === 'c' ? asked : 'a'];
   const [planned] = useState(() => exercisesFor(tree, level));
-  const [exercises] = useState(() => planned.map(({ play }) => play));
-  const session = useExerciseSession(exercises);
-  const { index, play, moves, state } = session;
+  const [index, setIndex] = useState(0);
+  const pickNextPlay = () => {
+    setIndex(index + 1);
+    return planned[index + 1].play;
+  };
+  // Nothing is saved before signing up.
+  const session = useExerciseSession(
+    { firstPlay: planned[0].play, pickNextPlay },
+    () => {},
+  );
+  const { play, moves, state } = session;
   const position = useMemo(
     () => linePosition(moves, play.startFen),
     [moves, play.startFen],
   );
-  const last = index === exercises.length - 1;
-  const next = planned[index + 1]?.kind;
+  const last = index === planned.length - 1;
+  const next = planned.at(index + 1);
   const complete = state === 'complete';
   const finished = last && complete;
 
@@ -55,11 +60,11 @@ export function Train({ level, tree, onNext }: TrainProps) {
           <PlayProgress
             tone="ink"
             heading="First training"
-            count={`${index + 1} of ${exercises.length}`}
+            count={`${index + 1} of ${planned.length}`}
             bar={{
               label: 'Exercises done',
               done: index + (complete ? 1 : 0),
-              total: exercises.length,
+              total: planned.length,
             }}
           />
         }
@@ -89,10 +94,7 @@ export function Train({ level, tree, onNext }: TrainProps) {
             }
             note={
               complete &&
-              next &&
-              next !== 'line' && (
-                <p className="first-training-note">{words[next]}</p>
-              )
+              next && <p className="first-training-note">{noteBefore(next)}</p>
             }
           />
         }

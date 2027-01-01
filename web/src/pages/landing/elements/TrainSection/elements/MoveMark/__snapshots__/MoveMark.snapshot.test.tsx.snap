@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoveMark > matches snapshot for a right and a wrong move 1`] = `
+<div>
+  <svg
+    class="move-mark"
+    data-correct="true"
+    style="left: 12.5%; top: 0%;"
+    viewBox="0 0 16 16"
+  >
+    <path
+      d="M4 8.5 7 11.5 12 5"
+    />
+  </svg>
+  <svg
+    class="move-mark"
+    data-correct="false"
+    style="left: 100%; top: 87.5%;"
+    viewBox="0 0 16 16"
+  >
+    <path
+      d="M5 5 11 11M11 5 5 11"
+    />
+  </svg>
+</div>
+`;

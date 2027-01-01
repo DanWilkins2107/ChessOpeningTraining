@@ -1,0 +1,30 @@
+.move-trees-card-loading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm);
+}
+
+.move-trees-card-loading-tile {
+  flex: none;
+  width: var(--size-lg);
+  height: var(--size-lg);
+  border-radius: var(--radius-md);
+}
+
+.move-trees-card-loading-name {
+  height: 0.875rem;
+  border-radius: var(--radius-pill);
+}
+
+.move-trees-card-loading-row:nth-child(1) .move-trees-card-loading-name {
+  width: 12rem;
+}
+
+.move-trees-card-loading-row:nth-child(2) .move-trees-card-loading-name {
+  width: 9rem;
+}
+
+.move-trees-card-loading-row:nth-child(3) .move-trees-card-loading-name {
+  width: 6rem;
+}

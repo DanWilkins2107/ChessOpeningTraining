@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
-import { Modal } from '../../../../shared/Modal/Modal';
+import { Modal } from '../../../../../../../../../../../../shared/Modal/Modal';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import { MIN_SAVING_MS } from './LeaveDialog.constants';
 import './LeaveDialog.css';
@@ -46,7 +46,7 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
     void Promise.all([saveNow(), minimum]).then(([result]) => {
       if (ended) return;
       if (result === 'saved') onLeave();
-      else setStatus(result);
+      else setStatus(result === 'conflict' ? 'conflict' : 'failed');
     });
     return () => {
       ended = true;

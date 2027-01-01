@@ -6,6 +6,7 @@ import {
 } from '../HomeCardFrame/HomeCardFrame';
 import knight from '../pieces/bN.svg';
 import rook from '../pieces/bR.svg';
+import { Skeleton } from '../Skeleton/Skeleton';
 import './HomeCard.css';
 
 const PIECES = {
@@ -19,9 +20,13 @@ type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
   piece: keyof typeof PIECES;
   heading: string;
-  stats: string[];
-  action: Action;
+  // null: a stat still loading.
+  stats: (string | null)[];
+  // null: still loading.
+  action: Action | null;
   secondaryAction?: Action;
+  // Clicking anywhere on the card opens the action.
+  linkCoversCard?: boolean;
   children?: ReactNode;
 };
 
@@ -32,6 +37,7 @@ export function HomeCard({
   stats,
   action,
   secondaryAction,
+  linkCoversCard = false,
   children,
 }: HomeCardProps) {
   const { src, className } = PIECES[piece];
@@ -41,16 +47,28 @@ export function HomeCard({
       heading={heading}
       watermark={<img src={src} alt="" className={className} />}
     >
-      {stats.map((stat) => (
-        <p key={stat} className="home-card-stat">
-          {stat}
+      {stats.map((stat, i) => (
+        <p key={i} className="home-card-stat">
+          {stat ?? (
+            <Skeleton tone="onColour" className="home-card-stat-loading" />
+          )}
         </p>
       ))}
       {children}
-      <div className="home-card-actions">
-        <Link to={action.to} className="home-card-action">
-          {action.label}
-        </Link>
+      <div
+        className={
+          linkCoversCard
+            ? 'home-card-actions home-card-actions-cover'
+            : 'home-card-actions'
+        }
+      >
+        {action ? (
+          <Link to={action.to} className="home-card-action">
+            {action.label}
+          </Link>
+        ) : (
+          <Skeleton tone="onColour" className="home-card-action-loading" />
+        )}
         {secondaryAction && (
           <Link to={secondaryAction.to} className="home-card-secondary-action">
             {secondaryAction.label}

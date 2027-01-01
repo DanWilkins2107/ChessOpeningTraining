@@ -1,0 +1,90 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CreateItemSheet > matches snapshot 1`] = `
+<div>
+  <dialog
+    aria-describedby="_r_1_"
+    aria-labelledby="_r_0_"
+    class="modal"
+    closedby="closerequest"
+    open=""
+  >
+    <div
+      class="modal-content"
+    >
+      <form
+        class="sheet-form"
+        novalidate=""
+      >
+        <div
+          class="sheet-form-fields"
+        >
+          <h2
+            class="create-item-sheet-title"
+            id="_r_0_"
+          >
+            New folder
+          </h2>
+          <p
+            class="sheet-folder"
+            id="_r_1_"
+          >
+            In 
+            <strong>
+              London
+            </strong>
+          </p>
+          <div
+            class="text-input"
+          >
+            <label
+              for="_r_2_"
+            >
+              Name
+            </label>
+            <div
+              class="text-input-control"
+            >
+              <input
+                autocomplete="off"
+                class="text-input-field"
+                id="_r_2_"
+                maxlength="100"
+                name="name"
+                required=""
+                type="text"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          class="sheet-footer"
+        >
+          <p
+            class="error-message"
+            role="alert"
+          >
+            Couldn't create your folder, try again
+          </p>
+          <div
+            class="dialog-actions"
+          >
+            <button
+              class="button button-secondary"
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              class="button"
+              type="submit"
+            >
+              Create
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
+`;

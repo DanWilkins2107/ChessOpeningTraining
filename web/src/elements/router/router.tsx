@@ -7,8 +7,8 @@ import {
 import { ROOT_ROUTE_PATH } from '../../pages/router.constants';
 import {
   OLD_REPERTOIRE_ROUTE_PATH,
-  REPERTOIRE_ROUTE_PATH,
-} from '../../pages/repertoire/router.constants';
+  MOVE_TREES_ROUTE_PATH,
+} from '../../pages/move-trees/router.constants';
 import { MOVE_TREE_ROUTE_PATH } from '../../pages/MoveTree/router.constants';
 import { ACCOUNT_ROUTE_PATH } from '../../pages/account/router.constants';
 import { AppCrash } from './elements/AppCrash/AppCrash';
@@ -21,6 +21,8 @@ import { SIGN_IN_ROUTE_PATH } from '../../pages/(auth)/sign-in/router.constants'
 import { SIGN_UP_ROUTE_PATH } from '../../pages/(auth)/sign-up/router.constants';
 import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../pages/account/email/router.constants';
 import { ChangeEmail } from '../../pages/account/email/page';
+import { Feedback } from '../../pages/account/feedback/page';
+import { ACCOUNT_FEEDBACK_ROUTE_PATH } from '../../pages/account/feedback/router.constants';
 import { ChangePassword } from '../../pages/account/password/page';
 import { ChangePasswordConfirmation } from '../../pages/account/password/confirmation/page';
 import {
@@ -36,7 +38,7 @@ import { SignIn } from '../../pages/(auth)/sign-in/page';
 import { SignUp } from '../../pages/(auth)/sign-up/page';
 import { Landing } from '../../pages/landing/page';
 import { RATING_LEVELS } from '../../pages/landing/router.constants';
-import { Repertoire } from '../../pages/repertoire/page';
+import { MoveTrees } from '../../pages/move-trees/page';
 import { MoveTree } from '../../pages/MoveTree/page';
 import { Training } from '../../pages/train/page';
 import { TRAIN_ROUTE_PATH } from '../../pages/train/router.constants';
@@ -64,6 +66,7 @@ export const router = createBrowserRouter([
             children: [
               { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
               { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
+              { path: ACCOUNT_FEEDBACK_ROUTE_PATH, element: <Feedback /> },
               {
                 path: CHANGE_PASSWORD_ROUTE_PATH,
                 element: <ChangePassword />,
@@ -75,10 +78,10 @@ export const router = createBrowserRouter([
                 ],
               },
               { path: DELETE_ACCOUNT_ROUTE_PATH, element: <DeleteAccount /> },
-              { path: REPERTOIRE_ROUTE_PATH, element: <Repertoire /> },
+              { path: MOVE_TREES_ROUTE_PATH, element: <MoveTrees /> },
               {
                 path: OLD_REPERTOIRE_ROUTE_PATH,
-                element: <Navigate to={REPERTOIRE_ROUTE_PATH} replace />,
+                element: <Navigate to={MOVE_TREES_ROUTE_PATH} replace />,
               },
               { path: MOVE_TREE_ROUTE_PATH, element: <MoveTree /> },
               { path: TRAIN_ROUTE_PATH, element: <Training /> },

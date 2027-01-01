@@ -50,3 +50,33 @@ it.each([
   });
   expect(ticks[ticks.length - 1]).toHaveTextContent(top);
 });
+
+it.each([
+  [undefined, []],
+  [100, ['0', '25', '50', '75', '100']],
+])(
+  'while loading with a max of %s, labels the axis %j and shows no values',
+  (max, labels) => {
+    // Given a chart whose values are still loading
+    const { container } = render(
+      <BarChart tone="ink" title="Daily test score" values={null} max={max} />,
+    );
+
+    // When it renders
+
+    // Then the last seven days show without values, over five lines
+    expect(screen.getByText('Last 7 days')).toBeInTheDocument();
+    expect(
+      [...container.querySelectorAll('.bar-chart-day')].map(
+        (day) => day.textContent,
+      ),
+    ).toEqual(['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Today']);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('.bar-chart-tick')).toHaveLength(5);
+    expect(
+      [...container.querySelectorAll('.bar-chart-tick-label')].map(
+        (label) => label.textContent,
+      ),
+    ).toEqual(labels);
+  },
+);

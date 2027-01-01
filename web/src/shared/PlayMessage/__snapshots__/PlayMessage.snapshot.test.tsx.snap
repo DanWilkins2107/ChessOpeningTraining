@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PlayMessage > matches snapshot 1`] = `
+<div>
+  <div
+    class="play-message"
+  >
+    <h2>
+      Nothing yet
+    </h2>
+    <p
+      class="play-message-detail"
+    >
+      Add moves
+    </p>
+    <button>
+      Go
+    </button>
+  </div>
+</div>
+`;

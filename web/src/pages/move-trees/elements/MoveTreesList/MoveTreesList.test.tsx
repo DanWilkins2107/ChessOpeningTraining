@@ -1,0 +1,385 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+import { authUserQuery } from '../../../../shared/authUserQuery/authUserQuery';
+import { Side } from '../../../../shared/Side/Side';
+import { QUERY_CLIENT_DEFAULT_OPTIONS } from '../../../../elements/createQueryClient/createQueryClient.constants';
+import { buildMoveTreeFolder } from '../../../../shared/MoveTreeFolder/MoveTreeFolder.builder.test';
+import { buildMoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary.builder.test';
+import { buildUser } from '../../../../tests-shared/buildUser';
+import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
+import { MoveTreesList } from './MoveTreesList';
+import { setSmallScreen } from '../../tests-shared/setSmallScreen';
+import type { MoveTreeFolder } from '../../../../shared/MoveTreeFolder/MoveTreeFolder';
+import type { MoveTreeSummary } from '../../../../shared/MoveTreeSummary/MoveTreeSummary';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  setSmallScreen(false);
+});
+
+const london = buildMoveTreeFolder({ name: 'London' });
+const moveTree = buildMoveTreeSummary({ name: 'Scotch' });
+
+const renderWith = (savedMoveTrees: {
+  folders: MoveTreeFolder[];
+  move_trees: MoveTreeSummary[];
+}) => {
+  // Not createQueryClient, which signs the user out once it finds no session.
+  const client = new QueryClient({
+    defaultOptions: QUERY_CLIENT_DEFAULT_OPTIONS,
+  });
+  client.setQueryData(authUserQuery.queryKey, buildUser({ id: 'user' }));
+  client.setQueryData([SAVED_MOVE_TREES_QUERY_KEY, 'user'], savedMoveTrees);
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <MoveTreesList />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+};
+
+const typeName = (value: string) =>
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value } });
+
+it('says so when there are no top-level folders or move trees', () => {
+  // Given no move trees or folders
+
+  // When the list renders
+  renderWith({ folders: [], move_trees: [] });
+
+  // Then it shows the empty state, without taking focus
+  expect(
+    screen.getByRole('heading', { name: 'Nothing here yet' }),
+  ).toBeInTheDocument();
+  expect(document.body).toHaveFocus();
+});
+
+it('lists a folder when there are no move trees', () => {
+  // Given only a folder
+
+  // When the list renders
+  renderWith({ folders: [london], move_trees: [] });
+
+  // Then it lists the folder, not the empty state
+  expect(screen.getByRole('listitem')).toHaveTextContent('London');
+  expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
+});
+
+it('lists a move tree when there are no folders', () => {
+  // Given only a move tree
+
+  // When the list renders
+  renderWith({ folders: [], move_trees: [moveTree] });
+
+  // Then it lists the move tree, not the empty state
+  expect(screen.getByRole('listitem')).toHaveTextContent('Scotch');
+  expect(screen.queryByText('Nothing here yet')).not.toBeInTheDocument();
+});
+
+it('lists only the move trees filed in a folder inside it', () => {
+  // Given two folders, each with its own move tree, and a top-level move tree
+  renderWith({
+    folders: [london, buildMoveTreeFolder({ id: 'b5e2', name: 'Slav' })],
+    move_trees: [
+      buildMoveTreeSummary({
+        id: 'd1',
+        name: 'Jobava',
+        folder_id: london.id,
+      }),
+      buildMoveTreeSummary({
+        id: 'd2',
+        name: 'Exchange',
+        side: Side.Black,
+        folder_id: 'b5e2',
+      }),
+      moveTree,
+    ],
+  });
+
+  // When the London folder is expanded
+  const folder = screen.getByRole('button', { name: 'London' });
+  fireEvent.click(folder);
+
+  // Then it lists its own move tree, and no other
+  const children = document.getElementById(
+    folder.getAttribute('aria-controls') ?? '',
+  );
+  if (children === null) throw new Error('London controls no list');
+  expect(
+    within(children)
+      .getAllByRole('link')
+      .map((link) => link.textContent),
+  ).toEqual([expect.stringContaining('Jobava')]);
+});
+
+const button = (name: string) => screen.getByRole('button', { name });
+
+it('opens the move tree form from the empty state', () => {
+  // Given no move trees or folders
+  renderWith({ folders: [], move_trees: [] });
+
+  // When the user presses Create move tree
+  fireEvent.click(button('Create move tree'));
+
+  // Then the move tree form opens over the empty state
+  const modal = screen.getByRole('dialog', { name: 'New move tree' });
+  expect(within(modal).getByLabelText('Name')).toHaveFocus();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
+});
+
+it('returns to the empty state when the move tree form is cancelled', () => {
+  // Given the move tree form opened from the empty state
+  renderWith({ folders: [], move_trees: [] });
+  fireEvent.click(button('Create move tree'));
+
+  // When the user cancels
+  fireEvent.click(button('Cancel'));
+
+  // Then only the empty state is left
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
+});
+
+it('returns to the empty state with Create folder focused on cancel', () => {
+  // Given the folder form opened from the empty state
+  renderWith({ folders: [], move_trees: [] });
+  fireEvent.click(button('Create folder'));
+
+  // When the user cancels
+  fireEvent.keyDown(screen.getByLabelText('Folder name'), { key: 'Escape' });
+
+  // Then the empty state is back, focused on Create folder
+  expect(button('Create folder')).toHaveFocus();
+});
+
+it('opens the move tree form from the heading', () => {
+  // Given a folder
+  renderWith({ folders: [london], move_trees: [] });
+
+  // When the user presses New move tree
+  fireEvent.click(button('New move tree'));
+
+  // Then the move tree form opens and the button shows it is open
+  expect(screen.getByLabelText('Name')).toBeInTheDocument();
+  expect(button('New move tree')).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('closes the move tree form when New move tree is pressed again', () => {
+  // Given the move tree form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+
+  // When the user presses New move tree again
+  fireEvent.click(button('New move tree'));
+
+  // Then the form closes, with focus back on New move tree
+  expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
+  expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
+  expect(button('New move tree')).toHaveFocus();
+});
+
+it('returns focus to New move tree when the form is cancelled', () => {
+  // Given the move tree form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+
+  // When the user cancels
+  fireEvent.click(button('Cancel'));
+
+  // Then focus goes back to New move tree
+  expect(button('New move tree')).toHaveFocus();
+});
+
+it('swaps the folder form for the move tree form', () => {
+  // Given the folder form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New folder'));
+
+  // When the user presses New move tree
+  fireEvent.click(button('New move tree'));
+
+  // Then only the move tree form is open
+  expect(screen.getByLabelText('Name')).toHaveFocus();
+  expect(screen.queryByLabelText('Folder name')).not.toBeInTheDocument();
+  expect(button('New folder')).toHaveAttribute('aria-expanded', 'false');
+});
+
+it('swaps the move tree form for the folder form', () => {
+  // Given the move tree form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+
+  // When the user presses New folder
+  fireEvent.click(button('New folder'));
+
+  // Then only the folder form is open
+  expect(screen.getByLabelText('Folder name')).toHaveFocus();
+  expect(screen.queryByLabelText('Name')).not.toBeInTheDocument();
+  expect(button('New move tree')).toHaveAttribute('aria-expanded', 'false');
+});
+
+it('keeps a reopened move tree form open when an earlier save finishes', async () => {
+  // Given a move tree still saving when its form was closed, and the form
+  // opened again with a new name typed in
+  const { finishSave } = holdMoveTreeSave();
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New move tree'));
+  typeName('Dutch');
+  fireEvent.click(button('Create tree'));
+  fireEvent.click(button('New move tree'));
+  fireEvent.click(button('New move tree'));
+  typeName('Najdorf');
+
+  // When the first save finishes and its move tree is listed
+  finishSave();
+  await screen.findByText('Dutch');
+  await act(() => new Promise((resolve) => setTimeout(resolve)));
+
+  // Then the reopened form is still there with its text
+  expect(screen.getByLabelText('Name')).toHaveValue('Najdorf');
+});
+
+it.each([
+  { opener: 'New move tree', label: 'Name' },
+  { opener: 'New folder', label: 'Folder name' },
+])('closes the $opener form with Cancel', ({ opener, label }) => {
+  // Given the form open from the heading
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button(opener));
+
+  // When the user presses Cancel
+  fireEvent.click(button('Cancel'));
+
+  // Then the form closes, with focus back on the button that opened it
+  expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
+  expect(button(opener)).toHaveFocus();
+});
+
+it.each(['New move tree', 'New folder'])(
+  'opens %s in a modal on a small screen, and closes it with Cancel',
+  (opener) => {
+    // Given a small screen
+    setSmallScreen(true);
+    renderWith({ folders: [london], move_trees: [] });
+
+    // When the user opens the form
+    fireEvent.click(button(opener));
+
+    // Then it's a modal, with no folder named and no row in the list
+    const modal = screen.getByRole('dialog', { name: opener });
+    expect(within(modal).getByLabelText('Name')).toHaveFocus();
+    expect(modal).not.toHaveTextContent('In ');
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+
+    // When they press Cancel
+    fireEvent.click(button('Cancel'));
+
+    // Then it closes
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(button(opener)).toHaveAttribute('aria-expanded', 'false');
+  },
+);
+
+it('keeps the empty state behind the modal on a small screen', () => {
+  // Given no move trees on a small screen
+  setSmallScreen(true);
+  renderWith({ folders: [], move_trees: [] });
+
+  // When the user presses Create folder
+  fireEvent.click(button('Create folder'));
+
+  // Then the modal opens over the empty state
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(screen.getByText('Nothing here yet')).toBeInTheDocument();
+});
+
+it('keeps the modal and its name when the screen gets wider', () => {
+  // Given a folder name typed in the modal
+  setSmallScreen(true);
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New folder'));
+  typeName('Slav');
+
+  // When the screen gets wider and the user types on
+  setSmallScreen(false);
+  typeName('Slav lines');
+
+  // Then the modal is still open, with the name
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  expect(screen.getByLabelText('Name')).toHaveValue('Slav lines');
+});
+
+it('creates from the modal, which needs a name and stays open while saving', async () => {
+  // Given the modal, and a save that hasn't finished
+  const { finishSave, fetched } = holdMoveTreeSave();
+  renderWith({ folders: [], move_trees: [] });
+  fireEvent.click(button('Create move tree'));
+  const create = within(screen.getByRole('dialog')).getByRole('button', {
+    name: 'Create tree',
+  });
+  expect(create).toBeDisabled();
+
+  // When the user names it, picks Black and creates it
+  typeName('Dutch');
+  fireEvent.click(screen.getByRole('radio', { name: 'Black' }));
+  fireEvent.click(create);
+
+  // Then the modal can't be closed until it has saved
+  await vi.waitFor(() => expect(button('Cancel')).toBeDisabled());
+  expect(create).toBeDisabled();
+  await vi.waitFor(() => expect(fetched).toHaveBeenCalled());
+  expect(fetched.mock.calls[0][1]?.body).toBe(
+    JSON.stringify({ folder_id: null, name: 'Dutch', side: 'black' }),
+  );
+  finishSave();
+  expect(await screen.findByText('Dutch')).toBeInTheDocument();
+  await vi.waitFor(() =>
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+  );
+  expect(button('New move tree')).toHaveFocus();
+});
+
+it('says in the modal when a folder cannot be created', async () => {
+  // Given the folder modal on a small screen, and a server that refuses
+  setSmallScreen(true);
+  // mock-reason: unit tests have no server.
+  vi.spyOn(window, 'fetch').mockResolvedValue(
+    Response.json({ code: '500', message: 'Server down' }, { status: 400 }),
+  );
+  renderWith({ folders: [london], move_trees: [] });
+  fireEvent.click(button('New folder'));
+
+  // When the user creates a folder
+  typeName('Slav');
+  fireEvent.click(button('Create'));
+
+  // Then the modal stays open and says so
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't create your folder, try again",
+  );
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+});
+
+// Leaves saving a move tree unfinished until finishSave, then lists it.
+function holdMoveTreeSave() {
+  let finishSave = () => {};
+  const saved = new Promise<Response>((resolve) => {
+    finishSave = () => resolve(new Response(null, { status: 201 }));
+  });
+  // mock-reason: the tests act while the save is unfinished, and unit tests
+  // have no server.
+  const fetched = vi.spyOn(window, 'fetch').mockImplementation((input) =>
+    String(input).includes('/rest/v1/move_trees')
+      ? saved
+      : Promise.resolve(
+          Response.json({
+            folders: [],
+            move_trees: [{ ...moveTree, name: 'Dutch' }],
+          }),
+        ),
+  );
+  return { finishSave: () => finishSave(), fetched };
+}

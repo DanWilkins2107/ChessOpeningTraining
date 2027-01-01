@@ -1,22 +1,24 @@
-import { useState } from 'react';
 import { ToolButton } from '../../shared/ToolButton/ToolButton';
 import { NewTreeDialog } from './elements/NewTreeDialog/NewTreeDialog';
 import { NewTreeIcon } from './elements/NewTreeIcon/NewTreeIcon';
+import type { NewTreeDialogControls } from '../../../../shared/NewTreeDialogControls/NewTreeDialogControls';
 import type { SourceTree } from './shared/SourceTree/SourceTree';
 
 type NewTreeToolProps = {
   source: SourceTree;
+  newTreeDialog: NewTreeDialogControls;
   onClosedAfterCreating: () => void;
 };
 
 export function NewTreeTool({
   source,
+  newTreeDialog,
   onClosedAfterCreating,
 }: NewTreeToolProps) {
-  const [open, setOpen] = useState(false);
+  const { open, onOpenChange, onRemoveFromLastMoveOf } = newTreeDialog;
 
   const closeDialog = (created: boolean) => {
-    setOpen(false);
+    onOpenChange(false);
     if (created) onClosedAfterCreating();
   };
 
@@ -25,11 +27,17 @@ export function NewTreeTool({
       <ToolButton
         icon={NewTreeIcon}
         disabled={source.line.length === 0}
-        onClick={() => setOpen(true)}
+        onClick={() => onOpenChange(true)}
       >
         New tree
       </ToolButton>
-      {open && <NewTreeDialog source={source} onClose={closeDialog} />}
+      {open && (
+        <NewTreeDialog
+          source={source}
+          onRemoveFromLastMoveOf={onRemoveFromLastMoveOf}
+          onClose={closeDialog}
+        />
+      )}
     </>
   );
 }

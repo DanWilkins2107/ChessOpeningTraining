@@ -28,6 +28,7 @@ export function GetStarted() {
         aria-label={STEPS.find(({ id }) => id === progress.step)!.name}
         tabIndex={-1}
         className="get-started-step"
+        data-step={progress.step}
       >
         {progress.step === 'welcome' && (
           <Welcome
