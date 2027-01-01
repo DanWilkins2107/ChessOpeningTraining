@@ -14,7 +14,6 @@ export function pickTestExercises(
   );
 }
 
-// Gives the same odds as drawing one at a time by weight, without putting any back (Efraimidis and Spirakis).
 const weightedShuffle = (exercises: Exercise[], random: () => number) =>
   exercises
     .map((exercise) => ({

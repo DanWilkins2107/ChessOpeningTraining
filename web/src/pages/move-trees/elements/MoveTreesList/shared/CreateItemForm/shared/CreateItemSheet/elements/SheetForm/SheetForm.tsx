@@ -8,9 +8,7 @@ type SheetFormProps = ComponentProps<typeof SheetFooter> & {
   heading: ReactNode;
   onNameChange: (name: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  // Fields to show below the name.
   children?: ReactNode;
-  // Beside the fields where there's room, and below them where there isn't.
   board?: ReactNode;
 };
 
@@ -25,7 +23,6 @@ export function SheetForm({
   return (
     <form
       className={board ? 'sheet-form sheet-form-with-board' : 'sheet-form'}
-      // Each form says what's wrong itself, and Create waits for a name.
       noValidate
       onSubmit={onSubmit}
     >

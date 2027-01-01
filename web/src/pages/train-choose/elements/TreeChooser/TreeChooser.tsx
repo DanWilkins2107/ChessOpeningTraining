@@ -18,14 +18,12 @@ import { TreeOption } from './shared/TreeOption/TreeOption';
 import './TreeChooser.css';
 
 export function TreeChooser() {
-  // Before useSavedMoveTrees suspends, so every load runs in parallel.
   usePrefetchLearnedPercents();
   const { folders, move_trees } = useSavedMoveTrees();
   const learnedPercents = useLearnedPercents();
   const navigate = useNavigate();
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
 
-  // A ticked tree may since have been deleted, e.g. in another tab.
   const chosenMoveTreeIds = move_trees
     .map(({ id }) => id)
     .filter((id) => ticked.has(id));

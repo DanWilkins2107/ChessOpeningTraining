@@ -20,9 +20,7 @@ type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
   piece: keyof typeof PIECES;
   heading: string;
-  // null: a stat still loading.
   stats: (string | null)[];
-  // null: still loading.
   action: Action | null;
   secondaryAction?: Action;
   children?: ReactNode;

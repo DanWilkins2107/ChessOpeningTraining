@@ -8,7 +8,6 @@ export function useFolderReveal(hidden: boolean) {
 
   useEffect(() => {
     if (!closing) return;
-    // No transitions run with reduced motion. A reversal cancels the old ones.
     const transitions = reveal.current?.getAnimations?.() ?? [];
     let cancelled = false;
     void Promise.allSettled(

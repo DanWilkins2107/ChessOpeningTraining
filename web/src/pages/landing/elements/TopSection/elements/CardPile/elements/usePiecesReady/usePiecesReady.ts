@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PIECES } from '../../../../../../../../shared/pieces/pieces.constants';
 
-// A stalled image must not hide the boards for good.
 const GIVE_UP_MS = 4000;
 
 const loadOrFail = (src: string) =>

@@ -8,10 +8,6 @@ import { z } from '../../z';
 import type { SavedMoveTrees } from '../SavedMoveTrees/SavedMoveTrees';
 import { SAVED_MOVE_TREES_QUERY_KEY } from './useSavedMoveTrees.constants';
 
-// Each row schema matches its table's generated row type exactly, so a new,
-// renamed or retyped column fails typecheck until it's added here. The query
-// schemas then drop the columns get_repertoire doesn't return. Zod can't
-// build a schema from a TypeScript type, and the RPC only returns `Json`.
 const folderRowSchema = z.object({
   id: z.string(),
   name: z.string(),

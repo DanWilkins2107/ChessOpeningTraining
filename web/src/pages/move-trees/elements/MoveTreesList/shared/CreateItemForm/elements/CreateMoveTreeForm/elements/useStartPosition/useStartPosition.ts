@@ -7,10 +7,7 @@ import type { StartOption } from '../../shared/StartOption/StartOption';
 
 export function useStartPosition() {
   const [option, setOption] = useState<StartOption>('standard');
-  // Kept through a change of option, so nothing typed is lost.
   const [fen, setFen] = useState('');
-  // The last position set up on the board or typed in full, so the board holds
-  // still while a FEN is edited, and each option carries on from the other.
   const [customFen, setCustomFen] = useState(STANDARD_FEN);
   const [problem, setProblem] = useState<string>();
   const chosenFen = { standard: STANDARD_FEN, setup: customFen, fen }[option];
@@ -32,7 +29,6 @@ export function useStartPosition() {
     typeFen: (typed: string) => {
       setFen(typed);
       setProblem(undefined);
-      // Not loaded, as chess.ts throws on two kings of one colour.
       if (isSaveableFen(typed)) setCustomFen(typed.trim().replace(/\s+/g, ' '));
     },
     checkCanStart: () => {
@@ -40,8 +36,6 @@ export function useStartPosition() {
       setProblem(validationError);
       return validationError === undefined;
     },
-    // Undefined is the standard start. Only for a position that passes
-    // checkCanStart.
     fenToSave: () => {
       const tidied = tidyStartFen(chosenFen);
       return tidied === STANDARD_FEN ? undefined : tidied;

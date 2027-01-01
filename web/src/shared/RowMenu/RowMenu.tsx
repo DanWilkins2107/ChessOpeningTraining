@@ -8,9 +8,7 @@ import { useRefocus } from '../useRefocus/useRefocus';
 import './RowMenu.css';
 
 type RowMenuProps = {
-  // Of the row's folder or move tree.
   name: string;
-  // Takes the focus each time this changes to something else that closed.
   lastClosed?: string;
   actions: RowMenuAction[];
 };
@@ -18,7 +16,6 @@ type RowMenuProps = {
 export function RowMenu({ name, lastClosed, actions }: RowMenuProps) {
   const button = useRefocus(lastClosed);
   const menuId = useId();
-  // Undefined while closed, when the items aren't rendered.
   const [position, setPosition] = useState<CSSProperties>();
 
   return (

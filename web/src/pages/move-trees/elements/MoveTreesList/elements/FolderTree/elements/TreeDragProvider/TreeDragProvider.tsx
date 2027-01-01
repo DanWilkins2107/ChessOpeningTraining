@@ -32,7 +32,6 @@ export function TreeDragProvider({
   const lift = useRef<Lift | null>(null);
   const area = useRef<HTMLDivElement>(null);
 
-  // Unmounting mid-drag leaves no ghost or grabbing cursor behind.
   useEffect(
     () => () => {
       delete document.body.dataset.treeDragging;
@@ -43,7 +42,6 @@ export function TreeDragProvider({
   );
 
   const heldBy = ({ pointerId }: PointerEvent) =>
-    // Another finger neither moves nor drops what this pointer lifted.
     lift.current?.pointerId === pointerId ? lift.current : null;
 
   function letGo() {
@@ -86,11 +84,9 @@ export function TreeDragProvider({
 
   const handleProps: TreeDragState['handleProps'] = (item) => ({
     onPointerDown: (event) => {
-      // One row at a time: a second finger lifts nothing.
       if (event.button !== 0 || lift.current !== null) return;
       event.preventDefault();
       event.stopPropagation();
-      // Not the handle: its row can move mid-drag, which would end the capture.
       area.current!.setPointerCapture(event.pointerId);
       lift.current = {
         pointerId: event.pointerId,
@@ -123,7 +119,6 @@ function pickUp(event: PointerEvent<HTMLElement>) {
   const rect = row.getBoundingClientRect();
   // as-reason: cloneNode is typed as Node, but a clone of an element is one.
   const ghost = row.cloneNode(true) as HTMLElement;
-  // The ghost is no row, so it is never a drop target or slid into place.
   delete ghost.dataset.treeRow;
   ghost.dataset.treeGhost = '';
   ghost.classList.add(GHOST);
@@ -142,7 +137,6 @@ function rowAt(x: number, y: number, drag: TreeDrag) {
   return {
     row: readRow(element),
     upperHalf: y < rect.top + rect.height / 2,
-    // A folder can't land among its own contents.
     inDragged: element.closest(`[data-tree-folder="${drag.id}"]`) !== null,
   };
 }

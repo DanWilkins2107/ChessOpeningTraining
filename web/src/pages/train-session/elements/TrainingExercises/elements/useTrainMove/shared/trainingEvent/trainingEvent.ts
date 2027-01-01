@@ -2,7 +2,7 @@ import { Chess } from 'chess.ts';
 import { positionKey } from '../../../../../../../../shared/positionKey/positionKey';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 
-// The body train-moves takes (trainingEventSchema in supabase/functions/train-moves/trainingEvent.ts).
+// Keep in sync with supabase/functions/train-moves/trainingEvent.ts
 export type TrainingEvent = Omit<TrainedMove, 'startFen'> & {
   moveTreeId: string;
   position: string;

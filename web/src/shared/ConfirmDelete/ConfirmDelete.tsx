@@ -10,7 +10,6 @@ type ConfirmDeleteProps = {
   table: keyof typeof NOUN;
   id: string;
   name: string;
-  // Of a folder, such as "2 subfolders and 1 move tree", or empty.
   contents?: string;
   onDeleted: () => Promise<unknown>;
   onClose: () => void;

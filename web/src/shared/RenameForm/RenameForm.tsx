@@ -25,7 +25,6 @@ type RenameFormProps = {
   plain?: boolean;
   onRenamed: () => Promise<unknown>;
   onClose: () => void;
-  // Shown before the name.
   children: ReactNode;
 };
 
@@ -48,7 +47,6 @@ export function RenameForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (trimmed === current) onClose();
-    // On the call, so a save that outlives this form can't close a later one.
     else rename(trimmed, { onSuccess: onClose });
   }
 
@@ -61,7 +59,6 @@ export function RenameForm({
     >
       {children}
       <NameInput
-        // Defined outside, so it runs on opening only, not every render.
         ref={selectText}
         label={label}
         value={name}

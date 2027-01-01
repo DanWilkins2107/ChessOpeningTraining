@@ -1,7 +1,6 @@
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import './EngineNotice.css';
 
-// Why there is nothing to show.
 export function EngineNotice({ failed }: { failed: boolean }) {
   return (
     <div className="engine-notice">

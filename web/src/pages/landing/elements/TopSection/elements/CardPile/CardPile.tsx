@@ -26,12 +26,10 @@ export function CardPile() {
   }, [reducedMotion, piecesReady, turn, answered]);
 
   return (
-    // Decorative, so screen readers and the tab key skip it.
     <div className="card-pile" data-ready={piecesReady} inert>
       {CARDS.map((card, index) => {
         const depth = (index + turn * (CARDS.length - 1)) % CARDS.length;
         const tucked = turn > 0 && depth === CARDS.length - 1;
-        // A card keeps its answer while it moves to the back.
         const showAnswer = tucked || (depth === 0 && answered);
         return (
           <div

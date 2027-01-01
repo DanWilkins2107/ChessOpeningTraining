@@ -24,8 +24,6 @@ export function BoardPieces({
   return (
     <>
       {pieces.map(({ id, square, piece }) => (
-        // React writes this through the CSSOM, which the style-src CSP covers
-        // no more than it does a stylesheet.
         <img
           key={id}
           className={[

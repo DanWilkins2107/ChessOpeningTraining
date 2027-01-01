@@ -11,9 +11,6 @@ const VARIANT_CLASS = {
 type ButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   disabled: boolean;
-  // For a button that turns off just after it's pressed: disabled would drop
-  // keyboard focus. Looks the same, but onClick still runs, so the caller
-  // ignores it.
   'aria-disabled'?: boolean;
   variant?: keyof typeof VARIANT_CLASS;
   onClick?: () => void;

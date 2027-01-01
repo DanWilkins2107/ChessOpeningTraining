@@ -3,7 +3,6 @@ import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatus
 
 type EngineSearchingProps = { loaded: boolean };
 
-// Stands in for the score until the search finds its first line.
 export function EngineSearching({ loaded }: EngineSearchingProps) {
   return loaded ? (
     <EngineStatusLoading />

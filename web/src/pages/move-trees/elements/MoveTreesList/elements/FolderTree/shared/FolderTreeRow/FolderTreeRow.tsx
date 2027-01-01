@@ -5,7 +5,6 @@ import './FolderTreeRow.css';
 
 type FolderTreeRowProps = {
   item: TreeDrag;
-  // Folders only.
   open?: boolean;
   actions: ReactNode;
   children: ReactNode;

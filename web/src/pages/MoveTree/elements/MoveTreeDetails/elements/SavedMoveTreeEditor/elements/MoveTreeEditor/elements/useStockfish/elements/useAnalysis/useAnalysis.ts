@@ -5,7 +5,6 @@ import { startStockfish } from './elements/startStockfish/startStockfish';
 
 const NO_LINES: UciLine[] = [];
 
-// Runs Stockfish while it is on, and gives what it has found for the search.
 export function useAnalysis(on: boolean, search: EngineSearch | null) {
   const [found, setFound] = useState<{
     search: EngineSearch;
@@ -41,7 +40,6 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
     failed,
     loaded: found !== null,
     searching: search !== null && finished !== search && !failed,
-    // Lines found for an earlier search are out of date.
     lines: found?.search === search ? found.lines : NO_LINES,
   };
 }

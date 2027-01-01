@@ -12,8 +12,6 @@ const subfolderIdsInside = (id: string, folders: MoveTreeFolder[]): string[] =>
 const counted = (amount: number, noun: string) =>
   amount === 0 ? [] : [`${amount} ${noun}${amount === 1 ? '' : 's'}`];
 
-// Such as "2 subfolders and 1 move tree", at any depth. Empty for an empty
-// folder.
 export function describeFolderContents(
   id: string,
   folders: MoveTreeFolder[],

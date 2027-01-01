@@ -8,7 +8,6 @@ export function useCommentEditing(setState: SetEditorState, locked: boolean) {
   const commentInput = useRef<HTMLTextAreaElement>(null);
 
   const editComment = (to: string[]) => {
-    // The box has to be on the page before it can take the focus.
     flushSync(() => {
       setState((current) => goToLine(current, to));
       setToolsOpen(true);

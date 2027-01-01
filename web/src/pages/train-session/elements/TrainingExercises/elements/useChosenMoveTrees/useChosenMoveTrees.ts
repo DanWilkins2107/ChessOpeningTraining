@@ -23,9 +23,6 @@ async function fetchMoveTrees(ids: string[]): Promise<ChosenMoveTree[]> {
   return chosenMoveTreesSchema.parse(data);
 }
 
-// The move trees named in the router state, or every one the user has when it
-// names none. Ids that match none of the user's trees, e.g. a deleted one, are
-// left out.
 export function useChosenMoveTrees(): ChosenMoveTree[] {
   const userId = useAuthenticatedUser().id;
   const state = chosenMoveTreesStateSchema.safeParse(useLocation().state);
@@ -33,8 +30,6 @@ export function useChosenMoveTrees(): ChosenMoveTree[] {
   return useSuspenseQuery({
     queryKey: [CHOSEN_MOVE_TREES_QUERY_KEY, userId, ids],
     queryFn: () => fetchMoveTrees(ids),
-    // The trees stay as they were when the session opened, and each session
-    // loads them afresh.
     staleTime: Infinity,
     gcTime: 0,
   }).data;

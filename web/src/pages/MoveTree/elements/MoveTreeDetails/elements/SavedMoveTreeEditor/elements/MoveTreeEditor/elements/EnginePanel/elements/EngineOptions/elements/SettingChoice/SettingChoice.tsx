@@ -18,8 +18,6 @@ export function SettingChoice<T>({
 }: SettingChoiceProps<T>) {
   const id = useId();
 
-  // Buttons, not radios: the arrow keys step through the moves unless an input
-  // has focus.
   return (
     <div className="setting-choice" role="group" aria-labelledby={id}>
       <span id={id} className="setting-choice-label">

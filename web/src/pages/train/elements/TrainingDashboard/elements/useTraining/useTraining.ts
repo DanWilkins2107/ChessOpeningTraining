@@ -8,12 +8,9 @@ import { trainingHistoryQuery } from './elements/trainingHistoryQuery/trainingHi
 
 type Training =
   | { dailyTest: DailyTestState; history: TrainingHistory }
-  // Still loading.
   | { dailyTest: null; history: null };
 
 export function useTraining(): Training {
-  // Nothing here suspends: a fallback would replace the Train links on load,
-  // dropping keyboard focus from them.
   const userId = useUser()?.id;
   const today = localDay(new Date());
   const enabled = userId !== undefined;
@@ -26,7 +23,6 @@ export function useTraining(): Training {
     enabled,
   });
 
-  // Not throwOnError: it stops a failed load being retried on the next visit.
   if (dailyTest.isLoadingError) throw dailyTest.error;
   if (history.isLoadingError) throw history.error;
 

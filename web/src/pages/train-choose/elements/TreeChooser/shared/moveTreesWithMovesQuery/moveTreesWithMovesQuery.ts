@@ -15,7 +15,6 @@ const moveTreesSchema = z.array(
   }),
 );
 
-// Not get_move_trees, which leaves out the start FEN the moves are played from.
 async function fetchMoveTrees(): Promise<ChosenMoveTree[]> {
   const { data, error } = await supabase
     .from('move_trees')

@@ -42,7 +42,6 @@ export function SignInForm({ notice }: SignInFormProps) {
       onSubmit={signIn}
       onChange={(event) => setFieldsValid(event.currentTarget.checkValidity())}
     >
-      {/* Inside the form so the column's gap spaces it like the error. */}
       {notice && <SuccessMessage>{notice}</SuccessMessage>}
       <TextInput label="Email" name="email" type="email" autoComplete="email" />
       <TextInput

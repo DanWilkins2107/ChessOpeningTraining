@@ -6,7 +6,6 @@ import { useAnalysis } from './elements/useAnalysis/useAnalysis';
 import { useEngineSettings } from './elements/useEngineSettings/useEngineSettings';
 import type { EngineSearch } from './shared/EngineSearch/EngineSearch';
 
-// Off until it is switched on, as Stockfish is a 1.8 MB download.
 export function useStockfish(fen: string): Engine {
   const { settings, changeSettings } = useEngineSettings();
   const { on, maxDepth, memoryMb } = settings;

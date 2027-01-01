@@ -16,8 +16,6 @@ type PieceDragOptions = {
 
 export function usePieceDrag({ files, ranks, pickUp, drop }: PieceDragOptions) {
   const grip = useRef<Grip | null>(null);
-  // Only lifting and landing re-render; the pointer's position goes straight
-  // to the board's --drag-x/--drag-y, which BoardPieces places the piece by.
   const [dragged, setDragged] = useState<string>();
 
   const onBoard = (event: PointerEvent<HTMLElement>) => {
@@ -57,8 +55,6 @@ export function usePieceDrag({ files, ranks, pickUp, drop }: PieceDragOptions) {
           point.y - held.start.y,
         );
         if (moved < DRAG_THRESHOLD_PX) return;
-        // Once dragging, the release belongs to the board wherever it lands,
-        // and no click follows on the square underneath.
         event.currentTarget.setPointerCapture(event.pointerId);
         held.lifted = true;
         setDragged(held.square);

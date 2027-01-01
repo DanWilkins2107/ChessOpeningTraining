@@ -19,7 +19,6 @@ export function CrashPage() {
         <Button disabled={false} onClick={() => window.location.reload()}>
           Reload page
         </Button>
-        {/* A plain link, so the app starts afresh. */}
         <a href={ROOT_ROUTE_PATH}>Go to Home</a>
       </div>
     </section>

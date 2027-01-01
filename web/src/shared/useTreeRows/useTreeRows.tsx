@@ -16,7 +16,6 @@ export function useTreeRows(
   renderRow: (tree: MoveTreeSummary) => ReactElement,
   options: {
     initialIds?: ReadonlySet<string>;
-    // For a section that unmounts, so its limit outlives it.
     id?: string;
     limits?: Record<string, number>;
     setLimits?: Dispatch<SetStateAction<Record<string, number>>>;
@@ -28,7 +27,6 @@ export function useTreeRows(
   const rows = trees.slice(0, limit).map(renderRow);
   if (rows.length === trees.length) return rows;
 
-  // Compare with the whole repertoire so moving a tree doesn't mark it as new.
   const added = initialIds
     ? trees.slice(limit).filter(({ id }) => !initialIds.has(id))
     : [];
@@ -38,7 +36,6 @@ export function useTreeRows(
     flushSync(() =>
       setLimits((limits) => ({ ...limits, [id]: limit + BATCH_SIZE })),
     );
-    // The new rows are above the button, so Tab would skip them.
     lastRow.nextElementSibling!.querySelector<HTMLElement>('a, input')!.focus();
   }
 

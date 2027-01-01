@@ -17,7 +17,6 @@ export function TrainSection() {
         <h2>Train it</h2>
         <TrainingModes openIndex={mode} note={note} onOpen={openMode} />
       </div>
-      {/* Only a picture of the board, so nothing in it takes focus. */}
       <div ref={ref} className="train-section-board" inert>
         <Board
           position={linePosition(frame.line.split(' '))}

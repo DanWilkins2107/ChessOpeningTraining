@@ -4,8 +4,6 @@ import { CHANGE_PASSWORD_ROUTE_PATH } from '../../password/router.constants';
 import { AccountLinkRow } from './elements/AccountLinkRow/AccountLinkRow';
 
 export function AccountDetails() {
-  // Read here, not in the page: a page that re-renders as the user loads, while
-  // the settings beside this are suspended, sends React's act into an endless loop.
   const email = useUser()?.email;
 
   return (

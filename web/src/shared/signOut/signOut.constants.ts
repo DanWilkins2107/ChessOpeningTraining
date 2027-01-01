@@ -1,6 +1,3 @@
-// There is no failure wording: `scope: 'local'` drops this device's session
-// whether or not the server confirms it, and never touches other devices, so
-// every sign out ends the same way for the person pressing the button.
 export const SIGNED_OUT_PARAM = 'signedOut';
 export const SIGNED_OUT_PENDING = 'pending';
 export const SIGNED_OUT_DONE = 'done';

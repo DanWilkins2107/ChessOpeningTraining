@@ -10,9 +10,7 @@ export function MovesSoFar({ moves, asking }: MovesSoFarProps) {
     cells.slice(i * 2, i * 2 + 2),
   );
 
-  // A long line scrolls, so keep its latest move in view.
   useEffect(() => {
-    // Effects run after mount, so the ref is always set.
     const element = scroller.current!;
     element.scrollTop = element.scrollHeight;
   }, [moves, asking]);

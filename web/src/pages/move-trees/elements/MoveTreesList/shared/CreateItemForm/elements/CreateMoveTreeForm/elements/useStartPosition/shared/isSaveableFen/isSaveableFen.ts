@@ -1,6 +1,6 @@
 import { Chess } from 'chess.ts';
 
-// The database stores move counters of up to 4 digits.
+// Keep in sync with supabase/schemas/tables/move_trees.sql
 const SHORT_COUNTERS = /\s\d{1,4}\s+\d{1,4}$/;
 
 export function isSaveableFen(text: string): boolean {

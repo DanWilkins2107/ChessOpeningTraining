@@ -29,7 +29,6 @@ export function useTestLines(lines: ExercisePlay[], paused: boolean) {
     setTimeout(() => {
       if (playAfterAnswer.toPlay.length === 0) {
         setLinesDone(linesDone + 1);
-        // Keep the final position and feedback behind the completion dialog.
         if (linesDone + 1 === lines.length) return;
         setPlay(lines[linesDone + 1]);
         setMissedPaths([]);

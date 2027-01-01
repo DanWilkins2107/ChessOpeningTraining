@@ -13,7 +13,6 @@ import { shownText } from '../../../../../../../../shared/shownText/shownText';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 
 const PLAYED_PAUSE_MS = 700;
-// Longer, to leave time to read the move.
 const SHOWN_PAUSE_MS = 1500;
 
 type Exercises = ReturnType<typeof useExercises>;
@@ -28,7 +27,6 @@ export function useExerciseSession(
   const [results, setResults] = useState<TrainedMove[]>([]);
   const [trained, setTrained] = useState(0);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
-  // The moves held on the board just after an answer, before play carries on.
   const [held, setHeld] = useState<string[]>();
 
   const moves = useMemo(() => held ?? movesOnBoard(play), [held, play]);
@@ -52,8 +50,6 @@ export function useExerciseSession(
     }, pauseMs);
   };
 
-  // The board and the button stay live between questions, so that they keep
-  // keyboard focus.
   const onMove = (move: PartialMove) => {
     if (state !== 'asking') return;
     const san = sanFor(play.startFen, moves, move);

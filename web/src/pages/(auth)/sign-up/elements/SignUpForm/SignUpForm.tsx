@@ -34,8 +34,6 @@ export function SignUpForm({ pickedTree, onSignedUp }: SignUpFormProps) {
       options: {
         captchaToken,
         emailRedirectTo: window.location.origin,
-        // Kept on the account, so it's there whichever device they confirm on.
-        // Users can edit this, so check the ID again when reading it.
         data: pickedTree && { picked_move_tree_id: pickedTree.id },
       },
     });

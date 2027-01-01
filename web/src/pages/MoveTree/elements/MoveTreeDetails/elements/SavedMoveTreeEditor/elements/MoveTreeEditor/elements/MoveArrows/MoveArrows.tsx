@@ -5,7 +5,6 @@ import { arrowStrength } from './elements/arrowStrength/arrowStrength';
 import { moveSquares } from './elements/moveSquares/moveSquares';
 import './MoveArrows.css';
 
-// Measured in squares, from the faintest arrow to the strongest.
 const styleOf = (strength: number) => ({
   opacity: 0.3 + 0.65 * strength,
   shaft: 0.04 + 0.095 * strength,
@@ -26,7 +25,6 @@ export function MoveArrows({
   hoveredLine,
   orientation,
 }: MoveArrowsProps) {
-  // Later arrows paint over earlier ones: the best goes last, or the hovered.
   const paintOrder = lines
     .map((line, index) => ({ ...line, hovered: index === hoveredLine }))
     .reverse()

@@ -5,11 +5,9 @@ const countOf = (board: string, piece: string) => board.split(piece).length - 1;
 
 const pawnOnEndRow = (board: string) => /^[^/]*p|p[^/]*$/i.test(board);
 
-// Whether the side that has just moved left its own king in check.
 const canTakeKing = (board: string, turn: string) =>
   new Chess(`${board} ${turn === 'w' ? 'b' : 'w'} - - 0 1`).inCheck();
 
-// In order, as looking for check needs both kings on the board.
 const PROBLEMS: {
   found: (board: string, turn: string) => boolean;
   message: string;

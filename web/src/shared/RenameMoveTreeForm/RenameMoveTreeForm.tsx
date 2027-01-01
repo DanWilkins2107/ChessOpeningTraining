@@ -6,7 +6,6 @@ import './RenameMoveTreeForm.css';
 type RenameMoveTreeFormProps = {
   id: string;
   name: string;
-  // Given for a move tree row, which shows its pawn on a tinted background.
   side?: Side;
   onRenamed: () => Promise<unknown>;
   onClose: () => void;

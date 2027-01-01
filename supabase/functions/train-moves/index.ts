@@ -1,5 +1,3 @@
-// Deno's own build of postgres.js, not npm:postgres. The npm build looks the host up through Deno's Node DNS
-// shim, which rejects hostnames with underscores, and locally the database is at supabase_db_<project_id>.
 import postgres from 'https://deno.land/x/postgresjs@v3.4.7/mod.js';
 import { corsHeaders } from '../_shared/corsHeaders.ts';
 import { env } from '../_shared/env.ts';

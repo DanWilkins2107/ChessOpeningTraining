@@ -21,7 +21,6 @@ export function useCreateFromLine(
   const [removalResult, setRemovalResult] = useState<SaveResult>();
   const [created, setCreated] = useState<{ id: string; name: string }>();
   const creating = useCreateMoveTree(async (tree) => {
-    // Saved before offering to go to the new tree, as leaving cancels autosave.
     if (options.removeFromExistingTree && linesToFirstRemovedMoves.length > 0)
       setRemovalResult(await onRemoveFromLastMoveOf(linesToFirstRemovedMoves));
     setCreated(tree);

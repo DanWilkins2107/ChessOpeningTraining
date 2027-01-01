@@ -10,7 +10,6 @@ type TextInputProps = Pick<
   'ref' | 'maxLength' | 'defaultValue' | 'placeholder' | 'spellCheck'
 > & {
   label: string;
-  // For a field whose surroundings already name it on screen.
   labelHidden?: boolean;
   name: string;
   type: 'email' | 'password' | 'text';

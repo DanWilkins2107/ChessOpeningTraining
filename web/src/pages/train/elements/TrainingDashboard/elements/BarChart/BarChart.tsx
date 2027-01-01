@@ -9,16 +9,12 @@ const TONE_CLASS = {
 } as const;
 
 const LOADING_DAILY_VALUES = Array.from({ length: 7 }, () => null);
-// Draws as many lines as a max of 100.
 const LOADING_MAX = 4;
 
 type BarChartProps = {
   tone: keyof typeof TONE_CLASS;
   title: string;
-  // One a day, oldest first, ending today. null: nothing that day, or still
-  // loading when it's in place of the whole list.
   values: (number | null)[] | null;
-  // The top of the axis, when it isn't simply the largest value.
   max?: number;
   unit?: string;
 };

@@ -26,7 +26,6 @@ type LoadedBoardProps = {
   animatePieces: boolean;
   showMoveHints: boolean;
   onMove?: (move: PartialMove) => void;
-  // Painted over the squares, but under the pieces.
   children?: ReactNode;
 };
 

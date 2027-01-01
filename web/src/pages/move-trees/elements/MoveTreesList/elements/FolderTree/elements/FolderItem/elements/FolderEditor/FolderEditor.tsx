@@ -14,7 +14,6 @@ type FolderEditorProps = {
   expanded: boolean;
   onRenamedOrDeleted: () => Promise<unknown>;
   onClose: () => void;
-  // The folder's row, shown when it isn't being edited.
   children: ReactNode;
 };
 

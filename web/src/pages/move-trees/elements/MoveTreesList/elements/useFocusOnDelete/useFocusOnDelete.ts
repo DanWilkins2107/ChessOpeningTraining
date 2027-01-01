@@ -5,8 +5,6 @@ export function useFocusOnDelete(itemCount: number) {
   const shownCount = useRef(itemCount);
 
   useEffect(() => {
-    // Deleting an item takes its row away, dropping its focus to the body.
-    // Focus anywhere else means the user has moved on, so it is left alone.
     if (
       itemCount < shownCount.current &&
       document.activeElement === document.body

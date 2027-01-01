@@ -11,8 +11,6 @@ const ORDINARY_MOVE =
   /^([KQRBN]?)([a-h]?)([1-8]?)x?([a-h][1-8])(?:=([QRBN]))?[+#]?$/;
 const CASTLING = /^O-O(-O)?[+#]?$/;
 
-// The same as chess.move(san), but much faster. That writes out every legal move's SAN to find a match, which takes
-// seconds over all of a user's move trees. Returns the state after the move, or null if it is illegal.
 export function playSan(state: State, san: string): State | null {
   const matchesSan = moveMatcher(san);
   for (const move of generateMoves(state, { legal: false })) {
@@ -40,7 +38,6 @@ function ordinaryMoveMatcher(san: string): MoveMatcher {
   if (!sanParts) return () => false;
   const [, pieceLetter, namedFile, namedRank, to, promotion] = sanParts;
   const piece = pieceLetter.toLowerCase() || 'p';
-  // A pawn move names its file only when it captures.
   const fromFile = piece === 'p' ? namedFile || to[0] : namedFile;
   return (move) => {
     const from = algebraic(move.from);

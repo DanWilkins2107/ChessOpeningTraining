@@ -17,8 +17,6 @@ const savesFinished = (client: QueryClient, mutationKey: string[]) =>
       unsubscribe();
       resolve();
     };
-    // batchCalls checks after a tick, by when a save queued behind the one that
-    // just finished has started, so it is waited for too.
     const unsubscribe = client
       .getMutationCache()
       .subscribe(notifyManager.batchCalls(check));
@@ -46,14 +44,10 @@ export function useMoves(moveTreeId: string) {
       return fetchMoves(moveTreeId);
     },
     refetchOnMount: 'always',
-    // No refetches after that: a failed one would unmount an open editor.
     staleTime: Infinity,
   });
 
-  // Not throwOnError: it stops a failed load being retried on the next visit.
   if (error && fetchStatus === 'idle') throw error;
 
-  // Never cached moves: they may be older than the stored ones.
-  // A save finishing also counts as fetched, so check the fetch is over too.
   return isFetchedAfterMount && fetchStatus === 'idle' ? data : undefined;
 }

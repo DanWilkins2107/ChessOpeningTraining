@@ -13,7 +13,6 @@ export function useFolderNaming(
     useNamingRow();
   const nameInput = useNameFocus(expanded);
   function openNaming(item: NamedItem) {
-    // Already open, or hidden in a closed folder: keep the name typed so far.
     if (naming === item) nameInput.current?.focus();
     else toggle(item);
     setExpanded(true);

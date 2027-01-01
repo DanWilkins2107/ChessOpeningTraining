@@ -11,7 +11,6 @@ type EngineLinesProps = {
 };
 
 export function EngineLines({ fen, lines, onHoverLine }: EngineLinesProps) {
-  // The mouse never leaves a list that is removed from under it.
   useEffect(() => () => onHoverLine(undefined), [onHoverLine]);
 
   return (

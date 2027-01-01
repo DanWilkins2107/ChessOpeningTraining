@@ -21,7 +21,6 @@ function statusText(test: DailyTestState) {
 }
 
 type DailyTestCardProps = {
-  // null: still loading.
   test: DailyTestState | null;
 };
 

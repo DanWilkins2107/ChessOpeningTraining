@@ -8,7 +8,6 @@ import { COMEBACK } from './elements/comeback/comeback.constants';
 
 type Scene = { mode: number; note?: string; frames: DemoFrame[] };
 
-// Each mode's scene has the same index as the mode.
 const SCENES: Scene[] = [
   ...TRAINING_MODES.map(({ frames }, mode) => ({ mode, frames })),
   COMEBACK,
@@ -26,9 +25,6 @@ function placeAfter({ scene, step }: Place, repeatsOpenMode: boolean): Place {
   return { scene: next, step: 0 };
 }
 
-// Plays each mode in turn once started, on a loop. Opening a mode yourself
-// repeats that one instead, so you can read it. With reduced motion nothing
-// plays, and each mode shows its last frame.
 export function useDemo(started: boolean) {
   const [reducedMotion] = useState(prefersReducedMotion);
   const startOf = (scene: number): Place => ({
@@ -40,8 +36,6 @@ export function useDemo(started: boolean) {
   const { mode, note, frames } = SCENES[place.scene];
   const frame = frames[place.step];
 
-  // Clicking the open mode mustn't restart the timer, so the effect can't
-  // depend on repeatsOpenMode.
   const showPlaceAfter = useEffectEvent((current: Place) =>
     setPlace(placeAfter(current, repeatsOpenMode)),
   );

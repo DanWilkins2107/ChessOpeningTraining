@@ -1,5 +1,4 @@
-// The images are the cburnett set; the LICENSE.txt beside this file is their
-// licence and names each file, so moving them means updating it too.
+// Keep in sync with web/src/shared/pieces/LICENSE.txt
 import bB from './bB.svg';
 import bK from './bK.svg';
 import bN from './bN.svg';

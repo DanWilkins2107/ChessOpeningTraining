@@ -21,7 +21,6 @@ export function NewTreeDialog({
 }: NewTreeDialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  // As it was on opening, since removing the line changes the current one.
   const [source] = useState(currentSource);
   const {
     createMoveTree,
@@ -34,7 +33,6 @@ export function NewTreeDialog({
     created,
   } = useCreateFromLine(source, onRemoveFromLastMoveOf);
 
-  // Closed rather than just unmounted, so focus returns to the New tree tool.
   const close = () => dialog.current?.close();
 
   return (

@@ -15,7 +15,6 @@ export function DailyTestLoadError() {
         <PlayProgress tone="ink" heading="Daily test" count="Unavailable" />
       }
       board={
-        // Fixed settings, as the player's own may be what failed to load.
         <Board
           position={START_POSITION}
           orientation={Side.White}

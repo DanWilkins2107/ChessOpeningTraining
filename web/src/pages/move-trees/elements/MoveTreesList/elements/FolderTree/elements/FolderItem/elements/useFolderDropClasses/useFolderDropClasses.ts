@@ -3,8 +3,6 @@ import { useTreeDrag } from '../../../../shared/useTreeDrag/useTreeDrag';
 
 export function useFolderDropClasses(folderId: string, expanded: boolean) {
   const { drag, drop } = useTreeDrag();
-  // Dropped after an open folder, an item lands below its contents, so the
-  // whole item is marked.
   const belowContents =
     expanded && drop?.mode === 'after' && drop.targetId === folderId;
 

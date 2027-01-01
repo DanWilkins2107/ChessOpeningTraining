@@ -58,7 +58,6 @@ export function useMoveSelection(
       });
       return;
     }
-    // The board only hands out choose alongside onMove.
     onMove!({ from, to });
   };
 

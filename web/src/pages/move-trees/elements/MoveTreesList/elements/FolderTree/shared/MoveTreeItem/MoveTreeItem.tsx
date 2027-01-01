@@ -51,7 +51,6 @@ export function MoveTreeItem({
             />
           }
         >
-          {/* Not natively draggable: only the handle moves a row. */}
           <Link
             className="move-tree-item"
             draggable={false}

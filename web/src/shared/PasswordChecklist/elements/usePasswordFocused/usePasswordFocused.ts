@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-// The input's own Show button counts as part of the field.
 function newPasswordFocused() {
   return Boolean(
     document.activeElement?.parentElement?.querySelector(
@@ -9,7 +8,6 @@ function newPasswordFocused() {
   );
 }
 
-// The captcha is Cloudflare's iframe, so presses in it can't be seen from here.
 function captchaFocused() {
   return Boolean(document.activeElement?.closest('.captcha'));
 }
@@ -23,11 +21,9 @@ export function usePasswordFocused() {
     let pressed = false;
 
     function update() {
-      // Moving the captcha while it's being pressed would make the press miss.
       if (!pressed && !captchaFocused()) setFocused(newPasswordFocused());
     }
 
-    // An iframe taking the focus only shows as the active element after this.
     function updateOnceMoved() {
       setTimeout(update);
     }
@@ -41,9 +37,6 @@ export function usePasswordFocused() {
       update();
     }
 
-    // Focus moves as a press starts. Waiting for its end keeps the form still,
-    // so the click lands on what was pressed. A tap only moves focus on the
-    // mousedown that follows its pointerup, so mouse events count too.
     document.addEventListener('pointerdown', press, options);
     document.addEventListener('pointerup', release, options);
     document.addEventListener('pointercancel', release, options);

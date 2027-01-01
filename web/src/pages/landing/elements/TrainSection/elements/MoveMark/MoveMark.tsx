@@ -7,7 +7,6 @@ const CROSS = 'M5 5 11 11M11 5 5 11';
 
 type MoveMarkProps = { square: string; correct: boolean };
 
-// Sits on the top right corner of the square.
 export function MoveMark({ square, correct }: MoveMarkProps) {
   const { x, y } = squareCentre(square, Side.White);
 

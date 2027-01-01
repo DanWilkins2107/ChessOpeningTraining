@@ -36,9 +36,6 @@ export function MoveNav({ state, setState }: MoveNavProps) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      // The keys work whichever tab is open, unless something on the page, such
-      // as the tab list, has already used the key. In a text field they move the
-      // caret.
       if (
         event.defaultPrevented ||
         hasModifier(event) ||

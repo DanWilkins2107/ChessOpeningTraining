@@ -8,7 +8,7 @@ type NamingRow = {
   opening: number;
 };
 
-// The width at which Modal becomes a bottom sheet.
+// Keep in sync with web/src/shared/Modal/Modal.css
 const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
 
 export function useNamingRow() {
@@ -18,8 +18,6 @@ export function useNamingRow() {
 
   return {
     naming,
-    // Where the form shows. Picked on opening, so turning a phone doesn't swap
-    // the form and lose the name.
     itemInRow: modal ? undefined : naming,
     itemInModal: modal ? naming : undefined,
     closed,
@@ -29,14 +27,11 @@ export function useNamingRow() {
           ? { ...row, naming: undefined, closed: item }
           : {
               naming: item,
-              // A move tree's form has a board, so it never fits in a row.
               modal: item === 'moveTree' || isSmallScreen(),
               // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
               opening: row.opening + 1,
             },
       ),
-    // A save can finish after its row was closed and another opened, even one
-    // of the same type, so this only closes the opening it was rendered with.
     close: () =>
       setRow((row) =>
         row.opening === opening && row.naming

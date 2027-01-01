@@ -20,7 +20,6 @@ export function TitleName({ name }: TitleNameProps) {
     };
     measure();
     window.addEventListener('resize', measure);
-    // The web font can swap in after this renders, changing the name's width.
     document.fonts.addEventListener('loadingdone', measure);
     return () => {
       window.removeEventListener('resize', measure);
@@ -30,10 +29,7 @@ export function TitleName({ name }: TitleNameProps) {
 
   useEffect(() => {
     if (!showingFull) return;
-    // On the document because Safari doesn't focus a clicked button, so the
-    // button itself may get neither a blur nor an Escape.
     const onPointerDown = (event: PointerEvent) => {
-      // The button's own click closes it.
       if (event.target !== button.current) setShowingFull(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {

@@ -35,8 +35,6 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
   const keepEditing = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    // Modal has just opened, which focuses the first button, Leave anyway,
-    // whatever has autoFocus.
     keepEditing.current!.focus();
   }, []);
 
@@ -77,7 +75,6 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
           {detail}
         </p>
       </div>
-      {/* Keyed so that each status focuses its own main button. */}
       <div key={status} className="leave-dialog-actions">
         {canRetry && (
           <div className="leave-dialog-retry">
@@ -94,7 +91,6 @@ export function LeaveDialog({ saveNow, onLeave, onStay }: LeaveDialogProps) {
           variant={canRetry ? 'secondary' : 'primary'}
           disabled={false}
           autoFocus={!canRetry}
-          // Closed rather than just unmounted, so focus returns to the link.
           onClick={() => dialog.current?.close()}
         >
           Keep editing

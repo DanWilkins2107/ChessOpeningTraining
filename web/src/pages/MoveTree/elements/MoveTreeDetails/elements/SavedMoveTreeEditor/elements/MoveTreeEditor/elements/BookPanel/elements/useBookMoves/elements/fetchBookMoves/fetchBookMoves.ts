@@ -16,7 +16,6 @@ export async function fetchBookMoves(
   position: string,
   signal: AbortSignal,
 ): Promise<BookMove[]> {
-  // Lichess's /lichess games need a token, but its masters games don't.
   const url = new URL('https://explorer.lichess.org/masters');
   url.searchParams.set('fen', position);
   url.searchParams.set('topGames', '0');

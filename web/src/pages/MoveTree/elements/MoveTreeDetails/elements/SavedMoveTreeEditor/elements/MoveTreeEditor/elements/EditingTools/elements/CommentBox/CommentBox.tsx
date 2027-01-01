@@ -10,7 +10,6 @@ type CommentBoxProps = {
   line: string[];
   startFen?: string | null;
   comment: string;
-  // Returns the cap the comment would break, if it was refused.
   onComment: (text: string) => MovesCap | void;
   inputRef?: RefObject<HTMLTextAreaElement | null>;
 };

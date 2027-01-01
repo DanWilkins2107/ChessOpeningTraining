@@ -4,9 +4,7 @@ import { TRAINING_MODES } from '../../shared/trainingModes/trainingModes.constan
 import './TrainingModes.css';
 
 type TrainingModesProps = {
-  /** The index of the open mode. */
   openIndex: number;
-  /** Shown instead of the open mode's own text. */
   note?: string;
   onOpen: (mode: number) => void;
 };
@@ -39,7 +37,6 @@ export function TrainingModes({ openIndex, note, onOpen }: TrainingModesProps) {
               className="training-mode-body"
               aria-hidden={!isOpen}
             >
-              {/* The key makes new text fade in. */}
               <p key={shown}>{shown}</p>
             </div>
           </li>

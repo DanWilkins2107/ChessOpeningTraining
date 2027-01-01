@@ -14,8 +14,6 @@ export function emailLinkNotice(hash: string) {
       clearHash: true,
     };
   }
-  // The last link carries the new session, which Supabase reads from the hash
-  // and then clears itself.
   if (params.get('type') === 'email_change') {
     return { confirmed: true, text: 'Email changed', clearHash: false };
   }
