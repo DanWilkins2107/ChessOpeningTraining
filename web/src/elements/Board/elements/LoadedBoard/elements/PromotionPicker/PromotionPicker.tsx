@@ -1,13 +1,7 @@
 import './PromotionPicker.css';
 import type { Color, PieceSymbol } from 'chess.ts';
 import { PIECES } from '../../../../../../shared/pieces/pieces.constants';
-
-const CHOICES: { piece: PieceSymbol; name: string }[] = [
-  { piece: 'q', name: 'queen' },
-  { piece: 'r', name: 'rook' },
-  { piece: 'b', name: 'bishop' },
-  { piece: 'n', name: 'knight' },
-];
+import { CHOICES } from './PromotionPicker.constants';
 
 type PromotionPickerProps = {
   color: Color;
