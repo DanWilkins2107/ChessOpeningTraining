@@ -20,6 +20,12 @@ provider "cloudflare" {
   api_token = var.cloudflare_api_token
 }
 
+# Account tokens can't create user tokens, so these need a token of their own.
+provider "cloudflare" {
+  alias     = "user"
+  api_token = var.cloudflare_user_api_token
+}
+
 # Signs in with the GitHub CLI's login.
 provider "github" {
   owner = "DanWilkins2107"
