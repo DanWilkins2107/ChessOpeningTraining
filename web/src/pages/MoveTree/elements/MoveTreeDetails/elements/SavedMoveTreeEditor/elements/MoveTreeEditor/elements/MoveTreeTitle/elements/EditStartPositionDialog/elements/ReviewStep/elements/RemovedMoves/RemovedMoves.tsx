@@ -9,7 +9,7 @@ export function RemovedMoves({ removedMoves }: RemovedMovesProps) {
   return (
     <>
       {removedMoves.map(({ move, lines }) => (
-        <div key={move} className="removed-moves">
+        <div key={lines[0]} className="removed-moves">
           <p>
             Lines with <strong>{move}</strong> can’t be played from the new
             position.
