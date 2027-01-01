@@ -639,6 +639,203 @@ exports[`StartPositionEditor > matches snapshot 1`] = `
         style="transform: translate(300%, 0%);"
       />
     </div>
+    <div
+      class="start-position-editor-palette"
+    >
+      <div
+        class="piece-palette"
+      >
+        <button
+          aria-label="Place black king"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bK.svg"
+          />
+        </button>
+        <button
+          aria-label="Place black queen"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bQ.svg"
+          />
+        </button>
+        <button
+          aria-label="Place black rook"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bR.svg"
+          />
+        </button>
+        <button
+          aria-label="Place black bishop"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bB.svg"
+          />
+        </button>
+        <button
+          aria-label="Place black knight"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bN.svg"
+          />
+        </button>
+        <button
+          aria-label="Place black pawn"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/bP.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white king"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wK.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white queen"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wQ.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white rook"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wR.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white bishop"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wB.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white knight"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wN.svg"
+          />
+        </button>
+        <button
+          aria-label="Place white pawn"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-piece"
+          type="button"
+        >
+          <img
+            alt=""
+            class="piece-palette-image"
+            draggable="false"
+            src="/src/shared/pieces/wP.svg"
+          />
+        </button>
+        <button
+          aria-label="Remove a piece"
+          aria-pressed="false"
+          class="piece-palette-tool piece-palette-bin"
+          title="Remove a piece"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="bin-icon"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div
+      class="start-position-editor-actions"
+    >
+      <button
+        class="start-position-editor-action"
+        type="button"
+      >
+        Clear board
+      </button>
+      <button
+        class="start-position-editor-action"
+        type="button"
+      >
+        Reset
+      </button>
+    </div>
   </section>
 </div>
 `;
