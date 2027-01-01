@@ -98,6 +98,11 @@ describe('nextSaveState', () => {
     ).toEqual({ status: 'failed', chosen: true, storedValue: true });
   });
 
+  it('ignores the delay ending during a save', () => {
+    const saving = after(choose(false), SAVE_DELAY_ENDED_EVENT);
+    expect(nextSaveState(saving, SAVE_DELAY_ENDED_EVENT)).toBe(saving);
+  });
+
   it.each([SAVE_DELAY_ENDED_EVENT, SAVE_SUCCEEDED_EVENT, SAVE_FAILED_EVENT])(
     'ignores $type once settled',
     (event) => {
