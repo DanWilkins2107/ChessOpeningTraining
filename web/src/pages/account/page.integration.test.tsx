@@ -164,3 +164,14 @@ it('leads to the change password page', async () => {
   // Then they are on the change password page
   expect(pathOf(memoryRouter)).toBe('/account/password');
 });
+
+it('leads to the feedback form', async () => {
+  // Given a signed-in user on their account page
+  const memoryRouter = await accountPage();
+
+  // When they choose to suggest an improvement
+  fireEvent.click(screen.getByRole('link', { name: 'Suggest an improvement' }));
+
+  // Then they are on the feedback page
+  expect(pathOf(memoryRouter)).toBe('/account/feedback');
+});
