@@ -2,14 +2,18 @@ import { useRef, useState } from 'react';
 import type { ProfileSetting } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { nextSaveState } from './elements/nextSaveState/nextSaveState';
 import { useUpdateProfileSetting } from './elements/useUpdateProfileSetting/useUpdateProfileSetting';
+import { SaveStatus } from '../../shared/SaveStatus/SaveStatus';
 import type { SaveEvent } from './shared/SaveEvent/SaveEvent';
+import { SaveEventType } from './shared/SaveEventType/SaveEventType';
 import type { SaveState } from './shared/SaveState/SaveState';
 
 const SAVE_DELAY_MS = 500;
 
 export function useSaveProfileSetting(setting: ProfileSetting) {
   const update = useUpdateProfileSetting(setting);
-  const [state, setState] = useState<SaveState>({ status: 'untouched' });
+  const [state, setState] = useState<SaveState>({
+    status: SaveStatus.Untouched,
+  });
   // React state stops updating on unmount, but a choice made just before
   // leaving the page must still save.
   const latestState = useRef(state);
@@ -22,18 +26,22 @@ export function useSaveProfileSetting(setting: ProfileSetting) {
   }
 
   function choose(value: boolean, loadedValue: boolean) {
-    const { status } = dispatch({ type: 'chose', value, loadedValue });
-    if (status !== 'waiting') return;
+    const { status } = dispatch({
+      type: SaveEventType.Chose,
+      value,
+      loadedValue,
+    });
+    if (status !== SaveStatus.Waiting) return;
     clearTimeout(timer.current);
     timer.current = setTimeout(save, SAVE_DELAY_MS);
   }
 
   async function save() {
-    let next = dispatch({ type: 'saveDelayEnded' });
-    while (next.status === 'saving') {
+    let next = dispatch({ type: SaveEventType.SaveDelayEnded });
+    while (next.status === SaveStatus.Saving) {
       const type = await update(next.valueBeingSent).then(
-        () => 'saveSucceeded' as const,
-        () => 'saveFailed' as const,
+        () => SaveEventType.SaveSucceeded,
+        () => SaveEventType.SaveFailed,
       );
       next = dispatch({ type });
     }
@@ -41,7 +49,9 @@ export function useSaveProfileSetting(setting: ProfileSetting) {
 
   const { status, chosen } = state;
   const outcome =
-    status === 'saved' || status === 'failed' ? status : undefined;
+    status === SaveStatus.Saved || status === SaveStatus.Failed
+      ? status
+      : undefined;
 
   return { chosen, choose, outcome };
 }

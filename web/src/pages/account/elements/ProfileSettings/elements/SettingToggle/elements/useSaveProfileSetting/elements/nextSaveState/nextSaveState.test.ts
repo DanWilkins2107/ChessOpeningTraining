@@ -1,29 +1,33 @@
 import { describe, expect, it } from 'vitest';
+import { SaveStatus } from '../../../../shared/SaveStatus/SaveStatus';
 import type { SaveEvent } from '../../shared/SaveEvent/SaveEvent';
+import { SaveEventType } from '../../shared/SaveEventType/SaveEventType';
 import type { SaveState } from '../../shared/SaveState/SaveState';
 import { nextSaveState } from './nextSaveState';
 
 const choose = (value: boolean): SaveEvent => ({
-  type: 'chose',
+  type: SaveEventType.Chose,
   value,
   loadedValue: true,
 });
-const SAVE_DELAY_ENDED_EVENT: SaveEvent = { type: 'saveDelayEnded' };
-const SAVE_SUCCEEDED_EVENT: SaveEvent = { type: 'saveSucceeded' };
-const SAVE_FAILED_EVENT: SaveEvent = { type: 'saveFailed' };
+const SAVE_DELAY_ENDED_EVENT: SaveEvent = {
+  type: SaveEventType.SaveDelayEnded,
+};
+const SAVE_SUCCEEDED_EVENT: SaveEvent = { type: SaveEventType.SaveSucceeded };
+const SAVE_FAILED_EVENT: SaveEvent = { type: SaveEventType.SaveFailed };
 
 const after = (...events: SaveEvent[]) =>
-  events.reduce<SaveState>(nextSaveState, { status: 'untouched' });
+  events.reduce<SaveState>(nextSaveState, { status: SaveStatus.Untouched });
 
 describe('nextSaveState', () => {
   it('waits after a choice, then saves it', () => {
     expect(after(choose(false))).toEqual({
-      status: 'waiting',
+      status: SaveStatus.Waiting,
       chosen: false,
       storedValue: true,
     });
     expect(after(choose(false), SAVE_DELAY_ENDED_EVENT)).toEqual({
-      status: 'saving',
+      status: SaveStatus.Saving,
       chosen: false,
       storedValue: true,
       valueBeingSent: false,
@@ -31,7 +35,7 @@ describe('nextSaveState', () => {
     expect(
       after(choose(false), SAVE_DELAY_ENDED_EVENT, SAVE_SUCCEEDED_EVENT),
     ).toEqual({
-      status: 'saved',
+      status: SaveStatus.Saved,
       chosen: false,
       storedValue: false,
     });
@@ -39,7 +43,7 @@ describe('nextSaveState', () => {
 
   it('saves nothing when the choice is undone before the wait ends', () => {
     expect(after(choose(false), choose(true), SAVE_DELAY_ENDED_EVENT)).toEqual({
-      status: 'unchanged',
+      status: SaveStatus.Unchanged,
       chosen: true,
       storedValue: true,
     });
@@ -54,7 +58,7 @@ describe('nextSaveState', () => {
         choose(true),
       ),
     ).toEqual({
-      status: 'waiting',
+      status: SaveStatus.Waiting,
       chosen: true,
       storedValue: false,
     });
@@ -63,13 +67,13 @@ describe('nextSaveState', () => {
   it('sends a choice made during a save once that save returns', () => {
     const saving = after(choose(false), SAVE_DELAY_ENDED_EVENT, choose(true));
     expect(saving).toEqual({
-      status: 'saving',
+      status: SaveStatus.Saving,
       chosen: true,
       storedValue: true,
       valueBeingSent: false,
     });
     expect(nextSaveState(saving, SAVE_SUCCEEDED_EVENT)).toEqual({
-      status: 'saving',
+      status: SaveStatus.Saving,
       chosen: true,
       storedValue: false,
       valueBeingSent: true,
@@ -80,7 +84,7 @@ describe('nextSaveState', () => {
     expect(
       after(choose(false), SAVE_DELAY_ENDED_EVENT, SAVE_FAILED_EVENT),
     ).toEqual({
-      status: 'failed',
+      status: SaveStatus.Failed,
       chosen: true,
       storedValue: true,
     });
@@ -95,7 +99,7 @@ describe('nextSaveState', () => {
         choose(false),
         SAVE_FAILED_EVENT,
       ),
-    ).toEqual({ status: 'failed', chosen: true, storedValue: true });
+    ).toEqual({ status: SaveStatus.Failed, chosen: true, storedValue: true });
   });
 
   it('ignores the delay ending during a save', () => {
