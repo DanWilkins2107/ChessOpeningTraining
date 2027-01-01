@@ -6,6 +6,10 @@ import {
   within,
 } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import {
+  ENDGAMES,
+  OPENINGS,
+} from '../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { authSettled } from '../../../tests-shared/authSettled';
 import {
   holdCaptcha,
@@ -21,6 +25,7 @@ import {
   renderSettledAt,
 } from '../../../tests-shared/renderAt';
 import {
+  adminClient,
   registerSignUpEmail,
   registerTestUser,
   userWithEmail,
@@ -29,6 +34,8 @@ import { supabase } from '../../../supabase';
 
 const existing = registerTestUser();
 const newEmail = registerSignUpEmail();
+const openingEmail = registerSignUpEmail();
+const endgameEmail = registerSignUpEmail();
 const pickedTreeEmail = registerSignUpEmail();
 const unknownTreeEmail = registerSignUpEmail();
 const strongPassword = `Aa1!${crypto.randomUUID()}`;
@@ -57,6 +64,16 @@ async function signUpAt(path: string, email: string) {
   submitCredentials(signUpButton(), { email, password: strongPassword });
   await screen.findByRole('heading', { name: 'Check your email' });
   cleanup();
+}
+
+async function moveTreesAddedFor(email: string) {
+  const { id } = await userWithEmail(email);
+  const { data, error } = await adminClient
+    .from('move_trees')
+    .select('name, side, moves, start_fen')
+    .eq('owner_id', id);
+  if (error) throw error;
+  return data;
 }
 
 it('sends a signed-in user home', async () => {
@@ -114,25 +131,41 @@ it('signs up a new email and asks them to check it', async () => {
   });
 });
 
-it('keeps the first picked move tree on the unconfirmed account', async () => {
+it.each([
+  { tree: OPENINGS[0]!, email: openingEmail },
+  { tree: ENDGAMES[0]!, email: endgameEmail },
+])('adds the picked move tree, $tree.name', async ({ tree, email }) => {
+  // Given a sign up link naming a ready-made move tree
+
+  // When a visitor signs up from it
+  await signUpAt(`/sign-up?tree=${tree.id}`, email);
+
+  // Then their account has a copy
+  expect(await moveTreesAddedFor(email)).toEqual([
+    {
+      name: tree.name,
+      side: tree.side,
+      moves: tree.moves,
+      start_fen: tree.startFen ?? null,
+    },
+  ]);
+});
+
+it('keeps only the first picked move tree on the unconfirmed account', async () => {
   // Given a visitor who signed up with a picked move tree
   await signUpAt('/sign-up?tree=italian', pickedTreeEmail);
-  const userAfterFirstSignUp = await userWithEmail(pickedTreeEmail);
-  expect(userAfterFirstSignUp.user_metadata).toMatchObject({
-    picked_move_tree_id: 'italian',
-  });
+  const treesAfterFirstSignUp = await moveTreesAddedFor(pickedTreeEmail);
+  expect(treesAfterFirstSignUp).toHaveLength(1);
 
   // When they sign up again with another tree before confirming, once Supabase's
   // one-second gap between emails to an account has passed
   await new Promise((resolve) => setTimeout(resolve, 1100));
   await signUpAt('/sign-up?tree=caro_kann', pickedTreeEmail);
 
-  // Then the account still has the first tree
-  const userAfterSecondSignUp = await userWithEmail(pickedTreeEmail);
-  expect(userAfterSecondSignUp.id).toBe(userAfterFirstSignUp.id);
-  expect(userAfterSecondSignUp.user_metadata).toMatchObject({
-    picked_move_tree_id: 'italian',
-  });
+  // Then the account still has only the first tree
+  expect(await moveTreesAddedFor(pickedTreeEmail)).toEqual(
+    treesAfterFirstSignUp,
+  );
 });
 
 it('signs up without a move tree when the URL names an unknown one', async () => {
@@ -142,8 +175,7 @@ it('signs up without a move tree when the URL names an unknown one', async () =>
   await signUpAt('/sign-up?tree=nonsense', unknownTreeEmail);
 
   // Then their account has no tree
-  const { user_metadata } = await userWithEmail(unknownTreeEmail);
-  expect(user_metadata).not.toHaveProperty('picked_move_tree_id');
+  expect(await moveTreesAddedFor(unknownTreeEmail)).toEqual([]);
 });
 
 it('treats an already registered email the same as a new one', async () => {

@@ -27,6 +27,7 @@ create table public.move_trees (
 
 revoke all on table public.move_trees from anon, authenticated;
 -- Accessed by functions:
+--   add_picked_move_tree (definer)
 --   append_move_tree_position (invoker)
 --   bump_moves_version (invoker)
 --   change_start_fen (definer)
