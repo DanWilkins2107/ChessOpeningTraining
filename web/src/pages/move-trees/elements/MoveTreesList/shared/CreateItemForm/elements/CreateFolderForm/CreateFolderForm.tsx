@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent, Ref } from 'react';
+import type { PostgrestError } from '@supabase/supabase-js';
+import { useMutation } from '@tanstack/react-query';
 import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { supabase } from '../../../../../../../../supabase';
 import { createFolderErrorMessage } from './elements/createFolderErrorMessage/createFolderErrorMessage';
@@ -25,23 +27,29 @@ export function CreateFolderForm({
   onCancel,
 }: CreateFolderFormProps) {
   const [name, setName] = useState('');
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string>();
+  const {
+    mutate,
+    isPending: pending,
+    error: failure,
+  } = useMutation<void, PostgrestError>({
+    mutationFn: async () => {
+      const { error } = await supabase
+        .from('folders')
+        .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() });
+      if (error) throw error;
+    },
+    // Here, not on the mutate call, so it still runs if the form closes before
+    // the save finishes.
+    onSuccess: () => {
+      setName('');
+      return onCreated();
+    },
+  });
+  const error = failure ? createFolderErrorMessage(failure) : undefined;
 
-  async function createFolder(event: FormEvent<HTMLFormElement>) {
+  function createFolder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setPending(true);
-    const { error } = await supabase
-      .from('folders')
-      .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() });
-    setPending(false);
-    if (error) {
-      setError(createFolderErrorMessage(error));
-      return;
-    }
-    setError(undefined);
-    setName('');
-    await onCreated();
+    mutate();
   }
 
   if (modal)
