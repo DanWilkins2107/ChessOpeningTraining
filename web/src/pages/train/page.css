@@ -3,7 +3,6 @@
   flex-direction: column;
   gap: var(--gap-md);
 
-  /* The loading cards already show all but the values, so only those fade in. */
   --home-card-fade-in: none;
 }
 
@@ -13,7 +12,6 @@
   }
 }
 
-/* Heads the page for screen readers, ahead of the cards' own headings. */
 .training-heading {
   position: absolute;
   width: 1px;

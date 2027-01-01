@@ -1,7 +1,6 @@
 .setting-note {
   font-size: var(--text-sm);
   white-space: nowrap;
-  /* Lets a click on the note reach the row. */
   pointer-events: none;
 }
 
@@ -21,7 +20,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Still hides the note after its delay, without a visible fade. */
   .setting-note-saved {
     animation-duration: 1ms;
   }
