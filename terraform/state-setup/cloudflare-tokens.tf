@@ -29,7 +29,7 @@ resource "cloudflare_api_token" "terraform" {
 
   policies = [{
     effect            = "allow"
-    permission_groups = [for name in each.value : { id = local.account_permission_ids[name] }]
+    permission_groups = [for permission_name in each.value : { id = local.account_permission_ids[permission_name] }]
     resources = jsonencode({
       "com.cloudflare.api.account.${var.cloudflare_account_id}" = "*"
     })

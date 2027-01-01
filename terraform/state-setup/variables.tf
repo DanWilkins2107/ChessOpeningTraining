@@ -1,4 +1,4 @@
-variable "cloudflare_api_token" {
+variable "cloudflare_account_api_token" {
   description = "The temporary Cloudflare account token. See README.md for its permissions."
   type        = string
   sensitive   = true

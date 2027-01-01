@@ -17,7 +17,7 @@ terraform {
 }
 
 provider "cloudflare" {
-  api_token = var.cloudflare_api_token
+  api_token = var.cloudflare_account_api_token
 }
 
 # Account tokens can't create user tokens, so these need a token of their own.
