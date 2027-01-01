@@ -1,4 +1,3 @@
-/* Takes the height left beside the board, and scrolls past it. */
 .moves-so-far {
   flex: 1 1 0;
   min-height: 6rem;
@@ -38,7 +37,6 @@
 }
 
 @media (max-width: 760px) {
-  /* One line, always the same height, so the panel never resizes. */
   .moves-so-far {
     flex: none;
     min-height: 0;
@@ -60,7 +58,6 @@
     border-bottom: none;
   }
 
-  /* Only the last two rows, about three moves. */
   .moves-so-far-row:nth-last-child(n + 3) {
     display: none;
   }

@@ -12,7 +12,6 @@
 }
 
 .side-picker-options {
-  /* Inside the 1px border, so the selected outline follows its corners */
   --side-picker-inner-radius: calc(var(--radius-sm) - 1px);
 
   display: grid;
@@ -56,7 +55,6 @@
   outline-offset: -2px;
 }
 
-/* Hidden but still focusable, so the arrow keys pick a side */
 .side-picker-radio {
   position: absolute;
   opacity: 0;

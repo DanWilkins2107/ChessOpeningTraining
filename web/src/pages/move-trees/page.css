@@ -4,7 +4,6 @@
   gap: var(--gap-xl);
 }
 
-/* Heads the page for screen readers, ahead of the card's own heading. */
 .move-trees-page-heading {
   position: absolute;
   width: 1px;

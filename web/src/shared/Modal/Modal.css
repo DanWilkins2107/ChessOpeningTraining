@@ -12,7 +12,6 @@
   background: var(--backdrop);
 }
 
-/* Holds the padding, so only a backdrop click lands on the dialog itself */
 .modal-content {
   display: flex;
   flex-direction: column;
@@ -26,7 +25,6 @@
   }
 }
 
-/* A bottom sheet */
 @media (width <= 600px) {
   .modal {
     width: 100%;

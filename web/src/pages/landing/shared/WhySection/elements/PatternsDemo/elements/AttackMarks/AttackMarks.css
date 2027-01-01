@@ -10,7 +10,6 @@
   }
 }
 
-/* The same colours as a marked square and an arrow on the app's boards. */
 .attack-marks rect {
   fill: var(--highlight);
 }

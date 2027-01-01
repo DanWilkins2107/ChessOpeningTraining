@@ -54,8 +54,6 @@
     padding: 0;
   }
 
-  /* Just the bar, as the count beside it says where they are. Screen readers
-     still get the names. */
   .step-progress-name {
     position: absolute;
     clip-path: inset(50%);
