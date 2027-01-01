@@ -20,12 +20,13 @@ export function useStockfish(fen: string): Engine {
     [on, fen, lineCount, maxDepth, memoryMb],
   );
 
-  const { failed, searching, lines } = useAnalysis(on, search);
+  const { failed, loaded, searching, lines } = useAnalysis(on, search);
 
   return {
     settings,
     changeSettings,
     failed,
+    loaded,
     depth: lines[0]?.depth ?? 0,
     searching,
     lines: useMemo(
