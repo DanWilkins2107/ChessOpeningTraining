@@ -19,7 +19,7 @@ exports[`HomeStatusCard > matches snapshot 1`] = `
       class="home-card-heading"
       id="_r_0_"
     >
-      You've not completed your daily test
+      You've done 3 of 10 lines in your daily test
     </h2>
     <div
       class="home-card-actions home-card-actions-cover"

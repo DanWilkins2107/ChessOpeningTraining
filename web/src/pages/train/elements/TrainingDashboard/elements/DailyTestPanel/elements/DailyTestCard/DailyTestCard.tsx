@@ -1,9 +1,7 @@
 import type { DailyTestState } from '../../../../../../../../shared/DailyTestState/DailyTestState';
 import { HomeCard } from '../../../../../../../../shared/HomeCard/HomeCard';
-import {
-  DAILY_TEST_CARD_HEADING,
-  DAILY_TEST_LINES,
-} from './DailyTestCard.constants';
+import { DAILY_TEST_LINES } from '../../../../../../../../shared/dailyTestLines/dailyTestLines.constants';
+import { DAILY_TEST_CARD_HEADING } from './DailyTestCard.constants';
 import { DAILY_TEST_ROUTE_PATH } from '../../../../../../../daily-test/router.constants';
 import './DailyTestCard.css';
 

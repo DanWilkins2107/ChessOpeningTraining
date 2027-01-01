@@ -24,7 +24,7 @@ function renderCard(...seed: Parameters<typeof homeStatusClient>) {
 it.each<[string, DailyTestState]>([
   ["You've not started your daily test", { status: 'not_started' }],
   [
-    "You've not completed your daily test",
+    "You've done 3 of 10 lines in your daily test",
     { status: 'in_progress', linesDone: 3 },
   ],
 ])('says "%s" even after training today', (heading, test) => {
