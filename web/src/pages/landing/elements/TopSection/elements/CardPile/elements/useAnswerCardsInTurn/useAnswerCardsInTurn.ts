@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../../../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
-
-const ASKED_MS = 1700;
-const ANSWERED_MS = 1500;
+import { ANSWERED_MS, ASKED_MS } from './useAnswerCardsInTurn.constants';
 
 // Answers each card in turn. With reduced motion, it stays on the first card,
 // answered.
