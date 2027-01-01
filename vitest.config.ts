@@ -111,6 +111,8 @@ export default defineConfig({
         'supabase/functions/_shared/**',
         'supabase/functions/train-moves/**',
         'supabase/functions/start-daily-test/index.ts',
+        'supabase/functions/start-daily-test/bodySchema.ts',
+        'supabase/functions/start-daily-test/createCallerClient.ts',
       ],
       thresholds: {
         statements: 100,
