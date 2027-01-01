@@ -10,6 +10,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const SERVER_WAIT = { timeout: 5000 };
+
 const lines = Array.from({ length: 10 }, () => ({
   type: 'line',
   side: 'white',
@@ -47,28 +49,34 @@ it('saves each answer, and shows the progress on the test cards', async () => {
       : realFetch(input, init),
   );
   const router = await renderSettledAt('/train');
-  expect(await screen.findByText('0 of 10 done')).toBeInTheDocument();
+  expect(
+    await screen.findByText('0 of 10 done', {}, SERVER_WAIT),
+  ).toBeInTheDocument();
   await act(() => router.navigate('/daily-test'));
-  await screen.findByText('Line 1 of 10');
+  await screen.findByText('Line 1 of 10', {}, SERVER_WAIT);
 
   // When they guess wrong, then play the first line's only move
   playSquares('d2', 'd4');
   playSquares('e2', 'e4');
 
   // Then both answers are stored
-  await waitFor(async () =>
-    expect(await storedTest(tester.user.id)).toMatchObject({
-      line_index: 1,
-      move_index: 0,
-      results: [
-        { type: 'line', answers: ['e4'], outcomes: ['wrong'], missed: false },
-      ],
-    }),
+  await waitFor(
+    async () =>
+      expect(await storedTest(tester.user.id)).toMatchObject({
+        line_index: 1,
+        move_index: 0,
+        results: [
+          { type: 'line', answers: ['e4'], outcomes: ['wrong'], missed: false },
+        ],
+      }),
+    SERVER_WAIT,
   );
 
   // And the cards show one line done
   for (const path of ['/train', '/move-trees']) {
     await act(() => router.navigate(path));
-    expect(await screen.findByText('1 of 10 done')).toBeInTheDocument();
+    expect(
+      await screen.findByText('1 of 10 done', {}, SERVER_WAIT),
+    ).toBeInTheDocument();
   }
-});
+}, 15_000);

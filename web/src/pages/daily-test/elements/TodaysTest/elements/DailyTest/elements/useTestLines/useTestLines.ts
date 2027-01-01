@@ -8,9 +8,7 @@ import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/E
 import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { sanFor } from '../../../../../../../../shared/sanFor/sanFor';
 import { shownText } from '../../../../../../../../shared/shownText/shownText';
-import type { SavedProgress } from '../../../../shared/SavedProgress/SavedProgress';
 import type { StartedTest } from '../../../../shared/StartedTest/StartedTest';
-import { recordAnswer } from './elements/recordAnswer/recordAnswer';
 import { resumeLine } from './elements/resumeLine/resumeLine';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 
@@ -19,13 +17,12 @@ const REVEALED_REPLY_DELAY_MS = 1500;
 
 export function useTestLines(
   test: StartedTest,
-  onProgress: (progress: SavedProgress) => void,
+  saveAnswer: (playAfterAnswer: ExercisePlay, scored: TrainedMove[]) => void,
   paused: boolean,
 ) {
   const { lines } = test;
   const [opening] = useState(() => openingState(test));
-  const [progress, setProgress] = useState<SavedProgress>(test);
-  // Behind progress until the next line shows.
+  // Behind the saved progress until the next line shows.
   const [linesDone, setLinesDone] = useState(test.line_index);
   const [play, setPlay] = useState(opening.play);
   const [feedback, setFeedback] = useState(opening.feedback);
@@ -38,24 +35,24 @@ export function useTestLines(
     [heldMoves, play],
   );
 
-  const saveAnswer = (playAfterAnswer: ExercisePlay, scored: TrainedMove[]) => {
-    const next = recordAnswer(progress, playAfterAnswer, scored);
-    setProgress(next);
-    onProgress(next);
+  const askNextMove = () => {
+    setHeldMoves(undefined);
+    setFeedback(undefined);
+  };
+
+  const startNextLine = () => {
+    const nextIndex = linesDone + 1;
+    setLinesDone(nextIndex);
+    // Keep the final position and feedback behind the completion dialog.
+    if (nextIndex === lines.length) return;
+    setPlay(resumeLine(lines[nextIndex]));
+    setMissedPaths([]);
+    askNextMove();
   };
 
   const continueAfter = (delayMs: number, playAfterAnswer: ExercisePlay) => {
-    setTimeout(() => {
-      if (playAfterAnswer.toPlay.length === 0) {
-        setLinesDone(linesDone + 1);
-        // Keep the final position and feedback behind the completion dialog.
-        if (linesDone + 1 === lines.length) return;
-        setPlay(resumeLine(lines[linesDone + 1]));
-        setMissedPaths([]);
-      }
-      setHeldMoves(undefined);
-      setFeedback(undefined);
-    }, delayMs);
+    const lineDone = playAfterAnswer.toPlay.length === 0;
+    setTimeout(lineDone ? startNextLine : askNextMove, delayMs);
   };
 
   const onMove = (move: PartialMove) => {

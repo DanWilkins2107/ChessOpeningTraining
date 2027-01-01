@@ -24,8 +24,12 @@ const isStart = (input: RequestInfo | URL) =>
   String(input).endsWith('/functions/v1/start-daily-test');
 
 // Stands in for the server, keeping the test's progress between visits.
-const server = {
-  test: startedTest() as StartedTest | null,
+const testServer: {
+  test: StartedTest | null;
+  saveRequests: number;
+  answerSave: () => Promise<Response>;
+} = {
+  test: startedTest(),
   saveRequests: 0,
   answerSave: async () => new Response(null, { status: 204 }),
 };
@@ -44,17 +48,17 @@ async function openPage(page = withLoadedSettings(<DailyTestPage />)) {
 
 beforeEach(async () => {
   vi.useFakeTimers();
-  server.test = startedTest();
-  server.saveRequests = 0;
-  server.answerSave = async () => new Response(null, { status: 204 });
+  testServer.test = startedTest();
+  testServer.saveRequests = 0;
+  testServer.answerSave = async () => new Response(null, { status: 204 });
   // mock-reason: unit tests have no server to load the test from or save it to.
   vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
-    if (isStart(input)) return Response.json({ test: server.test });
-    server.saveRequests++;
-    const response = await server.answerSave();
+    if (isStart(input)) return Response.json({ test: testServer.test });
+    testServer.saveRequests++;
+    const response = await testServer.answerSave();
     if (response.ok)
-      server.test = startedTest({
-        ...server.test,
+      testServer.test = startedTest({
+        ...testServer.test,
         ...JSON.parse(String(init?.body)),
       });
     return response;
@@ -68,6 +72,25 @@ afterEach(async () => {
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
+
+// Leaves saves unanswered until the returned function is called.
+function holdSaves() {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  testServer.answerSave = async () => {
+    await held;
+    return new Response(null, { status: 204 });
+  };
+  return () => release();
+}
+
+function expectTestComplete() {
+  expect(screen.getByText('10 of 10 done')).toBeInTheDocument();
+  expect(
+    screen.getByRole('dialog', { name: 'Test complete' }),
+  ).toBeInTheDocument();
+  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
+}
 
 const giveUpButton = () => screen.getByRole('button', { name: 'Give up' });
 
@@ -295,11 +318,7 @@ it('ends after the last line, with its position still on the board', () => {
   TEST_LINES.forEach(giveUpLine);
 
   // Then the test is complete
-  expect(screen.getByText('10 of 10 done')).toBeInTheDocument();
-  expect(
-    screen.getByRole('dialog', { name: 'Test complete' }),
-  ).toBeInTheDocument();
-  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
+  expectTestComplete();
 
   // And the last move's feedback stays, rather than asking for another move
   expect(screen.getByRole('status')).toHaveTextContent('The move was');
@@ -323,7 +342,7 @@ it('follows the board settings', async () => {
 
 it('takes the player to their move trees to add moves', async () => {
   cleanup();
-  server.test = null;
+  testServer.test = null;
   render(
     withLoadedSettings(
       <MemoryRouter initialEntries={['/daily-test']}>
@@ -432,7 +451,7 @@ it("doesn't give a second first try after reopening", async () => {
   await settle();
 
   // Then the first is saved as wrong and the second as right first try
-  expect(server.test).toMatchObject({
+  expect(testServer.test).toMatchObject({
     line_index: 0,
     move_index: 2,
     results: [
@@ -452,19 +471,19 @@ it('saves nothing for a repeated split reply', async () => {
   playSquares('c7', 'c5');
   wait(700);
   await settle();
-  const before = server.saveRequests;
+  const before = testServer.saveRequests;
 
   // When c5 is played again
   playSquares('c7', 'c5');
   await settle();
 
   // Then there is nothing to save
-  expect(server.saveRequests).toBe(before);
+  expect(testServer.saveRequests).toBe(before);
 });
 
 it('shows a finished test as complete', async () => {
   // Given a test with its last line answered
-  server.test = startedTest({
+  testServer.test = startedTest({
     line_index: 10,
     results: TEST_LINES.map(({ type }) => ({
       type,
@@ -478,17 +497,13 @@ it('shows a finished test as complete', async () => {
   await openPage();
 
   // Then it is complete, with the last position on the board
-  expect(screen.getByText('10 of 10 done')).toBeInTheDocument();
-  expect(
-    screen.getByRole('dialog', { name: 'Test complete' }),
-  ).toBeInTheDocument();
-  expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
+  expectTestComplete();
   expect(screen.getByRole('status')).toHaveTextContent('Test complete');
 });
 
 it('stops play when a save fails, until trying again succeeds', async () => {
   // Given a right answer that fails to save
-  server.answerSave = async () =>
+  testServer.answerSave = async () =>
     Response.json({ message: 'Server down' }, { status: 500 });
   playSquares('e2', 'e4');
   await settle();
@@ -502,36 +517,31 @@ it('stops play when a save fails, until trying again succeeds', async () => {
   expect(screen.getByRole('alert')).toBeInTheDocument();
 
   // When the server recovers
-  server.answerSave = async () => new Response(null, { status: 204 });
+  testServer.answerSave = async () => new Response(null, { status: 204 });
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   await settle();
 
   // Then the answer is saved and play goes on
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  expect(server.test?.results).toMatchObject([{ answers: ['e4'] }]);
+  expect(testServer.test?.results).toMatchObject([{ answers: ['e4'] }]);
 });
 
 it('sends saves one at a time, so the newest is kept', async () => {
   // Given a wrong guess whose save is slow
-  let release!: () => void;
-  const held = new Promise<void>((resolve) => (release = resolve));
-  server.answerSave = async () => {
-    await held;
-    return new Response(null, { status: 204 });
-  };
+  const release = holdSaves();
   playSquares('d2', 'd4');
   await settle();
 
   // When the right move is played before it lands
   playSquares('e2', 'e4');
   await settle();
-  expect(server.saveRequests).toBe(1);
+  expect(testServer.saveRequests).toBe(1);
   release();
   await settle();
 
   // Then the right move's save lands last
-  expect(server.saveRequests).toBe(2);
-  expect(server.test?.results).toMatchObject([
+  expect(testServer.saveRequests).toBe(2);
+  expect(testServer.test?.results).toMatchObject([
     { answers: ['e4'], outcomes: ['wrong'] },
   ]);
 });
@@ -548,12 +558,7 @@ it('waits for a save still on its way before loading again', async () => {
     );
   }
   await openPage(withLoadedSettings(<LeavablePage />));
-  let release!: () => void;
-  const held = new Promise<void>((resolve) => (release = resolve));
-  server.answerSave = async () => {
-    await held;
-    return new Response(null, { status: 204 });
-  };
+  const release = holdSaves();
   playSquares('e2', 'e4');
   await settle();
 

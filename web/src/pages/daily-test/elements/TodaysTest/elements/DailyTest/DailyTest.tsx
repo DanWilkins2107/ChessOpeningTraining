@@ -9,6 +9,7 @@ import { TestComplete } from './elements/TestComplete/TestComplete';
 import { TestProgress } from './elements/TestProgress/TestProgress';
 import type { SavedProgress } from '../../shared/SavedProgress/SavedProgress';
 import type { StartedTest } from '../../shared/StartedTest/StartedTest';
+import { useSaveAnswer } from './elements/useSaveAnswer/useSaveAnswer';
 import { useTestLines } from './elements/useTestLines/useTestLines';
 
 type DailyTestProps = {
@@ -18,6 +19,7 @@ type DailyTestProps = {
 };
 
 export function DailyTest({ test, onProgress, saveFailure }: DailyTestProps) {
+  const saveAnswer = useSaveAnswer(test, onProgress);
   const {
     linesDone,
     finished,
@@ -28,7 +30,7 @@ export function DailyTest({ test, onProgress, saveFailure }: DailyTestProps) {
     feedback,
     onMove,
     giveUp,
-  } = useTestLines(test, onProgress, !!saveFailure);
+  } = useTestLines(test, saveAnswer, !!saveFailure);
   const { animatePieces, showMoveHints } = useBoardSettings();
   const position = useMemo(
     () => linePosition(moves, play.startFen),

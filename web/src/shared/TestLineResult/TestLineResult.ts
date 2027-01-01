@@ -1,4 +1,4 @@
-import type { Exercise } from '../../../../shared/Exercise/Exercise';
+import type { Exercise } from '../Exercise/Exercise';
 
 export type TestLineResult = {
   type: Exercise['type'];

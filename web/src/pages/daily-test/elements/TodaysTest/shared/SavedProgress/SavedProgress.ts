@@ -1,4 +1,4 @@
-import type { TestLineResult } from '../../../../../../elements/testScore/elements/TestLineResult/TestLineResult';
+import type { TestLineResult } from '../../../../../../shared/TestLineResult/TestLineResult';
 
 // How far a daily test has got, as daily_tests stores it. A question with no outcome yet is unanswered.
 export type SavedProgress = {
