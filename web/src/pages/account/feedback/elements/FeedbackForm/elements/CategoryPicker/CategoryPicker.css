@@ -1,0 +1,38 @@
+.category-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.category-picker:disabled {
+  color: var(--ink-muted);
+}
+
+.category-picker-legend {
+  margin-bottom: var(--gap-xs);
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.category-picker-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  cursor: pointer;
+}
+
+.category-picker:disabled .category-picker-option {
+  cursor: not-allowed;
+}
+
+.category-picker-radio {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
