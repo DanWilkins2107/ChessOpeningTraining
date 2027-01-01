@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MoreSettingsDialog > matches snapshot 1`] = `
+<div>
+  <dialog
+    aria-labelledby="_r_0_"
+    class="modal"
+    closedby="closerequest"
+    open=""
+  >
+    <div
+      class="modal-content"
+    >
+      <h2
+        class="more-settings-title"
+        id="_r_0_"
+      >
+        More settings for 
+        Italian
+      </h2>
+      <div
+        class="more-settings-switches"
+      >
+        <div
+          class="training-switch"
+        >
+          <label
+            class="training-switch-label"
+            for="_r_1_"
+          >
+            Train your moves
+          </label>
+          <button
+            aria-checked="true"
+            class="toggle-switch"
+            id="_r_1_"
+            role="switch"
+            type="button"
+          />
+        </div>
+        <div
+          class="training-switch"
+        >
+          <label
+            class="training-switch-label"
+            for="_r_2_"
+          >
+            Train opponent's moves
+          </label>
+          <button
+            aria-checked="false"
+            class="toggle-switch"
+            id="_r_2_"
+            role="switch"
+            type="button"
+          />
+        </div>
+      </div>
+      <button
+        class="button"
+        type="button"
+      >
+        Done
+      </button>
+    </div>
+  </dialog>
+</div>
+`;
