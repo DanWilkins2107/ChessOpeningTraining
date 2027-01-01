@@ -99,11 +99,13 @@ it.each([
   await renderSettledAt('/');
 
   // When they pick a rating
-  followLink('1500+');
+  followLink('800–1500');
 
   // Then the "Why" section scrolls into view
   expect(scroll.mock.contexts).toEqual([
-    screen.getByText(/^Why should you use/).parentElement,
+    screen
+      .getByRole('heading', { name: 'Why use ChessTrees?' })
+      .closest('section'),
   ]);
   expect(scroll).toHaveBeenCalledWith({ behavior });
 });
