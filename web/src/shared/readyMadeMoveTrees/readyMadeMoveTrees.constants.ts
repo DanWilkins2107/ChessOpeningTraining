@@ -73,25 +73,31 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     side: Side.White,
     levels: ['new_to_chess', 'under_800', '800_to_1500'],
     moves: parsePgn(`
-      1. e4 {Take space in the centre, and open the way for your queen and
-        bishop.}
-      e5 {Takes space in the centre too.}
-      2. Nf3 {Bring a knight out and attack the pawn on e5.}
-      Nc6 {Protects e5.}
-      3. Bc4 {The Italian Game. Point your bishop at f7, which only their king
-        protects.}
-      Bc5 {Points at f2, which only your king protects.}
-        (3... Nf6 {Attacks your pawn on e4.}
-        4. d3 {Protect e4, and open the way for your other bishop.}
-        Be7 {Gets ready to castle.}
-        5. O-O {Tuck your king away safely, and bring your rook out of the
-          corner.})
-      4. c3 {Get ready to push d4 and take the centre.}
-      Nf6 {Attacks your pawn on e4.}
-      5. d3 {Protect e4 first. You can still push d4 later.}
-      d6 {Protects e5 again, and opens the way for their other bishop.}
-      6. O-O {Tuck your king away safely, and bring your rook out of the
-        corner.}
+      1. e4 {The most common opening move, and the start of the Italian Game.}
+      e5 {One of the most common replies. Black fights for the centre.}
+      2. Nf3 {We attack the undefended e5 pawn.}
+      Nc6 {Black defends e5.}
+      3. Bc4 {We choose the Italian Game here. The other big option is Bb5, the
+        Spanish. We develop our bishop (bring it into play) and target the f7
+        pawn, which only the king defends.}
+      Bc5 {Black's most common move is to develop their bishop too.}
+        (3... Nf6 {Black's most common alternative is to attack our pawn on e4.}
+        4. d3 {An interesting alternative is Ng5, which can lead to the Fried
+          Liver Attack. We'll go for the calmer option and defend our pawn.}
+        Be7 {Black prepares to castle their king.}
+        5. O-O {We castle our king. Next, we'll develop our queenside pieces.})
+      4. c3 {We defend the d4 square, and prepare to push our pawn to d4 at some
+        point.}
+      Nf6 {Black's most natural move. It develops a knight and attacks our pawn
+        on e4.}
+      5. d3 {We defend e4. Pushing to d4 now is the main line of the Giuoco
+        Piano (“quiet game”). We'll play the even calmer Giuoco Pianissimo
+        (“very quiet game”), and save d4 for later.}
+      d6 {Black opens the way for their other bishop, so they can finish
+        developing. It also gives e5 another defender.}
+      6. O-O {We castle, and the opening is nearly done. Our king is safe, e4 is
+        defended and our bishop targets f7. Next, we'll develop our queenside
+        pieces, and look for the right time to push to d4.}
     `),
   },
   // TODO b8d362cb 2027-02-25: write a comment for each move.
