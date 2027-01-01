@@ -13,33 +13,26 @@ afterEach(() => {
 const followLink = (name: string) =>
   fireEvent.click(screen.getByRole('link', { name }));
 
-it.each([
-  { path: '/', version: 'general' },
-  ...RATING_LEVELS.filter(
-    ({ path }) => !['/new-to-chess', '/under-800', '/800-1500'].includes(path),
-  ).map(({ path, label }) => ({ path, version: label })),
-])(
-  'shows a signed-out visitor the $version version at $path',
-  async ({ path, version }) => {
-    // Given a signed-out visitor
+it('shows a signed-out visitor the general version at /', async () => {
+  // Given a signed-out visitor
 
-    // When they open that path
-    await renderSettledAt(path);
+  // When they open the home page
+  await renderSettledAt('/');
 
-    // Then every section below the top one shows that version, in order
-    expect(
-      screen.getAllByText(/ version$/).map((note) => note.textContent),
-    ).toEqual([
-      `Why should you use ___, ${version} version`,
-      `Rest of the page, ${version} version`,
-    ]);
-  },
-);
+  // Then every section below the top one shows that version, in order
+  expect(
+    screen.getAllByText(/ version$/).map((note) => note.textContent),
+  ).toEqual([
+    'Why should you use ___, general version',
+    'Rest of the page, general version',
+  ]);
+});
 
 it.each([
   { path: '/new-to-chess', text: /^Chess has a lot to learn/ },
   { path: '/under-800', text: /climbing the rating ladder/ },
   { path: '/800-1500', text: /checkmates and endgames that finish games/ },
+  { path: '/1500-plus', text: /when your opponent deviates/ },
 ])('shows $path its own "Why" section', async ({ path, text }) => {
   // Given a signed-out visitor
 
