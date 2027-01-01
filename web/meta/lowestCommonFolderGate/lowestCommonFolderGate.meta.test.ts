@@ -39,6 +39,12 @@ const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
     reason:
       'The training session is its only consumer until the daily test picks its lines from the same exercises.',
   },
+  {
+    path: 'src/shared/movesToAsk',
+    expiry: '2027-01-29',
+    reason:
+      'The start-daily-test edge function also uses it, which this gate does not see.',
+  },
 ];
 
 const sources = moduleSources();

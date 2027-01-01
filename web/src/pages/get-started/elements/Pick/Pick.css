@@ -4,7 +4,6 @@
 }
 
 .pick h1 {
-  /* The font joins "fi" into one letter, which loses the dot in "first". */
   font-variant-ligatures: no-common-ligatures;
   line-height: 1.2;
   text-align: center;

@@ -6,7 +6,12 @@ import { PiecePalette } from './PiecePalette';
 describe('PiecePalette', () => {
   it.each(['white', 'black'] as const)('matches %s snapshot', (side) => {
     const { container } = render(
-      <PiecePalette side={side} tool={PIECES.R} onTap={() => {}} />,
+      <PiecePalette
+        side={side}
+        tool={PIECES.R}
+        onGrab={() => {}}
+        onTap={() => {}}
+      />,
     );
     expect(container).toMatchSnapshot();
   });
