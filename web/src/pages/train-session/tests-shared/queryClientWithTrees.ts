@@ -9,7 +9,6 @@ import { buildUser } from '../../../tests-shared/buildUser';
 
 export function queryClientWithTrees(trees: ChosenMoveTree[]) {
   const user = buildUser();
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient();
   client.setQueryData(authUserQuery.queryKey, user);
   client.setQueryData([CHOSEN_MOVE_TREES_QUERY_KEY, user.id, []], trees);

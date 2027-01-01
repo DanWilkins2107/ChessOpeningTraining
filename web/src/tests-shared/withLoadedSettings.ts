@@ -13,7 +13,6 @@ export function withLoadedSettings(
   ui: ReactNode,
   settings: ProfileSettingValues = DEFAULT_PROFILE_SETTINGS,
 ) {
-  // Not createQueryClient, which signs the user out once auth settles.
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false } },
   });

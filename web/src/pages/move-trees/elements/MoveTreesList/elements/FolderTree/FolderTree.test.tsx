@@ -12,12 +12,10 @@ import { savedMoveTreesClient } from '../../../../../../tests-shared/savedMoveTr
 import { FolderTree } from './FolderTree';
 
 beforeEach(() => {
-  // jsdom has no pointer capture.
   HTMLElement.prototype.setPointerCapture = vi.fn();
 });
 
-// Never stale, or the signed-in user is refetched and lost mid-test.
-function lastingClient(savedMoveTrees: SavedMoveTrees) {
+function neverStaleClient(savedMoveTrees: SavedMoveTrees) {
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity } },
   });
@@ -67,7 +65,7 @@ it('keeps the folder batch and new trees across collapse without treating moves 
     }),
   );
   const moved = buildMoveTreeSummary({ id: 'existing', name: 'Existing' });
-  const client = lastingClient({
+  const client = neverStaleClient({
     folders,
     move_trees: [...trees, moved],
   });
@@ -106,7 +104,7 @@ it('keeps the folder batch and new trees across collapse without treating moves 
 
 it("keeps a subfolder's batch when it and its parent close and reopen", async () => {
   // Given a subfolder showing its second batch
-  const client = lastingClient({
+  const client = neverStaleClient({
     folders: [
       buildMoveTreeFolder({ id: 'parent', name: 'Parent' }),
       buildMoveTreeFolder({ id: 'sub', name: 'Sub', parent_id: 'parent' }),
@@ -174,7 +172,7 @@ it('shows no button when only new trees are past the batch', async () => {
   const move_trees = Array.from({ length: 20 }, (_, i) =>
     buildMoveTreeSummary({ id: String(i), name: 'Line ' + i }),
   );
-  const client = lastingClient({ folders: [], move_trees });
+  const client = neverStaleClient({ folders: [], move_trees });
   render(
     <QueryClientProvider client={client}>
       <MemoryRouter>

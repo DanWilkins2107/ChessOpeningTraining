@@ -108,7 +108,6 @@ it('closes the dialog, returning focus, when you keep editing', () => {
 it('stays when closed with Escape', () => {
   const { onStay } = renderDialog('failed');
 
-  // Escape makes the browser close the dialog, which jsdom doesn't do.
   fireEvent(screen.getByRole('dialog'), new Event('close'));
 
   expect(onStay).toHaveBeenCalledOnce();

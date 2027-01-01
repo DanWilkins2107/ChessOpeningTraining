@@ -465,7 +465,6 @@ it.each([
     { moves: [{ ...move('e4'), comment: 'a'.repeat(1000) }] },
   ],
   [
-    // Each emoji is one character but two UTF-16 units, as movesSchema counts too.
     'a 1000-character comment of emoji',
     { moves: [{ ...move('e4'), comment: '\u{1F600}'.repeat(1000) }] },
   ],

@@ -12,8 +12,6 @@ const LICHESS = 'https://explorer.lichess.org';
 
 const app: InlineConfig = {
   ...config,
-  // Relative to the repo root, where tests run. The config's own root is a URL
-  // pathname, which a build cannot resolve on Windows.
   root: 'web',
   configFile: false,
   logLevel: 'silent',

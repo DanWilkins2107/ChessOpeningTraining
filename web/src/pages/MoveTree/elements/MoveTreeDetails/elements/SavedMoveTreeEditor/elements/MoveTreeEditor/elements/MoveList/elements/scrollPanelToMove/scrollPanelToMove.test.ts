@@ -2,8 +2,6 @@
 import { expect, it, vi } from 'vitest';
 import { scrollPanelToMove } from './scrollPanelToMove';
 
-// A panel on screen from 100 to 500, already scrolled by 200, holding a move
-// 20 tall that must stay 50 clear of the panel's top.
 const scrollTopAfter = (moveTop: number) => {
   const panel = document.createElement('div');
   panel.setAttribute('role', 'tabpanel');

@@ -1120,7 +1120,6 @@ beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
     new DOMRect(BOARD_LEFT, BOARD_TOP, 800, 800),
   );
-  // jsdom has no pointer capture; the stub records the board asking for it.
   HTMLElement.prototype.setPointerCapture = vi.fn();
 });
 

@@ -60,8 +60,9 @@ it('goes back once per key press, stopping at the start', () => {
 it('leaves other keys alone', () => {
   renderMoveNav();
 
-  // fireEvent returns false when the key's default is prevented.
-  expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(true);
+  const defaultAllowed = fireEvent.keyDown(document.body, { key: 'Tab' });
+
+  expect(defaultAllowed).toBe(true);
 });
 
 it('leaves keys alone that something else has used', () => {
@@ -126,6 +127,7 @@ it('disables forward and to end with nothing to come', () => {
 it('stops the page scrolling on a key it uses', () => {
   renderMoveNav();
 
-  // fireEvent returns false when the key's default is prevented.
-  expect(fireEvent.keyDown(document.body, { key: 'End' })).toBe(false);
+  const defaultAllowed = fireEvent.keyDown(document.body, { key: 'End' });
+
+  expect(defaultAllowed).toBe(false);
 });

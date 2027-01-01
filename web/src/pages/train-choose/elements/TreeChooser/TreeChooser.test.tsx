@@ -34,7 +34,6 @@ const SAVED_MOVE_TREES: SavedMoveTrees = {
 };
 
 const renderChooser = (savedMoveTrees = SAVED_MOVE_TREES) => {
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient({
     defaultOptions: QUERY_CLIENT_DEFAULT_OPTIONS,
   });

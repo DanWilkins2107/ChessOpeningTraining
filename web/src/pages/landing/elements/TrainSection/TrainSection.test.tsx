@@ -50,8 +50,6 @@ const marks = () =>
     mark.getAttribute('data-correct') === 'true' ? 'tick' : 'cross',
   );
 
-// A timer only sets the next one once React has rendered, so this goes in steps
-// no longer than the shortest frame.
 function playFor(ms: number) {
   for (let left = ms; left > 0; left -= 100) wait(Math.min(left, 100));
 }

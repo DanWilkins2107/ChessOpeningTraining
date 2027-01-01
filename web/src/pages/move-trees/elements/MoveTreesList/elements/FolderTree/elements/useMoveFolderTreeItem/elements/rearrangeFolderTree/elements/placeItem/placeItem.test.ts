@@ -8,7 +8,6 @@ const parentage = {
   reparent: (row: Row, parent: string | null) => ({ ...row, parent }),
 };
 
-// Flat list as the server orders it: a, b and c at the top, x and y in f.
 const rows: Row[] = [
   { id: 'a', parent: null },
   { id: 'x', parent: 'f' },

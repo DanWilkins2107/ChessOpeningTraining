@@ -52,8 +52,6 @@ const rowNamed = (name: string) => {
 async function dragRow(name: string, onto: string) {
   const handle = rowNamed(name).querySelector('.drag-handle');
   if (handle === null) throw new Error(`${name} has no drag handle`);
-  // jsdom has no layout, pointer capture, media queries or Web Animations.
-  // Rows measure 0 tall at 0 down, so a pointer at -1 is over an upper half.
   HTMLElement.prototype.setPointerCapture = vi.fn();
   Element.prototype.animate = () =>
     // as-reason: the drag only awaits finished.
@@ -61,7 +59,6 @@ async function dragRow(name: string, onto: string) {
   // as-reason: the slide only reads matches.
   window.matchMedia = () => ({ matches: true }) as MediaQueryList;
   fireEvent.pointerDown(handle, { button: 0 });
-  // The other row may only show up once the drag starts.
   const target = rowNamed(onto);
   document.elementFromPoint = () => target;
   fireEvent.pointerMove(handle, { clientY: -1 });
@@ -93,7 +90,6 @@ async function seedTrainingDays(
   ownerId: string,
   days: { day: string; moves_trained: number }[],
 ) {
-  // Training days are written only by the server.
   const { error } = await adminClient
     .from('training_days')
     .insert(days.map((day) => ({ owner_id: ownerId, ...day })));

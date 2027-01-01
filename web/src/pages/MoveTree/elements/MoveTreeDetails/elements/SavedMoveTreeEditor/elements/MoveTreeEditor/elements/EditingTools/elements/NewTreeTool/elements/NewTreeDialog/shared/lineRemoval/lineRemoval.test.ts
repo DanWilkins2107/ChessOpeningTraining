@@ -22,7 +22,6 @@ const removalOf = (
     includeEarlierMoves,
   );
 
-// 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3, with 2... d6 as a sideline
 const NC6 = move('Nc6', move('Bc4', move('Bc5', move('c3'))));
 const GAME = [move('e4', move('e5', move('Nf3', NC6, move('d6'))))];
 

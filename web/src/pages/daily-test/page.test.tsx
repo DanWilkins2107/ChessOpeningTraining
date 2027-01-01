@@ -34,7 +34,6 @@ afterEach(() => {
 const giveUpButton = () => screen.getByRole('button', { name: 'Give up' });
 
 const giveUpLine = (line: ExercisePlay) => {
-  // Looked up once, as finding it by role is slow beside a whole board.
   const button = giveUpButton();
   const questions = isSplit(line) ? 1 : line.toPlay.length;
   for (let i = 0; i < questions; i++) {

@@ -10,11 +10,9 @@ import { buildMoveTreeSummary } from '../../../../../../../../shared/MoveTreeSum
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import { TreeDragProvider } from './TreeDragProvider';
 
-// Every row is laid out at 10px across, 100px down, 300px wide and 40px tall,
-// so a pointer above 120px is over a row's upper half.
 const ROW = new DOMRect(10, 100, 300, 40);
-const UPPER = 105;
-const LOWER = 135;
+const UPPER_HALF_Y = 105;
+const LOWER_HALF_Y = 135;
 
 const jobavaTree = buildMoveTreeSummary({
   id: 't1',
@@ -22,7 +20,6 @@ const jobavaTree = buildMoveTreeSummary({
   folder_id: 'f1',
 });
 
-// London (f1) holds Sidelines (f3); Caro-Kann (f2) is empty.
 const nestingLondon = buildMoveTreeFolder({ id: 'f1' });
 const caroKann = buildMoveTreeFolder({ id: 'f2', name: 'Caro-Kann' });
 const allFolders = [
@@ -49,8 +46,6 @@ let pointedAt: Element | null = null;
 beforeEach(() => {
   // mock-reason: jsdom lays nothing out, so rows have no size to drag over.
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(ROW);
-  // jsdom has no hit testing, pointer capture or Web Animations; the stubs
-  // point at whichever row the test says, and finish animations at once.
   document.elementFromPoint = () => pointedAt;
   HTMLElement.prototype.setPointerCapture = vi.fn();
   Element.prototype.animate = vi.fn(
@@ -96,7 +91,7 @@ const handleOf = (name: string) =>
 const ghost = () =>
   document.body.querySelector<HTMLElement>('.tree-drag-ghost');
 
-const pick = (name: string, clientY = UPPER) =>
+const pick = (name: string, clientY = UPPER_HALF_Y) =>
   fireEvent.pointerDown(handleOf(name), {
     button: 0,
     pointerId: 1,
@@ -139,7 +134,7 @@ it('drops a move tree before or after another where the pointer is', () => {
   pick('Scotch');
 
   // When it is over the upper half of Sicilian
-  hover('Sicilian', UPPER);
+  hover('Sicilian', UPPER_HALF_Y);
 
   // Then a line shows above Sicilian
   expect(rowOf('Sicilian')).toHaveClass('tree-drop-before');
@@ -151,7 +146,7 @@ it('drops a move tree before or after another where the pointer is', () => {
   expect(rowOf('Sicilian')).toHaveClass('tree-drop-after');
 
   // When it moves to the lower half, and is let go
-  hover('Sicilian', LOWER);
+  hover('Sicilian', LOWER_HALF_Y);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then it is dropped after Sicilian, at the top level
@@ -168,7 +163,7 @@ it('fades the ghost out where it was dropped', async () => {
   // Given Scotch is lifted over Sicilian
   renderTree();
   pick('Scotch');
-  hover('Sicilian', UPPER);
+  hover('Sicilian', UPPER_HALF_Y);
 
   // When it is let go
   await act(async () => {
@@ -189,7 +184,7 @@ it('drops a move tree beside one in a folder, into that folder', () => {
   pick('Scotch');
 
   // When it is let go over the upper half of Jobava, in London
-  hover('Jobava', UPPER);
+  hover('Jobava', UPPER_HALF_Y);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then it is dropped before Jobava, in London
@@ -206,7 +201,7 @@ it('outlines a folder a move tree would drop into, opening it after a moment', (
   pick('Scotch');
 
   // When it is held over closed London
-  hover('London', UPPER);
+  hover('London', UPPER_HALF_Y);
 
   // Then London is outlined, and only it opens after 600ms
   expect(rowOf('London')).toHaveClass('tree-drop-into');
@@ -235,11 +230,11 @@ it('leaves a folder closed when the pointer moves on before it opens', () => {
   vi.useFakeTimers();
   renderTree();
   pick('Scotch');
-  hover('London', UPPER);
+  hover('London', UPPER_HALF_Y);
   act(() => vi.advanceTimersByTime(599));
 
   // When it moves on to Sicilian
-  hover('Sicilian', UPPER);
+  hover('Sicilian', UPPER_HALF_Y);
   act(() => vi.advanceTimersByTime(600));
 
   // Then London stays closed
@@ -256,7 +251,7 @@ it('drops a move tree into an empty folder from its placeholder', () => {
   pick('Scotch');
 
   // When it is let go over Caro-Kann's placeholder
-  hover('Empty folder', UPPER);
+  hover('Empty folder', UPPER_HALF_Y);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then it is dropped into Caro-Kann
@@ -275,7 +270,7 @@ it('reorders folders among folders', () => {
   pointedAt = rowOf('London');
   fireEvent.pointerMove(handleOf('Caro-Kann'), {
     pointerId: 1,
-    clientY: UPPER,
+    clientY: UPPER_HALF_Y,
   });
   fireEvent.pointerUp(handleOf('Caro-Kann'), { pointerId: 1 });
 
@@ -293,7 +288,7 @@ it('drops a folder beside a subfolder, into the folder that holds it', () => {
   pick('Caro-Kann');
 
   // When it is let go over the lower half of Sidelines, in London
-  hover('Sidelines', LOWER);
+  hover('Sidelines', LOWER_HALF_Y);
   fireEvent.pointerUp(handleOf('Caro-Kann'), { pointerId: 1 });
 
   // Then it is dropped after Sidelines, in London
@@ -308,10 +303,10 @@ it('never drops a folder inside itself', () => {
   const { onDrop } = renderTree();
   fireEvent.click(screen.getByRole('button', { name: 'London' }));
   pick('London');
-  hover('Caro-Kann', LOWER);
+  hover('Caro-Kann', LOWER_HALF_Y);
 
   // When it moves over its own subfolder, and is let go
-  hover('Sidelines', LOWER);
+  hover('Sidelines', LOWER_HALF_Y);
   expect(rowOf('Sidelines')).not.toHaveClass('tree-drop-after');
   fireEvent.pointerUp(handleOf('London'), { pointerId: 1 });
 
@@ -323,7 +318,7 @@ it('keeps the last drop while the pointer is between rows', () => {
   // Given Scotch is lifted over Sicilian's lower half
   const { onDrop } = renderTree();
   pick('Scotch');
-  hover('Sicilian', LOWER);
+  hover('Sicilian', LOWER_HALF_Y);
 
   // When the pointer is over no row, and lets go
   hover(null, 200);
@@ -342,7 +337,7 @@ it('puts the row back when let go where it cannot land', () => {
   pick('Scotch');
 
   // When it is let go over its own row
-  hover('Scotch', UPPER);
+  hover('Scotch', UPPER_HALF_Y);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
 
   // Then nothing is dropped and the ghost is gone
@@ -355,7 +350,7 @@ it('puts the row back when the pointer is cancelled', () => {
   // Given Scotch is lifted over Sicilian
   const { onDrop } = renderTree();
   pick('Scotch');
-  hover('Sicilian', UPPER);
+  hover('Sicilian', UPPER_HALF_Y);
 
   // When the browser cancels the pointer
   fireEvent.pointerCancel(handleOf('Scotch'), { pointerId: 1 });
@@ -391,7 +386,7 @@ it('still drops a row that moved in the list mid-drag', () => {
   rerender(tree([scotch, folderItem(nestingLondon)]));
   pointedAt = rowOf('London');
   const list = screen.getAllByRole('list')[0];
-  fireEvent.pointerMove(list, { pointerId: 1, clientY: UPPER });
+  fireEvent.pointerMove(list, { pointerId: 1, clientY: UPPER_HALF_Y });
   fireEvent.pointerUp(list, { pointerId: 1 });
 
   // Then it drops into London, and nothing stays lifted
@@ -414,7 +409,7 @@ it('ignores other buttons, and pointer moves with nothing lifted', () => {
 
   // When Scotch's handle is right-clicked, then the pointer moves and lifts
   fireEvent.pointerDown(handleOf('Scotch'), { button: 2 });
-  hover('Sicilian', UPPER);
+  hover('Sicilian', UPPER_HALF_Y);
   fireEvent.pointerUp(handleOf('Scotch'), { pointerId: 1 });
   fireEvent.pointerCancel(handleOf('Scotch'), { pointerId: 1 });
 
@@ -428,11 +423,11 @@ it('ignores a second finger while a row is already lifted', () => {
   // Given Scotch is lifted over London
   const { onDrop } = renderTree();
   pick('Scotch');
-  hover('London', UPPER);
+  hover('London', UPPER_HALF_Y);
   const transform = ghost()?.style.transform;
 
   // When a second finger presses Sicilian's handle
-  const secondFinger = { button: 0, pointerId: 2, clientY: LOWER };
+  const secondFinger = { button: 0, pointerId: 2, clientY: LOWER_HALF_Y };
   fireEvent.pointerDown(handleOf('Sicilian'), secondFinger);
 
   // Then only Scotch is lifted

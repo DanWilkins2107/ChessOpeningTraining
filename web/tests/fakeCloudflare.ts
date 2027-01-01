@@ -1,7 +1,6 @@
 type TurnstileApi = NonNullable<Window['turnstile']>;
 type WidgetOptions = NonNullable<Parameters<TurnstileApi['render']>[1]>;
 
-/** Stands in for Cloudflare's captcha script, which jsdom doesn't load. */
 export const fakeCloudflare = {
   check: () => Promise.resolve('stub-token'),
   // as-reason: no widget shows until the first render sets it.

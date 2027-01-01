@@ -718,7 +718,6 @@ it('moves the line and the moves after it to the new tree', async () => {
   expect(nav('Editing tools')).toHaveFocus();
 });
 
-// 1. e4 c5 played, so White moves next, on move 2.
 const AFTER_C5_FEN =
   'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2';
 
