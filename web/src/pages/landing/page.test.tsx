@@ -16,7 +16,7 @@ const followLink = (name: string) =>
 it.each([
   { path: '/', version: 'general' },
   ...RATING_LEVELS.filter(
-    ({ path }) => !['/new-to-chess', '/under-800'].includes(path),
+    ({ path }) => !['/new-to-chess', '/under-800', '/1500-plus'].includes(path),
   ).map(({ path, label }) => ({ path, version: label })),
 ])(
   'shows a signed-out visitor the $version version at $path',
@@ -39,6 +39,7 @@ it.each([
 it.each([
   { path: '/new-to-chess', text: /^Chess has a lot to learn/ },
   { path: '/under-800', text: /climbing the rating ladder/ },
+  { path: '/1500-plus', text: /when your opponent deviates/ },
 ])('shows $path its own "Why" section', async ({ path, text }) => {
   // Given a signed-out visitor
 
