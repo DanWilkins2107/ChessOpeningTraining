@@ -39,7 +39,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/LeaveGuard/elements/LeaveDialog/LeaveDialog.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveArrows/MoveArrows.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveArrows/elements/arrowStrength/arrowStrength.ts',
-  'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveList/MoveList.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveList/elements/moveListItems/moveListItems.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveNav/MoveNav.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/playInEditor/elements/playMove/playMove.ts',
