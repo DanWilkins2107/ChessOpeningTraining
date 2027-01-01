@@ -15,11 +15,12 @@ export function HeaderNav() {
   const handles = useMatches().map(({ handle }) => handle);
   const onProtectedPage = handles.includes(PROTECTED_ROUTE_HANDLE);
   const onLandingPage = handles.includes(LANDING_ROUTE_HANDLE);
+  const maybeSignedInOnLandingPage = onLandingPage && user !== null;
 
   return (
     <nav
       className="header-nav"
-      data-links-pending={onLandingPage && user !== null}
+      data-maybe-signed-in={maybeSignedInOnLandingPage}
     >
       {onLandingPage && user === null && (
         <Link to={SIGN_IN_ROUTE_PATH} className="header-nav-link">
