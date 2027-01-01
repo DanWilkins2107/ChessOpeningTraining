@@ -21,12 +21,12 @@ export function useTestLines(
   paused: boolean,
 ) {
   const { lines } = test;
-  const [opening] = useState(() => openingState(test));
+  const [resumedState] = useState(() => resumeTest(test));
   // Behind the saved progress until the next line shows.
   const [linesDone, setLinesDone] = useState(test.line_index);
-  const [play, setPlay] = useState(opening.play);
-  const [feedback, setFeedback] = useState(opening.feedback);
-  const [heldMoves, setHeldMoves] = useState(opening.heldMoves);
+  const [play, setPlay] = useState(resumedState.play);
+  const [feedback, setFeedback] = useState(resumedState.feedback);
+  const [heldMoves, setHeldMoves] = useState(resumedState.heldMoves);
   const [missedPaths, setMissedPaths] = useState<string[][]>([]);
   const finished = linesDone === lines.length;
   const asking = !paused && !finished && !heldMoves;
@@ -79,13 +79,13 @@ export function useTestLines(
 
   const giveUp = () => {
     if (!asking) return;
-    const { play: next, scored } = showMove(play);
-    setPlay(next);
-    saveAnswer(next, scored);
+    const { play: playAfterAnswer, scored } = showMove(play);
+    setPlay(playAfterAnswer);
+    saveAnswer(playAfterAnswer, scored);
     setMissedPaths(scored.map(({ path }) => path));
     setHeldMoves(isSplit(play) ? moves : scored[0].path);
     setFeedback({ tone: 'revealed', text: shownText(scored) });
-    continueAfter(REVEALED_REPLY_DELAY_MS, next);
+    continueAfter(REVEALED_REPLY_DELAY_MS, playAfterAnswer);
   };
 
   return {
@@ -101,7 +101,7 @@ export function useTestLines(
   };
 }
 
-function openingState({ lines, line_index, results }: StartedTest): {
+function resumeTest({ lines, line_index, results }: StartedTest): {
   play: ExercisePlay;
   heldMoves?: string[];
   feedback?: LineFeedbackProps;
