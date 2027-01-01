@@ -21,7 +21,6 @@
   cursor: pointer;
 }
 
-/* Leaves room for the FEN field's focus outline */
 .start-position-picker-option:last-of-type {
   margin-bottom: var(--gap-xs);
 }

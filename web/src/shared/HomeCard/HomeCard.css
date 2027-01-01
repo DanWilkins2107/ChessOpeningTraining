@@ -4,8 +4,6 @@
   filter: brightness(0) invert(1);
 }
 
-/* Each drawing sits low in its own square, by a different amount, so lift it
-   until the drawing itself is centred. */
 .home-card-knight {
   translate: 0 -1.8%;
 }
@@ -20,7 +18,6 @@
   animation: var(--value-fade-in, var(--home-card-fade-in));
 }
 
-/* Inline, so its line is as tall as the text's. */
 .home-card-stat-loading {
   display: inline-block;
   width: var(--home-card-stat-loading-width, 170px);
@@ -52,7 +49,6 @@
   transform: translateY(-1px);
 }
 
-/* As tall as the button it stands in for. */
 .home-card-action-loading {
   width: 108px;
   height: calc(1lh + 2 * var(--gap-sm));
@@ -71,7 +67,6 @@
   outline-color: var(--surface-raised);
 }
 
-/* Too narrow for both side by side, so they stack as buttons of one width. */
 @media (max-width: 760px) {
   .home-card-actions {
     display: grid;
@@ -82,7 +77,6 @@
   .home-card-secondary-action {
     --border-width: 2px;
 
-    /* Less the border, so it's as tall as the main button. */
     padding: calc(var(--gap-sm) - var(--border-width)) var(--gap-md);
     border: var(--border-width) solid currentColor;
     border-radius: var(--radius-sm);

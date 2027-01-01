@@ -4,7 +4,6 @@
   gap: var(--gap-xl);
 }
 
-/* Heads the page for screen readers, ahead of the cards' own headings. */
 .move-trees-page-heading {
   position: absolute;
   width: 1px;
@@ -14,7 +13,6 @@
   white-space: nowrap;
 }
 
-/* The home cards sit two across above the move trees, stacked on phones. */
 .move-trees-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

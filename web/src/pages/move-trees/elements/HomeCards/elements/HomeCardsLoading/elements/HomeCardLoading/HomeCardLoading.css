@@ -1,5 +1,3 @@
-/* As tall as one stat line and the action, so the move trees below do not
-   jump when the card loads. */
 .home-card-loading {
   min-height: 84px;
 }
