@@ -75,6 +75,33 @@ it('keeps each side and move apart', async () => {
   expect(data).toHaveLength(3);
 });
 
+it('returns every confidence past the API’s 1,000-row limit', async () => {
+  // Given a user who trained 1,001 different moves
+  const { id, client } = await signedInUser();
+  const squares = [...'abcdefgh'].flatMap((file) =>
+    [...'12345678'].map((rank) => file + rank),
+  );
+  const moves = squares
+    .flatMap((from) => squares.map((to) => `Q${from}${to}`))
+    .slice(0, 1001);
+  const { error } = await admin.from('training_events').insert(
+    moves.map((san) => ({
+      owner_id: id,
+      ...WHITE_E4,
+      san,
+      correct: true,
+      day: utcDay(),
+    })),
+  );
+  if (error) throw error;
+
+  // When they get their confidences
+  const { data } = await client.rpc('get_confidences');
+
+  // Then none are missing
+  expect(data).toHaveLength(moves.length);
+});
+
 it("leaves out other users' training", async () => {
   // Given a user who trained, and a different signed-in user
   const trainer = await signedInUser();

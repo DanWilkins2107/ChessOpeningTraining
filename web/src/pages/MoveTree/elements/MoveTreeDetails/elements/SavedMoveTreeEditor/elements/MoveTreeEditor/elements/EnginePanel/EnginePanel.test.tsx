@@ -15,6 +15,7 @@ const renderEnginePanel = (overrides: Partial<Engine> = {}) =>
 
 const linesList = () => screen.queryByRole('list', { name: 'Best lines' });
 const depth = () => screen.queryByText(/^Depth/);
+const downloading = () => screen.queryByRole('progressbar');
 const loading = () => screen.queryByRole('status');
 const gameOver = () => screen.queryByText('No legal moves: the game is over.');
 
@@ -27,6 +28,7 @@ it('shows the score, depth and best lines while the engine is on', () => {
   expect(screen.getAllByText('+0.34')).toHaveLength(2);
   expect(linesList()).toBeInTheDocument();
   expect(depth()).toHaveTextContent('Depth 12/30');
+  expect(downloading()).not.toBeInTheDocument();
   expect(loading()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });
@@ -37,6 +39,7 @@ it('shows only the header while the engine is off', () => {
   expect(screen.getByRole('switch')).not.toBeChecked();
   expect(screen.getByText('Stockfish 19')).toBeInTheDocument();
   expect(linesList()).not.toBeInTheDocument();
+  expect(downloading()).not.toBeInTheDocument();
   expect(loading()).not.toBeInTheDocument();
   expect(depth()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
@@ -80,9 +83,18 @@ it('says so when Stockfish fails', () => {
   expect(gameOver()).not.toBeInTheDocument();
 });
 
-it('shows a skeleton while searching for the first line', () => {
-  renderEnginePanel({ searching: true, lines: [] });
+it('shows download progress until the engine has loaded', () => {
+  renderEnginePanel({ loaded: false, searching: true, lines: [] });
+
+  expect(downloading()).toHaveAccessibleName('Downloading engine');
+  expect(loading()).not.toBeInTheDocument();
+  expect(gameOver()).not.toBeInTheDocument();
+});
+
+it('shows a skeleton while a loaded engine searches for the first line', () => {
+  renderEnginePanel({ loaded: true, searching: true, lines: [] });
 
   expect(loading()).toHaveAccessibleName('Loading the score');
+  expect(downloading()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });
