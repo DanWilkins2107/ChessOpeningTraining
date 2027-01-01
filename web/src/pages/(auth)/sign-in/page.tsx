@@ -11,18 +11,13 @@ import { SignInForm } from './elements/SignInForm/SignInForm';
 import { signOutNotice } from './elements/signOutNotice/signOutNotice';
 import './page.css';
 
-const sendsUserOn = (
-  user: ReturnType<typeof useUser>,
-  notice: string | undefined,
-) => Boolean(user) && notice === undefined;
-
 export function SignIn() {
   const user = useUser();
   const [searchParams] = useSearchParams();
   const notice = signOutNotice(searchParams);
   const pickedTree = pickedMoveTree(searchParams);
 
-  if (sendsUserOn(user, notice)) {
+  if (user && notice === undefined) {
     return <Navigate to={safeReturnPath(searchParams.get('next'))} replace />;
   }
 

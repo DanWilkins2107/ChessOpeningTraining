@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ProfileSetting } from '../../../../../../../../shared/profileSettingsQuery/profileSettingsQuery.constants';
 import { useUpdateProfileSetting } from './elements/useUpdateProfileSetting/useUpdateProfileSetting';
-
-const SAVE_DELAY_MS = 500;
+import { SAVE_DELAY_MS } from './useSaveProfileSetting.constants';
 
 type SaveOutcome = 'saved' | 'failed';
 

@@ -1,5 +1,4 @@
-const MAX_STEPS = 4;
-const ROUND_STEPS = [1, 2, 2.5, 5, 10];
+import { MAX_STEPS, ROUND_STEPS } from './axisTicks.constants';
 
 export function axisTicks(max: number) {
   const smallest = Math.max(max / MAX_STEPS, 1);
