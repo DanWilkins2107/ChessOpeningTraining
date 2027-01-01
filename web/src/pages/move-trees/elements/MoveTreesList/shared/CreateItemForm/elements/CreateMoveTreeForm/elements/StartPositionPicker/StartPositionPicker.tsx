@@ -1,6 +1,6 @@
-import { useId } from 'react';
 import type { Ref } from 'react';
 import type { StartOption } from '../../shared/StartOption/StartOption';
+import { RadioGroup } from '../../../../../../../../../../shared/RadioGroup/RadioGroup';
 import { TextInput } from '../../../../../../../../../../shared/TextInput/TextInput';
 import './StartPositionPicker.css';
 
@@ -27,38 +27,30 @@ export function StartPositionPicker({
   onOptionChange,
   onFenChange,
 }: StartPositionPickerProps) {
-  const name = useId();
-
   return (
-    <fieldset className="start-position-picker">
-      <legend className="start-position-picker-legend">Start position</legend>
-      {OPTIONS.map(({ value, label }) => (
-        <label key={value} className="start-position-picker-option">
-          <input
-            className="start-position-picker-radio"
-            type="radio"
-            name={name}
-            checked={option === value}
-            onChange={() => onOptionChange(value)}
-          />
-          {label}
-        </label>
-      ))}
+    <RadioGroup
+      legend="Start position"
+      options={OPTIONS}
+      value={option}
+      onChange={onOptionChange}
+    >
       {option === 'fen' && (
-        <TextInput
-          ref={fenRef}
-          label="FEN"
-          labelHidden
-          name="fen"
-          type="text"
-          autoComplete="off"
-          placeholder="Paste a FEN"
-          spellCheck={false}
-          defaultValue={fen}
-          error={fenError}
-          onChange={onFenChange}
-        />
+        <div className="start-position-picker-fen">
+          <TextInput
+            ref={fenRef}
+            label="FEN"
+            labelHidden
+            name="fen"
+            type="text"
+            autoComplete="off"
+            placeholder="Paste a FEN"
+            spellCheck={false}
+            defaultValue={fen}
+            error={fenError}
+            onChange={onFenChange}
+          />
+        </div>
       )}
-    </fieldset>
+    </RadioGroup>
   );
 }
