@@ -4,10 +4,8 @@ import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMot
 import { Side } from '../../../../../../shared/Side/Side';
 import type { Pattern } from '../../../pattern/pattern';
 import { AttackMarks } from './elements/AttackMarks/AttackMarks';
+import { AFTER_MOVE_MS, BEFORE_MOVE_MS } from './PatternsDemo.constants';
 import './PatternsDemo.css';
-
-const BEFORE_MOVE_MS = 1100;
-const AFTER_MOVE_MS = 3400;
 
 export function PatternsDemo({ patterns }: { patterns: Pattern[] }) {
   const [reducedMotion] = useState(prefersReducedMotion);
