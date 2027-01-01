@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { mapMovesToLineArray } from '../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { parsePgn } from '../../../../../../../../shared/readyMadeMoveTrees/elements/parsePgn/parsePgn';
-import { firstTwoLines } from './firstTwoLines';
+import { firstLineAndEarliestSplit } from './firstLineAndEarliestSplit';
 
 const twoLinesOf = (pgn: string) =>
-  firstTwoLines(mapMovesToLineArray(parsePgn(pgn))).map((line) =>
+  firstLineAndEarliestSplit(mapMovesToLineArray(parsePgn(pgn))).map((line) =>
     line.join(' '),
   );
 

@@ -5,7 +5,7 @@ import { linePosition } from '../../../../../../shared/linePosition/linePosition
 import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
-import { firstTwoLines } from './elements/firstTwoLines/firstTwoLines';
+import { firstLineAndEarliestSplit } from './elements/firstLineAndEarliestSplit/firstLineAndEarliestSplit';
 import { splitPly } from './shared/splitPly/splitPly';
 import { REPLY_MS, SPLIT_MS } from './useWalkthrough.constants';
 
@@ -15,7 +15,7 @@ type Stage = 'yours' | 'theirs' | 'lineAdded' | 'ready';
 export function useWalkthrough(tree: ReadyMadeMoveTree, twoLinesOnly: boolean) {
   const lines = useMemo(() => {
     const all = mapMovesToLineArray(tree.moves);
-    return twoLinesOnly ? firstTwoLines(all) : all;
+    return twoLinesOnly ? firstLineAndEarliestSplit(all) : all;
   }, [tree, twoLinesOnly]);
   const [lineIndex, setLineIndex] = useState(0);
   const [ply, setPly] = useState(0);
