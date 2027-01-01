@@ -8,7 +8,6 @@
   border: none;
 }
 
-/* Floated, so it sits in the row with the options */
 .turn-picker-legend {
   float: left;
   padding: 0;

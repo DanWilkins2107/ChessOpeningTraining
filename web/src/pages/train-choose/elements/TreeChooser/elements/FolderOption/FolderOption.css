@@ -3,7 +3,6 @@
   align-items: center;
 }
 
-/* A larger target than the box, lined up with the move trees' ticks. */
 .folder-option-tick {
   display: flex;
   align-items: center;

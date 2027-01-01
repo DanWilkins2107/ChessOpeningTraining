@@ -6,7 +6,6 @@
   gap: var(--gap-xs);
 }
 
-/* On a phone, the option picked just above already says it */
 .start-position-editor-title {
   position: absolute;
   width: 1px;
@@ -55,7 +54,6 @@
   pointer-events: none;
 }
 
-/* A panel of its own, with the pieces beside the board */
 @media (width >= 48rem) {
   .start-position-editor {
     display: grid;

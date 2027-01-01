@@ -1,9 +1,13 @@
 import type { Chess } from 'chess.ts';
+import { canCaptureEnPassantFrom } from './elements/canCaptureEnPassantFrom/canCaptureEnPassantFrom.ts';
+import { squaresBesidePushedPawn } from './elements/squaresBesidePushedPawn/squaresBesidePushedPawn.ts';
 
 export function positionKey(chess: Chess): string {
   const [board, turn, castling, enPassant] = chess.fen().split(' ');
-  const canCapture = chess
-    .moves({ verbose: true })
-    .some((move) => move.flags.includes('e'));
-  return [board, turn, castling, canCapture ? enPassant : '-'].join(' ');
+  const keepsEnPassant =
+    enPassant !== '-' &&
+    squaresBesidePushedPawn(enPassant, turn).some((square) =>
+      canCaptureEnPassantFrom(chess, square),
+    );
+  return [board, turn, castling, keepsEnPassant ? enPassant : '-'].join(' ');
 }

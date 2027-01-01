@@ -59,3 +59,25 @@ it('ignores move numbers when the same position is reached later', () => {
   // Then it matches the start
   expect(positionKey(chess)).toBe(START_KEY);
 });
+
+it('keeps the en passant square when Black can capture', () => {
+  // Given 1. a3 d5 2. a4 d4 3. e4, where dxe3 is legal
+  const chess = played('a3', 'd5', 'a4', 'd4', 'e4');
+
+  // When its key is taken
+  const key = positionKey(chess);
+
+  // Then e3 is kept
+  expect(key).toBe('rnbqkbnr/ppp1pppp/8/8/P2pP3/8/1PPP1PPP/RNBQKBNR b KQkq e3');
+});
+
+it('drops the en passant square when the capturing pawn is pinned', () => {
+  // Given White's e5 pawn, pinned to its king, beside a pawn that just moved to d5
+  const chess = new Chess('4r1k1/8/8/3pP3/8/8/8/4K3 w - d6 0 1');
+
+  // When its key is taken
+  const key = positionKey(chess);
+
+  // Then d6 is dropped
+  expect(key).toBe('4r1k1/8/8/3pP3/8/8/8/4K3 w - -');
+});
