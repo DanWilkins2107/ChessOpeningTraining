@@ -78,6 +78,8 @@ export function MoveTreeEditor({
           <MoveTreeTitle
             id={id}
             name={name}
+            side={side}
+            startFen={startFen}
             refetch={refetch}
             stopCountingAsUnsaved={stopCountingAsUnsaved}
           />

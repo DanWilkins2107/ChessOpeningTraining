@@ -1,1 +1,1 @@
-export type RowEdit = 'rename' | 'delete';
+export type RowEdit = 'rename' | 'start_position' | 'delete';

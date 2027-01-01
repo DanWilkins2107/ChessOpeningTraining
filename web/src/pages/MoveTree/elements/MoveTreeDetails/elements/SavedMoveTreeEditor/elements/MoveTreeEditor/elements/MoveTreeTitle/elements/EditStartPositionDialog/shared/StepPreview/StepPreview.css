@@ -1,0 +1,6 @@
+@media (width < 48rem) {
+  .step-preview {
+    width: min(15rem, 100%);
+    justify-self: center;
+  }
+}

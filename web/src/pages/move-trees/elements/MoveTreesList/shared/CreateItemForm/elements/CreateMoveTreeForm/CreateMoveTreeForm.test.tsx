@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { pickRadio } from '../../../../../../../../tests-shared/pickRadio';
 import { START_FEN } from '../../../../../../../../tests-shared/startPosition';
 import { CreateMoveTreeForm } from './CreateMoveTreeForm';
 
@@ -23,9 +24,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
 });
-
-const pickRadio = (name: string) =>
-  fireEvent.click(screen.getByRole('radio', { name }));
 
 const typeIn = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });

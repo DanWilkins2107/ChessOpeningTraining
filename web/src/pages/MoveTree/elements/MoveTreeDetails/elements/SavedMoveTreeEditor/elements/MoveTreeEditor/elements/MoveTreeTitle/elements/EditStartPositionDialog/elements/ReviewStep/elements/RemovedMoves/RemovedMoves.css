@@ -1,0 +1,23 @@
+.removed-moves {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+.removed-moves-lines {
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--danger-surface);
+  color: var(--danger);
+  font-weight: 600;
+  list-style: none;
+}
+
+.removed-moves-line {
+  padding: var(--gap-md);
+}
+
+.removed-moves-line + .removed-moves-line {
+  border-top: 1px solid var(--border);
+}

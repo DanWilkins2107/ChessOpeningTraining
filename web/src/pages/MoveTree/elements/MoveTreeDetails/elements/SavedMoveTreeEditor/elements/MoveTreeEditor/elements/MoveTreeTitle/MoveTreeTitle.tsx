@@ -1,13 +1,17 @@
 import { MoveTreeMenu } from '../../../../../../../../../../shared/MoveTreeMenu/MoveTreeMenu';
 import { useRowEdit } from '../../../../../../../../../../shared/useRowEdit/useRowEdit';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
+import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { DeleteOpenTree } from './elements/DeleteOpenTree/DeleteOpenTree';
+import { EditStartPositionDialog } from './elements/EditStartPositionDialog/EditStartPositionDialog';
 import { TitleName } from './elements/TitleName/TitleName';
 import './MoveTreeTitle.css';
 
 type MoveTreeTitleProps = {
   id: string;
   name: string;
+  side: Side;
+  startFen: string | null;
   stopCountingAsUnsaved: () => void;
   refetch: () => Promise<unknown>;
 };
@@ -15,6 +19,8 @@ type MoveTreeTitleProps = {
 export function MoveTreeTitle({
   id,
   name,
+  side,
+  startFen,
   refetch,
   stopCountingAsUnsaved,
 }: MoveTreeTitleProps) {
@@ -46,8 +52,18 @@ export function MoveTreeTitle({
       <MoveTreeMenu
         name={name}
         editJustClosed={editJustClosed}
+        // TODO 4000520a 2027-02-25: set to true once the new start saves.
+        canEditStartPosition={false}
         startEdit={startEdit}
       />
+      {editing === 'start_position' && (
+        <EditStartPositionDialog
+          name={name}
+          side={side}
+          startFen={startFen}
+          onClose={closeEdit}
+        />
+      )}
     </div>
   );
 }
