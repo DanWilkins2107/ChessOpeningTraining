@@ -48,7 +48,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useEditorState/useEditorState.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/toEngineLine/toEngineLine.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/elements/parseInfo/parseInfo.ts',
-  'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/useAnalysis.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useEngineSettings/useEngineSettings.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/shared/goToLine/goToLine.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/useSaveMoves/useSaveMoves.ts',
