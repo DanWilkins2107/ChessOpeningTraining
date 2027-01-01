@@ -106,28 +106,52 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
       5... Bg7
     `),
   },
-  // TODO b876dcff 2027-02-25: write a comment for each move.
   {
     id: 'caro_kann',
     name: 'Introduction to the Caro-Kann',
     side: Side.Black,
     levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
-      1. e4 c6
-      2. d4 d5
+      1. e4
+      c6 {Get ready to play d5. If White takes there, you can take back with
+        this pawn and still have a pawn in the centre.}
+      2. d4
+      d5 {Attack the pawn on e4, so White has to decide what to do with it.}
       3. Nc3
-        (3. e5 Bf5
-        4. Nf3 e6
-        5. Be2 c5
-        6. O-O Nc6)
-        (3. exd5 cxd5
-        4. Bd3 Nc6
-        5. c3 Nf6
-        6. Bf4 Bg4)
-      3... dxe4
-      4. Nxe4 Bf5
-      5. Ng3 Bg6
-      6. Nf3 Nd7
+        (3. e5
+        Bf5 {White pushed past, so the centre is blocked. Bring your bishop out
+          now, before you play e6.}
+        4. Nf3
+        e6 {Support your d5 pawn and let your other bishop out. Your first
+          bishop is already outside the pawns.}
+        5. Be2
+        c5 {Attack the d4 pawn, which holds up White's pawn on e5. This is your
+          main plan when White pushes e5.}
+        6. O-O
+        Nc6 {Bring your knight out and attack d4 a second time.})
+        (3. exd5
+        cxd5 {Take back with the c-pawn. This is why you played c6: you still
+          have a pawn in the centre.}
+        4. Bd3
+        Nc6 {Bring your knight out and attack d4. White's bishop is blocking the
+          queen from defending it.}
+        5. c3
+        Nf6 {Bring your other knight out. It helps control e4 and gets you
+          closer to castling.}
+        6. Bf4
+        Bg4 {Bring your bishop out and attack the queen. Do this before you play
+          e6, or your own pawn would shut the bishop in.})
+      3... dxe4 {White defended the pawn, so trade it off. Now White has only
+        one pawn in the centre.}
+      4. Nxe4
+      Bf5 {Bring your bishop out and attack the knight. Do this before you play
+        e6, or your own pawn would shut the bishop in.}
+      5. Ng3
+      Bg6 {The knight attacked your bishop, so step back. It's safe here and
+        still points down the same diagonal.}
+      6. Nf3
+      Nd7 {Stop White's knight from jumping to e5, where it would attack your
+        bishop. This knight also backs up your other one when it comes to f6.}
     `),
   },
 ];
