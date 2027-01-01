@@ -1,19 +1,8 @@
-import type { MoveNode } from '../../../../../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { movesAfter } from '../../../../../../../../../../../../../../../../shared/movesAfter/movesAfter';
 import type { SourceTree } from '../../../../shared/SourceTree/SourceTree';
 import { lineMoveName } from '../lineMoveName/lineMoveName';
-
-const countMoves = (moves: MoveNode[]): number =>
-  moves.reduce((total, move) => total + 1 + countMoves(move.children), 0);
-
-// The line up to its first move that no other line uses.
-function lineToFirstUnsharedMove({ moves, line }: SourceTree): string[] {
-  const hasSiblings = (path: string[]) =>
-    movesAfter(moves, path.slice(0, -1)).length > 1;
-  let path = line;
-  while (path.length > 1 && !hasSiblings(path)) path = path.slice(0, -1);
-  return path;
-}
+import { countMoves } from './elements/countMoves/countMoves';
+import { lineToFirstUnsharedMove } from './elements/lineToFirstUnsharedMove/lineToFirstUnsharedMove';
 
 // Removing the line takes out its moves that no other line uses, and every move
 // after it. Without the earlier moves, only the moves after it go. Everything

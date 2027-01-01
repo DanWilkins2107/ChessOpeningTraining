@@ -28,8 +28,6 @@ export const EXCLUDED_FILES = [
   'web/src/env.ts',
   'web/src/pages/(auth)/sign-in/page.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/CapErrorNotice/elements/capErrorWording/capErrorWording.ts',
-  'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/NewTreeTool/elements/NewTreeDialog/elements/RemovalMessage/RemovalMessage.tsx',
-  'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditingTools/elements/NewTreeTool/elements/NewTreeDialog/shared/lineRemoval/lineRemoval.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/EditorBoardRow/elements/EvalBar/elements/whiteShare/whiteShare.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/LeaveGuard/elements/LeaveDialog/LeaveDialog.tsx',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/MoveArrows/MoveArrows.tsx',
