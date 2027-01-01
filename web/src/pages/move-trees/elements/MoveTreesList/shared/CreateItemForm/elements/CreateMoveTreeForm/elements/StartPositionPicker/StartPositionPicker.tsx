@@ -2,13 +2,8 @@ import type { Ref } from 'react';
 import type { StartOption } from '../../shared/StartOption/StartOption';
 import { RadioGroup } from '../../../../../../../../../../shared/RadioGroup/RadioGroup';
 import { TextInput } from '../../../../../../../../../../shared/TextInput/TextInput';
+import { START_OPTIONS } from './StartPositionPicker.constants';
 import './StartPositionPicker.css';
-
-const OPTIONS: { value: StartOption; label: string }[] = [
-  { value: 'standard', label: 'Standard' },
-  { value: 'setup', label: 'Set up a position' },
-  { value: 'fen', label: 'Use a FEN' },
-];
 
 type StartPositionPickerProps = {
   option: StartOption;
@@ -30,7 +25,7 @@ export function StartPositionPicker({
   return (
     <RadioGroup
       legend="Start position"
-      options={OPTIONS}
+      options={START_OPTIONS}
       value={option}
       onChange={onOptionChange}
     >
