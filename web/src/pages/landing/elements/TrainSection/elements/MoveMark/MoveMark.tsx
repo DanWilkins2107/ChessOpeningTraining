@@ -1,9 +1,7 @@
 import { Side } from '../../../../../../shared/Side/Side';
 import { squareCentre } from '../../../../../../shared/squareCentre/squareCentre';
+import { CROSS, TICK } from './MoveMark.constants';
 import './MoveMark.css';
-
-const TICK = 'M4 8.5 7 11.5 12 5';
-const CROSS = 'M5 5 11 11M11 5 5 11';
 
 type MoveMarkProps = { square: string; correct: boolean };
 
