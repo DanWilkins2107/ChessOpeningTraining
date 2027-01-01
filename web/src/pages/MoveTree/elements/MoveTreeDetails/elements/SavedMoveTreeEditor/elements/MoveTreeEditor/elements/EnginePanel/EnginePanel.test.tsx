@@ -84,15 +84,17 @@ it('says so when Stockfish fails', () => {
 });
 
 it('shows download progress until the engine has loaded', () => {
-  renderEnginePanel({ loaded: false, searching: true, lines: [] });
+  renderEnginePanel({ downloadPercent: 63, searching: true, lines: [] });
 
+  expect(screen.getByText('63%')).toBeInTheDocument();
+  expect(downloading()).toHaveAttribute('value', '63');
   expect(downloading()).toHaveAccessibleName('Downloading engine');
   expect(loading()).not.toBeInTheDocument();
   expect(gameOver()).not.toBeInTheDocument();
 });
 
 it('shows a skeleton while a loaded engine searches for the first line', () => {
-  renderEnginePanel({ loaded: true, searching: true, lines: [] });
+  renderEnginePanel({ downloadPercent: null, searching: true, lines: [] });
 
   expect(loading()).toHaveAccessibleName('Loading the score');
   expect(downloading()).not.toBeInTheDocument();
