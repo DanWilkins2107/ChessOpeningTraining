@@ -10,7 +10,7 @@ import {
 import { CONFLICT } from '../../../../../../../../../../shared/postgresErrorCodes/postgresErrorCodes.constants';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditorState } from '../../shared/EditorState/EditorState';
-import { AUTOSAVE_DELAY_MS } from './elements/useAutosave/useAutosave.constants';
+import { AUTOSAVE_DELAY_MS } from './elements/useAutosave/elements/createAutosave/createAutosave.constants';
 import { useEditorState } from './useEditorState';
 
 beforeEach(() => {
