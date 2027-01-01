@@ -11,14 +11,13 @@ describe('WhySection', () => {
     const { container } = render(
       <WhySection
         patterns={[
-          pattern(
-            'Learn Openings',
-            'Take the centre.',
-            'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-            'e4',
-            'e4',
-            ['d5'],
-          ),
+          pattern({
+            name: 'Learn Openings',
+            text: 'Take the centre.',
+            fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+            moves: ['e4'],
+            attackedSquares: ['d5'],
+          }),
         ]}
       >
         <p>Text for this level.</p>
