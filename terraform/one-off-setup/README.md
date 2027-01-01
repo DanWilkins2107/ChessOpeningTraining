@@ -2,7 +2,7 @@
 
 Run from a PC, to make what the main setup needs: its state bucket and keys, its Cloudflare tokens, and their GitHub secrets.
 
-**Run it before?** Use the same checkout. If you used the old folder, move `terraform/state-setup/terraform.tfstate` into `terraform/one-off-setup/` first. Stop if the state file is missing or both folders have one. Without the original state, Terraform would try to make everything again.
+**Run it before?** Use the same checkout, and stop if `terraform.tfstate` is missing from this folder. Without it, Terraform would try to make everything again.
 
 1. Turn on R2 in the Cloudflare dashboard.
 2. Install Terraform 1.17.3, and run `gh auth login` as a repo admin.
