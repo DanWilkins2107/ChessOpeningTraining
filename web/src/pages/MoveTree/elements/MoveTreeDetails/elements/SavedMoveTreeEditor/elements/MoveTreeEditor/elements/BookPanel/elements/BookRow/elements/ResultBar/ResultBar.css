@@ -1,6 +1,5 @@
 .result-bar {
   display: flex;
-  /* Takes the width the table has left, so its labels can't widen the table. */
   contain: inline-size;
   overflow: hidden;
   height: 1.1rem;
@@ -17,7 +16,6 @@
   text-align: center;
 }
 
-/* Lets a label too wide for its slice wrap out of sight, instead of being cut. */
 .result-bar > span::before {
   content: '';
   display: inline-block;

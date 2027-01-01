@@ -1,6 +1,3 @@
-/* Turnstile's flexible widget is this tall and never narrower than 300px. Every
-   state matches it, so the submit button never moves. On a small phone,
-   centring it in the form's column spills it evenly into the card's padding. */
 .captcha {
   position: relative;
   isolation: isolate;
@@ -15,7 +12,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* Stays behind the widget, whose frame is blank for a moment after it loads. */
 .captcha-backdrop {
   position: absolute;
   inset: 0;

@@ -1,9 +1,7 @@
 .closing-section {
   margin-top: calc(2 * var(--gap-xl));
-  /* Down to the bottom of the page, past the page frame's padding. */
   margin-bottom: calc(-1 * var(--gap-xl));
   padding-top: calc(3 * var(--gap-xl));
-  /* Paints edge to edge without making the page scroll sideways. */
   border-image: conic-gradient(var(--accent) 0 0) fill 0 / 0 / 0 100vw;
   color: var(--surface-raised);
   text-align: center;
@@ -49,7 +47,6 @@
 .closing-section-pieces img {
   display: block;
   width: min(12.5%, 6.5rem);
-  /* Starts just below the bottom of the page. */
   transform: translateY(calc(100% + var(--space-below)));
 }
 

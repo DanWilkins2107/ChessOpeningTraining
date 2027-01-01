@@ -1,9 +1,5 @@
-/* The only file allowed to hold colour literals:
-   web/meta/paletteGate/paletteGate.ts exempts this path by name, so
-   move or rename it and that gate must change too.
-   The auth emails (supabase/templates/layout.html and bodies/) can't use
-   CSS variables, so they copy these colours, radii and font as literals:
-   change one, change both. */
+/* Keep in sync with web/meta/paletteGate/paletteGate.ts */
+/* Keep in sync with supabase/templates/layout.html */
 
 :root {
   --surface-page: #f7f9fc;
@@ -63,7 +59,6 @@
   --shadow-raised: 0 10px 24px rgb(31 41 55 / 14%);
 
   --content-width: 64rem;
-  /* Fixed, so a page can size itself to the screen below it. */
   --header-height: 3.5rem;
 }
 
@@ -106,8 +101,6 @@ a {
   color: var(--accent);
 }
 
-/* :where keeps this at the specificity of plain `a`, so one class can set a
-   link's colour without having to restate it for hover. */
 a:where(:hover) {
   color: var(--accent-hover);
 }
