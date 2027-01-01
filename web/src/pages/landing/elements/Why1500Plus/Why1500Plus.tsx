@@ -51,14 +51,13 @@ export function Why1500Plus() {
       <div className="why-new-to-chess-text">
         <h2>Why use ChessTrees?</h2>
         <p>
-          When your openings become more complex, it&rsquo;s hard to remember
-          what move applies to what response from your opponent.
+          You know your opening lines. But when your opponent plays something
+          unexpected, can you spot a winning tactic or find a new plan?
         </p>
         <p>
-          ChessTrees deals with this by training you both against your own
-          responses but also against what your opponent is going to play, so you
-          have a clear picture of what is in your preparation and what
-          isn&rsquo;t.
+          With ChessTrees, you practise against different replies and learn when
+          to sacrifice a bishop to draw the king out or push a pawn to create a
+          weakness in the middlegame.
         </p>
       </div>
       <PatternsDemo patterns={LESSONS} />
