@@ -9,7 +9,6 @@
   box-shadow: var(--shadow-raised);
 }
 
-/* Room for a caption that wraps, so the page doesn't move between patterns. */
 .patterns-demo figcaption {
   min-height: 4.5rem;
   margin-top: var(--gap-md);
