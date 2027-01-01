@@ -112,46 +112,43 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     side: Side.Black,
     levels: ['800_to_1500', 'over_1500'],
     moves: parsePgn(`
-      1. e4
-      c6 {Get ready to play d5. If White takes there, you can take back with
-        this pawn and still have a pawn in the centre.}
-      2. d4
-      d5 {Attack the pawn on e4, so White has to decide what to do with it.}
-      3. Nc3
-        (3. e5
-        Bf5 {White pushed past, so the centre is blocked. Bring your bishop out
-          now, before you play e6.}
-        4. Nf3
-        e6 {Support your d5 pawn and let your other bishop out. Your first
-          bishop is already outside the pawns.}
-        5. Be2
-        c5 {Attack the d4 pawn, which holds up White's pawn on e5. This is your
-          main plan when White pushes e5.}
-        6. O-O
-        Nc6 {Bring your knight out and attack d4 a second time.})
-        (3. exd5
-        cxd5 {Take back with the c-pawn. This is why you played c6: you still
-          have a pawn in the centre.}
-        4. Bd3
-        Nc6 {Bring your knight out and attack d4. White's bishop is blocking the
-          queen from defending it.}
-        5. c3
-        Nf6 {Bring your other knight out. It helps control e4 and gets you
-          closer to castling.}
-        6. Bf4
-        Bg4 {Bring your bishop out and attack the queen. Do this before you play
-          e6, or your own pawn would shut the bishop in.})
-      3... dxe4 {White defended the pawn, so trade it off. Now White has only
-        one pawn in the centre.}
-      4. Nxe4
-      Bf5 {Bring your bishop out and attack the knight. Do this before you play
-        e6, or your own pawn would shut the bishop in.}
-      5. Ng3
-      Bg6 {The knight attacked your bishop, so step back. It's safe here and
-        still points down the same diagonal.}
-      6. Nf3
-      Nd7 {Stop White's knight from jumping to e5, where it would attack your
-        bishop. This knight also backs up your other one when it comes to f6.}
+      1. e4 {White's most common first move, and the move you'll face the
+        most.}
+      c6 {We play the Caro-Kann. We want to play d5 and be able to take back
+        with our c-pawn if White captures.}
+      2. d4 {White takes control of the centre with two pawns.}
+      d5 {We challenge White's centre by attacking the e4 pawn.}
+      3. Nc3 {White develops a knight and defends e4.}
+        (3. e5 {This is the Advance Variation. White gains space and stops us
+          developing our knight to f6.}
+        Bf5 {We develop our bishop now because playing e6 first would block it
+          in.}
+        4. Nf3 {White develops a knight and defends d4.}
+        e6 {We support our d5 pawn and open the diagonal for our other bishop.}
+        5. Be2 {White makes room to castle.}
+        c5 {We attack the d4 pawn because it's defending White's pawn on e5.}
+        6. O-O {White castles to get their king to safety.}
+        Nc6 {We develop our knight and put more pressure on d4.})
+        (3. exd5 {White takes on d5. This is the Exchange Variation.}
+        cxd5 {This is why we played c6. We take back with our c-pawn and keep
+          a pawn in the centre.}
+        4. Bd3 {White develops a bishop and targets h7.}
+        Nc6 {We attack d4. White's bishop on d3 blocks their queen from
+          defending it.}
+        5. c3 {White defends d4 with a pawn.}
+        Nf6 {We develop our knight and defend h7.}
+        6. Bf4 {White develops their other bishop and controls the e5 square.}
+        Bg4 {We develop our bishop with an attack on White's queen.})
+      3... dxe4 {We take on e4 to leave White with just one pawn in the
+        centre.}
+      4. Nxe4 {White takes back with the knight.}
+      Bf5 {We develop our bishop with an attack on the knight.}
+      5. Ng3 {White moves the knight out of danger and attacks our bishop.}
+      Bg6 {We retreat to g6 so our bishop still controls the same diagonal.}
+      6. Nf3 {White develops a knight and can now play Ne5 to attack our
+        bishop.}
+      Nd7 {We cover e5 with our knight so we can take theirs if it lands
+        there.}
     `),
   },
 ];
