@@ -17,7 +17,7 @@ export function MoveTreeMenu({
   editJustClosed,
   startEdit,
 }: MoveTreeMenuProps) {
-  const [settings, setSettings] = useState<'open' | 'closed'>();
+  const [settingsDialog, setSettingsDialog] = useState<'open' | 'closed'>();
   // TODO 3ef942d8 2027-02-25: load and save these with the move tree.
   const [movesToTrain, setMovesToTrain] = useState({
     yourMoves: true,
@@ -29,7 +29,7 @@ export function MoveTreeMenu({
     <>
       <RowMenu
         name={name}
-        lastClosed={settings === 'closed' ? 'settings' : lastClosedEdit}
+        lastClosed={settingsDialog === 'closed' ? 'settings' : lastClosedEdit}
         actions={[
           {
             label: 'Rename',
@@ -39,7 +39,7 @@ export function MoveTreeMenu({
           {
             label: 'More settings',
             icon: <GearIcon />,
-            onClick: () => setSettings('open'),
+            onClick: () => setSettingsDialog('open'),
           },
           {
             label: 'Delete',
@@ -49,12 +49,12 @@ export function MoveTreeMenu({
           },
         ]}
       />
-      {settings === 'open' && (
+      {settingsDialog === 'open' && (
         <MoreSettingsDialog
           name={name}
           movesToTrain={movesToTrain}
           onMovesToTrainChange={setMovesToTrain}
-          onClose={() => setSettings('closed')}
+          onClose={() => setSettingsDialog('closed')}
         />
       )}
     </>
