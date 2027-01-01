@@ -45,32 +45,21 @@ const LESSONS = [
   ),
 ];
 
-// Three wordings to choose between, picked with ?option=1, 2 or 3.
-const OPTIONS = [
-  [
-    'When your openings become more complex, it’s hard to remember which move answers which reply. Then the opening ends, and you still need a plan.',
-    'ChessTrees trains you on your own moves and your opponent’s, along with the sacrifices and pawn breaks that follow, so you have a clear picture of what you know and what you don’t.',
-  ],
-  [
-    'At this level, knowing your openings isn’t enough. You need to punish mistakes, and know what to do once the opening is over.',
-    'ChessTrees trains all three: the lines you play, the tactics that punish a wrong reply, and the plans that carry you through the middlegame.',
-  ],
-  [
-    'Your opponent plays a move you’ve never seen. Is it a mistake you can punish, or do you need a new plan?',
-    'ChessTrees helps you tell the difference. Practise your lines, the sacrifices that drag a king into the open, and the pawn breaks that leave a weakness behind.',
-  ],
-];
-
 export function Why1500Plus() {
-  const option = new URLSearchParams(location.search).get('option') ?? '1';
-  const paragraphs = OPTIONS[Number(option) - 1] ?? OPTIONS[0];
   return (
     <div className="why-new-to-chess">
       <div className="why-new-to-chess-text">
         <h2>Why use ChessTrees?</h2>
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <p>
+          When your openings become more complex, it’s hard to remember which
+          move answers which reply. ChessTrees helps with this by allowing you
+          to train both your moves and your opponent’s, so you understand the
+          position from both sides.
+        </p>
+        <p>
+          You’ll also practise the sacrifices and pawn breaks each position
+          leads to, so you can punish a mistake and always have a plan.
+        </p>
       </div>
       <PatternsDemo patterns={LESSONS} />
     </div>
