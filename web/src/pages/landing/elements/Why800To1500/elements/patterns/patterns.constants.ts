@@ -1,6 +1,6 @@
 import { pattern } from '../../../../shared/pattern/pattern';
 
-export const INTERMEDIATE_PATTERNS = [
+export const PATTERNS_800_TO_1500 = [
   pattern(
     'Learn Openings',
     'The French Defence, Advance Variation: White plays a3 to prepare b4.',

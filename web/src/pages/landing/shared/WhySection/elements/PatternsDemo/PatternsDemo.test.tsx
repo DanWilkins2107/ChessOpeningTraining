@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { wait } from '../../../../../../tests-shared/playBoard';
 import { setReducedMotion } from '../../../../../../tests-shared/setReducedMotion';
-import { INTERMEDIATE_PATTERNS } from '../../../../elements/Why800To1500/elements/patterns/patterns.constants';
+import { PATTERNS_800_TO_1500 } from '../../../../elements/Why800To1500/elements/patterns/patterns.constants';
 import { NEW_TO_CHESS_PATTERNS } from '../../../../elements/WhyNewToChess/elements/patterns/patterns.constants';
 import { PatternsDemo } from './PatternsDemo';
 
@@ -82,7 +82,7 @@ it('stays on the first pattern, played, with reduced motion', () => {
 
 it('holds the Greek Gift on h7 before continuing to mate', () => {
   // Given the tactics lesson
-  render(<PatternsDemo patterns={[INTERMEDIATE_PATTERNS[1]]} />);
+  render(<PatternsDemo patterns={[PATTERNS_800_TO_1500[1]]} />);
   wait(1100);
 
   // When the bishop checks on h7
@@ -101,7 +101,7 @@ it('holds the Greek Gift on h7 before continuing to mate', () => {
 
 it('holds the completed French Defence with reduced motion', () => {
   setReducedMotion(true);
-  render(<PatternsDemo patterns={INTERMEDIATE_PATTERNS} />);
+  render(<PatternsDemo patterns={PATTERNS_800_TO_1500} />);
 
   wait(10_000);
 
