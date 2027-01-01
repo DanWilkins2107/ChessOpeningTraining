@@ -5,7 +5,7 @@ import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
 import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
-import { GearIcon } from './elements/GearIcon/GearIcon';
+import { GearIcon } from '../../../../../../../../../../shared/GearIcon/GearIcon';
 import { IconButton } from '../../../../../../../../../../shared/IconButton/IconButton';
 import { ToggleSwitch } from '../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
 import './EnginePanel.css';
