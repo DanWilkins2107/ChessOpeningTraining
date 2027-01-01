@@ -44,7 +44,7 @@ export function EditStartPositionDialog({
           titleId={titleId}
           side={side}
           startPosition={startPosition}
-          cameBack={review === 'closed'}
+          returnedFromReview={review === 'closed'}
           onCancel={close}
           onUpdate={() => setReview('open')}
         />

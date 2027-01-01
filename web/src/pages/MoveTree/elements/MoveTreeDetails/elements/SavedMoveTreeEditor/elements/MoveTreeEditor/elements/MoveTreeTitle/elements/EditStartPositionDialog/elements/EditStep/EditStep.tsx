@@ -16,8 +16,7 @@ type EditStepProps = {
   titleId: string;
   side: Side;
   startPosition: ReturnType<typeof useStartPosition>;
-  // Whether this is a return from the review.
-  cameBack: boolean;
+  returnedFromReview: boolean;
   onCancel: () => void;
   onUpdate: () => void;
 };
@@ -27,12 +26,12 @@ export function EditStep({
   titleId,
   side,
   startPosition,
-  cameBack,
+  returnedFromReview,
   onCancel,
   onUpdate,
 }: EditStepProps) {
   const fenInput = useRef<HTMLInputElement>(null);
-  const updateButton = useRefocus(cameBack);
+  const updateButton = useRefocus(returnedFromReview);
   const { option, fen, shownFen, problem } = startPosition;
   const settingUp = option === 'setup';
 

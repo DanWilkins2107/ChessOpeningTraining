@@ -14,7 +14,7 @@ describe('EditStep', () => {
         titleId="title"
         side="white"
         startPosition={result.current}
-        cameBack={false}
+        returnedFromReview={false}
         onCancel={() => {}}
         onUpdate={() => {}}
       />,
