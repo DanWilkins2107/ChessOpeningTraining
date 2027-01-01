@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router-dom';
 import { AccountRow } from '../../../../shared/AccountRow/AccountRow';
 import './AccountLinkRow.css';
 
@@ -17,20 +18,22 @@ export function AccountLinkRow({
 }: AccountLinkRowProps) {
   const valueId = useId();
   return (
-    <AccountRow
-      to={to}
-      aria-label={action}
-      aria-describedby={value === undefined ? undefined : valueId}
-    >
-      <span>{label}</span>
-      {value !== undefined && (
-        <span id={valueId} className="account-link-row-value">
-          {value}
+    <AccountRow>
+      <Link
+        to={to}
+        aria-label={action}
+        aria-describedby={value === undefined ? undefined : valueId}
+      >
+        <span>{label}</span>
+        {value !== undefined && (
+          <span id={valueId} className="account-link-row-value">
+            {value}
+          </span>
+        )}
+        <span className="account-link-row-chevron" aria-hidden>
+          ›
         </span>
-      )}
-      <span className="account-link-row-chevron" aria-hidden>
-        ›
-      </span>
+      </Link>
     </AccountRow>
   );
 }

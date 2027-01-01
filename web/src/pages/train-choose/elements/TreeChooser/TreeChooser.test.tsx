@@ -185,3 +185,48 @@ it('sends a user with no move trees to their move trees page', () => {
   // Then their move trees page opens
   expect(router.state.location.pathname).toBe('/move-trees');
 });
+
+it.each(['Select all', 'All of Sicilian'])(
+  'includes undrawn trees when choosing %s',
+  (action) => {
+    const trees = Array.from({ length: 42 }, (_, i) =>
+      buildMoveTreeSummary({
+        id: String(i),
+        name: 'Line ' + i,
+        folder_id: i < 21 ? 'sicilian' : null,
+      }),
+    );
+    const { router } = renderChooser({
+      folders: [filedFolder],
+      move_trees: trees,
+    });
+    expect(screen.queryByText('Line 20')).toBeNull();
+    expect(screen.queryByText('Line 41')).toBeNull();
+    fireEvent.click(
+      action === 'Select all' ? pageButton(action) : chooserBox(action),
+    );
+    fireEvent.click(pageButton('Start training'));
+    expect(router.state.location.state).toEqual({
+      chosenMoveTreeIds: trees
+        .slice(0, action === 'Select all' ? 42 : 21)
+        .map(({ id }) => id),
+    });
+  },
+);
+
+it('focuses the first new tree after each Show more', () => {
+  // Given two more batches to show, the last of which removes the button
+  renderChooser({
+    folders: [],
+    move_trees: Array.from({ length: 41 }, (_, i) =>
+      buildMoveTreeSummary({ id: String(i), name: 'Line ' + i }),
+    ),
+  });
+
+  // When each is shown, then its first tree has focus
+  fireEvent.click(pageButton('Show more (20 of 41 shown)'));
+  expect(chooserBox(/Line 20/)).toHaveFocus();
+  fireEvent.click(pageButton('Show more (40 of 41 shown)'));
+  expect(screen.queryByText(/Show more/)).toBeNull();
+  expect(chooserBox(/Line 40/)).toHaveFocus();
+});
