@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from 'react';
+import { useRef } from 'react';
 import { Navigate } from 'react-router-dom';
 import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersReducedMotion';
 import { useUser } from '../../shared/useUser/useUser';
@@ -9,15 +9,9 @@ import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
 import { TrainSection } from './elements/TrainSection/TrainSection';
-import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
-import { WhyUnder800 } from './elements/WhyUnder800/WhyUnder800';
+import { WHY_SECTIONS } from './page.constants';
 import type { RatingLevel } from './router.constants';
 import './page.css';
-
-const WHY_SECTIONS: Partial<Record<string, ReactNode>> = {
-  '/new-to-chess': <WhyNewToChess />,
-  '/under-800': <WhyUnder800 />,
-};
 
 export function Landing({ level }: { level?: RatingLevel }) {
   const user = useUser();
@@ -25,6 +19,8 @@ export function Landing({ level }: { level?: RatingLevel }) {
 
   if (user === undefined) return null;
   if (user) return <Navigate to={MOVE_TREES_ROUTE_PATH} replace />;
+
+  const WhyForLevel = level && WHY_SECTIONS[level.path];
 
   const scrollToWhy = () =>
     whySection.current?.scrollIntoView({
@@ -36,7 +32,9 @@ export function Landing({ level }: { level?: RatingLevel }) {
       <TopSection />
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
-        {(level && WHY_SECTIONS[level.path]) ?? (
+        {WhyForLevel ? (
+          <WhyForLevel />
+        ) : (
           // TODO b78f8c3e 2027-02-25: replace with the real "Why" section.
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
