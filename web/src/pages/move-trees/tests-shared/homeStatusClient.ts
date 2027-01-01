@@ -9,7 +9,7 @@ import { trainingProgressQuery } from '../elements/HomeStatus/shared/trainingPro
 /** A client that has already loaded the user, today's test and last training. */
 export function homeStatusClient(
   test: DailyTestState,
-  lastTrained: { day: string; moves_trained: number } | null = null,
+  lastTrainingDay: { day: string; moves_trained: number } | null = null,
 ) {
   const client = createQueryClient();
   const user = buildUser();
@@ -18,7 +18,7 @@ export function homeStatusClient(
   client.setQueryData(dailyTestQuery(user.id, today).queryKey, test);
   client.setQueryData(
     trainingProgressQuery(user.id, today).queryKey,
-    lastTrained,
+    lastTrainingDay,
   );
   return client;
 }

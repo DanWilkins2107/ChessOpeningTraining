@@ -51,11 +51,11 @@ it.each([
     { day: EARLIER_DAY, moves_trained: 12 },
   ],
   ["You've not trained any moves today", null],
-])('says "%s" once the test is done', (heading, lastTrained) => {
+])('says "%s" once the test is done', (heading, lastTrainingDay) => {
   // Given a user who finished today's test
 
   // When the card renders
-  renderCard(DONE, lastTrained);
+  renderCard(DONE, lastTrainingDay);
 
   // Then it counts only today's moves and links to Training
   expect(screen.getByRole('region', { name: heading })).toHaveClass(
