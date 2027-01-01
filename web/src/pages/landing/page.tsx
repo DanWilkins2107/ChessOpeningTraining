@@ -8,6 +8,7 @@ import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
 import { TrainSection } from './elements/TrainSection/TrainSection';
+import { Why800To1500 } from './elements/Why800To1500/Why800To1500';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import type { RatingLevel } from './router.constants';
 import './page.css';
@@ -31,6 +32,8 @@ export function Landing({ level }: { level?: RatingLevel }) {
       <section ref={whySection} className="landing-section">
         {level?.path === '/new-to-chess' ? (
           <WhyNewToChess />
+        ) : level?.path === '/800-1500' ? (
+          <Why800To1500 />
         ) : (
           // TODO b78f8c3e 2027-02-25: replace with the real "Why" section.
           <SectionPlaceholder section="Why should you use ___" level={level} />

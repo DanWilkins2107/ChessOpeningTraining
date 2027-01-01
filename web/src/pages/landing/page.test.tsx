@@ -15,9 +15,9 @@ const followLink = (name: string) =>
 
 it.each([
   { path: '/', version: 'general' },
-  ...RATING_LEVELS.filter(({ path }) => path !== '/new-to-chess').map(
-    ({ path, label }) => ({ path, version: label }),
-  ),
+  ...RATING_LEVELS.filter(
+    ({ path }) => path !== '/new-to-chess' && path !== '/800-1500',
+  ).map(({ path, label }) => ({ path, version: label })),
 ])(
   'shows a signed-out visitor the $version version at $path',
   async ({ path, version }) => {
@@ -35,6 +35,18 @@ it.each([
     ]);
   },
 );
+
+it('shows the 800-1500 lessons instead of a placeholder', async () => {
+  await renderSettledAt('/800-1500');
+
+  expect(
+    screen.getByText(
+      /full opening lines, as well as the checkmates and endgames that finish them/,
+    ),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/French Defence/)).toBeInTheDocument();
+  expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
+});
 
 it('shows a visitor new to chess their own "Why" section', async () => {
   // Given a signed-out visitor
