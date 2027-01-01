@@ -3,18 +3,18 @@
 exports[`SaveLockCard > matches snapshot when conflict 1`] = `
 <div>
   <div
-    class="save-lock"
+    class="save-alert"
   >
     <div
-      class="save-lock-card"
+      class="save-alert-card"
       role="alert"
     >
       <span
-        class="save-lock-badge"
+        class="save-alert-badge"
       >
         <svg
           aria-hidden="true"
-          class="save-lock-icon"
+          class="save-alert-icon"
           viewBox="0 0 24 24"
         >
           <path
@@ -30,17 +30,17 @@ exports[`SaveLockCard > matches snapshot when conflict 1`] = `
         </svg>
       </span>
       <h2
-        class="save-lock-heading"
+        class="save-alert-heading"
       >
         Edited somewhere else
       </h2>
       <p
-        class="save-lock-message"
+        class="save-alert-message"
       >
         This move tree was changed in another tab or device. Keeping your version replaces those changes.
       </p>
       <div
-        class="save-lock-actions"
+        class="save-alert-actions"
       >
         <button
           class="button"
@@ -64,18 +64,18 @@ exports[`SaveLockCard > matches snapshot when conflict 1`] = `
 exports[`SaveLockCard > matches snapshot when failed 1`] = `
 <div>
   <div
-    class="save-lock"
+    class="save-alert"
   >
     <div
-      class="save-lock-card"
+      class="save-alert-card"
       role="alert"
     >
       <span
-        class="save-lock-badge"
+        class="save-alert-badge"
       >
         <svg
           aria-hidden="true"
-          class="save-lock-icon"
+          class="save-alert-icon"
           viewBox="0 0 24 24"
         >
           <path
@@ -87,17 +87,17 @@ exports[`SaveLockCard > matches snapshot when failed 1`] = `
         </svg>
       </span>
       <h2
-        class="save-lock-heading"
+        class="save-alert-heading"
       >
         Can't save right now
       </h2>
       <p
-        class="save-lock-message"
+        class="save-alert-message"
       >
         You may be offline. Your latest changes are still here, so keep this page open and try again.
       </p>
       <div
-        class="save-lock-actions"
+        class="save-alert-actions"
       >
         <button
           aria-disabled="false"

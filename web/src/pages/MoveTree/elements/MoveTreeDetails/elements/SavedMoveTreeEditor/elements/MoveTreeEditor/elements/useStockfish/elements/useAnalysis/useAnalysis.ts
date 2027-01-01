@@ -39,6 +39,7 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
 
   return {
     failed,
+    loaded: found !== null,
     searching: search !== null && finished !== search && !failed,
     // Lines found for an earlier search are out of date.
     lines: found?.search === search ? found.lines : NO_LINES,
