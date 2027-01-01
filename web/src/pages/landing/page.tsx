@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { Navigate } from 'react-router-dom';
 import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersReducedMotion';
 import { useUser } from '../../shared/useUser/useUser';
@@ -12,6 +12,11 @@ import { Why800To1500 } from './elements/Why800To1500/Why800To1500';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import type { RatingLevel } from './router.constants';
 import './page.css';
+
+const WHY_SECTIONS: Partial<Record<string, ReactNode>> = {
+  '/new-to-chess': <WhyNewToChess />,
+  '/800-1500': <Why800To1500 />,
+};
 
 export function Landing({ level }: { level?: RatingLevel }) {
   const user = useUser();
@@ -30,11 +35,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
       <TopSection />
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
-        {level?.path === '/new-to-chess' ? (
-          <WhyNewToChess />
-        ) : level?.path === '/800-1500' ? (
-          <Why800To1500 />
-        ) : (
+        {(level && WHY_SECTIONS[level.path]) ?? (
           // TODO b78f8c3e 2027-02-25: replace with the real "Why" section.
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
