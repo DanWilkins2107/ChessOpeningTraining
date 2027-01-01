@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import type { Piece } from '../../../../../../../../../../../../shared/pieces/pieces.constants';
-
-const DRAG_THRESHOLD_PX = 4;
+import { DRAG_THRESHOLD_PX } from './useSetupDrag.constants';
 
 type Held = { piece: Piece; from?: string };
 

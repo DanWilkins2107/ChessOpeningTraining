@@ -1,12 +1,7 @@
 import { useId } from 'react';
 import { PawnTile } from '../../../../../../../../../../../../shared/PawnTile/PawnTile';
-import { Side } from '../../../../../../../../../../../../shared/Side/Side';
+import { TURNS } from './TurnPicker.constants';
 import './TurnPicker.css';
-
-const TURNS = [
-  { value: 'w', label: 'White moves next', side: Side.White },
-  { value: 'b', label: 'Black moves next', side: Side.Black },
-];
 
 type TurnPickerProps = {
   // As in a FEN: 'w' or 'b'.
