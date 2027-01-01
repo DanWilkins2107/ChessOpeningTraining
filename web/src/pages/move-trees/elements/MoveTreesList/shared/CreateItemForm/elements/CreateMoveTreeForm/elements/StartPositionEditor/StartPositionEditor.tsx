@@ -7,6 +7,8 @@ import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { PiecePalette } from './elements/PiecePalette/PiecePalette';
 import { STANDARD_FEN } from '../../shared/standardFen/standardFen.constants';
 import { usePieceSetup } from './elements/usePieceSetup/usePieceSetup';
+import { TurnPicker } from './elements/TurnPicker/TurnPicker';
+import { CastlingPicker } from './elements/CastlingPicker/CastlingPicker';
 import './StartPositionEditor.css';
 
 type StartPositionEditorProps = {
@@ -29,8 +31,9 @@ export function StartPositionEditor({
     piece,
   }));
 
+  const [board, turn, rights] = fen.split(' ');
+
   function clearBoard() {
-    const turn = fen.split(' ')[1];
     setup.changePosition(`8/8/8/8/8/8/8/8 ${turn} - - 0 1`);
   }
 
@@ -73,6 +76,18 @@ export function StartPositionEditor({
         >
           Reset
         </button>
+      </div>
+      <div className="start-position-editor-rules">
+        <TurnPicker
+          turn={turn}
+          onChange={(next) => onChange(`${board} ${next} ${rights} - 0 1`)}
+        />
+        <CastlingPicker
+          fen={fen}
+          onChange={(next) =>
+            onChange(`${board} ${turn} ${next.join('') || '-'} - 0 1`)
+          }
+        />
       </div>
     </section>
   );

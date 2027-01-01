@@ -836,6 +836,137 @@ exports[`StartPositionEditor > matches snapshot 1`] = `
         Reset
       </button>
     </div>
+    <div
+      class="start-position-editor-rules"
+    >
+      <fieldset
+        class="turn-picker"
+      >
+        <legend
+          class="turn-picker-legend"
+        >
+          Next to move
+        </legend>
+        <label
+          class="turn-picker-option"
+        >
+          <input
+            aria-label="White moves next"
+            checked=""
+            class="turn-picker-radio"
+            name="_r_1_"
+            type="radio"
+          />
+          <span
+            class="pawn-tile pawn-tile-bare"
+          >
+            <img
+              alt="white pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/wP.svg"
+            />
+          </span>
+        </label>
+        <label
+          class="turn-picker-option"
+        >
+          <input
+            aria-label="Black moves next"
+            class="turn-picker-radio"
+            name="_r_1_"
+            type="radio"
+          />
+          <span
+            class="pawn-tile pawn-tile-bare"
+          >
+            <img
+              alt="black pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/bP.svg"
+            />
+          </span>
+        </label>
+      </fieldset>
+      <fieldset
+        class="castling-picker"
+      >
+        <legend
+          class="castling-picker-legend"
+        >
+          Castling allowed
+        </legend>
+        <div
+          class="castling-picker-row"
+        >
+          <span
+            class="pawn-tile pawn-tile-bare"
+          >
+            <img
+              alt="white pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/wP.svg"
+            />
+          </span>
+          <label
+            class="castling-picker-option"
+          >
+            <input
+              aria-label="White kingside"
+              class="castling-picker-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            Kingside
+          </label>
+          <label
+            class="castling-picker-option"
+          >
+            <input
+              aria-label="White queenside"
+              class="castling-picker-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            Queenside
+          </label>
+        </div>
+        <div
+          class="castling-picker-row"
+        >
+          <span
+            class="pawn-tile pawn-tile-bare"
+          >
+            <img
+              alt="black pawn"
+              class="pawn-tile-icon"
+              src="/src/shared/pieces/bP.svg"
+            />
+          </span>
+          <label
+            class="castling-picker-option"
+          >
+            <input
+              aria-label="Black kingside"
+              class="castling-picker-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            Kingside
+          </label>
+          <label
+            class="castling-picker-option"
+          >
+            <input
+              aria-label="Black queenside"
+              class="castling-picker-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            Queenside
+          </label>
+        </div>
+      </fieldset>
+    </div>
   </section>
 </div>
 `;

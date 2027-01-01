@@ -1,0 +1,41 @@
+.turn-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* Floated, so it sits in the row with the options */
+.turn-picker-legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+
+.turn-picker-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  height: var(--size-md);
+  cursor: pointer;
+}
+
+.turn-picker-radio {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+@container (width >= 22rem) {
+  .turn-picker {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+
+  .turn-picker-legend {
+    float: none;
+  }
+}
