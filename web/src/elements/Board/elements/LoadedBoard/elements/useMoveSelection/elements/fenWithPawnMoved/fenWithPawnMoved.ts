@@ -1,7 +1,7 @@
 import { Chess } from 'chess.ts';
 import type { Color } from 'chess.ts';
 
-export const pawnMoved = (
+export const fenWithPawnMoved = (
   position: string,
   from: string,
   to: string,

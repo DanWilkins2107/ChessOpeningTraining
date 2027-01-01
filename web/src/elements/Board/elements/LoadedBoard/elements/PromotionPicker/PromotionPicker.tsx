@@ -1,7 +1,7 @@
 import './PromotionPicker.css';
 import type { Color, PieceSymbol } from 'chess.ts';
 import { PIECES } from '../../../../../../shared/pieces/pieces.constants';
-import { CHOICES } from './PromotionPicker.constants';
+import { PROMOTION_CHOICES } from './PromotionPicker.constants';
 
 type PromotionPickerProps = {
   color: Color;
@@ -26,7 +26,7 @@ export function PromotionPicker({
     >
       <div className="promotion-picker-backdrop" onClick={onCancel} />
       <div className="promotion-picker-bar">
-        {CHOICES.map(({ piece, name }, index) => (
+        {PROMOTION_CHOICES.map(({ piece, name }, index) => (
           <button
             key={piece}
             type="button"

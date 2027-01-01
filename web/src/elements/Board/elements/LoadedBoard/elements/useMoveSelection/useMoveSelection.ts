@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Color, Move, PartialMove, PieceSymbol } from 'chess.ts';
-import { pawnMoved } from './elements/pawnMoved/pawnMoved';
+import { fenWithPawnMoved } from './elements/fenWithPawnMoved/fenWithPawnMoved';
 import { selectionAt } from './elements/selectionAt/selectionAt';
 
 type Selection = { position: string; square: string; moves: Move[] };
@@ -36,7 +36,7 @@ export function useMoveSelection(
         from,
         to,
         color,
-        shown: pawnMoved(position, from, to, color),
+        shown: fenWithPawnMoved(position, from, to, color),
       });
       return;
     }

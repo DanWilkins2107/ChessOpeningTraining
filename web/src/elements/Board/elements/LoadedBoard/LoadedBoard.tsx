@@ -42,18 +42,20 @@ export function LoadedBoard({
     pickUp,
     drop: choose,
   });
-  const board: { className: string; pointers: Partial<typeof pointerProps> } =
-    onMove
-      ? { className: 'board board-interactive', pointers: pointerProps }
-      : { className: 'board', pointers: {} };
+  const boardInteraction: {
+    className: string;
+    pointerHandlers: Partial<typeof pointerProps>;
+  } = onMove
+    ? { className: 'board board-interactive', pointerHandlers: pointerProps }
+    : { className: 'board', pointerHandlers: {} };
 
   return (
     <div
-      className={board.className}
-      onPointerDown={board.pointers.onPointerDown}
-      onPointerMove={board.pointers.onPointerMove}
-      onPointerUp={board.pointers.onPointerUp}
-      onPointerCancel={board.pointers.onPointerCancel}
+      className={boardInteraction.className}
+      onPointerDown={boardInteraction.pointerHandlers.onPointerDown}
+      onPointerMove={boardInteraction.pointerHandlers.onPointerMove}
+      onPointerUp={boardInteraction.pointerHandlers.onPointerUp}
+      onPointerCancel={boardInteraction.pointerHandlers.onPointerCancel}
     >
       <BoardSquares
         files={files}
