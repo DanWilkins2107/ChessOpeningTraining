@@ -113,11 +113,7 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
       Nf6 {Now we block the queen's path again, this time with the knight.}
       5. g4 {White wants to play g5 next, to chase our knight away and threaten
         checkmate on f7 again.}
-        (5. Ne2 {White's calmer option is to bring out a knight, which also
-          keeps our knight out of d4.}
-        Bg7 {We fill the gap that g6 left and get ready to castle. The threat is
-          over, and White's early queen has gained nothing.})
-      5... Nd4 {We attack the queen before White can play g5. Our knight also
+      Nd4 {We attack the queen before White can play g5. Our knight also
         eyes c2, where it would attack the king and rook together.}
       6. Qd1 {The queen goes all the way home to protect c2.}
       d5 {We hit back in the centre. Our pawn attacks the bishop, and our own
