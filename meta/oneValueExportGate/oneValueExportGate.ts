@@ -1,24 +1,15 @@
 import ts from 'typescript';
-
-// Constants files group related values; test helpers and meta gates export
-// several functions by design.
-const CONSTANTS = /\.constants\.ts$/;
-const META = /^((web|supabase)\/)?meta\//;
-const TEST_HELPER_FOLDER = 'tests-shared';
+import { boundNames, hasModifier } from '../shared/declarations/declarations';
+import { mayHoldSeveralValues } from '../shared/mayHoldSeveralValues/mayHoldSeveralValues';
 
 export function oneValueExportProblems(file: string, text: string): string[] {
-  if (isExempt(file)) return [];
+  if (mayHoldSeveralValues(file)) return [];
   const names = valueExports(file, text);
   if (names.length < 2) return [];
   return [
     ` exports ${names.join(', ')} — split it so each file exports one value (type exports are fine)`,
   ];
 }
-
-const isExempt = (file: string) =>
-  CONSTANTS.test(file) ||
-  META.test(file) ||
-  file.split('/').includes(TEST_HELPER_FOLDER);
 
 function valueExports(file: string, text: string): string[] {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
@@ -76,18 +67,7 @@ function listedValueExports(
     .map((element) => element.name.text);
 }
 
-function boundNames(name: ts.BindingName): string[] {
-  if (ts.isIdentifier(name)) return [name.text];
-  return name.elements.flatMap((element) =>
-    ts.isOmittedExpression(element) ? [] : boundNames(element.name),
-  );
-}
-
 const isTypeDeclaration = (
   statement: ts.Statement,
 ): statement is ts.InterfaceDeclaration | ts.TypeAliasDeclaration =>
   ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement);
-
-const hasModifier = (statement: ts.Statement, kind: ts.SyntaxKind) =>
-  ts.canHaveModifiers(statement) &&
-  (ts.getModifiers(statement) ?? []).some((modifier) => modifier.kind === kind);
