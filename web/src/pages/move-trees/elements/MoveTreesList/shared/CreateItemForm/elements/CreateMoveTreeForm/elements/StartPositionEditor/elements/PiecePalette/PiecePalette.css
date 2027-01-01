@@ -47,7 +47,6 @@
   box-shadow: inset 0 0 0 1px var(--danger);
 }
 
-/* As tall as the board it's beside, however small that gets */
 @media (width >= 48rem) {
   .piece-palette {
     grid-template-rows: repeat(7, minmax(0, 1fr));
