@@ -396,7 +396,8 @@ it('follows the board settings', async () => {
 
   fireEvent.click(testSquare('b1'));
 
-  expect(testSquare('b1')).not.toHaveClass('board-square-selected');
+  expect(testSquare('b1')).toHaveClass('board-square-selected');
+  expect(testSquare('c3')).not.toHaveClass('board-square-target');
   expect(document.querySelector('.board-piece')).toHaveClass(
     'board-piece-still',
   );

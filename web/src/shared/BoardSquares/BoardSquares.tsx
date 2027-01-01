@@ -46,7 +46,7 @@ export function BoardSquares({
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
   const { grid, focusProps } = useRovingFocus(`${files[0]}${ranks[0]}`);
-  const hints = showHints ? { selected, targets } : {};
+  const hintedTargets = showHints ? targets : undefined;
 
   return (
     <div ref={grid} role="grid" aria-label="Chess board" className="board-grid">
@@ -69,8 +69,8 @@ export function BoardSquares({
                   hintClass(
                     square,
                     piece !== undefined,
-                    hints.selected,
-                    hints.targets,
+                    selected,
+                    hintedTargets,
                   ),
                 )}
                 aria-selected={onSquareClick && square === selected}

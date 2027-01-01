@@ -1466,7 +1466,7 @@ it('gives a resting, sliding piece only its base class', () => {
   expect(pieceImages()[0]).toHaveAttribute('class', 'board-piece');
 });
 
-it('tints, dots and rings nothing when hints are off', () => {
+it('tints a selected piece without dots or rings when hints are off', () => {
   // Given hints are off, with a white pawn on e4 facing a black pawn on d5
   render(
     <LoadedBoard
@@ -1481,10 +1481,30 @@ it('tints, dots and rings nothing when hints are off', () => {
   // When the e4 pawn is clicked
   clickSquares('e4');
 
-  // Then no square is marked
-  expect(squaresMarked('board-square-selected')).toEqual([]);
+  // Then e4 is tinted and nothing else is marked
+  expect(squaresMarked('board-square-selected')).toEqual(['e4']);
   expect(squaresMarked('board-square-target')).toEqual([]);
   expect(squaresMarked('board-square-capture')).toEqual([]);
+});
+
+it.each(['e4', 'e7'])('tints nothing on %s when hints are off', (name) => {
+  // Given hints are off, with white to move and the a1 rook selected
+  render(
+    <LoadedBoard
+      position={settled(AFTER_KNIGHTS_OUT)}
+      animatePieces
+      showMoveHints={false}
+      orientation="white"
+      onMove={vi.fn()}
+    />,
+  );
+  clickSquares('a1');
+
+  // When an empty square or a black piece is clicked
+  clickSquares(name);
+
+  // Then nothing is tinted
+  expect(squaresMarked('board-square-selected')).toEqual([]);
 });
 
 it('still selects and plays moves when hints are off', () => {
