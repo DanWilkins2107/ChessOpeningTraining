@@ -16,7 +16,7 @@ import { chosenTree, move } from '../../../../../../tests-shared/moveNode';
 import { createTestUser } from '../../../../../../tests-shared/testUser';
 import { createQueryClient } from '../../../../../../elements/createQueryClient/createQueryClient';
 import { useChosenMoveTrees } from './useChosenMoveTrees';
-import { CHOSEN_MOVE_TREES_QUERY_KEY } from './useChosenMoveTrees.constants';
+import { CHOSEN_MOVE_TREES_QUERY_KEY } from '../../../../shared/useChosenMoveTreesQuery/useChosenMoveTreesQuery.constants';
 
 afterEach(() => {
   vi.restoreAllMocks();

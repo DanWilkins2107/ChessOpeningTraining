@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CategoryPicker > matches snapshot 1`] = `
+<div>
+  <fieldset
+    class="radio-group"
+  >
+    <legend
+      class="radio-group-legend"
+    >
+      What kind of suggestion is it?
+    </legend>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Improve an existing feature
+    </label>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        checked=""
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      New feature
+    </label>
+    <label
+      class="radio-group-option"
+    >
+      <input
+        class="radio-group-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      Bug fix
+    </label>
+  </fieldset>
+</div>
+`;
