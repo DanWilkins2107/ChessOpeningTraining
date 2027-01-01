@@ -1,4 +1,3 @@
-/* Leaves room for the FEN field's focus outline */
 .start-position-picker-fen {
   margin-top: var(--gap-xs);
 }
