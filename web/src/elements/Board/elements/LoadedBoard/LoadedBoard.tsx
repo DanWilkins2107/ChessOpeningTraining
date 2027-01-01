@@ -1,24 +1,17 @@
 import './LoadedBoard.css';
-import type { Move, PartialMove } from 'chess.ts';
+import type { PartialMove } from 'chess.ts';
 import { use } from 'react';
 import type { ReactNode } from 'react';
 import { BoardPieces } from '../../../../shared/BoardPieces/BoardPieces';
 import { BoardSquares } from '../../../../shared/BoardSquares/BoardSquares';
 import { PromotionPicker } from './elements/PromotionPicker/PromotionPicker';
 import { boardAxes } from '../../../../shared/boardAxes/boardAxes';
+import { shownFen } from './elements/shownFen/shownFen';
+import { targetSquares } from './elements/targetSquares/targetSquares';
 import { useMoveSelection } from './elements/useMoveSelection/useMoveSelection';
 import { usePieceDrag } from './elements/usePieceDrag/usePieceDrag';
 import { useTrackedPieces } from './elements/useTrackedPieces/useTrackedPieces';
 import type { Side } from '../../../../shared/Side/Side';
-
-const shownFen = (fen: string, promoting?: { shown: string }) =>
-  promoting?.shown ?? fen;
-
-const targetSquares = (selected?: { moves: Move[] }) =>
-  selected?.moves.map((move) => move.to);
-
-const boardClass = (interactive: boolean) =>
-  interactive ? 'board board-interactive' : 'board';
 
 type LoadedBoardProps = {
   position: Promise<string>;
@@ -49,15 +42,18 @@ export function LoadedBoard({
     pickUp,
     drop: choose,
   });
-  const pointers: Partial<typeof pointerProps> = onMove ? pointerProps : {};
+  const board: { className: string; pointers: Partial<typeof pointerProps> } =
+    onMove
+      ? { className: 'board board-interactive', pointers: pointerProps }
+      : { className: 'board', pointers: {} };
 
   return (
     <div
-      className={boardClass(onMove !== undefined)}
-      onPointerDown={pointers.onPointerDown}
-      onPointerMove={pointers.onPointerMove}
-      onPointerUp={pointers.onPointerUp}
-      onPointerCancel={pointers.onPointerCancel}
+      className={board.className}
+      onPointerDown={board.pointers.onPointerDown}
+      onPointerMove={board.pointers.onPointerMove}
+      onPointerUp={board.pointers.onPointerUp}
+      onPointerCancel={board.pointers.onPointerCancel}
     >
       <BoardSquares
         files={files}

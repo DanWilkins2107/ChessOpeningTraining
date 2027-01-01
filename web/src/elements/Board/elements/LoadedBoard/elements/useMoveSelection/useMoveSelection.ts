@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Chess } from 'chess.ts';
 import type { Color, Move, PartialMove, PieceSymbol } from 'chess.ts';
+import { pawnMoved } from './elements/pawnMoved/pawnMoved';
+import { selectionAt } from './elements/selectionAt/selectionAt';
 
 type Selection = { position: string; square: string; moves: Move[] };
 
@@ -10,25 +11,6 @@ type Promotion = {
   to: string;
   color: Color;
   shown: string;
-};
-
-const selectionAt = (position: string, square: string) => {
-  const chess = new Chess(position);
-  return chess.get(square)?.color === chess.turn()
-    ? { position, square, moves: chess.moves({ square, verbose: true }) }
-    : null;
-};
-
-const pawnMoved = (
-  position: string,
-  from: string,
-  to: string,
-  color: Color,
-) => {
-  const chess = new Chess(position);
-  chess.remove(from);
-  chess.put({ type: 'p', color }, to);
-  return chess.fen();
 };
 
 export function useMoveSelection(
