@@ -12,7 +12,6 @@ type TreesWithExercises = {
 
 export function exerciseDeriver(combined: CombinedMoveTrees[]) {
   const attachConfidences = confidenceAttacher(combined);
-  // Only saves work: the result is the same whatever was derived before.
   let lastDerived: TreesWithExercises[] | undefined;
   return (confidences: Confidence[]) => {
     const derived = attachConfidences(confidences).map((trees, index) => ({

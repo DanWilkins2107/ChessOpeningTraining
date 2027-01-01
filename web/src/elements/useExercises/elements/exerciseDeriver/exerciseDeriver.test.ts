@@ -16,7 +16,6 @@ import {
 const KNIGHTS_OUT_KEY =
   'rnbqkb1r/pppppppp/5n2/8/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq -';
 
-// Two move orders reach 2... d5, and the second start's 1... e5 and 2. Nf3 are also in the first's trees.
 const BOTH_SIDES_MOVES = [
   move('e4', move('e5', move('Nf3'))),
   move('Nf3', move('Nf6', move('Nc3', move('d5')))),

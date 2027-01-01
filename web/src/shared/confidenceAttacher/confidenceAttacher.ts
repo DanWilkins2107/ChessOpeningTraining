@@ -7,7 +7,6 @@ import {
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { Side } from '../Side/Side';
 
-// Keying the trees replays every move, which is slow, so it's done once for any number of confidence changes.
 export function confidenceAttacher(
   combined: CombinedMoveTrees[],
 ): (confidences: Confidence[]) => CombinedMoveTrees[] {

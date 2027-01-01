@@ -4,7 +4,6 @@ import type { DerivedExercise } from '../../shared/DerivedExercise/DerivedExerci
 import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import { exerciseStatus } from '../../shared/exerciseStatus/exerciseStatus';
 
-// The trees must hold the same moves before and after, so only confidences differ.
 export function refreshExercises(
   exercises: DerivedExercise[],
   before: CombinedMoveTrees,
@@ -18,12 +17,10 @@ export function refreshExercises(
   );
 }
 
-// A status only uses moves on the way to its path's end, or after it for a split.
 const statusMayUseMove = (
   { type, side, path }: Exercise,
   move: ReturnType<typeof movesWithChangedConfidence>[number],
 ) =>
-  // An other-colour status uses both sides' trees.
   (side === move.side || type === 'otherColour') &&
   (startsWith(path, move.path) || startsWith(move.path, path));
 
