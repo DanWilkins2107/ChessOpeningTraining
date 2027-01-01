@@ -36,6 +36,15 @@ function sendSuggestion() {
 const sendingEnds = (result: { error: boolean }) =>
   act(async () => finishSending(result));
 
+it('leaves focus alone when the form first opens', () => {
+  // Given a new form
+
+  // When nothing is done
+
+  // Then focus isn't moved into it
+  expect(document.body).toHaveFocus();
+});
+
 it('starts with no category picked', () => {
   // Given a new form
 
@@ -45,6 +54,16 @@ it('starts with no category picked', () => {
   for (const radio of screen.getAllByRole('radio')) {
     expect(radio).not.toBeChecked();
   }
+});
+
+it('describes the suggestion box with its character count', () => {
+  // Given a new form
+
+  // When a suggestion is written
+  write('Dark mode');
+
+  // Then screen readers hear the count and the limit
+  expect(suggestion()).toHaveAccessibleDescription('9 / 1000');
 });
 
 it('needs a category', () => {
@@ -127,9 +146,10 @@ it('offers an empty form for another suggestion', async () => {
     screen.getByRole('button', { name: 'Suggest something else' }),
   );
 
-  // Then the form starts afresh
+  // Then the form starts afresh, and focus moves on from the button that went
   expect(suggestion()).toHaveValue('');
   expect(category('New feature')).not.toBeChecked();
+  expect(category('Improve an existing feature')).toHaveFocus();
 });
 
 it('keeps the suggestion when sending fails', async () => {

@@ -12,6 +12,7 @@ exports[`SuggestionInput > matches snapshot 1`] = `
       What would make ChessTrees better?
     </label>
     <textarea
+      aria-describedby="_r_0_-count"
       class="suggestion-input-field"
       id="_r_0_"
       maxlength="1000"
@@ -22,6 +23,7 @@ exports[`SuggestionInput > matches snapshot 1`] = `
     </textarea>
     <p
       class="suggestion-input-count"
+      id="_r_0_-count"
     >
       9
        / 

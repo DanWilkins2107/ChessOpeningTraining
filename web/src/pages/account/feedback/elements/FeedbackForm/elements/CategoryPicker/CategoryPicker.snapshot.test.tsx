@@ -8,6 +8,7 @@ describe('CategoryPicker', () => {
       <CategoryPicker
         category="new_feature"
         disabled={false}
+        autoFocus={false}
         onChange={() => {}}
       />,
     );

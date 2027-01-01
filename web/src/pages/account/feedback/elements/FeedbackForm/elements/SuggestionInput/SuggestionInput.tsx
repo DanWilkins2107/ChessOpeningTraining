@@ -15,6 +15,7 @@ export function SuggestionInput({
   onChange,
 }: SuggestionInputProps) {
   const id = useId();
+  const countId = `${id}-count`;
 
   return (
     <div className="suggestion-input">
@@ -29,9 +30,10 @@ export function SuggestionInput({
         placeholder="Something missing, confusing or annoying…"
         value={text}
         readOnly={readOnly}
+        aria-describedby={countId}
         onChange={(event) => onChange(event.target.value)}
       />
-      <p className="suggestion-input-count">
+      <p id={countId} className="suggestion-input-count">
         {text.length} / {MAX_LENGTH}
       </p>
     </div>

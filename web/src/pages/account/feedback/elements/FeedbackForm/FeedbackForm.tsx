@@ -15,6 +15,7 @@ export function FeedbackForm() {
   const [status, setStatus] = useState<
     'writing' | 'sending' | 'sent' | 'error'
   >('writing');
+  const [startedAgain, setStartedAgain] = useState(false);
   const sending = status === 'sending';
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -29,6 +30,7 @@ export function FeedbackForm() {
     setCategory(undefined);
     setText('');
     setStatus('writing');
+    setStartedAgain(true);
   }
 
   if (status === 'sent') return <FeedbackSent onSuggestAnother={startAgain} />;
@@ -38,6 +40,8 @@ export function FeedbackForm() {
       <CategoryPicker
         category={category}
         disabled={sending}
+        // Takes the focus the "Suggest something else" button had.
+        autoFocus={startedAgain}
         onChange={setCategory}
       />
       <SuggestionInput text={text} readOnly={sending} onChange={setText} />

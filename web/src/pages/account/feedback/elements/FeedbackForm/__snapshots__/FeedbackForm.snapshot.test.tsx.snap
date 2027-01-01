@@ -6,38 +6,38 @@ exports[`FeedbackForm > matches snapshot 1`] = `
     class="form-column"
   >
     <fieldset
-      class="category-picker"
+      class="radio-group"
     >
       <legend
-        class="category-picker-legend"
+        class="radio-group-legend"
       >
         What kind of suggestion is it?
       </legend>
       <label
-        class="category-picker-option"
+        class="radio-group-option"
       >
         <input
-          class="category-picker-radio"
+          class="radio-group-radio"
           name="_r_0_"
           type="radio"
         />
         Improve an existing feature
       </label>
       <label
-        class="category-picker-option"
+        class="radio-group-option"
       >
         <input
-          class="category-picker-radio"
+          class="radio-group-radio"
           name="_r_0_"
           type="radio"
         />
         New feature
       </label>
       <label
-        class="category-picker-option"
+        class="radio-group-option"
       >
         <input
-          class="category-picker-radio"
+          class="radio-group-radio"
           name="_r_0_"
           type="radio"
         />
@@ -54,6 +54,7 @@ exports[`FeedbackForm > matches snapshot 1`] = `
         What would make ChessTrees better?
       </label>
       <textarea
+        aria-describedby="_r_1_-count"
         class="suggestion-input-field"
         id="_r_1_"
         maxlength="1000"
@@ -62,6 +63,7 @@ exports[`FeedbackForm > matches snapshot 1`] = `
       />
       <p
         class="suggestion-input-count"
+        id="_r_1_-count"
       >
         0
          / 

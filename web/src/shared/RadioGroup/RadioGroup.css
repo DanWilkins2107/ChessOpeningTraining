@@ -1,4 +1,4 @@
-.category-picker {
+.radio-group {
   display: flex;
   flex-direction: column;
   gap: var(--gap-xs);
@@ -8,29 +8,29 @@
   border: none;
 }
 
-.category-picker:disabled {
+.radio-group:disabled {
   color: var(--ink-muted);
 }
 
-.category-picker-legend {
+.radio-group-legend {
   margin-bottom: var(--gap-xs);
   padding: 0;
   color: var(--ink);
   font-weight: 600;
 }
 
-.category-picker-option {
+.radio-group-option {
   display: flex;
   align-items: center;
   gap: var(--gap-sm);
   cursor: pointer;
 }
 
-.category-picker:disabled .category-picker-option {
+.radio-group:disabled .radio-group-option {
   cursor: not-allowed;
 }
 
-.category-picker-radio {
+.radio-group-radio {
   width: 1.1rem;
   height: 1.1rem;
   margin: 0;

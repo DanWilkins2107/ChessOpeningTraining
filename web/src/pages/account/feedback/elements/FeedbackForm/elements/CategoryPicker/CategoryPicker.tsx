@@ -1,6 +1,5 @@
-import { useId } from 'react';
+import { RadioGroup } from '../../../../../../../shared/RadioGroup/RadioGroup';
 import type { FeedbackCategory } from '../../shared/FeedbackCategory/FeedbackCategory';
-import './CategoryPicker.css';
 
 const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
   { value: 'existing_feature', label: 'Improve an existing feature' },
@@ -11,33 +10,24 @@ const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
 type CategoryPickerProps = {
   category?: FeedbackCategory;
   disabled: boolean;
+  autoFocus: boolean;
   onChange: (category: FeedbackCategory) => void;
 };
 
 export function CategoryPicker({
   category,
   disabled,
+  autoFocus,
   onChange,
 }: CategoryPickerProps) {
-  const name = useId();
-
   return (
-    <fieldset className="category-picker" disabled={disabled}>
-      <legend className="category-picker-legend">
-        What kind of suggestion is it?
-      </legend>
-      {CATEGORIES.map(({ value, label }) => (
-        <label key={value} className="category-picker-option">
-          <input
-            className="category-picker-radio"
-            type="radio"
-            name={name}
-            checked={category === value}
-            onChange={() => onChange(value)}
-          />
-          {label}
-        </label>
-      ))}
-    </fieldset>
+    <RadioGroup
+      legend="What kind of suggestion is it?"
+      options={CATEGORIES}
+      value={category}
+      disabled={disabled}
+      autoFocus={autoFocus}
+      onChange={onChange}
+    />
   );
 }

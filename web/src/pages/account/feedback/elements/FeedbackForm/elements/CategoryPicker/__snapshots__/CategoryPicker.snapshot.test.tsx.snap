@@ -3,39 +3,39 @@
 exports[`CategoryPicker > matches snapshot 1`] = `
 <div>
   <fieldset
-    class="category-picker"
+    class="radio-group"
   >
     <legend
-      class="category-picker-legend"
+      class="radio-group-legend"
     >
       What kind of suggestion is it?
     </legend>
     <label
-      class="category-picker-option"
+      class="radio-group-option"
     >
       <input
-        class="category-picker-radio"
+        class="radio-group-radio"
         name="_r_0_"
         type="radio"
       />
       Improve an existing feature
     </label>
     <label
-      class="category-picker-option"
+      class="radio-group-option"
     >
       <input
         checked=""
-        class="category-picker-radio"
+        class="radio-group-radio"
         name="_r_0_"
         type="radio"
       />
       New feature
     </label>
     <label
-      class="category-picker-option"
+      class="radio-group-option"
     >
       <input
-        class="category-picker-radio"
+        class="radio-group-radio"
         name="_r_0_"
         type="radio"
       />
