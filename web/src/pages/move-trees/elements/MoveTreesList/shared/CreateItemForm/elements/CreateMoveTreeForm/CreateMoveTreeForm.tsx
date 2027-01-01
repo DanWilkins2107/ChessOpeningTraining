@@ -5,11 +5,11 @@ import { CreateItemSheet } from '../../shared/CreateItemSheet/CreateItemSheet';
 import { Side } from '../../../../../../../../shared/Side/Side';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import { SidePicker } from '../../../../../../../../shared/SidePicker/SidePicker';
-import { StartPositionEditor } from './elements/StartPositionEditor/StartPositionEditor';
-import { StartPositionPicker } from './elements/StartPositionPicker/StartPositionPicker';
-import { StartPositionPreview } from './elements/StartPositionPreview/StartPositionPreview';
+import { StartPositionEditor } from '../../../../../../../../shared/StartPositionEditor/StartPositionEditor';
+import { StartPositionPicker } from '../../../../../../../../shared/StartPositionPicker/StartPositionPicker';
+import { StartPositionPreview } from '../../../../../../../../shared/StartPositionPreview/StartPositionPreview';
 import { useCreateMoveTree } from '../../../../../../../../shared/useCreateMoveTree/useCreateMoveTree';
-import { useStartPosition } from './elements/useStartPosition/useStartPosition';
+import { useStartPosition } from '../../../../../../../../shared/useStartPosition/useStartPosition';
 
 type CreateMoveTreeFormProps = {
   parentFolder: Pick<MoveTreeFolder, 'id' | 'name'> | null;
