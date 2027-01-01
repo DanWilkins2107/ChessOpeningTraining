@@ -16,7 +16,7 @@ import {
 import { randomTimestamp } from './tests-shared/randomTimestamp';
 
 const FEEDBACK = { category: 'new_feature', text: 'Dark mode' };
-const HOUR = 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
 
 const sendFeedback = (client: SupabaseClient, feedback: object = FEEDBACK) =>
   client.from('feedback').insert(feedback);
@@ -24,13 +24,13 @@ const sendFeedback = (client: SupabaseClient, feedback: object = FEEDBACK) =>
 const storedFeedback = async (ownerId: string) =>
   (await admin.from('feedback').select().eq('owner_id', ownerId)).data;
 
-async function userWhoSent(count: number, hoursAgo = 0) {
+async function userWhoSentFeedback(count: number, hoursAgo = 0) {
   const user = await signedInUser();
   const { error } = await admin.from('feedback').insert(
     Array.from({ length: count }, () => ({
       ...FEEDBACK,
       owner_id: user.id,
-      created_at: new Date(Date.now() - hoursAgo * HOUR).toISOString(),
+      created_at: new Date(Date.now() - hoursAgo * HOUR_MS).toISOString(),
     })),
   );
   if (error) throw error;
@@ -140,7 +140,7 @@ it.each([
   ],
 ])('refuses a %s by the sender', async (_, request) => {
   // Given a user who sent feedback
-  const { id, client } = await userWhoSent(1);
+  const { id, client } = await userWhoSentFeedback(1);
 
   // When they try this on it
   const { error } = await request(client, id);
@@ -165,7 +165,7 @@ it.each([
 
 it('refuses an 11th submission within 24 hours', async () => {
   // Given a user who sent feedback 10 times, 23 hours ago
-  const { id, client } = await userWhoSent(10, 23);
+  const { id, client } = await userWhoSentFeedback(10, 23);
 
   // When they send more
   const { error, status } = await sendFeedback(client);
@@ -178,7 +178,7 @@ it('refuses an 11th submission within 24 hours', async () => {
 
 it('accepts feedback again after 24 hours', async () => {
   // Given a user who sent feedback 10 times, 25 hours ago
-  const { client } = await userWhoSent(10, 25);
+  const { client } = await userWhoSentFeedback(10, 25);
 
   // When they send more
   const { error } = await sendFeedback(client);
@@ -189,7 +189,7 @@ it('accepts feedback again after 24 hours', async () => {
 
 it('limits each user separately', async () => {
   // Given a user at the limit, and a different signed-in user
-  await userWhoSent(10);
+  await userWhoSentFeedback(10);
   const { client } = await signedInUser();
 
   // When the other user sends feedback
@@ -201,7 +201,7 @@ it('limits each user separately', async () => {
 
 it('holds the limit against concurrent submissions', async () => {
   // Given a user who sent feedback 5 times
-  const { id, client } = await userWhoSent(5);
+  const { id, client } = await userWhoSentFeedback(5);
 
   // When they send 10 more at once
   const results = await Promise.all(
@@ -215,7 +215,7 @@ it('holds the limit against concurrent submissions', async () => {
 
 it("deletes a user's feedback with their account", async () => {
   // Given a user who sent feedback
-  const { id } = await userWhoSent(1);
+  const { id } = await userWhoSentFeedback(1);
 
   // When their account is deleted
   await deleteUser(id);
