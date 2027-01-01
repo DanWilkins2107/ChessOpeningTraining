@@ -2,7 +2,7 @@ import { createContext, type Dispatch, type SetStateAction } from 'react';
 import type { FolderRowState } from '../FolderRowState/FolderRowState';
 
 export const FolderRowsContext = createContext<{
-  rows: Record<string, FolderRowState>;
-  setRows: Dispatch<SetStateAction<Record<string, FolderRowState>>>;
-  kept: ReadonlySet<string>;
+  rowStates: Record<string, FolderRowState>;
+  setRowStates: Dispatch<SetStateAction<Record<string, FolderRowState>>>;
+  keptIds: ReadonlySet<string>;
 } | null>(null);

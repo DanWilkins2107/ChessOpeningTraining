@@ -6,15 +6,15 @@ export function childRows({
   folders,
   moveTrees,
   showRows,
-  kept,
+  keptIds,
 }: {
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
   id: string;
   showRows: boolean;
-  kept: ReadonlySet<string>;
+  keptIds: ReadonlySet<string>;
 }) {
-  const include = (childId: string) => showRows || kept.has(childId);
+  const include = (childId: string) => showRows || keptIds.has(childId);
   const subfolders = folders.filter(
     (folder) => folder.parent_id === id && include(folder.id),
   );

@@ -4,13 +4,16 @@ import type { FolderRowState } from '../FolderRowState/FolderRowState';
 import { useRowEdit } from '../../../../../../../../shared/useRowEdit/useRowEdit';
 
 export function useFolderRow(id: string) {
-  const { rows, setRows, kept } = useContext(FolderRowsContext)!;
-  const row = rows[id] ?? {};
+  const { rowStates, setRowStates, keptIds } = useContext(FolderRowsContext)!;
+  const row = rowStates[id] ?? {};
   const update = useCallback(
     (change: (row: FolderRowState) => FolderRowState) => {
-      setRows((rows) => ({ ...rows, [id]: change(rows[id] ?? {}) }));
+      setRowStates((rowStates) => ({
+        ...rowStates,
+        [id]: change(rowStates[id] ?? {}),
+      }));
     },
-    [id, setRows],
+    [id, setRowStates],
   );
   const setExpanded = useCallback(
     (expanded: boolean) => update((row) => ({ ...row, expanded })),
@@ -21,13 +24,15 @@ export function useFolderRow(id: string) {
     setEditing: (editing) => update((row) => ({ ...row, editing })),
   });
   return {
-    kept,
+    keptIds,
     expanded: !!row.expanded,
     setExpanded,
     edit,
-    form: row.form,
-    setForm: (
-      change: (form?: FolderRowState['form']) => FolderRowState['form'],
-    ) => update((row) => ({ ...row, form: change(row.form) })),
+    namingForm: row.namingForm,
+    setNamingForm: (
+      change: (
+        namingForm?: FolderRowState['namingForm'],
+      ) => FolderRowState['namingForm'],
+    ) => update((row) => ({ ...row, namingForm: change(row.namingForm) })),
   };
 }

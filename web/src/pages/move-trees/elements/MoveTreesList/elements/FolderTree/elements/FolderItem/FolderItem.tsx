@@ -34,15 +34,15 @@ type FolderItemProps = {
 export function FolderItem(props: FolderItemProps) {
   const { folder, folders, moveTrees, refetch, batches } = props;
   const { id, name, parent_id } = folder;
-  const state = useFolderRow(id);
-  const { expanded, setExpanded, edit, kept } = state;
+  const folderRow = useFolderRow(id);
+  const { expanded, setExpanded, edit, keptIds } = folderRow;
   const { childrenId, reveal, toggleExpanded, showRows } = useFolderReveal(
     !!props.hidden,
     expanded,
     setExpanded,
   );
-  const folderActions = useFolderNaming(state);
-  const rows = childRows({ id, folders, moveTrees, showRows, kept });
+  const folderActions = useFolderNaming(folderRow);
+  const rows = childRows({ id, folders, moveTrees, showRows, keptIds });
   const showHeader = [!props.hidden, edit.editing].some(Boolean);
   useSpringOpen(id, expanded, setExpanded);
   const { editing, editJustClosed, startEdit, closeEdit } = edit;

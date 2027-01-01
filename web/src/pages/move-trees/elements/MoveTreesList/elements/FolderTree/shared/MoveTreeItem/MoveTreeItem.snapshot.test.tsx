@@ -1,4 +1,4 @@
-import { FolderRows } from '../../elements/FolderRows/FolderRows';
+import { FolderRowsProvider } from '../../elements/FolderRowsProvider/FolderRowsProvider';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -8,7 +8,7 @@ import { MoveTreeItem } from './MoveTreeItem';
 describe('MoveTreeItem', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FolderRows folders={[]} trees={[]}>
+      <FolderRowsProvider folders={[]} trees={[]}>
         <ul>
           <MoveTreeItem
             refetch={() => Promise.resolve()}
@@ -19,7 +19,7 @@ describe('MoveTreeItem', () => {
             })}
           />
         </ul>
-      </FolderRows>,
+      </FolderRowsProvider>,
       { wrapper: MemoryRouter },
     );
     expect(container).toMatchSnapshot();

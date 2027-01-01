@@ -1,6 +1,6 @@
 import type { NamedItem } from '../NamedItem/NamedItem';
 
-export type NamingRow = {
+export type NamingForm = {
   naming: NamedItem;
   modal: boolean;
 };

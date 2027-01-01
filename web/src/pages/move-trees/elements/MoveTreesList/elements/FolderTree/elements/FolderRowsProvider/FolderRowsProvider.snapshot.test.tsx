@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { FolderRows } from './FolderRows';
+import { FolderRowsProvider } from './FolderRowsProvider';
 
 it('matches snapshot', () => {
   const { container } = render(
-    <FolderRows folders={[]} trees={[]}>
+    <FolderRowsProvider folders={[]} trees={[]}>
       <ul />
-    </FolderRows>,
+    </FolderRowsProvider>,
   );
   expect(container).toMatchSnapshot();
 });

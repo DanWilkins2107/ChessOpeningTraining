@@ -1,4 +1,4 @@
-import { FolderRows } from './elements/FolderRows/FolderRows';
+import { FolderRowsProvider } from './elements/FolderRowsProvider/FolderRowsProvider';
 import { useTreeRows } from '../../../../../../shared/useTreeRows/useTreeRows';
 import { useState, type ReactNode } from 'react';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
@@ -44,7 +44,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
     <>
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <MoveTreesCard>
-        <FolderRows
+        <FolderRowsProvider
           folders={savedMoveTrees.folders}
           trees={savedMoveTrees.move_trees}
         >
@@ -65,7 +65,7 @@ export function FolderTree({ children }: { children: ReactNode }) {
               {moveTrees.length === 0 && <TopLevelDrop />}
             </TreeList>
           </TreeDragProvider>
-        </FolderRows>
+        </FolderRowsProvider>
       </MoveTreesCard>
     </>
   );

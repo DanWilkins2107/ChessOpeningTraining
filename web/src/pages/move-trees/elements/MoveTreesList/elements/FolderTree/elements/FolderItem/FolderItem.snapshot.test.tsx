@@ -1,4 +1,4 @@
-import { FolderRows } from '../FolderRows/FolderRows';
+import { FolderRowsProvider } from '../FolderRowsProvider/FolderRowsProvider';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -11,7 +11,7 @@ const londonRow = buildMoveTreeFolder({ id: 'a4f1', name: 'London' });
 describe('FolderItem', () => {
   it('matches snapshot', () => {
     const { container } = render(
-      <FolderRows folders={[]} trees={[]}>
+      <FolderRowsProvider folders={[]} trees={[]}>
         <ul>
           <FolderItem
             folder={londonRow}
@@ -20,14 +20,14 @@ describe('FolderItem', () => {
             refetch={() => Promise.resolve()}
           />
         </ul>
-      </FolderRows>,
+      </FolderRowsProvider>,
     );
     expect(container).toMatchSnapshot();
   });
 
   it('matches snapshot when expanded', () => {
     const { container } = render(
-      <FolderRows folders={[]} trees={[]}>
+      <FolderRowsProvider folders={[]} trees={[]}>
         <ul>
           <FolderItem
             folder={londonRow}
@@ -49,7 +49,7 @@ describe('FolderItem', () => {
             refetch={() => Promise.resolve()}
           />
         </ul>
-      </FolderRows>,
+      </FolderRowsProvider>,
       { wrapper: MemoryRouter },
     );
     fireEvent.click(screen.getByRole('button', { name: 'London' }));

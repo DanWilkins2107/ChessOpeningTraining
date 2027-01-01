@@ -1,8 +1,8 @@
 import type { RowEdit } from '../../../../../../../../shared/RowEdit/RowEdit';
-import type { NamingRow } from '../../../../shared/NamingRow/NamingRow';
+import type { NamingForm } from '../../../../shared/NamingForm/NamingForm';
 
 export type FolderRowState = {
   expanded?: boolean;
   editing?: RowEdit;
-  form?: NamingRow;
+  namingForm?: NamingForm;
 };

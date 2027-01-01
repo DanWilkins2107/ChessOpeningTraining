@@ -1,29 +1,34 @@
 import { useState } from 'react';
 import type { NamedItem } from '../NamedItem/NamedItem';
-import type { NamingRow } from '../NamingRow/NamingRow';
+import type { NamingForm } from '../NamingForm/NamingForm';
 
 // The width at which Modal becomes a bottom sheet.
 const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
 
 export function useNamingRow(controlled?: {
-  form?: NamingRow;
-  setForm: (update: (form?: NamingRow) => NamingRow | undefined) => void;
+  namingForm?: NamingForm;
+  setNamingForm: (
+    update: (namingForm?: NamingForm) => NamingForm | undefined,
+  ) => void;
 }) {
-  const [local, setLocal] = useState<NamingRow>();
-  const { form, setForm } = controlled ?? { form: local, setForm: setLocal };
-  const naming = form?.naming;
+  const [localNamingForm, setLocalNamingForm] = useState<NamingForm>();
+  const { namingForm, setNamingForm } = controlled ?? {
+    namingForm: localNamingForm,
+    setNamingForm: setLocalNamingForm,
+  };
+  const naming = namingForm?.naming;
   // Focus belongs to this mount, even when the tree owns the form.
-  const [previous, setPrevious] = useState(naming);
+  const [previousNaming, setPreviousNaming] = useState(naming);
   const [closed, setClosed] = useState<NamedItem>();
-  if (previous !== naming) {
-    setPrevious(naming);
-    setClosed(naming ? undefined : previous);
+  if (previousNaming !== naming) {
+    setPreviousNaming(naming);
+    setClosed(naming ? undefined : previousNaming);
   }
 
   return {
     naming,
-    itemInRow: form?.modal ? undefined : naming,
-    itemInModal: form?.modal ? naming : undefined,
+    itemInRow: namingForm?.modal ? undefined : naming,
+    itemInModal: namingForm?.modal ? naming : undefined,
     closed,
     toggle(item: NamedItem) {
       const next = {
@@ -32,10 +37,13 @@ export function useNamingRow(controlled?: {
         // the name. A move tree's form has a board, so it never fits in a row.
         modal: item === 'moveTree' || isSmallScreen(),
       };
-      setForm((current) => (current?.naming === item ? undefined : next));
+      setNamingForm((current) => (current?.naming === item ? undefined : next));
     },
     // A save can finish after its row was closed and another opened, even one
     // of the same type, so this only closes the form it was rendered with.
-    close: () => setForm((current) => (current === form ? undefined : current)),
+    close: () =>
+      setNamingForm((current) =>
+        current === namingForm ? undefined : current,
+      ),
   };
 }

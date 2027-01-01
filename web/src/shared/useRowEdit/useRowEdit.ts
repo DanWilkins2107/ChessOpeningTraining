@@ -5,11 +5,11 @@ export function useRowEdit(controlled?: {
   editing?: RowEdit;
   setEditing: (editing?: RowEdit) => void;
 }) {
-  const [local, setLocal] = useState<RowEdit>();
+  const [localEditing, setLocalEditing] = useState<RowEdit>();
   const [editJustClosed, setEditJustClosed] = useState(false);
   const { editing, setEditing } = controlled ?? {
-    editing: local,
-    setEditing: setLocal,
+    editing: localEditing,
+    setEditing: setLocalEditing,
   };
 
   return {

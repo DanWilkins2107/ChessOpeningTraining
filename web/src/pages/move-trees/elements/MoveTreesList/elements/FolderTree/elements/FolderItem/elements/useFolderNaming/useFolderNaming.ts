@@ -3,11 +3,11 @@ import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../../../shared/useNamingRow/useNamingRow';
 
-export function useFolderNaming(state: ReturnType<typeof useFolderRow>) {
-  const { edit, expanded, setExpanded } = state;
+export function useFolderNaming(folderRow: ReturnType<typeof useFolderRow>) {
+  const { edit, expanded, setExpanded } = folderRow;
   const { forgetClosedEdit } = edit;
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
-    useNamingRow(state);
+    useNamingRow(folderRow);
   const nameInput = useNameFocus(expanded);
   function openNaming(item: NamedItem) {
     // Already open, or hidden in a closed folder: keep the name typed so far.
