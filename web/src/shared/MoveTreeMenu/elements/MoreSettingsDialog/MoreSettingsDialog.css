@@ -1,0 +1,12 @@
+.more-settings-title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-lg);
+}
+
+.more-settings-switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  /* Lines the text up with the title, with room for the hover behind it. */
+  margin-inline: calc(-1 * var(--gap-sm));
+}
