@@ -1,4 +1,3 @@
-/* Stacked upwards from white's side of the board. */
 .eval-bar {
   position: relative;
   display: flex;
@@ -20,7 +19,6 @@
   transition: height 0.4s ease;
 }
 
-/* The halfway mark. */
 .eval-bar::after {
   content: '';
   position: absolute;
@@ -31,7 +29,6 @@
   opacity: 0.8;
 }
 
-/* At the end of the bar belonging to whoever is ahead. */
 .eval-bar-score {
   position: absolute;
   width: 100%;
