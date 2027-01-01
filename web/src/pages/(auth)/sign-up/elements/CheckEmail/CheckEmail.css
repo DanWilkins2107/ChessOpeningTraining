@@ -1,5 +1,4 @@
 .check-email-message {
   margin-bottom: var(--gap-md);
-  /* Breaks a long email address, which would spill out of the card. */
   overflow-wrap: anywhere;
 }

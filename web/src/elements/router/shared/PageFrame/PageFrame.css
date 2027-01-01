@@ -3,7 +3,6 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--gap-md);
-  /* A fixed height, so the header must never wrap onto a second line. */
   height: var(--header-height);
   white-space: nowrap;
   padding: var(--gap-md);
@@ -26,10 +25,6 @@
   height: var(--size-md);
 }
 
-/* On phones the name gives way to several nav links, so it still shows on pages with none or one, like sign in.
-   It also hides on the landing page until the visitor is known to be signed out, as a
-   signed-in one is about to be sent to a page with those links.
-   It stays for screen readers, as the logo has no alt text. */
 @media (max-width: 760px) {
   .page-frame-home-link:has(+ nav a + a) .page-frame-name,
   .page-frame-home-link:has(+ nav[data-links-pending='true']) .page-frame-name {

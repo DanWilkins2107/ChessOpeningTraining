@@ -1,4 +1,3 @@
-/* Set --king-tile-size to draw it smaller. */
 .king-tile {
   display: grid;
   flex: none;

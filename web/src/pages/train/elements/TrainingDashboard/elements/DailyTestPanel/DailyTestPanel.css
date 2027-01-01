@@ -1,4 +1,3 @@
-/* While the test loads, its status and action are both unknown. */
 .daily-test-waiting {
   --home-card-actions-fade-in: var(--value-fade-in);
   --home-card-stat-loading-width: 90px;
