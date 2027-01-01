@@ -17,18 +17,18 @@ export function useTreeRows(
   options: {
     initialIds?: ReadonlySet<string>;
     id?: string;
-    limitsById?: Record<string, number>;
-    setLimitsById?: Dispatch<SetStateAction<Record<string, number>>>;
+    rowLimitsByFolderId?: Record<string, number>;
+    setRowLimitsByFolderId?: Dispatch<SetStateAction<Record<string, number>>>;
   } = {},
 ) {
   const own = useState<Record<string, number>>({});
   const {
     id = '',
     initialIds,
-    limitsById = own[0],
-    setLimitsById = own[1],
+    rowLimitsByFolderId = own[0],
+    setRowLimitsByFolderId = own[1],
   } = options;
-  const limit = limitsById[id] ?? BATCH_SIZE;
+  const limit = rowLimitsByFolderId[id] ?? BATCH_SIZE;
   const rows = trees.slice(0, limit).map(renderRow);
   if (rows.length === trees.length) return rows;
 
@@ -39,8 +39,8 @@ export function useTreeRows(
   function showMore({ currentTarget }: MouseEvent<HTMLButtonElement>) {
     const lastRow = currentTarget.closest('li')!.previousElementSibling!;
     flushSync(() =>
-      setLimitsById((limitsById) => ({
-        ...limitsById,
+      setRowLimitsByFolderId((rowLimitsByFolderId) => ({
+        ...rowLimitsByFolderId,
         [id]: limit + BATCH_SIZE,
       })),
     );

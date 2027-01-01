@@ -21,8 +21,8 @@ type FolderItemProps = {
   folder: MoveTreeFolder;
   batches?: {
     initialIds: ReadonlySet<string>;
-    limitsById: Record<string, number>;
-    setLimitsById: Dispatch<SetStateAction<Record<string, number>>>;
+    rowLimitsByFolderId: Record<string, number>;
+    setRowLimitsByFolderId: Dispatch<SetStateAction<Record<string, number>>>;
   };
   hidden?: boolean;
   setKeptRowIds?: SetKeptRowIds;
