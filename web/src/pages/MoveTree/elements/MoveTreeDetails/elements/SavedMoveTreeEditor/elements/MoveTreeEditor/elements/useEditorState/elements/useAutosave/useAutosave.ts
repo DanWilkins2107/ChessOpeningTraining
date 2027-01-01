@@ -56,7 +56,7 @@ function createAutosave(
   let failures = 0;
   let overwriting = false;
   let closed = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   const saveVersion = async (moves: MoveNode[]) => {
     const isRepeat = moves === unconfirmed;
@@ -93,16 +93,18 @@ function createAutosave(
     const previous = state;
     state = nextAutosaveState(previous, event);
     if (state === previous) return;
-    const next = timerOf(state);
-    if (next !== timerOf(previous)) {
-      clearTimeout(timer);
-      if (next) timer = setTimeout(() => send(next.moves), next.delay);
+    const nextTimer = timerOf(state);
+    if (nextTimer !== timerOf(previous)) {
+      clearTimeout(timeoutId);
+      if (nextTimer) {
+        timeoutId = setTimeout(() => send(nextTimer.moves), nextTimer.delay);
+      }
     }
     const lock = lockOf(state);
     if (lock || lockOf(previous)) showLock(lock);
   };
 
-  const startSave = () => {
+  const startSaveIfNeeded = () => {
     const moves = movesBeingSaved(state);
     if (!moves) return;
     currentSave = saveInOrder(moves).then(
@@ -114,10 +116,9 @@ function createAutosave(
     );
   };
 
-  // Starts the queued save, if there is one.
   const endSave = (event: AutosaveEvent) => {
     dispatch(event);
-    startSave();
+    startSaveIfNeeded();
   };
 
   const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
@@ -147,11 +148,11 @@ function createAutosave(
   const requestSave = (event: AutosaveEvent) => {
     const wasSaving = movesBeingSaved(state);
     dispatch(event);
-    if (!wasSaving) startSave();
+    if (!wasSaving) startSaveIfNeeded();
   };
 
   const send = (moves: MoveNode[]) =>
-    requestSave({ type: 'sent', moves, overwrites: false });
+    requestSave({ type: 'saveRequested', moves, overwrites: false });
 
   const autosave = (moves: MoveNode[]) => {
     unsaved = moves;
@@ -164,7 +165,7 @@ function createAutosave(
   const overwrite = (moves: MoveNode[]) => {
     overwriting = true;
     unconfirmed = undefined;
-    requestSave({ type: 'sent', moves, overwrites: true });
+    requestSave({ type: 'saveRequested', moves, overwrites: true });
   };
 
   const stopCountingAsUnsaved = () => {

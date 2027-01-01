@@ -25,7 +25,7 @@ function timerCancelled(state: AutosaveState): AutosaveState {
   return state;
 }
 
-function sentWhileLocked(
+function lockAndSave(
   state: AutosaveState,
   reason: SaveLock['reason'],
   moves: MoveNode[],
@@ -35,13 +35,13 @@ function sentWhileLocked(
     : { status: 'lockedAndSaving', reason, moves };
 }
 
-function sent(
+function saveRequested(
   state: AutosaveState,
   moves: MoveNode[],
   overwrites: boolean,
 ): AutosaveState {
-  if (overwrites) return sentWhileLocked(state, 'conflict', moves);
-  if (isLocked(state)) return sentWhileLocked(state, 'failed', moves);
+  if (overwrites) return lockAndSave(state, 'conflict', moves);
+  if (isLocked(state)) return lockAndSave(state, 'failed', moves);
   return state.status === 'saving'
     ? { ...state, next: { status: 'queued', moves } }
     : { status: 'saving', moves };
@@ -58,20 +58,20 @@ function unlocked(state: AutosaveState): AutosaveState {
   };
 }
 
-function finished(state: AutosaveState): AutosaveState {
-  const save = unlocked(state);
-  if (save.status !== 'saving') return save;
-  if (!save.next) return { status: 'idle' };
-  return save.next.status === 'queued'
-    ? { status: 'saving', moves: save.next.moves }
-    : save.next;
+function startNextOrIdle(state: AutosaveState): AutosaveState {
+  const unlockedState = unlocked(state);
+  if (unlockedState.status !== 'saving') return unlockedState;
+  if (!unlockedState.next) return { status: 'idle' };
+  return unlockedState.next.status === 'queued'
+    ? { status: 'saving', moves: unlockedState.next.moves }
+    : unlockedState.next;
 }
 
 function failed(state: AutosaveState, retryDelay?: number): AutosaveState {
   if (isLocked(state)) return { status: 'locked', reason: 'failed' };
   // A newer edit has its own save coming, so only the newest moves are retried.
   if (state.status !== 'saving' || state.next || retryDelay === undefined) {
-    return finished(state);
+    return startNextOrIdle(state);
   }
   return {
     status: 'waiting',
@@ -85,7 +85,7 @@ function saveEnded(
 ): AutosaveState {
   switch (event.type) {
     case 'finished':
-      return finished(state);
+      return startNextOrIdle(state);
     case 'failed':
       return failed(state, event.retryDelay);
     case 'locked':
@@ -102,8 +102,8 @@ export function nextAutosaveState(
       return edited(state, event.moves, event.delay);
     case 'timerCancelled':
       return timerCancelled(state);
-    case 'sent':
-      return sent(state, event.moves, event.overwrites);
+    case 'saveRequested':
+      return saveRequested(state, event.moves, event.overwrites);
     case 'reverted':
       return unlocked(state);
     default:

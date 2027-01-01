@@ -36,19 +36,19 @@ const OVERWRITING: AutosaveState = { ...RETRYING, reason: 'conflict' };
 
 const EDITED: AutosaveEvent = { type: 'edited', ...NEW_TIMER };
 const CANCELLED: AutosaveEvent = { type: 'timerCancelled' };
-const SENT: AutosaveEvent = {
-  type: 'sent',
+const SAVE_REQUESTED: AutosaveEvent = {
+  type: 'saveRequested',
   moves: NEWEST,
   overwrites: false,
 };
-const OVERWRITTEN: AutosaveEvent = {
-  type: 'sent',
+const OVERWRITE_REQUESTED: AutosaveEvent = {
+  type: 'saveRequested',
   moves: NEWEST,
   overwrites: true,
 };
 const FINISHED: AutosaveEvent = { type: 'finished' };
 const FAILED_FOR_NOW: AutosaveEvent = { type: 'failed', retryDelay: 4000 };
-const FAILED_FOR_GOOD: AutosaveEvent = { type: 'failed' };
+const FAILED_WITHOUT_RETRY: AutosaveEvent = { type: 'failed' };
 const CONFLICT_FOUND: AutosaveEvent = { type: 'locked', reason: 'conflict' };
 const REVERTED: AutosaveEvent = { type: 'reverted' };
 
@@ -94,42 +94,42 @@ it.each<[string, AutosaveState, AutosaveEvent, object]>([
     LOCKED_BY_FAILURE,
   ],
 
-  ['sending starts a save', IDLE, SENT, SAVING_NEWEST],
-  ['sending replaces the timer', WAITING, SENT, SAVING_NEWEST],
+  ['sending starts a save', IDLE, SAVE_REQUESTED, SAVING_NEWEST],
+  ['sending replaces the timer', WAITING, SAVE_REQUESTED, SAVING_NEWEST],
   [
     'sending during a save queues',
     SAVING_THEN_WAITING,
-    SENT,
+    SAVE_REQUESTED,
     { ...SAVING, next: NEWEST_QUEUED },
   ],
   [
     'sending while locked retries',
     LOCKED_BY_FAILURE,
-    SENT,
+    SAVE_REQUESTED,
     { ...RETRYING, moves: NEWEST },
   ],
   [
     'sending during a retry queues',
     RETRYING_THEN_QUEUED,
-    SENT,
+    SAVE_REQUESTED,
     { ...RETRYING, queued: NEWEST },
   ],
   [
     'overwriting after a conflict saves',
     LOCKED_BY_CONFLICT,
-    OVERWRITTEN,
+    OVERWRITE_REQUESTED,
     { ...OVERWRITING, moves: NEWEST },
   ],
   [
     'overwriting during an overwrite queues',
     OVERWRITING,
-    OVERWRITTEN,
+    OVERWRITE_REQUESTED,
     { ...OVERWRITING, queued: NEWEST },
   ],
   [
     'overwriting during a save queues',
     SAVING,
-    OVERWRITTEN,
+    OVERWRITE_REQUESTED,
     { ...OVERWRITING, queued: NEWEST },
   ],
 
@@ -160,7 +160,7 @@ it.each<[string, AutosaveState, AutosaveEvent, object]>([
     FAILED_FOR_NOW,
     { status: 'waiting', timer: { moves: OLDEST, delay: 4000 } },
   ],
-  ['failing without a retry is idle', SAVING, FAILED_FOR_GOOD, IDLE],
+  ['failing without a retry is idle', SAVING, FAILED_WITHOUT_RETRY, IDLE],
   [
     'failing leaves a newer edit waiting',
     SAVING_THEN_WAITING,
