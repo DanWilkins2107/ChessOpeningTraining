@@ -24,7 +24,14 @@ const start = () => {
   const workers = fakeStockfish();
   const onDownload = vi.fn();
   const stockfish = startStockfish({ onLines, onFinish, onFail, onDownload });
-  return { ...stockfish, onDownload, worker: workers[0], onLines, onFinish, onFail };
+  return {
+    ...stockfish,
+    onDownload,
+    worker: workers[0],
+    onLines,
+    onFinish,
+    onFail,
+  };
 };
 
 it('reports whole percentages and stops listening on quit', async () => {

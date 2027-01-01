@@ -18,8 +18,15 @@ type EnginePanelProps = {
 
 export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
   const [showOptions, setShowOptions] = useState(false);
-  const { settings, changeSettings, failed, loaded, depth, searching, lines } =
-    engine;
+  const {
+    settings,
+    changeSettings,
+    failed,
+    downloadPercent,
+    depth,
+    searching,
+    lines,
+  } = engine;
 
   return (
     <div className="engine-panel">
@@ -54,7 +61,7 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
             <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
           </>
         ) : searching ? (
-          <EngineSearching loaded={loaded} />
+          <EngineSearching downloadPercent={downloadPercent} />
         ) : (
           <EngineNotice failed={failed} />
         ))}
