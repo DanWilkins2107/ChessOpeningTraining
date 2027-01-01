@@ -103,6 +103,11 @@
   padding-block: var(--gap-2xs);
 }
 
+/* Splits the line between two variations at the same level */
+.move-list-variation + .move-list-variation {
+  margin-top: var(--gap-sm);
+}
+
 .move-list-variation .move-list-row {
   grid-template-columns: 2.25rem 1fr 1fr;
 }
