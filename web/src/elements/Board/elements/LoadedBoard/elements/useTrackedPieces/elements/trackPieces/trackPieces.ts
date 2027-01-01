@@ -1,6 +1,6 @@
 import type { PlacedPiece } from '../../../../../../../../shared/placedPiece/placedPiece';
-import type { Piece } from '../../../../../../../../shared/pieces/pieces.constants';
 import { readPlacement } from '../../../../../../../../shared/readPlacement/readPlacement';
+import { reuseOrCreateId } from './elements/reuseOrCreateId/reuseOrCreateId';
 
 export function trackPieces(
   previous: PlacedPiece[],
@@ -28,26 +28,4 @@ export function trackPieces(
   // Ascending id keeps the render order fixed, so a slide in flight is never
   // interrupted by React moving the image to a new place in the DOM.
   return [...stayed, ...arrived].sort((left, right) => left.id - right.id);
-}
-
-function reuseOrCreateId(
-  piecesOffTheirSquare: PlacedPiece[],
-  usedIds: Set<number>,
-  piece: Piece,
-): number {
-  const index = piecesOffTheirSquare.findIndex(
-    (placed) => placed.piece.name === piece.name,
-  );
-  const id =
-    index === -1
-      ? unusedId(usedIds)
-      : piecesOffTheirSquare.splice(index, 1)[0].id;
-  usedIds.add(id);
-  return id;
-}
-
-function unusedId(usedIds: Set<number>): number {
-  let id = 0;
-  while (usedIds.has(id)) id += 1;
-  return id;
 }
