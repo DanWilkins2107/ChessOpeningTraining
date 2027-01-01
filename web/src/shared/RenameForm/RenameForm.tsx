@@ -41,11 +41,11 @@ export function RenameForm({
   children,
 }: RenameFormProps) {
   const [name, setName] = useState(current);
-  const { label, error: errorMessage } = WORDING[table];
+  const { label, error: renameFailedMessage } = WORDING[table];
   const { rename, pending, error } = useRename(
     table,
     id,
-    errorMessage,
+    renameFailedMessage,
     onRenamed,
   );
   const trimmed = name.trim();

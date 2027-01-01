@@ -18,11 +18,11 @@ export function useSave<Variables = void, Saved = null>({
   onSaved,
   errorMessage,
 }: SaveOptions<Variables, Saved>) {
-  const { mutate, isPending, error } = useMutation<
-    Saved,
-    PostgrestError,
-    Variables
-  >({
+  const {
+    mutate,
+    isPending,
+    error: saveError,
+  } = useMutation<Saved, PostgrestError, Variables>({
     mutationFn: async (variables) => {
       const { data, error } = await request(variables);
       if (error) throw error;
@@ -36,6 +36,6 @@ export function useSave<Variables = void, Saved = null>({
   return {
     save: mutate,
     pending: isPending,
-    error: error ? errorMessage(error) : undefined,
+    error: saveError ? errorMessage(saveError) : undefined,
   };
 }
