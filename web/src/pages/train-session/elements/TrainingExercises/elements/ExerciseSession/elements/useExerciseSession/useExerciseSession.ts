@@ -10,7 +10,7 @@ import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { sanFor } from '../../../../../../../../shared/sanFor/sanFor';
 import { shownText } from '../../../../../../../../shared/shownText/shownText';
 import { movesOnBoard } from './elements/movesOnBoard/movesOnBoard';
-import { unheldState } from './elements/unheldState/unheldState';
+import { askingOrComplete } from './elements/askingOrComplete/askingOrComplete';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
 import {
   PLAYED_PAUSE_MS,
@@ -33,7 +33,7 @@ export function useExerciseSession(
   const [held, setHeld] = useState<string[]>();
 
   const moves = useMemo(() => held ?? movesOnBoard(play), [held, play]);
-  const state = held ? 'paused' : unheldState(play);
+  const state = held ? 'paused' : askingOrComplete(play);
 
   const score = (
     next: { play: ExercisePlay; scored: TrainedMove[] },
