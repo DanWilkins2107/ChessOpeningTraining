@@ -1,11 +1,6 @@
 // Files that broke the rule before the gate existed. Never add to this list:
 // split a file, then delete its line.
 export const EXCLUDED_FILES = [
-  'web/src/elements/Board/elements/LoadedBoard/LoadedBoard.tsx',
-  'web/src/elements/Board/elements/LoadedBoard/elements/PromotionPicker/PromotionPicker.tsx',
-  'web/src/elements/Board/elements/LoadedBoard/elements/useMoveSelection/useMoveSelection.ts',
-  'web/src/elements/Board/elements/LoadedBoard/elements/usePieceDrag/usePieceDrag.ts',
-  'web/src/elements/Board/elements/LoadedBoard/elements/useTrackedPieces/elements/trackPieces/trackPieces.ts',
   'web/src/elements/combineMoveTrees/combineMoveTrees.ts',
   'web/src/elements/pickExercise/elements/nextPool/nextPool.ts',
   'web/src/elements/pickExercise/elements/weighExercises/elements/confidenceWeight/confidenceWeight.ts',
@@ -40,7 +35,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useEditorState/useEditorState.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/toEngineLine/toEngineLine.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/elements/startStockfish/elements/parseInfo/parseInfo.ts',
-  'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useAnalysis/useAnalysis.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/elements/useStockfish/elements/useEngineSettings/useEngineSettings.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/MoveTreeEditor/shared/goToLine/goToLine.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/elements/useSaveMoves/useSaveMoves.ts',
