@@ -1,5 +1,6 @@
 .title-name {
   min-width: 0;
+  padding-bottom: var(--gap-xs);
   font-size: var(--text-lg);
 }
 
