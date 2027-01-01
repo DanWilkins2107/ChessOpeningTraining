@@ -1,0 +1,21 @@
+.training-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--gap-md);
+  padding: var(--gap-sm);
+  border-radius: var(--radius-sm);
+}
+
+.training-switch:hover {
+  background: var(--surface-muted);
+}
+
+/* Stretches the label over the row, so a click anywhere on it flips the switch. */
+.training-switch-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
