@@ -40,6 +40,11 @@ it('waits for a change to a standard start, seen from the tree’s side', () => 
 
   playSquares('e2', 'e4');
   expect(updateButton()).toBeEnabled();
+
+  // The standard start again, with an en passant its pieces rule out
+  pickRadio('Use a FEN');
+  typeFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 1');
+  expect(updateButton()).toBeDisabled();
 });
 
 it('can go back to the standard start', () => {
