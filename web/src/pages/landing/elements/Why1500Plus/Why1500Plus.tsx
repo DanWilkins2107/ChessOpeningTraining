@@ -53,12 +53,14 @@ export function Why1500Plus() {
         <p>
           When your openings become more complex, it’s hard to remember which
           move answers which reply. ChessTrees helps with this by allowing you
-          to train both your moves and your opponent’s, so you understand the
-          position from both sides.
+          to train both your moves and your opponent’s, so you can keep track of
+          when your opponent deviates from what you expect.
         </p>
         <p>
-          You’ll also practise the sacrifices and pawn breaks each position
-          leads to, so you can punish a mistake and always have a plan.
+          You’ll also be able to practise the patterns that will allow you to
+          convert middlegames and endgames against strong players with ease,
+          from the sacrifice that punishes a mistake to the pawn break that
+          leaves a lasting weakness.
         </p>
       </div>
       <PatternsDemo patterns={LESSONS} />
