@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FeedbackSent > matches snapshot 1`] = `
+<div>
+  <div
+    class="feedback-sent"
+  >
+    <p
+      class="success-message"
+      role="status"
+    >
+      Thanks, your suggestion has been sent. We really appreciate you taking the time to help make ChessTrees better.
+    </p>
+    <button
+      class="button button-secondary"
+      type="button"
+    >
+      Suggest something else
+    </button>
+  </div>
+</div>
+`;
