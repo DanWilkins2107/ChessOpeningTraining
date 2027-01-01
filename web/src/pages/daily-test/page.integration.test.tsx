@@ -78,10 +78,13 @@ it('saves each answer, and shows the progress on the test cards', async () => {
   );
 
   // And the cards show one line done
-  for (const path of ['/train', '/move-trees']) {
+  for (const [path, progress] of [
+    ['/train', '1 of 10 done'],
+    ['/move-trees', "You've done 1 of 10 lines in your daily test"],
+  ]) {
     await act(() => router.navigate(path));
     expect(
-      await screen.findByText('1 of 10 done', {}, SERVER_WAIT),
+      await screen.findByText(progress, {}, SERVER_WAIT),
     ).toBeInTheDocument();
   }
 }, 15_000);
