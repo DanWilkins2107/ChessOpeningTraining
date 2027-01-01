@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { EngineSearch } from '../../shared/EngineSearch/EngineSearch';
 import type { UciLine } from '../../shared/UciLine/UciLine';
 import { startStockfish } from './elements/startStockfish/startStockfish';
-
-const NO_LINES: UciLine[] = [];
+import { NO_LINES } from './useAnalysis.constants';
 
 // Runs Stockfish while it is on, and gives what it has found for the search.
 export function useAnalysis(on: boolean, search: EngineSearch | null) {

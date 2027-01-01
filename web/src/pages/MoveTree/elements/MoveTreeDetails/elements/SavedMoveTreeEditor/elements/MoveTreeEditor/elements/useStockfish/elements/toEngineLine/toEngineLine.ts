@@ -1,10 +1,8 @@
 import { Chess } from 'chess.ts';
 import type { EngineLine } from '../../../../shared/EngineLine/EngineLine';
-import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
 import type { UciLine } from '../../shared/UciLine/UciLine';
-
-// As many as fit on a row. Working out the names of more is slow.
-const MOVES_SHOWN = 12;
+import { negated } from './elements/negated/negated';
+import { MOVES_SHOWN } from './toEngineLine.constants';
 
 export function toEngineLine(fen: string, line: UciLine): EngineLine {
   const chess = new Chess(fen);
@@ -18,9 +16,3 @@ export function toEngineLine(fen: string, line: UciLine): EngineLine {
     }),
   };
 }
-
-// Subtracted from 0, as negating 0 gives -0.
-const negated = (score: EngineScore): EngineScore =>
-  'mate' in score
-    ? { mate: 0 - score.mate }
-    : { centipawns: 0 - score.centipawns };
