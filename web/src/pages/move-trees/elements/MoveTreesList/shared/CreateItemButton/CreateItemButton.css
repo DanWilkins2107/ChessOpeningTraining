@@ -21,7 +21,6 @@
   color: var(--accent-surface);
 }
 
-/* Grey, for buttons repeated on every row. */
 .create-item-button-quiet {
   --plus-icon-weight: 1.8;
 
@@ -45,8 +44,6 @@
   }
 }
 
-/* Touch has no hover, so these would always show. They're in the row's menu
-   instead, which leaves the room for its name. */
 @media (hover: none) {
   .create-item-button-quiet {
     display: none;
