@@ -1,24 +1,13 @@
-import type { CSSProperties } from 'react';
 import type { RatingLevel } from '../../router.constants';
 import { useInView } from '../../shared/useInView/useInView';
+import { MISSED_BOARDS } from './DailyTestSection.constants';
 import { BoardPicture } from './elements/BoardPicture/BoardPicture';
 import {
   GENERAL_TEST,
   TESTS_BY_LEVEL_PATH,
 } from './elements/exampleTest/exampleTest.constants';
+import { markDelay } from './elements/markDelay/markDelay';
 import './DailyTestSection.css';
-
-const MARK_START_MS = 300;
-const MARK_EVERY_MS = 130;
-
-// The fifth and ninth, so the crosses don't line up in the two rows of five.
-const MISSED_BOARDS = [4, 8];
-
-const markDelay = (index: number) => {
-  const delay = `${MARK_START_MS + index * MARK_EVERY_MS}ms`;
-  // as-reason: CSSProperties doesn't know custom properties.
-  return { '--mark-delay': delay } as CSSProperties;
-};
 
 export function DailyTestSection({ level }: { level?: RatingLevel }) {
   const { ref, seen } = useInView<HTMLDivElement>();

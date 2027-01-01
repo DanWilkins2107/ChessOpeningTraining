@@ -1,13 +1,8 @@
 import { boardAxes } from '../../../../../../shared/boardAxes/boardAxes';
 import { readPlacement } from '../../../../../../shared/readPlacement/readPlacement';
 import type { Side } from '../../../../../../shared/Side/Side';
+import { DARK_SQUARES } from './BoardPicture.constants';
 import './BoardPicture.css';
-
-// Every other file and every other rank. Filled even-odd, the squares where they
-// cross stay light, which leaves a chessboard.
-const DARK_SQUARES = [1, 3, 5, 7]
-  .map((i) => `M${i} 0h1v8h-1zM0 ${i}h8v1h-8z`)
-  .join('');
 
 type BoardPictureProps = { placement: string; side: Side };
 
