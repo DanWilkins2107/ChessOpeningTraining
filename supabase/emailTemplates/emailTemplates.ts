@@ -6,12 +6,8 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
+import { BODIES, BUILT, HTML, LAYOUT } from './emailTemplates.constants.ts';
 import { renderTemplate } from './renderTemplate.ts';
-
-const LAYOUT = 'layout.html';
-const BODIES = 'bodies';
-const BUILT = 'built';
-const HTML = /\.html$/;
 
 export function writeTemplates(templatesDir: string): void {
   const bodiesDir = path.join(templatesDir, BODIES);
