@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { supabase } from '../../../../../../../../supabase';
 import { createTestUser } from '../../../../../../../../tests-shared/testUser';
+import { withQueryClient } from '../../../../../../../../tests-shared/withQueryClient';
 import { CreateFolderForm } from './CreateFolderForm';
 
 const createButton = () => screen.getByRole('button', { name: 'Create' });
@@ -11,14 +12,16 @@ const nameField = () => screen.getByLabelText('Folder name');
 function renderForm() {
   const creations: string[] = [];
   render(
-    <CreateFolderForm
-      parentFolder={null}
-      modal={false}
-      onCreated={() => {
-        creations.push('created');
-      }}
-      onCancel={() => {}}
-    />,
+    withQueryClient(
+      <CreateFolderForm
+        parentFolder={null}
+        modal={false}
+        onCreated={() => {
+          creations.push('created');
+        }}
+        onCancel={() => {}}
+      />,
+    ),
   );
   return creations;
 }
@@ -109,6 +112,22 @@ it('clears an earlier failure once a folder is created', async () => {
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
+it('clears an earlier failure while it tries again', async () => {
+  // Given a failed create on the form
+  renderForm();
+  submitFolder('Dutch');
+  await screen.findByRole('alert');
+
+  // When the user tries again
+  fireEvent.click(createButton());
+
+  // Then the message is gone until that attempt fails too
+  await waitFor(() =>
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument(),
+  );
+  expect(await screen.findByRole('alert')).toBeInTheDocument();
+});
+
 it('keeps create disabled until a name is typed', () => {
   // Given the form
 
@@ -162,7 +181,7 @@ it('disables create until the attempt finishes', async () => {
   // Then the browser's own submission is cancelled, and create is disabled
   // until the attempt finishes
   expect(submitted).toBe(false);
-  expect(createButton()).toBeDisabled();
+  await waitFor(() => expect(createButton()).toBeDisabled());
   await screen.findByRole('alert');
   expect(createButton()).toBeEnabled();
 });
@@ -206,14 +225,16 @@ it('cancels on Escape, and only on Escape', () => {
   // Given the form, counting cancels
   const cancels: string[] = [];
   render(
-    <CreateFolderForm
-      parentFolder={null}
-      modal={false}
-      onCreated={() => {}}
-      onCancel={() => {
-        cancels.push('cancelled');
-      }}
-    />,
+    withQueryClient(
+      <CreateFolderForm
+        parentFolder={null}
+        modal={false}
+        onCreated={() => {}}
+        onCancel={() => {
+          cancels.push('cancelled');
+        }}
+      />,
+    ),
   );
 
   // When they press Enter, then Escape, in the name field
