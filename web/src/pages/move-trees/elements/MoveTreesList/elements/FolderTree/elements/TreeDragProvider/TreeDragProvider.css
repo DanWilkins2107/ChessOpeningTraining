@@ -4,7 +4,6 @@
   user-select: none;
 }
 
-/* Rows the pointer passes over mid-drag only show where the drop lands. */
 [data-tree-dragging] [data-tree-row] :hover {
   background: none;
 }
