@@ -100,6 +100,18 @@ async function seedTrainingDays(
   if (error) throw error;
 }
 
+async function seedFinishedTest(ownerId: string) {
+  // Tests are created only by the server.
+  const { error } = await adminClient.from('daily_tests').insert({
+    owner_id: ownerId,
+    day: dayFromToday(0),
+    lines: Array.from({ length: 10 }, (_, line) => ({ line })),
+    line_index: 10,
+    score: 80,
+  });
+  if (error) throw error;
+}
+
 async function submitFolderNamed(name: string) {
   fireEvent.change(await screen.findByLabelText('Folder name'), {
     target: { value: name },
@@ -596,92 +608,70 @@ it("shows today's daily test above the move trees", async () => {
   // When they open the move trees page
   await renderSettledAt('/move-trees');
 
-  // Then the daily test card offers to start it, ahead of the move trees
-  expect(await screen.findByText('Not started')).toBeInTheDocument();
-  const card = screen.getByRole('heading', { name: 'Daily test' });
-  expect(screen.getByRole('link', { name: 'Start test' })).toBeInTheDocument();
+  // Then the card says so, ahead of the move trees
+  const card = await screen.findByRole('heading', {
+    name: "You've not started your daily test",
+  });
   const moveTreesHeading = screen.getByRole('heading', { name: 'Move trees' });
   expect(card.compareDocumentPosition(moveTreesHeading)).toBe(
     Node.DOCUMENT_POSITION_FOLLOWING,
   );
 });
 
-it("shows a generic message when today's test fails to load, and the move trees still load", async () => {
-  // Given a user whose daily test request fails
-  const failing = await createTestUser();
-  await failing.signIn();
-  failRequestsTo('/rest/v1/daily_tests');
+it.each([
+  { failed: "today's test", path: '/rest/v1/daily_tests', testDone: false },
+  {
+    failed: 'training progress after the test',
+    path: '/rest/v1/training_days',
+    testDone: true,
+  },
+])(
+  'shows a generic message when $failed fails to load, and the move trees still load',
+  async ({ path, testDone }) => {
+    // Given a user whose request for the card's data fails
+    const failing = await createTestUser();
+    if (testDone) await seedFinishedTest(failing.user.id);
+    await failing.signIn();
+    failRequestsTo(path);
 
-  // When they open the move trees page
-  await renderSettledAt('/move-trees');
+    // When they open the move trees page
+    await renderSettledAt('/move-trees');
 
-  // Then the card stays, with a generic message in place of its progress,
-  // not the server's, and the move trees still show
-  const alert = await screen.findByRole('alert');
-  expect(alert).toHaveTextContent("Couldn't load today's test");
-  expect(screen.getByRole('region', { name: 'Daily test' })).toContainElement(
-    alert,
-  );
-  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
-  expect(await emptyHeading()).toBeInTheDocument();
-});
+    // Then the card shows a generic message, not the server's, and the move
+    // trees still show
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "Couldn't load today's progress",
+    );
+    expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
+    expect(await emptyHeading()).toBeInTheDocument();
+  },
+);
 
-it('shows a train card for a user who has never trained', async () => {
-  // Given a signed-in user with no training days
-  await pageUser.signIn();
-
-  // When they open the move trees page
-  await renderSettledAt('/move-trees');
-
-  // Then the train card invites them to start
-  expect(
-    await screen.findByText('Get started by training your moves'),
-  ).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Start training' })).toHaveAttribute(
-    'href',
-    '/train',
-  );
-});
-
-it("counts today's moves on the train card", async () => {
-  // Given a user who trained yesterday and 12 moves today
+it("counts today's moves once the daily test is done, ignoring a day ahead of local time", async () => {
+  // Given a user who finished today's test and trained 12 moves today, plus
+  // a day already tomorrow here, recorded from a timezone ahead
   const trained = await createTestUser();
+  await seedFinishedTest(trained.user.id);
   await seedTrainingDays(trained.user.id, [
     { day: dayFromToday(-1), moves_trained: 30 },
     { day: dayFromToday(0), moves_trained: 12 },
+    { day: dayFromToday(1), moves_trained: 5 },
   ]);
   await trained.signIn();
 
   // When they open the move trees page
   await renderSettledAt('/move-trees');
 
-  // Then the card shows today's moves only, not when they last trained
-  expect(await screen.findByText('12 moves trained today')).toBeInTheDocument();
-  expect(screen.queryByText(/Last trained/)).not.toBeInTheDocument();
-});
-
-it('counts the days since the last training day, ignoring a day ahead of local time', async () => {
-  // Given a user who last trained 3 days ago here, plus a day already
-  // tomorrow here, recorded from a timezone ahead
-  const lapsed = await createTestUser();
-  await seedTrainingDays(lapsed.user.id, [
-    { day: dayFromToday(-3), moves_trained: 8 },
-    { day: dayFromToday(1), moves_trained: 5 },
-  ]);
-  await lapsed.signIn();
-
-  // When they open the move trees page
-  await renderSettledAt('/move-trees');
-
-  // Then the card counts from 3 days ago, with no count of today's moves
+  // Then the card counts today's moves only
   expect(
-    await screen.findByText('Last trained 3 days ago'),
+    await screen.findByRole('heading', {
+      name: "You've trained 12 moves today",
+    }),
   ).toBeInTheDocument();
-  expect(screen.queryByText(/trained today/)).not.toBeInTheDocument();
 });
 
-it('shows a generic message on the train card when training progress fails to load', async () => {
-  // Given a user whose training progress request fails
+it('still says the daily test is not started when training progress fails to load', async () => {
+  // Given a user with no test today whose training progress request fails
   const failing = await createTestUser();
   await failing.signIn();
   failRequestsTo('/rest/v1/training_days');
@@ -689,60 +679,13 @@ it('shows a generic message on the train card when training progress fails to lo
   // When they open the move trees page
   await renderSettledAt('/move-trees');
 
-  // Then the card stays, with a generic message in place of its progress,
-  // and the move trees still load
-  const alert = await screen.findByRole('alert');
-  expect(alert).toHaveTextContent("Couldn't load your training progress");
-  expect(screen.getByRole('region', { name: 'Train' })).toContainElement(alert);
-  expect(await emptyHeading()).toBeInTheDocument();
-  expect(screen.queryByText(/Server down/)).not.toBeInTheDocument();
-});
-
-it('shows the train and daily test cards together, once both have loaded', async () => {
-  // Given a user whose training progress is held back until today's test
-  // has been answered
-  const waiting = await createTestUser();
-  await waiting.signIn();
-  const realFetch = window.fetch;
-  let releaseTraining = () => {};
-  const trainingHeld = new Promise<void>((resolve) => {
-    releaseTraining = resolve;
-  });
-  let markTestAnswered = () => {};
-  const testAnswered = new Promise<void>((resolve) => {
-    markTestAnswered = resolve;
-  });
-  // mock-reason: the local server answers too fast to hold one card back.
-  // Other requests are sent for real.
-  vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
-    const url = String(input);
-    if (url.includes('/rest/v1/training_days')) await trainingHeld;
-    const response = await realFetch(input, init);
-    if (url.includes('/rest/v1/daily_tests')) markTestAnswered();
-    return response;
-  });
-
-  // When they open the move trees page and today's test arrives first
-  await renderSettledAt('/move-trees');
-  await act(() => testAnswered);
-  await emptyHeading();
-
-  // Then both cards are still loading until training progress arrives too
+  // Then the card is unaffected
   expect(
-    screen.getByRole('status', { name: 'Loading Train' }),
+    await screen.findByRole('heading', {
+      name: "You've not started your daily test",
+    }),
   ).toBeInTheDocument();
-  expect(
-    screen.getByRole('status', { name: 'Loading Daily test' }),
-  ).toBeInTheDocument();
-  expect(screen.queryByText('Not started')).not.toBeInTheDocument();
-  act(() => releaseTraining());
-  expect(await screen.findByText('Not started')).toBeInTheDocument();
-  expect(
-    screen.getByText('Get started by training your moves'),
-  ).toBeInTheDocument();
-  expect(
-    screen.queryByRole('status', { name: /^Loading/ }),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
 it('keeps a dragged order when the move trees are opened again', async () => {
