@@ -16,7 +16,6 @@
   letter-spacing: -0.02em;
 }
 
-/* Slower than when you play, so each move can be followed. */
 .train-section-board {
   --piece-move-time: 350ms;
 }

@@ -13,7 +13,6 @@
 
 .text-input-field {
   flex: 1;
-  /* Shrinks below its default width to fit narrow cards. */
   min-width: 0;
   padding: var(--gap-sm);
   border: 1px solid var(--border);

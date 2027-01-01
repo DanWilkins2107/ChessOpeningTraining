@@ -52,7 +52,6 @@
     padding: var(--gap-sm) var(--gap-md);
   }
 
-  /* Trims the font's own uneven spacing, so both sizes centre on their letters. */
   .play-progress-heading,
   .play-progress-count {
     text-box: trim-both cap alphabetic;
@@ -62,7 +61,6 @@
     margin-top: 0;
   }
 
-  /* The count says the same in less room. */
   .play-progress-segments {
     display: none;
   }
