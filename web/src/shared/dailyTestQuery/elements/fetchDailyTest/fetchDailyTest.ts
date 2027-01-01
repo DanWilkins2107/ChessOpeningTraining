@@ -1,6 +1,7 @@
 import type { PostgrestMaybeSingleResponse } from '@supabase/supabase-js';
 import { supabase } from '../../../../supabase';
 import type { DailyTestState } from '../../../DailyTestState/DailyTestState';
+import { toDailyTestState } from '../../../toDailyTestState/toDailyTestState';
 
 type DailyTestResponse = PostgrestMaybeSingleResponse<{
   line_index: number;
@@ -14,8 +15,5 @@ export async function fetchDailyTest(day: string): Promise<DailyTestState> {
     .eq('day', day)
     .maybeSingle();
   if (error) throw error;
-  if (data === null) return { status: 'not_started' };
-  if (data.score === null)
-    return { status: 'in_progress', linesDone: data.line_index };
-  return { status: 'done', score: data.score };
+  return data === null ? { status: 'not_started' } : toDailyTestState(data);
 }
