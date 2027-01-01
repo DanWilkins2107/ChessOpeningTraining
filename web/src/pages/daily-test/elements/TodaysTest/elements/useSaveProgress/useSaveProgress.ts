@@ -22,7 +22,7 @@ export function useSaveProgress(day: string) {
   const userId = useAuthenticatedUser().id;
   const queryClient = useQueryClient();
   // Stays on through a retry, so play resumes only once a save succeeds.
-  const [failed, setFailed] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const key = todaysTestKey(userId, day);
   const { mutate, isPending, variables } = useMutation({
     mutationKey: key,
@@ -31,9 +31,9 @@ export function useSaveProgress(day: string) {
     // Fail while offline, rather than pausing unseen until back online.
     networkMode: 'always',
     mutationFn: (progress: SavedProgress) => saveProgress(day, progress),
-    onError: () => setFailed(true),
+    onError: () => setSaveFailed(true),
     onSuccess: async (_, { line_index }) => {
-      setFailed(false);
+      setSaveFailed(false);
       const { queryKey } = dailyTestQuery(userId, day);
       // A refetch already under way could land without this answer and undo it.
       await queryClient.cancelQueries({ queryKey });
@@ -46,7 +46,7 @@ export function useSaveProgress(day: string) {
 
   return {
     save: mutate,
-    saveFailure: failed
+    saveFailure: saveFailed
       ? // Only a save can fail, so there is one to send again. Each holds all the progress.
         { busy: isPending, onRetry: () => mutate(variables!) }
       : undefined,

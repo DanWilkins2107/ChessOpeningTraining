@@ -66,7 +66,12 @@ it('saves each answer, and shows the progress on the test cards', async () => {
         line_index: 1,
         move_index: 0,
         results: [
-          { type: 'line', answers: ['e4'], outcomes: ['wrong'], missed: false },
+          {
+            type: 'line',
+            correctMoves: ['e4'],
+            outcomes: ['wrong'],
+            missed: false,
+          },
         ],
       }),
     SERVER_WAIT,

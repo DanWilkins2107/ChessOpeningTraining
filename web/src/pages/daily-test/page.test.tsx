@@ -20,18 +20,18 @@ import { startedTest, TEST_LINES } from './tests-shared/startedTest';
 import { DailyTestPage } from './page';
 import { withLoadedSettings } from '../../tests-shared/withLoadedSettings';
 
-const isStart = (input: RequestInfo | URL) =>
+const isStartTestRequest = (input: RequestInfo | URL) =>
   String(input).endsWith('/functions/v1/start-daily-test');
 
 // Stands in for the server, keeping the test's progress between visits.
 const testServer: {
   test: StartedTest | null;
   saveRequests: number;
-  answerSave: () => Promise<Response>;
+  respondToSave: () => Promise<Response>;
 } = {
   test: startedTest(),
   saveRequests: 0,
-  answerSave: async () => new Response(null, { status: 204 }),
+  respondToSave: async () => new Response(null, { status: 204 }),
 };
 
 // Lets every load and queued save finish, without reaching the next reply.
@@ -50,12 +50,13 @@ beforeEach(async () => {
   vi.useFakeTimers();
   testServer.test = startedTest();
   testServer.saveRequests = 0;
-  testServer.answerSave = async () => new Response(null, { status: 204 });
+  testServer.respondToSave = async () => new Response(null, { status: 204 });
   // mock-reason: unit tests have no server to load the test from or save it to.
   vi.spyOn(window, 'fetch').mockImplementation(async (input, init) => {
-    if (isStart(input)) return Response.json({ test: testServer.test });
+    if (isStartTestRequest(input))
+      return Response.json({ test: testServer.test });
     testServer.saveRequests++;
-    const response = await testServer.answerSave();
+    const response = await testServer.respondToSave();
     if (response.ok)
       testServer.test = startedTest({
         ...testServer.test,
@@ -77,7 +78,7 @@ afterEach(async () => {
 function holdSaves() {
   let release!: () => void;
   const held = new Promise<void>((resolve) => (release = resolve));
-  testServer.answerSave = async () => {
+  testServer.respondToSave = async () => {
     await held;
     return new Response(null, { status: 204 });
   };
@@ -457,7 +458,7 @@ it("doesn't give a second first try after reopening", async () => {
     results: [
       {
         type: 'line',
-        answers: ['e4', 'Nf3'],
+        correctMoves: ['e4', 'Nf3'],
         outcomes: ['wrong', 'rightFirstTry'],
         missed: false,
       },
@@ -487,7 +488,7 @@ it('shows a finished test as complete', async () => {
     line_index: 10,
     results: TEST_LINES.map(({ type }) => ({
       type,
-      answers: ['d4', 'e5', 'c3', 'Nf3'],
+      correctMoves: ['d4', 'e5', 'c3', 'Nf3'],
       outcomes: Array(4).fill('wrong'),
       missed: false,
     })),
@@ -503,7 +504,7 @@ it('shows a finished test as complete', async () => {
 
 it('stops play when a save fails, until trying again succeeds', async () => {
   // Given a right answer that fails to save
-  testServer.answerSave = async () =>
+  testServer.respondToSave = async () =>
     Response.json({ message: 'Server down' }, { status: 500 });
   playSquares('e2', 'e4');
   await settle();
@@ -517,13 +518,13 @@ it('stops play when a save fails, until trying again succeeds', async () => {
   expect(screen.getByRole('alert')).toBeInTheDocument();
 
   // When the server recovers
-  testServer.answerSave = async () => new Response(null, { status: 204 });
+  testServer.respondToSave = async () => new Response(null, { status: 204 });
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   await settle();
 
   // Then the answer is saved and play goes on
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  expect(testServer.test?.results).toMatchObject([{ answers: ['e4'] }]);
+  expect(testServer.test?.results).toMatchObject([{ correctMoves: ['e4'] }]);
 });
 
 it('sends saves one at a time, so the newest is kept', async () => {
@@ -542,7 +543,7 @@ it('sends saves one at a time, so the newest is kept', async () => {
   // Then the right move's save lands last
   expect(testServer.saveRequests).toBe(2);
   expect(testServer.test?.results).toMatchObject([
-    { answers: ['e4'], outcomes: ['wrong'] },
+    { correctMoves: ['e4'], outcomes: ['wrong'] },
   ]);
 });
 

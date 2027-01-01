@@ -7,8 +7,8 @@ export type SavedProgress = {
   move_index: number;
   // One per line started.
   results: (TestLineResult & {
-    // The moves answered, in the same order as outcomes.
-    answers: string[];
+    // The right move for each question answered, in the same order as outcomes.
+    correctMoves: string[];
     // The current question has had a wrong guess, so it can't be right first try.
     missed: boolean;
   })[];

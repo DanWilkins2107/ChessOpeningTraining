@@ -106,8 +106,11 @@ function openingState({ lines, line_index, results }: StartedTest): {
   heldMoves?: string[];
   feedback?: LineFeedbackProps;
 } {
-  const current = Math.min(line_index, lines.length - 1);
-  const play = resumeLine(lines[current], results.at(current));
+  const currentLineIndex = Math.min(line_index, lines.length - 1);
+  const play = resumeLine(
+    lines[currentLineIndex],
+    results.at(currentLineIndex),
+  );
   if (line_index < lines.length) return { play };
   // Already finished: the final position, as it was left behind the completion dialog.
   return {

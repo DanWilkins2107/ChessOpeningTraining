@@ -5,9 +5,9 @@ import type { SavedProgress } from '../../../../../../shared/SavedProgress/Saved
 
 export function resumeLine(
   line: TestLine,
-  saved?: SavedProgress['results'][number],
+  savedResult?: SavedProgress['results'][number],
 ): ExercisePlay {
-  const start: ExercisePlay = {
+  const unstartedPlay: ExercisePlay = {
     type: line.type,
     side: line.side,
     startFen: line.startFen,
@@ -15,12 +15,12 @@ export function resumeLine(
     done: [],
     missed: false,
   };
-  if (!saved) return start;
-  const resumed = saved.answers.reduce(
+  if (!savedResult) return unstartedPlay;
+  const resumed = savedResult.correctMoves.reduce(
     (play, san) => playMove(play, san).play,
-    start,
+    unstartedPlay,
   );
-  return { ...resumed, missed: saved.missed };
+  return { ...resumed, missed: savedResult.missed };
 }
 
 function pathsToAsk(line: TestLine): string[][] {
