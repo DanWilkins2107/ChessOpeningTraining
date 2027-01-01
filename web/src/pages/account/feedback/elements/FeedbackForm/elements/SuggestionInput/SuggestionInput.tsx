@@ -1,7 +1,6 @@
 import { useId } from 'react';
+import { MAX_LENGTH } from './SuggestionInput.constants';
 import './SuggestionInput.css';
-
-const MAX_LENGTH = 1000;
 
 type SuggestionInputProps = {
   text: string;
