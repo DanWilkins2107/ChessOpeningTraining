@@ -1,5 +1,7 @@
 import { EXAMPLE_MOVES } from '../../../../shared/exampleMoves/exampleMoves.constants';
-import { isYours } from '../../../../shared/isYours/isYours';
+import { growingSteps } from './elements/growingSteps/growingSteps';
+import { FINISHED_MS } from './growthSteps.constants';
+import { lineTo } from './shared/lineTo/lineTo';
 
 type GrowthStep = {
   /** How many moves are in the tree. */
@@ -12,32 +14,6 @@ type GrowthStep = {
   msUntilNextStep: number;
 };
 
-const GO_BACK_MS = 500;
-const YOUR_MOVE_MS = 600;
-const THEIR_MOVE_MS = 500;
-const FINISHED_MS = 2000;
-
-const growingSteps: GrowthStep[] = EXAMPLE_MOVES.flatMap((move, i) => {
-  const added = {
-    movesInTree: i + 1,
-    lineIndexes: lineTo(i),
-    finished: false,
-    msUntilNextStep: isYours(move) ? YOUR_MOVE_MS : THEIR_MOVE_MS,
-  };
-  if (move.previousMoveIndex === undefined || move.previousMoveIndex === i - 1)
-    return [added];
-  // Another reply to an earlier move, so the board goes back to that move first.
-  return [
-    {
-      movesInTree: i,
-      lineIndexes: lineTo(move.previousMoveIndex),
-      finished: false,
-      msUntilNextStep: GO_BACK_MS,
-    },
-    added,
-  ];
-});
-
 export const growthSteps: GrowthStep[] = [
   ...growingSteps,
   {
@@ -47,10 +23,3 @@ export const growthSteps: GrowthStep[] = [
     msUntilNextStep: FINISHED_MS,
   },
 ];
-
-function lineTo(index: number): number[] {
-  const { previousMoveIndex } = EXAMPLE_MOVES[index];
-  return previousMoveIndex === undefined
-    ? [index]
-    : [...lineTo(previousMoveIndex), index];
-}
