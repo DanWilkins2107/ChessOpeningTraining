@@ -2,25 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../../../../../../../../../../shared/Button/Button';
 import { Modal } from '../../../../../../../../../../../../shared/Modal/Modal';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
-import { MIN_SAVING_MS } from './LeaveDialog.constants';
+import { MIN_SAVING_MS, TEXT } from './LeaveDialog.constants';
 import './LeaveDialog.css';
-
-const TEXT = {
-  saving: {
-    title: 'Saving your changes…',
-    detail: "You'll leave this page as soon as they're saved.",
-  },
-  failed: {
-    title: "Couldn't save your changes",
-    detail:
-      "Check your internet connection and try again. If you leave now, you'll lose your latest changes.",
-  },
-  conflict: {
-    title: 'Edited somewhere else',
-    detail:
-      "This move tree was changed in another tab or device. If you leave now, you'll lose your latest changes.",
-  },
-};
 
 type LeaveDialogProps = {
   saveNow: () => Promise<SaveResult>;

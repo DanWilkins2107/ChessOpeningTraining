@@ -3,10 +3,9 @@ import {
   MAX_PLIES_PER_LINE,
 } from '../../../../../../../../../../../../shared/movesCaps/movesCaps.constants';
 import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
+import { NEW_TREE_ADVICE } from './capErrorWording.constants';
 
 type CapErrorWording = { title: string; advice?: string };
-
-const NEW_TREE_ADVICE = 'Create a new move tree to add more.';
 
 export const capErrorWording: Record<MovesCap, CapErrorWording> = {
   lines: {

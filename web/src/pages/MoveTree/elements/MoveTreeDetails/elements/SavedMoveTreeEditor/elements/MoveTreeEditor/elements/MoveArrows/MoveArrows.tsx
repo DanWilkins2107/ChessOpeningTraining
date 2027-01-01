@@ -3,15 +3,8 @@ import { squareCentre } from '../../../../../../../../../../shared/squareCentre/
 import type { EngineLine } from '../../shared/EngineLine/EngineLine';
 import { arrowStrength } from './elements/arrowStrength/arrowStrength';
 import { moveSquares } from './elements/moveSquares/moveSquares';
+import { styleOf } from './elements/styleOf/styleOf';
 import './MoveArrows.css';
-
-// Measured in squares, from the faintest arrow to the strongest.
-const styleOf = (strength: number) => ({
-  opacity: 0.3 + 0.65 * strength,
-  shaft: 0.04 + 0.095 * strength,
-  head: 0.39 + 0.28 * strength,
-  wing: 0.18 + 0.17 * strength,
-});
 
 type MoveArrowsProps = {
   fen: string;
