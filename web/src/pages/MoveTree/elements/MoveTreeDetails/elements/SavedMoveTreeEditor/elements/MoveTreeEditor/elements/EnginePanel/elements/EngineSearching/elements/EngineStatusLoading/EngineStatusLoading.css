@@ -7,7 +7,6 @@
   background: var(--surface-muted);
 }
 
-/* The score's line of text, plus its padding and border. */
 .engine-status-loading-score {
   width: 4.75rem;
   height: calc(1lh + 2 * var(--gap-xs) + 2px);
