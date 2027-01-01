@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { DailyTestCard } from '../../../../../../shared/DailyTestCard/DailyTestCard';
-import { DAILY_TEST_CARD_HEADING } from '../../../../../../shared/DailyTestCard/DailyTestCard.constants';
+import { DailyTestCard } from './elements/DailyTestCard/DailyTestCard';
+import { DAILY_TEST_CARD_HEADING } from './elements/DailyTestCard/DailyTestCard.constants';
 import type { DailyTestState } from '../../../../../../shared/DailyTestState/DailyTestState';
 import { DAILY_TEST_ROUTE_PATH } from '../../../../../daily-test/router.constants';
 import './DailyTestPanel.css';
