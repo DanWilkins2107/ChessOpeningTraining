@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Button } from '../../../../../../../../../../../../../../shared/Button/Button';
 import type { Side } from '../../../../../../../../../../../../../../shared/Side/Side';
 import { StepLayout } from '../../shared/StepLayout/StepLayout';
@@ -22,20 +23,22 @@ export function ReviewStep({
   onBack,
   onConfirm,
 }: ReviewStepProps) {
+  const title = useRef<HTMLHeadingElement>(null);
+
+  // The dialog is already open, so a screen reader only reads the new step if
+  // focus moves to its start.
+  useEffect(() => title.current!.focus(), []);
+
   return (
     <StepLayout
       treeName={treeName}
       titleId={titleId}
       title="These moves will be removed"
+      titleRef={title}
       board={<StepBoardPreview fen={fen} side={side} />}
       actions={
         <>
-          <Button
-            disabled={false}
-            variant="secondary"
-            autoFocus
-            onClick={onBack}
-          >
+          <Button disabled={false} variant="secondary" onClick={onBack}>
             Back
           </Button>
           <Button disabled={false} variant="danger" onClick={onConfirm}>

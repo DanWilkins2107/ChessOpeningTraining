@@ -78,7 +78,7 @@ it('closes only once the removal is confirmed, and can go back first', () => {
   typeFen(SAVED_FEN);
   fireEvent.click(updateButton());
   expect(screen.getAllByRole('listitem')).toHaveLength(2);
-  expect(stepButton('Back')).toHaveFocus();
+  expect(reviewTitle()).toHaveFocus();
 
   // Back keeps what was typed
   fireEvent.click(stepButton('Back'));

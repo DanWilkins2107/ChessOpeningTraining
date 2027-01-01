@@ -1,10 +1,12 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import './StepLayout.css';
 
 type StepLayoutProps = {
   treeName: string;
   titleId: string;
   title: string;
+  // Makes the title focusable, for a step that moves focus to it.
+  titleRef?: RefObject<HTMLHeadingElement | null>;
   // Beside the rest where there's room, and above the buttons where there isn't.
   board: ReactNode;
   error?: ReactNode;
@@ -16,6 +18,7 @@ export function StepLayout({
   treeName,
   titleId,
   title,
+  titleRef,
   board,
   error,
   actions,
@@ -26,7 +29,12 @@ export function StepLayout({
       <div className="step-layout-main">
         <div>
           <p className="step-layout-tree">{treeName}</p>
-          <h2 id={titleId} className="step-layout-title">
+          <h2
+            ref={titleRef}
+            id={titleId}
+            tabIndex={titleRef && -1}
+            className="step-layout-title"
+          >
             {title}
           </h2>
         </div>

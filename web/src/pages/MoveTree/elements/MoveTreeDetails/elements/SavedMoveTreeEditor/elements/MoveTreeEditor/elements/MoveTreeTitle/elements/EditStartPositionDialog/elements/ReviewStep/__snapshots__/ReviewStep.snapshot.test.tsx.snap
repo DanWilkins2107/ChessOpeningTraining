@@ -17,6 +17,7 @@ exports[`ReviewStep > matches snapshot 1`] = `
         <h2
           class="step-layout-title"
           id="title"
+          tabindex="-1"
         >
           These moves will be removed
         </h2>
