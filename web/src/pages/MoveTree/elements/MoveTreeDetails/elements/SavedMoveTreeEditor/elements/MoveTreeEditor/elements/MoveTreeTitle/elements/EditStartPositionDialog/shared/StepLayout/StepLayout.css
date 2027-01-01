@@ -7,7 +7,7 @@
 }
 
 .step-layout-main {
-  --start-position-picker-gap: var(--gap-md);
+  --radio-group-gap: var(--gap-md);
 
   display: flex;
   flex-direction: column;

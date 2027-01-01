@@ -63,3 +63,18 @@ it('edits the start position over the title, and refocuses the menu', () => {
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(titleMenu()).toHaveFocus();
 });
+
+it('refocuses the menu after the settings, then the start position, close', () => {
+  renderTitle();
+
+  // Given the settings were opened and closed first
+  pickFromRowMenu('Italian', 'More settings');
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+  // When the start position edit is opened and cancelled
+  pickFromRowMenu('Italian', 'Edit start position');
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  // Then the menu button has the focus again
+  expect(titleMenu()).toHaveFocus();
+});
