@@ -44,7 +44,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/SavedMoveTreeEditor/shared/useMoves/useMoves.ts',
   'web/src/pages/MoveTree/elements/MoveTreeDetails/elements/useMoveTree/useMoveTree.ts',
   'web/src/pages/MoveTree/page.tsx',
-  'web/src/pages/MoveTree/shared/MoveTreePanel/elements/Tabs/Tabs.tsx',
   'web/src/pages/account/elements/ProfileSettings/elements/SettingToggle/elements/useSaveProfileSetting/useSaveProfileSetting.ts',
   'web/src/pages/daily-test/elements/DailyTest/elements/useTestLines/useTestLines.ts',
   'web/src/pages/daily-test/elements/DailyTestLoadError/DailyTestLoadError.tsx',

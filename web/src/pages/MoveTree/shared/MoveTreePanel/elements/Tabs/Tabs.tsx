@@ -1,5 +1,6 @@
 import { Activity, useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { keyTarget } from './elements/keyTarget/keyTarget';
 import './Tabs.css';
 
 type Tab = { label: string; content: ReactNode };
@@ -62,19 +63,4 @@ export function Tabs({ label, tabs }: TabsProps) {
       ))}
     </div>
   );
-}
-
-function keyTarget(key: string, selected: number, count: number) {
-  switch (key) {
-    case 'ArrowLeft':
-      return (selected - 1 + count) % count;
-    case 'ArrowRight':
-      return (selected + 1) % count;
-    case 'Home':
-      return 0;
-    case 'End':
-      return count - 1;
-    default:
-      return null;
-  }
 }
