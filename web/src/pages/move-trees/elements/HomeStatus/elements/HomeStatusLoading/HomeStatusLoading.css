@@ -1,0 +1,10 @@
+.home-status-loading {
+  height: 160px;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 760px) {
+  .home-status-loading {
+    height: 140px;
+  }
+}

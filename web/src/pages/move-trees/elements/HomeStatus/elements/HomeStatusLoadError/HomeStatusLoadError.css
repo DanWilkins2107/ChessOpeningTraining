@@ -1,0 +1,18 @@
+.home-status-error-watermark {
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.home-status-error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin-top: var(--gap-xs);
+}
+
+.home-status-error-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
