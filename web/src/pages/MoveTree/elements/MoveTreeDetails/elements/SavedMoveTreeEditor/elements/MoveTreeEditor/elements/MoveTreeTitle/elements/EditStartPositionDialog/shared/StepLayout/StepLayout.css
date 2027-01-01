@@ -25,7 +25,6 @@
   line-height: 1.3;
 }
 
-/* Keeps the focused FEN and its error clear of the footer */
 .step-layout-main input {
   scroll-margin-bottom: calc(2 * var(--gap-2xl));
 }
@@ -34,7 +33,6 @@
   display: grid;
 }
 
-/* In reach however far the form scrolls */
 .step-layout-footer {
   display: flex;
   flex-direction: column;
@@ -55,7 +53,6 @@
 
 @media (width >= 48rem) {
   .step-layout {
-    /* The same for every option, less where the window is short or narrow */
     --start-board-size: min(30.5rem, 100dvh - 6rem, 100vw - 25rem);
 
     display: grid;
