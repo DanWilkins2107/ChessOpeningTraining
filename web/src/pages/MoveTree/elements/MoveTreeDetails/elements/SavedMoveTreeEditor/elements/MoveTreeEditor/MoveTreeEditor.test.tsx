@@ -29,7 +29,7 @@ import {
   AUTOSAVE_DELAY_MS,
   FIRST_RETRY_DELAY_MS,
   MAX_FAILURES,
-} from './elements/useEditorState/elements/useAutosave/useAutosave.constants';
+} from './elements/useEditorState/elements/useAutosave/elements/createAutosave/createAutosave.constants';
 import type { NewTreeState } from './shared/NewTreeState/NewTreeState';
 import { MoveTreeEditor } from './MoveTreeEditor';
 

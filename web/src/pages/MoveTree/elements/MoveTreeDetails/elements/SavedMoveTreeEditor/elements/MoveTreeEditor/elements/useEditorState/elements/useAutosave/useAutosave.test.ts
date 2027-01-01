@@ -11,7 +11,7 @@ import {
   AUTOSAVE_DELAY_MS,
   FIRST_RETRY_DELAY_MS,
   MAX_FAILURES,
-} from './useAutosave.constants';
+} from './elements/createAutosave/createAutosave.constants';
 
 beforeEach(() => {
   vi.useFakeTimers();
