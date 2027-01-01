@@ -1,11 +1,5 @@
 import { z } from 'npm:zod@4.5.4';
-
-const DAY_MS = 86_400_000;
-
-const isWithinADayOfToday = (day: string) =>
-  Math.abs(
-    Date.parse(day) - Date.parse(new Date().toISOString().slice(0, 10)),
-  ) <= DAY_MS;
+import { isWithinADayOfToday } from './isWithinADayOfToday.ts';
 
 export const daySchema = z.iso
   .date()
