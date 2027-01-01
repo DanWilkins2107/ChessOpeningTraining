@@ -3,7 +3,7 @@ import { z } from '../../../../../../../../z';
 import { movesSchema } from '../../../../../../../movesSchema/movesSchema';
 import { Side } from '../../../../../../../Side/Side';
 
-export const moveTreeSchema = (
+export const moveTreeSummarySchema = (
   z.object({
     id: z.string(),
     name: z.string(),

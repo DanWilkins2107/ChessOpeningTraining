@@ -1,6 +1,6 @@
 import { z } from '../../../../../../z';
 import { folderSchema } from './elements/folderSchema/folderSchema';
-import { moveTreeSchema } from './elements/moveTreeSchema/moveTreeSchema';
+import { moveTreeSummarySchema } from './elements/moveTreeSummarySchema/moveTreeSummarySchema';
 
 // Each table's schema matches its generated row type exactly, so a new, renamed
 // or retyped column fails typecheck until it's added there. It then drops the
@@ -8,5 +8,5 @@ import { moveTreeSchema } from './elements/moveTreeSchema/moveTreeSchema';
 // TypeScript type, and the RPC only returns `Json`.
 export const savedMoveTreesSchema = z.object({
   folders: z.array(folderSchema),
-  move_trees: z.array(moveTreeSchema),
+  move_trees: z.array(moveTreeSummarySchema),
 });

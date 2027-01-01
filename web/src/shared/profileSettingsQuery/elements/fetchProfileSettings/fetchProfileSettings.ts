@@ -5,7 +5,7 @@ import {
   type ProfileSettingValues,
 } from '../../profileSettingsQuery.constants';
 
-export async function fetchSettings() {
+export async function fetchProfileSettings() {
   const { data, error }: PostgrestMaybeSingleResponse<ProfileSettingValues> =
     await supabase
       .from('profiles')
