@@ -1,4 +1,4 @@
-import { useFolderRow } from '../../shared/useFolderRow/useFolderRow';
+import { useFolderTreeRow } from '../../shared/useFolderTreeRow/useFolderTreeRow';
 import type { Dispatch, SetStateAction } from 'react';
 import { useTreeRows } from '../../../../../../../../shared/useTreeRows/useTreeRows';
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
@@ -34,7 +34,7 @@ type FolderItemProps = {
 export function FolderItem(props: FolderItemProps) {
   const { folder, folders, moveTrees, refetch, batches } = props;
   const { id, name, parent_id } = folder;
-  const folderRow = useFolderRow(id);
+  const folderRow = useFolderTreeRow(id);
   const { expanded, setExpanded, edit, keptIds } = folderRow;
   const { childrenId, reveal, toggleExpanded, showRows } = useFolderReveal(
     !!props.hidden,

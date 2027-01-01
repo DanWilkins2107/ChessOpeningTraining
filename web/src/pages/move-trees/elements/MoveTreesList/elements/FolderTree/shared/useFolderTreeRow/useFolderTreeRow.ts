@@ -1,13 +1,15 @@
 import { useCallback, useContext } from 'react';
-import { FolderRowsContext } from '../FolderRowsContext/FolderRowsContext';
-import type { FolderRowState } from '../FolderRowState/FolderRowState';
+import { FolderTreeRowsContext } from '../FolderTreeRowsContext/FolderTreeRowsContext';
+import type { FolderTreeRowState } from '../FolderTreeRowState/FolderTreeRowState';
 import { useRowEdit } from '../../../../../../../../shared/useRowEdit/useRowEdit';
 
-export function useFolderRow(id: string) {
-  const { rowStates, setRowStates, keptIds } = useContext(FolderRowsContext)!;
+export function useFolderTreeRow(id: string) {
+  const { rowStates, setRowStates, keptIds } = useContext(
+    FolderTreeRowsContext,
+  )!;
   const row = rowStates[id] ?? {};
   const update = useCallback(
-    (change: (row: FolderRowState) => FolderRowState) => {
+    (change: (row: FolderTreeRowState) => FolderTreeRowState) => {
       setRowStates((rowStates) => ({
         ...rowStates,
         [id]: change(rowStates[id] ?? {}),
@@ -31,8 +33,8 @@ export function useFolderRow(id: string) {
     namingForm: row.namingForm,
     setNamingForm: (
       change: (
-        namingForm?: FolderRowState['namingForm'],
-      ) => FolderRowState['namingForm'],
+        namingForm?: FolderTreeRowState['namingForm'],
+      ) => FolderTreeRowState['namingForm'],
     ) => update((row) => ({ ...row, namingForm: change(row.namingForm) })),
   };
 }

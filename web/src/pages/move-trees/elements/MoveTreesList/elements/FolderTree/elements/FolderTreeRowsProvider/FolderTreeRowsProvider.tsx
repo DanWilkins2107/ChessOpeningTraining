@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-import type { FolderRowState } from '../../shared/FolderRowState/FolderRowState';
-import { FolderRowsContext } from '../../shared/FolderRowsContext/FolderRowsContext';
+import type { FolderTreeRowState } from '../../shared/FolderTreeRowState/FolderTreeRowState';
+import { FolderTreeRowsContext } from '../../shared/FolderTreeRowsContext/FolderTreeRowsContext';
 import { keptRowIds } from './elements/keptRowIds/keptRowIds';
 
 function indexParents(folders: MoveTreeFolder[], trees: MoveTreeSummary[]) {
@@ -12,7 +12,7 @@ function indexParents(folders: MoveTreeFolder[], trees: MoveTreeSummary[]) {
   return { folders, trees, parentIds };
 }
 
-export function FolderRowsProvider({
+export function FolderTreeRowsProvider({
   folders,
   trees,
   children,
@@ -21,9 +21,9 @@ export function FolderRowsProvider({
   trees: MoveTreeSummary[];
   children: ReactNode;
 }) {
-  const [rowStates, setRowStates] = useState<Record<string, FolderRowState>>(
-    {},
-  );
+  const [rowStates, setRowStates] = useState<
+    Record<string, FolderTreeRowState>
+  >({});
   const [parentIndex, setParentIndex] = useState(() =>
     indexParents(folders, trees),
   );
@@ -32,10 +32,10 @@ export function FolderRowsProvider({
     setParentIndex(nextParentIndex);
     // Moving a folder remounts its whole subtree. Reset those rows together.
     const hasSameAncestors = (id: string): boolean => {
-      const parent = nextParentIndex.parentIds.get(id);
-      if (parent === undefined || parent !== parentIndex.parentIds.get(id))
+      const parentId = nextParentIndex.parentIds.get(id);
+      if (parentId === undefined || parentId !== parentIndex.parentIds.get(id))
         return false;
-      return parent === null || hasSameAncestors(parent);
+      return parentId === null || hasSameAncestors(parentId);
     };
     setRowStates(
       Object.fromEntries(
@@ -45,8 +45,8 @@ export function FolderRowsProvider({
   }
   const keptIds = keptRowIds(rowStates, parentIndex.parentIds);
   return (
-    <FolderRowsContext value={{ rowStates, setRowStates, keptIds }}>
+    <FolderTreeRowsContext value={{ rowStates, setRowStates, keptIds }}>
       {children}
-    </FolderRowsContext>
+    </FolderTreeRowsContext>
   );
 }

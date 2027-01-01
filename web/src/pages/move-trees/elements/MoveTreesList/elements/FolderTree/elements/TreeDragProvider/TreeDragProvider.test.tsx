@@ -1,4 +1,4 @@
-import { FolderRowsProvider } from '../FolderRowsProvider/FolderRowsProvider';
+import { FolderTreeRowsProvider } from '../FolderTreeRowsProvider/FolderTreeRowsProvider';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -70,7 +70,7 @@ afterEach(() => {
 function renderTree(onDrop = vi.fn()) {
   const view = render(
     <TreeDragProvider onDrop={onDrop}>
-      <FolderRowsProvider folders={allFolders} trees={filedTrees}>
+      <FolderTreeRowsProvider folders={allFolders} trees={filedTrees}>
         <ul>
           {folderItem(nestingLondon)}
           {folderItem(caroKann)}
@@ -83,7 +83,7 @@ function renderTree(onDrop = vi.fn()) {
             refetch={() => Promise.resolve()}
           />
         </ul>
-      </FolderRowsProvider>
+      </FolderTreeRowsProvider>
     </TreeDragProvider>,
     { wrapper: MemoryRouter },
   );
@@ -381,9 +381,9 @@ it('still drops a row that moved in the list mid-drag', () => {
   );
   const tree = (rows: ReactNode[]) => (
     <TreeDragProvider onDrop={onDrop}>
-      <FolderRowsProvider folders={allFolders} trees={filedTrees}>
+      <FolderTreeRowsProvider folders={allFolders} trees={filedTrees}>
         <ul>{rows}</ul>
-      </FolderRowsProvider>
+      </FolderTreeRowsProvider>
     </TreeDragProvider>
   );
   const { rerender } = render(tree([folderItem(nestingLondon), scotch]), {
@@ -488,12 +488,12 @@ it('keeps a press on the handle from anything around it', () => {
   render(
     <div onPointerDown={onOuterPress}>
       <TreeDragProvider onDrop={vi.fn()}>
-        <FolderRowsProvider folders={[]} trees={[]}>
+        <FolderTreeRowsProvider folders={[]} trees={[]}>
           <MoveTreeItem
             moveTree={buildMoveTreeSummary()}
             refetch={() => Promise.resolve()}
           />
-        </FolderRowsProvider>
+        </FolderTreeRowsProvider>
       </TreeDragProvider>
     </div>,
     { wrapper: MemoryRouter },

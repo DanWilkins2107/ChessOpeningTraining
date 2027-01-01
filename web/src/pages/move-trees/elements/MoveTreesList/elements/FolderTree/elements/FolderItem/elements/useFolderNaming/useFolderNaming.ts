@@ -1,9 +1,11 @@
-import type { useFolderRow } from '../../../../shared/useFolderRow/useFolderRow';
+import type { useFolderTreeRow } from '../../../../shared/useFolderTreeRow/useFolderTreeRow';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../../../shared/useNamingRow/useNamingRow';
 
-export function useFolderNaming(folderRow: ReturnType<typeof useFolderRow>) {
+export function useFolderNaming(
+  folderRow: ReturnType<typeof useFolderTreeRow>,
+) {
   const { edit, expanded, setExpanded } = folderRow;
   const { forgetClosedEdit } = edit;
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
