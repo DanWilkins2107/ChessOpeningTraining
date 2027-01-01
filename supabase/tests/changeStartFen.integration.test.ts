@@ -18,7 +18,7 @@ const MOVES = [move('e4', move('c6')), move('Nf3')];
 const REMAINING_MOVES = [move('Nf3')];
 const OTHER_MOVES = [move('d4')];
 
-const ORIGINAL = { start_fen: null, moves: MOVES, moves_version: 0 };
+const ORIGINAL_MOVE_TREE = { start_fen: null, moves: MOVES, moves_version: 0 };
 
 async function ownerWithMoveTree() {
   const { client } = await signedInUser();
@@ -52,7 +52,7 @@ const saveMoves = (
   version: number,
 ) => client.rpc('save_moves', { id, moves, moves_version: version });
 
-const stored = async (id: string) =>
+const storedStartFenAndMoves = async (id: string) =>
   (
     await admin
       .from('move_trees')
@@ -77,7 +77,7 @@ it('saves the start FEN and remaining moves together', async () => {
   // Then both are stored, as one new version
   expect(error).toBeNull();
   expect(data).toBe(1);
-  expect(await stored(id)).toEqual({
+  expect(await storedStartFenAndMoves(id)).toEqual({
     start_fen: KNIGHT_FEN,
     moves: REMAINING_MOVES,
     moves_version: 1,
@@ -94,7 +94,10 @@ it('changes back to the normal start position', async () => {
 
   // Then it has none
   expect(error).toBeNull();
-  expect(await stored(id)).toEqual({ ...ORIGINAL, moves_version: 2 });
+  expect(await storedStartFenAndMoves(id)).toEqual({
+    ...ORIGINAL_MOVE_TREE,
+    moves_version: 2,
+  });
 });
 
 it('refuses a change when the moves were saved elsewhere', async () => {
@@ -114,7 +117,7 @@ it('refuses a change when the moves were saved elsewhere', async () => {
   // Then it is refused as a conflict, and nothing is overwritten
   expect(error?.code).toBe(CONFLICT);
   expect(status).toBe(409);
-  expect(await stored(id)).toEqual({
+  expect(await storedStartFenAndMoves(id)).toEqual({
     start_fen: null,
     moves: OTHER_MOVES,
     moves_version: 1,
@@ -144,7 +147,7 @@ it.each([
 
     // Then it is refused, and nothing is overwritten
     expect(error?.code).toBe(CONFLICT);
-    expect(await stored(id)).toEqual({
+    expect(await storedStartFenAndMoves(id)).toEqual({
       start_fen: KNIGHT_FEN,
       moves: MOVES,
       moves_version: 1,
@@ -172,7 +175,7 @@ it.each([
   // Then it returns the stored version, which has not gone up
   expect(error).toBeNull();
   expect(data).toBe(1);
-  expect((await stored(id))?.moves_version).toBe(1);
+  expect((await storedStartFenAndMoves(id))?.moves_version).toBe(1);
 });
 
 it('accepts only one of a start FEN change and a concurrent save', async () => {
@@ -189,7 +192,7 @@ it('accepts only one of a start FEN change and a concurrent save', async () => {
   const codes = results.map(({ error }) => error?.code);
   expect(codes).toContain(undefined);
   expect(codes).toContain(CONFLICT);
-  expect((await stored(id))?.moves_version).toBe(1);
+  expect((await storedStartFenAndMoves(id))?.moves_version).toBe(1);
 });
 
 it.each([
@@ -204,7 +207,7 @@ it.each([
 
   // Then it is refused, and nothing is saved
   expect(error?.code).toBe(CHECK_VIOLATION);
-  expect(await stored(id)).toEqual(ORIGINAL);
+  expect(await storedStartFenAndMoves(id)).toEqual(ORIGINAL_MOVE_TREE);
 });
 
 it.each([
@@ -225,5 +228,5 @@ it.each([
 
   // Then it is refused, and nothing is saved
   expect(error?.code).toBe(code);
-  expect(await stored(id)).toEqual(ORIGINAL);
+  expect(await storedStartFenAndMoves(id)).toEqual(ORIGINAL_MOVE_TREE);
 });
