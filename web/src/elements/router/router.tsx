@@ -21,6 +21,8 @@ import { SIGN_IN_ROUTE_PATH } from '../../pages/(auth)/sign-in/router.constants'
 import { SIGN_UP_ROUTE_PATH } from '../../pages/(auth)/sign-up/router.constants';
 import { ACCOUNT_EMAIL_ROUTE_PATH } from '../../pages/account/email/router.constants';
 import { ChangeEmail } from '../../pages/account/email/page';
+import { Feedback } from '../../pages/account/feedback/page';
+import { ACCOUNT_FEEDBACK_ROUTE_PATH } from '../../pages/account/feedback/router.constants';
 import { ChangePassword } from '../../pages/account/password/page';
 import { ChangePasswordConfirmation } from '../../pages/account/password/confirmation/page';
 import {
@@ -64,6 +66,7 @@ export const router = createBrowserRouter([
             children: [
               { path: ACCOUNT_ROUTE_PATH, element: <Account /> },
               { path: ACCOUNT_EMAIL_ROUTE_PATH, element: <ChangeEmail /> },
+              { path: ACCOUNT_FEEDBACK_ROUTE_PATH, element: <Feedback /> },
               {
                 path: CHANGE_PASSWORD_ROUTE_PATH,
                 element: <ChangePassword />,
