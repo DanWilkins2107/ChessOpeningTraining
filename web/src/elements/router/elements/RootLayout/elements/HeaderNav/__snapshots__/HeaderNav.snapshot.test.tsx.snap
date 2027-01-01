@@ -4,6 +4,7 @@ exports[`HeaderNav > matches snapshot on a protected page 1`] = `
 <div>
   <nav
     class="header-nav"
+    data-links-pending="false"
   >
     <a
       class="header-nav-link"
@@ -34,6 +35,7 @@ exports[`HeaderNav > matches snapshot on a public page 1`] = `
 <div>
   <nav
     class="header-nav"
+    data-links-pending="false"
   />
 </div>
 `;
@@ -42,6 +44,7 @@ exports[`HeaderNav > matches snapshot on the landing page when signed out 1`] = 
 <div>
   <nav
     class="header-nav"
+    data-links-pending="false"
   >
     <a
       class="header-nav-link"
@@ -51,5 +54,14 @@ exports[`HeaderNav > matches snapshot on the landing page when signed out 1`] = 
       Sign in
     </a>
   </nav>
+</div>
+`;
+
+exports[`HeaderNav > matches snapshot on the landing page while the user is loading 1`] = `
+<div>
+  <nav
+    class="header-nav"
+    data-links-pending="true"
+  />
 </div>
 `;

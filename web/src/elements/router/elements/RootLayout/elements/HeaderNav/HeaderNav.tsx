@@ -17,7 +17,10 @@ export function HeaderNav() {
   const onLandingPage = handles.includes(LANDING_ROUTE_HANDLE);
 
   return (
-    <nav className="header-nav">
+    <nav
+      className="header-nav"
+      data-links-pending={onLandingPage && user !== null}
+    >
       {onLandingPage && user === null && (
         <Link to={SIGN_IN_ROUTE_PATH} className="header-nav-link">
           Sign in

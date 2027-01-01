@@ -27,6 +27,10 @@ describe('HeaderNav', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('matches snapshot on the landing page while the user is loading', () => {
+    expect(renderNav(LANDING_ROUTE_HANDLE)).toMatchSnapshot();
+  });
+
   it('matches snapshot on a public page', () => {
     expect(renderNav()).toMatchSnapshot();
   });
