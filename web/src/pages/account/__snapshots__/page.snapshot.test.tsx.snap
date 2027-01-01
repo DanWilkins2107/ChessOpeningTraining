@@ -120,6 +120,38 @@ exports[`Account > matches snapshot 1`] = `
     <section
       class="account-section"
     >
+      <h2
+        class="account-section-heading"
+      >
+        Feedback
+      </h2>
+      <div
+        class="account-group"
+      >
+        <div
+          class="account-row"
+        >
+          <a
+            aria-label="Suggest an improvement"
+            data-discover="true"
+            href="/account/feedback"
+          >
+            <span>
+              Suggest an improvement
+            </span>
+            <span
+              aria-hidden="true"
+              class="account-link-row-chevron"
+            >
+              ›
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section
+      class="account-section"
+    >
       <div
         class="account-group"
       >
