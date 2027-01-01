@@ -29,17 +29,29 @@ aside p {
 }
 .position-form {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   font-size: var(--text-md);
 }
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
+}
+.modal-content:has(.position-form) {
+  padding: 1.5rem;
+}
+.position-form .start-position-picker {
+  gap: 0.875rem;
+}
+.position-form .start-position-picker-legend {
+  margin-bottom: 0.875rem;
+}
+.position-form .start-position-picker-option {
+  gap: 0.75rem;
 }
 header p {
   color: var(--ink-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 h2 {
   font-size: var(--text-lg);
@@ -52,7 +64,7 @@ h2 {
   font-weight: 600;
 }
 .lost div {
-  padding: 0.75rem;
+  padding: 1rem;
 }
 .lost div + div {
   border-top: 1px solid var(--border);
@@ -62,6 +74,7 @@ footer {
   bottom: 0;
   background: white;
   padding: 0.5rem 0;
+  gap: 0.75rem;
   justify-content: flex-end;
 }
 .position-board {
@@ -69,9 +82,9 @@ footer {
 }
 @media (width >= 48rem) {
   .position-form {
-    grid-template-columns: 18rem min(25rem, 100vw - 23rem);
+    grid-template-columns: 18rem min(25rem, 100vw - 25rem);
     grid-template-rows: 1fr auto;
-    column-gap: 1.5rem;
+    column-gap: 2rem;
   }
   .position-board {
     grid-column: 2;

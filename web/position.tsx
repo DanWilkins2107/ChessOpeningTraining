@@ -35,8 +35,8 @@ function EditPosition({ close }: { close: () => void }) {
           {review ? (
             <>
               <p>
-                The new position breaks both lines at <strong>1. e4</strong>.
-                Their comments will also be deleted.
+                Both lines start with <strong>1. e4</strong>, which can’t be
+                played from the new position.
               </p>
               <div className="lost">
                 {lines.map((line) => (

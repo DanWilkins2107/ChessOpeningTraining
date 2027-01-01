@@ -29,7 +29,7 @@ export function MoveTreeMenu({
         ...(editPosition
           ? [
               {
-                label: 'Start position',
+                label: 'Edit start position',
                 icon: (
                   <svg
                     width="18"
