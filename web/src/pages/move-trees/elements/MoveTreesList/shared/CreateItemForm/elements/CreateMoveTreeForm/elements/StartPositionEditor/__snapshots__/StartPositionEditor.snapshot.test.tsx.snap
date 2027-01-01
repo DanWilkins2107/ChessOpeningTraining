@@ -55,7 +55,7 @@ exports[`StartPositionEditor > matches snapshot 1`] = `
           <div
             aria-label="e1, white king"
             aria-selected="false"
-            class="board-square board-square-dark"
+            class="board-square board-square-dark board-square-draggable"
             role="gridcell"
             tabindex="-1"
           />
@@ -151,7 +151,7 @@ exports[`StartPositionEditor > matches snapshot 1`] = `
           <div
             aria-label="a2, white pawn"
             aria-selected="false"
-            class="board-square board-square-light"
+            class="board-square board-square-light board-square-draggable"
             role="gridcell"
             tabindex="-1"
           />
@@ -551,7 +551,7 @@ exports[`StartPositionEditor > matches snapshot 1`] = `
           <div
             aria-label="e8, black king"
             aria-selected="false"
-            class="board-square board-square-light"
+            class="board-square board-square-light board-square-draggable"
             role="gridcell"
             tabindex="-1"
           >

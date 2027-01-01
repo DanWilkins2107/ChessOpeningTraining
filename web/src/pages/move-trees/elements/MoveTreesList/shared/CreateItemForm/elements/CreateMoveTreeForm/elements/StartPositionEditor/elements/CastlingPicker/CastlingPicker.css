@@ -34,3 +34,9 @@
   margin: 0;
   accent-color: var(--accent);
 }
+
+@container (width < 26rem) {
+  .castling-picker-row {
+    gap: var(--gap-sm);
+  }
+}
