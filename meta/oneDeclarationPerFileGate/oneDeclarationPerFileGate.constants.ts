@@ -86,7 +86,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/elements/useMoveFolderTreeItem/elements/rearrangeFolderTree/rearrangeFolderTree.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/elements/useMoveFolderTreeItem/useMoveFolderTreeItem.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/shared/treeRowClass/treeRowClass.ts',
-  'web/src/pages/move-trees/elements/MoveTreesList/shared/CreateItemForm/elements/CreateMoveTreeForm/elements/StartPositionEditor/elements/PiecePalette/PiecePalette.tsx',
   'web/src/pages/move-trees/elements/MoveTreesList/shared/CreateItemForm/elements/CreateMoveTreeForm/elements/StartPositionEditor/elements/usePieceSetup/elements/placeMoveOrRemovePiece/placeMoveOrRemovePiece.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/shared/CreateItemForm/elements/CreateMoveTreeForm/elements/StartPositionPicker/StartPositionPicker.tsx',
   'web/src/pages/move-trees/elements/MoveTreesList/shared/CreateItemForm/elements/CreateMoveTreeForm/elements/useStartPosition/elements/startFenError/startFenError.ts',

@@ -1,11 +1,8 @@
 import { BinIcon } from '../../../../../../../../../../../../shared/BinIcon/BinIcon';
-import { PIECES } from '../../../../../../../../../../../../shared/pieces/pieces.constants';
 import { Side } from '../../../../../../../../../../../../shared/Side/Side';
 import type { SetupTool } from '../../shared/SetupTool/SetupTool';
+import { BLACK_PIECES, WHITE_PIECES } from './PiecePalette.constants';
 import './PiecePalette.css';
-
-const WHITE = [...'KQRBNP'].map((letter) => PIECES[letter]);
-const BLACK = [...'kqrbnp'].map((letter) => PIECES[letter]);
 
 type PiecePaletteProps = {
   side: Side;
@@ -15,7 +12,9 @@ type PiecePaletteProps = {
 
 export function PiecePalette({ side, tool, onTap }: PiecePaletteProps) {
   const pieces =
-    side === Side.White ? [...WHITE, ...BLACK] : [...BLACK, ...WHITE];
+    side === Side.White
+      ? [...WHITE_PIECES, ...BLACK_PIECES]
+      : [...BLACK_PIECES, ...WHITE_PIECES];
 
   return (
     <div className="piece-palette">
