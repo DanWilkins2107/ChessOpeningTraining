@@ -1,0 +1,55 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders a deep sideline as inline text 1`] = `
+<div>
+  <div
+    class="move-list-variation move-list-inline"
+  >
+    <span
+      class="move-list-inline-number"
+    >
+      1...
+    </span>
+    <span>
+      <button
+        aria-label="1... e5"
+        class="move-list-move"
+        type="button"
+      >
+        e5
+      </button>
+    </span>
+  </div>
+</div>
+`;
+
+exports[`renders a sideline as rows 1`] = `
+<div>
+  <div
+    class="move-list-variation"
+  >
+    <div
+      class="move-list-row"
+    >
+      <span
+        class="move-list-number"
+      >
+        1
+        .
+      </span>
+      <span
+        class="move-list-gap"
+      >
+        …
+      </span>
+      <button
+        aria-label="1... e5"
+        class="move-list-move"
+        type="button"
+      >
+        e5
+      </button>
+    </div>
+  </div>
+</div>
+`;

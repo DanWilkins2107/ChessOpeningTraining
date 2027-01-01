@@ -1,35 +1,12 @@
 import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
 import { firstPly } from '../../../../shared/firstPly/firstPly';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import type { InlineToken } from '../../shared/InlineToken/InlineToken';
+import type { ListedMove } from '../../shared/ListedMove/ListedMove';
+import type { MoveListItem } from '../../shared/MoveListItem/MoveListItem';
 
-// label names the move with its number, "2. Nf3" or "1... c5", for screen
-// readers.
-type ListedMove = {
-  san: string;
-  line: string[];
-  label: string;
-  comment?: string;
-};
-
-type CommentItem = { kind: 'comment'; move: ListedMove };
-
-type MoveRow = { kind: 'row'; number: number } & (
-  | { white: ListedMove; black?: ListedMove }
-  | { white?: undefined; black: ListedMove }
-);
-
-type InlineToken =
-  | { kind: 'number'; text: string }
-  | { kind: 'move'; move: ListedMove }
-  | CommentItem
-  | { kind: 'openBracket' }
-  | { kind: 'closeBracket' };
-
-type MoveListItem =
-  | MoveRow
-  | CommentItem
-  | { kind: 'rows'; items: MoveListItem[] }
-  | { kind: 'inline'; tokens: InlineToken[] };
+type MoveRow = Extract<MoveListItem, { kind: 'row' }>;
+type CommentItem = Extract<MoveListItem, { kind: 'comment' }>;
 
 // Sidelines nested deeper than this are written inline, as PGN text, so they
 // don't indent off the side of the panel.
@@ -83,14 +60,28 @@ function inlineTokens(
 }
 
 function sideline(
-  nodes: MoveNode[],
+  node: MoveNode,
   line: string[],
   ply: number,
   depth: number,
 ): MoveListItem {
+  // Defer layout until the list knows this variation needs rendering.
+  const variation = { node, line: [...line, node.san], ply, depth };
   return depth > ROW_DEPTH
-    ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
-    : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
+    ? {
+        ...variation,
+        kind: 'inline',
+        get tokens() {
+          return inlineTokens([node], line, ply);
+        },
+      }
+    : {
+        ...variation,
+        kind: 'rows',
+        get items() {
+          return lineRows([node], line, ply, depth);
+        },
+      };
 }
 
 function lineRows(
@@ -116,7 +107,7 @@ function lineRows(
   // what it carries goes underneath.
   const commentsAndSidelines = [
     ...commentOn(move),
-    ...sides.map((side) => sideline([side], line, ply, depth + 1)),
+    ...sides.map((side) => sideline(side, line, ply, depth + 1)),
   ];
   if (isWhite(ply) && commentsAndSidelines.length === 0) {
     return lineRows(main.children, next, ply + 1, depth, row);

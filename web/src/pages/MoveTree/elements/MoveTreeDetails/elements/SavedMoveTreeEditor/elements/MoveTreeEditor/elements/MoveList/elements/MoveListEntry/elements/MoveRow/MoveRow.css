@@ -1,0 +1,17 @@
+.move-list-row {
+  display: grid;
+  grid-template-columns: var(--move-list-number-width) 1fr 1fr;
+  align-items: center;
+  background: var(--move-list-row-background);
+  border-bottom: var(--move-list-row-border);
+}
+
+.move-list-number {
+  padding-left: var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.move-list-gap {
+  padding: var(--move-list-move-padding);
+  color: var(--ink-muted);
+}

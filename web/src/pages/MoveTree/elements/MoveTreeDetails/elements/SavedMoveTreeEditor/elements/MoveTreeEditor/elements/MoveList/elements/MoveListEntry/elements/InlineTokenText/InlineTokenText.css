@@ -1,0 +1,16 @@
+.move-list-inline-number {
+  padding: 0 var(--gap-2xs) 0 var(--gap-sm);
+  color: var(--ink-muted);
+}
+
+.move-list-paren {
+  color: var(--ink-muted);
+}
+
+.move-list-paren-open {
+  margin-left: var(--gap-sm);
+}
+
+.move-list-paren + .move-list-inline-number {
+  padding-left: 0;
+}

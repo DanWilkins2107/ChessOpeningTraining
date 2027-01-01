@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders an opening bracket 1`] = `
+<div>
+  <span
+    class="move-list-paren move-list-paren-open"
+  >
+    (
+  </span>
+</div>
+`;

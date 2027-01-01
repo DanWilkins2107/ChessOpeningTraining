@@ -145,7 +145,7 @@ exports[`MoveList > matches snapshot 1`] = `
             class="move-list-variation move-list-inline"
           >
             <span
-              class="move-list-number"
+              class="move-list-inline-number"
             >
               3.
             </span>
@@ -173,7 +173,7 @@ exports[`MoveList > matches snapshot 1`] = `
               (
             </span>
             <span
-              class="move-list-number"
+              class="move-list-inline-number"
             >
               3...
             </span>
@@ -187,7 +187,7 @@ exports[`MoveList > matches snapshot 1`] = `
               </button>
             </span>
             <span
-              class="move-list-number"
+              class="move-list-inline-number"
             >
               4.
             </span>
@@ -201,7 +201,7 @@ exports[`MoveList > matches snapshot 1`] = `
               </button>
             </span>
             <span
-              class="move-list-paren move-list-paren-close"
+              class="move-list-paren"
             >
               )
             </span>
