@@ -12,7 +12,6 @@
   background: var(--surface-muted);
 }
 
-/* Stretches the label over the row, so a click anywhere on it flips the switch. */
 .training-switch-label::after {
   content: '';
   position: absolute;

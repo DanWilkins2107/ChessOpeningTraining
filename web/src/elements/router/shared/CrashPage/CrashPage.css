@@ -6,7 +6,6 @@
   text-align: center;
 }
 
-/* Four squares of a board, with the king toppled across them. */
 .crash-page-board {
   display: grid;
   place-items: center;
