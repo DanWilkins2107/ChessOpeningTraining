@@ -1,14 +1,13 @@
 import { EXAMPLE_MOVES } from '../../shared/exampleMoves/exampleMoves.constants';
 import { isYours } from '../../shared/isYours/isYours';
+import { xOf } from './elements/xOf/xOf';
+import {
+  BASELINE_OFFSET,
+  FONT_SIZE,
+  MOVE_HEIGHT,
+  MOVE_WIDTH,
+} from './GrowingTree.constants';
 import './GrowingTree.css';
-
-const MOVE_WIDTH = 66;
-const MOVE_HEIGHT = 38;
-const FONT_SIZE = 19;
-// Drops the text's baseline so it sits in the middle of its move.
-const BASELINE_OFFSET = 6.5;
-
-const xOf = (col: number) => 36 + col * 102;
 
 type GrowingTreeProps = {
   /** How many of the example's moves are in the tree. */
