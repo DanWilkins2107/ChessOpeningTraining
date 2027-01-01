@@ -5,3 +5,5 @@ export const FOREIGN_KEY_VIOLATION = '23503';
 export const UNIQUE_VIOLATION = '23505';
 export const NOT_FOUND = 'P0002';
 export const CONFLICT = 'PT409';
+export const TOO_MANY_REQUESTS = 'PT429';
+export const GENERATED_ALWAYS = '428C9';
