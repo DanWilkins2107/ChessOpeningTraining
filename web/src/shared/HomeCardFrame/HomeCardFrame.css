@@ -29,9 +29,8 @@
   position: relative;
 }
 
-/* Everything but the heading fades in, as the heading already showed while
-   the card loaded. :where, so that each part can fade in its own way. */
-:where(.home-card > :not(.home-card-heading, .home-card-watermark)) {
+/* :where, so that each part can fade in its own way. */
+:where(.home-card > :not(.home-card-watermark)) {
   animation: var(--home-card-fade-in);
 }
 
