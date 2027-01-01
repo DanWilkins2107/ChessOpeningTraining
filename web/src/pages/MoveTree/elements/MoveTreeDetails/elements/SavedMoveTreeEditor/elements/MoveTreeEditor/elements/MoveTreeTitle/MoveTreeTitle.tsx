@@ -12,6 +12,7 @@ type MoveTreeTitleProps = {
   name: string;
   side: Side;
   startFen: string | null;
+  canEditStartPosition: boolean;
   stopCountingAsUnsaved: () => void;
   refetch: () => Promise<unknown>;
 };
@@ -21,6 +22,7 @@ export function MoveTreeTitle({
   name,
   side,
   startFen,
+  canEditStartPosition,
   refetch,
   stopCountingAsUnsaved,
 }: MoveTreeTitleProps) {
@@ -52,8 +54,7 @@ export function MoveTreeTitle({
       <MoveTreeMenu
         name={name}
         editJustClosed={editJustClosed}
-        // TODO 4000520a 2027-02-25: set to true once the new start saves.
-        canEditStartPosition={false}
+        canEditStartPosition={canEditStartPosition}
         startEdit={startEdit}
       />
       {editing === 'start_position' && (

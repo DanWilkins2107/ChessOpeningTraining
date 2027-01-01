@@ -15,6 +15,7 @@ function renderTitle() {
       name="Italian"
       side="white"
       startFen={null}
+      canEditStartPosition
       stopCountingAsUnsaved={() => {}}
       refetch={() => Promise.resolve()}
     />,
@@ -49,5 +50,16 @@ it('keeps the tree open when deletion is cancelled', () => {
   expect(cancel).toHaveFocus();
   fireEvent.click(cancel);
   expect(screen.getByRole('heading', { name: 'Italian' })).toBeInTheDocument();
+  expect(titleMenu()).toHaveFocus();
+});
+
+it('edits the start position over the title, and refocuses the menu', () => {
+  renderTitle();
+  pickFromRowMenu('Italian', 'Edit start position');
+  expect(
+    screen.getByRole('dialog', { name: 'Edit start position' }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(titleMenu()).toHaveFocus();
 });
