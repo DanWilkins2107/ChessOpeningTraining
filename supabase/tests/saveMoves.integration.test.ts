@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { expect, it } from 'vitest';
 import type { MoveNode } from '../../web/src/shared/MoveNode/MoveNode';
 import { move } from '../../web/src/tests-shared/moveNode';
+import { ownerWithMoveTree } from './tests-shared/ownerWithMoveTree';
 import {
   CHECK_VIOLATION,
   CONFLICT,
@@ -12,17 +13,6 @@ import { admin, anonClient, signedInUser } from './tests-shared/testUsers';
 
 const FIRST_MOVES = [move('e4', move('c6'))];
 const OTHER_MOVES = [move('d4')];
-
-async function ownerWithMoveTree() {
-  const { client } = await signedInUser();
-  const { data, error } = await client
-    .from('move_trees')
-    .insert({ name: 'Main line', side: 'black' })
-    .select('id')
-    .single();
-  if (error) throw error;
-  return { client, id: data.id };
-}
 
 const save = (
   client: SupabaseClient,
