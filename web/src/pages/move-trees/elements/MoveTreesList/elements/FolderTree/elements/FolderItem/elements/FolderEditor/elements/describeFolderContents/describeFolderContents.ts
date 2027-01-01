@@ -1,16 +1,7 @@
 import type { MoveTreeFolder } from '../../../../../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-
-const subfolderIdsInside = (id: string, folders: MoveTreeFolder[]): string[] =>
-  folders
-    .filter((folder) => folder.parent_id === id)
-    .flatMap((folder) => [
-      folder.id,
-      ...subfolderIdsInside(folder.id, folders),
-    ]);
-
-const counted = (amount: number, noun: string) =>
-  amount === 0 ? [] : [`${amount} ${noun}${amount === 1 ? '' : 's'}`];
+import { counted } from './elements/counted/counted';
+import { subfolderIdsInside } from './elements/subfolderIdsInside/subfolderIdsInside';
 
 // Such as "2 subfolders and 1 move tree", at any depth. Empty for an empty
 // folder.
