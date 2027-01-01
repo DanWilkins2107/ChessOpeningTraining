@@ -152,10 +152,6 @@
     gap: 0;
     padding: var(--gap-xs) var(--gap-sm);
   }
-
-  .rating-picker-oval[data-docked='true'] .rating-picker-clear {
-    padding-inline: var(--gap-sm);
-  }
 }
 
 @media (width < 390px) {
