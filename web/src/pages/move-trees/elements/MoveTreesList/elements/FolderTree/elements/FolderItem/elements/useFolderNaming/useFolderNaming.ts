@@ -1,16 +1,13 @@
-import { useRowEdit } from '../../../../../../../../../../shared/useRowEdit/useRowEdit';
+import type { useFolderRow } from '../../../../shared/useFolderRow/useFolderRow';
 import type { NamedItem } from '../../../../../../shared/NamedItem/NamedItem';
 import { useNameFocus } from './elements/useNameFocus/useNameFocus';
 import { useNamingRow } from '../../../../../../shared/useNamingRow/useNamingRow';
 
-export function useFolderNaming(
-  expanded: boolean,
-  setExpanded: (open: boolean) => void,
-) {
-  const edit = useRowEdit();
+export function useFolderNaming(state: ReturnType<typeof useFolderRow>) {
+  const { edit, expanded, setExpanded } = state;
   const { forgetClosedEdit } = edit;
   const { naming, itemInRow, itemInModal, closed, toggle, close } =
-    useNamingRow();
+    useNamingRow(state);
   const nameInput = useNameFocus(expanded);
   function openNaming(item: NamedItem) {
     // Already open, or hidden in a closed folder: keep the name typed so far.
@@ -31,7 +28,6 @@ export function useFolderNaming(
   }
 
   return {
-    edit,
     naming,
     itemInRow,
     itemInModal,

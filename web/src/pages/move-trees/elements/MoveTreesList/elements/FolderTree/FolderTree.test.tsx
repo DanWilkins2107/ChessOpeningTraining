@@ -193,3 +193,33 @@ it('shows no button when only new trees are past the batch', async () => {
   expect(await screen.findByText('New line')).toBeInTheDocument();
   expect(screen.queryByText(/Show more/)).toBeNull();
 });
+
+it('resets the moved subtree and leaves its destination open', async () => {
+  const london = buildMoveTreeFolder({ id: 'l', name: 'London' });
+  const child = buildMoveTreeFolder({ id: 'c', name: 'Lines', parent_id: 'l' });
+  const other = buildMoveTreeFolder({ id: 'o', name: 'Other' });
+  const client = lastingClient({
+    folders: [london, child, other],
+    move_trees: [],
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <FolderTree>{null}</FolderTree>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  const toggle = (name: string) => screen.getByRole('button', { name });
+  for (const name of ['London', 'Lines', 'Other'])
+    fireEvent.click(toggle(name));
+  client.setQueryData([SAVED_MOVE_TREES_QUERY_KEY, 'user'], {
+    folders: [{ ...london, parent_id: 'o' }, child, other],
+    move_trees: [],
+  });
+  await waitFor(() =>
+    expect(toggle('London')).toHaveAttribute('aria-expanded', 'false'),
+  );
+  expect(toggle('Other')).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(toggle('London'));
+  expect(toggle('Lines')).toHaveAttribute('aria-expanded', 'false');
+});

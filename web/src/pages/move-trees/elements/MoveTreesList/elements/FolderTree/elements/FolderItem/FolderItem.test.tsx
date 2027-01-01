@@ -1,3 +1,4 @@
+import { FolderRows } from '../FolderRows/FolderRows';
 import { QueryClientProvider } from '@tanstack/react-query';
 import {
   act,
@@ -36,14 +37,16 @@ function renderFolder(moveTrees: MoveTreeSummary[]) {
   render(
     <QueryClientProvider client={createQueryClient()}>
       <MemoryRouter>
-        <ul>
-          <FolderItem
-            folder={londonFolder}
-            folders={[londonFolder, sidelines]}
-            moveTrees={moveTrees}
-            refetch={() => Promise.resolve()}
-          />
-        </ul>
+        <FolderRows folders={[londonFolder, sidelines]} trees={moveTrees}>
+          <ul>
+            <FolderItem
+              folder={londonFolder}
+              folders={[londonFolder, sidelines]}
+              moveTrees={moveTrees}
+              refetch={() => Promise.resolve()}
+            />
+          </ul>
+        </FolderRows>
       </MemoryRouter>
     </QueryClientProvider>,
   );
@@ -341,14 +344,16 @@ it('keeps a half-typed name when New folder is picked again', () => {
 function renderFolderDuring(dragState: Pick<TreeDragState, 'drag' | 'drop'>) {
   render(
     <TreeDragContext value={{ ...dragState, handleProps: () => ({}) }}>
-      <ul>
-        <FolderItem
-          folder={londonFolder}
-          folders={[londonFolder, sidelines]}
-          moveTrees={[]}
-          refetch={() => Promise.resolve()}
-        />
-      </ul>
+      <FolderRows folders={[]} trees={[]}>
+        <ul>
+          <FolderItem
+            folder={londonFolder}
+            folders={[londonFolder, sidelines]}
+            moveTrees={[]}
+            refetch={() => Promise.resolve()}
+          />
+        </ul>
+      </FolderRows>
     </TreeDragContext>,
   );
   const toggle = screen.getByRole('button', { name: 'London' });

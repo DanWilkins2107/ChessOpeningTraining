@@ -1,3 +1,4 @@
+import { FolderRows } from '../../elements/FolderRows/FolderRows';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
@@ -16,9 +17,11 @@ it("links to the move tree's page, with a pawn for its side", () => {
 
   // When its row renders
   render(
-    <ul>
-      <MoveTreeItem moveTree={moveTree} refetch={() => Promise.resolve()} />
-    </ul>,
+    <FolderRows folders={[]} trees={[]}>
+      <ul>
+        <MoveTreeItem moveTree={moveTree} refetch={() => Promise.resolve()} />
+      </ul>
+    </FolderRows>,
     { wrapper: MemoryRouter },
   );
 
@@ -40,12 +43,14 @@ it.each([
   // Given a move tree's row
   render(
     withQueryClient(
-      <ul>
-        <MoveTreeItem
-          moveTree={buildMoveTreeSummary({ name: 'Sicilian' })}
-          refetch={() => Promise.resolve()}
-        />
-      </ul>,
+      <FolderRows folders={[]} trees={[]}>
+        <ul>
+          <MoveTreeItem
+            moveTree={buildMoveTreeSummary({ name: 'Sicilian' })}
+            refetch={() => Promise.resolve()}
+          />
+        </ul>
+      </FolderRows>,
     ),
     { wrapper: MemoryRouter },
   );

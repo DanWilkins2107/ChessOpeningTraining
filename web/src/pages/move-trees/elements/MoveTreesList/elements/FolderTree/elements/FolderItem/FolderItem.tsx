@@ -1,8 +1,8 @@
+import { useFolderRow } from '../../shared/useFolderRow/useFolderRow';
 import type { Dispatch, SetStateAction } from 'react';
 import { useTreeRows } from '../../../../../../../../shared/useTreeRows/useTreeRows';
 import { useFolderNaming } from './elements/useFolderNaming/useFolderNaming';
-import { useChildRows } from './elements/useChildRows/useChildRows';
-import type { SetKeptRowIds } from '../../shared/SetKeptRowIds/SetKeptRowIds';
+import { childRows } from './elements/childRows/childRows';
 import { useFolderReveal } from './elements/useFolderReveal/useFolderReveal';
 import { CreateItemForm } from '../../../../shared/CreateItemForm/CreateItemForm';
 import { FolderActions } from './elements/FolderActions/FolderActions';
@@ -26,7 +26,6 @@ type FolderItemProps = {
     setLimits: Dispatch<SetStateAction<Record<string, number>>>;
   };
   hidden?: boolean;
-  setKeptRowIds?: SetKeptRowIds;
   folders: MoveTreeFolder[];
   moveTrees: MoveTreeSummary[];
   refetch: () => Promise<unknown>;
@@ -35,26 +34,15 @@ type FolderItemProps = {
 export function FolderItem(props: FolderItemProps) {
   const { folder, folders, moveTrees, refetch, batches } = props;
   const { id, name, parent_id } = folder;
-  const {
-    childrenId,
-    reveal,
+  const state = useFolderRow(id);
+  const { expanded, setExpanded, edit, kept } = state;
+  const { childrenId, reveal, toggleExpanded, showRows } = useFolderReveal(
+    !!props.hidden,
     expanded,
     setExpanded,
-    toggleExpanded,
-    showRows,
-  } = useFolderReveal(!!props.hidden);
-  const folderActions = useFolderNaming(expanded, setExpanded);
-  const { edit } = folderActions;
-  const rows = useChildRows({
-    id,
-    folders,
-    moveTrees,
-    showRows,
-    setKeptRowIds: props.setKeptRowIds,
-    folderNeedsMount: [expanded, edit.editing, folderActions.naming].some(
-      Boolean,
-    ),
-  });
+  );
+  const folderActions = useFolderNaming(state);
+  const rows = childRows({ id, folders, moveTrees, showRows, kept });
   const showHeader = [!props.hidden, edit.editing].some(Boolean);
   useSpringOpen(id, expanded, setExpanded);
   const { editing, editJustClosed, startEdit, closeEdit } = edit;
@@ -68,18 +56,13 @@ export function FolderItem(props: FolderItemProps) {
     closeNaming,
     toggleNaming,
   } = folderActions;
-  const { subfolders, trees, setKeptChildIds } = rows;
+  const { subfolders, trees } = rows;
   const { rowClass, itemClass } = useFolderDropClasses(id, expanded);
 
   const treeRows = useTreeRows(
     trees,
     (moveTree) => (
-      <MoveTreeItem
-        key={moveTree.id}
-        setKeptRowIds={setKeptChildIds}
-        moveTree={moveTree}
-        refetch={refetch}
-      />
+      <MoveTreeItem key={moveTree.id} moveTree={moveTree} refetch={refetch} />
     ),
     { ...batches, id },
   );
@@ -157,7 +140,6 @@ export function FolderItem(props: FolderItemProps) {
               batches={batches}
               key={folder.id}
               hidden={!showRows}
-              setKeptRowIds={setKeptChildIds}
               folder={folder}
               folders={folders}
               moveTrees={moveTrees}
