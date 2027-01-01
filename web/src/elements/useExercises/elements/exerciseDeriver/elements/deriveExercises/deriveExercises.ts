@@ -9,20 +9,20 @@ import { Side } from '../../../../../../shared/Side/Side.ts';
 
 export const deriveExercises = (
   combined: CombinedMoveTrees[],
-): DerivedExercise[] => combined.flatMap(exercisesFrom);
-
-const exercisesFrom = (trees: CombinedMoveTrees): DerivedExercise[] =>
-  Object.values(Side)
-    .flatMap((side) => {
-      const { startFen, [side]: tree } = trees;
-      return [
-        ...enumerateLines(side, tree, startFen),
-        ...enumerateSplits(side, tree, startFen),
-        ...enumerateOwnSplits(side, tree, startFen),
-        ...enumerateOtherColour(side, tree, startFen),
-      ];
-    })
-    .map((exercise) => ({
-      ...exercise,
-      status: exerciseStatus(trees, exercise),
-    }));
+): DerivedExercise[] =>
+  combined.flatMap((trees) =>
+    Object.values(Side)
+      .flatMap((side) => {
+        const { startFen, [side]: tree } = trees;
+        return [
+          ...enumerateLines(side, tree, startFen),
+          ...enumerateSplits(side, tree, startFen),
+          ...enumerateOwnSplits(side, tree, startFen),
+          ...enumerateOtherColour(side, tree, startFen),
+        ];
+      })
+      .map((exercise) => ({
+        ...exercise,
+        status: exerciseStatus(trees, exercise),
+      })),
+  );

@@ -1,5 +1,6 @@
 import type { CombinedMoveTrees } from '../CombinedMoveTrees/CombinedMoveTrees';
 import type { Confidence } from '../Confidence/Confidence';
+import { confidenceKey } from './elements/confidenceKey/confidenceKey';
 import {
   keyMoveTree,
   type KeyMoveTree,
@@ -37,6 +38,3 @@ export function confidenceAttacher(
     }));
   };
 }
-
-const confidenceKey = (side: Side, position: string, san: string) =>
-  `${side} ${position} ${san}`;

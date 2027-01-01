@@ -1,8 +1,8 @@
 import { movesWithChangedConfidence } from './elements/movesWithChangedConfidence/movesWithChangedConfidence';
 import type { CombinedMoveTrees } from '../../../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
 import type { DerivedExercise } from '../../shared/DerivedExercise/DerivedExercise';
-import type { Exercise } from '../../../../../../shared/Exercise/Exercise';
 import { exerciseStatus } from '../../shared/exerciseStatus/exerciseStatus';
+import { statusMayUseMove } from './elements/statusMayUseMove/statusMayUseMove';
 
 export function refreshExercises(
   exercises: DerivedExercise[],
@@ -16,13 +16,3 @@ export function refreshExercises(
       : exercise,
   );
 }
-
-const statusMayUseMove = (
-  { type, side, path }: Exercise,
-  move: ReturnType<typeof movesWithChangedConfidence>[number],
-) =>
-  (side === move.side || type === 'otherColour') &&
-  (startsWith(path, move.path) || startsWith(move.path, path));
-
-const startsWith = (path: string[], start: string[]) =>
-  start.every((san, index) => path[index] === san);
