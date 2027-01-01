@@ -15,9 +15,9 @@ const followLink = (name: string) =>
 
 it.each([
   { path: '/', version: 'general' },
-  ...RATING_LEVELS.filter(({ path }) => path !== '/new-to-chess').map(
-    ({ path, label }) => ({ path, version: label }),
-  ),
+  ...RATING_LEVELS.filter(
+    ({ path }) => !['/new-to-chess', '/under-800'].includes(path),
+  ).map(({ path, label }) => ({ path, version: label })),
 ])(
   'shows a signed-out visitor the $version version at $path',
   async ({ path, version }) => {
@@ -36,16 +36,20 @@ it.each([
   },
 );
 
-it('shows a visitor new to chess their own "Why" section', async () => {
+it.each([
+  { path: '/new-to-chess', text: /^Chess has a lot to learn/ },
+  { path: '/under-800', text: /climbing the rating ladder/ },
+])('shows $path its own "Why" section', async ({ path, text }) => {
   // Given a signed-out visitor
 
-  // When they open the New to Chess version
-  await renderSettledAt('/new-to-chess');
+  // When they open that level's version
+  await renderSettledAt(path);
 
   // Then its "Why" section replaces the placeholder
   expect(
     screen.getByRole('heading', { name: 'Why use ChessTrees?' }),
   ).toBeInTheDocument();
+  expect(screen.getByText(text)).toBeInTheDocument();
   expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
 });
 
@@ -101,7 +105,7 @@ it.each([
   await renderSettledAt('/');
 
   // When they pick a rating
-  followLink('Under 800');
+  followLink('800–1500');
 
   // Then the "Why" section scrolls into view
   expect(scroll.mock.contexts).toEqual([

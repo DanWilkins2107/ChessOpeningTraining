@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import type { Confidence } from '../../shared/Confidence/Confidence';
 import { exerciseDeriver } from './elements/exerciseDeriver/exerciseDeriver';
-import { useConfidences } from '../../shared/useConfidences/useConfidences';
 
-export function useExercises(trees: CombinedMoveTrees[]) {
-  const confidences = useConfidences();
+export function useExercises(
+  trees: CombinedMoveTrees[],
+  confidences: Confidence[],
+) {
   const deriveFromConfidences = useMemo(() => exerciseDeriver(trees), [trees]);
   return useMemo(
     () => deriveFromConfidences(confidences),

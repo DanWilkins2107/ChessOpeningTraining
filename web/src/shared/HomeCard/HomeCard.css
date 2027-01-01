@@ -52,6 +52,22 @@
   transform: translateY(-1px);
 }
 
+/* The link's ::after fills the card, so neither may be a containing block. */
+.home-card-actions.home-card-actions-cover {
+  position: static;
+}
+
+.home-card-actions-cover > .home-card-action::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.home-card-actions-cover > .home-card-action:hover {
+  transform: none;
+  text-decoration: underline;
+}
+
 /* As tall as the button it stands in for. */
 .home-card-action-loading {
   width: 108px;
