@@ -90,9 +90,12 @@
   /* The layout changes at once, as a row still shrinking would overflow the
      screen. The oval still slides. */
   .rating-picker-oval,
-  .rating-picker-choice,
   .rating-picker-piece {
     transition: none;
+  }
+
+  .rating-picker-choice {
+    transition: background-color 200ms ease;
   }
 
   /* Two by two in the page. The corners nest: outer = inner + padding. */
