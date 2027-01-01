@@ -72,7 +72,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/landing/elements/TrainSection/elements/MoveMark/MoveMark.tsx',
   'web/src/pages/landing/elements/TrainSection/elements/useDemo/useDemo.ts',
   'web/src/pages/landing/elements/WhyNewToChess/elements/PatternsDemo/PatternsDemo.tsx',
-  'web/src/pages/landing/shared/useInView/useInView.ts',
   'web/src/pages/move-trees/elements/HomeCards/elements/MoveTreesTrainCard/elements/useTrainingProgress/elements/trainingProgress/trainingProgress.ts',
   'web/src/pages/move-trees/elements/HomeCards/shared/TrainCard/TrainCard.tsx',
   'web/src/pages/move-trees/elements/HomeCards/shared/trainingProgressQuery/trainingProgressQuery.ts',

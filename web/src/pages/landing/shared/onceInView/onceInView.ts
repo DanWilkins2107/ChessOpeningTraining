@@ -1,4 +1,4 @@
-const MIN_SHARE_ON_SCREEN = 0.4;
+import { MIN_SHARE_ON_SCREEN } from './onceInView.constants';
 
 // Calls back the first time the element is well on screen. Returns a function
 // that stops watching for it.
