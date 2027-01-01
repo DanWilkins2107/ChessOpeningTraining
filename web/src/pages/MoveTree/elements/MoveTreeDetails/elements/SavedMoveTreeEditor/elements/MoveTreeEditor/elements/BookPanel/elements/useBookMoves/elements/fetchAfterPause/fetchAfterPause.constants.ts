@@ -1,0 +1,1 @@
+export const PAUSE_BEFORE_REQUEST_MS = 250;

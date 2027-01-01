@@ -1,16 +1,5 @@
-import { z } from '../../../../../../../../../../../../../../z';
-import type { BookMove } from '../../../../shared/BookMove/BookMove';
-
-const bookSchema = z.object({
-  moves: z.array(
-    z.object({
-      san: z.string(),
-      white: z.int(),
-      draws: z.int(),
-      black: z.int(),
-    }),
-  ),
-});
+import type { BookMove } from '../../../../../../shared/BookMove/BookMove';
+import { bookSchema } from './elements/bookSchema/bookSchema';
 
 export async function fetchBookMoves(
   position: string,

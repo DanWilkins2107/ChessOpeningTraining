@@ -1,7 +1,6 @@
 import { Skeleton } from '../../../../../../../../../../../../shared/Skeleton/Skeleton';
+import { PLACEHOLDER_ROWS } from './BookRowsLoading.constants';
 import './BookRowsLoading.css';
-
-const PLACEHOLDER_ROWS = 5;
 
 export function BookRowsLoading() {
   return (
