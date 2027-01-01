@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { NamedItem } from '../NamedItem/NamedItem';
+import { isSmallScreen } from './elements/isSmallScreen/isSmallScreen';
 
 type NamingRow = {
   naming?: NamedItem;
@@ -7,9 +8,6 @@ type NamingRow = {
   closed?: NamedItem;
   opening: number;
 };
-
-// The width at which Modal becomes a bottom sheet.
-const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
 
 export function useNamingRow() {
   const [{ naming, modal, closed, opening }, setRow] = useState<NamingRow>({
