@@ -27,6 +27,11 @@
   }
 }
 
+.piece-palette-piece {
+  cursor: grab;
+  touch-action: none;
+}
+
 .piece-palette-piece[aria-pressed='true'] {
   background: var(--highlight);
 }
