@@ -23,6 +23,7 @@ type HomeCardProps = {
   stats: (string | null)[];
   action: Action | null;
   secondaryAction?: Action;
+  linkCoversCard?: boolean;
   children?: ReactNode;
 };
 
@@ -33,6 +34,7 @@ export function HomeCard({
   stats,
   action,
   secondaryAction,
+  linkCoversCard = false,
   children,
 }: HomeCardProps) {
   const { src, className } = PIECES[piece];
@@ -50,7 +52,13 @@ export function HomeCard({
         </p>
       ))}
       {children}
-      <div className="home-card-actions">
+      <div
+        className={
+          linkCoversCard
+            ? 'home-card-actions home-card-actions-cover'
+            : 'home-card-actions'
+        }
+      >
         {action ? (
           <Link to={action.to} className="home-card-action">
             {action.label}
