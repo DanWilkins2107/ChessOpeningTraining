@@ -1,7 +1,7 @@
 import { Button } from '../../../../../../../../../../../../../../shared/Button/Button';
 import type { Side } from '../../../../../../../../../../../../../../shared/Side/Side';
 import { StepLayout } from '../../shared/StepLayout/StepLayout';
-import { StepPreview } from '../../shared/StepPreview/StepPreview';
+import { StepBoardPreview } from '../../shared/StepBoardPreview/StepBoardPreview';
 import { RemovedMoves } from './elements/RemovedMoves/RemovedMoves';
 import { STUB_REMOVED_MOVES } from './elements/stubRemovedMoves/stubRemovedMoves.constants';
 
@@ -27,7 +27,7 @@ export function ReviewStep({
       treeName={treeName}
       titleId={titleId}
       title="These moves will be removed"
-      board={<StepPreview fen={fen} side={side} />}
+      board={<StepBoardPreview fen={fen} side={side} />}
       actions={
         <>
           <Button

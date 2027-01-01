@@ -9,7 +9,7 @@ import { StartPositionPicker } from '../../../../../../../../../../../../../../s
 import { useRefocus } from '../../../../../../../../../../../../../../shared/useRefocus/useRefocus';
 import type { useStartPosition } from '../../../../../../../../../../../../../../shared/useStartPosition/useStartPosition';
 import { StepLayout } from '../../shared/StepLayout/StepLayout';
-import { StepPreview } from '../../shared/StepPreview/StepPreview';
+import { StepBoardPreview } from '../../shared/StepBoardPreview/StepBoardPreview';
 
 type EditStepProps = {
   treeName: string;
@@ -57,7 +57,7 @@ export function EditStep({
               onChange={startPosition.setUp}
             />
           ) : (
-            <StepPreview fen={shownFen} side={side} />
+            <StepBoardPreview fen={shownFen} side={side} />
           )
         }
         error={settingUp && problem && <ErrorMessage>{problem}</ErrorMessage>}

@@ -54,7 +54,7 @@ exports[`ReviewStep > matches snapshot 1`] = `
       class="step-layout-board"
     >
       <div
-        class="step-preview"
+        class="step-board-preview"
       >
         <div
           class="board"

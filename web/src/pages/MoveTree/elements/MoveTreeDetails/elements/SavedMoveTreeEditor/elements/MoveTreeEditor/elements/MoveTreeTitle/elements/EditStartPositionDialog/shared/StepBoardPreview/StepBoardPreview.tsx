@@ -1,10 +1,10 @@
 import type { Side } from '../../../../../../../../../../../../../../shared/Side/Side';
 import { StartPositionPreview } from '../../../../../../../../../../../../../../shared/StartPositionPreview/StartPositionPreview';
-import './StepPreview.css';
+import './StepBoardPreview.css';
 
-export function StepPreview({ fen, side }: { fen: string; side: Side }) {
+export function StepBoardPreview({ fen, side }: { fen: string; side: Side }) {
   return (
-    <div className="step-preview">
+    <div className="step-board-preview">
       <StartPositionPreview fen={fen} side={side} />
     </div>
   );
