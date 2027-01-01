@@ -98,12 +98,7 @@ const nameOf = ({ name }: ts.DeclarationStatement) => name?.text ?? 'default';
 // Functions that all lead back to each other would import in a circle if they
 // were split.
 function callEachOther(declarations: Declaration[]): boolean {
-  if (
-    !declarations.every(
-      ({ definition }) => definition && isFunction(definition),
-    )
-  )
-    return false;
+  if (!declarations.every(isFunction)) return false;
   const namesUsedByEach = new Map(
     declarations.map(({ name, definition }) => [name, namesUsed(definition)]),
   );
@@ -113,10 +108,13 @@ function callEachOther(declarations: Declaration[]): boolean {
   });
 }
 
-const isFunction = (node: ts.Node) =>
-  ts.isFunctionDeclaration(node) ||
-  ts.isArrowFunction(node) ||
-  ts.isFunctionExpression(node);
+const isFunction = (
+  declaration: Declaration,
+): declaration is Required<Declaration> =>
+  declaration.definition !== undefined &&
+  (ts.isFunctionDeclaration(declaration.definition) ||
+    ts.isArrowFunction(declaration.definition) ||
+    ts.isFunctionExpression(declaration.definition));
 
 function reachableFrom(
   start: string,
@@ -130,7 +128,7 @@ function reachableFrom(
   return reached;
 }
 
-function namesUsed(root?: ts.Node): Set<string> {
+function namesUsed(root: ts.Node): Set<string> {
   const names = new Set<string>();
   const visit = (node: ts.Node): void => {
     if (ts.isTypeNode(node)) return;
@@ -139,6 +137,6 @@ function namesUsed(root?: ts.Node): Set<string> {
     if (ts.isPropertyAssignment(node)) return visit(node.initializer);
     ts.forEachChild(node, visit);
   };
-  if (root) visit(root);
+  visit(root);
   return names;
 }
