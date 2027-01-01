@@ -2,7 +2,6 @@
   text-align: center;
 }
 
-/* Holds the oval's space in the page while it is docked. */
 .rating-picker-slot {
   display: flex;
   justify-content: center;
@@ -15,7 +14,7 @@
   --piece-size: var(--size-xl);
   --pad: var(--gap-sm);
   --text-size: var(--text-base);
-  /* Matches SLIDE in useDocking.ts. */
+  /* Keep in sync with web/src/pages/landing/elements/RatingPicker/elements/useDocking/useDocking.ts */
   --docking-time: 450ms cubic-bezier(0.3, 0, 0.2, 1);
   z-index: 3;
   display: flex;
@@ -88,7 +87,6 @@
     --text-size: var(--text-md);
   }
 
-  /* No room for the pieces once docked. */
   .rating-picker-oval[data-docked='true'] {
     --piece-size: 0rem;
     --text-size: var(--text-sm);
