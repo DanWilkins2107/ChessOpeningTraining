@@ -151,6 +151,21 @@ it('keeps the open mode open when you click it, without restarting it', () => {
   expect(openModes()).toEqual([PLAY]);
 });
 
+it('keeps to the current position’s time when you click the open mode', () => {
+  // Given the first position part way through its time
+  renderOnScreen();
+  playFor(600);
+
+  // When you click its mode
+  openMode(PLAY);
+
+  // Then the next position comes when it was going to
+  playFor(500);
+  expect(demoSquare('c5')).toHaveAccessibleName('c5');
+  playFor(100);
+  expect(demoSquare('c5')).toHaveAccessibleName(/bishop/i);
+});
+
 it('goes back to the whole line after a comeback you clicked', () => {
   // Given the missed move coming back
   renderOnScreen();

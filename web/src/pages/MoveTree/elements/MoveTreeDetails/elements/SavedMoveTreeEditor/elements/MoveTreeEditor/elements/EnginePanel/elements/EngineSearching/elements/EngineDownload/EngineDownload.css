@@ -1,0 +1,22 @@
+.engine-download-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+  appearance: none;
+}
+
+.engine-download-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.engine-download-bar::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.engine-download-bar::-moz-progress-bar {
+  background: var(--accent);
+}

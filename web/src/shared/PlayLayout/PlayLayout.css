@@ -15,6 +15,7 @@
 }
 
 .play-layout-board {
+  position: relative;
   grid-area: board;
   /* Never taller than the screen below the header. */
   max-width: calc(100dvh - var(--header-height) - 2 * var(--gap-xl));
