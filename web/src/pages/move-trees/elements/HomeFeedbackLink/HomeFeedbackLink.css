@@ -1,0 +1,14 @@
+.home-feedback-link {
+  align-self: flex-end;
+  /* Tucks it under the cards, closer than the page's other sections. */
+  margin-block: calc(-1 * var(--gap-md));
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .home-feedback-link {
+    margin-block: 0;
+  }
+}

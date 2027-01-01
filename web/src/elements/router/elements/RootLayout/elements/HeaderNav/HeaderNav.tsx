@@ -1,4 +1,4 @@
-import { Link, useMatches } from 'react-router-dom';
+import { Link, useLocation, useMatches } from 'react-router-dom';
 import {
   LANDING_ROUTE_HANDLE,
   PROTECTED_ROUTE_HANDLE,
@@ -8,6 +8,8 @@ import { ACCOUNT_ROUTE_PATH } from '../../../../../../pages/account/router.const
 import { MOVE_TREES_ROUTE_PATH } from '../../../../../../pages/move-trees/router.constants';
 import { TRAIN_ROUTE_PATH } from '../../../../../../pages/train/router.constants';
 import { useUser } from '../../../../../../shared/useUser/useUser';
+import { useFeedbackEntry } from '../../../../../../shared/useFeedbackEntry/useFeedbackEntry';
+import { ProfileMenu } from './elements/ProfileMenu/ProfileMenu';
 import './HeaderNav.css';
 
 export function HeaderNav() {
@@ -15,6 +17,10 @@ export function HeaderNav() {
   const handles = useMatches().map(({ handle }) => handle);
   const onProtectedPage = handles.includes(PROTECTED_ROUTE_HANDLE);
   const onLandingPage = handles.includes(LANDING_ROUTE_HANDLE);
+
+  // Training pages keep the plain link, so feedback stays off them.
+  const onTraining = useLocation().pathname.startsWith(TRAIN_ROUTE_PATH);
+  const withMenu = useFeedbackEntry() === 'menu' && !onTraining;
 
   return (
     <nav className="header-nav">
@@ -31,9 +37,13 @@ export function HeaderNav() {
           <Link to={TRAIN_ROUTE_PATH} className="header-nav-link">
             Training
           </Link>
-          <Link to={ACCOUNT_ROUTE_PATH} className="header-nav-link">
-            Account
-          </Link>
+          {withMenu ? (
+            <ProfileMenu />
+          ) : (
+            <Link to={ACCOUNT_ROUTE_PATH} className="header-nav-link">
+              Account
+            </Link>
+          )}
         </>
       )}
     </nav>
