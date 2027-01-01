@@ -29,6 +29,8 @@ const moveTreeRowSchema = z.object({
   moves: movesSchema,
   moves_version: z.number(),
   start_fen: z.string().nullable(),
+  train_your_moves: z.boolean(),
+  train_opponents_moves: z.boolean(),
   owner_id: z.string(),
   position: z.number(),
   created_at: z.string(),
@@ -47,6 +49,8 @@ const moveTreeSchema = moveTreeRowSchema.omit({
   owner_id: true,
   position: true,
   start_fen: true,
+  train_your_moves: true,
+  train_opponents_moves: true,
 });
 
 const savedMoveTreesSchema = z.object({
