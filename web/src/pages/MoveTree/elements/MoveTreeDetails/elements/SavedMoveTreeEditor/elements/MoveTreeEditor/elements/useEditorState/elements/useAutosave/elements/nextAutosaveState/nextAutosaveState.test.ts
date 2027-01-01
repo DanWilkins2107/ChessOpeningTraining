@@ -153,6 +153,12 @@ it.each<[string, AutosaveState, AutosaveEvent, object]>([
     FINISHED,
     SAVING_NEWER,
   ],
+  [
+    'finishing with no save running changes nothing',
+    WAITING,
+    FINISHED,
+    WAITING,
+  ],
 
   [
     'failing waits to retry',
