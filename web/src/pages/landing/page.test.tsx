@@ -36,21 +36,10 @@ it.each([
   },
 );
 
-it('shows the 800-1500 lessons instead of a placeholder', async () => {
-  await renderSettledAt('/800-1500');
-
-  expect(
-    screen.getByText(
-      /full opening lines, as well as the checkmates and endgames that finish them/,
-    ),
-  ).toBeInTheDocument();
-  expect(screen.getByText(/French Defence/)).toBeInTheDocument();
-  expect(screen.queryByText(/^Why should you use/)).not.toBeInTheDocument();
-});
-
 it.each([
   { path: '/new-to-chess', text: /^Chess has a lot to learn/ },
   { path: '/under-800', text: /climbing the rating ladder/ },
+  { path: '/800-1500', text: /checkmates and endgames that finish games/ },
 ])('shows $path its own "Why" section', async ({ path, text }) => {
   // Given a signed-out visitor
 

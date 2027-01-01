@@ -11,7 +11,7 @@ export function Why800To1500() {
       </p>
       <p>
         ChessTrees helps you learn both. You&rsquo;ll practise full opening
-        lines, as well as the checkmates and endgames that finish them.
+        lines, as well as the checkmates and endgames that finish games.
       </p>
     </WhySection>
   );
