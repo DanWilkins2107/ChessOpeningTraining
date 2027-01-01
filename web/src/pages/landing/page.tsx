@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { Navigate } from 'react-router-dom';
 import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersReducedMotion';
 import { useUser } from '../../shared/useUser/useUser';
@@ -10,8 +10,14 @@ import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceho
 import { TopSection } from './elements/TopSection/TopSection';
 import { TrainSection } from './elements/TrainSection/TrainSection';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
+import { WhyUnder800 } from './elements/WhyUnder800/WhyUnder800';
 import type { RatingLevel } from './router.constants';
 import './page.css';
+
+const WHY_SECTIONS: Partial<Record<string, ReactNode>> = {
+  '/new-to-chess': <WhyNewToChess />,
+  '/under-800': <WhyUnder800 />,
+};
 
 export function Landing({ level }: { level?: RatingLevel }) {
   const user = useUser();
@@ -30,9 +36,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
       <TopSection />
       <RatingPicker picked={level !== undefined} onPick={scrollToWhy} />
       <section ref={whySection} className="landing-section">
-        {level?.path === '/new-to-chess' ? (
-          <WhyNewToChess />
-        ) : (
+        {(level && WHY_SECTIONS[level.path]) ?? (
           // TODO b78f8c3e 2027-02-25: replace with the real "Why" section.
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
