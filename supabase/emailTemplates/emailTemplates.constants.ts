@@ -1,4 +1,4 @@
-export const LAYOUT = 'layout.html';
-export const BODIES = 'bodies';
-export const BUILT = 'built';
-export const HTML = /\.html$/;
+export const LAYOUT_FILE = 'layout.html';
+export const BODIES_FOLDER = 'bodies';
+export const BUILT_FOLDER = 'built';
+export const HTML_FILE_NAME = /\.html$/;
