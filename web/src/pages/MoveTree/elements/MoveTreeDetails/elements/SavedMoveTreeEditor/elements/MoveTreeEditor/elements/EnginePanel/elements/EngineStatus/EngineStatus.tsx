@@ -1,6 +1,7 @@
 import type { EngineScore } from '../../../../shared/EngineScore/EngineScore';
 import { formatScore } from '../../../../shared/formatScore/formatScore';
 import { isWhiteAhead } from '../../../../shared/isWhiteAhead/isWhiteAhead';
+import { EngineRow } from '../../shared/EngineRow/EngineRow';
 import './EngineStatus.css';
 
 type EngineStatusProps = {
@@ -19,21 +20,16 @@ export function EngineStatus({
   const progress = maxDepth === null ? 100 : (100 * depth) / maxDepth;
 
   return (
-    <div className="engine-status">
-      <span
-        className={
-          isWhiteAhead(score)
-            ? 'engine-status-score'
-            : 'engine-status-score engine-status-score-black'
-        }
-      >
-        {formatScore(score)}
-      </span>
-      <div className="engine-status-progress">
-        <span className="engine-status-depth">
+    <EngineRow
+      value={formatScore(score)}
+      valueOnBlack={!isWhiteAhead(score)}
+      label={
+        <>
           Depth <strong>{depth}</strong>
           {maxDepth !== null && `/${maxDepth}`}
-        </span>
+        </>
+      }
+      bar={
         <div className="engine-status-track">
           <div
             className={
@@ -44,7 +40,7 @@ export function EngineStatus({
             style={{ width: `${progress}%` }}
           />
         </div>
-      </div>
-    </div>
+      }
+    />
   );
 }

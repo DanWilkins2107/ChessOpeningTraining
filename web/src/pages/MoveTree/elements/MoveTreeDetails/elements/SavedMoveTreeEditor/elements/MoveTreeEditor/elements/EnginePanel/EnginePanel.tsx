@@ -3,8 +3,8 @@ import type { Engine } from '../../shared/Engine/Engine';
 import { EngineLines } from './elements/EngineLines/EngineLines';
 import { EngineNotice } from './elements/EngineNotice/EngineNotice';
 import { EngineOptions } from './elements/EngineOptions/EngineOptions';
+import { EngineSearching } from './elements/EngineSearching/EngineSearching';
 import { EngineStatus } from './elements/EngineStatus/EngineStatus';
-import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 import { GearIcon } from './elements/GearIcon/GearIcon';
 import { IconButton } from '../../../../../../../../../../shared/IconButton/IconButton';
 import { ToggleSwitch } from '../../../../../../../../../../shared/ToggleSwitch/ToggleSwitch';
@@ -18,7 +18,8 @@ type EnginePanelProps = {
 
 export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
   const [showOptions, setShowOptions] = useState(false);
-  const { settings, changeSettings, failed, depth, searching, lines } = engine;
+  const { settings, changeSettings, failed, loaded, depth, searching, lines } =
+    engine;
 
   return (
     <div className="engine-panel">
@@ -53,7 +54,7 @@ export function EnginePanel({ fen, engine, onHoverLine }: EnginePanelProps) {
             <EngineLines fen={fen} lines={lines} onHoverLine={onHoverLine} />
           </>
         ) : searching ? (
-          <EngineStatusLoading />
+          <EngineSearching loaded={loaded} />
         ) : (
           <EngineNotice failed={failed} />
         ))}
