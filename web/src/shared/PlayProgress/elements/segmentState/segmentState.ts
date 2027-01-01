@@ -1,4 +1,4 @@
-export const segmentState = (index: number, done: number) => {
-  if (index < done) return 'done';
-  return index === done ? 'current' : 'upcoming';
+export const segmentState = (index: number, doneCount: number) => {
+  if (index < doneCount) return 'done';
+  return index === doneCount ? 'current' : 'upcoming';
 };
