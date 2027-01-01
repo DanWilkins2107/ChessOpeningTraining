@@ -3,20 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { dailyTestQuery } from '../../../../../../shared/dailyTestQuery/dailyTestQuery';
 import { toDailyTestState } from '../../../../../../shared/toDailyTestState/toDailyTestState';
 import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../../../../../supabase';
 import type { SavedProgress } from '../../shared/SavedProgress/SavedProgress';
 import { todaysTestKey } from '../../shared/todaysTestKey/todaysTestKey';
-
-async function saveProgress(
-  day: string,
-  { line_index, move_index, results }: SavedProgress,
-) {
-  const { error } = await supabase
-    .from('daily_tests')
-    .update({ line_index, move_index, results })
-    .eq('day', day);
-  if (error) throw error;
-}
+import { saveProgress } from './elements/saveProgress/saveProgress';
 
 export function useSaveProgress(day: string) {
   const userId = useAuthenticatedUser().id;

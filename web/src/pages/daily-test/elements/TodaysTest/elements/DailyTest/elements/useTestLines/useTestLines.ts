@@ -9,11 +9,12 @@ import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { sanFor } from '../../../../../../../../shared/sanFor/sanFor';
 import { shownText } from '../../../../../../../../shared/shownText/shownText';
 import type { StartedTest } from '../../../../shared/StartedTest/StartedTest';
-import { resumeLine } from './elements/resumeLine/resumeLine';
-import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
-
-const REPLY_DELAY_MS = 700;
-const REVEALED_REPLY_DELAY_MS = 1500;
+import { resumeTest } from './elements/resumeTest/resumeTest';
+import { resumeLine } from './shared/resumeLine/resumeLine';
+import {
+  REPLY_DELAY_MS,
+  REVEALED_REPLY_DELAY_MS,
+} from './useTestLines.constants';
 
 export function useTestLines(
   test: StartedTest,
@@ -98,24 +99,5 @@ export function useTestLines(
     feedback,
     onMove,
     giveUp,
-  };
-}
-
-function resumeTest({ lines, line_index, results }: StartedTest): {
-  play: ExercisePlay;
-  heldMoves?: string[];
-  feedback?: LineFeedbackProps;
-} {
-  const currentLineIndex = Math.min(line_index, lines.length - 1);
-  const play = resumeLine(
-    lines[currentLineIndex],
-    results.at(currentLineIndex),
-  );
-  if (line_index < lines.length) return { play };
-  // Already finished: the final position, as it was left behind the completion dialog.
-  return {
-    play,
-    heldMoves: play.done.at(-1),
-    feedback: { tone: 'idle', text: 'Test complete' },
   };
 }

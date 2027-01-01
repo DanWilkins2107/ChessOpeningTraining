@@ -3,17 +3,9 @@ import { dailyTestQuery } from '../../../../../../shared/dailyTestQuery/dailyTes
 import { savesFinished } from '../../../../../../shared/savesFinished/savesFinished';
 import { toDailyTestState } from '../../../../../../shared/toDailyTestState/toDailyTestState';
 import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../../../../../supabase';
 import type { StartedTest } from '../../shared/StartedTest/StartedTest';
 import { todaysTestKey } from '../../shared/todaysTestKey/todaysTestKey';
-
-async function startDailyTest(day: string) {
-  const { data, error } = await supabase.functions.invoke<{
-    test: StartedTest | null;
-  }>('start-daily-test', { body: { day } });
-  if (data === null) throw error;
-  return data.test;
-}
+import { startDailyTest } from './elements/startDailyTest/startDailyTest';
 
 // undefined while loading, null when there are no moves to test.
 export function useTodaysTest(day: string): StartedTest | null | undefined {

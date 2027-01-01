@@ -2,6 +2,7 @@ import type { TestLine } from '../../../../../../../../../../../../supabase/func
 import type { ExercisePlay } from '../../../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import { playMove } from '../../../../../../../../../../shared/playMove/playMove';
 import type { SavedProgress } from '../../../../../../shared/SavedProgress/SavedProgress';
+import { pathsToAsk } from './elements/pathsToAsk/pathsToAsk';
 
 export function resumeLine(
   line: TestLine,
@@ -21,17 +22,4 @@ export function resumeLine(
     unstartedPlay,
   );
   return { ...resumed, missed: savedResult.missed };
-}
-
-function pathsToAsk(line: TestLine): string[][] {
-  switch (line.type) {
-    case 'line':
-    case 'otherColour':
-      return line.askedMoveIndexes.map((index) =>
-        line.path.slice(0, index + 1),
-      );
-    case 'split':
-    case 'ownSplit':
-      return line.replies.map((reply) => [...line.path, reply]);
-  }
 }
