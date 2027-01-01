@@ -1,9 +1,9 @@
 import { WhySection } from '../../shared/WhySection/WhySection';
-import { ADVANCED_PATTERNS } from './elements/patterns/patterns.constants';
+import { PATTERNS_1500_PLUS } from './elements/patterns/patterns.constants';
 
 export function Why1500Plus() {
   return (
-    <WhySection patterns={ADVANCED_PATTERNS}>
+    <WhySection patterns={PATTERNS_1500_PLUS}>
       <p>
         When your openings become more complex, it&rsquo;s hard to remember
         which move answers which reply. ChessTrees helps with this by allowing

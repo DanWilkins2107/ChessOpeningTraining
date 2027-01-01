@@ -1,6 +1,6 @@
 import { pattern } from '../../../../shared/pattern/pattern';
 
-export const ADVANCED_PATTERNS = [
+export const PATTERNS_1500_PLUS = [
   pattern(
     'Remember Your Lines',
     'In the Italian Game, the pawn attacks the bishop and the e5 pawn at once.',
