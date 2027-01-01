@@ -71,7 +71,7 @@ exports[`RatingPicker > matches snapshot 1`] = `
           data-discover="true"
           href="/"
         >
-          ✕
+          Clear
         </a>
       </nav>
     </div>
