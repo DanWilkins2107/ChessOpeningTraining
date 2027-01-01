@@ -1,12 +1,12 @@
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { levelWeight } from '../../shared/levelWeight/levelWeight';
 import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import { sameExercise } from '../../shared/sameExercise/sameExercise';
 import type { TrainingSession } from '../../shared/TrainingSession/TrainingSession';
-
-type Tracked = TrainingSession['exercises'][number];
-
-const ENOUGH_WORK = 15;
+import { drawUntilEnoughWork } from './elements/drawUntilEnoughWork/drawUntilEnoughWork';
+import { isUntouchedLine } from './elements/isUntouchedLine/isUntouchedLine';
+import { staysIn } from './elements/staysIn/staysIn';
+import { withoutStatus } from './elements/withoutStatus/withoutStatus';
+import { ENOUGH_WORK } from './nextPool.constants';
 
 export const nextPool = (
   trees: CombinedMoveTrees[],
@@ -28,39 +28,3 @@ export const nextPool = (
   );
   return [...kept, ...drawn].map(withoutStatus);
 };
-
-const staysIn = (exercise: Tracked, pool: Exercise[]) =>
-  exercise.status === 'active' ||
-  (exercise.status === 'unseen' && inPool(exercise, pool));
-
-const isUntouchedLine = (exercise: Tracked, pool: Exercise[]) =>
-  exercise.type === 'line' &&
-  exercise.status === 'unseen' &&
-  !inPool(exercise, pool);
-
-const inPool = (exercise: Exercise, pool: Exercise[]) =>
-  pool.some((member) => sameExercise(exercise, member));
-
-const drawUntilEnoughWork = (
-  untouchedLines: Tracked[],
-  workStillNeeded: number,
-  workFor: (exercise: Exercise) => number,
-  random: () => number,
-): Tracked[] => {
-  const left = [...untouchedLines];
-  const drawn: Tracked[] = [];
-  let workDrawn = 0;
-  while (workDrawn < workStillNeeded && left.length > 0) {
-    const [next] = left.splice(Math.floor(random() * left.length), 1);
-    drawn.push(next);
-    workDrawn += workFor(next);
-  }
-  return drawn;
-};
-
-const withoutStatus = ({ type, side, startFen, path }: Tracked): Exercise => ({
-  type,
-  side,
-  startFen,
-  path,
-});

@@ -1,13 +1,12 @@
-import { confidencePercent } from '../../../../shared/confidencePercent/confidencePercent';
+import type { Candidate } from '../../shared/Candidate/Candidate';
 import { confidenceWeight } from './elements/confidenceWeight/confidenceWeight';
+import { countUnfinished } from './elements/countUnfinished/countUnfinished';
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { levelWeight } from '../../shared/levelWeight/levelWeight';
 import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import { moveTreesConfidencePercent } from './elements/moveTreesConfidencePercent/moveTreesConfidencePercent';
 import { recencyWeight } from '../../shared/recencyWeight/recencyWeight';
-import { Side } from '../../../../shared/Side/Side';
 import type { TrainingSession } from '../../shared/TrainingSession/TrainingSession';
-
-type Candidate = { exercise: Exercise; weight: number };
 
 export const weighExercises = (
   trees: CombinedMoveTrees[],
@@ -21,25 +20,6 @@ export const weighExercises = (
       levelWeight(trees, exercise) *
       recencyWeight(exercise, history) *
       confidenceWeight(exercise, percent) *
-      Math.sqrt(unfinished(exercises, exercise.type)),
+      Math.sqrt(countUnfinished(exercises, exercise.type)),
   }));
 };
-
-const moveTreesConfidencePercent = (trees: CombinedMoveTrees[]) =>
-  confidencePercent(
-    trees.flatMap((sharing) =>
-      Object.values(Side).map((side) => ({
-        side,
-        startFen: sharing.startFen,
-        moves: sharing[side],
-      })),
-    ),
-  );
-
-const unfinished = (
-  exercises: TrainingSession['exercises'],
-  type: Exercise['type'],
-) =>
-  exercises.filter(
-    (exercise) => exercise.type === type && exercise.status !== 'finished',
-  ).length;

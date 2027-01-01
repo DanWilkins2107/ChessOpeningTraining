@@ -1,11 +1,11 @@
 import type { Exercise } from '../../shared/Exercise/Exercise';
 import type { CombinedMoveTrees } from '../../shared/CombinedMoveTrees/CombinedMoveTrees';
+import { drawWeighted } from './elements/drawWeighted/drawWeighted';
 import { nextPool } from './elements/nextPool/nextPool';
-import { recencyWeight } from './shared/recencyWeight/recencyWeight';
 import type { TrainingSession } from './shared/TrainingSession/TrainingSession';
 import { weighExercises } from './elements/weighExercises/weighExercises';
+import { weighFinished } from './elements/weighFinished/weighFinished';
 
-type Candidate = ReturnType<typeof weighExercises>[number];
 type Pick = { exercise: Exercise; session: TrainingSession };
 
 export const pickExercise = (
@@ -24,26 +24,4 @@ export const pickExercise = (
     exercise,
     session: { ...session, pool, history: [...session.history, exercise] },
   };
-};
-
-const weighFinished = ({ exercises, history }: TrainingSession): Candidate[] =>
-  exercises
-    .filter((exercise) => exercise.status === 'finished')
-    .map(({ type, side, startFen, path }) => ({ type, side, startFen, path }))
-    .map((exercise) => ({
-      exercise,
-      weight: recencyWeight(exercise, history),
-    }));
-
-const drawWeighted = (
-  candidates: Candidate[],
-  roll: number,
-): Exercise | undefined => {
-  const total = candidates.reduce((sum, { weight }) => sum + weight, 0);
-  let left = roll * total;
-  for (const { exercise, weight } of candidates) {
-    left -= weight;
-    if (left < 0) return exercise;
-  }
-  return candidates.at(-1)?.exercise;
 };

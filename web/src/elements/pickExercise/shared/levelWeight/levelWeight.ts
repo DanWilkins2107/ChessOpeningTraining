@@ -1,11 +1,9 @@
 import type { Exercise } from '../../../../shared/Exercise/Exercise';
 import { levelWeights } from './elements/levelWeights/levelWeights';
+import { lowestConfidence } from './elements/lowestConfidence/lowestConfidence';
 import type { CombinedMoveTrees } from '../../../../shared/CombinedMoveTrees/CombinedMoveTrees';
-import type { MoveNode } from '../../../../shared/MoveNode/MoveNode';
-import { ownConfidences } from '../../../../shared/ownConfidences/ownConfidences';
-import { quizzedConfidences } from '../../../../shared/quizzedConfidences/quizzedConfidences';
-import { replyConfidences } from '../../../../shared/replyConfidences/replyConfidences';
 import { treeOf } from '../../../../shared/treeOf/treeOf';
+import { weightAt } from './elements/weightAt/weightAt';
 
 export const levelWeight = (
   trees: CombinedMoveTrees[],
@@ -14,19 +12,3 @@ export const levelWeight = (
   const level = lowestConfidence(treeOf(trees, exercise), exercise);
   return weightAt(levelWeights[exercise.type], level);
 };
-
-const lowestConfidence = (tree: MoveNode[], exercise: Exercise) =>
-  Math.min(...confidencesQuizzedBy(tree, exercise));
-
-const confidencesQuizzedBy = (
-  tree: MoveNode[],
-  { type, side, startFen, path }: Exercise,
-): number[] => {
-  if (type === 'line') return ownConfidences(side, tree, path, startFen);
-  if (type === 'split' || type === 'ownSplit')
-    return replyConfidences(tree, path);
-  return quizzedConfidences(side, tree, path, startFen);
-};
-
-const weightAt = (weights: number[], level: number): number =>
-  weights[Math.min(level, weights.length - 1)];
