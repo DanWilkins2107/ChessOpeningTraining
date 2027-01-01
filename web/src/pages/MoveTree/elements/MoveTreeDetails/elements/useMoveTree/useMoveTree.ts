@@ -1,21 +1,7 @@
-import type { PostgrestMaybeSingleResponse } from '@supabase/supabase-js';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../../../../../supabase';
 import { MOVE_TREE_QUERY_KEY } from './useMoveTree.constants';
-import type { MoveTree } from '../../shared/MoveTree/MoveTree';
-
-type MoveTreeResponse = PostgrestMaybeSingleResponse<MoveTree>;
-
-async function fetchMoveTree(moveTreeId: string) {
-  const { data, error }: MoveTreeResponse = await supabase
-    .from('move_trees')
-    .select('name, side, start_fen, folder_id')
-    .eq('id', moveTreeId)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
-}
+import { fetchMoveTree } from './elements/fetchMoveTree/fetchMoveTree';
 
 export function useMoveTree(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
