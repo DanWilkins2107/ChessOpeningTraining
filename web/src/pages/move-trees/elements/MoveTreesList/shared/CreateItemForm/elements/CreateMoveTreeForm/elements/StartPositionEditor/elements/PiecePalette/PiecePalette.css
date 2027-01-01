@@ -28,6 +28,7 @@
 }
 
 .piece-palette-piece {
+  cursor: grab;
   touch-action: none;
 }
 
