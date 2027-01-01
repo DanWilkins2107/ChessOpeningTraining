@@ -22,11 +22,16 @@ const found = (depth: number, rank: number) => ({
 const start = () => {
   const [onLines, onFinish, onFail] = [vi.fn(), vi.fn(), vi.fn()];
   const workers = fakeStockfish();
-  const onDownload = vi.fn();
-  const stockfish = startStockfish({ onLines, onFinish, onFail, onDownload });
+  const onDownloadProgress = vi.fn();
+  const stockfish = startStockfish({
+    onLines,
+    onFinish,
+    onFail,
+    onDownloadProgress,
+  });
   return {
     ...stockfish,
-    onDownload,
+    onDownloadProgress,
     worker: workers[0],
     onLines,
     onFinish,
@@ -35,16 +40,18 @@ const start = () => {
 };
 
 it('reports whole percentages and stops listening on quit', async () => {
-  const { worker, onDownload, quit } = start();
+  const { worker, onDownloadProgress, quit } = start();
 
   worker.progressPort!.postMessage({ percent: 0.999 });
   worker.progressPort!.postMessage({ percent: 1 });
-  await vi.waitFor(() => expect(onDownload.mock.calls).toEqual([[99], [100]]));
+  await vi.waitFor(() =>
+    expect(onDownloadProgress.mock.calls).toEqual([[99], [100]]),
+  );
 
   quit();
   worker.progressPort!.postMessage({ percent: 0.5 });
   await new Promise((resolve) => setTimeout(resolve, 10));
-  expect(onDownload).toHaveBeenCalledTimes(2);
+  expect(onDownloadProgress).toHaveBeenCalledTimes(2);
 });
 
 it('runs the vendored engine', () => {

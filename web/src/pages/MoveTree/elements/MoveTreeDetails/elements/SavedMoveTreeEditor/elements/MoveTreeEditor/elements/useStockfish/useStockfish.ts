@@ -23,16 +23,19 @@ export function useStockfish(fen: string): Engine {
     [on, fen, lineCount, maxDepth, memoryMb],
   );
 
-  const { failed, found, downloadPercent, searching } = useAnalysis(on, search);
+  const { failed, latestResult, downloadPercent, searching } = useAnalysis(
+    on,
+    search,
+  );
 
   // Lines found for an earlier search are out of date.
-  const lines = found?.search === search ? found.lines : NO_LINES;
+  const lines = latestResult?.search === search ? latestResult.lines : NO_LINES;
 
   return {
     settings,
     changeSettings,
     failed,
-    downloadPercent: found ? null : downloadPercent,
+    downloadPercent: latestResult ? null : downloadPercent,
     depth: lines[0]?.depth ?? 0,
     searching,
     lines: useMemo(

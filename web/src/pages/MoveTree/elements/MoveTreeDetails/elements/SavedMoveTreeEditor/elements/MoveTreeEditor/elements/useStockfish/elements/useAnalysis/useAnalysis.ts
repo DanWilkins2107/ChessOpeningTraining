@@ -5,7 +5,7 @@ import { startStockfish } from './elements/startStockfish/startStockfish';
 
 // Runs Stockfish while it is on, and gives what it has found for the search.
 export function useAnalysis(on: boolean, search: EngineSearch | null) {
-  const [found, setFound] = useState<{
+  const [latestResult, setLatestResult] = useState<{
     search: EngineSearch;
     lines: UciLine[];
   } | null>(null);
@@ -17,11 +17,11 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
   useEffect(() => {
     if (!on) return;
     const started = startStockfish({
-      onLines: (of, lines) => setFound({ search: of, lines }),
-      onDownload: setDownloadPercent,
+      onLines: (of, lines) => setLatestResult({ search: of, lines }),
+      onDownloadProgress: setDownloadPercent,
       onFinish: setFinished,
       onFail: () => {
-        setFound(null);
+        setLatestResult(null);
         setFailed(true);
       },
     });
@@ -40,7 +40,7 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
 
   return {
     failed,
-    found,
+    latestResult,
     downloadPercent,
     searching: search !== null && finished !== search && !failed,
   };
