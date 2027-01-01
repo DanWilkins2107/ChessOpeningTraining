@@ -40,6 +40,15 @@ exports[`HeaderNav > matches snapshot on a public page 1`] = `
 </div>
 `;
 
+exports[`HeaderNav > matches snapshot on the landing page when signed in 1`] = `
+<div>
+  <nav
+    class="header-nav"
+    data-maybe-signed-in="true"
+  />
+</div>
+`;
+
 exports[`HeaderNav > matches snapshot on the landing page when signed out 1`] = `
 <div>
   <nav
