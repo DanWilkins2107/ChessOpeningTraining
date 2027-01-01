@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { NamedItem } from '../NamedItem/NamedItem';
 import type { NamingForm } from '../NamingForm/NamingForm';
+import { useClosedItem } from './elements/useClosedItem/useClosedItem';
 
 // The width at which Modal becomes a bottom sheet.
 const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
@@ -17,18 +18,13 @@ export function useNamingRow(controlled?: {
     setNamingForm: setLocalNamingForm,
   };
   const naming = namingForm?.naming;
-  // Focus belongs to this mount, even when the tree owns the form.
-  const [previousNaming, setPreviousNaming] = useState(naming);
-  const [closed, setClosed] = useState<NamedItem>();
-  if (previousNaming !== naming) {
-    setPreviousNaming(naming);
-    setClosed(naming ? undefined : previousNaming);
-  }
+  const itemInModal = namingForm?.modal ? naming : undefined;
+  const closed = useClosedItem(naming);
 
   return {
     naming,
-    itemInRow: namingForm?.modal ? undefined : naming,
-    itemInModal: namingForm?.modal ? naming : undefined,
+    itemInRow: itemInModal ? undefined : naming,
+    itemInModal,
     closed,
     toggle(item: NamedItem) {
       const next = {
