@@ -1,6 +1,7 @@
 import type { ExercisePlay } from '../ExercisePlay/ExercisePlay';
 import { otherSide } from '../otherSide/otherSide';
-import { Side } from '../Side/Side';
+import type { Side } from '../Side/Side';
+import { SIDE_NAMES } from './promptText.constants';
 
 type PromptText = {
   sideToPlay: Side;
@@ -10,8 +11,6 @@ type PromptText = {
   show: string;
   complete: string;
 };
-
-const SIDE_NAMES: Record<Side, string> = { white: 'White', black: 'Black' };
 
 export function promptText({
   type,

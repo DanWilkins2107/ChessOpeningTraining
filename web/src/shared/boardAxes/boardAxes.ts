@@ -1,7 +1,6 @@
 import { FILES } from '../files/files.constants';
 import { Side } from '../Side/Side';
-
-const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
+import { RANKS } from './boardAxes.constants';
 
 export const boardAxes = (orientation: Side) =>
   orientation === Side.White
