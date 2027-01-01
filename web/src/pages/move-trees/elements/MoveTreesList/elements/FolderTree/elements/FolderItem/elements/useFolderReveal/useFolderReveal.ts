@@ -1,8 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
-export function useFolderReveal(hidden: boolean) {
+export function useFolderReveal(
+  hidden: boolean,
+  expanded: boolean,
+  setExpanded: (open: boolean) => void,
+) {
   const childrenId = useId();
-  const [expanded, setExpanded] = useState(false);
   const reveal = useRef<HTMLDivElement>(null);
   const [closing, setClosing] = useState(false);
 
@@ -30,8 +33,6 @@ export function useFolderReveal(hidden: boolean) {
   return {
     childrenId,
     reveal,
-    expanded,
-    setExpanded,
     toggleExpanded,
     showRows,
   };

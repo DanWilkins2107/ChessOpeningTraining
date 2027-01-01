@@ -1,21 +1,29 @@
 import { useState } from 'react';
 import type { RowEdit } from '../RowEdit/RowEdit';
 
-type RowEditState = { editing?: RowEdit; editJustClosed: boolean };
-
-export function useRowEdit() {
-  const [{ editing, editJustClosed }, setState] = useState<RowEditState>({
-    editJustClosed: false,
-  });
+export function useRowEdit(controlled?: {
+  editing?: RowEdit;
+  setEditing: (editing?: RowEdit) => void;
+}) {
+  const [localEditing, setLocalEditing] = useState<RowEdit>();
+  const [editJustClosed, setEditJustClosed] = useState(false);
+  const { editing, setEditing } = controlled ?? {
+    editing: localEditing,
+    setEditing: setLocalEditing,
+  };
 
   return {
     editing,
     // Until a naming row next opens or closes.
     editJustClosed,
-    startEdit: (editing: RowEdit) =>
-      setState({ editing, editJustClosed: false }),
-    closeEdit: () => setState({ editJustClosed: true }),
-    forgetClosedEdit: () =>
-      setState(({ editing }) => ({ editing, editJustClosed: false })),
+    startEdit(edit: RowEdit) {
+      setEditing(edit);
+      setEditJustClosed(false);
+    },
+    closeEdit() {
+      setEditing(undefined);
+      setEditJustClosed(true);
+    },
+    forgetClosedEdit: () => setEditJustClosed(false),
   };
 }

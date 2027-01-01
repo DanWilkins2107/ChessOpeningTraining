@@ -1,5 +1,4 @@
-import { useKeepRow } from '../useKeepRow/useKeepRow';
-import type { SetKeptRowIds } from '../SetKeptRowIds/SetKeptRowIds';
+import { useFolderTreeRow } from '../useFolderTreeRow/useFolderTreeRow';
 import { Link, generatePath } from 'react-router-dom';
 import { MOVE_TREE_ROUTE_PATH } from '../../../../../../../MoveTree/router.constants';
 import { MoveTreeRowEditor } from './elements/MoveTreeRowEditor/MoveTreeRowEditor';
@@ -8,25 +7,19 @@ import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSum
 import { FolderTreeRow } from '../FolderTreeRow/FolderTreeRow';
 import { MoveTreeMenu } from '../../../../../../../../shared/MoveTreeMenu/MoveTreeMenu';
 import { treeRowClass } from '../treeRowClass/treeRowClass';
-import { useRowEdit } from '../../../../../../../../shared/useRowEdit/useRowEdit';
 import { useTreeDrag } from '../useTreeDrag/useTreeDrag';
 import './MoveTreeItem.css';
 
 type MoveTreeItemProps = {
   moveTree: MoveTreeSummary;
-  setKeptRowIds?: SetKeptRowIds;
   refetch: () => Promise<unknown>;
 };
 
-export function MoveTreeItem({
-  moveTree,
-  refetch,
-  setKeptRowIds,
-}: MoveTreeItemProps) {
+export function MoveTreeItem({ moveTree, refetch }: MoveTreeItemProps) {
   const { id, name, side, folder_id } = moveTree;
   const treeDrag = useTreeDrag();
-  const { editing, editJustClosed, startEdit, closeEdit } = useRowEdit();
-  useKeepRow(id, !!editing, setKeptRowIds);
+  const { editing, editJustClosed, startEdit, closeEdit } =
+    useFolderTreeRow(id).edit;
 
   return (
     <li

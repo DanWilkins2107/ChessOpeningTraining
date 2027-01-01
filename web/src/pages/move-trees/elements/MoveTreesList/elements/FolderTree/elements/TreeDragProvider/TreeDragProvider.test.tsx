@@ -1,3 +1,4 @@
+import { FolderTreeRowsProvider } from '../FolderTreeRowsProvider/FolderTreeRowsProvider';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -69,18 +70,20 @@ afterEach(() => {
 function renderTree(onDrop = vi.fn()) {
   const view = render(
     <TreeDragProvider onDrop={onDrop}>
-      <ul>
-        {folderItem(nestingLondon)}
-        {folderItem(caroKann)}
-        <MoveTreeItem
-          moveTree={buildMoveTreeSummary({ id: 't2' })}
-          refetch={() => Promise.resolve()}
-        />
-        <MoveTreeItem
-          moveTree={buildMoveTreeSummary({ id: 't3', name: 'Sicilian' })}
-          refetch={() => Promise.resolve()}
-        />
-      </ul>
+      <FolderTreeRowsProvider folders={allFolders} trees={filedTrees}>
+        <ul>
+          {folderItem(nestingLondon)}
+          {folderItem(caroKann)}
+          <MoveTreeItem
+            moveTree={buildMoveTreeSummary({ id: 't2' })}
+            refetch={() => Promise.resolve()}
+          />
+          <MoveTreeItem
+            moveTree={buildMoveTreeSummary({ id: 't3', name: 'Sicilian' })}
+            refetch={() => Promise.resolve()}
+          />
+        </ul>
+      </FolderTreeRowsProvider>
     </TreeDragProvider>,
     { wrapper: MemoryRouter },
   );
@@ -378,7 +381,9 @@ it('still drops a row that moved in the list mid-drag', () => {
   );
   const tree = (rows: ReactNode[]) => (
     <TreeDragProvider onDrop={onDrop}>
-      <ul>{rows}</ul>
+      <FolderTreeRowsProvider folders={allFolders} trees={filedTrees}>
+        <ul>{rows}</ul>
+      </FolderTreeRowsProvider>
     </TreeDragProvider>
   );
   const { rerender } = render(tree([folderItem(nestingLondon), scotch]), {
@@ -483,10 +488,12 @@ it('keeps a press on the handle from anything around it', () => {
   render(
     <div onPointerDown={onOuterPress}>
       <TreeDragProvider onDrop={vi.fn()}>
-        <MoveTreeItem
-          moveTree={buildMoveTreeSummary()}
-          refetch={() => Promise.resolve()}
-        />
+        <FolderTreeRowsProvider folders={[]} trees={[]}>
+          <MoveTreeItem
+            moveTree={buildMoveTreeSummary()}
+            refetch={() => Promise.resolve()}
+          />
+        </FolderTreeRowsProvider>
       </TreeDragProvider>
     </div>,
     { wrapper: MemoryRouter },

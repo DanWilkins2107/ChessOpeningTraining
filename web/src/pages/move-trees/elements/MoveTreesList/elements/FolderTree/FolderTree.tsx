@@ -1,3 +1,4 @@
+import { FolderTreeRowsProvider } from './elements/FolderTreeRowsProvider/FolderTreeRowsProvider';
 import { useTreeRows } from '../../../../../../shared/useTreeRows/useTreeRows';
 import { useState, type ReactNode } from 'react';
 import { ErrorMessage } from '../../../../../../shared/ErrorMessage/ErrorMessage';
@@ -43,23 +44,28 @@ export function FolderTree({ children }: { children: ReactNode }) {
     <>
       {error && <ErrorMessage>{error}</ErrorMessage>}
       <MoveTreesCard>
-        <TreeDragProvider onDrop={move}>
-          <TreeList>
-            {children}
-            {folders.map((folder) => (
-              <FolderItem
-                batches={{ initialIds, limits, setLimits }}
-                key={folder.id}
-                folder={folder}
-                folders={savedMoveTrees.folders}
-                moveTrees={savedMoveTrees.move_trees}
-                refetch={savedMoveTrees.refetch}
-              />
-            ))}
-            {treeRows}
-            {moveTrees.length === 0 && <TopLevelDrop />}
-          </TreeList>
-        </TreeDragProvider>
+        <FolderTreeRowsProvider
+          folders={savedMoveTrees.folders}
+          trees={savedMoveTrees.move_trees}
+        >
+          <TreeDragProvider onDrop={move}>
+            <TreeList>
+              {children}
+              {folders.map((folder) => (
+                <FolderItem
+                  batches={{ initialIds, limits, setLimits }}
+                  key={folder.id}
+                  folder={folder}
+                  folders={savedMoveTrees.folders}
+                  moveTrees={savedMoveTrees.move_trees}
+                  refetch={savedMoveTrees.refetch}
+                />
+              ))}
+              {treeRows}
+              {moveTrees.length === 0 && <TopLevelDrop />}
+            </TreeList>
+          </TreeDragProvider>
+        </FolderTreeRowsProvider>
       </MoveTreesCard>
     </>
   );

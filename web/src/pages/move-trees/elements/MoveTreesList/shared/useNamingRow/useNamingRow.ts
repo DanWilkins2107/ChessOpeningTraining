@@ -1,47 +1,47 @@
 import { useState } from 'react';
 import type { NamedItem } from '../NamedItem/NamedItem';
-
-type NamingRow = {
-  naming?: NamedItem;
-  modal?: boolean;
-  closed?: NamedItem;
-  opening: number;
-};
+import type { NamingForm } from '../NamingForm/NamingForm';
+import { useClosedItem } from './elements/useClosedItem/useClosedItem';
 
 // The width at which Modal becomes a bottom sheet.
 const isSmallScreen = () => matchMedia('(width <= 600px)').matches;
 
-export function useNamingRow() {
-  const [{ naming, modal, closed, opening }, setRow] = useState<NamingRow>({
-    opening: 0,
-  });
+export function useNamingRow(controlled?: {
+  namingForm?: NamingForm;
+  setNamingForm: (
+    update: (namingForm?: NamingForm) => NamingForm | undefined,
+  ) => void;
+}) {
+  const [localNamingForm, setLocalNamingForm] = useState<NamingForm>();
+  const { namingForm, setNamingForm } = controlled ?? {
+    namingForm: localNamingForm,
+    setNamingForm: setLocalNamingForm,
+  };
+  const naming = namingForm?.naming;
+  const itemInModal = namingForm?.modal ? naming : undefined;
+  const closed = useClosedItem(naming);
 
   return {
     naming,
-    // Where the form shows. Picked on opening, so turning a phone doesn't swap
-    // the form and lose the name.
-    itemInRow: modal ? undefined : naming,
-    itemInModal: modal ? naming : undefined,
+    itemInRow: itemInModal ? undefined : naming,
+    itemInModal,
     closed,
-    toggle: (item: NamedItem) =>
-      setRow((row) =>
-        row.naming === item
-          ? { ...row, naming: undefined, closed: item }
-          : {
-              naming: item,
-              // A move tree's form has a board, so it never fits in a row.
-              modal: item === 'moveTree' || isSmallScreen(),
-              // Stryker disable next-line ArithmeticOperator: each opening only has to differ from the last.
-              opening: row.opening + 1,
-            },
-      ),
+    toggle(item: NamedItem) {
+      const nextNamingForm = {
+        naming: item,
+        // Picked on opening, so turning a phone doesn't swap the form and lose
+        // the name. A move tree's form has a board, so it never fits in a row.
+        modal: item === 'moveTree' || isSmallScreen(),
+      };
+      setNamingForm((current) =>
+        current?.naming === item ? undefined : nextNamingForm,
+      );
+    },
     // A save can finish after its row was closed and another opened, even one
-    // of the same type, so this only closes the opening it was rendered with.
+    // of the same type, so this only closes the form it was rendered with.
     close: () =>
-      setRow((row) =>
-        row.opening === opening && row.naming
-          ? { ...row, naming: undefined, closed: row.naming }
-          : row,
+      setNamingForm((current) =>
+        current === namingForm ? undefined : current,
       ),
   };
 }
