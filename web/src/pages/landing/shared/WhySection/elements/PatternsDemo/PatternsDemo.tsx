@@ -7,29 +7,43 @@ import { AttackMarks } from './elements/AttackMarks/AttackMarks';
 import './PatternsDemo.css';
 
 const BEFORE_MOVE_MS = 1100;
+const BETWEEN_MOVES_MS = 900;
+const PAUSE_MS = 2200;
 const AFTER_MOVE_MS = 3400;
 
 export function PatternsDemo({ patterns }: { patterns: Pattern[] }) {
   const [reducedMotion] = useState(prefersReducedMotion);
-  const [{ index, played }, setStep] = useState({
+  const [{ index, move }, setStep] = useState({
     index: 0,
-    played: reducedMotion,
+    move: reducedMotion ? patterns[0].positions.length - 1 : 0,
   });
-  const { name, text, before, after, movedTo, attackedSquares } =
-    patterns[index];
+  const pattern = patterns[index];
+  const { name, text, positions, highlight } = pattern;
+  const finished = move === positions.length - 1;
+  const marks = finished
+    ? pattern
+    : move === highlight?.move
+      ? highlight
+      : undefined;
 
   useEffect(() => {
     if (reducedMotion) return;
-    const timer = setTimeout(
-      () =>
-        setStep({
-          index: played ? (index + 1) % patterns.length : index,
-          played: !played,
-        }),
-      played ? AFTER_MOVE_MS : BEFORE_MOVE_MS,
-    );
+    const delay = finished
+      ? AFTER_MOVE_MS
+      : move === 0
+        ? BEFORE_MOVE_MS
+        : marks
+          ? PAUSE_MS
+          : BETWEEN_MOVES_MS;
+    const timer = setTimeout(() => {
+      setStep(
+        finished
+          ? { index: (index + 1) % patterns.length, move: 0 }
+          : { index, move: move + 1 },
+      );
+    }, delay);
     return () => clearTimeout(timer);
-  }, [reducedMotion, index, played, patterns]);
+  }, [reducedMotion, index, move, finished, marks, patterns.length]);
 
   return (
     // Decorative, so screen readers and the tab key skip it.
@@ -37,12 +51,14 @@ export function PatternsDemo({ patterns }: { patterns: Pattern[] }) {
       <Board
         // A new board per pattern, so pieces don't slide between positions.
         key={name}
-        position={played ? after : before}
+        position={positions[move]}
         orientation={Side.White}
         animatePieces
         showMoveHints={false}
       >
-        {played && <AttackMarks from={movedTo} targets={attackedSquares} />}
+        {marks && (
+          <AttackMarks from={marks.movedTo} targets={marks.attackedSquares} />
+        )}
       </Board>
       <figcaption>
         <p className="patterns-demo-name">{name}</p>
