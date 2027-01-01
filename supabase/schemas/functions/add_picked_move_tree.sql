@@ -19,8 +19,8 @@ begin
 
   return null;
 exception when others then
-  -- An uncaught error would stop them signing up, so record it instead.
-  insert into public.picked_move_tree_errors (user_id, message) values (new.id, sqlerrm);
+  -- An uncaught error would stop them signing up, so log it instead.
+  raise warning 'add_picked_move_tree failed for user %: %', new.id, sqlerrm;
   return null;
 end;
 $$;

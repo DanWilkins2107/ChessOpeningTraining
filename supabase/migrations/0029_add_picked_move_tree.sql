@@ -11,15 +11,6 @@ create table public.ready_made_move_trees (
 
 revoke all on table public.ready_made_move_trees from anon, authenticated;
 
--- Why add_picked_move_tree couldn't add the move tree a new user picked. Only read from the Supabase dashboard.
-create table public.picked_move_tree_errors (
-  user_id uuid primary key references auth.users on delete cascade,
-  message text not null,
-  created_at timestamptz not null default now()
-);
-
-revoke all on table public.picked_move_tree_errors from anon, authenticated;
-
 -- Copies the ready-made move tree a new user picked before signing up into their account.
 create function public.add_picked_move_tree()
 returns trigger
@@ -41,8 +32,8 @@ begin
 
   return null;
 exception when others then
-  -- An uncaught error would stop them signing up, so record it instead.
-  insert into public.picked_move_tree_errors (user_id, message) values (new.id, sqlerrm);
+  -- An uncaught error would stop them signing up, so log it instead.
+  raise warning 'add_picked_move_tree failed for user %: %', new.id, sqlerrm;
   return null;
 end;
 $$;

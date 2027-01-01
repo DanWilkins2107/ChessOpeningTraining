@@ -47,15 +47,6 @@ async function moveTreesOf(id: string) {
   return data;
 }
 
-async function errorsRecordedFor(id: string) {
-  const { data, error } = await admin
-    .from('picked_move_tree_errors')
-    .select('message')
-    .eq('user_id', id);
-  if (error) throw error;
-  return data;
-}
-
 it('adds the picked move tree at the top level on sign up', async () => {
   // Given a ready-made move tree
   const treeId = await insertReadyMadeTree(endgame);
@@ -63,36 +54,29 @@ it('adds the picked move tree at the top level on sign up', async () => {
   // When someone signs up having picked it
   const id = await signUpWith({ picked_move_tree_id: treeId });
 
-  // Then a copy is at the top level of their move trees, with no error recorded
+  // Then a copy is at the top level of their move trees
   expect(await moveTreesOf(id)).toEqual([{ ...endgame, folder_id: null }]);
-  expect(await errorsRecordedFor(id)).toEqual([]);
 });
 
-it('still signs them up when the move tree cannot be added, and records why', async () => {
+it('still signs them up when the move tree cannot be added', async () => {
   // Given a ready-made move tree that move_trees refuses
   const treeId = await insertReadyMadeTree({ ...endgame, side: 'red' });
 
   // When someone signs up having picked it
   const id = await signUpWith({ picked_move_tree_id: treeId });
 
-  // Then they have an account with no move tree, and the error is recorded
+  // Then they have an account with no move tree
   expect(await moveTreesOf(id)).toEqual([]);
-  expect(await errorsRecordedFor(id)).toEqual([
-    { message: expect.stringContaining('move_trees_side_check') },
-  ]);
 });
 
-it('still signs them up when no move tree has the picked ID, and records why', async () => {
+it('still signs them up when no move tree has the picked ID', async () => {
   // Given an ID that names no ready-made move tree
 
   // When someone signs up having picked it
   const id = await signUpWith({ picked_move_tree_id: 'nonsense' });
 
-  // Then they have an account with no move tree, and the error is recorded
+  // Then they have an account with no move tree
   expect(await moveTreesOf(id)).toEqual([]);
-  expect(await errorsRecordedFor(id)).toEqual([
-    { message: 'No ready-made move tree has the ID nonsense' },
-  ]);
 });
 
 it('adds nothing when they picked no move tree', async () => {
@@ -101,26 +85,24 @@ it('adds nothing when they picked no move tree', async () => {
   // When someone signs up
   const id = await signUpWith();
 
-  // Then they have no move trees, and no error is recorded
+  // Then they have no move trees
   expect(await moveTreesOf(id)).toEqual([]);
-  expect(await errorsRecordedFor(id)).toEqual([]);
 });
 
-it.each(['ready_made_move_trees', 'picked_move_tree_errors'])(
-  'hides %s from users',
-  async (table) => {
-    // Given a signed-in user and a signed-out visitor
-    const { client } = await signedInUser();
+it('hides the ready-made move trees from users', async () => {
+  // Given a signed-in user and a signed-out visitor
+  const { client } = await signedInUser();
 
-    // When each reads the table
-    const results = await Promise.all(
-      [client, anonClient()].map((reader) => reader.from(table).select()),
-    );
+  // When each reads the table
+  const results = await Promise.all(
+    [client, anonClient()].map((reader) =>
+      reader.from('ready_made_move_trees').select(),
+    ),
+  );
 
-    // Then both are refused
-    expect(results.map(({ error }) => error?.code)).toEqual([
-      PERMISSION_DENIED,
-      PERMISSION_DENIED,
-    ]);
-  },
-);
+  // Then both are refused
+  expect(results.map(({ error }) => error?.code)).toEqual([
+    PERMISSION_DENIED,
+    PERMISSION_DENIED,
+  ]);
+});
