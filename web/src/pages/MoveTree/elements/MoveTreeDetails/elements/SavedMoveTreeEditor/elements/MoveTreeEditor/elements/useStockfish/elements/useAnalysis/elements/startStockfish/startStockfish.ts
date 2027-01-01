@@ -7,6 +7,7 @@ type StartStockfishProps = {
   // Called with every line, best first, each time the search gets deeper.
   onLines: (search: EngineSearch, lines: UciLine[]) => void;
   onFinish: (search: EngineSearch) => void;
+  onDownloadProgress: (percent: number) => void;
   onFail: () => void;
 };
 
@@ -15,9 +16,20 @@ type StartStockfishProps = {
 export function startStockfish({
   onLines,
   onFinish,
+  onDownloadProgress,
   onFail,
 }: StartStockfishProps) {
   const worker = new Worker(STOCKFISH_URL);
+  // Stockfish reports the fraction of WASM bytes read on a separate port.
+  const { port1: progressReceiver, port2: progressSender } =
+    new MessageChannel();
+  progressReceiver.onmessage = ({
+    data,
+  }: MessageEvent<{ percent: number }>) => {
+    onDownloadProgress(Math.floor(data.percent * 100));
+  };
+  worker.postMessage({ progressPort: progressSender }, [progressSender]);
+
   let wantedSearch: EngineSearch | null = null;
   let runningSearch: EngineSearch | null = null;
   let memoryMb: number | null = null;
@@ -63,6 +75,8 @@ export function startStockfish({
     // An error can already be on its way, and terminating doesn't stop it.
     worker.onerror = null;
     worker.onmessage = null;
+    progressReceiver.onmessage = null;
+    progressReceiver.close();
     worker.terminate();
   }
 
