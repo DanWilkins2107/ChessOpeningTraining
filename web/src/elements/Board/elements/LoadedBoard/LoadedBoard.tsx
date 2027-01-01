@@ -33,14 +33,22 @@ export function LoadedBoard({
 }: LoadedBoardProps) {
   const fen = use(position);
   const { files, ranks } = boardAxes(orientation);
-  const { selected, choose, pickUp, promoting, promote, cancelPromotion } =
-    useMoveSelection(fen, onMove);
+  const {
+    selected,
+    clicked,
+    choose,
+    drop,
+    pickUp,
+    promoting,
+    promote,
+    cancelPromotion,
+  } = useMoveSelection(fen, onMove);
   const pieces = useTrackedPieces(shownFen(fen, promoting));
   const { dragged, pointerProps } = usePieceDrag({
     files,
     ranks,
     pickUp,
-    drop: choose,
+    drop,
   });
   const boardInteraction: {
     className: string;
@@ -62,6 +70,7 @@ export function LoadedBoard({
         ranks={ranks}
         pieces={pieces}
         selected={selected?.square}
+        clicked={clicked}
         targets={targetSquares(selected)}
         showHints={showMoveHints}
         onSquareClick={onMove && choose}

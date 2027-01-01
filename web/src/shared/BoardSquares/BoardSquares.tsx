@@ -8,6 +8,7 @@ type BoardSquaresProps = {
   ranks: number[];
   pieces: PlacedPiece[];
   selected?: string;
+  clicked?: string;
   targets?: string[];
   showHints: boolean;
   onSquareClick?: (square: string) => void;
@@ -40,13 +41,16 @@ export function BoardSquares({
   ranks,
   pieces,
   selected,
+  clicked,
   targets,
   showHints,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
   const { grid, focusProps } = useRovingFocus(`${files[0]}${ranks[0]}`);
-  const hints = showHints ? { selected, targets } : {};
+  const hints = showHints
+    ? { selected: clicked ?? selected, targets }
+    : { selected: clicked };
 
   return (
     <div ref={grid} role="grid" aria-label="Chess board" className="board-grid">

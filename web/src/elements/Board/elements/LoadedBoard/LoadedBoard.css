@@ -7,6 +7,7 @@
 }
 
 .board-interactive {
+  cursor: pointer;
   touch-action: none;
   user-select: none;
 }
