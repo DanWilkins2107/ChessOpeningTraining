@@ -5,9 +5,22 @@ import {
   playSquares,
   testSquare,
   wait,
-} from '../../../../tests-shared/playBoard';
-import { withLoadedSettings } from '../../../../tests-shared/withLoadedSettings';
+} from '../../../../../../tests-shared/playBoard';
+import { withLoadedSettings } from '../../../../../../tests-shared/withLoadedSettings';
+import { startedTest } from '../../../../tests-shared/startedTest';
 import { DailyTest } from './DailyTest';
+
+const TEST = startedTest();
+
+function UnsavedTest({
+  saveFailure,
+}: {
+  saveFailure?: { busy: boolean; onRetry: () => void };
+}) {
+  return (
+    <DailyTest test={TEST} onProgress={() => {}} saveFailure={saveFailure} />
+  );
+}
 
 afterEach(() => {
   vi.useRealTimers();
@@ -17,7 +30,7 @@ it('blocks answers and give up until the save succeeds', async () => {
   vi.useFakeTimers();
   const onRetry = vi.fn();
   const locked = (busy: boolean) =>
-    withLoadedSettings(<DailyTest saveFailure={{ busy, onRetry }} />);
+    withLoadedSettings(<UnsavedTest saveFailure={{ busy, onRetry }} />);
   const { rerender } = render(locked(false), { wrapper: MemoryRouter });
   expect(screen.getByRole('alert')).toHaveTextContent(
     'Your latest answers are still here',
@@ -31,7 +44,7 @@ it('blocks answers and give up until the save succeeds', async () => {
   rerender(locked(true));
   fireEvent.click(screen.getByText('Trying\u2026'));
   expect(onRetry).toHaveBeenCalledOnce();
-  await act(async () => rerender(withLoadedSettings(<DailyTest />)));
+  await act(async () => rerender(withLoadedSettings(<UnsavedTest />)));
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   playSquares('e2', 'e4');
   expect(screen.getByRole('status')).toHaveTextContent('Correct');
@@ -40,13 +53,13 @@ it('blocks answers and give up until the save succeeds', async () => {
 it('lets a pending reply land behind the card, then resumes from it', () => {
   // Given a right answer whose save fails before the reply
   vi.useFakeTimers();
-  const { rerender } = render(withLoadedSettings(<DailyTest />), {
+  const { rerender } = render(withLoadedSettings(<UnsavedTest />), {
     wrapper: MemoryRouter,
   });
   playSquares('e2', 'e4');
   rerender(
     withLoadedSettings(
-      <DailyTest saveFailure={{ busy: false, onRetry: () => {} }} />,
+      <UnsavedTest saveFailure={{ busy: false, onRetry: () => {} }} />,
     ),
   );
 
@@ -57,14 +70,14 @@ it('lets a pending reply land behind the card, then resumes from it', () => {
   expect(testSquare('e5')).toHaveAccessibleName('e5, black pawn');
   playSquares('g1', 'f3');
   expect(testSquare('g1')).toHaveAccessibleName('g1, white knight');
-  rerender(withLoadedSettings(<DailyTest />));
+  rerender(withLoadedSettings(<UnsavedTest />));
   playSquares('g1', 'f3');
   expect(testSquare('f3')).toHaveAccessibleName('f3, white knight');
 });
 
 it('cancels a drag on save failure and accepts a fresh drag after retry', () => {
   vi.useFakeTimers();
-  const { rerender, container } = render(withLoadedSettings(<DailyTest />), {
+  const { rerender, container } = render(withLoadedSettings(<UnsavedTest />), {
     wrapper: MemoryRouter,
   });
   const board = () => screen.getByRole('grid').parentElement!;
@@ -80,9 +93,9 @@ it('cancels a drag on save failure and accepts a fresh drag after retry', () => 
 
   dragPawn();
   expect(container.querySelector('.board-piece-dragged')).toBeInTheDocument();
-  const onRetry = () => rerender(withLoadedSettings(<DailyTest />));
+  const onRetry = () => rerender(withLoadedSettings(<UnsavedTest />));
   rerender(
-    withLoadedSettings(<DailyTest saveFailure={{ busy: false, onRetry }} />),
+    withLoadedSettings(<UnsavedTest saveFailure={{ busy: false, onRetry }} />),
   );
   fireEvent.pointerUp(board(), e4);
   fireEvent.click(screen.getByText('Try again'));

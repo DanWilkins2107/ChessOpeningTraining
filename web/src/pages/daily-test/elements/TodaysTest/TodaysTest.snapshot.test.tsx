@@ -1,14 +1,11 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { MemoryRouter } from 'react-router-dom';
 import { withLoadedSettings } from '../../../../tests-shared/withLoadedSettings';
-import { DailyTest } from './DailyTest';
+import { TodaysTest } from './TodaysTest';
 
-describe('DailyTest', () => {
+describe('TodaysTest', () => {
   it('matches snapshot', () => {
-    const { container } = render(withLoadedSettings(<DailyTest />), {
-      wrapper: MemoryRouter,
-    });
+    const { container } = render(withLoadedSettings(<TodaysTest />));
     expect(container).toMatchSnapshot();
   });
 });

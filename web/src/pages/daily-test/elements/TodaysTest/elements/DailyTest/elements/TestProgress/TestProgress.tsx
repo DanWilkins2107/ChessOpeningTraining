@@ -1,4 +1,4 @@
-import { PlayProgress } from '../../../../../../shared/PlayProgress/PlayProgress';
+import { PlayProgress } from '../../../../../../../../shared/PlayProgress/PlayProgress';
 
 type TestProgressProps = { linesDone: number; total: number };
 

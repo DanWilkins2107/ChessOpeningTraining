@@ -4,10 +4,10 @@ import {
   useNavigate,
   useNavigationType,
 } from 'react-router-dom';
-import { Button } from '../../../../../../shared/Button/Button';
-import { KingTile } from '../../../../../../shared/KingTile/KingTile';
-import { Side } from '../../../../../../shared/Side/Side';
-import { MOVE_TREES_ROUTE_PATH } from '../../../../../move-trees/router.constants';
+import { Button } from '../../../../../../../../shared/Button/Button';
+import { KingTile } from '../../../../../../../../shared/KingTile/KingTile';
+import { Side } from '../../../../../../../../shared/Side/Side';
+import { MOVE_TREES_ROUTE_PATH } from '../../../../../../../move-trees/router.constants';
 import './TestComplete.css';
 
 export function TestComplete() {

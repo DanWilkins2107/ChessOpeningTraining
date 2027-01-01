@@ -1,5 +1,5 @@
-import { EmptyPlay } from '../../../../shared/EmptyPlay/EmptyPlay';
-import { PlayProgress } from '../../../../shared/PlayProgress/PlayProgress';
+import { EmptyPlay } from '../../../../../../shared/EmptyPlay/EmptyPlay';
+import { PlayProgress } from '../../../../../../shared/PlayProgress/PlayProgress';
 
 export function NothingToTest() {
   return (

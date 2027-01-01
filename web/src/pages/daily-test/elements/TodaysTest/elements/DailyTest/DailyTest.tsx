@@ -1,20 +1,23 @@
 import { useMemo } from 'react';
-import { Board } from '../../../../elements/Board/Board';
-import { linePosition } from '../../../../shared/linePosition/linePosition';
-import { PlayLayout } from '../../../../shared/PlayLayout/PlayLayout';
-import { SaveFailedAlert } from '../../../../shared/SaveFailedAlert/SaveFailedAlert';
-import { useBoardSettings } from '../../../../shared/useBoardSettings/useBoardSettings';
+import { Board } from '../../../../../../elements/Board/Board';
+import { linePosition } from '../../../../../../shared/linePosition/linePosition';
+import { PlayLayout } from '../../../../../../shared/PlayLayout/PlayLayout';
+import { SaveFailedAlert } from '../../../../../../shared/SaveFailedAlert/SaveFailedAlert';
+import { useBoardSettings } from '../../../../../../shared/useBoardSettings/useBoardSettings';
 import { LinePrompt } from './elements/LinePrompt/LinePrompt';
 import { TestComplete } from './elements/TestComplete/TestComplete';
 import { TestProgress } from './elements/TestProgress/TestProgress';
-import { STUB_LINES } from '../../shared/stubLines/stubLines.constants';
+import type { SavedProgress } from '../../shared/SavedProgress/SavedProgress';
+import type { StartedTest } from '../../shared/StartedTest/StartedTest';
 import { useTestLines } from './elements/useTestLines/useTestLines';
 
 type DailyTestProps = {
+  test: StartedTest;
+  onProgress: (progress: SavedProgress) => void;
   saveFailure?: { busy: boolean; onRetry: () => void };
 };
 
-export function DailyTest({ saveFailure }: DailyTestProps) {
+export function DailyTest({ test, onProgress, saveFailure }: DailyTestProps) {
   const {
     linesDone,
     finished,
@@ -25,7 +28,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
     feedback,
     onMove,
     giveUp,
-  } = useTestLines(STUB_LINES, !!saveFailure);
+  } = useTestLines(test, onProgress, !!saveFailure);
   const { animatePieces, showMoveHints } = useBoardSettings();
   const position = useMemo(
     () => linePosition(moves, play.startFen),
@@ -36,7 +39,7 @@ export function DailyTest({ saveFailure }: DailyTestProps) {
     <>
       <PlayLayout
         progress={
-          <TestProgress linesDone={linesDone} total={STUB_LINES.length} />
+          <TestProgress linesDone={linesDone} total={test.lines.length} />
         }
         board={
           <>
