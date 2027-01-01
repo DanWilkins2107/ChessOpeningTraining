@@ -37,6 +37,7 @@ it('loads nothing until it is switched on', () => {
   expect(result.current).toMatchObject({
     settings: { on: false, lines: 3, maxDepth: 30, memoryMb: 64 },
     failed: false,
+    loaded: false,
     depth: 0,
     searching: false,
     lines: [],
@@ -57,7 +58,11 @@ it('gives the lines found, until the search finishes', () => {
   // Given the engine on
   const { result, change, say } = renderEngine();
   change({ on: true, lines: 2 });
-  expect(result.current).toMatchObject({ searching: true, lines: [] });
+  expect(result.current).toMatchObject({
+    loaded: false,
+    searching: true,
+    lines: [],
+  });
 
   // When it finds lines, then they are given
   say(pvInfo(1, 'e2e4'), pvInfo(2, 'e1d1'));
@@ -65,7 +70,12 @@ it('gives the lines found, until the search finishes', () => {
     { score: { centipawns: 5 }, moves: ['e4'] },
     { score: { centipawns: 5 }, moves: ['Kd1'] },
   ];
-  expect(result.current).toMatchObject({ depth: 7, searching: true, lines });
+  expect(result.current).toMatchObject({
+    loaded: true,
+    depth: 7,
+    searching: true,
+    lines,
+  });
 
   // When it finishes, then they stay
   say('bestmove e2e4');
@@ -81,8 +91,9 @@ it('drops the lines and searches again when the position changes', () => {
   // When the position changes
   rerender({ fen: AFTER_KD1 });
 
-  // Then the same worker searches it
+  // Then the same worker searches it, still loaded
   expect(result.current).toMatchObject({
+    loaded: true,
     depth: 0,
     searching: true,
     lines: [],
@@ -145,6 +156,7 @@ it('fails when the worker breaks, until it is switched on again', () => {
   // Then the line goes
   expect(result.current).toMatchObject({
     failed: true,
+    loaded: false,
     depth: 0,
     searching: false,
     lines: [],
