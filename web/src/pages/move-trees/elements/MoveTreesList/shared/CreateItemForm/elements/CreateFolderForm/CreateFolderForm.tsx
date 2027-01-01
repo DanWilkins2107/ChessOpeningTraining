@@ -28,9 +28,9 @@ export function CreateFolderForm({
 }: CreateFolderFormProps) {
   const [name, setName] = useState('');
   const {
-    mutate,
+    mutate: saveFolder,
     isPending: pending,
-    error: failure,
+    error: saveError,
   } = useMutation<void, PostgrestError>({
     mutationFn: async () => {
       const { error } = await supabase
@@ -45,11 +45,13 @@ export function CreateFolderForm({
       return onCreated();
     },
   });
-  const error = failure ? createFolderErrorMessage(failure) : undefined;
+  const errorMessage = saveError
+    ? createFolderErrorMessage(saveError)
+    : undefined;
 
   function createFolder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    mutate();
+    saveFolder();
   }
 
   if (modal)
@@ -59,7 +61,7 @@ export function CreateFolderForm({
         folderName={parentFolder?.name}
         name={name}
         pending={pending}
-        error={error}
+        error={errorMessage}
         onNameChange={setName}
         onSubmit={createFolder}
         onCancel={onCancel}
@@ -67,7 +69,7 @@ export function CreateFolderForm({
     );
 
   return (
-    <NamingRow onSubmit={createFolder} error={error}>
+    <NamingRow onSubmit={createFolder} error={errorMessage}>
       <FolderTile />
       <NameInput
         ref={nameRef}
