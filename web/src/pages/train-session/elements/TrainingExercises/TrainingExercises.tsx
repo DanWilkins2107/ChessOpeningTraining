@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { combineMoveTrees } from '../../../../elements/combineMoveTrees/combineMoveTrees';
 import { useChosenMoveTrees } from './elements/useChosenMoveTrees/useChosenMoveTrees';
 import { useExercises } from '../../../../elements/useExercises/useExercises';
+import { useConfidences } from '../../../../shared/useConfidences/useConfidences';
 import { useTrainMove } from './elements/useTrainMove/useTrainMove';
 import { TrainSessionLoading } from '../../shared/TrainSessionLoading/TrainSessionLoading';
 import { ExerciseSession } from './elements/ExerciseSession/ExerciseSession';
@@ -13,7 +14,8 @@ export function TrainingExercises() {
     () => combineMoveTrees(chosenTrees),
     [chosenTrees],
   );
-  const { trees, exercises } = useExercises(combinedTrees);
+  const confidences = useConfidences({ refetchOnMount: false });
+  const { trees, exercises } = useExercises(combinedTrees, confidences);
   const { trainMove, outOfSync } = useTrainMove(chosenTrees);
 
   if (outOfSync) return <TrainSessionLoading />;

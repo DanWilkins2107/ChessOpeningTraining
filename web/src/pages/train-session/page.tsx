@@ -2,9 +2,11 @@ import { BoardSettingsBoundary } from '../../shared/BoardSettingsBoundary/BoardS
 import { LoadBoundary } from '../../shared/LoadBoundary/LoadBoundary';
 import { TrainingExercises } from './elements/TrainingExercises/TrainingExercises';
 import { TrainSessionLoadError } from './elements/TrainSessionLoadError/TrainSessionLoadError';
+import { useStartSessionLoads } from './elements/useStartSessionLoads/useStartSessionLoads';
 import { TrainSessionLoading } from './shared/TrainSessionLoading/TrainSessionLoading';
 
 export function TrainSession() {
+  useStartSessionLoads();
   return (
     <BoardSettingsBoundary Loading={TrainSessionLoading}>
       <LoadBoundary
