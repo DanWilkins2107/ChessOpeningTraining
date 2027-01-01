@@ -19,7 +19,7 @@ import {
 import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { insertRow } from '../../tests-shared/insertRow';
 import { newestMoveTree } from '../../tests-shared/newestMoveTree';
-import { pickFromRowMenu } from './tests-shared/pickFromRowMenu';
+import { pickFromRowMenu } from '../../tests-shared/pickFromRowMenu';
 
 const pageUser = registerTestUser();
 

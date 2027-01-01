@@ -128,6 +128,16 @@ exports[`CreateMoveTreeForm > matches snapshot 1`] = `
                 name="_r_4_"
                 type="radio"
               />
+              Set up a position
+            </label>
+            <label
+              class="start-position-picker-option"
+            >
+              <input
+                class="start-position-picker-radio"
+                name="_r_4_"
+                type="radio"
+              />
               Use a FEN
             </label>
           </fieldset>

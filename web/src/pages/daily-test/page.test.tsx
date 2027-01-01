@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   act,
   cleanup,
@@ -5,12 +6,16 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { authUserQuery } from '../../shared/authUserQuery/authUserQuery';
+import { buildUser } from '../../tests-shared/buildUser';
+import { failRequestsTo } from '../../tests-shared/failRequestsTo';
 import { playSquares, testSquare, wait } from '../../tests-shared/playBoard';
 import { isSplit } from '../../shared/isSplit/isSplit';
 import type { ExercisePlay } from '../../shared/ExercisePlay/ExercisePlay';
-import { STUB_LINES } from './elements/DailyTest/elements/stubLines/stubLines.constants';
+import { STUB_LINES } from './shared/stubLines/stubLines.constants';
 import { DailyTestPage } from './page';
 import { withLoadedSettings } from '../../tests-shared/withLoadedSettings';
 
@@ -22,6 +27,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -36,6 +42,9 @@ const giveUpLine = (line: ExercisePlay) => {
     wait(1500);
   }
 };
+
+const moveStates = (list: HTMLElement) =>
+  [...list.children].map((move) => move.getAttribute('data-state'));
 
 it('opens on the first line, asking for its first move', () => {
   expect(screen.getByText('Line 1 of 10')).toBeInTheDocument();
@@ -179,7 +188,8 @@ it('rejects repeats and reveals only the remaining split replies', () => {
   const list = screen.getByRole('list', { name: 'Moves in this split' });
   expect(list).toHaveTextContent('c5???');
   fireEvent.click(giveUpButton());
-  expect(list).toHaveTextContent('c5e5e6c6');
+  expect(list).toHaveTextContent('c5e5 missede6 missedc6 missed');
+  expect(moveStates(list)).toEqual(['found', 'missed', 'missed', 'missed']);
   expect(screen.getByRole('status')).toHaveTextContent(
     'The moves were e5, e6, c6',
   );
@@ -190,7 +200,7 @@ it('rejects repeats and reveals only the remaining split replies', () => {
   );
 });
 
-it('shows the last reply without grading any of the split moves', () => {
+it('marks only the given-up reply as missed', () => {
   giveUpLine(STUB_LINES[0]);
   for (const to of ['e5', 'e6', 'c5']) {
     playSquares(to === 'c5' ? 'c7' : 'e7', to);
@@ -201,10 +211,20 @@ it('shows the last reply without grading any of the split moves', () => {
 
   expect(screen.getByRole('status')).toHaveTextContent('The move was c6');
   const list = screen.getByRole('list', { name: 'Moves in this split' });
-  expect(list).toHaveTextContent('e5e6c5c6');
-  for (const move of list.children) {
-    expect(move).toHaveAttribute('data-state', 'found');
-  }
+  expect(list).toHaveTextContent('e5e6c5c6 missed');
+  expect(moveStates(list)).toEqual(['found', 'found', 'found', 'missed']);
+});
+
+it('marks the given-up moves of an own split as missed', () => {
+  STUB_LINES.slice(0, 3).forEach(giveUpLine);
+  playSquares('f1', 'c4');
+  wait(700);
+
+  fireEvent.click(giveUpButton());
+
+  const list = screen.getByRole('list', { name: 'Moves in this split' });
+  expect(list).toHaveTextContent('Bc4Bb5 missedd4 missed');
+  expect(moveStates(list)).toEqual(['found', 'missed', 'missed']);
 });
 
 it('accepts own split moves in any order, then asks for the opponent move', () => {
@@ -262,4 +282,59 @@ it('follows the board settings', async () => {
   expect(document.querySelector('.board-piece')).toHaveClass(
     'board-piece-still',
   );
+});
+
+it('takes the player to their move trees to add moves', ({
+  onTestFinished,
+}) => {
+  cleanup();
+  const lines = STUB_LINES.splice(0);
+  onTestFinished(() => {
+    STUB_LINES.push(...lines);
+  });
+  render(
+    withLoadedSettings(
+      <MemoryRouter initialEntries={['/daily-test']}>
+        <Routes>
+          <Route path="/daily-test" element={<DailyTestPage />} />
+          <Route path={MOVE_TREES_ROUTE_PATH} element={<h1>Move trees</h1>} />
+        </Routes>
+      </MemoryRouter>,
+    ),
+  );
+  expect(screen.getByText('No lines yet')).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Go to your move trees' }),
+  );
+  expect(
+    screen.getByRole('heading', { name: 'Move trees' }),
+  ).toBeInTheDocument();
+});
+
+it('keeps the page around the error when it fails to load', async () => {
+  // Given settings that fail to load
+  cleanup();
+  vi.useRealTimers();
+  failRequestsTo('/rest/v1/profiles');
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  client.setQueryData(authUserQuery.queryKey, buildUser());
+
+  // When the page opens
+  render(
+    <QueryClientProvider client={client}>
+      <DailyTestPage />
+    </QueryClientProvider>,
+    { wrapper: MemoryRouter },
+  );
+
+  // Then the error shows beside the board, under the usual heading
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    "Couldn't load your test",
+  );
+  expect(
+    screen.getByRole('heading', { name: 'Daily test' }),
+  ).toBeInTheDocument();
+  expect(testSquare('e2')).toHaveAccessibleName('e2, white pawn');
 });
