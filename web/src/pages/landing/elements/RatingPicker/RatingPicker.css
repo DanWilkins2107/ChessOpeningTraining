@@ -82,9 +82,58 @@
 }
 
 @media (width <= 760px) {
-  .rating-picker-oval {
-    --piece-size: var(--size-lg);
+  .rating-picker-slot {
+    height: 6.5rem;
+  }
+
+  .rating-picker-oval,
+  .rating-picker-piece {
+    transition: none;
+  }
+
+  .rating-picker-choice {
+    transition: background-color 200ms ease;
+  }
+
+  .rating-picker-oval[data-docked='false'] {
+    --piece-size: var(--size-sm);
+    --pad: var(--gap-xs);
     --text-size: var(--text-md);
+    --choice-radius: var(--radius-md);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-xs);
+    border-radius: calc(var(--choice-radius) + var(--pad));
+  }
+
+  .rating-picker-oval[data-docked='false'] .rating-picker-choice {
+    padding: var(--gap-sm) var(--gap-md) var(--gap-sm) var(--gap-sm);
+    border-radius: var(--choice-radius);
+  }
+
+  .rating-picker-oval[data-docked='false'] .rating-picker-clear {
+    position: absolute;
+    top: calc(var(--gap-md) * -1);
+    right: calc(var(--gap-md) * -1);
+    justify-content: center;
+    width: var(--size-md);
+    height: var(--size-md);
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+    font-size: var(--text-sm);
+  }
+
+  .rating-picker-oval[data-docked='false'] .rating-picker-clear::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size-xl);
+    height: var(--size-xl);
+    transform: translate(-50%, -50%);
   }
 
   .rating-picker-oval[data-docked='true'] {
@@ -92,28 +141,21 @@
     --text-size: var(--text-sm);
   }
 
-  .rating-picker-choice {
-    flex-direction: column;
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice {
     gap: 0;
     padding: var(--gap-xs) var(--gap-sm);
-  }
-
-  .rating-picker-oval[data-docked='false'] .rating-picker-choice {
-    padding-bottom: var(--gap-sm);
-    border-radius: 1.25rem;
-  }
-
-  .rating-picker-clear {
-    padding-inline: var(--gap-xs);
   }
 }
 
 @media (width < 390px) {
-  .rating-picker-oval {
-    --text-size: var(--text-sm);
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice {
+    padding-inline: calc(var(--gap-xs) + var(--gap-2xs));
   }
+}
 
-  .rating-picker-choice {
+@media (width < 360px) {
+  .rating-picker-oval[data-docked='true'] .rating-picker-choice,
+  .rating-picker-oval[data-docked='true'] .rating-picker-clear {
     padding-inline: var(--gap-xs);
   }
 }
