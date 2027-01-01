@@ -14,27 +14,26 @@ import { Side } from '../../../../shared/Side/Side.ts';
 type Derived = Exercise & { status: ExerciseStatus };
 
 export const deriveExercises = (combined: CombinedMoveTrees[]): Derived[] =>
-  combined.flatMap(exercisesFrom);
-
-const exercisesFrom = (trees: CombinedMoveTrees): Derived[] =>
-  Object.values(Side).flatMap((side) => {
-    const { startFen, [side]: tree } = trees;
-    return [
-      ...enumerateLines(side, tree, startFen).map((exercise) => ({
-        ...exercise,
-        status: lineStatus(side, tree, exercise.path, startFen),
-      })),
-      ...enumerateSplits(side, tree, startFen).map((exercise) => ({
-        ...exercise,
-        status: splitStatus(side, tree, exercise.path, startFen),
-      })),
-      ...enumerateOwnSplits(side, tree, startFen).map((exercise) => ({
-        ...exercise,
-        status: ownSplitStatus(side, tree, exercise.path, startFen),
-      })),
-      ...enumerateOtherColour(side, tree, startFen).map((exercise) => ({
-        ...exercise,
-        status: otherColourStatus(side, trees, exercise.path),
-      })),
-    ];
-  });
+  combined.flatMap((trees) =>
+    Object.values(Side).flatMap((side) => {
+      const { startFen, [side]: tree } = trees;
+      return [
+        ...enumerateLines(side, tree, startFen).map((exercise) => ({
+          ...exercise,
+          status: lineStatus(side, tree, exercise.path, startFen),
+        })),
+        ...enumerateSplits(side, tree, startFen).map((exercise) => ({
+          ...exercise,
+          status: splitStatus(side, tree, exercise.path, startFen),
+        })),
+        ...enumerateOwnSplits(side, tree, startFen).map((exercise) => ({
+          ...exercise,
+          status: ownSplitStatus(side, tree, exercise.path, startFen),
+        })),
+        ...enumerateOtherColour(side, tree, startFen).map((exercise) => ({
+          ...exercise,
+          status: otherColourStatus(side, trees, exercise.path),
+        })),
+      ];
+    }),
+  );
