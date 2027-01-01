@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AccountFeedback > matches snapshot 1`] = `
+<div>
+  <div
+    class="account-row"
+  >
+    <a
+      aria-label="Suggest an improvement"
+      data-discover="true"
+      href="/account/feedback"
+    >
+      <span>
+        Suggest an improvement
+      </span>
+      <span
+        aria-hidden="true"
+        class="account-link-row-chevron"
+      >
+        ›
+      </span>
+    </a>
+  </div>
+</div>
+`;
