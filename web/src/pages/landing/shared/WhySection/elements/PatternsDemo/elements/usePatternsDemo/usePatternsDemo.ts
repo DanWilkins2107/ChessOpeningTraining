@@ -1,26 +1,9 @@
 import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../../../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import type { Pattern } from '../../../../../pattern/pattern';
-
-const BEFORE_MOVE_MS = 1100;
-const BETWEEN_MOVES_MS = 900;
-const PAUSE_MS = 2200;
-const AFTER_MOVE_MS = 3400;
-
-const moveCount = ({ positions }: Pattern) => positions.length - 1;
-
-function delayAfter(pattern: Pattern, movesPlayed: number) {
-  if (movesPlayed === moveCount(pattern)) return AFTER_MOVE_MS;
-  if (movesPlayed === 0) return BEFORE_MOVE_MS;
-  if (movesPlayed === pattern.pause?.afterMoves) return PAUSE_MS;
-  return BETWEEN_MOVES_MS;
-}
-
-function attackAfter(pattern: Pattern, movesPlayed: number) {
-  if (movesPlayed === moveCount(pattern)) return pattern;
-  if (movesPlayed === pattern.pause?.afterMoves) return pattern.pause;
-  return undefined;
-}
+import { attackAfter } from './elements/attackAfter/attackAfter';
+import { delayAfter } from './elements/delayAfter/delayAfter';
+import { moveCount } from './shared/moveCount/moveCount';
 
 // Plays each pattern in turn, on a loop. With reduced motion nothing plays, and
 // the first pattern shows its last position.
