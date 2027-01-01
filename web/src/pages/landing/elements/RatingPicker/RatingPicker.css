@@ -128,6 +128,17 @@
     font-size: var(--text-sm);
   }
 
+  /* A bigger tap area than the badge looks. */
+  .rating-picker-oval[data-docked='false'] .rating-picker-clear::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size-xl);
+    height: var(--size-xl);
+    transform: translate(-50%, -50%);
+  }
+
   /* One row once docked, with no room for the pieces. */
   .rating-picker-oval[data-docked='true'] {
     --piece-size: 0rem;
