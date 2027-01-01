@@ -1,7 +1,11 @@
 import { supabase } from '../../../../../../../../../../supabase';
-import type { SavedMove } from '../../shared/SavedMove/SavedMove';
+import type { FolderTreeMoveToSave } from '../../shared/FolderTreeMoveToSave/FolderTreeMoveToSave';
 
-export async function saveMove({ drag, parentId, position }: SavedMove) {
+export async function saveFolderTreeMove({
+  drag,
+  parentId,
+  position,
+}: FolderTreeMoveToSave) {
   // as-reason: null means the top level, but the generated types never mark a
   // function's arguments nullable.
   const parent = parentId as string;

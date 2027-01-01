@@ -1,6 +1,6 @@
 import type { MoveTreeFolder } from '../../../../../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-import { counted } from './elements/counted/counted';
+import { countedUnlessZero } from './elements/countedUnlessZero/countedUnlessZero';
 import { subfolderIdsInside } from './elements/subfolderIdsInside/subfolderIdsInside';
 
 // Such as "2 subfolders and 1 move tree", at any depth. Empty for an empty
@@ -15,7 +15,7 @@ export function describeFolderContents(
   const trees = moveTrees.filter(({ folder_id }) => inside.has(folder_id));
 
   return [
-    ...counted(subfolders.length, 'subfolder'),
-    ...counted(trees.length, 'move tree'),
+    ...countedUnlessZero(subfolders.length, 'subfolder'),
+    ...countedUnlessZero(trees.length, 'move tree'),
   ].join(' and ');
 }
