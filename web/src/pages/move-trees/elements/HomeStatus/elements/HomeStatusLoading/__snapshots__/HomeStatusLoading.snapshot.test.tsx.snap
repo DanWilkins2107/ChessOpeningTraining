@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HomeStatusLoading > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Loading today's progress"
+    role="status"
+  >
+    <span
+      class="skeleton home-status-loading"
+    />
+  </div>
+</div>
+`;
