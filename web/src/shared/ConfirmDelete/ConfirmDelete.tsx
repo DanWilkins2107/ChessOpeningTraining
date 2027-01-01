@@ -1,7 +1,7 @@
-import { useMutation } from '@tanstack/react-query';
 import { Button } from '../Button/Button';
 import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
 import { supabase } from '../../supabase';
+import { useSave } from '../useSave/useSave';
 import './ConfirmDelete.css';
 
 const NOUN = { folders: 'folder', move_trees: 'move tree' };
@@ -24,16 +24,18 @@ export function ConfirmDelete({
   onDeleted,
   onClose,
 }: ConfirmDeleteProps) {
-  const { mutate, isPending, isError } = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.from(table).delete().eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: onDeleted,
+  const {
+    save: deleteItem,
+    pending,
+    error,
+  } = useSave({
+    request: () => supabase.from(table).delete().eq('id', id),
+    onSaved: onDeleted,
+    errorMessage: () => `Couldn't delete your ${NOUN[table]}, try again`,
   });
 
   function close() {
-    if (!isPending) onClose();
+    if (!pending) onClose();
   }
 
   return (
@@ -59,9 +61,9 @@ export function ConfirmDelete({
         <Button
           variant="danger"
           disabled={false}
-          aria-disabled={isPending}
+          aria-disabled={pending}
           onClick={() => {
-            if (!isPending) mutate();
+            if (!pending) deleteItem();
           }}
         >
           Delete
@@ -69,16 +71,16 @@ export function ConfirmDelete({
         <Button
           variant="secondary"
           disabled={false}
-          aria-disabled={isPending}
+          aria-disabled={pending}
           autoFocus
           onClick={close}
         >
           Cancel
         </Button>
       </div>
-      {isError && (
+      {error && (
         <div className="confirm-delete-error">
-          <ErrorMessage>{`Couldn't delete your ${NOUN[table]}, try again`}</ErrorMessage>
+          <ErrorMessage>{error}</ErrorMessage>
         </div>
       )}
     </div>

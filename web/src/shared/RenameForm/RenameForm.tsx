@@ -41,8 +41,13 @@ export function RenameForm({
   children,
 }: RenameFormProps) {
   const [name, setName] = useState(current);
-  const { rename, pending, failed } = useRename(table, id, onRenamed);
-  const { label, error } = WORDING[table];
+  const { label, error: errorMessage } = WORDING[table];
+  const { rename, pending, error } = useRename(
+    table,
+    id,
+    errorMessage,
+    onRenamed,
+  );
   const trimmed = name.trim();
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -53,12 +58,7 @@ export function RenameForm({
   }
 
   return (
-    <NamingRow
-      compact
-      plain={plain}
-      onSubmit={submit}
-      error={failed ? error : undefined}
-    >
+    <NamingRow compact plain={plain} onSubmit={submit} error={error}>
       {children}
       <NameInput
         // Defined outside, so it runs on opening only, not every render.
