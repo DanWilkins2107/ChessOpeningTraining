@@ -32,16 +32,16 @@ const squareLabel = (square: string, piece?: PlacedPiece['piece']) =>
 function squareClass(
   file: string,
   rank: number,
-  draggable: boolean,
+  occupied: boolean,
+  draggablePieces: boolean,
   hint?: string,
 ) {
   const shade =
     (FILES.indexOf(file) + rank) % 2 === 1
       ? 'board-square-dark'
       : 'board-square-light';
-  return ['board-square', shade, draggable && 'board-square-draggable', hint]
-    .filter(Boolean)
-    .join(' ');
+  const draggable = occupied && draggablePieces && 'board-square-draggable';
+  return ['board-square', shade, draggable, hint].filter(Boolean).join(' ');
 }
 
 export function BoardSquares({
@@ -76,7 +76,8 @@ export function BoardSquares({
                 className={squareClass(
                   file,
                   rank,
-                  draggablePieces && piece !== undefined,
+                  piece !== undefined,
+                  draggablePieces,
                   hintClass(
                     square,
                     piece !== undefined,
