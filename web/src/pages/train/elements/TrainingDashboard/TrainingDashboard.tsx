@@ -1,5 +1,5 @@
 import { HomeCard } from '../../../../shared/HomeCard/HomeCard';
-import { movesTodayText } from '../../../../shared/movesTodayText/movesTodayText';
+import { movesTodayText } from './elements/movesTodayText/movesTodayText';
 import { TRAIN_CHOOSE_ROUTE_PATH } from '../../../train-choose/router.constants';
 import { TRAIN_SESSION_ROUTE_PATH } from '../../../train-session/router.constants';
 import { BarChart } from './elements/BarChart/BarChart';

@@ -84,3 +84,26 @@ it('links to its secondary action after the main one', () => {
     ['Second', '/second'],
   ]);
 });
+
+it('covers the card with its link when asked to', () => {
+  // Given a card whose link covers it
+  render(
+    <HomeCard
+      tone="accent"
+      piece="knight"
+      heading="Train"
+      stats={[]}
+      action={{ to: '/train', label: 'Go to Training' }}
+      linkCoversCard
+    />,
+    { wrapper: MemoryRouter },
+  );
+
+  // When it renders
+
+  // Then the link's row is styled to cover the card
+  expect(screen.getByRole('link').parentElement).toHaveClass(
+    'home-card-actions home-card-actions-cover',
+    { exact: true },
+  );
+});
