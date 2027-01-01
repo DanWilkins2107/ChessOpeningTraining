@@ -1,11 +1,9 @@
-import { Chess } from 'chess.ts';
 import { useState } from 'react';
 import { isSaveableFen } from './shared/isSaveableFen/isSaveableFen';
 import { startFenError } from './elements/startFenError/startFenError';
 import { tidyStartFen } from './elements/tidyStartFen/tidyStartFen';
+import { STANDARD_FEN } from '../../shared/standardFen/standardFen.constants';
 import type { StartOption } from '../../shared/StartOption/StartOption';
-
-const STANDARD_FEN = new Chess().fen();
 
 export function useStartPosition() {
   const [option, setOption] = useState<StartOption>('standard');
