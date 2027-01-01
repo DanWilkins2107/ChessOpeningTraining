@@ -8,6 +8,7 @@ import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
 import { TrainSection } from './elements/TrainSection/TrainSection';
+import { Why1500Plus } from './elements/Why1500Plus/Why1500Plus';
 import { WhyNewToChess } from './elements/WhyNewToChess/WhyNewToChess';
 import { WhyUnder800 } from './elements/WhyUnder800/WhyUnder800';
 import type { RatingLevel } from './router.constants';
@@ -16,6 +17,7 @@ import './page.css';
 const WHY_SECTIONS: Partial<Record<string, ReactNode>> = {
   '/new-to-chess': <WhyNewToChess />,
   '/under-800': <WhyUnder800 />,
+  '/1500-plus': <Why1500Plus />,
 };
 
 export function Landing({ level }: { level?: RatingLevel }) {
