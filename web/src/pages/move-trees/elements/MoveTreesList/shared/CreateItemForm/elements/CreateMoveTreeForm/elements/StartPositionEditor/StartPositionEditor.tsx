@@ -45,7 +45,6 @@ export function StartPositionEditor({
           ranks={ranks}
           pieces={pieces}
           selected={setup.selected}
-          showHints
           onSquareClick={setup.tapSquare}
         />
         <BoardPieces
