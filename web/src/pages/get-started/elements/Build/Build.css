@@ -1,9 +1,7 @@
-/* 9rem is the step progress, and the space around it. */
 .build {
   --play-layout-board-width: calc(100dvh - var(--header-height) - 9rem);
 }
 
-/* For screen readers: the step's name already shows above. */
 .build-title {
   position: absolute;
   width: 1px;
@@ -13,12 +11,9 @@
 }
 
 @media (max-width: 760px) {
-  /* 31rem is everything on screen but the board. */
   .build {
     --play-layout-board-width: max(14rem, 100dvh - 31rem);
     --play-layout-prompt-gap: var(--gap-sm);
-    /* Fills the screen below the smallest board, up to 21.5rem, so the buttons
-       stay put as the text above them changes. */
     --play-layout-prompt-min-height: min(21.5rem, 100dvh - 23rem);
   }
 }

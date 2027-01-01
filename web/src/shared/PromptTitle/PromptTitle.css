@@ -13,7 +13,6 @@
   line-height: 1.2;
 }
 
-/* At most two lines, so a long name can't make the panel taller than the board. */
 .prompt-title-detail {
   display: -webkit-box;
   overflow: hidden;
@@ -23,7 +22,6 @@
   color: var(--ink-muted);
 }
 
-/* The king tile goes at the top, so it stays put as the detail changes length. */
 .prompt-title[data-wrap='true'] > :first-child {
   align-self: flex-start;
 }
@@ -37,7 +35,6 @@
     --king-tile-size: var(--size-xl);
   }
 
-  /* Cut short to one line, so the panel keeps its height. */
   .prompt-title-text {
     white-space: nowrap;
   }

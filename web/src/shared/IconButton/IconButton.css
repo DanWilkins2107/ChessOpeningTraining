@@ -1,5 +1,3 @@
-/* Set --icon-button-size to draw it larger, and --icon-button-hover where the
-   hover colour would match the background. */
 .icon-button {
   display: grid;
   flex: none;
