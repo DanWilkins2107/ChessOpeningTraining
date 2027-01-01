@@ -1,6 +1,6 @@
-import type { ExercisePlay } from '../../../../../../shared/ExercisePlay/ExercisePlay';
-import { normaliseStartFen } from '../../../../../../shared/normaliseStartFen/normaliseStartFen';
-import type { Side } from '../../../../../../shared/Side/Side';
+import type { ExercisePlay } from '../../../../shared/ExercisePlay/ExercisePlay';
+import { normaliseStartFen } from '../../../../shared/normaliseStartFen/normaliseStartFen';
+import type { Side } from '../../../../shared/Side/Side';
 
 const exercise = (
   type: ExercisePlay['type'],

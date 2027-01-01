@@ -1,4 +1,4 @@
-.save-lock {
+.save-alert {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -8,7 +8,7 @@
   background: var(--scrim);
 }
 
-.save-lock-card {
+.save-alert-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,7 +22,7 @@
   text-align: center;
 }
 
-.save-lock-badge {
+.save-alert-badge {
   display: grid;
   place-items: center;
   width: var(--size-2xl);
@@ -33,7 +33,7 @@
   color: var(--ink-muted);
 }
 
-.save-lock-icon {
+.save-alert-icon {
   width: var(--size-md);
   height: var(--size-md);
   fill: none;
@@ -43,17 +43,17 @@
   stroke-linejoin: round;
 }
 
-.save-lock-heading {
+.save-alert-heading {
   font-size: var(--text-lg);
   line-height: 1.2;
 }
 
-.save-lock-message {
+.save-alert-message {
   margin-top: var(--gap-sm);
   color: var(--ink-muted);
 }
 
-.save-lock-actions {
+.save-alert-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
