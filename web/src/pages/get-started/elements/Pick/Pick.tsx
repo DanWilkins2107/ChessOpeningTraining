@@ -1,17 +1,9 @@
 import { Link } from 'react-router-dom';
 import { SIGN_UP_ROUTE_PATH } from '../../../(auth)/sign-up/router.constants';
-import {
-  ENDGAMES,
-  OPENINGS,
-} from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import type { RatingLevel } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { TreeCard } from './elements/TreeCard/TreeCard';
+import { TREES_WITH_KIND } from './Pick.constants';
 import './Pick.css';
-
-const TREES_WITH_KIND = [
-  ...OPENINGS.map((tree) => ({ kind: 'Opening', tree })),
-  ...ENDGAMES.map((tree) => ({ kind: 'Endgame', tree })),
-];
 
 type PickProps = { level: RatingLevel; onNext: (treeId: string) => void };
 
