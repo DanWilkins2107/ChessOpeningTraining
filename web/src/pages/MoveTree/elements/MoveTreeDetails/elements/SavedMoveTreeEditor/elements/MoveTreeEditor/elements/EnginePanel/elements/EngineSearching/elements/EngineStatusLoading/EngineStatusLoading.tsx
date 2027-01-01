@@ -1,4 +1,4 @@
-import { Skeleton } from '../../../../../../../../../../../../shared/Skeleton/Skeleton';
+import { Skeleton } from '../../../../../../../../../../../../../../shared/Skeleton/Skeleton';
 import './EngineStatusLoading.css';
 
 // The size of EngineStatus, so nothing moves when the score arrives.

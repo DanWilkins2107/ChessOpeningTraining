@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { STUB_LINES } from '../stubLines/stubLines.constants';
+import { STUB_LINES } from '../../../../shared/stubLines/stubLines.constants';
 import { LinePrompt } from './LinePrompt';
 
 describe('LinePrompt', () => {

@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows its icon, text and actions 1`] = `
+<div>
+  <div
+    class="save-alert"
+  >
+    <div
+      class="save-alert-card"
+      role="alert"
+    >
+      <span
+        class="save-alert-badge"
+      >
+        <svg
+          class="save-alert-icon"
+        />
+      </span>
+      <h2
+        class="save-alert-heading"
+      >
+        Heading
+      </h2>
+      <p
+        class="save-alert-message"
+      >
+        Message
+      </p>
+      <div
+        class="save-alert-actions"
+      >
+        <button
+          type="button"
+        >
+          Action
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;

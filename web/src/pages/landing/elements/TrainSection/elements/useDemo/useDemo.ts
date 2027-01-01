@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import {
   TRAINING_MODES,
@@ -40,14 +40,17 @@ export function useDemo(started: boolean) {
   const { mode, note, frames } = SCENES[place.scene];
   const frame = frames[place.step];
 
+  // Clicking the open mode mustn't restart the timer, so the effect can't
+  // depend on repeatsOpenMode.
+  const showPlaceAfter = useEffectEvent((current: Place) =>
+    setPlace(placeAfter(current, repeatsOpenMode)),
+  );
+
   useEffect(() => {
     if (!started || reducedMotion) return;
-    const timer = setTimeout(
-      () => setPlace(placeAfter(place, repeatsOpenMode)),
-      frame.ms,
-    );
+    const timer = setTimeout(() => showPlaceAfter(place), frame.ms);
     return () => clearTimeout(timer);
-  }, [started, reducedMotion, place, repeatsOpenMode, frame]);
+  }, [started, reducedMotion, place, frame]);
 
   const openMode = (picked: number) => {
     setRepeatsOpenMode(true);
