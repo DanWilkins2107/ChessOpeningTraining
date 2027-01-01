@@ -1,7 +1,6 @@
 export const SaveStatus = {
   Untouched: 'untouched',
   Waiting: 'waiting',
-  // A choice undone before it was sent.
   Unchanged: 'unchanged',
   Saving: 'saving',
   Saved: 'saved',

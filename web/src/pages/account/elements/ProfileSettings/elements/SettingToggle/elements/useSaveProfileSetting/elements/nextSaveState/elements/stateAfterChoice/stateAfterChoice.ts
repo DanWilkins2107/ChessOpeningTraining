@@ -9,7 +9,6 @@ export function stateAfterChoice(
   state: SaveState,
   { value, loadedValue }: Chose,
 ): SaveState {
-  // The save in flight picks up the new choice when it returns.
   if (state.status === SaveStatus.Saving) return { ...state, chosen: value };
   const storedValue =
     state.status === SaveStatus.Untouched ? loadedValue : state.storedValue;

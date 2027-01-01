@@ -14,15 +14,16 @@ export function useSaveProfileSetting(setting: ProfileSetting) {
   const [state, setState] = useState<SaveState>({
     status: SaveStatus.Untouched,
   });
-  // React state stops updating on unmount, but a choice made just before
-  // leaving the page must still save.
-  const latestState = useRef(state);
+  const stateEvenAfterUnmount = useRef(state);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   function dispatch(event: SaveEvent) {
-    latestState.current = nextSaveState(latestState.current, event);
-    setState(latestState.current);
-    return latestState.current;
+    stateEvenAfterUnmount.current = nextSaveState(
+      stateEvenAfterUnmount.current,
+      event,
+    );
+    setState(stateEvenAfterUnmount.current);
+    return stateEvenAfterUnmount.current;
   }
 
   function choose(value: boolean, loadedValue: boolean) {
