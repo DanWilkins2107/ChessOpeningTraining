@@ -13,8 +13,9 @@ const pressButton = (name: string | RegExp) =>
 // Found by text, as searching the whole board by role each time is slow.
 const buildTree = () => {
   while (!screen.queryByText('Start training')) {
-    fireEvent.click(screen.getByText('Play it for me'));
-    wait(900);
+    fireEvent.click(screen.getByText(/Play it for me|Add another reply/));
+    // Long enough for the slower reply at a split.
+    wait(2200);
   }
   fireEvent.click(screen.getByText('Start training'));
 };

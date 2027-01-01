@@ -5,6 +5,8 @@ import { linePosition } from '../../../../../../shared/linePosition/linePosition
 import { mapMovesToLineArray } from '../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { firstTwoLines } from './elements/firstTwoLines/firstTwoLines';
+import { splitPly } from './shared/splitPly/splitPly';
 
 const REPLY_MS = 900;
 // Longer, so they can read why the tree splits.
@@ -12,18 +14,12 @@ const SPLIT_MS = 2200;
 
 type Stage = 'yours' | 'theirs' | 'lineAdded' | 'ready';
 
-const splitPly = (line: string[], previous: string[]) =>
-  line.findIndex((san, ply) => san !== previous[ply]);
-
 /** Steps through a tree a line at a time, each from where it splits off. */
-export function useWalkthrough(
-  tree: ReadyMadeMoveTree,
-  firstLineOnly: boolean,
-) {
+export function useWalkthrough(tree: ReadyMadeMoveTree, twoLinesOnly: boolean) {
   const lines = useMemo(() => {
     const all = mapMovesToLineArray(tree.moves);
-    return firstLineOnly ? all.slice(0, 1) : all;
-  }, [tree, firstLineOnly]);
+    return twoLinesOnly ? firstTwoLines(all) : all;
+  }, [tree, twoLinesOnly]);
   const [lineIndex, setLineIndex] = useState(0);
   const [ply, setPly] = useState(0);
   const [playedWrongMove, setPlayedWrongMove] = useState(false);

@@ -22,6 +22,11 @@ const WHITE_TREE: ReadyMadeMoveTree = {
   moves: parsePgn('1. e4 {Take space.} e5 (1... c5 2. c3) 2. Nf3'),
 };
 
+const THREE_LINE_TREE: ReadyMadeMoveTree = {
+  ...WHITE_TREE,
+  moves: parsePgn('1. e4 e5 (1... c5 2. c3) 2. Nf3 Nc6 (2... d6 3. d4) 3. Bc4'),
+};
+
 const BLACK_TREE: ReadyMadeMoveTree = {
   id: 'caro_kann',
   name: 'Caro-Kann',
@@ -174,15 +179,35 @@ it('leads into training once every line is built', () => {
 });
 
 it.each(['new_to_chess', 'under_800'] as const)(
-  'stops after the first line for %s',
+  'builds the first line and the earliest split for %s',
   (level) => {
-    renderBuild(WHITE_TREE, level);
+    // Given a tree whose second line listed isn't the earliest split
+    renderBuild(THREE_LINE_TREE, level);
     buildFirstLine();
+    wait(900);
+    playSquares('f1', 'c4');
+    expect(promptDetail()).toBe('Open Game · line 1 of 2');
 
+    // When they build the other line
+    clickButton('Add another reply');
+    expect(promptDetail()).toBe('What if they play c5?');
+    wait(2200);
+    playSquares('c2', 'c3');
+
+    // Then the tree is ready, without the third line
     expect(promptHeading()).toBe('Your move tree is ready');
-    expect(promptDetail()).toBe('Open Game');
+    expect(builtMoves()).not.toContain('d6');
   },
 );
+
+it('builds every line from 800', () => {
+  renderBuild(THREE_LINE_TREE);
+  buildFirstLine();
+  wait(900);
+  playSquares('f1', 'c4');
+
+  expect(promptDetail()).toBe('Open Game · line 1 of 3');
+});
 
 it('lets White move first when they play Black', () => {
   renderBuild(BLACK_TREE);

@@ -9,8 +9,8 @@ import { HintArrow } from './elements/HintArrow/HintArrow';
 import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
 import './Build.css';
 
-// Several replies to one move is too much this early on.
-const FIRST_LINE_ONLY_LEVELS: RatingLevel[] = ['new_to_chess', 'under_800'];
+// More than two lines is too much this early on.
+const TWO_LINES_ONLY_LEVELS: RatingLevel[] = ['new_to_chess', 'under_800'];
 
 type BuildProps = {
   level: RatingLevel;
@@ -21,7 +21,7 @@ type BuildProps = {
 export function Build({ level, tree, onNext }: BuildProps) {
   const walkthrough = useWalkthrough(
     tree,
-    FIRST_LINE_ONLY_LEVELS.includes(level),
+    TWO_LINES_ONLY_LEVELS.includes(level),
   );
   const { stage, position, nextMove, onMove } = walkthrough;
   return (
