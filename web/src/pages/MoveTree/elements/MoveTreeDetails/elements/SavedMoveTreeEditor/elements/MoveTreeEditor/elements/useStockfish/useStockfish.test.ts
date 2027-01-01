@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { fakeStockfish } from '../../../../../../../../tests-shared/fakeStockfish';
 import type { EngineSettings } from '../../shared/EngineSettings/EngineSettings';
@@ -37,11 +37,23 @@ it('loads nothing until it is switched on', () => {
   expect(result.current).toMatchObject({
     settings: { on: false, lines: 3, maxDepth: 30, memoryMb: 64 },
     failed: false,
-    loaded: false,
+    downloadPercent: 0,
     depth: 0,
     searching: false,
     lines: [],
   });
+});
+
+it('starts a fresh download after switching off mid-download', async () => {
+  const { result, workers, change } = renderEngine();
+  change({ on: true });
+  workers[0].progressPort!.postMessage({ percent: 0.375 });
+  await waitFor(() => expect(result.current.downloadPercent).toBe(37));
+
+  change({ on: false });
+  change({ on: true });
+
+  expect(result.current.downloadPercent).toBe(0);
 });
 
 it('keeps the settings for next time', () => {
@@ -59,7 +71,7 @@ it('gives the lines found, until the search finishes', () => {
   const { result, change, say } = renderEngine();
   change({ on: true, lines: 2 });
   expect(result.current).toMatchObject({
-    loaded: false,
+    downloadPercent: 0,
     searching: true,
     lines: [],
   });
@@ -71,7 +83,7 @@ it('gives the lines found, until the search finishes', () => {
     { score: { centipawns: 5 }, moves: ['Kd1'] },
   ];
   expect(result.current).toMatchObject({
-    loaded: true,
+    downloadPercent: null,
     depth: 7,
     searching: true,
     lines,
@@ -93,7 +105,7 @@ it('drops the lines and searches again when the position changes', () => {
 
   // Then the same worker searches it, still loaded
   expect(result.current).toMatchObject({
-    loaded: true,
+    downloadPercent: null,
     depth: 0,
     searching: true,
     lines: [],
@@ -156,7 +168,7 @@ it('fails when the worker breaks, until it is switched on again', () => {
   // Then the line goes
   expect(result.current).toMatchObject({
     failed: true,
-    loaded: false,
+    downloadPercent: 0,
     depth: 0,
     searching: false,
     lines: [],
