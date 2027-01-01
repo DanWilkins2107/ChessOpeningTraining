@@ -91,38 +91,37 @@ export const OPENINGS: ReadyMadeMoveTree[] = [
     side: Side.Black,
     levels: ['new_to_chess', 'under_800'],
     moves: parsePgn(`
-      1. e4 {White takes the centre and opens a path for the queen and bishop.}
-      e5 {Take your share of the centre, and open a path for your own queen and
-        bishop.}
-      2. Qh5 {The queen comes out early. It attacks your e5 pawn and looks at
-        f7, which only your king protects.}
+      1. e4 {White's most common first move, and the move you'll face the most.}
+      e5 {There are lots of options here, but we'll respond with the most
+        principled move, trying to control the centre with our pawns.}
+      2. Qh5 {The opponent may choose to bring their queen out. This attacks our
+        e5 pawn early, which we need to defend.}
         (2. Bc4 {The bishop comes out first this time, but it's still aiming at
           f7.}
-        Nf6 {Stop the queen coming to h5, and attack the e4 pawn.}
-        3. Qf3 {The queen protects e4 and lines up with f7, but your knight is
-          in the way.}
-        Nc6 {Bring out your other knight. It's ready to jump to d4 and attack
+        Nf6 {We stop the queen coming to h5, and attack the e4 pawn.}
+        3. Qf3 {The queen protects e4 and lines up with f7, but our knight is in
+          the way.}
+        Nc6 {We bring out our other knight. It's ready to jump to d4 and attack
           the queen.}
-        4. Ne2 {White stops your knight from coming to d4.}
-        Bc5 {Bring out your bishop, aiming at f2. Now you're ready to castle.})
-      2... Nc6 {Protect the e5 pawn and bring out a knight at the same time.}
-      3. Bc4 {This is Scholar's Mate: the queen and bishop both aim at f7, and
-        Qxf7 would be checkmate.}
-      g6 {Block the queen's path to f7 and attack it, so White has to move it
-        again.}
+        4. Ne2 {White stops our knight from coming to d4.}
+        Bc5 {We bring out our bishop, aiming at f2. Now we're ready to castle.})
+      2... Nc6 {We defend our pawn and develop a piece at the same time.}
+      3. Bc4 {This is threatening Scholar's Mate: Qxf7 would be checkmate, as
+        the bishop protects the queen.}
+      g6 {To defend against this, we block the queen's path to f7.}
       4. Qf3 {The same threat from a new square: Qxf7 would be checkmate again.}
-      Nf6 {Block the queen's path again, this time by bringing out a knight.}
-      5. Ne2 {The threat is blocked, so White brings out a knight. It also keeps
-        your knight out of d4.}
-        (5. g4 {White wants g5 next, to chase your knight away and threaten
-          checkmate on f7 again.}
-        Nd4 {Attack the queen before White gets to play g5. Your knight also
-          eyes c2, where it would attack the king and rook together.}
-        6. Qd1 {The queen goes all the way home to protect c2.}
-        d5 {Hit back in the centre. Your pawn attacks the bishop, and your own
-          bishop now attacks the g4 pawn.})
-      5... Bg7 {Fill the gap that g6 left and get ready to castle. You're safe,
-        and White's early queen has gained nothing.}
+      Nf6 {Now we block the queen's path again, this time with the knight.}
+      5. g4 {White wants to play g5 next, to chase our knight away and threaten
+        checkmate on f7 again.}
+        (5. Ne2 {White's calmer option is to bring out a knight, which also
+          keeps our knight out of d4.}
+        Bg7 {We fill the gap that g6 left and get ready to castle. The threat is
+          over, and White's early queen has gained nothing.})
+      5... Nd4 {We attack the queen before White can play g5. Our knight also
+        eyes c2, where it would attack the king and rook together.}
+      6. Qd1 {The queen goes all the way home to protect c2.}
+      d5 {We hit back in the centre. Our pawn attacks the bishop, and our own
+        bishop now attacks the g4 pawn.}
     `),
   },
   // TODO b876dcff 2027-02-25: write a comment for each move.
