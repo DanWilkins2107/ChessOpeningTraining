@@ -4,13 +4,11 @@ import type {
   RatingLevel,
   ReadyMadeMoveTree,
 } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
+import { TWO_LINES_ONLY_LEVELS } from './Build.constants';
 import { BuildPrompt } from './elements/BuildPrompt/BuildPrompt';
 import { HintArrow } from './elements/HintArrow/HintArrow';
 import { useWalkthrough } from './shared/useWalkthrough/useWalkthrough';
 import './Build.css';
-
-// More than two lines is too much this early on.
-const TWO_LINES_ONLY_LEVELS: RatingLevel[] = ['new_to_chess', 'under_800'];
 
 type BuildProps = {
   level: RatingLevel;

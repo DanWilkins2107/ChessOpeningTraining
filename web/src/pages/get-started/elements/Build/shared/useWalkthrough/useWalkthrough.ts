@@ -7,10 +7,7 @@ import { whoseMove } from '../../../../../../shared/whoseMove/whoseMove';
 import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { firstTwoLines } from './elements/firstTwoLines/firstTwoLines';
 import { splitPly } from './shared/splitPly/splitPly';
-
-const REPLY_MS = 900;
-// Longer, so they can read why the tree splits.
-const SPLIT_MS = 2200;
+import { REPLY_MS, SPLIT_MS } from './useWalkthrough.constants';
 
 type Stage = 'yours' | 'theirs' | 'lineAdded' | 'ready';
 
