@@ -20,6 +20,11 @@
   font-size: var(--text-md);
 }
 
+/* Once an exercise is done, makes room for the note. */
+.first-training .play-layout-prompt:has(.first-training-note) .prompt-title {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .get-started:has(.first-training) {
     gap: var(--gap-md);
@@ -38,10 +43,5 @@
   .first-training .play-layout-prompt {
     padding-block: var(--gap-sm);
     gap: var(--gap-sm);
-  }
-
-  /* Once an exercise is done, makes room for the note. */
-  .first-training .play-layout-prompt:has(.first-training-note) .prompt-title {
-    display: none;
   }
 }
