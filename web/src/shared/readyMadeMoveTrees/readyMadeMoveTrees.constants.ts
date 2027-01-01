@@ -36,35 +36,54 @@ export type ReadyMadeMoveTree = {
 
 // Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
-  // TODO e7701e86 2027-02-25: write a comment for each move.
   {
     id: 'queens_gambit',
     name: "Introduction to the Queen's Gambit",
     side: Side.White,
     levels: ['over_1500'],
     moves: parsePgn(`
-      1. d4 d5
-      2. c4 e6
-        (2... dxc4
-        3. Nf3 Nf6
-        4. e3 e6
-        5. Bxc4 c5
-        6. O-O a6
-        7. Bb3 Nc6
-        8. Nc3)
-        (2... c6
-        3. Nf3 Nf6
-        4. Nc3 dxc4
-        5. a4 Bf5
-        6. e3 e6
-        7. Bxc4 Bb4
-        8. O-O)
-      3. Nc3 Nf6
-      4. Bg5 Be7
-      5. e3 O-O
-      6. Nf3 Nbd7
-      7. Rc1 c6
-      8. Bd3
+      1. d4 {Takes space in the centre, and lets your c1 bishop out.}
+      d5 {Takes space too, and stops you playing e4.}
+      2. c4 {The Queen's Gambit. Offers a pawn to pull Black's d5 pawn off the
+        centre.}
+      e6 {The Queen's Gambit Declined. Solid, but it shuts in the c8
+        bishop.}
+        (2... dxc4 {The Queen's Gambit Accepted. Black can't easily keep the
+          pawn.}
+        3. Nf3 {Develops, and stops Black playing e5.}
+        Nf6 {Develops a knight, and controls e4.}
+        4. e3 {Attacks the c4 pawn with your bishop.}
+        e6 {Lets the f8 bishop out.}
+        5. Bxc4 {You've won the pawn back, with a good bishop.}
+        c5 {Attacks your centre.}
+        6. O-O {Your king is safe, and your rook comes towards the centre.}
+        a6 {Prepares b5, to chase your bishop.}
+        7. Bb3 {Steps back early, so b5 no longer gains time.}
+        Nc6 {Adds pressure on d4.}
+        8. Nc3 {All your minor pieces but one are out. Next, look to push e4.})
+        (2... c6 {The Slav. Supports d5 and keeps the c8 bishop free.}
+        3. Nf3 {Develops a knight, and controls e5.}
+        Nf6 {Develops a knight, and adds support to d5.}
+        4. Nc3 {Adds pressure on d5.}
+        dxc4 {Now Black threatens to hold the pawn with b5.}
+        5. a4 {Stops b5, so you can win the pawn back.}
+        Bf5 {Makes it harder for you to play e4.}
+        6. e3 {Attacks the c4 pawn with your bishop.}
+        e6 {Supports the centre, and lets the f8 bishop out.}
+        7. Bxc4 {You've won the pawn back.}
+        Bb4 {Pins your knight, to control e4.}
+        8. O-O {Your king is safe. Next, look to push e4.})
+      3. Nc3 {Adds pressure on d5.}
+      Nf6 {Adds another defender to d5.}
+      4. Bg5 {Pins the knight that defends d5.}
+      Be7 {Breaks the pin.}
+      5. e3 {Supports your centre, and lets your other bishop out.}
+      O-O {Black's king is safe.}
+      6. Nf3 {Develops your other knight, and controls e5.}
+      Nbd7 {Supports the f6 knight, and prepares c5.}
+      7. Rc1 {Puts your rook on the c-file, which often opens up later.}
+      c6 {Supports d5, and blocks the c-file against your rook.}
+      8. Bd3 {Completes your development. You're ready to castle.}
     `),
   },
   // TODO 592c1aa9 2027-02-25: write a comment for each move.
