@@ -22,9 +22,23 @@ const found = (depth: number, rank: number) => ({
 const start = () => {
   const [onLines, onFinish, onFail] = [vi.fn(), vi.fn(), vi.fn()];
   const workers = fakeStockfish();
-  const stockfish = startStockfish({ onLines, onFinish, onFail });
-  return { ...stockfish, worker: workers[0], onLines, onFinish, onFail };
+  const onDownload = vi.fn();
+  const stockfish = startStockfish({ onLines, onFinish, onFail, onDownload });
+  return { ...stockfish, onDownload, worker: workers[0], onLines, onFinish, onFail };
 };
+
+it('reports whole percentages and stops listening on quit', async () => {
+  const { worker, onDownload, quit } = start();
+
+  worker.progressPort!.postMessage({ percent: 0.999 });
+  worker.progressPort!.postMessage({ percent: 1 });
+  await vi.waitFor(() => expect(onDownload.mock.calls).toEqual([[99], [100]]));
+
+  quit();
+  worker.progressPort!.postMessage({ percent: 0.5 });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  expect(onDownload).toHaveBeenCalledTimes(2);
+});
 
 it('runs the vendored engine', () => {
   expect(start().worker.url).toBe('/stockfish/stockfish-19.0.2-lite-single.js');
