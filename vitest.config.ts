@@ -11,6 +11,7 @@ const NODE_TESTS = 'src/**/*.test.ts';
 const OWN_PROCESS_TESTS = [
   '**/CrashPage.test.tsx',
   '**/ConflictActions.test.tsx',
+  '**/DailyTestLoadError.test.tsx',
 ];
 const webExclude = web.test?.exclude ?? [];
 

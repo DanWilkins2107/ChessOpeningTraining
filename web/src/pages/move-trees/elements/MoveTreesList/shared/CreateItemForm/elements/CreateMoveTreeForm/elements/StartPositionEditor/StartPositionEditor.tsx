@@ -1,10 +1,12 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { boardAxes } from '../../../../../../../../../../shared/boardAxes/boardAxes';
 import { BoardPieces } from '../../../../../../../../../../shared/BoardPieces/BoardPieces';
 import { BoardSquares } from '../../../../../../../../../../shared/BoardSquares/BoardSquares';
 import { readPlacement } from '../../../../../../../../../../shared/readPlacement/readPlacement';
 import type { Side } from '../../../../../../../../../../shared/Side/Side';
-import { movePieceIgnoringRules } from './elements/movePieceIgnoringRules/movePieceIgnoringRules';
+import { PiecePalette } from './elements/PiecePalette/PiecePalette';
+import { STANDARD_FEN } from '../../shared/standardFen/standardFen.constants';
+import { usePieceSetup } from './elements/usePieceSetup/usePieceSetup';
 import './StartPositionEditor.css';
 
 type StartPositionEditorProps = {
@@ -20,21 +22,16 @@ export function StartPositionEditor({
 }: StartPositionEditorProps) {
   const titleId = useId();
   const { files, ranks } = boardAxes(side);
-  const [selected, setSelected] = useState<string>();
+  const setup = usePieceSetup(fen, onChange);
   const pieces = [...readPlacement(fen)].map(([square, piece], id) => ({
     id,
     square,
     piece,
   }));
 
-  function selectOrMovePiece(square: string) {
-    if (!selected) {
-      if (pieces.some((piece) => piece.square === square)) setSelected(square);
-      return;
-    }
-    setSelected(undefined);
-    if (square !== selected)
-      onChange(movePieceIgnoringRules(fen, selected, square));
+  function clearBoard() {
+    const turn = fen.split(' ')[1];
+    setup.changePosition(`8/8/8/8/8/8/8/8 ${turn} - - 0 1`);
   }
 
   return (
@@ -47,9 +44,9 @@ export function StartPositionEditor({
           files={files}
           ranks={ranks}
           pieces={pieces}
-          selected={selected}
+          selected={setup.selected}
           showHints
-          onSquareClick={selectOrMovePiece}
+          onSquareClick={setup.tapSquare}
         />
         <BoardPieces
           files={files}
@@ -57,6 +54,25 @@ export function StartPositionEditor({
           pieces={pieces}
           animate={false}
         />
+      </div>
+      <div className="start-position-editor-palette">
+        <PiecePalette side={side} tool={setup.tool} onTap={setup.tapTool} />
+      </div>
+      <div className="start-position-editor-actions">
+        <button
+          type="button"
+          className="start-position-editor-action"
+          onClick={clearBoard}
+        >
+          Clear board
+        </button>
+        <button
+          type="button"
+          className="start-position-editor-action"
+          onClick={() => setup.changePosition(STANDARD_FEN)}
+        >
+          Reset
+        </button>
       </div>
     </section>
   );
