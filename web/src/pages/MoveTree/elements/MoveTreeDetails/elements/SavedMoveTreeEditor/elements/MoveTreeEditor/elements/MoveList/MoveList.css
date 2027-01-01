@@ -1,5 +1,6 @@
 .move-list {
   --move-list-number-width: 2.5rem;
+  --move-list-variation-border-width: 2px;
 
   display: flex;
   flex-direction: column;
@@ -87,14 +88,17 @@
   display: flex;
   flex-direction: column;
   margin-left: var(--size-sm);
-  border-left: 2px solid var(--border);
+  border-left: var(--move-list-variation-border-width) solid var(--border);
   font-size: var(--text-sm);
 }
 
 .move-list > .move-list-variation {
-  margin: 0;
-  padding: var(--gap-2xs) 0 var(--gap-2xs) var(--size-sm);
-  border-left: none;
+  margin-left: calc(var(--size-sm) - var(--move-list-variation-border-width));
+  padding-block: var(--gap-2xs);
+}
+
+.move-list-variation + .move-list-variation {
+  margin-top: var(--gap-sm);
 }
 
 .move-list-variation .move-list-row {
