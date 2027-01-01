@@ -3,10 +3,10 @@
 exports[`WhyNewToChess > matches snapshot 1`] = `
 <div>
   <div
-    class="why-new-to-chess"
+    class="why-section"
   >
     <div
-      class="why-new-to-chess-text"
+      class="why-section-text"
     >
       <h2>
         Why use ChessTrees?

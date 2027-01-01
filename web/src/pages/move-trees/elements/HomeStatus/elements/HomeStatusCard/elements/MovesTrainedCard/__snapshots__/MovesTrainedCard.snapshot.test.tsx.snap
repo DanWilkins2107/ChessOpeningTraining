@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MovesTrainedCard > matches snapshot 1`] = `
+<div>
+  <section
+    aria-labelledby="_r_0_"
+    class="home-card home-card-accent"
+  >
+    <div
+      class="home-card-watermark"
+    >
+      <img
+        alt=""
+        class="home-card-piece home-card-knight"
+        src="/src/shared/pieces/bN.svg"
+      />
+    </div>
+    <h2
+      class="home-card-heading"
+      id="_r_0_"
+    >
+      You've trained 12 moves today
+    </h2>
+    <div
+      class="home-card-actions home-card-actions-cover"
+    >
+      <a
+        class="home-card-action"
+        data-discover="true"
+        href="/train"
+      >
+        Go to Training
+      </a>
+    </div>
+  </section>
+</div>
+`;
