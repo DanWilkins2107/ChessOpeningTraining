@@ -4,31 +4,13 @@ import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState'
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { MoveNavButtons } from '../../../../../../../../shared/MoveNavButtons/MoveNavButtons';
 import { stepForward } from './elements/stepForward/stepForward';
+import { hasModifier } from './elements/hasModifier/hasModifier';
+import { isTextField } from './elements/isTextField/isTextField';
+import { goToStart } from './elements/goToStart/goToStart';
+import { stepBack } from './elements/stepBack/stepBack';
+import { KEY_STEPS } from './MoveNav.constants';
 
 type MoveNavProps = { state: EditorState; setState: SetEditorState };
-
-const hasModifier = (event: KeyboardEvent) =>
-  event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
-
-const isTextField = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.closest('[contenteditable]:not([contenteditable="false"])') !==
-    null ||
-    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
-
-const goToStart = (state: EditorState): EditorState => ({ ...state, ply: 0 });
-
-const stepBack = (state: EditorState): EditorState => ({
-  ...state,
-  ply: Math.max(0, state.ply - 1),
-});
-
-const KEY_STEPS = new Map([
-  ['Home', goToStart],
-  ['ArrowLeft', stepBack],
-  ['ArrowRight', stepForward],
-  ['End', goToEnd],
-]);
 
 export function MoveNav({ state, setState }: MoveNavProps) {
   const canBack = state.ply > 0;

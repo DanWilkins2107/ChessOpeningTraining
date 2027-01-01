@@ -1,6 +1,5 @@
 import type { EngineScore } from '../../../../../../shared/EngineScore/EngineScore';
-
-const STEEPNESS = 0.004;
+import { STEEPNESS } from './whiteShare.constants';
 
 export function whiteShare(score: EngineScore): number {
   if ('mate' in score) return score.mate > 0 ? 100 : 0;
