@@ -5,6 +5,7 @@ import { toEngineLine } from './elements/toEngineLine/toEngineLine';
 import { useAnalysis } from './elements/useAnalysis/useAnalysis';
 import { useEngineSettings } from './elements/useEngineSettings/useEngineSettings';
 import type { EngineSearch } from './shared/EngineSearch/EngineSearch';
+import { NO_LINES } from './useStockfish.constants';
 
 export function useStockfish(fen: string): Engine {
   const { settings, changeSettings } = useEngineSettings();
@@ -19,13 +20,18 @@ export function useStockfish(fen: string): Engine {
     [on, fen, lineCount, maxDepth, memoryMb],
   );
 
-  const { failed, loaded, searching, lines } = useAnalysis(on, search);
+  const { failed, latestResult, downloadPercent, searching } = useAnalysis(
+    on,
+    search,
+  );
+
+  const lines = latestResult?.search === search ? latestResult.lines : NO_LINES;
 
   return {
     settings,
     changeSettings,
     failed,
-    loaded,
+    downloadPercent: latestResult ? null : downloadPercent,
     depth: lines[0]?.depth ?? 0,
     searching,
     lines: useMemo(

@@ -1,13 +1,12 @@
 import { EngineDownload } from './elements/EngineDownload/EngineDownload';
 import { EngineStatusLoading } from './elements/EngineStatusLoading/EngineStatusLoading';
 
-type EngineSearchingProps = { loaded: boolean };
+type EngineSearchingProps = { downloadPercent: number | null };
 
-export function EngineSearching({ loaded }: EngineSearchingProps) {
-  return loaded ? (
+export function EngineSearching({ downloadPercent }: EngineSearchingProps) {
+  return downloadPercent === null ? (
     <EngineStatusLoading />
   ) : (
-    // TODO b6ee6aec 2027-02-25: replace with the real download progress.
-    <EngineDownload percent={42} />
+    <EngineDownload percent={downloadPercent} />
   );
 }

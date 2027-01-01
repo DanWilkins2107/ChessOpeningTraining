@@ -6,15 +6,26 @@ import { STOCKFISH_URL } from './startStockfish.constants';
 type StartStockfishProps = {
   onLines: (search: EngineSearch, lines: UciLine[]) => void;
   onFinish: (search: EngineSearch) => void;
+  onDownloadProgress: (percent: number) => void;
   onFail: () => void;
 };
 
 export function startStockfish({
   onLines,
   onFinish,
+  onDownloadProgress,
   onFail,
 }: StartStockfishProps) {
   const worker = new Worker(STOCKFISH_URL);
+  const { port1: progressReceiver, port2: progressSender } =
+    new MessageChannel();
+  progressReceiver.onmessage = ({
+    data,
+  }: MessageEvent<{ percent: number }>) => {
+    onDownloadProgress(Math.floor(data.percent * 100));
+  };
+  worker.postMessage({ progressPort: progressSender }, [progressSender]);
+
   let wantedSearch: EngineSearch | null = null;
   let runningSearch: EngineSearch | null = null;
   let memoryMb: number | null = null;
@@ -57,6 +68,8 @@ export function startStockfish({
   function quit() {
     worker.onerror = null;
     worker.onmessage = null;
+    progressReceiver.onmessage = null;
+    progressReceiver.close();
     worker.terminate();
   }
 

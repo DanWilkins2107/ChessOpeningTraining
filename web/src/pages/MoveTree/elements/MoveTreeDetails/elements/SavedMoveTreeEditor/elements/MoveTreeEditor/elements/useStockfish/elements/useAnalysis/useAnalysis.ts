@@ -3,24 +3,24 @@ import type { EngineSearch } from '../../shared/EngineSearch/EngineSearch';
 import type { UciLine } from '../../shared/UciLine/UciLine';
 import { startStockfish } from './elements/startStockfish/startStockfish';
 
-const NO_LINES: UciLine[] = [];
-
 export function useAnalysis(on: boolean, search: EngineSearch | null) {
-  const [found, setFound] = useState<{
+  const [latestResult, setLatestResult] = useState<{
     search: EngineSearch;
     lines: UciLine[];
   } | null>(null);
   const [finished, setFinished] = useState<EngineSearch | null>(null);
+  const [downloadPercent, setDownloadPercent] = useState(0);
   const [failed, setFailed] = useState(false);
   const stockfish = useRef<ReturnType<typeof startStockfish> | null>(null);
 
   useEffect(() => {
     if (!on) return;
     const started = startStockfish({
-      onLines: (of, lines) => setFound({ search: of, lines }),
+      onLines: (of, lines) => setLatestResult({ search: of, lines }),
+      onDownloadProgress: setDownloadPercent,
       onFinish: setFinished,
       onFail: () => {
-        setFound(null);
+        setLatestResult(null);
         setFailed(true);
       },
     });
@@ -28,6 +28,7 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
     return () => {
       stockfish.current = null;
       started.quit();
+      setDownloadPercent(0);
       setFailed(false);
     };
   }, [on]);
@@ -38,8 +39,8 @@ export function useAnalysis(on: boolean, search: EngineSearch | null) {
 
   return {
     failed,
-    loaded: found !== null,
+    latestResult,
+    downloadPercent,
     searching: search !== null && finished !== search && !failed,
-    lines: found?.search === search ? found.lines : NO_LINES,
   };
 }

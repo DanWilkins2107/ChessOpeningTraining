@@ -5,7 +5,7 @@ export type Engine = {
   settings: EngineSettings;
   changeSettings: (changes: Partial<EngineSettings>) => void;
   failed: boolean;
-  loaded: boolean;
+  downloadPercent: number | null;
   depth: number;
   searching: boolean;
   lines: EngineLine[];

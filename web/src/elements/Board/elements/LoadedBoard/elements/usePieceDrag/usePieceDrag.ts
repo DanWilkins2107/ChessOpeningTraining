@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
-
-const DRAG_THRESHOLD_PX = 4;
+import { DRAG_THRESHOLD_PX } from './usePieceDrag.constants';
 
 type Point = { x: number; y: number };
 
