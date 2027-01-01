@@ -1,5 +1,5 @@
 export type SaveEvent =
-  | { type: 'chose'; value: boolean; loaded: boolean }
-  | { type: 'waited' }
-  | { type: 'stored' }
-  | { type: 'refused' };
+  | { type: 'chose'; value: boolean; loadedValue: boolean }
+  | { type: 'saveDelayEnded' }
+  | { type: 'saveSucceeded' }
+  | { type: 'saveFailed' };

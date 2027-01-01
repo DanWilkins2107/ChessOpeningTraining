@@ -12,28 +12,28 @@ export function useSaveProfileSetting(setting: ProfileSetting) {
   const [state, setState] = useState<SaveState>({ status: 'untouched' });
   // React state stops updating on unmount, but a choice made just before
   // leaving the page must still save.
-  const latest = useRef(state);
+  const latestState = useRef(state);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   function dispatch(event: SaveEvent) {
-    latest.current = nextSaveState(latest.current, event);
-    setState(latest.current);
-    return latest.current;
+    latestState.current = nextSaveState(latestState.current, event);
+    setState(latestState.current);
+    return latestState.current;
   }
 
-  function choose(value: boolean, loaded: boolean) {
-    const { status } = dispatch({ type: 'chose', value, loaded });
+  function choose(value: boolean, loadedValue: boolean) {
+    const { status } = dispatch({ type: 'chose', value, loadedValue });
     if (status !== 'waiting') return;
     clearTimeout(timer.current);
     timer.current = setTimeout(save, SAVE_DELAY_MS);
   }
 
   async function save() {
-    let next = dispatch({ type: 'waited' });
+    let next = dispatch({ type: 'saveDelayEnded' });
     while (next.status === 'saving') {
-      const type = await update(next.sending).then(
-        () => 'stored' as const,
-        () => 'refused' as const,
+      const type = await update(next.valueBeingSent).then(
+        () => 'saveSucceeded' as const,
+        () => 'saveFailed' as const,
       );
       next = dispatch({ type });
     }

@@ -62,7 +62,9 @@ function recordSaves({ holdFirst = false } = {}) {
   return { saves, release };
 }
 
-async function holdSaveOfOff(user: Awaited<ReturnType<typeof createTestUser>>) {
+async function turnOffAndHoldSave(
+  user: Awaited<ReturnType<typeof createTestUser>>,
+) {
   await renderFor(user);
   const { saves, release } = recordSaves({ holdFirst: true });
   fireEvent.click(await loadedToggle());
@@ -287,7 +289,7 @@ it('saves over a setting already saved', async () => {
 it('sends a later choice only after the save in flight', async () => {
   // Given a user whose save of off is in flight
   const clickingDuringSave = await createTestUser();
-  const { saves, release } = await holdSaveOfOff(clickingDuringSave);
+  const { saves, release } = await turnOffAndHoldSave(clickingDuringSave);
 
   // When they click on and off, then on, while it waits
   fireEvent.click(toggle());
@@ -307,7 +309,7 @@ it('sends a later choice only after the save in flight', async () => {
 it('keeps saying Saved after a click during a quick save', async () => {
   // Given a user whose save of off is in flight
   const clickingDuringSave = await createTestUser();
-  const { saves, release } = await holdSaveOfOff(clickingDuringSave);
+  const { saves, release } = await turnOffAndHoldSave(clickingDuringSave);
 
   // When they turn it back on just before the save returns
   fireEvent.click(toggle());
@@ -325,7 +327,7 @@ it('keeps saying Saved after a click during a quick save', async () => {
 it('shows what is stored after clicks during a save that fails', async () => {
   // Given a user whose save of off is in flight
   const clickingDuringFailure = await createTestUser();
-  const { saves, release } = await holdSaveOfOff(clickingDuringFailure);
+  const { saves, release } = await turnOffAndHoldSave(clickingDuringFailure);
 
   // When they click on and off before it fails
   fireEvent.click(toggle());

@@ -4,37 +4,43 @@ import type { SaveState } from '../../shared/SaveState/SaveState';
 type Chose = Extract<SaveEvent, { type: 'chose' }>;
 type Saving = Extract<SaveState, { status: 'saving' }>;
 
-function onChose(state: SaveState, { value, loaded }: Chose): SaveState {
+function stateAfterChoice(
+  state: SaveState,
+  { value, loadedValue }: Chose,
+): SaveState {
   // The save in flight picks up the new choice when it returns.
   if (state.status === 'saving') return { ...state, chosen: value };
-  const stored = state.status === 'untouched' ? loaded : state.stored;
-  return { status: 'waiting', chosen: value, stored };
+  const storedValue =
+    state.status === 'untouched' ? loadedValue : state.storedValue;
+  return { status: 'waiting', chosen: value, storedValue };
 }
 
-function saveOr(
-  settled: 'unchanged' | 'saved',
+function saveUnlessStored(
+  statusIfStored: 'unchanged' | 'saved',
   chosen: boolean,
-  stored: boolean,
+  storedValue: boolean,
 ): SaveState {
-  return chosen === stored
-    ? { status: settled, chosen, stored }
-    : { status: 'saving', chosen, stored, sending: chosen };
+  return chosen === storedValue
+    ? { status: statusIfStored, chosen, storedValue }
+    : { status: 'saving', chosen, storedValue, valueBeingSent: chosen };
 }
 
-function whileSaving(state: Saving, event: SaveEvent): SaveState {
-  const { chosen, stored, sending } = state;
-  if (event.type === 'stored') return saveOr('saved', chosen, sending);
-  if (event.type === 'refused') {
-    return { status: 'failed', chosen: stored, stored };
+function nextStateWhileSaving(state: Saving, event: SaveEvent): SaveState {
+  const { chosen, storedValue, valueBeingSent } = state;
+  if (event.type === 'saveSucceeded') {
+    return saveUnlessStored('saved', chosen, valueBeingSent);
+  }
+  if (event.type === 'saveFailed') {
+    return { status: 'failed', chosen: storedValue, storedValue };
   }
   return state;
 }
 
 export function nextSaveState(state: SaveState, event: SaveEvent): SaveState {
-  if (event.type === 'chose') return onChose(state, event);
-  if (state.status === 'saving') return whileSaving(state, event);
-  if (state.status === 'waiting' && event.type === 'waited') {
-    return saveOr('unchanged', state.chosen, state.stored);
+  if (event.type === 'chose') return stateAfterChoice(state, event);
+  if (state.status === 'saving') return nextStateWhileSaving(state, event);
+  if (state.status === 'waiting' && event.type === 'saveDelayEnded') {
+    return saveUnlessStored('unchanged', state.chosen, state.storedValue);
   }
   return state;
 }
