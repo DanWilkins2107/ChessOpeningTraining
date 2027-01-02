@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <button
+    class="edit-start-position-button"
+    type="button"
+  >
+    Edit start position
+    <svg
+      aria-hidden="true"
+      class="edit-start-position-chevron"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M6 9l6 6 6-6"
+      />
+    </svg>
+  </button>
+</div>
+`;

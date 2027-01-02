@@ -19,7 +19,7 @@ exports[`MoreSettingsDialog > matches snapshot 1`] = `
         Italian
       </h2>
       <div
-        class="more-settings-switches"
+        class="more-settings-rows"
       >
         <div
           class="training-switch"

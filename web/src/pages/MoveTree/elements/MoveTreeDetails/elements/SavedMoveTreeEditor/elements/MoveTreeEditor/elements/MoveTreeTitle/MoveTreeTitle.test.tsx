@@ -8,11 +8,19 @@ import { MoveTreeTitle } from './MoveTreeTitle';
 const titleMenu = () =>
   screen.getByRole('button', { name: 'More actions for Italian' });
 
+function openStartPosition() {
+  pickFromRowMenu('Italian', 'More settings');
+  fireEvent.click(screen.getByRole('button', { name: 'Edit start position' }));
+}
+
 function renderTitle() {
   const { element } = withDataRouter(
     <MoveTreeTitle
       id="e5f6"
       name="Italian"
+      side="white"
+      startFen={null}
+      canEditStartPosition
       stopCountingAsUnsaved={() => {}}
       refetch={() => Promise.resolve()}
     />,
@@ -47,5 +55,31 @@ it('keeps the tree open when deletion is cancelled', () => {
   expect(cancel).toHaveFocus();
   fireEvent.click(cancel);
   expect(screen.getByRole('heading', { name: 'Italian' })).toBeInTheDocument();
+  expect(titleMenu()).toHaveFocus();
+});
+
+it('edits the start position over the title, and refocuses the menu', () => {
+  renderTitle();
+  openStartPosition();
+  expect(
+    screen.getByRole('dialog', { name: 'Edit start position' }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(titleMenu()).toHaveFocus();
+});
+
+it('refocuses the menu after the settings, then the start position, close', () => {
+  renderTitle();
+
+  // Given the settings were opened and closed first
+  pickFromRowMenu('Italian', 'More settings');
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+  // When the start position edit is opened and cancelled
+  openStartPosition();
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  // Then the menu button has the focus again
   expect(titleMenu()).toHaveFocus();
 });

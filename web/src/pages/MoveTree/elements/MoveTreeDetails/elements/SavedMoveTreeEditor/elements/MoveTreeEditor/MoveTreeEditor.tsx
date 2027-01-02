@@ -78,6 +78,10 @@ export function MoveTreeEditor({
           <MoveTreeTitle
             id={id}
             name={name}
+            side={side}
+            startFen={startFen}
+            // TODO 4000520a 2027-02-25: set to true once the new start saves.
+            canEditStartPosition={false}
             refetch={refetch}
             stopCountingAsUnsaved={stopCountingAsUnsaved}
           />

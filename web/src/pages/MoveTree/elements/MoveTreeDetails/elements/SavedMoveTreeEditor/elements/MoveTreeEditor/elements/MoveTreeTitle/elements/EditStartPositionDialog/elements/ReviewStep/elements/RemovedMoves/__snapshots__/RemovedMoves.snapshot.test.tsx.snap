@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RemovedMoves > matches snapshot 1`] = `
+<div>
+  <div
+    class="removed-moves"
+  >
+    <p>
+      Lines with 
+      <strong>
+        1. e4
+      </strong>
+       can’t be played from the new position.
+    </p>
+    <ul
+      class="removed-moves-lines"
+    >
+      <li
+        class="removed-moves-line"
+      >
+        1. e4 e5
+      </li>
+      <li
+        class="removed-moves-line"
+      >
+        1. e4 c5
+      </li>
+    </ul>
+  </div>
+  <div
+    class="removed-moves"
+  >
+    <p>
+      Lines with 
+      <strong>
+        2. Nf3
+      </strong>
+       can’t be played from the new position.
+    </p>
+    <ul
+      class="removed-moves-lines"
+    >
+      <li
+        class="removed-moves-line"
+      >
+        1. d4 d5 2. Nf3
+      </li>
+    </ul>
+  </div>
+  <p>
+    This can’t be undone.
+  </p>
+</div>
+`;

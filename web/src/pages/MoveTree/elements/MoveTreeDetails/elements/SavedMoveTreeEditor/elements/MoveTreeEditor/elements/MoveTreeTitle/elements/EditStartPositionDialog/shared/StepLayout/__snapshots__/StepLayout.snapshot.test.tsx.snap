@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`StepLayout > matches snapshot 1`] = `
+<div>
+  <div
+    class="step-layout"
+  >
+    <div
+      class="step-layout-main"
+    >
+      <div>
+        <p
+          class="step-layout-tree"
+        >
+          Italian
+        </p>
+        <h2
+          class="step-layout-title"
+          id="title"
+        >
+          Edit
+        </h2>
+      </div>
+      Fields
+    </div>
+    <div
+      class="step-layout-board"
+    >
+      Board
+    </div>
+    <div
+      class="step-layout-footer"
+    >
+      Error
+      <div
+        class="step-layout-actions"
+      >
+        Actions
+      </div>
+    </div>
+  </div>
+</div>
+`;

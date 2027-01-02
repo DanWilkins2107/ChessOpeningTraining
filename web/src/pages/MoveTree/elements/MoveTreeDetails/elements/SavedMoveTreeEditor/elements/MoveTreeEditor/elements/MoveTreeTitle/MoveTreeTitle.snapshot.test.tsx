@@ -8,6 +8,9 @@ describe('MoveTreeTitle', () => {
       <MoveTreeTitle
         id="e5f6"
         name="Italian"
+        side="white"
+        startFen={null}
+        canEditStartPosition={false}
         stopCountingAsUnsaved={() => {}}
         refetch={() => Promise.resolve()}
       />,

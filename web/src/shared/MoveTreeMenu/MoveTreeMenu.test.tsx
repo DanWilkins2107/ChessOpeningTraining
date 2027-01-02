@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { pickFromRowMenu } from '../../tests-shared/pickFromRowMenu';
 import { MoveTreeMenu } from './MoveTreeMenu';
 
@@ -68,4 +68,29 @@ it('gives the focus back to its button each time the settings close', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(menuButton).toHaveFocus();
   }
+});
+
+it('offers to edit the start position only where that is allowed', () => {
+  const startEdit = vi.fn();
+  const menu = (canEditStartPosition?: boolean) => (
+    <MoveTreeMenu
+      name="Italian"
+      editJustClosed={false}
+      canEditStartPosition={canEditStartPosition}
+      startEdit={startEdit}
+    />
+  );
+
+  // Given a menu that isn't told it's allowed
+  const { rerender } = render(menu());
+  openSettings();
+  expect(screen.queryByText('Edit start position')).not.toBeInTheDocument();
+
+  // When it is allowed, and picked
+  rerender(menu(true));
+  fireEvent.click(screen.getByRole('button', { name: 'Edit start position' }));
+
+  // Then that edit starts, in place of the settings
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(startEdit).toHaveBeenLastCalledWith('start_position');
 });

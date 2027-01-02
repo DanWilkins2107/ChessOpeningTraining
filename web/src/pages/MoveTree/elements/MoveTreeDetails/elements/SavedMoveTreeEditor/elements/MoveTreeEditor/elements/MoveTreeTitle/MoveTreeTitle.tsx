@@ -1,13 +1,18 @@
 import { MoveTreeMenu } from '../../../../../../../../../../shared/MoveTreeMenu/MoveTreeMenu';
 import { useRowEdit } from '../../../../../../../../../../shared/useRowEdit/useRowEdit';
 import { RenameMoveTreeForm } from '../../../../../../../../../../shared/RenameMoveTreeForm/RenameMoveTreeForm';
+import type { Side } from '../../../../../../../../../../shared/Side/Side';
 import { DeleteOpenTree } from './elements/DeleteOpenTree/DeleteOpenTree';
+import { EditStartPositionDialog } from './elements/EditStartPositionDialog/EditStartPositionDialog';
 import { TitleName } from './elements/TitleName/TitleName';
 import './MoveTreeTitle.css';
 
 type MoveTreeTitleProps = {
   id: string;
   name: string;
+  side: Side;
+  startFen: string | null;
+  canEditStartPosition: boolean;
   stopCountingAsUnsaved: () => void;
   refetch: () => Promise<unknown>;
 };
@@ -15,6 +20,9 @@ type MoveTreeTitleProps = {
 export function MoveTreeTitle({
   id,
   name,
+  side,
+  startFen,
+  canEditStartPosition,
   refetch,
   stopCountingAsUnsaved,
 }: MoveTreeTitleProps) {
@@ -46,8 +54,17 @@ export function MoveTreeTitle({
       <MoveTreeMenu
         name={name}
         editJustClosed={editJustClosed}
+        canEditStartPosition={canEditStartPosition}
         startEdit={startEdit}
       />
+      {editing === 'start_position' && (
+        <EditStartPositionDialog
+          name={name}
+          side={side}
+          startFen={startFen}
+          onClose={closeEdit}
+        />
+      )}
     </div>
   );
 }

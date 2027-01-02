@@ -9,12 +9,14 @@ import type { RowEdit } from '../RowEdit/RowEdit';
 type MoveTreeMenuProps = {
   name: string;
   editJustClosed: boolean;
+  canEditStartPosition?: boolean;
   startEdit: (editing: RowEdit) => void;
 };
 
 export function MoveTreeMenu({
   name,
   editJustClosed,
+  canEditStartPosition = false,
   startEdit,
 }: MoveTreeMenuProps) {
   const [settingsDialog, setSettingsDialog] = useState<'open' | 'closed'>();
@@ -54,6 +56,16 @@ export function MoveTreeMenu({
           name={name}
           movesToTrain={movesToTrain}
           onMovesToTrainChange={setMovesToTrain}
+          onEditStartPosition={
+            canEditStartPosition
+              ? () => {
+                  // Not 'closed', so closing this edit counts as the last
+                  // thing closed.
+                  setSettingsDialog(undefined);
+                  startEdit('start_position');
+                }
+              : undefined
+          }
           onClose={() => setSettingsDialog('closed')}
         />
       )}

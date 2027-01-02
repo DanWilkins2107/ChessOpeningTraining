@@ -1,6 +1,7 @@
 import { useId, useRef } from 'react';
 import { Button } from '../../../Button/Button';
 import { Modal } from '../../../Modal/Modal';
+import { EditStartPositionButton } from './elements/EditStartPositionButton/EditStartPositionButton';
 import { TrainingSwitch } from './elements/TrainingSwitch/TrainingSwitch';
 import './MoreSettingsDialog.css';
 
@@ -10,6 +11,8 @@ type MoreSettingsDialogProps = {
   name: string;
   movesToTrain: MovesToTrain;
   onMovesToTrainChange: (movesToTrain: MovesToTrain) => void;
+  // Left out where the start position can't be edited.
+  onEditStartPosition?: () => void;
   onClose: () => void;
 };
 
@@ -17,6 +20,7 @@ export function MoreSettingsDialog({
   name,
   movesToTrain,
   onMovesToTrainChange,
+  onEditStartPosition,
   onClose,
 }: MoreSettingsDialogProps) {
   const titleId = useId();
@@ -27,7 +31,7 @@ export function MoreSettingsDialog({
       <h2 id={titleId} className="more-settings-title">
         More settings for {name}
       </h2>
-      <div className="more-settings-switches">
+      <div className="more-settings-rows">
         <TrainingSwitch
           label="Train your moves"
           checked={movesToTrain.yourMoves}
@@ -42,6 +46,9 @@ export function MoreSettingsDialog({
             onMovesToTrainChange({ ...movesToTrain, opponentsMoves })
           }
         />
+        {onEditStartPosition && (
+          <EditStartPositionButton onClick={onEditStartPosition} />
+        )}
       </div>
       <Button disabled={false} onClick={() => dialog.current?.close()}>
         Done
