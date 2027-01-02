@@ -1,14 +1,6 @@
 // Files that broke the rule before the gate existed. Never add to this list:
 // split a file, then delete its line.
 export const EXCLUDED_FILES = [
-  'supabase/emailTemplates/emailTemplates.ts',
-  'supabase/emailTemplates/renderTemplate.ts',
-  'supabase/functions/_shared/daySchema.ts',
-  'supabase/functions/start-daily-test/index.ts',
-  'supabase/functions/start-daily-test/pickTestExercises.ts',
-  'supabase/functions/start-daily-test/startOrResumeDailyTest.ts',
-  'supabase/functions/train-moves/trainMove.ts',
-  'supabase/functions/train-moves/trainingEvent.ts',
   'web/src/elements/combineMoveTrees/combineMoveTrees.ts',
   'web/src/elements/pickExercise/elements/nextPool/nextPool.ts',
   'web/src/elements/pickExercise/elements/weighExercises/elements/confidenceWeight/confidenceWeight.ts',

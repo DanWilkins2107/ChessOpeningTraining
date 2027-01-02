@@ -1,4 +1,4 @@
-const CONTENT_SLOT = '<!-- insert content here -->';
+import { CONTENT_SLOT } from './renderTemplate.constants.ts';
 
 export function renderTemplate(layout: string, body: string): string {
   const [before, after, ...extra] = layout.split(CONTENT_SLOT);

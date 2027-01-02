@@ -1,6 +1,6 @@
 import type { Exercise } from '../../../web/src/shared/Exercise/Exercise.ts';
-
-const LINES_PER_TEST = 10;
+import { LINES_PER_TEST } from './pickTestExercises.constants.ts';
+import { weightedShuffle } from './weightedShuffle.ts';
 
 export function pickTestExercises(
   exercises: Exercise[],
@@ -13,15 +13,3 @@ export function pickTestExercises(
     (_, index) => shuffled[index % shuffled.length],
   );
 }
-
-// Gives the same odds as drawing one at a time by weight, without putting any back (Efraimidis and Spirakis).
-const weightedShuffle = (exercises: Exercise[], random: () => number) =>
-  exercises
-    .map((exercise) => ({
-      exercise,
-      key: random() ** (1 / weightOf(exercise)),
-    }))
-    .sort((a, b) => b.key - a.key)
-    .map(({ exercise }) => exercise);
-
-const weightOf = ({ type }: Exercise) => (type === 'line' ? 2 : 1);
