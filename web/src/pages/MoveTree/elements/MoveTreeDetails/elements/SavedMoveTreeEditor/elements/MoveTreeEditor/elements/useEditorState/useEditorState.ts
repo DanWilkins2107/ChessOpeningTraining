@@ -1,26 +1,16 @@
 import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { z } from '../../../../../../../../../../z';
 import type { SavedMoves } from '../../../../shared/SavedMoves/SavedMoves';
 import type { EditNow } from '../../shared/EditNow/EditNow';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { MovesCap } from '../../shared/MovesCap/MovesCap';
-import type { NewTreeState } from '../../shared/NewTreeState/NewTreeState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { goToEnd } from '../../shared/goToEnd/goToEnd';
 import { brokenCap } from './elements/brokenCap/brokenCap';
 import { useAutosave } from './elements/useAutosave/useAutosave';
 import { useCurrentPosition } from './elements/useCurrentPosition/useCurrentPosition';
-
-const atStart = (tree: EditorState['tree']): EditorState => ({
-  tree,
-  path: [],
-  ply: 0,
-});
-
-const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
-  openAtLastMove: z.literal(true),
-});
+import { atStart } from './elements/atStart/atStart';
+import { newTreeStateSchema } from './elements/newTreeStateSchema/newTreeStateSchema';
 
 type ShownCapError = {
   // A new id for each error, so a repeat of the same cap can be told apart.

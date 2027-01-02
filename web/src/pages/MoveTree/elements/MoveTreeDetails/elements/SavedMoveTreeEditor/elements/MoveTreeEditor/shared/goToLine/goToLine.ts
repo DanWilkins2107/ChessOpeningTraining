@@ -1,7 +1,5 @@
 import type { EditorState } from '../EditorState/EditorState';
-
-const startsWith = (path: string[], line: string[]) =>
-  line.length <= path.length && line.every((san, i) => san === path[i]);
+import { startsWith } from './elements/startsWith/startsWith';
 
 export const goToLine = (state: EditorState, line: string[]): EditorState => ({
   ...state,

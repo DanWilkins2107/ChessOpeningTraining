@@ -1,19 +1,9 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuthenticatedUser } from '../../../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../../../../../../../supabase';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 import { MOVES_QUERY_KEY } from '../../shared/useMoves/useMoves.constants';
-
-async function saveMoves(id: string, { moves, version }: SavedMoves) {
-  const { data, error } = await supabase.rpc('save_moves', {
-    id,
-    moves,
-    moves_version: version,
-  });
-  if (error) throw error;
-  return data;
-}
+import { saveMoves } from './elements/saveMoves/saveMoves';
 
 export function useSaveMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;
