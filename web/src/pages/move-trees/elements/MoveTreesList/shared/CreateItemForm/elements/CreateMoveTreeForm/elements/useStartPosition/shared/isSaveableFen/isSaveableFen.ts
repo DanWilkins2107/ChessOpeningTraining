@@ -1,7 +1,5 @@
 import { Chess } from 'chess.ts';
-
-// The database stores move counters of up to 4 digits.
-const SHORT_COUNTERS = /\s\d{1,4}\s+\d{1,4}$/;
+import { SHORT_COUNTERS } from './isSaveableFen.constants';
 
 export function isSaveableFen(text: string): boolean {
   const fen = text.trim();
