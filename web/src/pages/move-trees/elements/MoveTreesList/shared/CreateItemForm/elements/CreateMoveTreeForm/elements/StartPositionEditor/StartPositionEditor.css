@@ -1,10 +1,11 @@
 .start-position-editor {
+  user-select: none;
+  -webkit-user-select: none;
   display: flex;
   flex-direction: column;
   gap: var(--gap-xs);
 }
 
-/* On a phone, the option picked just above already says it */
 .start-position-editor-title {
   position: absolute;
   width: 1px;
@@ -36,15 +37,32 @@
   cursor: pointer;
 }
 
-/* A panel of its own, with the pieces beside the board */
+.start-position-editor-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.start-position-editor-dragged {
+  position: fixed;
+  z-index: 3;
+  top: var(--drag-y);
+  left: var(--drag-x);
+  width: var(--size-2xl);
+  height: var(--size-2xl);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 @media (width >= 48rem) {
   .start-position-editor {
     display: grid;
     grid-template:
       'title actions' auto
-      'board palette' auto / minmax(0, 1fr) 6.75rem;
+      'board palette' auto
+      'rules rules' 1fr / minmax(0, 1fr) 6.75rem;
     gap: var(--gap-sm) var(--gap-md);
-    align-content: start;
+    container-type: inline-size;
     padding: var(--gap-md);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -78,5 +96,23 @@
 
   .start-position-editor-action {
     padding: 0;
+  }
+
+  .start-position-editor-rules {
+    grid-area: rules;
+    align-self: end;
+  }
+}
+
+@container (width >= 22rem) {
+  .start-position-editor-rules {
+    flex-direction: row;
+    gap: var(--gap-md);
+  }
+}
+
+@container (width >= 26rem) {
+  .start-position-editor-rules {
+    gap: var(--gap-xl);
   }
 }
