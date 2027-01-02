@@ -1,6 +1,7 @@
 import type { TreeDrag } from '../../../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../../../shared/TreeDrop/TreeDrop';
 import type { TreeRow } from '../../shared/TreeRow/TreeRow';
+import { folderOf } from './elements/folderOf/folderOf';
 
 export function dropAt(
   drag: TreeDrag,
@@ -18,5 +19,3 @@ export function dropAt(
     parentId: row.parentId,
   };
 }
-
-const folderOf = ({ kind, id }: TreeRow) => (kind === 'top_level' ? null : id);

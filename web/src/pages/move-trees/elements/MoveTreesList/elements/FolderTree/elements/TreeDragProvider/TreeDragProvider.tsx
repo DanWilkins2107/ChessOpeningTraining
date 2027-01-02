@@ -4,12 +4,11 @@ import type { TreeDrag } from '../../shared/TreeDrag/TreeDrag';
 import { TreeDragContext } from '../../shared/TreeDragContext/TreeDragContext';
 import type { TreeDragState } from '../../shared/TreeDragState/TreeDragState';
 import type { TreeDrop } from '../../shared/TreeDrop/TreeDrop';
-import type { TreeRow } from './shared/TreeRow/TreeRow';
 import { dropAt } from './elements/dropAt/dropAt';
+import { fadeOut } from './elements/fadeOut/fadeOut';
+import { pickUp } from './elements/pickUp/pickUp';
+import { rowAt } from './elements/rowAt/rowAt';
 import './TreeDragProvider.css';
-
-const GHOST = 'tree-drag-ghost';
-const GHOST_FADE_MS = 150;
 
 type Lift = {
   pointerId: number;
@@ -36,7 +35,9 @@ export function TreeDragProvider({
   useEffect(
     () => () => {
       delete document.body.dataset.treeDragging;
-      document.querySelectorAll(`.${GHOST}`).forEach((ghost) => ghost.remove());
+      document
+        .querySelectorAll('[data-tree-ghost]')
+        .forEach((ghost) => ghost.remove());
     },
     // Stryker disable next-line ArrayDeclaration: any constant dependency runs this once.
     [],
@@ -115,47 +116,4 @@ export function TreeDragProvider({
       </div>
     </TreeDragContext.Provider>
   );
-}
-
-function pickUp(event: PointerEvent<HTMLElement>) {
-  const handle = event.currentTarget;
-  const row = handle.closest<HTMLElement>('[data-tree-row]') ?? handle;
-  const rect = row.getBoundingClientRect();
-  // as-reason: cloneNode is typed as Node, but a clone of an element is one.
-  const ghost = row.cloneNode(true) as HTMLElement;
-  // The ghost is no row, so it is never a drop target or slid into place.
-  delete ghost.dataset.treeRow;
-  ghost.dataset.treeGhost = '';
-  ghost.classList.add(GHOST);
-  ghost.style.width = `${rect.width}px`;
-  ghost.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
-  document.body.append(ghost);
-  return { ghost, left: rect.left, grabY: event.clientY - rect.top };
-}
-
-function rowAt(x: number, y: number, drag: TreeDrag) {
-  const element = document
-    .elementFromPoint(x, y)
-    ?.closest<HTMLElement>('[data-tree-row]');
-  if (!element) return null;
-  const rect = element.getBoundingClientRect();
-  return {
-    row: readRow(element),
-    upperHalf: y < rect.top + rect.height / 2,
-    // A folder can't land among its own contents.
-    inDragged: element.closest(`[data-tree-folder="${drag.id}"]`) !== null,
-  };
-}
-
-const readRow = ({ dataset }: HTMLElement): TreeRow => ({
-  // as-reason: rows only ever write a TreeRow kind into data-tree-row.
-  kind: dataset.treeRow as TreeRow['kind'],
-  id: String(dataset.treeId),
-  parentId: dataset.treeParent ?? null,
-});
-
-function fadeOut(ghost: HTMLElement) {
-  ghost
-    .animate([{ opacity: 0 }], { duration: GHOST_FADE_MS })
-    .finished.then(() => ghost.remove());
 }

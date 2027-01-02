@@ -2,14 +2,9 @@ import { useLayoutEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../../../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import type { MoveTreeFolder } from '../../../../../../../../shared/MoveTreeFolder/MoveTreeFolder';
 import type { MoveTreeSummary } from '../../../../../../../../shared/MoveTreeSummary/MoveTreeSummary';
-
-const ROWS = '[data-tree-row="folder"], [data-tree-row="move_tree"]';
-const SLIDE = { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
-
-const keyOf = ({ dataset }: HTMLElement) =>
-  `${dataset.treeRow}:${dataset.treeId}`;
-
-const treeRows = () => [...document.querySelectorAll<HTMLElement>(ROWS)];
+import { keyOf } from './elements/keyOf/keyOf';
+import { slide } from './elements/slide/slide';
+import { treeRows } from './elements/treeRows/treeRows';
 
 export function useFlip(
   folders: MoveTreeFolder[],
@@ -30,16 +25,4 @@ export function useFlip(
       treeRows().map((row) => [keyOf(row), row.getBoundingClientRect()]),
     );
   };
-}
-
-function slide(row: HTMLElement, from: DOMRect | undefined) {
-  if (from === undefined) return;
-  const to = row.getBoundingClientRect();
-  const dx = from.left - to.left;
-  const dy = from.top - to.top;
-  if (dx === 0 && dy === 0) return;
-  row.animate(
-    [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
-    SLIDE,
-  );
 }

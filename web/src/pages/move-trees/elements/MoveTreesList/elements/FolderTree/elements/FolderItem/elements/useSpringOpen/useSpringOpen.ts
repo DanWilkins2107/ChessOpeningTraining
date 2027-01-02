@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useTreeDrag } from '../../../../shared/useTreeDrag/useTreeDrag';
-
-const SPRING_OPEN_MS = 600;
+import { SPRING_OPEN_MS } from './useSpringOpen.constants';
 
 export function useSpringOpen(
   folderId: string,
