@@ -1,4 +1,5 @@
 import type { TreeDrop } from '../../../../../../shared/TreeDrop/TreeDrop';
+import { insertionIndex } from './elements/insertionIndex/insertionIndex';
 
 type Item = { id: string };
 
@@ -25,21 +26,4 @@ export function placeItem<T extends Item>(
   const position = siblingsOf(placed).indexOf(moved);
   const unchanged = siblingsOf(items).indexOf(item) === position;
   return unchanged ? null : { items: placed, position };
-}
-
-function insertionIndex<T extends Item>(
-  rest: T[],
-  drop: TreeDrop,
-  parentOf: (item: T) => string | null,
-): number {
-  if (drop.mode === 'into') {
-    return rest.reduce(
-      (after, candidate, index) =>
-        parentOf(candidate) === drop.parentId ? index + 1 : after,
-      0,
-    );
-  }
-  const target = rest.findIndex((candidate) => candidate.id === drop.targetId);
-  if (target === -1) return -1;
-  return drop.mode === 'before' ? target : target + 1;
 }

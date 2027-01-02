@@ -2,50 +2,26 @@ import type { PostgrestError } from '@supabase/supabase-js';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { useAuthenticatedUser } from '../../../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
-import { supabase } from '../../../../../../../../supabase';
-import type { SavedMoveTrees } from '../../../../../../../../shared/SavedMoveTrees/SavedMoveTrees';
 import type { TreeDrag } from '../../shared/TreeDrag/TreeDrag';
 import type { TreeDrop } from '../../shared/TreeDrop/TreeDrop';
 import { rearrangeFolderTree } from './elements/rearrangeFolderTree/rearrangeFolderTree';
 import { useSavedMoveTrees } from '../../../../../../../../shared/useSavedMoveTrees/useSavedMoveTrees';
 import { SAVED_MOVE_TREES_QUERY_KEY } from '../../../../../../../../shared/useSavedMoveTrees/useSavedMoveTrees.constants';
+import { saveFolderTreeMove } from './elements/saveFolderTreeMove/saveFolderTreeMove';
+import type { FolderTreeMoveToSave } from './shared/FolderTreeMoveToSave/FolderTreeMoveToSave';
 import { MOVE_FOLDER_TREE_ITEM } from './useMoveFolderTreeItem.constants';
-
-type SavedMove = {
-  drag: TreeDrag;
-  parentId: string | null;
-  position: number;
-  previous: SavedMoveTrees;
-  failureBefore: PostgrestError | null;
-};
-
-const mutationKey = [MOVE_FOLDER_TREE_ITEM];
-
-async function saveMove({ drag, parentId, position }: SavedMove) {
-  // as-reason: null means the top level, but the generated types never mark a
-  // function's arguments nullable.
-  const parent = parentId as string;
-  const { error } =
-    drag.kind === 'folder'
-      ? await supabase.rpc('move_folder', {
-          id: drag.id,
-          parent_id: parent,
-          position,
-        })
-      : await supabase.rpc('move_move_tree', {
-          id: drag.id,
-          folder_id: parent,
-          position,
-        });
-  if (error) throw error;
-}
 
 export function useMoveFolderTreeItem(beforeMove: () => void) {
   const queryClient = useQueryClient();
+  const mutationKey = [MOVE_FOLDER_TREE_ITEM];
   const queryKey = [SAVED_MOVE_TREES_QUERY_KEY, useAuthenticatedUser().id];
   const { folders, move_trees } = useSavedMoveTrees();
   const lastFailure = useRef<PostgrestError | null>(null);
-  const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
+  const { mutate, isError } = useMutation<
+    void,
+    PostgrestError,
+    FolderTreeMoveToSave
+  >({
     mutationKey,
     // One at a time: each position counts on the moves before it being saved.
     scope: { id: MOVE_FOLDER_TREE_ITEM },
@@ -54,7 +30,7 @@ export function useMoveFolderTreeItem(beforeMove: () => void) {
       // saved, so it fails too.
       const failure = lastFailure.current;
       if (failure !== move.failureBefore) throw failure;
-      await saveMove(move);
+      await saveFolderTreeMove(move);
     },
     onError: (error, { previous }) => {
       // The first failure already put the order back for those behind it.
