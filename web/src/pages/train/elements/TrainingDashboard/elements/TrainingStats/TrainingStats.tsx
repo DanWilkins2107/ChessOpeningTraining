@@ -35,7 +35,6 @@ const STATS: {
 ];
 
 type TrainingStatsProps = {
-  // null: still loading.
   history: TrainingHistory | null;
 };
 

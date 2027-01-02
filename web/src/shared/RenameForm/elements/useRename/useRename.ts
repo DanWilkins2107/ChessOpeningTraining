@@ -14,8 +14,6 @@ export function useRename(
         .eq('id', id);
       if (error) throw error;
     },
-    // Here, not on the mutate call, so it still runs if the form closes before
-    // the save finishes.
     onSuccess: onRenamed,
   });
 

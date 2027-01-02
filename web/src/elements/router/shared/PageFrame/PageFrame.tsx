@@ -5,7 +5,6 @@ import './PageFrame.css';
 
 type PageFrameProps = {
   nav?: ReactNode;
-  // Makes the app name reload the whole app, for when it has crashed.
   reloadDocument?: boolean;
   children: ReactNode;
 };

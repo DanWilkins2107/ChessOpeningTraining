@@ -6,7 +6,6 @@ import { useStartSessionLoads } from './elements/useStartSessionLoads/useStartSe
 import { TrainSessionLoading } from './shared/TrainSessionLoading/TrainSessionLoading';
 
 export function TrainSession() {
-  // Outside the boundaries, which hold nothing while they load.
   useStartSessionLoads();
   return (
     <BoardSettingsBoundary Loading={TrainSessionLoading}>

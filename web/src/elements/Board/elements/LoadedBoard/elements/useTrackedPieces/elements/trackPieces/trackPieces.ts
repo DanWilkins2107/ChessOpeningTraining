@@ -25,7 +25,5 @@ export function trackPieces(
       piece,
     }));
 
-  // Ascending id keeps the render order fixed, so a slide in flight is never
-  // interrupted by React moving the image to a new place in the DOM.
   return [...stayed, ...arrived].sort((left, right) => left.id - right.id);
 }

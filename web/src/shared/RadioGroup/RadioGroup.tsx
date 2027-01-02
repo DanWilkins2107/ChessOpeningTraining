@@ -7,7 +7,6 @@ type RadioGroupProps<Value extends string> = {
   options: { value: Value; label: string }[];
   value?: Value;
   disabled?: boolean;
-  /** Focuses the first option when the group appears. */
   autoFocus?: boolean;
   onChange: (value: Value) => void;
   children?: ReactNode;

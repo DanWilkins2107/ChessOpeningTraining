@@ -18,7 +18,6 @@ export async function startOrResumeDailyTest(
   const lines = await generateLines(callerClient);
   if (lines.length === 0) return null;
 
-  // Another tab may have saved one since. The first saved stands.
   await admin
     .from('daily_tests')
     .upsert(

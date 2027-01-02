@@ -14,7 +14,6 @@ type ExercisePromptProps = {
   results: TrainedMove[];
   moves: string[];
   state: 'asking' | 'paused' | 'complete';
-  /** On the last answer. Without any, the prompt asks for a move. */
   feedback: LineFeedbackProps | undefined;
   onShowMove: () => void;
   onNext: () => void;
@@ -47,7 +46,6 @@ export function ExercisePrompt({
         <FoundMoves results={results} left={play.toPlay.length} />
       )}
       <LineFeedback tone={message.tone} text={message.text} />
-      {/* React keeps the same button element, and so its keyboard focus. */}
       {complete ? (
         <Button disabled={false} onClick={onNext}>
           Next exercise

@@ -17,11 +17,9 @@ const SQUARES = RANKS.flatMap((rank) =>
 
 type MiniBoardProps = {
   tree: ReadyMadeMoveTree;
-  // How far into the main line to go. Left out, it goes to the end.
   movesShown?: number;
 };
 
-/** A picture of a position on a tree's main line. */
 export function MiniBoard({ tree, movesShown }: MiniBoardProps) {
   const placement = readPlacement(
     linePosition(mainLine(tree.moves).slice(0, movesShown), tree.startFen)

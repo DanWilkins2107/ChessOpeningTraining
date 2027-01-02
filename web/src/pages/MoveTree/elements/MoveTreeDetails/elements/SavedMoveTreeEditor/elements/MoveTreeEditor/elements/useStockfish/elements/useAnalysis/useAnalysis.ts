@@ -3,7 +3,6 @@ import type { EngineSearch } from '../../shared/EngineSearch/EngineSearch';
 import type { UciLine } from '../../shared/UciLine/UciLine';
 import { startStockfish } from './elements/startStockfish/startStockfish';
 
-// Runs Stockfish while it is on, and gives what it has found for the search.
 export function useAnalysis(on: boolean, search: EngineSearch | null) {
   const [latestResult, setLatestResult] = useState<{
     search: EngineSearch;

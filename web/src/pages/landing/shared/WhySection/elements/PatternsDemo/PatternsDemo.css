@@ -4,7 +4,7 @@
   margin: 0;
 }
 
-.patterns-demo .board {
+.patterns-demo > div {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-raised);
 }

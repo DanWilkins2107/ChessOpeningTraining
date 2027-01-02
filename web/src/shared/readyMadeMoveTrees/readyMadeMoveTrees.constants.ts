@@ -11,31 +11,16 @@ export const RATING_LEVELS = [
 
 export type RatingLevel = (typeof RATING_LEVELS)[number];
 
-// Write moves as PGN, which also pastes into any chess site. Sidelines go in
-// brackets after the move they replace, and a comment right after its move:
-//   {
-//     id: 'italian',
-//     name: 'Italian Game',
-//     side: Side.White,
-//     levels: ['under_800'],
-//     moves: parsePgn(`
-//       1. e4 {Takes the centre} e5 (1... c5 2. Nf3) 2. Nf3 Nc6 3. Bc4
-//     `),
-//   }
-// readyMadeMoveTreesGate checks every move is legal.
 export type ReadyMadeMoveTree = {
-  // Names the tree in the URL.
   id: string;
   name: string;
   side: Side;
   levels: RatingLevel[];
-  // Only for trees that don't begin at the normal start, such as endgames.
   startFen?: string;
   moves: MoveNode[];
 };
 
 // TODO 50b2aef3 2027-02-25: replace these placeholders with the real openings.
-// Every level gets a White opening, a Black opening and an endgame.
 export const OPENINGS: ReadyMadeMoveTree[] = [
   {
     id: 'queens_gambit',
@@ -114,7 +99,6 @@ export const ENDGAMES: ReadyMadeMoveTree[] = [
     id: 'queen_v_pawn',
     name: 'Queen v Pawn about to promote',
     side: Side.White,
-    // Not offered at any level yet.
     levels: [],
     startFen: '8/Q7/8/6K1/8/8/2k1p3/8 w - - 0 1',
     moves: parsePgn(`

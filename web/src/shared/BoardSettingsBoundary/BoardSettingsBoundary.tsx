@@ -16,7 +16,6 @@ export function BoardSettingsBoundary({
 }: BoardSettingsBoundaryProps) {
   return (
     <ProfileSettingsBoundary Loading={Loading} LoadError={LoadError}>
-      {/* Beside the children, not around them, so both load at once. */}
       <BoardSettingsLoader />
       {children}
     </ProfileSettingsBoundary>

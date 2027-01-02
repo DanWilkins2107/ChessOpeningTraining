@@ -38,7 +38,6 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
   }
 
   function tapTool(next: SetupTool) {
-    // The bin removes a piece already selected, rather than turning on.
     if (next === 'bin' && selected) {
       applyTool(next, selected);
       return;

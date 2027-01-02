@@ -15,7 +15,6 @@ export function LeaveGuard({ isUnsaved, saveNow }: LeaveGuardProps) {
     const warnAndSave = (event: BeforeUnloadEvent) => {
       if (!isUnsaved()) return;
       event.preventDefault();
-      // Often saved by the time the browser's own question is answered.
       void saveNow();
     };
     window.addEventListener('beforeunload', warnAndSave);

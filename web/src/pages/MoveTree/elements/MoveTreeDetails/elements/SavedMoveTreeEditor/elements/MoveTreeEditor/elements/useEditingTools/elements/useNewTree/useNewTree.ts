@@ -19,6 +19,5 @@ export function useNewTree(state: EditorState, editNow: EditNow) {
         ),
       ),
   };
-  // Removing the line can empty the tree, and the dialog has to stay open.
   return { newTreeDialog, showMoves: state.tree.length > 0 || open };
 }

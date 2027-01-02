@@ -9,7 +9,6 @@ const TONE_CLASS = {
 export type HomeCardFrameProps = {
   tone: keyof typeof TONE_CLASS;
   heading: string;
-  // Drawn large and faded in the corner. It should fill the box it's given.
   watermark?: ReactNode;
   children?: ReactNode;
 };

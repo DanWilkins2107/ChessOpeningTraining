@@ -39,6 +39,5 @@ function questionWeight(type: Exercise['type'], moveIndex: number): number {
 const totalWeight = (questions: Question[]) =>
   questions.reduce((total, { weight }) => total + weight, 0);
 
-// Adding decimal weights can leave a perfect test at 99.99999999999999.
 const floorPercent = (percent: number) =>
   Math.floor(Number(percent.toFixed(6)));

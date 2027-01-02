@@ -10,7 +10,6 @@ import { statusText } from './elements/statusText/statusText';
 import './DailyTestCard.css';
 
 type DailyTestCardProps = {
-  // null: still loading.
   test: DailyTestState | null;
 };
 

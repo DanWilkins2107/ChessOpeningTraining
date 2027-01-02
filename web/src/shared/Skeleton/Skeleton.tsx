@@ -7,7 +7,6 @@ const TONE_CLASS = {
 
 type SkeletonProps = {
   tone?: keyof typeof TONE_CLASS;
-  /** Sets the size and shape. */
   className: string;
 };
 

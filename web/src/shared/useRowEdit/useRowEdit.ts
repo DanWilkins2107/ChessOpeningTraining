@@ -10,7 +10,6 @@ export function useRowEdit() {
 
   return {
     editing,
-    // Until a naming row next opens or closes.
     editJustClosed,
     startEdit: (editing: RowEdit) =>
       setState({ editing, editJustClosed: false }),

@@ -14,8 +14,6 @@ export function TrainingExercises() {
     () => combineMoveTrees(chosenTrees),
     [chosenTrees],
   );
-  // The page fetched these when it opened. Without this, slow trees would make
-  // them download a second time.
   const confidences = useConfidences({ refetchOnMount: false });
   const { trees, exercises } = useExercises(combinedTrees, confidences);
   const { trainMove, outOfSync } = useTrainMove(chosenTrees);

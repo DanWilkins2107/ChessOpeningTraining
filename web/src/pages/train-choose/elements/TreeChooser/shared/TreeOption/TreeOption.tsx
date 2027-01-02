@@ -16,7 +16,6 @@ export function TreeOption({
   chosen: ReadonlySet<string>;
   onToggle: (moveTrees: MoveTreeSummary[]) => void;
 }) {
-  // Undefined for a tree added since the moves loaded.
   const percent = learnedPercents.get(moveTree.id);
   return (
     <li>

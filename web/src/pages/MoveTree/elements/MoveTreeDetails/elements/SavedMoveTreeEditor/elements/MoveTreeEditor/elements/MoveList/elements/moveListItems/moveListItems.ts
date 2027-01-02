@@ -2,8 +2,6 @@ import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNo
 import { firstPly } from '../../../../shared/firstPly/firstPly';
 import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
 
-// label names the move with its number, "2. Nf3" or "1... c5", for screen
-// readers.
 type ListedMove = {
   san: string;
   line: string[];
@@ -31,9 +29,7 @@ type MoveListItem =
   | { kind: 'rows'; items: MoveListItem[] }
   | { kind: 'inline'; tokens: InlineToken[] };
 
-// Sidelines nested deeper than this are written inline, as PGN text, so they
-// don't indent off the side of the panel.
-const ROW_DEPTH = 3;
+const MAX_ROW_DEPTH = 3;
 
 const isWhite = (ply: number) => ply % 2 === 0;
 const moveNumber = (ply: number) => Math.floor(ply / 2) + 1;
@@ -88,7 +84,7 @@ function sideline(
   ply: number,
   depth: number,
 ): MoveListItem {
-  return depth > ROW_DEPTH
+  return depth > MAX_ROW_DEPTH
     ? { kind: 'inline', tokens: inlineTokens(nodes, line, ply) }
     : { kind: 'rows', items: lineRows(nodes, line, ply, depth) };
 }
@@ -112,8 +108,6 @@ function lineRows(
         ...rowAwaitingBlack,
         black: move,
       };
-  // Where the line branches, or the move has a comment, the row ends early and
-  // what it carries goes underneath.
   const commentsAndSidelines = [
     ...commentOn(move),
     ...sides.map((side) => sideline([side], line, ply, depth + 1)),

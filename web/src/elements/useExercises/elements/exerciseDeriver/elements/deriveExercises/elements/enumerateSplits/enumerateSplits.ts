@@ -10,7 +10,6 @@ export const enumerateSplits = (
   tree: MoveNode[],
   startFen: string,
 ): Exercise[] => {
-  // From the normal start, White's first moves aren't a split for Black. From a custom start, the opponent's are.
   const splitsAtStart = startFen !== normaliseStartFen();
   return branchingPaths(tree)
     .filter((path) => path.length > 0 || splitsAtStart)

@@ -18,7 +18,6 @@ export function TestComplete() {
   useEffect(() => dialog.current?.showModal(), []);
 
   const exit = () =>
-    // Only a link within the app is sure to have a page of ours to go back to.
     arrivedBy === NavigationType.Push
       ? navigate(-1)
       : navigate(MOVE_TREES_ROUTE_PATH);
@@ -29,7 +28,6 @@ export function TestComplete() {
       className="test-complete"
       aria-labelledby="test-complete-heading"
       aria-describedby="test-complete-detail"
-      // Escape. Closing the dialog alone would leave a dead board.
       onCancel={(event) => {
         event.preventDefault();
         void exit();

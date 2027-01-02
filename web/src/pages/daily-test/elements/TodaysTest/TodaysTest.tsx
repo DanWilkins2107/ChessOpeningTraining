@@ -7,10 +7,9 @@ import { useSaveProgress } from './elements/useSaveProgress/useSaveProgress';
 import { useTodaysTest } from './elements/useTodaysTest/useTodaysTest';
 
 export function TodaysTest() {
-  // Kept from opening, so playing past midnight stays on the same test.
-  const [day] = useState(() => localDay(new Date()));
-  const test = useTodaysTest(day);
-  const { save, saveFailure } = useSaveProgress(day);
+  const [dayOpened] = useState(() => localDay(new Date()));
+  const test = useTodaysTest(dayOpened);
+  const { save, saveFailure } = useSaveProgress(dayOpened);
 
   if (test === undefined) return <DailyTestLoading />;
   if (test === null) return <NothingToTest />;

@@ -2,7 +2,6 @@ import type { ExercisePlay } from '../../../../../../../../../../shared/Exercise
 import type { TrainedMove } from '../../../../../../../../../../shared/TrainedMove/TrainedMove';
 import type { SavedProgress } from '../../../../../../shared/SavedProgress/SavedProgress';
 
-// scored is the questions the answer settled: none for a wrong guess.
 export function recordAnswer(
   { line_index, results }: SavedProgress,
   playAfterAnswer: ExercisePlay,
@@ -14,7 +13,6 @@ export function recordAnswer(
   };
   const correctMoves = [
     ...currentLineResult.correctMoves,
-    // A scored path ends with the move asked.
     ...scored.map(({ path }) => path.at(-1)!),
   ];
   const outcomes = [

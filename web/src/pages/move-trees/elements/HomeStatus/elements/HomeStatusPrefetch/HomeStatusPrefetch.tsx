@@ -8,7 +8,6 @@ import { trainingProgressQuery } from '../../shared/trainingProgressQuery/traini
 export function HomeStatusPrefetch({ children }: { children: ReactNode }) {
   const userId = useAuthenticatedUser().id;
   const today = localDay(new Date());
-  // Both fetches start before the card suspends, so they run in parallel.
   usePrefetchQuery(trainingProgressQuery(userId, today));
   usePrefetchQuery(dailyTestQuery(userId, today));
   return children;

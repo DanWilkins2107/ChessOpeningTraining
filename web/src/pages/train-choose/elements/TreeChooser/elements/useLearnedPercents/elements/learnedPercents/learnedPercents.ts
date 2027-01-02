@@ -9,7 +9,6 @@ export function learnedPercents(
   moveTrees: ChosenMoveTree[],
   confidences: Confidence[],
 ): LearnedPercents {
-  // Each tree is combined on its own, so they stay apart and in order.
   const treesWithConfidences = confidenceAttacher(
     moveTrees.flatMap((moveTree) => combineMoveTrees([moveTree])),
   )(confidences);

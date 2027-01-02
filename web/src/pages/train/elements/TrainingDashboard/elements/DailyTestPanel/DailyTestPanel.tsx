@@ -6,7 +6,6 @@ import { DAILY_TEST_ROUTE_PATH } from '../../../../../daily-test/router.constant
 import './DailyTestPanel.css';
 
 type DailyTestPanelProps = {
-  // null: still loading.
   test: DailyTestState | null;
 };
 

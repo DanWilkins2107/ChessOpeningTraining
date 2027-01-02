@@ -32,7 +32,6 @@ export function CreateMoveTreeForm({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const dialog = event.currentTarget.closest('dialog')!;
-    // Any error is on the page before the focus or scroll, so it's in view.
     if (!flushSync(startPosition.checkCanStart)) {
       if (settingUpPosition) dialog.scrollTop = dialog.scrollHeight;
       else fenInput.current?.focus();

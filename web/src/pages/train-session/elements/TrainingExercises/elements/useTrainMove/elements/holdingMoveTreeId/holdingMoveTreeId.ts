@@ -13,7 +13,6 @@ export function holdingMoveTreeId(
       normaliseStartFen(candidate.startFen) === startFen &&
       holds(candidate.moves, path),
   );
-  // Combined trees only merge moves with the same start and path, so at least one tree holds the whole path.
   if (!tree) throw new Error(`No ${side} move tree holds ${path.join(' ')}`);
   return tree.id;
 }

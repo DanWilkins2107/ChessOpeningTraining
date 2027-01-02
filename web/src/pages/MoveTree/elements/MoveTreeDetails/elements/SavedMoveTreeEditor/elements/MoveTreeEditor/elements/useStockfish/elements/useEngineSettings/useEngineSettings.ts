@@ -6,7 +6,6 @@ import type { EngineSettings } from '../../../../shared/EngineSettings/EngineSet
 const STORAGE_KEY = 'engine_settings';
 const DEFAULTS = { lines: 3, maxDepth: 30, memoryMb: 64 };
 
-// Leaves out the on/off switch, so the engine always starts off.
 const savedSchema = z
   .object({
     lines: z.literal(engineSettingOptions.lines).catch(DEFAULTS.lines),
@@ -35,7 +34,6 @@ function loadSettings() {
       JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'),
     );
   } catch {
-    // Not JSON, or the browser blocks storage.
     return DEFAULTS;
   }
 }
@@ -45,6 +43,6 @@ function saveSettings(changes: Partial<EngineSettings>) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
-    // Storage is blocked or full: the settings last until the page closes.
+    return;
   }
 }

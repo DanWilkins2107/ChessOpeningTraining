@@ -8,8 +8,6 @@ export async function fetchLastTrainingDay(today: string) {
     await supabase
       .from('training_days')
       .select('day, moves_trained')
-      // A later day can exist when the user trained in a timezone ahead of
-      // this one.
       .lte('day', today)
       .order('day', { ascending: false })
       .limit(1)

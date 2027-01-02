@@ -5,8 +5,7 @@ import './CastlingPicker.css';
 
 type CastlingPickerProps = {
   fen: string;
-  // The castling allowed, as FEN letters.
-  onChange: (castling: string[]) => void;
+  onChange: (castlingFenLetters: string[]) => void;
 };
 
 export function CastlingPicker({ fen, onChange }: CastlingPickerProps) {

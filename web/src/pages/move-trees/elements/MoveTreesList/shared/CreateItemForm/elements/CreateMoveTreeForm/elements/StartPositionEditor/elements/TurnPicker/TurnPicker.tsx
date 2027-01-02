@@ -4,7 +4,6 @@ import { TURNS } from './TurnPicker.constants';
 import './TurnPicker.css';
 
 type TurnPickerProps = {
-  // As in a FEN: 'w' or 'b'.
   turn: string;
   onChange: (turn: string) => void;
 };

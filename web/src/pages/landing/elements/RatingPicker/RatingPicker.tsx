@@ -41,7 +41,6 @@ export function RatingPicker({ picked, onPick }: RatingPickerProps) {
               to={ROOT_ROUTE_PATH}
               className="rating-picker-clear"
               aria-label="Clear your rating"
-              // Clearing removes this link, which would drop keyboard focus.
               onClick={() => oval.current?.focus({ preventScroll: true })}
             >
               ✕

@@ -3,7 +3,6 @@ import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTr
 import { MiniBoard } from '../../../../shared/MiniBoard/MiniBoard';
 import './TreeCard.css';
 
-// Far enough in to tell one opening from another.
 const OPENING_MOVES_SHOWN = 5;
 
 type TreeCardProps = {

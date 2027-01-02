@@ -11,7 +11,6 @@ export function FeedbackSent({ onSuggestAnother }: FeedbackSentProps) {
         Thanks, your suggestion has been sent. We really appreciate you taking
         the time to help make ChessTrees better.
       </SuccessMessage>
-      {/* Takes the focus the send button had. */}
       <Button
         variant="secondary"
         disabled={false}

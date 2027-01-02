@@ -31,8 +31,6 @@ export function DeleteAccountForm() {
     event.preventDefault();
     setPending(true);
     const { data } = await supabase.auth.getSession();
-    // Signing in again stamps the session with a fresh password entry, which
-    // delete_own_account requires.
     const confirmed = await supabase.auth.signInWithPassword({
       email: data.session!.user.email!,
       password,
@@ -42,13 +40,10 @@ export function DeleteAccountForm() {
     const deleted = await supabase.rpc('delete_own_account');
     if (deleted.error) return fail(deleted.error);
 
-    // Leaving first, as Sign out does, so ProtectedLayout's redirect can't win.
-    // flushSync, or signing out can overtake the sign-in page's render.
     await navigate(
       `${SIGN_IN_ROUTE_PATH}?${SIGNED_OUT_PARAM}=${SIGNED_OUT_ACCOUNT_DELETED}`,
       { replace: true, flushSync: true },
     );
-    // The account's sessions went with it, so no scope is needed, unlike Sign out.
     await supabase.auth.signOut();
   }
 

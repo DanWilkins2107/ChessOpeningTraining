@@ -19,11 +19,9 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
   async function trainMove(move: TrainedMove) {
     const moveTreeId = holdingMoveTreeId(trees, move);
     const event = trainingEvent(move, moveTreeId, localDay(new Date()));
-    // Awaited last, so nothing on screen waits on the network. A failed send only loses this move's result.
     const sent = sendTrainingEvent(event);
 
     const queryKey = [CONFIDENCES_QUERY_KEY, userId];
-    // A refetch already under way could land without this event and undo it.
     await queryClient.cancelQueries({ queryKey });
     queryClient.setQueryData<Confidence[]>(
       queryKey,
@@ -31,7 +29,6 @@ export function useTrainMove(trees: ChosenMoveTree[]) {
     );
 
     if ((await sent) === 'moveNotFound') {
-      // The server's copy of the tree changed, e.g. on another device. This stays on: the page should stop training.
       setOutOfSync(true);
       await queryClient.invalidateQueries();
     }

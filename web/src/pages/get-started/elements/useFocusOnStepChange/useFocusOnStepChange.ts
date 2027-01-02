@@ -5,7 +5,6 @@ export function useFocusOnStepChange(step: StepId) {
   const target = useRef<HTMLElement>(null);
   const shownStep = useRef(step);
 
-  // Changing step takes the pressed button away, dropping its focus to the body.
   useEffect(() => {
     if (shownStep.current === step) return;
     shownStep.current = step;

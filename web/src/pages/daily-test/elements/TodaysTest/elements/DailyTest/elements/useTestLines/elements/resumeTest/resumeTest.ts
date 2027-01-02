@@ -14,7 +14,6 @@ export function resumeTest({ lines, line_index, results }: StartedTest): {
     results.at(currentLineIndex),
   );
   if (line_index < lines.length) return { play };
-  // Already finished: the final position, as it was left behind the completion dialog.
   return {
     play,
     heldMoves: play.done.at(-1),

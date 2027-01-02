@@ -14,7 +14,6 @@ type FolderEditorProps = {
   expanded: boolean;
   onRenamedOrDeleted: () => Promise<unknown>;
   onClose: () => void;
-  // The folder's row, shown when it isn't being edited.
   children: ReactNode;
 };
 
@@ -45,7 +44,7 @@ export function FolderEditor({
         table="folders"
         id={id}
         name={name}
-        contents={describeFolderContents(id, folders, moveTrees)}
+        folderContents={describeFolderContents(id, folders, moveTrees)}
         onDeleted={onRenamedOrDeleted}
         onClose={onClose}
       />

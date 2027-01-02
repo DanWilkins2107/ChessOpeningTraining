@@ -6,7 +6,6 @@ import { lineMoveName } from '../lineMoveName/lineMoveName';
 const countMoves = (moves: MoveNode[]): number =>
   moves.reduce((total, move) => total + 1 + countMoves(move.children), 0);
 
-// The line up to its first move that no other line uses.
 function lineToFirstUnsharedMove({ moves, line }: SourceTree): string[] {
   const hasSiblings = (path: string[]) =>
     movesAfter(moves, path.slice(0, -1)).length > 1;
@@ -15,9 +14,6 @@ function lineToFirstUnsharedMove({ moves, line }: SourceTree): string[] {
   return path;
 }
 
-// Removing the line takes out its moves that no other line uses, and every move
-// after it. Without the earlier moves, only the moves after it go. Everything
-// removed is in the new tree.
 export function lineRemoval(source: SourceTree, includeEarlierMoves: boolean) {
   const { moves, line, startFen } = source;
   const last = lineMoveName(line, startFen);

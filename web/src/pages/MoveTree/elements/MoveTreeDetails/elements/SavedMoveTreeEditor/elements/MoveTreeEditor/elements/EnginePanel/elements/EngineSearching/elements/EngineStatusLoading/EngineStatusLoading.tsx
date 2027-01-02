@@ -1,7 +1,6 @@
 import { Skeleton } from '../../../../../../../../../../../../../../shared/Skeleton/Skeleton';
 import './EngineStatusLoading.css';
 
-// The size of EngineStatus, so nothing moves when the score arrives.
 export function EngineStatusLoading() {
   return (
     <div

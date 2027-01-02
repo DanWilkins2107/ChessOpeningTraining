@@ -31,12 +31,9 @@ export function DeleteOpenTree({
 
   async function leaveDeletedTree() {
     stopCountingAsUnsaved();
-    // So no list shows the deleted tree: dropped if it isn't on screen,
-    // refetched if it is.
     const queryKey = [SAVED_MOVE_TREES_QUERY_KEY];
     queryClient.removeQueries({ queryKey, type: 'inactive' });
     void queryClient.invalidateQueries({ queryKey });
-    // They may have gone to another page during a slow delete.
     if (isOpen.current)
       await navigate(MOVE_TREES_ROUTE_PATH, { replace: true });
   }

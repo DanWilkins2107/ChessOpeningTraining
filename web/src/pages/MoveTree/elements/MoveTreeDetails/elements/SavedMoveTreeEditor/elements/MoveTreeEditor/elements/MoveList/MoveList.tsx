@@ -12,7 +12,6 @@ type MoveListProps = {
   state: EditorState;
   setState: SetEditorState;
   startFen?: string | null;
-  // Left out while editing is off.
   onEditComment?: (line: string[]) => void;
 };
 
@@ -50,8 +49,6 @@ export function MoveList({
   const { tree } = state;
   const currentMove = useRef<HTMLButtonElement>(null);
   const currentKey = lineKey(currentLine(state));
-  // Changes when moves do but not when a comment does, so typing one doesn't
-  // scroll the panel.
   const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
 
   useEffect(() => {

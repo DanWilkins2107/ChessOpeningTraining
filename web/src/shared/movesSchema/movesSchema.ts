@@ -9,7 +9,6 @@ import {
 
 const moveNodeSchema: z.ZodType<MoveNode> = z.strictObject({
   san: z.string(),
-  // Counts code points, as Postgres's char_length does, not UTF-16 units.
   comment: z
     .string()
     .refine(

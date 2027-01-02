@@ -8,7 +8,6 @@ type PlayMessageProps = {
   children: ReactNode;
 };
 
-/** Fills a play screen's prompt when there is nothing to play. */
 export function PlayMessage({
   role,
   heading,

@@ -1,16 +1,12 @@
 export type DemoFrame = {
-  /** The moves on the board, in order. */
   line: string;
-  /** How long to show it for. */
   ms: number;
-  /** The square you just moved to, and whether you got the move right. */
   answer?: { square: string; correct: boolean };
 };
 
 type TrainingMode = {
   name: string;
   text: string;
-  /** What the board plays while the mode is open. */
   frames: DemoFrame[];
 };
 

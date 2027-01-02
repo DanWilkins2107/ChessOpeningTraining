@@ -23,7 +23,6 @@ export function useTestLines(
 ) {
   const { lines } = test;
   const [resumedState] = useState(() => resumeTest(test));
-  // Behind the saved progress until the next line shows.
   const [linesDone, setLinesDone] = useState(test.line_index);
   const [play, setPlay] = useState(resumedState.play);
   const [feedback, setFeedback] = useState(resumedState.feedback);
@@ -44,7 +43,6 @@ export function useTestLines(
   const startNextLine = () => {
     const nextIndex = linesDone + 1;
     setLinesDone(nextIndex);
-    // Keep the final position and feedback behind the completion dialog.
     if (nextIndex === lines.length) return;
     setPlay(resumeLine(lines[nextIndex]));
     setMissedPaths([]);

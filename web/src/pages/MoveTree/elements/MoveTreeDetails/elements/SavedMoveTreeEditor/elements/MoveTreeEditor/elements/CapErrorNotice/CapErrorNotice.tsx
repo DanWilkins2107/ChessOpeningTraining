@@ -14,7 +14,6 @@ export function CapErrorNotice({ error, onDismiss }: CapErrorNoticeProps) {
   const { title, advice } = capErrorWording[error.cap];
 
   return (
-    // Added again for each error, so screen readers announce repeats.
     <div key={error.id} role="alert" className="cap-error-notice">
       <div className="cap-error-notice-text">
         <p className="cap-error-notice-title">{title}</p>

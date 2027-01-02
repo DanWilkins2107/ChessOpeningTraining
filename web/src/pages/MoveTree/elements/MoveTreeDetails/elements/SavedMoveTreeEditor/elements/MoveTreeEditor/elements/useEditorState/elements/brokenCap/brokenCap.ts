@@ -8,7 +8,6 @@ import {
 import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
 import { storedBytes } from './elements/storedBytes/storedBytes';
 
-// The cap the database would refuse these moves for, if any.
 export function brokenCap(tree: MoveNode[]): MovesCap | undefined {
   const lines = mapMovesToLineArray(tree);
   if (lines.length > MAX_LINES) return 'lines';

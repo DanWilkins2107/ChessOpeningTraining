@@ -9,8 +9,7 @@ type SetupDragOptions = {
   files: string[];
   ranks: number[];
   onLift: () => void;
-  // Without a square, the piece was dropped off the board.
-  onDrop: (held: Held, square?: string) => void;
+  onDrop: (held: Held, squareIfOnBoard?: string) => void;
 };
 
 export function useSetupDrag({
@@ -23,8 +22,6 @@ export function useSetupDrag({
   const grip = useRef<
     (Held & { x: number; y: number; pointerId: number; lifted: boolean }) | null
   >(null);
-  // Only lifting and landing re-render. The pointer's position goes straight
-  // to --drag-x and --drag-y, which place the dragged piece.
   const [dragged, setDragged] = useState<Held>();
 
   const squareAt = ({ clientX, clientY }: PointerEvent) => {
@@ -57,15 +54,12 @@ export function useSetupDrag({
     if (!held || held.pointerId !== event.pointerId) return;
     const { clientX, clientY, currentTarget } = event;
     if (!held.lifted) {
-      // Released elsewhere before it became a drag.
       if (event.buttons === 0) {
         letGo(event);
         return;
       }
       const moved = Math.hypot(clientX - held.x, clientY - held.y);
       if (moved < DRAG_THRESHOLD_PX) return;
-      // The release now lands here wherever it happens, and no click follows
-      // on whatever is underneath.
       currentTarget.setPointerCapture(event.pointerId);
       held.lifted = true;
       setDragged(held);

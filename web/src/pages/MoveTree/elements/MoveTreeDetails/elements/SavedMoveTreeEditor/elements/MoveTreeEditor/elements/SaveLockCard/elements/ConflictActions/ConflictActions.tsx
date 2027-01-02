@@ -16,7 +16,6 @@ export function ConflictActions({
       <Button
         disabled={busy}
         onClick={() => {
-          // Or the browser would ask about leaving with unsaved edits.
           stopCountingAsUnsaved();
           window.location.reload();
         }}

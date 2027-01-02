@@ -38,8 +38,6 @@ export function CreateFolderForm({
         .insert({ parent_id: parentFolder?.id ?? null, name: name.trim() });
       if (error) throw error;
     },
-    // Here, not on the mutate call, so it still runs if the form closes before
-    // the save finishes.
     onSuccess: () => {
       setName('');
       return onCreated();

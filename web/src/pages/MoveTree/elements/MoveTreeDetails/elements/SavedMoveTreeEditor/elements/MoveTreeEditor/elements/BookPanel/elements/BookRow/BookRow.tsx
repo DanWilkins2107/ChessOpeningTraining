@@ -20,7 +20,6 @@ export function BookRow({ move, totalGames, onPlay }: BookRowProps) {
   const games = gamesOf(move);
 
   const play = (event: MouseEvent<HTMLElement>) => {
-    // Playing a move replaces the rows, so a focused button would drop focus
     event.currentTarget
       .closest<HTMLElement>('[role="tabpanel"]')
       ?.focus({ preventScroll: true });
@@ -28,7 +27,6 @@ export function BookRow({ move, totalGames, onPlay }: BookRowProps) {
   };
 
   return (
-    // The button's clicks bubble up to the row, which plays the move
     <tr className="book-row" onClick={play}>
       <td>
         <button

@@ -11,7 +11,6 @@ export function usePickedPlay(
   exercises: Exercises['exercises'],
 ) {
   const pickPlayAfter = (pickingProgress: PickingProgress) => {
-    // There is always one to pick, as a session only opens with exercises.
     const nextPick = pickExercise(trees, { ...pickingProgress, exercises })!;
     return {
       pickingProgress: nextPick.session,

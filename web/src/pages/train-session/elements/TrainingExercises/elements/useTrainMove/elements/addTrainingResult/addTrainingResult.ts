@@ -11,7 +11,7 @@ export function addTrainingResult(
   const isMove = (found: Confidence) =>
     found.side === side && found.position === position && found.san === san;
   const current = confidences.find(isMove)?.confidence ?? 0;
-  // Must match get_confidences on the server (supabase/schemas/functions/get_confidences.sql).
+  // Keep in sync with supabase/schemas/functions/get_confidences.sql
   const confidence = Math.min(
     maxConfidence(whoseMove(side, position, 0)),
     Math.max(0, current + (event.correct ? 1 : -1)),

@@ -5,7 +5,6 @@ type PlayProgressProps = {
   heading: string;
   count: string;
   bar?: {
-    /** Names the bar for screen readers. */
     label: string;
     done: number;
     total: number;

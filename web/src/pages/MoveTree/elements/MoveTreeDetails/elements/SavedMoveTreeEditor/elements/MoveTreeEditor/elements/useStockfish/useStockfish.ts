@@ -7,7 +7,6 @@ import { useEngineSettings } from './elements/useEngineSettings/useEngineSetting
 import type { EngineSearch } from './shared/EngineSearch/EngineSearch';
 import { NO_LINES } from './useStockfish.constants';
 
-// Off until it is switched on, as Stockfish is a 1.8 MB download.
 export function useStockfish(fen: string): Engine {
   const { settings, changeSettings } = useEngineSettings();
   const { on, maxDepth, memoryMb } = settings;
@@ -26,7 +25,6 @@ export function useStockfish(fen: string): Engine {
     search,
   );
 
-  // Lines found for an earlier search are out of date.
   const lines = latestResult?.search === search ? latestResult.lines : NO_LINES;
 
   return {

@@ -9,7 +9,6 @@ import { startOrResumeDailyTest } from './startOrResumeDailyTest.ts';
 
 const bodySchema = z.object({ day: daySchema });
 
-// Acts as the caller, so row-level security limits it to their rows.
 const createCallerClient = (request: Request) =>
   createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -27,6 +26,5 @@ serveSignedInPost(async (userId, body, request) => {
     userId,
     parsed.data.day,
   );
-  // A null test means no move tree has a move to ask.
   return respond({ test }, 200);
 });

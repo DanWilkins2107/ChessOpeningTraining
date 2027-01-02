@@ -9,7 +9,6 @@ type MoveTreeRowEditorProps = {
   moveTree: MoveTreeSummary;
   onRenamedOrDeleted: () => Promise<unknown>;
   onClose: () => void;
-  // The move tree's row, shown when it isn't being edited.
   children: ReactNode;
 };
 

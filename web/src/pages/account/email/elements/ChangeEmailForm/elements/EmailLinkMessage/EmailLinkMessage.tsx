@@ -6,7 +6,6 @@ import { emailLinkNotice } from './elements/emailLinkNotice/emailLinkNotice';
 
 export function EmailLinkMessage() {
   const { hash, pathname } = useLocation();
-  // Read once, so clearing the hash below does not take the notice with it.
   const [notice] = useState(() => emailLinkNotice(hash));
 
   if (!notice) return null;

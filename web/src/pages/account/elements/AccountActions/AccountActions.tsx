@@ -18,8 +18,6 @@ export function AccountActions() {
         replace: true,
       });
 
-    // Leaving first, while this page still owns the route: once the session
-    // goes, ProtectedLayout redirects to its own sign-in URL and would win.
     leaveWith(SIGNED_OUT_PENDING);
     await supabase.auth.signOut({ scope: 'local' });
     leaveWith(SIGNED_OUT_DONE);

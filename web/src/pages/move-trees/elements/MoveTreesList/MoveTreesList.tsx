@@ -21,7 +21,6 @@ export function MoveTreesList() {
     close();
   }
 
-  // Third in both returns, so a half-typed name survives the switch between them.
   const createItemModal = (
     <CreateItemForm
       item={itemInModal}

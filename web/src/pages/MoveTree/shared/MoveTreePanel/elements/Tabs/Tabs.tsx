@@ -54,7 +54,6 @@ export function Tabs({ label, tabs }: TabsProps) {
           hidden={index !== selected}
           className="tabs-panel"
         >
-          {/* Keeps a hidden tab's state but stops its effects, so it fetches nothing */}
           <Activity mode={index === selected ? undefined : 'hidden'}>
             {tab.content}
           </Activity>

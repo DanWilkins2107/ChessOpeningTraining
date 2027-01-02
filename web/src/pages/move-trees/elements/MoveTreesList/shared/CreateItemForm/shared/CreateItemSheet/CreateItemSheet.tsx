@@ -27,7 +27,6 @@ export function CreateItemSheet({
     <Modal
       ref={dialog}
       titleId={titleId}
-      // Ignored by browsers when there's no folder to name.
       detailId={folderLineId}
       locked={form.pending}
       wide={form.board !== undefined}
@@ -49,8 +48,6 @@ export function CreateItemSheet({
         board={form.board}
         onNameChange={form.onNameChange}
         onSubmit={form.onSubmit}
-        // Closed rather than just unmounted, so focus returns to the button
-        // that opened it.
         onCancel={() => dialog.current?.close()}
       >
         {form.children}

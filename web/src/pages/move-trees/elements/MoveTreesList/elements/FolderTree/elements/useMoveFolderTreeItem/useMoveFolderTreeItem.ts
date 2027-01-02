@@ -47,22 +47,17 @@ export function useMoveFolderTreeItem(beforeMove: () => void) {
   const lastFailure = useRef<PostgrestError | null>(null);
   const { mutate, isError } = useMutation<void, PostgrestError, SavedMove>({
     mutationKey,
-    // One at a time: each position counts on the moves before it being saved.
     scope: { id: MOVE_FOLDER_TREE_ITEM },
     mutationFn: async (move) => {
-      // A move queued behind one that failed was placed in an order that never
-      // saved, so it fails too.
       const failure = lastFailure.current;
       if (failure !== move.failureBefore) throw failure;
       await saveMove(move);
     },
     onError: (error, { previous }) => {
-      // The first failure already put the order back for those behind it.
       if (error === lastFailure.current) return;
       lastFailure.current = error;
       queryClient.setQueryData(queryKey, previous);
     },
-    // Refetching while a later move is still saving would undo it on screen.
     onSettled: () =>
       queryClient.isMutating({ mutationKey }) === 1 &&
       queryClient.invalidateQueries({ queryKey }),
@@ -73,7 +68,6 @@ export function useMoveFolderTreeItem(beforeMove: () => void) {
     const moved = rearrangeFolderTree(previous, drag, drop);
     if (moved === null) return;
     const failureBefore = lastFailure.current;
-    // A refetch already under way would put the old order back.
     await queryClient.cancelQueries({ queryKey });
     beforeMove();
     queryClient.setQueryData(queryKey, moved.savedMoveTrees);

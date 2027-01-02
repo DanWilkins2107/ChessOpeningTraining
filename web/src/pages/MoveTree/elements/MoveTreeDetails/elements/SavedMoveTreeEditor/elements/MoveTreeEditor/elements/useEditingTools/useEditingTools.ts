@@ -16,7 +16,6 @@ export function useEditingTools(
   return {
     ...commentEditing,
     ...newTree,
-    // The new tree dialog has to stay to say how removing the line went.
     toolsHidden: locked && !newTree.newTreeDialog.open,
   };
 }

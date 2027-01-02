@@ -13,7 +13,6 @@ type FolderActionsProps = {
   closed?: NamedItem;
   editJustClosed: boolean;
   onToggle: (item: NamedItem) => void;
-  // Never closes a row, unlike onToggle.
   onOpenNaming: (item: NamedItem) => void;
   onEdit: (edit: RowEdit) => void;
 };
@@ -28,9 +27,7 @@ export function FolderActions({
   onOpenNaming,
   onEdit,
 }: FolderActionsProps) {
-  // A closed folder hides its naming row.
   const shownNaming = expanded ? naming : undefined;
-  // What last closed, so the focus can go back to its button.
   const lastClosed = editJustClosed ? 'edit' : closed;
 
   return (
@@ -55,7 +52,6 @@ export function FolderActions({
       </CreateItemButton>
       <FolderMenu
         folderName={folderName}
-        // On touch the create buttons are hidden, so the menu takes their focus.
         lastClosed={lastClosed}
         onCreate={onOpenNaming}
         onRename={() => onEdit('rename')}

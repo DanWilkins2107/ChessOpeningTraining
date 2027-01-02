@@ -9,7 +9,6 @@ export function DragHandle({ item }: { item: TreeDrag }) {
     <span
       className="drag-handle"
       title="Drag to move"
-      // Pointer only, so it is hidden from assistive tech.
       aria-hidden="true"
       onPointerDown={onPointerDown}
     >

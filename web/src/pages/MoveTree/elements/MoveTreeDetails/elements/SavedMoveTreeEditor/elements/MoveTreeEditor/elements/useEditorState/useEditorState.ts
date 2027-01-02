@@ -23,7 +23,6 @@ const newTreeStateSchema: z.ZodType<NewTreeState> = z.object({
 });
 
 type ShownCapError = {
-  // A new id for each error, so a repeat of the same cap can be told apart.
   id: number;
   cap: MovesCap;
 };
@@ -52,7 +51,6 @@ export function useEditorState(
     isUnsaved,
     saveNow,
   } = useAutosave(saved, save, fetchVersion);
-  // Up to date even between renders, so no edit is worked out from old moves.
   const latest = useRef(state);
   const [shownCapError, setShownCapError] = useState<ShownCapError>();
 
@@ -78,8 +76,6 @@ export function useEditorState(
     show(next);
   };
 
-  // Saves without waiting out the delay. Goes ahead even while locked, as
-  // retrying or overwriting sends the latest moves.
   const editNow: EditNow = (update) => {
     const next = update(latest.current);
     dismissCapError();

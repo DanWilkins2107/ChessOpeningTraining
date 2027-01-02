@@ -10,8 +10,6 @@ export function ProfileSettingsBoundary({
   return (
     <QueryErrorResetBoundary>
       {({ reset }) => {
-        // Several pages share the settings query, so without a reset a failure
-        // on one would show on the next without trying again.
         reset();
         return (
           <LoadBoundary Loading={Loading} LoadError={LoadError}>

@@ -53,7 +53,6 @@ export function EditingTools({
 
   const closeToolsAndFocusToggle = () => {
     onToggle();
-    // The button just used goes with the tools, and would take the focus with it.
     toggle.current?.focus();
   };
 

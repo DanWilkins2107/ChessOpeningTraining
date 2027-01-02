@@ -11,7 +11,6 @@ import { STEPS } from './shared/steps/steps.constants';
 import type { StepId } from './shared/steps/steps.constants';
 import './page.css';
 
-// Progress lives in the URL, so a refresh and the browser's back button work.
 export function GetStarted() {
   const [params, setParams] = useSearchParams();
   const progress = readProgress(params);

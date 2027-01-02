@@ -4,7 +4,6 @@ import { ToEndIcon } from './elements/ToEndIcon/ToEndIcon';
 import { ToStartIcon } from './elements/ToStartIcon/ToStartIcon';
 import './MoveNavButtons.css';
 
-/** A button with nothing to do is disabled. */
 type MoveNavButtonsProps = {
   onToStart?: () => void;
   onBack?: () => void;

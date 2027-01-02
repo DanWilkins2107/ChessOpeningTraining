@@ -10,7 +10,6 @@ type BoardSquaresProps = {
   selected?: string;
   targets?: string[];
   showHints: boolean;
-  // Keeps a touch that starts on a piece from scrolling the page instead.
   draggablePieces?: boolean;
   onSquareClick?: (square: string) => void;
 };

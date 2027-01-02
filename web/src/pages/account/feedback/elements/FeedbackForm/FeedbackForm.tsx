@@ -40,7 +40,6 @@ export function FeedbackForm() {
       <CategoryPicker
         category={category}
         disabled={sending}
-        // Takes the focus the "Suggest something else" button had.
         autoFocus={startedAgain}
         onChange={setCategory}
       />

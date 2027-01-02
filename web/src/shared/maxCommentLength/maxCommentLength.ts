@@ -1,2 +1,2 @@
-// The database's validate_move_tree_moves enforces the same limit.
+// Keep in sync with supabase/schemas/functions/validate_move_tree_moves.sql
 export const maxCommentLength = 1000;
