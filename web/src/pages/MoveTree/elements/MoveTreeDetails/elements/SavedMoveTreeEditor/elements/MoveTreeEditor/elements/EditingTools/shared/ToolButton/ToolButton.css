@@ -28,7 +28,6 @@
   background: var(--danger-surface);
 }
 
-/* Fades the text and icon but not the lines between the tools */
 .tool-button:disabled {
   color: color-mix(in srgb, var(--ink) 40%, transparent);
   cursor: default;
@@ -54,7 +53,6 @@
   stroke-linejoin: round;
 }
 
-/* Four tools across a phone only fit with each label under its icon */
 @media (width <= 600px) {
   .tool-button {
     flex-direction: column;

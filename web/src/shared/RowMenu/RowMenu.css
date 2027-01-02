@@ -1,4 +1,3 @@
-/* A popover, so the card can't clip it. Absolute, so it scrolls with its row. */
 .row-menu {
   position: absolute;
   inset: auto;
