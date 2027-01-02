@@ -104,6 +104,46 @@ it('returns the saved test, with its progress, when started again', async () => 
   expect(again).toEqual({ ...first, line_index: 3 });
 });
 
+it('scores every finished test that has no score', async () => {
+  // Given a user who finished yesterday's and today's tests without a score,
+  // and left the day before's on its last line
+  const user = await repertoireOwner({
+    side: 'white',
+    moves: soleLine(['e4']),
+  });
+  const halfRight = [{ type: 'split', outcomes: ['rightFirstTry', 'wrong'] }];
+  for (const [day, line_index] of [
+    [utcDay(-2), 9],
+    [utcDay(-1), 10],
+    [utcDay(), 10],
+  ] as const) {
+    await startTestFor(user, day);
+    await user.client
+      .from('daily_tests')
+      .update({ line_index, results: halfRight })
+      .eq('day', day)
+      .throwOnError();
+  }
+
+  // When they open today's again
+  const test = await startTestFor(user);
+
+  // Then it comes back scored
+  expect(test).toMatchObject({ day: utcDay(), score: 50 });
+
+  // And only the finished tests have a stored score
+  const { data } = await admin
+    .from('daily_tests')
+    .select('day, score')
+    .eq('owner_id', user.id)
+    .order('day');
+  expect(data).toEqual([
+    { day: utcDay(-2), score: null },
+    { day: utcDay(-1), score: 50 },
+    { day: utcDay(), score: 50 },
+  ]);
+});
+
 it('gives two tabs starting at once the same test', async () => {
   // Given a user with enough lines that two picks would differ
   const sans = ['a3', 'b3', 'c3', 'd3', 'e3', 'f3', 'g3', 'h3', 'a4', 'b4'];

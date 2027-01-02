@@ -2,6 +2,7 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.116.0';
 import { combineMoveTrees } from '../../../web/src/elements/combineMoveTrees/combineMoveTrees.ts';
 import { deriveExercises } from '../../../web/src/elements/useExercises/elements/exerciseDeriver/elements/deriveExercises/deriveExercises.ts';
 import { pickTestExercises } from './pickTestExercises.ts';
+import { scoreFinishedTests } from './scoreFinishedTests.ts';
 import type { TestLine } from './TestLine.ts';
 import { toTestLine } from './toTestLine.ts';
 
@@ -12,6 +13,7 @@ export async function startOrResumeDailyTest(
   userId: string,
   day: string,
 ) {
+  await scoreFinishedTests(callerClient);
   const saved = await savedTest(callerClient, day);
   if (saved) return saved;
 

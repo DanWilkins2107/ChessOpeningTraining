@@ -482,6 +482,39 @@ it('saves nothing for a repeated split reply', async () => {
   expect(testServer.saveRequests).toBe(before);
 });
 
+it('saves the score with the last answer, and not before', async () => {
+  // Given a test on its last line, with a right first try in each split before it
+  testServer.test = startedTest({
+    line_index: 9,
+    results: Array.from({ length: 9 }, () => ({
+      type: 'split' as const,
+      correctMoves: ['e5'],
+      outcomes: ['rightFirstTry' as const],
+      missed: false,
+    })),
+  });
+  await openPage();
+
+  // When all but the last of its four questions are given up
+  for (let i = 0; i < 3; i++) {
+    fireEvent.click(giveUpButton());
+    wait(1500);
+  }
+  await settle();
+
+  // Then there is no score yet
+  expect(testServer.test).toMatchObject({
+    line_index: 9,
+    move_index: 3,
+    score: null,
+  });
+
+  // And giving up the last saves one: 18 out of 22.31
+  fireEvent.click(giveUpButton());
+  await settle();
+  expect(testServer.test).toMatchObject({ line_index: 10, score: 80 });
+});
+
 it('shows a finished test as complete', async () => {
   // Given a test with its last line answered
   testServer.test = startedTest({
