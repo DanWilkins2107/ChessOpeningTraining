@@ -9,16 +9,11 @@ import rook from '../pieces/bR.svg';
 import { Skeleton } from '../Skeleton/Skeleton';
 import './HomeCard.css';
 
-const PIECES = {
-  knight: { src: knight, className: 'home-card-piece home-card-knight' },
-  rook: { src: rook, className: 'home-card-piece home-card-rook' },
-};
-
 type Action = { to: string; label: string };
 
 type HomeCardProps = {
   tone: HomeCardFrameProps['tone'];
-  piece: keyof typeof PIECES;
+  piece: 'knight' | 'rook';
   heading: string;
   // null: a stat still loading.
   stats: (string | null)[];
@@ -40,7 +35,11 @@ export function HomeCard({
   linkCoversCard = false,
   children,
 }: HomeCardProps) {
-  const { src, className } = PIECES[piece];
+  const { src, className } = {
+    knight: { src: knight, className: 'home-card-piece home-card-knight' },
+    rook: { src: rook, className: 'home-card-piece home-card-rook' },
+  }[piece];
+
   return (
     <HomeCardFrame
       tone={tone}

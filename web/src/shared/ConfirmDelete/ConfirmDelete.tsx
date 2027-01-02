@@ -2,9 +2,8 @@ import { useMutation } from '@tanstack/react-query';
 import { Button } from '../Button/Button';
 import { ErrorMessage } from '../ErrorMessage/ErrorMessage';
 import { supabase } from '../../supabase';
+import { NOUN } from './ConfirmDelete.constants';
 import './ConfirmDelete.css';
-
-const NOUN = { folders: 'folder', move_trees: 'move tree' };
 
 type ConfirmDeleteProps = {
   table: keyof typeof NOUN;

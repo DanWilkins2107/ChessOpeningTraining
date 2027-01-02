@@ -1,18 +1,6 @@
 import { useEffect, useState } from 'react';
-
-// The input's own Show button counts as part of the field.
-function newPasswordFocused() {
-  return Boolean(
-    document.activeElement?.parentElement?.querySelector(
-      ':scope > input[autocomplete="new-password"]',
-    ),
-  );
-}
-
-// The captcha is Cloudflare's iframe, so presses in it can't be seen from here.
-function captchaFocused() {
-  return Boolean(document.activeElement?.closest('.captcha'));
-}
+import { newPasswordFocused } from './elements/newPasswordFocused/newPasswordFocused';
+import { captchaFocused } from './elements/captchaFocused/captchaFocused';
 
 export function usePasswordFocused() {
   const [focused, setFocused] = useState(false);

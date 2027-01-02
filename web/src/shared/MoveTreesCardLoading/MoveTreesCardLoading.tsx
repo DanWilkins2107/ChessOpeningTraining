@@ -1,8 +1,7 @@
 import { MoveTreesCard } from '../MoveTreesCard/MoveTreesCard';
 import { Skeleton } from '../Skeleton/Skeleton';
+import { PLACEHOLDER_ROWS } from './MoveTreesCardLoading.constants';
 import './MoveTreesCardLoading.css';
-
-const PLACEHOLDER_ROWS = 3;
 
 export function MoveTreesCardLoading() {
   return (

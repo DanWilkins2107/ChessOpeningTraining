@@ -1,12 +1,8 @@
 import { useId } from 'react';
 import { PawnTile } from '../PawnTile/PawnTile';
 import { Side } from '../Side/Side';
+import { SIDES } from './SidePicker.constants';
 import './SidePicker.css';
-
-const SIDES = [
-  { value: Side.White, label: 'White' },
-  { value: Side.Black, label: 'Black' },
-];
 
 type SidePickerProps = {
   side: Side;

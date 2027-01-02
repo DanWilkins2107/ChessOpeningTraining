@@ -1,6 +1,4 @@
-const GAP = 4;
-// Enough for the longest menu: a folder's, with four items on touch.
-const MENU_ROOM = 190;
+import { GAP, MENU_ROOM } from './menuPosition.constants';
 
 // From the page's edges, for an absolutely positioned menu. Below the button,
 // or above it near the bottom of the screen, where the menu wouldn't fit.

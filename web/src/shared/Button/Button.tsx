@@ -1,13 +1,6 @@
 import type { Ref } from 'react';
 import './Button.css';
 
-const VARIANT_CLASS = {
-  primary: 'button',
-  danger: 'button button-danger',
-  secondary: 'button button-secondary',
-  secondary_danger: 'button button-secondary-danger',
-} as const;
-
 type ButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   disabled: boolean;
@@ -15,7 +8,7 @@ type ButtonProps = {
   // keyboard focus. Looks the same, but onClick still runs, so the caller
   // ignores it.
   'aria-disabled'?: boolean;
-  variant?: keyof typeof VARIANT_CLASS;
+  variant?: 'primary' | 'danger' | 'secondary' | 'secondary_danger';
   onClick?: () => void;
   autoFocus?: boolean;
   children: string;
@@ -30,10 +23,17 @@ export function Button({
   autoFocus = false,
   children,
 }: ButtonProps) {
+  const className = {
+    primary: 'button',
+    danger: 'button button-danger',
+    secondary: 'button button-secondary',
+    secondary_danger: 'button button-secondary-danger',
+  }[variant];
+
   return (
     <button
       ref={ref}
-      className={VARIANT_CLASS[variant]}
+      className={className}
       type={onClick ? 'button' : 'submit'}
       disabled={disabled}
       aria-disabled={ariaDisabled}

@@ -1,7 +1,9 @@
 import './BoardSquares.css';
-import { FILES } from '../files/files.constants';
 import type { PlacedPiece } from '../placedPiece/placedPiece';
 import { useRovingFocus } from './elements/useRovingFocus/useRovingFocus';
+import { squareHint } from './elements/squareHint/squareHint';
+import { squareLabel } from './elements/squareLabel/squareLabel';
+import { squareShade } from './elements/squareShade/squareShade';
 
 type BoardSquaresProps = {
   files: string[];
@@ -14,35 +16,6 @@ type BoardSquaresProps = {
   draggablePieces?: boolean;
   onSquareClick?: (square: string) => void;
 };
-
-function hintClass(
-  square: string,
-  occupied: boolean,
-  selected?: string,
-  targets?: string[],
-) {
-  if (square === selected) return 'board-square-selected';
-  if (!targets?.includes(square)) return undefined;
-  return occupied ? 'board-square-capture' : 'board-square-target';
-}
-
-const squareLabel = (square: string, piece?: PlacedPiece['piece']) =>
-  piece === undefined ? square : `${square}, ${piece.name}`;
-
-function squareClass(
-  file: string,
-  rank: number,
-  occupied: boolean,
-  draggablePieces: boolean,
-  hint?: string,
-) {
-  const shade =
-    (FILES.indexOf(file) + rank) % 2 === 1
-      ? 'board-square-dark'
-      : 'board-square-light';
-  const draggable = occupied && draggablePieces && 'board-square-draggable';
-  return ['board-square', shade, draggable, hint].filter(Boolean).join(' ');
-}
 
 export function BoardSquares({
   files,
@@ -57,6 +30,16 @@ export function BoardSquares({
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
   const { grid, focusProps } = useRovingFocus(`${files[0]}${ranks[0]}`);
   const hints = showHints ? { selected, targets } : {};
+  const shadeClasses = {
+    dark: 'board-square-dark',
+    light: 'board-square-light',
+  };
+  const hintClasses = {
+    selected: 'board-square-selected',
+    capture: 'board-square-capture',
+    target: 'board-square-target',
+    none: undefined,
+  };
 
   return (
     <div ref={grid} role="grid" aria-label="Chess board" className="board-grid">
@@ -73,18 +56,23 @@ export function BoardSquares({
                 role="gridcell"
                 key={file}
                 aria-label={squareLabel(square, piece)}
-                className={squareClass(
-                  file,
-                  rank,
-                  piece !== undefined,
-                  draggablePieces,
-                  hintClass(
-                    square,
-                    piece !== undefined,
-                    hints.selected,
-                    hints.targets,
-                  ),
-                )}
+                className={[
+                  'board-square',
+                  shadeClasses[squareShade(file, rank)],
+                  piece !== undefined &&
+                    draggablePieces &&
+                    'board-square-draggable',
+                  hintClasses[
+                    squareHint(
+                      square,
+                      piece !== undefined,
+                      hints.selected,
+                      hints.targets,
+                    )
+                  ],
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 aria-selected={onSquareClick && square === selected}
                 onClick={onSquareClick && (() => onSquareClick(square))}
                 tabIndex={focus.tabIndex}

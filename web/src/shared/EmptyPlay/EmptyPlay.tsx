@@ -2,14 +2,12 @@ import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Board } from '../../elements/Board/Board';
 import { Button } from '../Button/Button';
-import { linePosition } from '../linePosition/linePosition';
 import { PlayLayout } from '../PlayLayout/PlayLayout';
 import { PlayMessage } from '../PlayMessage/PlayMessage';
 import { Side } from '../Side/Side';
 import { useBoardSettings } from '../useBoardSettings/useBoardSettings';
 import { MOVE_TREES_ROUTE_PATH } from '../../pages/move-trees/router.constants';
-
-const START_POSITION = linePosition([]);
+import { START_POSITION } from './EmptyPlay.constants';
 
 type EmptyPlayProps = { progress: ReactNode; heading: string; detail: string };
 

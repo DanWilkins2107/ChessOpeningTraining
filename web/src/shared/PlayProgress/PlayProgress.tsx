@@ -1,3 +1,4 @@
+import { segmentState } from './elements/segmentState/segmentState';
 import './PlayProgress.css';
 
 type PlayProgressProps = {
@@ -10,11 +11,6 @@ type PlayProgressProps = {
     done: number;
     total: number;
   };
-};
-
-const segmentState = (index: number, done: number) => {
-  if (index < done) return 'done';
-  return index === done ? 'current' : 'upcoming';
 };
 
 export function PlayProgress({ tone, heading, count, bar }: PlayProgressProps) {
