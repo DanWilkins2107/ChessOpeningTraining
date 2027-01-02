@@ -27,8 +27,6 @@
   color: var(--accent);
 }
 
-/* The transform on each piece gives it its own stacking context, so the edge
-   labels need a z-index to keep painting over them. */
 .board-rank,
 .board-file {
   position: absolute;
@@ -45,12 +43,15 @@
   bottom: 0.2em;
 }
 
-/* No room for them beside the pieces */
 @container (width < 12rem) {
   .board-rank,
   .board-file {
     display: none;
   }
+}
+
+.board-square-draggable {
+  touch-action: none;
 }
 
 .board-square-selected {
