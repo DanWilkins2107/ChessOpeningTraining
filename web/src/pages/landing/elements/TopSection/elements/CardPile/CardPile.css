@@ -1,18 +1,14 @@
 .card-pile {
-  /* Keeps the cards' z-indexes under the docked rating picker. */
   isolation: isolate;
   display: grid;
   width: min(100%, 30rem);
   margin-inline: auto;
-  /* Room for the cards sticking out from under the top one. */
   --overhang: calc(var(--gap-xl) + var(--gap-sm));
   padding: 0 var(--overhang) var(--overhang) 0;
-  /* Slower than in training, so the answer is easy to follow. */
   --piece-move-time: 400ms;
   transition: opacity 350ms ease-out;
 }
 
-/* Hidden until every piece is in place, so they don't pop in one by one. */
 .card-pile[data-ready='false'] {
   opacity: 0;
 }
@@ -23,7 +19,6 @@
   }
 }
 
-/* A card swings past the edge of a phone as it goes to the back. */
 #root:has(.card-pile) {
   overflow-x: clip;
 }
@@ -61,7 +56,6 @@
   animation: card-pile-tuck 800ms cubic-bezier(0.4, 0, 0.3, 1);
 }
 
-/* Off the top, out to the side, then in underneath. */
 @keyframes card-pile-tuck {
   0% {
     z-index: 4;
@@ -97,7 +91,6 @@
   transition: opacity 500ms;
 }
 
-/* Would peek out from under the top card. */
 .card-pile-card:not([data-depth='0']) .card-pile-question {
   opacity: 0;
 }

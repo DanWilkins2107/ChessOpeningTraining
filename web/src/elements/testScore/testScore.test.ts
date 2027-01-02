@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { TestLineResult } from './shared/TestLineResult/TestLineResult';
+import type { TestLineResult } from '../../shared/TestLineResult/TestLineResult';
 import { testScore } from './testScore';
 
 it('weights each line move 1.05x the one before', () => {

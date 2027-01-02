@@ -1,5 +1,3 @@
-/* Floats over the page, so it's seen at any scroll position and the board
-   doesn't move when it appears. */
 .cap-error-notice {
   --icon-button-size: var(--size-sm);
   --icon-button-hover: var(--surface-raised);
@@ -7,7 +5,6 @@
   position: fixed;
   z-index: 10;
   bottom: calc(var(--gap-xl) + var(--gap-md));
-  /* Over the bottom of the panel, clear of the board and move buttons. */
   right: max(
     var(--gap-md),
     (100vw - var(--content-width)) / 2 + 2 * var(--gap-md)
