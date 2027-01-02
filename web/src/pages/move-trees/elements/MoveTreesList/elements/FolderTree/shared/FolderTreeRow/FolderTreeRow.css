@@ -6,7 +6,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* Mid-drag, only where the drop lands is marked. */
 body:not([data-tree-dragging]) .folder-tree-row:hover,
 body:not([data-tree-dragging]) .folder-tree-row:has(:focus-visible) {
   background: var(--surface-page);
@@ -23,7 +22,6 @@ body:not([data-tree-dragging]) .folder-tree-row:has(:focus-visible) {
   opacity: 1;
 }
 
-/* Touch has no hover, so the actions always show. */
 @media (hover: none) {
   body:not([data-tree-dragging]) .folder-tree-row[data-open]:hover {
     background: none;
