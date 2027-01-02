@@ -78,6 +78,28 @@ it('explains a wrong code and lets them try again', async () => {
   expect(confirmButton()).toBeEnabled();
 });
 
+it('hides the wrong code error while a retry is checked', async () => {
+  // Given a user who has been told their code is wrong
+  const retrying = await createTestUser();
+  await retrying.signIn();
+  answerRequests(once(askForReauthentication), rejectCode);
+  await reachCodeScreen(`Aa1!${crypto.randomUUID()}`);
+  confirmWithCode('000000');
+  await screen.findByRole('alert', {}, SERVER);
+
+  // When they try another code
+  confirmWithCode('123456');
+
+  // Then the error is gone while Confirm waits for the server
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(confirmButton()).toBeDisabled();
+
+  // And it comes back once the server rejects that code too
+  expect(await screen.findByRole('alert', {}, SERVER)).toHaveTextContent(
+    WRONG_CODE_MESSAGE,
+  );
+});
+
 it('sends them to the password form when opened without a new password', async () => {
   // Given a signed-in user
   const arriving = await createTestUser();
