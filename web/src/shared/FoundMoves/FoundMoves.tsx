@@ -1,23 +1,30 @@
 import './FoundMoves.css';
 
 type FoundMovesProps = {
-  results: { path: string[]; correct?: boolean }[];
+  results: { path: string[]; correct?: boolean; wrongTry?: boolean }[];
   left: number;
 };
 
 export function FoundMoves({ results, left }: FoundMovesProps) {
   return (
     <ul className="found-moves" aria-label="Moves in this split">
-      {results.map(({ path, correct }) => (
+      {results.map(({ path, correct, wrongTry }) => (
         <li
           key={path.join(' ')}
           className="found-move"
           data-state={
-            correct === undefined ? 'found' : correct ? 'right' : 'missed'
+            wrongTry
+              ? 'wrong'
+              : correct === undefined
+                ? 'found'
+                : correct
+                  ? 'right'
+                  : 'missed'
           }
         >
           {path.at(-1)}
-          {correct === false && (
+          {wrongTry && <span className="found-move-note"> wrong</span>}
+          {correct === false && !wrongTry && (
             <span className="found-move-note"> missed</span>
           )}
         </li>

@@ -12,6 +12,7 @@ import { promptText } from '../../../../../../../../shared/promptText/promptText
 type ExercisePromptProps = {
   play: ExercisePlay;
   results: TrainedMove[];
+  chips: { path: string[]; correct: boolean; wrongTry?: boolean }[];
   moves: string[];
   state: 'asking' | 'paused' | 'complete';
   /** On the last answer. Without any, the prompt asks for a move. */
@@ -23,6 +24,7 @@ type ExercisePromptProps = {
 export function ExercisePrompt({
   play,
   results,
+  chips,
   moves,
   state,
   feedback,
@@ -32,7 +34,9 @@ export function ExercisePrompt({
   const text = promptText(play);
   const complete = state === 'complete';
   const message: LineFeedbackProps = complete
-    ? resultFeedback(text.complete, results)
+    ? isSplit(play)
+      ? splitFeedback(text.complete, chips)
+      : resultFeedback(text.complete, results)
     : (feedback ?? { tone: 'idle', text: text.question });
 
   return (
@@ -44,7 +48,7 @@ export function ExercisePrompt({
       />
       <MovesSoFar moves={moves} asking={state === 'asking'} />
       {isSplit(play) && (
-        <FoundMoves results={results} left={play.toPlay.length} />
+        <FoundMoves results={chips} left={play.toPlay.length} />
       )}
       <LineFeedback tone={message.tone} text={message.text} />
       {/* React keeps the same button element, and so its keyboard focus. */}
@@ -65,6 +69,20 @@ export function ExercisePrompt({
     </>
   );
 }
+
+const splitFeedback = (
+  heading: string,
+  chips: ExercisePromptProps['chips'],
+): LineFeedbackProps => {
+  const wrong = chips.filter(({ wrongTry }) => wrongTry).length;
+  const found = chips.filter(({ correct }) => correct).length;
+  const total = chips.length - wrong;
+  const tries = wrong === 0 ? '' : `, ${wrong} wrong`;
+  return {
+    tone: found === total && wrong === 0 ? 'right' : 'idle',
+    text: `${heading}: ${found} of ${total} found${tries}`,
+  };
+};
 
 const resultFeedback = (
   heading: string,

@@ -26,6 +26,16 @@
   color: var(--danger);
 }
 
+.found-move[data-state='wrong'] {
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.found-move[data-state='wrong']::before {
+  margin-inline-end: var(--gap-xs);
+  content: '✕' / '';
+}
+
 .found-move-note {
   position: absolute;
   width: 1px;

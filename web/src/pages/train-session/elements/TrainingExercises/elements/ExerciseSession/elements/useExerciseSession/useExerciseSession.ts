@@ -17,6 +17,7 @@ const PLAYED_PAUSE_MS = 700;
 const SHOWN_PAUSE_MS = 1500;
 
 type Exercises = ReturnType<typeof useExercises>;
+type Chip = { path: string[]; correct: boolean; wrongTry?: boolean };
 
 export function useExerciseSession(
   trees: Exercises['trees'],
@@ -26,6 +27,9 @@ export function useExerciseSession(
   const { firstPlay, pickNextPlay } = usePickedPlay(trees, exercises);
   const [play, setPlay] = useState(firstPlay);
   const [results, setResults] = useState<TrainedMove[]>([]);
+  // What the split panel shows, which isn't what is scored: a move found after
+  // a wrong try is green here.
+  const [chips, setChips] = useState<Chip[]>([]);
   const [trained, setTrained] = useState(0);
   const [feedback, setFeedback] = useState<LineFeedbackProps>();
   // The moves held on the board just after an answer, before play carries on.
@@ -43,6 +47,13 @@ export function useExerciseSession(
     next.scored.forEach(onScore);
     setPlay(next.play);
     setResults([...results, ...next.scored]);
+    setChips([
+      ...chips,
+      ...next.scored.map(({ path }) => ({
+        path,
+        correct: text.tone === 'right',
+      })),
+    ]);
     setTrained(trained + next.scored.length);
     setHeld(hold);
     setFeedback(text);
@@ -69,6 +80,12 @@ export function useExerciseSession(
         break;
       case 'wrong':
         setPlay(answer.play);
+        if (!chips.some(({ path }) => path.at(-1) === san)) {
+          setChips([
+            ...chips,
+            { path: [...moves, san], correct: false, wrongTry: true },
+          ]);
+        }
         setFeedback({ tone: 'wrong', text: 'Wrong move, try again' });
         break;
       case 'repeat':
@@ -91,12 +108,14 @@ export function useExerciseSession(
   const onNext = () => {
     setPlay(pickNextPlay());
     setResults([]);
+    setChips([]);
   };
 
   return {
     trained,
     play,
     results,
+    chips,
     moves,
     state,
     feedback,

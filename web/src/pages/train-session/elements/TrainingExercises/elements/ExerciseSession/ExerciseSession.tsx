@@ -22,6 +22,7 @@ export function ExerciseSession({
     trained,
     play,
     results,
+    chips,
     moves,
     state,
     feedback,
@@ -51,6 +52,7 @@ export function ExerciseSession({
         <ExercisePrompt
           play={play}
           results={results}
+          chips={chips}
           moves={moves}
           state={state}
           feedback={feedback}
