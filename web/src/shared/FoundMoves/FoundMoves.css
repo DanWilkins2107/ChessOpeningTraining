@@ -26,7 +26,6 @@
   color: var(--danger);
 }
 
-/* For screen readers only, which don't get the colours. */
 .found-move-note {
   position: absolute;
   width: 1px;

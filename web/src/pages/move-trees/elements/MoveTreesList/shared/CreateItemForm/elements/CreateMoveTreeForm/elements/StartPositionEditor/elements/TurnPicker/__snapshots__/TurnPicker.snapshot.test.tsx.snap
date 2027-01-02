@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <fieldset
+    class="turn-picker"
+  >
+    <legend
+      class="turn-picker-legend"
+    >
+      Next to move
+    </legend>
+    <label
+      class="turn-picker-option"
+    >
+      <input
+        aria-label="White moves next"
+        class="turn-picker-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      <span
+        class="pawn-tile pawn-tile-bare"
+      >
+        <img
+          alt="white pawn"
+          class="pawn-tile-icon"
+          src="/src/shared/pieces/wP.svg"
+        />
+      </span>
+    </label>
+    <label
+      class="turn-picker-option"
+    >
+      <input
+        aria-label="Black moves next"
+        checked=""
+        class="turn-picker-radio"
+        name="_r_0_"
+        type="radio"
+      />
+      <span
+        class="pawn-tile pawn-tile-bare"
+      >
+        <img
+          alt="black pawn"
+          class="pawn-tile-icon"
+          src="/src/shared/pieces/bP.svg"
+        />
+      </span>
+    </label>
+  </fieldset>
+</div>
+`;

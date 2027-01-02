@@ -1,8 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { savesFinished } from '../../../../../../../../shared/savesFinished/savesFinished';
 import { useAuthenticatedUser } from '../../../../../../../../shared/useAuthenticatedUser/useAuthenticatedUser';
 import { MOVES_QUERY_KEY } from './useMoves.constants';
 import { fetchMoves } from './elements/fetchMoves/fetchMoves';
-import { savesFinished } from './elements/savesFinished/savesFinished';
 
 export function useMoves(moveTreeId: string) {
   const userId = useAuthenticatedUser().id;

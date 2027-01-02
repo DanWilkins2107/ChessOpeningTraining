@@ -1,5 +1,3 @@
-/* The vertical padding keeps drop lines at either end from being clipped.
-   The negative margins cancel it out, so a closed folder leaves no gap. */
 .folder-children {
   display: flex;
   flex-direction: column;
@@ -10,7 +8,6 @@
   list-style: none;
 }
 
-/* Tighter on phones, so deep folders keep room for their names. */
 @media (max-width: 480px) {
   .folder-children {
     margin-left: var(--gap-md);
