@@ -19,6 +19,9 @@ create table public.move_trees (
   -- Set by bump_moves_version when moves or start_fen change, so save_moves and change_start_fen can refuse a save
   -- based on out-of-date ones.
   moves_version int not null default 0 check (moves_version >= 0),
+  -- Which side's moves in this tree the owner is trained on.
+  train_your_moves boolean not null default true,
+  train_opponents_moves boolean not null default true,
   -- Deferred, so a reorder can pass through duplicates within one transaction. Also the (owner_id, folder_id) index.
   unique nulls not distinct (owner_id, folder_id, position) deferrable initially deferred,
   -- Keeps a move tree out of another user's folder. A null folder_id puts it at the top level.
@@ -49,7 +52,7 @@ create policy "Owners create their move trees" on public.move_trees
 
 -- Moves go through move_move_tree, which renumbers both the old and new siblings. start_fen goes
 -- through change_start_fen, which saves the moves that still fit it too.
-grant update (name, side, moves) on table public.move_trees to authenticated;
+grant update (name, side, moves, train_your_moves, train_opponents_moves) on table public.move_trees to authenticated;
 create policy "Owners update their move trees" on public.move_trees
   for update to authenticated
   using (owner_id = (select auth.uid()))

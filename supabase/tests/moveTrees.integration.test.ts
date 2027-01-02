@@ -117,6 +117,8 @@ it('creates a move tree with no moves in the owner’s folder', async () => {
     start_fen: null,
     position: 0,
     moves_version: 0,
+    train_your_moves: true,
+    train_opponents_moves: true,
     created_at: expect.any(String),
   });
 });
@@ -181,6 +183,47 @@ it('lets the owner change a move tree’s name, side and moves', async () => {
   expect(data).toEqual({ ...moveTree, ...change, moves_version: 1 });
 });
 
+it.each(['train_your_moves', 'train_opponents_moves'])(
+  'lets the owner turn off %s',
+  async (column) => {
+    // Given a user with a move tree
+    const { client, folderId } = await folderOwner();
+    const moveTree = await existingMoveTree(client, folderId);
+
+    // When they turn it off
+    const { error } = await client
+      .from('move_trees')
+      .update({ [column]: false })
+      .eq('id', moveTree.id);
+
+    // Then only that switch is off
+    expect(error).toBeNull();
+    expect(await storedMoveTree(moveTree.id)).toEqual({
+      ...moveTree,
+      [column]: false,
+    });
+  },
+);
+
+it.each(['train_your_moves', 'train_opponents_moves'])(
+  'refuses a null %s',
+  async (column) => {
+    // Given a user with a move tree
+    const { client, folderId } = await folderOwner();
+    const moveTree = await existingMoveTree(client, folderId);
+
+    // When they set it to null
+    const { error } = await client
+      .from('move_trees')
+      .update({ [column]: null })
+      .eq('id', moveTree.id);
+
+    // Then it is refused, and the move tree is untouched
+    expect(error?.code).toBe(NOT_NULL_VIOLATION);
+    expect(await storedMoveTree(moveTree.id)).toEqual(moveTree);
+  },
+);
+
 it.each([
   ['id', async () => crypto.randomUUID()],
   ['created_at', async () => randomTimestamp()],
@@ -244,6 +287,15 @@ it.each([
       other
         .from('move_trees')
         .update({ name: 'Mine now' })
+        .eq('id', id)
+        .select(),
+  ],
+  [
+    'changing the training switches of',
+    (other: SupabaseClient, id: string) =>
+      other
+        .from('move_trees')
+        .update({ train_your_moves: false, train_opponents_moves: false })
         .eq('id', id)
         .select(),
   ],
