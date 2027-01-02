@@ -1,6 +1,6 @@
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.116.0';
 import { combineMoveTrees } from '../../../web/src/elements/combineMoveTrees/combineMoveTrees.ts';
-import { deriveExercises } from '../../../web/src/elements/useExercises/elements/deriveExercises/deriveExercises.ts';
+import { deriveExercises } from '../../../web/src/elements/useExercises/elements/exerciseDeriver/elements/deriveExercises/deriveExercises.ts';
 import { pickTestExercises } from './pickTestExercises.ts';
 import type { TestLine } from './TestLine.ts';
 import { toTestLine } from './toTestLine.ts';
