@@ -1,7 +1,5 @@
 import type { MoveNode } from '../../../MoveNode/MoveNode';
-
-const TOKENS = /\{([^}]*)\}|\d+\.+|[()]|[^\s(){}]+/g;
-const MOVE_NUMBER = /^\d+\.+$/;
+import { MOVE_NUMBER, TOKENS } from './parsePgn.constants';
 
 // chess.ts's own PGN reader throws sidelines away.
 export function parsePgn(pgn: string): MoveNode[] {

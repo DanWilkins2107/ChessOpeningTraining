@@ -1,6 +1,7 @@
 import type { ExercisePlay } from '../ExercisePlay/ExercisePlay';
-import { Side } from '../Side/Side';
-import { whoseMove } from '../whoseMove/whoseMove';
+import type { Side } from '../Side/Side';
+import { lastMoves } from './elements/lastMoves/lastMoves';
+import { sideToMove } from './elements/sideToMove/sideToMove';
 
 type Question = {
   position: string[];
@@ -28,11 +29,3 @@ export function currentQuestion(play: ExercisePlay): Question | undefined {
       };
   }
 }
-
-const sideToMove = (startFen: string, position: string[]) =>
-  whoseMove(Side.White, startFen, position.length) === 'own'
-    ? Side.White
-    : Side.Black;
-
-const lastMoves = (paths: string[][]) =>
-  paths.map((path) => path[path.length - 1]);

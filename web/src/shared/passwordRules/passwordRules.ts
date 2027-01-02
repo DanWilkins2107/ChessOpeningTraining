@@ -1,8 +1,8 @@
+import { SYMBOLS } from './passwordRules.constants';
+
 // Mirrors minimum_password_length and password_requirements in
 // supabase/config.toml, which the server enforces. The server counts bytes,
 // never fewer than .length, so this never passes a password it rejects.
-const SYMBOLS = `!@#$%^&*()_+-=[]{};'\\:"|<>?,./\`~`;
-
 export const passwordRules = [
   {
     label: 'At least 8 characters',

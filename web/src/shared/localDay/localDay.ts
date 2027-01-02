@@ -1,4 +1,4 @@
-const pad = (value: number) => String(value).padStart(2, '0');
+import { pad } from './elements/pad/pad';
 
 export const localDay = (date: Date) =>
   // Training is counted by the user's own day, not the UTC day.

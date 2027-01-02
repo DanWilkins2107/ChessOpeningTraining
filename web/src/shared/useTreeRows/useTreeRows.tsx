@@ -7,9 +7,8 @@ import {
 } from 'react';
 import { flushSync } from 'react-dom';
 import type { MoveTreeSummary } from '../MoveTreeSummary/MoveTreeSummary';
+import { BATCH_SIZE } from './useTreeRows.constants';
 import './useTreeRows.css';
-
-const BATCH_SIZE = 20;
 
 export function useTreeRows(
   trees: MoveTreeSummary[],

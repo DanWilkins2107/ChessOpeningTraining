@@ -1,8 +1,8 @@
 import { findMoveNode } from '../findMoveNode/findMoveNode.ts';
 import type { MoveNode } from '../MoveNode/MoveNode.ts';
-import { movesAfter } from '../movesAfter/movesAfter.ts';
 import type { Side } from '../Side/Side.ts';
 import { whoseMove } from '../whoseMove/whoseMove.ts';
+import { hasAlternatives } from './elements/hasAlternatives/hasAlternatives.ts';
 
 type AskedMove = { path: string[]; confidence: number };
 
@@ -24,7 +24,3 @@ export function askedMoves(
       confidence: findMoveNode(tree, upTo)?.confidence ?? 0,
     }));
 }
-
-const hasAlternatives = (tree: MoveNode[], path: string[]) =>
-  findMoveNode(tree, path) !== undefined &&
-  movesAfter(tree, path.slice(0, -1)).length > 1;

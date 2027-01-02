@@ -1,6 +1,5 @@
 import type { whoseMove } from '../whoseMove/whoseMove.ts';
-
-const MAX_CONFIDENCE = { own: 5, opponent: 2 };
+import { MAX_CONFIDENCE } from './maxConfidence.constants.ts';
 
 export const maxConfidence = (mover: ReturnType<typeof whoseMove>): number =>
   MAX_CONFIDENCE[mover];
