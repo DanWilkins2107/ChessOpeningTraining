@@ -22,7 +22,7 @@ function renderGuard(unsaved: boolean, result: SaveResult = 'saved') {
   return {
     saveNow,
     unmount,
-    leave: () => act(() => router.navigate('/move-trees')),
+    leave: (to = '/move-trees') => act(() => router.navigate(to)),
     path: () => router.state.location.pathname,
   };
 }
@@ -69,6 +69,36 @@ it('stays on the page when you keep editing', async () => {
   // Then the dialog closes, on the same page
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(path()).toBe('/');
+});
+
+it('does not save again when you leave again after a failed save', async () => {
+  // Given an edit that couldn't be saved on leaving
+  const { leave, saveNow } = renderGuard(true, 'failed');
+  await leave();
+  await act(() => vi.advanceTimersByTimeAsync(MIN_SAVING_MS));
+
+  // When leaving again
+  await leave();
+
+  // Then only Retry would save again
+  expect(saveNow).toHaveBeenCalledOnce();
+  expect(screen.getByRole('dialog')).toHaveAccessibleName(
+    "Couldn't save your changes",
+  );
+});
+
+it('goes to the latest place you chose while saving', async () => {
+  // Given a save still being shown
+  const { leave, path, saveNow } = renderGuard(true);
+  await leave();
+
+  // When leaving for somewhere else before it finishes
+  await leave('/train');
+  await act(() => vi.advanceTimersByTimeAsync(MIN_SAVING_MS));
+
+  // Then it goes there, having saved once
+  expect(path()).toBe('/train');
+  expect(saveNow).toHaveBeenCalledOnce();
 });
 
 it("shows the browser's warning and saves when closing the tab unsaved", () => {
