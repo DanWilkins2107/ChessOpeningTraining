@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<div>
+  <fieldset
+    class="castling-picker"
+  >
+    <legend
+      class="castling-picker-legend"
+    >
+      Castling allowed
+    </legend>
+    <div
+      class="castling-picker-row"
+    >
+      <span
+        class="pawn-tile pawn-tile-bare"
+      >
+        <img
+          alt="white pawn"
+          class="pawn-tile-icon"
+          src="/src/shared/pieces/wP.svg"
+        />
+      </span>
+      <label
+        class="castling-picker-option"
+      >
+        <input
+          aria-label="White kingside"
+          class="castling-picker-checkbox"
+          type="checkbox"
+        />
+        Kingside
+      </label>
+      <label
+        class="castling-picker-option"
+      >
+        <input
+          aria-label="White queenside"
+          checked=""
+          class="castling-picker-checkbox"
+          type="checkbox"
+        />
+        Queenside
+      </label>
+    </div>
+    <div
+      class="castling-picker-row"
+    >
+      <span
+        class="pawn-tile pawn-tile-bare"
+      >
+        <img
+          alt="black pawn"
+          class="pawn-tile-icon"
+          src="/src/shared/pieces/bP.svg"
+        />
+      </span>
+      <label
+        class="castling-picker-option"
+      >
+        <input
+          aria-label="Black kingside"
+          checked=""
+          class="castling-picker-checkbox"
+          type="checkbox"
+        />
+        Kingside
+      </label>
+      <label
+        class="castling-picker-option"
+      >
+        <input
+          aria-label="Black queenside"
+          class="castling-picker-checkbox"
+          disabled=""
+          type="checkbox"
+        />
+        Queenside
+      </label>
+    </div>
+  </fieldset>
+</div>
+`;
