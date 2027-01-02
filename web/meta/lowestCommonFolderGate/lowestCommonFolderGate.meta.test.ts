@@ -34,6 +34,12 @@ const TEMPORARY_EXCLUDES: TemporaryExclude[] = [
       'The training session is its only consumer until the daily test picks its lines from the same exercises.',
   },
   {
+    path: 'src/elements/testScore',
+    expiry: '2027-01-29',
+    reason:
+      'The start-daily-test edge function also uses it, which this gate does not see.',
+  },
+  {
     path: 'src/elements/useExercises',
     expiry: '2027-01-29',
     reason:
