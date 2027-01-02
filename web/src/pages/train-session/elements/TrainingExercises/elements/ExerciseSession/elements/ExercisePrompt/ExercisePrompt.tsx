@@ -8,6 +8,7 @@ import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/Tra
 import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { FoundMoves } from '../../../../../../../../shared/FoundMoves/FoundMoves';
 import { promptText } from '../../../../../../../../shared/promptText/promptText';
+import { resultFeedback } from './elements/resultFeedback/resultFeedback';
 
 type ExercisePromptProps = {
   play: ExercisePlay;
@@ -65,14 +66,3 @@ export function ExercisePrompt({
     </>
   );
 }
-
-const resultFeedback = (
-  heading: string,
-  results: TrainedMove[],
-): LineFeedbackProps => {
-  const right = results.filter(({ correct }) => correct).length;
-  return {
-    tone: right === results.length ? 'right' : 'idle',
-    text: `${heading}: ${right} of ${results.length} right`,
-  };
-};

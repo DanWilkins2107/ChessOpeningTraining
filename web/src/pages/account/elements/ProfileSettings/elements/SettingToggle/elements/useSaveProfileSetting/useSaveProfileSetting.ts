@@ -6,8 +6,7 @@ import { SaveStatus } from '../../shared/SaveStatus/SaveStatus';
 import type { SaveEvent } from './shared/SaveEvent/SaveEvent';
 import { SaveEventType } from './shared/SaveEventType/SaveEventType';
 import type { SaveState } from './shared/SaveState/SaveState';
-
-const SAVE_DELAY_MS = 500;
+import { SAVE_DELAY_MS } from './useSaveProfileSetting.constants';
 
 export function useSaveProfileSetting(setting: ProfileSetting) {
   const update = useUpdateProfileSetting(setting);

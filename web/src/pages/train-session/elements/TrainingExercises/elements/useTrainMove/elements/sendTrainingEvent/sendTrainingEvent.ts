@@ -1,9 +1,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from '../../../../../../../../supabase';
 import type { TrainingEvent } from '../../shared/trainingEvent/trainingEvent';
-
-// train-moves replies 409 when the saved move tree no longer holds the move.
-const MOVE_NOT_FOUND = 409;
+import { MOVE_NOT_FOUND } from './sendTrainingEvent.constants';
 
 export async function sendTrainingEvent(
   event: TrainingEvent,

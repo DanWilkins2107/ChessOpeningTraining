@@ -1,19 +1,11 @@
 import type { CSSProperties } from 'react';
 import { axisTicks } from './elements/axisTicks/axisTicks';
 import { dayLabels } from './elements/dayLabels/dayLabels';
+import { LOADING_DAILY_VALUES, LOADING_MAX } from './BarChart.constants';
 import './BarChart.css';
 
-const TONE_CLASS = {
-  accent: 'bar-chart bar-chart-accent',
-  ink: 'bar-chart bar-chart-ink',
-} as const;
-
-const LOADING_DAILY_VALUES = Array.from({ length: 7 }, () => null);
-// Draws as many lines as a max of 100.
-const LOADING_MAX = 4;
-
 type BarChartProps = {
-  tone: keyof typeof TONE_CLASS;
+  tone: 'accent' | 'ink';
   title: string;
   // One a day, oldest first, ending today. null: nothing that day, or still
   // loading when it's in place of the whole list.
@@ -37,7 +29,13 @@ export function BarChart({
     ({ '--share': value / ticks[ticks.length - 1] }) as CSSProperties;
 
   return (
-    <figure className={TONE_CLASS[tone]}>
+    <figure
+      className={
+        tone === 'accent'
+          ? 'bar-chart bar-chart-accent'
+          : 'bar-chart bar-chart-ink'
+      }
+    >
       <figcaption className="bar-chart-title">
         {title}{' '}
         <span className="bar-chart-range">Last {dailyValues.length} days</span>

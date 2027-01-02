@@ -3,18 +3,19 @@ import type { PartialMove } from 'chess.ts';
 import { playMove } from '../../../../../../../../shared/playMove/playMove';
 import { showMove } from '../../../../../../../../shared/showMove/showMove';
 import type { useExercises } from '../../../../../../../../elements/useExercises/useExercises';
-import { currentQuestion } from '../../../../../../../../shared/currentQuestion/currentQuestion';
 import type { ExercisePlay } from '../../../../../../../../shared/ExercisePlay/ExercisePlay';
 import type { LineFeedbackProps } from '../../../../../../../../shared/LineFeedback/LineFeedback';
 import type { TrainedMove } from '../../../../../../../../shared/TrainedMove/TrainedMove';
 import { isSplit } from '../../../../../../../../shared/isSplit/isSplit';
 import { sanFor } from '../../../../../../../../shared/sanFor/sanFor';
 import { shownText } from '../../../../../../../../shared/shownText/shownText';
+import { movesOnBoard } from './elements/movesOnBoard/movesOnBoard';
+import { askingOrComplete } from './elements/askingOrComplete/askingOrComplete';
 import { usePickedPlay } from './elements/usePickedPlay/usePickedPlay';
-
-const PLAYED_PAUSE_MS = 700;
-// Longer, to leave time to read the move.
-const SHOWN_PAUSE_MS = 1500;
+import {
+  PLAYED_PAUSE_MS,
+  SHOWN_PAUSE_MS,
+} from './useExerciseSession.constants';
 
 type Exercises = ReturnType<typeof useExercises>;
 
@@ -32,7 +33,7 @@ export function useExerciseSession(
   const [held, setHeld] = useState<string[]>();
 
   const moves = useMemo(() => held ?? movesOnBoard(play), [held, play]);
-  const state = held ? 'paused' : unheldState(play);
+  const state = held ? 'paused' : askingOrComplete(play);
 
   const score = (
     next: { play: ExercisePlay; scored: TrainedMove[] },
@@ -105,13 +106,3 @@ export function useExerciseSession(
     onNext,
   } as const;
 }
-
-const unheldState = (play: ExercisePlay) =>
-  play.toPlay.length > 0 ? 'asking' : 'complete';
-
-const movesOnBoard = (play: ExercisePlay) => {
-  const question = currentQuestion(play);
-  if (question) return question.position;
-  const last = play.done[play.done.length - 1];
-  return isSplit(play) ? last.slice(0, -1) : last;
-};
