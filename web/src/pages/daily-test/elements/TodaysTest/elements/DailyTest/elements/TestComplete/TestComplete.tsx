@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import {
   NavigationType,
   useNavigate,
@@ -7,6 +7,7 @@ import {
 import { Button } from '../../../../../../../../shared/Button/Button';
 import { KingTile } from '../../../../../../../../shared/KingTile/KingTile';
 import { Side } from '../../../../../../../../shared/Side/Side';
+import { useOpenDialogOnMount } from '../../../../../../../../shared/useOpenDialogOnMount/useOpenDialogOnMount';
 import { MOVE_TREES_ROUTE_PATH } from '../../../../../../../move-trees/router.constants';
 import './TestComplete.css';
 
@@ -15,7 +16,7 @@ export function TestComplete() {
   const navigate = useNavigate();
   const arrivedBy = useNavigationType();
 
-  useEffect(() => dialog.current?.showModal(), []);
+  useOpenDialogOnMount(dialog);
 
   const exit = () =>
     // Only a link within the app is sure to have a page of ours to go back to.

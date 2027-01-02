@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { DEFAULT_SCRIPT_ID, Turnstile } from '@marsidev/react-turnstile';
-import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Button } from '../Button/Button';
 import { Skeleton } from '../Skeleton/Skeleton';
+import { useResetWidgetWhenTokenCleared } from './elements/useResetWidgetWhenTokenCleared/useResetWidgetWhenTokenCleared';
 import { CAPTCHA_OPTIONS, CAPTCHA_SITE_KEY } from './Captcha.constants';
 import './Captcha.css';
 
@@ -15,20 +15,13 @@ type CaptchaProps = {
 
 export function Captcha({ token, onToken }: CaptchaProps) {
   const box = useRef<HTMLDivElement>(null);
-  const widget = useRef<TurnstileInstance>(null);
-  const passed = useRef(false);
+  const { widget, markPassed } = useResetWidgetWhenTokenCleared(token);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>(
     'loading',
   );
 
-  useEffect(() => {
-    if (token !== undefined || !passed.current) return;
-    passed.current = false;
-    widget.current?.reset();
-  }, [token]);
-
   function pass(newToken: string) {
-    passed.current = true;
+    markPassed();
     onToken(newToken);
   }
 

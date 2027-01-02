@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
 import { mapMovesToLineArray } from '../../../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
 import { currentLine } from '../../shared/currentLine/currentLine';
 import type { EditorState } from '../../shared/EditorState/EditorState';
 import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
 import { goToLine } from '../../shared/goToLine/goToLine';
 import { moveListItems } from './elements/moveListItems/moveListItems';
-import { scrollPanelToMove } from './elements/scrollPanelToMove/scrollPanelToMove';
+import { useScrollToCurrentMove } from './elements/useScrollToCurrentMove/useScrollToCurrentMove';
 import './MoveList.css';
 
 type MoveListProps = {
@@ -48,15 +47,11 @@ export function MoveList({
   onEditComment,
 }: MoveListProps) {
   const { tree } = state;
-  const currentMove = useRef<HTMLButtonElement>(null);
   const currentKey = lineKey(currentLine(state));
   // Changes when moves do but not when a comment does, so typing one doesn't
   // scroll the panel.
   const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
-
-  useEffect(() => {
-    if (currentMove.current) scrollPanelToMove(currentMove.current);
-  }, [currentKey, movesKey]);
+  const currentMove = useScrollToCurrentMove(currentKey, movesKey);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
     const isCurrent = lineKey(line) === currentKey;

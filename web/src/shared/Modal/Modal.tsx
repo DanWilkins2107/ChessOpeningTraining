@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
+import { useOpenDialogOnMount } from '../useOpenDialogOnMount/useOpenDialogOnMount';
 import './Modal.css';
 
 type ModalProps = {
@@ -25,7 +26,7 @@ export function Modal({
 }: ModalProps) {
   const pressedBackdrop = useRef(false);
 
-  useEffect(() => ref.current?.showModal(), [ref]);
+  useOpenDialogOnMount(ref);
 
   return (
     <dialog

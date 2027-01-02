@@ -1,29 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Board } from '../../../../../../elements/Board/Board';
-import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import { CARDS } from './elements/cards/cards.constants';
+import { useAnswerCardsInTurn } from './elements/useAnswerCardsInTurn/useAnswerCardsInTurn';
 import { usePiecesReady } from './elements/usePiecesReady/usePiecesReady';
 import './CardPile.css';
 
-const ASKED_MS = 1700;
-const ANSWERED_MS = 1500;
-
 export function CardPile() {
-  const [reducedMotion] = useState(prefersReducedMotion);
   const piecesReady = usePiecesReady();
-  const [{ turn, answered }, setStep] = useState({
-    turn: 0,
-    answered: reducedMotion,
-  });
-
-  useEffect(() => {
-    if (reducedMotion || !piecesReady) return;
-    const timer = setTimeout(
-      () => setStep({ turn: answered ? turn + 1 : turn, answered: !answered }),
-      answered ? ANSWERED_MS : ASKED_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [reducedMotion, piecesReady, turn, answered]);
+  const { turn, answered } = useAnswerCardsInTurn(piecesReady);
 
   return (
     // Decorative, so screen readers and the tab key skip it.

@@ -1,18 +1,24 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { buildEngine } from '../../../../shared/Engine/Engine.builder.test';
+import type { EngineLine } from '../../../../shared/EngineLine/EngineLine';
 import { EngineLines } from './EngineLines';
 
 const renderLines = () => {
   const onHoverLine = vi.fn();
-  const { unmount } = render(
+  const engineLines = (lines: EngineLine[]) => (
     <EngineLines
       fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-      lines={buildEngine().lines}
+      lines={lines}
       onHoverLine={onHoverLine}
-    />,
+    />
   );
-  return { onHoverLine, unmount };
+  const { rerender, unmount } = render(engineLines(buildEngine().lines));
+  return {
+    onHoverLine,
+    updateLines: (lines: EngineLine[]) => rerender(engineLines(lines)),
+    unmount,
+  };
 };
 
 it('lists each line with its score and numbered moves', () => {
@@ -40,4 +46,19 @@ it('reports no line hovered once the list is gone', () => {
   unmount();
 
   expect(onHoverLine).toHaveBeenLastCalledWith(undefined);
+});
+
+it('keeps the line hovered when the engine updates its lines', () => {
+  const { onHoverLine, updateLines } = renderLines();
+  fireEvent.mouseEnter(screen.getAllByRole('listitem')[1]);
+
+  updateLines(
+    buildEngine().lines.map((line) => ({
+      ...line,
+      moves: line.moves.slice(0, 1),
+    })),
+  );
+
+  expect(screen.getAllByRole('listitem')[1]).toHaveTextContent('-0.081. d4');
+  expect(onHoverLine).toHaveBeenLastCalledWith(1);
 });

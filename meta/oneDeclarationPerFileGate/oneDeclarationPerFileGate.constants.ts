@@ -58,7 +58,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/get-started/shared/MiniBoard/MiniBoard.tsx',
   'web/src/pages/landing/elements/ClosingSection/ClosingSection.tsx',
   'web/src/pages/landing/elements/RatingPicker/elements/useDocking/useDocking.ts',
-  'web/src/pages/landing/elements/TopSection/elements/CardPile/CardPile.tsx',
   'web/src/pages/landing/elements/TopSection/elements/CardPile/elements/usePiecesReady/usePiecesReady.ts',
   'web/src/pages/landing/elements/TrainSection/elements/MoveMark/MoveMark.tsx',
   'web/src/pages/landing/elements/TrainSection/elements/useDemo/useDemo.ts',
