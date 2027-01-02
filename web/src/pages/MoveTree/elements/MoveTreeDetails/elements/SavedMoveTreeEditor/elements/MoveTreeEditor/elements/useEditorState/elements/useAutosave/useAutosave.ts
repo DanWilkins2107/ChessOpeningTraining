@@ -8,6 +8,9 @@ import {
 import type { SavedMoves } from '../../../../../../shared/SavedMoves/SavedMoves';
 import type { SaveResult } from '../../../../shared/SaveResult/SaveResult';
 import type { SaveLock } from '../../../../shared/SaveLock/SaveLock';
+import { nextAutosaveState } from './elements/nextAutosaveState/nextAutosaveState';
+import type { AutosaveEvent } from './shared/AutosaveEvent/AutosaveEvent';
+import type { AutosaveState } from './shared/AutosaveState/AutosaveState';
 import {
   AUTOSAVE_DELAY_MS,
   FIRST_RETRY_DELAY_MS,
@@ -16,27 +19,44 @@ import {
 
 type Save = (edited: SavedMoves) => Promise<number>;
 
+function timerOf(state: AutosaveState) {
+  if (state.status === 'waiting') return state.timer;
+  if (state.status === 'saving' && state.next?.status === 'waiting') {
+    return state.next.timer;
+  }
+}
+
+function lockOf(state: AutosaveState): SaveLock | undefined {
+  if (state.status === 'locked') return { reason: state.reason, busy: false };
+  if (state.status === 'lockedAndSaving') {
+    return { reason: state.reason, busy: true };
+  }
+}
+
+const movesBeingSaved = (state: AutosaveState) =>
+  state.status === 'saving' || state.status === 'lockedAndSaving'
+    ? state.moves
+    : undefined;
+
 function createAutosave(
   loaded: SavedMoves,
   save: Save,
   fetchVersion: () => Promise<number>,
   showLock: (lock: SaveLock | undefined) => void,
 ) {
+  let state: AutosaveState = { status: 'idle' };
   let lastSaved = loaded;
   let version = loaded.version;
   let unconfirmed: MoveNode[] | undefined;
   let discarded: MoveNode[] | undefined;
   // The newest edit, until it's stored.
   let unsaved: MoveNode[] | undefined;
-  let queued: MoveNode[] | undefined;
-  let movesBeingSaved: MoveNode[] | undefined;
   let currentSave = Promise.resolve();
   let movesTooBigToSave: MoveNode[] | undefined;
   let failures = 0;
-  let lockedBy: SaveLock['reason'] | undefined;
   let overwriting = false;
   let closed = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   const saveVersion = async (moves: MoveNode[]) => {
     const isRepeat = moves === unconfirmed;
@@ -69,92 +89,83 @@ function createAutosave(
     await saveVersion(moves);
   };
 
-  const cancel = () => {
-    clearTimeout(timer);
-    timer = undefined;
+  const dispatch = (event: AutosaveEvent) => {
+    const previous = state;
+    state = nextAutosaveState(previous, event);
+    if (state === previous) return;
+    const nextTimer = timerOf(state);
+    if (nextTimer !== timerOf(previous)) {
+      clearTimeout(timeoutId);
+      if (nextTimer) {
+        timeoutId = setTimeout(() => send(nextTimer.moves), nextTimer.delay);
+      }
+    }
+    const lock = lockOf(state);
+    if (lock || lockOf(previous)) showLock(lock);
   };
 
-  const sendAfter = (moves: MoveNode[], delay: number) => {
-    timer = setTimeout(() => {
-      timer = undefined;
-      send(moves);
-    }, delay);
+  const startSaveIfNeeded = () => {
+    const moves = movesBeingSaved(state);
+    if (!moves) return;
+    currentSave = saveInOrder(moves).then(
+      () => {
+        if (unsaved === moves) unsaved = undefined;
+        endSave({ type: 'finished' });
+      },
+      (error: PostgrestError) => onFailed(moves, error),
+    );
   };
 
-  const lock = (reason: SaveLock['reason']) => {
-    lockedBy = reason;
-    cancel();
-    showLock({ reason, busy: false });
-  };
-
-  const unlock = () => {
-    failures = 0;
-    lockedBy = undefined;
-    showLock(undefined);
-  };
-
-  const retryLater = (moves: MoveNode[]) => {
-    // A newer edit has its own save coming. Once the editor closes, a retry
-    // could land after the tree is reopened.
-    if (queued || timer || closed) return;
-    sendAfter(moves, FIRST_RETRY_DELAY_MS * 2 ** (failures - 1));
+  const endSave = (event: AutosaveEvent) => {
+    dispatch(event);
+    startSaveIfNeeded();
   };
 
   const onFailed = (moves: MoveNode[], { code }: PostgrestError) => {
-    if (code === CONFLICT) return lock('conflict');
+    if (code === CONFLICT) {
+      return endSave({ type: 'locked', reason: 'conflict' });
+    }
     // Only an edit can fix moves that break a cap, so let the user make one.
     if (code === CHECK_VIOLATION) {
       movesTooBigToSave = moves;
-      return unlock();
+      failures = 0;
+      return endSave({ type: 'finished' });
     }
     failures += 1;
-    if (lockedBy || failures >= MAX_FAILURES) return lock('failed');
-    retryLater(moves);
+    if (failures >= MAX_FAILURES) {
+      return endSave({ type: 'locked', reason: 'failed' });
+    }
+    endSave({
+      type: 'failed',
+      // Once the editor closes, a retry could land after the tree is reopened.
+      retryDelay: closed
+        ? undefined
+        : FIRST_RETRY_DELAY_MS * 2 ** (failures - 1),
+    });
   };
 
-  const send = (moves: MoveNode[]) => {
-    if (movesBeingSaved) {
-      queued = moves;
-      return;
-    }
-    movesBeingSaved = moves;
-    currentSave = saveInOrder(moves)
-      .then(
-        () => {
-          if (unsaved === moves) unsaved = undefined;
-          unlock();
-        },
-        (error: PostgrestError) => onFailed(moves, error),
-      )
-      .finally(() => {
-        movesBeingSaved = undefined;
-        const next = queued;
-        queued = undefined;
-        if (next && !lockedBy) send(next);
-      });
+  // One save runs at a time, so moves sent during one wait for it to end.
+  const requestSave = (event: AutosaveEvent) => {
+    const wasSaving = movesBeingSaved(state);
+    dispatch(event);
+    if (!wasSaving) startSaveIfNeeded();
   };
+
+  const send = (moves: MoveNode[]) =>
+    requestSave({ type: 'saveRequested', moves, overwrites: false });
 
   const autosave = (moves: MoveNode[]) => {
     unsaved = moves;
-    // Retrying or overwriting sends the latest moves, so this edit is kept.
     // Once the editor closes, a save could land after the tree is reopened.
-    if (lockedBy || closed) return;
-    cancel();
-    queued = undefined;
-    sendAfter(moves, AUTOSAVE_DELAY_MS);
-  };
-
-  const retry = (moves: MoveNode[]) => {
-    showLock({ reason: 'failed', busy: true });
-    send(moves);
+    if (closed) return;
+    dispatch({ type: 'edited', moves, delay: AUTOSAVE_DELAY_MS });
   };
 
   // Saves over whatever the other tab or device stored.
   const overwrite = (moves: MoveNode[]) => {
-    showLock({ reason: 'conflict', busy: true });
     overwriting = true;
     unconfirmed = undefined;
-    send(moves);
+    requestSave({ type: 'saveRequested', moves, overwrites: true });
   };
 
   const stopCountingAsUnsaved = () => {
@@ -168,32 +179,32 @@ function createAutosave(
     version = lastSaved.version;
     overwriting = false;
     discarded = unconfirmed;
-    unlock();
+    failures = 0;
+    dispatch({ type: 'reverted' });
     return lastSaved.moves;
   };
 
   const isUnsaved = () => unsaved !== undefined;
 
   const sendNow = (moves: MoveNode[]) => {
-    if (moves === movesBeingSaved) return;
+    if (moves === movesBeingSaved(state)) return;
     // Only the user can choose which side of a conflict to keep. Once they
     // have, these moves are saved after that.
-    if (lockedBy === 'conflict' && !movesBeingSaved) return;
-    if (lockedBy) retry(moves);
-    else send(moves);
+    if (state.status === 'locked' && state.reason === 'conflict') return;
+    send(moves);
   };
 
   const saveResult = (): SaveResult => {
     if (!isUnsaved()) return 'saved';
     if (unsaved === movesTooBigToSave) return 'tooBig';
-    return lockedBy ?? 'failed';
+    return lockOf(state)?.reason ?? 'failed';
   };
 
   // Saves the newest edit without waiting out any delay.
   const saveNow = async () => {
-    cancel();
+    dispatch({ type: 'timerCancelled' });
     if (unsaved && !closed) sendNow(unsaved);
-    while (movesBeingSaved) await currentSave;
+    while (movesBeingSaved(state)) await currentSave;
     return saveResult();
   };
 
@@ -201,13 +212,13 @@ function createAutosave(
     closed = false;
     return () => {
       closed = true;
-      cancel();
+      dispatch({ type: 'timerCancelled' });
     };
   };
 
   return {
     autosave,
-    retry,
+    retry: send,
     overwrite,
     revert,
     stopCountingAsUnsaved,
