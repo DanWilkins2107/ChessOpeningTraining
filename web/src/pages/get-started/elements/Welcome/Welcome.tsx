@@ -1,19 +1,13 @@
 import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import type { RatingLevel } from '../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { TreeSketch } from './elements/TreeSketch/TreeSketch';
+import { CHOICES } from './Welcome.constants';
 import './Welcome.css';
 
 type WelcomeProps = {
   level: RatingLevel | undefined;
   onNext: (level: RatingLevel) => void;
 };
-
-const CHOICES: { level: RatingLevel; label: string; piece: string }[] = [
-  { level: 'new_to_chess', label: 'New to Chess', piece: 'P' },
-  { level: 'under_800', label: 'Under 800', piece: 'N' },
-  { level: '800_to_1500', label: '800–1500', piece: 'R' },
-  { level: 'over_1500', label: '1500+', piece: 'Q' },
-];
 
 export function Welcome({ level, onNext }: WelcomeProps) {
   return (

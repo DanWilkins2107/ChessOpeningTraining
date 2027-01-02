@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-
-const MIN_SHARE_ON_SCREEN = 0.4;
+import { MIN_SHARE_ON_SCREEN } from './useInView.constants';
 
 // Turns true the first time the element is well on screen, and stays true.
 export function useInView<T extends HTMLElement>() {

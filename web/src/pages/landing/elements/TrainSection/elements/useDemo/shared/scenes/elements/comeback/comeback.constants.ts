@@ -1,4 +1,4 @@
-import type { DemoFrame } from '../../../../shared/trainingModes/trainingModes.constants';
+import type { DemoFrame } from '../../../../../../shared/trainingModes/trainingModes.constants';
 
 type Comeback = {
   /** The index of the mode it belongs to. */

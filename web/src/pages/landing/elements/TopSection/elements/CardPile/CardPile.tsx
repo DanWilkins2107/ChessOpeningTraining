@@ -3,10 +3,8 @@ import { Board } from '../../../../../../elements/Board/Board';
 import { prefersReducedMotion } from '../../../../../../shared/prefersReducedMotion/prefersReducedMotion';
 import { CARDS } from './elements/cards/cards.constants';
 import { usePiecesReady } from './elements/usePiecesReady/usePiecesReady';
+import { ANSWERED_MS, ASKED_MS } from './CardPile.constants';
 import './CardPile.css';
-
-const ASKED_MS = 1700;
-const ANSWERED_MS = 1500;
 
 export function CardPile() {
   const [reducedMotion] = useState(prefersReducedMotion);

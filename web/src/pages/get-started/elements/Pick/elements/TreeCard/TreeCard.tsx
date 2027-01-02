@@ -1,10 +1,8 @@
 import { Side } from '../../../../../../shared/Side/Side';
 import type { ReadyMadeMoveTree } from '../../../../../../shared/readyMadeMoveTrees/readyMadeMoveTrees.constants';
 import { MiniBoard } from '../../../../shared/MiniBoard/MiniBoard';
+import { OPENING_MOVES_SHOWN } from './TreeCard.constants';
 import './TreeCard.css';
-
-// Far enough in to tell one opening from another.
-const OPENING_MOVES_SHOWN = 5;
 
 type TreeCardProps = {
   kind: string;
