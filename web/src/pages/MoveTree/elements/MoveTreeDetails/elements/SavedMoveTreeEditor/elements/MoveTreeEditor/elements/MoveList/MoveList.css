@@ -5,14 +5,12 @@
   flex-direction: column;
 }
 
-/* Every line is a row per move number, the number then both sides' moves */
 .move-list-row {
   display: grid;
   grid-template-columns: var(--move-list-number-width) 1fr 1fr;
   align-items: center;
 }
 
-/* The main line sits in blocks */
 .move-list > .move-list-row {
   background: var(--surface-muted);
   border-bottom: 1px solid var(--surface-raised);
@@ -38,7 +36,6 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  /* Keeps the current move clear of the editing tools when it scrolls in */
   scroll-margin-top: var(--editing-tools-clearance);
 }
 
@@ -86,8 +83,6 @@
   outline-offset: -2px;
 }
 
-/* Sidelines: the same rows as plain, lighter text, a level further in each
-   time. Only the nested levels get a rule down the side. */
 .move-list-variation {
   display: flex;
   flex-direction: column;
@@ -119,7 +114,6 @@
   padding: 0 var(--gap-sm) var(--gap-sm) var(--size-lg);
 }
 
-/* Past the deepest row level: PGN text, nested lines in brackets */
 .move-list-inline {
   display: block;
   padding: var(--gap-2xs) var(--gap-sm);
@@ -144,7 +138,6 @@
   color: var(--ink-muted);
 }
 
-/* "Be7 (7... Bd6", not "Be7(7... Bd6" or "( 7... Bd6" */
 .move-list-paren-open {
   margin-left: var(--gap-sm);
 }

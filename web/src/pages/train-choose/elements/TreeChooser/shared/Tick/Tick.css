@@ -11,7 +11,6 @@
   cursor: default;
 }
 
-/* An empty box, not the browser's dash: the count beside it says how many. */
 .tick:indeterminate {
   appearance: none;
   border: 1px solid var(--ink-muted);
