@@ -58,7 +58,7 @@ function playFor(ms: number) {
 
 function renderOnScreen() {
   const view = render(<TrainSection />);
-  reportOnScreen(false, true);
+  reportOnScreen(0, 0.4);
   return view;
 }
 
@@ -67,7 +67,7 @@ it('waits on the first mode until the board is well on screen', () => {
   render(<TrainSection />);
 
   // When time passes without it coming on screen
-  reportOnScreen(false);
+  reportOnScreen(0.39);
   playFor(PLAY_MS);
 
   // Then the board hasn't moved, and is still being watched for
@@ -212,7 +212,7 @@ it('stops watching the screen once it has started', () => {
   render(<TrainSection />);
 
   // When it comes on screen
-  reportOnScreen(true);
+  reportOnScreen(0.4);
 
   // Then it no longer watches
   expect(disconnect).toHaveBeenCalledOnce();

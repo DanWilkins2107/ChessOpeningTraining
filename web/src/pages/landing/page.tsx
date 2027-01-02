@@ -4,6 +4,7 @@ import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersR
 import { useUser } from '../../shared/useUser/useUser';
 import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
 import { ClosingSection } from './elements/ClosingSection/ClosingSection';
+import { DailyTestSection } from './elements/DailyTestSection/DailyTestSection';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
@@ -39,6 +40,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
         )}
       </section>
       <TrainSection />
+      <DailyTestSection level={level} />
       <section className="landing-section">
         {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
         <SectionPlaceholder section="Rest of the page" level={level} />
