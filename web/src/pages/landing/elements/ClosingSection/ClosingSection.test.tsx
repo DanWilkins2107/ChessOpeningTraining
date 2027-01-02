@@ -29,7 +29,7 @@ it('keeps the pieces down until the section is well on screen', () => {
   renderSection();
 
   // When it is still not on screen
-  reportOnScreen(false);
+  reportOnScreen(0);
 
   // Then the pieces stay down, and it keeps watching
   expect(section()).toHaveAttribute('data-seen', 'false');
@@ -43,7 +43,7 @@ it('raises the pieces once, when the section comes on screen', () => {
   renderSection();
 
   // When it comes on screen
-  reportOnScreen(false, true);
+  reportOnScreen(0, 0.4);
 
   // Then the pieces rise, and it stops watching
   expect(section()).toHaveAttribute('data-seen', 'true');

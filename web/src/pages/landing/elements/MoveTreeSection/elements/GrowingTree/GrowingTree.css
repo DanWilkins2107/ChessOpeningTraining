@@ -1,0 +1,93 @@
+.growing-tree {
+  display: block;
+  width: 100%;
+}
+
+.growing-tree path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  transition: stroke 200ms;
+  animation: grow-branch 200ms ease-out both;
+}
+
+.growing-tree path[data-lit='true'] {
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--surface-page));
+}
+
+.growing-tree g {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: add-move 200ms 100ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.growing-tree rect {
+  fill: var(--surface-raised);
+  stroke: var(--border);
+  stroke-width: 1.5;
+  transition:
+    fill 200ms,
+    stroke 200ms;
+}
+
+.growing-tree text {
+  fill: var(--ink);
+  font-weight: 600;
+  text-anchor: middle;
+  transition: fill 200ms;
+}
+
+.growing-tree [data-yours='true'] rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.growing-tree [data-yours='true'] text {
+  fill: var(--surface-raised);
+}
+
+.growing-tree [data-yours='true'][data-lit='false'] rect {
+  fill: var(--accent-surface);
+  stroke: var(--accent-surface);
+}
+
+.growing-tree [data-yours='true'][data-lit='false'] text {
+  fill: var(--accent);
+}
+
+.growing-tree [data-yours='false'][data-lit='false'] text {
+  fill: var(--ink-muted);
+}
+
+.growing-tree [data-current='true'] rect {
+  stroke: var(--highlight);
+  stroke-width: 3;
+}
+
+@keyframes grow-branch {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes add-move {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growing-tree path,
+  .growing-tree g {
+    animation: none;
+  }
+}

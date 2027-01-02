@@ -62,7 +62,6 @@ export const EXCLUDED_FILES = [
   'web/src/pages/landing/elements/TopSection/elements/CardPile/elements/usePiecesReady/usePiecesReady.ts',
   'web/src/pages/landing/elements/TrainSection/elements/MoveMark/MoveMark.tsx',
   'web/src/pages/landing/elements/TrainSection/elements/useDemo/useDemo.ts',
-  'web/src/pages/landing/shared/useInView/useInView.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/elements/FolderItem/elements/FolderEditor/elements/describeFolderContents/describeFolderContents.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/elements/FolderItem/elements/useSpringOpen/useSpringOpen.ts',
   'web/src/pages/move-trees/elements/MoveTreesList/elements/FolderTree/elements/TopLevelDrop/TopLevelDrop.tsx',

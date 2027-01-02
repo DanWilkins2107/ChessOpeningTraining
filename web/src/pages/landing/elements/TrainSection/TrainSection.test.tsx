@@ -3,9 +3,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { wait } from '../../../../tests-shared/playBoard';
 import { setReducedMotion } from '../../../../tests-shared/setReducedMotion';
 import {
+  demoSquare,
+  setUpDemo,
+  tearDownDemo,
+} from '../../tests-shared/demoSection';
+import {
   observerCreated,
   disconnect,
-  fakeIntersectionObserver,
   observe,
   reportOnScreen,
 } from '../../tests-shared/fakeIntersectionObserver';
@@ -20,17 +24,8 @@ const OPPONENTS_MOVES_MS = 7500;
 const OPPONENTS_OPTIONS_MS = 6700;
 const COMEBACK_MS = 5500;
 
-beforeEach(() => {
-  vi.useFakeTimers();
-  setReducedMotion(false);
-  fakeIntersectionObserver();
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-  vi.clearAllMocks();
-});
+beforeEach(setUpDemo);
+afterEach(tearDownDemo);
 
 const openModes = () =>
   screen
@@ -39,9 +34,6 @@ const openModes = () =>
 
 const openMode = (name: string) =>
   fireEvent.click(screen.getByRole('button', { name }));
-
-const demoSquare = (name: string) =>
-  screen.getByRole('gridcell', { name: new RegExp(`^${name}`), hidden: true });
 
 const demoBoard = () => demoSquare('a1').closest('[inert]')!;
 
@@ -58,7 +50,7 @@ function playFor(ms: number) {
 
 function renderOnScreen() {
   const view = render(<TrainSection />);
-  reportOnScreen(false, true);
+  reportOnScreen(0, 0.4);
   return view;
 }
 
@@ -67,7 +59,7 @@ it('waits on the first mode until the board is well on screen', () => {
   render(<TrainSection />);
 
   // When time passes without it coming on screen
-  reportOnScreen(false);
+  reportOnScreen(0);
   playFor(PLAY_MS);
 
   // Then the board hasn't moved, and is still being watched for
@@ -212,7 +204,7 @@ it('stops watching the screen once it has started', () => {
   render(<TrainSection />);
 
   // When it comes on screen
-  reportOnScreen(true);
+  reportOnScreen(1);
 
   // Then it no longer watches
   expect(disconnect).toHaveBeenCalledOnce();

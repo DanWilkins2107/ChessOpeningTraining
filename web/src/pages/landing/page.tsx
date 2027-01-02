@@ -4,6 +4,7 @@ import { prefersReducedMotion } from '../../shared/prefersReducedMotion/prefersR
 import { useUser } from '../../shared/useUser/useUser';
 import { MOVE_TREES_ROUTE_PATH } from '../move-trees/router.constants';
 import { ClosingSection } from './elements/ClosingSection/ClosingSection';
+import { MoveTreeSection } from './elements/MoveTreeSection/MoveTreeSection';
 import { RatingPicker } from './elements/RatingPicker/RatingPicker';
 import { SectionPlaceholder } from './elements/SectionPlaceholder/SectionPlaceholder';
 import { TopSection } from './elements/TopSection/TopSection';
@@ -38,6 +39,7 @@ export function Landing({ level }: { level?: RatingLevel }) {
           <SectionPlaceholder section="Why should you use ___" level={level} />
         )}
       </section>
+      <MoveTreeSection />
       <TrainSection />
       <section className="landing-section">
         {/* TODO ccc1cb9a 2027-02-25: replace with the real sections. */}
