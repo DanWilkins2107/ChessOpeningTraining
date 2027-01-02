@@ -12,6 +12,8 @@ type BoardSquaresProps = {
   selected?: string;
   targets?: string[];
   showHints: boolean;
+  // Keeps a touch that starts on a piece from scrolling the page instead.
+  draggablePieces?: boolean;
   onSquareClick?: (square: string) => void;
 };
 
@@ -22,6 +24,7 @@ export function BoardSquares({
   selected,
   targets,
   showHints,
+  draggablePieces = false,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
@@ -56,6 +59,9 @@ export function BoardSquares({
                 className={[
                   'board-square',
                   shadeClasses[squareShade(file, rank)],
+                  piece !== undefined &&
+                    draggablePieces &&
+                    'board-square-draggable',
                   hintClasses[
                     squareHint(
                       square,

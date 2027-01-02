@@ -8,7 +8,6 @@
   --value-fade-in: none;
 }
 
-/* For screen readers only, as the skeletons show it to everyone else. */
 .training-loading-status {
   position: absolute;
   width: 1px;

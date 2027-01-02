@@ -35,7 +35,6 @@
   outline-offset: -2px;
 }
 
-/* iOS zooms in on focus when the text is under 16px */
 @media (max-width: 40rem) {
   .comment-box-input {
     font-size: var(--text-base);
