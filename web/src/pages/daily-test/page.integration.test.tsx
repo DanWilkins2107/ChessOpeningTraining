@@ -30,13 +30,13 @@ async function storedTest(ownerId: string) {
   return data;
 }
 
-it('saves each answer, and shows the progress on the test cards', async () => {
-  // Given a signed-in user with a test for today
+async function signInWithTodaysTest(progress: object = {}) {
   const tester = await createTestUser();
   const { error } = await adminClient.from('daily_tests').insert({
     owner_id: tester.user.id,
     day: localDay(new Date()),
     lines,
+    ...progress,
   });
   if (error) throw error;
   await tester.signIn();
@@ -48,6 +48,12 @@ it('saves each answer, and shows the progress on the test cards', async () => {
       ? Response.json({ test: await storedTest(tester.user.id) })
       : realFetch(input, init),
   );
+  return tester.user.id;
+}
+
+it('saves each answer, and shows the progress on the test cards', async () => {
+  // Given a signed-in user with a test for today
+  const userId = await signInWithTodaysTest();
   const router = await renderSettledAt('/train');
   expect(
     await screen.findByText('0 of 10 done', {}, SERVER_WAIT),
@@ -62,7 +68,7 @@ it('saves each answer, and shows the progress on the test cards', async () => {
   // Then both answers are stored
   await waitFor(
     async () =>
-      expect(await storedTest(tester.user.id)).toMatchObject({
+      expect(await storedTest(userId)).toMatchObject({
         line_index: 1,
         move_index: 0,
         results: [
@@ -86,5 +92,42 @@ it('saves each answer, and shows the progress on the test cards', async () => {
     expect(
       await screen.findByText(progress, {}, SERVER_WAIT),
     ).toBeInTheDocument();
+  }
+}, 15_000);
+
+it('saves the score with the last answer, and shows the test as done', async () => {
+  // Given a signed-in user on the last line of today's test, half right so far
+  const userId = await signInWithTodaysTest({
+    line_index: 9,
+    results: Array.from({ length: 9 }, (_, index) => ({
+      type: 'line',
+      correctMoves: ['e4'],
+      outcomes: [index < 4 ? 'rightFirstTry' : 'wrong'],
+      missed: false,
+    })),
+  });
+  const router = await renderSettledAt('/daily-test');
+  await screen.findByText('Line 10 of 10', {}, SERVER_WAIT);
+
+  // When they play its only move
+  playSquares('e2', 'e4');
+
+  // Then the score is stored
+  await waitFor(
+    async () =>
+      expect(await storedTest(userId)).toMatchObject({
+        line_index: 10,
+        score: 50,
+      }),
+    SERVER_WAIT,
+  );
+
+  // And the cards show the test as done
+  for (const [path, text] of [
+    ['/train', 'Score: 50%'],
+    ['/move-trees', "You've not trained any moves today"],
+  ]) {
+    await act(() => router.navigate(path));
+    expect(await screen.findByText(text, {}, SERVER_WAIT)).toBeInTheDocument();
   }
 }, 15_000);

@@ -21,14 +21,14 @@ export function useSaveProgress(day: string) {
     networkMode: 'always',
     mutationFn: (progress: SavedProgress) => saveProgress(day, progress),
     onError: () => setSaveFailed(true),
-    onSuccess: async (_, { line_index }) => {
+    onSuccess: async (score, { line_index }) => {
       setSaveFailed(false);
       const { queryKey } = dailyTestQuery(userId, day);
       // A refetch already under way could land without this answer and undo it.
       await queryClient.cancelQueries({ queryKey });
       queryClient.setQueryData(
         queryKey,
-        toDailyTestState({ line_index, score: null }),
+        toDailyTestState({ line_index, score }),
       );
     },
   });
