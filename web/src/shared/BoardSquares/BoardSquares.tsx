@@ -10,6 +10,8 @@ type BoardSquaresProps = {
   selected?: string;
   targets?: string[];
   showHints: boolean;
+  // Keeps a touch that starts on a piece from scrolling the page instead.
+  draggablePieces?: boolean;
   onSquareClick?: (square: string) => void;
 };
 
@@ -27,12 +29,19 @@ function hintClass(
 const squareLabel = (square: string, piece?: PlacedPiece['piece']) =>
   piece === undefined ? square : `${square}, ${piece.name}`;
 
-function squareClass(file: string, rank: number, hint?: string) {
+function squareClass(
+  file: string,
+  rank: number,
+  occupied: boolean,
+  draggablePieces: boolean,
+  hint?: string,
+) {
   const shade =
     (FILES.indexOf(file) + rank) % 2 === 1
       ? 'board-square-dark'
       : 'board-square-light';
-  return ['board-square', shade, hint].filter(Boolean).join(' ');
+  const draggable = occupied && draggablePieces && 'board-square-draggable';
+  return ['board-square', shade, draggable, hint].filter(Boolean).join(' ');
 }
 
 export function BoardSquares({
@@ -42,6 +51,7 @@ export function BoardSquares({
   selected,
   targets,
   showHints,
+  draggablePieces = false,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
@@ -66,6 +76,8 @@ export function BoardSquares({
                 className={squareClass(
                   file,
                   rank,
+                  piece !== undefined,
+                  draggablePieces,
                   hintClass(
                     square,
                     piece !== undefined,

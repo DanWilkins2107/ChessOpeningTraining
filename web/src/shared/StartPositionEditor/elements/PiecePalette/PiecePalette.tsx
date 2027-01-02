@@ -1,3 +1,5 @@
+import type { PointerEvent } from 'react';
+import type { Piece } from '../../../pieces/pieces.constants';
 import { BinIcon } from '../../../BinIcon/BinIcon';
 import { PIECES } from '../../../pieces/pieces.constants';
 import { Side } from '../../../Side/Side';
@@ -10,10 +12,11 @@ const BLACK = [...'kqrbnp'].map((letter) => PIECES[letter]);
 type PiecePaletteProps = {
   side: Side;
   tool?: SetupTool;
+  onGrab: (event: PointerEvent, piece: Piece) => void;
   onTap: (tool: SetupTool) => void;
 };
 
-export function PiecePalette({ side, tool, onTap }: PiecePaletteProps) {
+export function PiecePalette({ side, tool, onGrab, onTap }: PiecePaletteProps) {
   const pieces =
     side === Side.White ? [...WHITE, ...BLACK] : [...BLACK, ...WHITE];
 
@@ -26,6 +29,7 @@ export function PiecePalette({ side, tool, onTap }: PiecePaletteProps) {
           className="piece-palette-tool piece-palette-piece"
           aria-label={`Place ${piece.name}`}
           aria-pressed={tool === piece}
+          onPointerDown={(event) => onGrab(event, piece)}
           onClick={() => onTap(piece)}
         >
           <img

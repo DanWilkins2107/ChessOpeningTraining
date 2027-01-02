@@ -1,3 +1,4 @@
+import type { Piece } from '../../../pieces/pieces.constants';
 import { useState } from 'react';
 import { placeMoveOrRemovePiece } from './elements/placeMoveOrRemovePiece/placeMoveOrRemovePiece';
 import { readPlacement } from '../../../readPlacement/readPlacement';
@@ -46,5 +47,23 @@ export function usePieceSetup(fen: string, onChange: (fen: string) => void) {
     setTool(tool === next ? undefined : next);
   }
 
-  return { tool, selected, tapSquare, tapTool, changePosition };
+  function clearSelectionAndTool() {
+    setSelected(undefined);
+    setTool(undefined);
+  }
+
+  function drop({ piece, from }: { piece: Piece; from?: string }, to?: string) {
+    if (from !== to)
+      changePosition(placeMoveOrRemovePiece(fen, piece, { from, to }));
+  }
+
+  return {
+    tool,
+    selected,
+    tapSquare,
+    tapTool,
+    changePosition,
+    clearSelectionAndTool,
+    drop,
+  };
 }
