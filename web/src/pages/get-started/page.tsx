@@ -43,7 +43,11 @@ export function GetStarted() {
           />
         )}
         {progress.step === 'build' && (
-          <Build tree={progress.tree} onNext={() => goTo('train')} />
+          <Build
+            level={progress.level}
+            tree={progress.tree}
+            onNext={() => goTo('train')}
+          />
         )}
         {progress.step === 'train' && (
           <Train tree={progress.tree} onNext={() => goTo('done')} />

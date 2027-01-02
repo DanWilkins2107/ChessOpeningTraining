@@ -1,4 +1,4 @@
-import { firstPly } from '../../../../../../../../../../shared/firstPly/firstPly';
+import { firstPly } from '../../../../../../../../../../../../../../../../../../shared/firstPly/firstPly';
 import type { SourceTree } from '../../../../../../shared/SourceTree/SourceTree';
 import { lineMoveName } from '../../../../shared/lineMoveName/lineMoveName';
 import { SwitchOption } from '../../shared/SwitchOption/SwitchOption';

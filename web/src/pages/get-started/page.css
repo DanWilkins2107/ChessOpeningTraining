@@ -11,6 +11,7 @@
   margin-inline: auto;
 }
 
-.get-started-step[data-step='pick'] {
+.get-started-step[data-step='pick'],
+.get-started-step[data-step='build'] {
   max-width: none;
 }

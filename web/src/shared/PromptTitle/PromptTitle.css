@@ -22,6 +22,14 @@
   color: var(--ink-muted);
 }
 
+.prompt-title[data-wrap='true'] > :first-child {
+  align-self: flex-start;
+}
+
+.prompt-title[data-wrap='true'] .prompt-title-detail {
+  display: block;
+}
+
 @media (max-width: 760px) {
   .prompt-title {
     --king-tile-size: var(--size-xl);
@@ -50,6 +58,17 @@
 
   .prompt-title-heading {
     flex: none;
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 760px) {
+  .prompt-title[data-wrap='true'] .prompt-title-text {
+    display: block;
+    white-space: normal;
+  }
+
+  .prompt-title[data-wrap='true'] .prompt-title-heading {
     font-size: var(--text-base);
   }
 }

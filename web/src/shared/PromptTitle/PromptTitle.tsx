@@ -6,11 +6,13 @@ type PromptTitleProps = {
   side: Side;
   heading: string;
   detail: string;
+  /** Shows all the text, however many lines it takes. */
+  wrap?: boolean;
 };
 
-export function PromptTitle({ side, heading, detail }: PromptTitleProps) {
+export function PromptTitle({ side, heading, detail, wrap }: PromptTitleProps) {
   return (
-    <div className="prompt-title">
+    <div className="prompt-title" data-wrap={wrap}>
       <KingTile side={side} />
       <div className="prompt-title-text">
         <h2 className="prompt-title-heading">{heading}</h2>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { PartialMove } from 'chess.ts';
+import { MoveList } from '../../../../../../../../shared/MoveList/MoveList';
 import { CapErrorNotice } from './elements/CapErrorNotice/CapErrorNotice';
 import { EditorBoard } from './elements/EditorBoard/EditorBoard';
 import { EditorBoardRow } from './elements/EditorBoardRow/EditorBoardRow';
@@ -8,7 +9,6 @@ import { EnginePanel } from './elements/EnginePanel/EnginePanel';
 import { EditingTools } from './elements/EditingTools/EditingTools';
 import { LeaveGuard } from './elements/LeaveGuard/LeaveGuard';
 import { MoveArrows } from './elements/MoveArrows/MoveArrows';
-import { MoveList } from './elements/MoveList/MoveList';
 import { MoveNav } from './elements/MoveNav/MoveNav';
 import { MoveTreeLayout } from '../../../../../../shared/MoveTreeLayout/MoveTreeLayout';
 import { MoveTreePanel } from '../../../../../../shared/MoveTreePanel/MoveTreePanel';
@@ -18,6 +18,7 @@ import { useEditingTools } from './elements/useEditingTools/useEditingTools';
 import { SaveLockCard } from './elements/SaveLockCard/SaveLockCard';
 import { useEditorState } from './elements/useEditorState/useEditorState';
 import { useStockfish } from './elements/useStockfish/useStockfish';
+import { goToLine } from './shared/goToLine/goToLine';
 import type { MoveTree } from '../../../../shared/MoveTree/MoveTree';
 import type { SavedMoves } from '../../shared/SavedMoves/SavedMoves';
 
@@ -128,9 +129,12 @@ export function MoveTreeEditor({
                 commentInput={commentInput}
               />
               <MoveList
-                state={state}
-                setState={setState}
+                tree={state.tree}
+                line={line}
                 startFen={startFen}
+                onGoToMove={(to) =>
+                  setState((current) => goToLine(current, to))
+                }
                 onEditComment={editComment}
               />
             </>

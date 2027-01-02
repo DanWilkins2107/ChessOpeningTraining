@@ -1,5 +1,5 @@
-import type { MoveNode } from '../../../shared/MoveNode/MoveNode';
-import { move } from '../../../tests-shared/moveNode';
+import type { MoveNode } from '../shared/MoveNode/MoveNode';
+import { move } from './moveNode';
 
 // 1. e4 e5 2. Nf3, with sidelines four levels deep, each branching off the
 // first move of the one above it:

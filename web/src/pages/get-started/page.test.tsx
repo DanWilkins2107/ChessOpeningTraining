@@ -1,9 +1,24 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
+import { wait } from '../../tests-shared/playBoard';
 import { pathOf, renderAt } from '../../tests-shared/renderAt';
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const pressButton = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole('button', { name }));
+
+// Found by text, as searching the whole board by role each time is slow.
+const buildTree = () => {
+  while (!screen.queryByText('Start training')) {
+    fireEvent.click(screen.getByText(/Play it for me|Add another reply/));
+    // Long enough for the slower reply at a split.
+    wait(2200);
+  }
+  fireEvent.click(screen.getByText('Start training'));
+};
 
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
 
@@ -14,12 +29,16 @@ const currentStep = () =>
 
 it('goes from the welcome to signing up', () => {
   // Given the start of onboarding
+  vi.useFakeTimers();
   renderAt('/get-started');
   const seen = [[currentStep(), heading()]];
 
-  // When they pick a rating and a tree, then press every other step's Next
-  for (const button of ['Under 800', /Italian Game/, 'Next', 'Next']) {
-    pressButton(button);
+  // When they pick a rating and a tree, then finish every other step
+  const pickRating = () => pressButton('Under 800');
+  const pickTree = () => pressButton(/Italian Game/);
+  const pressNext = () => pressButton('Next');
+  for (const finish of [pickRating, pickTree, buildTree, pressNext]) {
+    finish();
     seen.push([currentStep(), heading()]);
   }
 
@@ -27,7 +46,7 @@ it('goes from the welcome to signing up', () => {
   expect(seen).toEqual([
     ['Welcome', 'Let’s create your first move tree'],
     ['Pick', 'Pick your first move tree'],
-    ['Build', 'Build: Introduction to the Italian Game'],
+    ['Build', 'Build your move tree'],
     ['Train', 'Train: Introduction to the Italian Game'],
     ['Keep it', 'Great job!'],
   ]);
@@ -75,7 +94,9 @@ it('offers trees for their rating', () => {
   pressButton(/Queen's Gambit/);
 
   // Then they build a tree for that rating, and the URL holds their answers
-  expect(heading()).toBe("Build: Introduction to the Queen's Gambit");
+  expect(
+    screen.getByText(/^Introduction to the Queen's Gambit/),
+  ).toBeInTheDocument();
   expect(pathOf(memoryRouter)).toBe(
     '/get-started?rating=over_1500&level=over_1500&step=build&tree=queens_gambit',
   );
@@ -91,7 +112,7 @@ it('goes back a step and keeps the answers', () => {
   fireEvent.click(screen.getByRole('link', { name: '← Back' }));
 
   // Then the same tree is being built
-  expect(heading()).toBe("Build: Stopping Scholar's Mate");
+  expect(screen.getByText("Stopping Scholar's Mate")).toBeInTheDocument();
   expect(pathOf(memoryRouter)).toBe(
     '/get-started?level=under_800&tree=scholars_mate&step=build',
   );
@@ -129,11 +150,11 @@ it('leaves focus alone when it opens', () => {
 });
 
 it.each([
-  ['Next', 'button', 'Train'],
-  ['← Back', 'link', 'Pick'],
+  ['Next', 'button', 'Keep it'],
+  ['← Back', 'link', 'Build'],
 ])('moves focus to the new step after %s', (name, role, step) => {
-  // Given a tree being built, with focus on a control
-  renderAt('/get-started?level=under_800&tree=scholars_mate&step=build');
+  // Given a tree being trained, with focus on a control
+  renderAt('/get-started?level=under_800&tree=scholars_mate&step=train');
   const control = screen.getByRole(role, { name });
   control.focus();
 

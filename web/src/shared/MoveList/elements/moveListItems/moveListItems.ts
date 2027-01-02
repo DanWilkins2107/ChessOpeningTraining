@@ -1,6 +1,6 @@
-import type { MoveNode } from '../../../../../../../../../../../../shared/MoveNode/MoveNode';
-import { firstPly } from '../../../../shared/firstPly/firstPly';
-import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import { firstPly } from '../../../firstPly/firstPly';
+import type { MoveNode } from '../../../MoveNode/MoveNode';
+import { moveNumberText } from '../../../moveNumberText/moveNumberText';
 
 // label names the move with its number, "2. Nf3" or "1... c5", for screen
 // readers.

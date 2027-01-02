@@ -1,8 +1,8 @@
 import { useId, useState, type RefObject } from 'react';
 import { ErrorMessage } from '../../../../../../../../../../../../shared/ErrorMessage/ErrorMessage';
 import { maxCommentLength } from '../../../../../../../../../../../../shared/maxCommentLength/maxCommentLength';
-import { firstPly } from '../../../../shared/firstPly/firstPly';
-import { moveNumberText } from '../../../../shared/moveNumberText/moveNumberText';
+import { firstPly } from '../../../../../../../../../../../../shared/firstPly/firstPly';
+import { moveNumberText } from '../../../../../../../../../../../../shared/moveNumberText/moveNumberText';
 import type { MovesCap } from '../../../../shared/MovesCap/MovesCap';
 import './CommentBox.css';
 

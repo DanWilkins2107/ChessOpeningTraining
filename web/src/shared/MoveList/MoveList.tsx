@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { mapMovesToLineArray } from '../../../../../../../../../../shared/mapMovesToLineArray/mapMovesToLineArray';
-import { currentLine } from '../../shared/currentLine/currentLine';
-import type { EditorState } from '../../shared/EditorState/EditorState';
-import type { SetEditorState } from '../../shared/SetEditorState/SetEditorState';
-import { goToLine } from '../../shared/goToLine/goToLine';
+import { mapMovesToLineArray } from '../mapMovesToLineArray/mapMovesToLineArray';
+import type { MoveNode } from '../MoveNode/MoveNode';
 import { moveListItems } from './elements/moveListItems/moveListItems';
 import { scrollPanelToMove } from './elements/scrollPanelToMove/scrollPanelToMove';
 import './MoveList.css';
 
 type MoveListProps = {
-  state: EditorState;
-  setState: SetEditorState;
+  tree: MoveNode[];
+  // Ends at the current move.
+  line: string[];
   startFen?: string | null;
+  // Left out when the list is only for reading.
+  onGoToMove?: (line: string[]) => void;
   // Left out while editing is off.
   onEditComment?: (line: string[]) => void;
 };
@@ -42,32 +42,38 @@ const PAREN_CLASS = {
 };
 
 export function MoveList({
-  state,
-  setState,
+  tree,
+  line: shownLine,
   startFen,
+  onGoToMove,
   onEditComment,
 }: MoveListProps) {
-  const { tree } = state;
-  const currentMove = useRef<HTMLButtonElement>(null);
-  const currentKey = lineKey(currentLine(state));
+  const list = useRef<HTMLDivElement>(null);
+  const currentKey = lineKey(shownLine);
   // Changes when moves do but not when a comment does, so typing one doesn't
   // scroll the panel.
   const movesKey = mapMovesToLineArray(tree).map(lineKey).join();
 
   useEffect(() => {
-    if (currentMove.current) scrollPanelToMove(currentMove.current);
+    const currentMove = list.current?.querySelector('[aria-current]');
+    if (currentMove) scrollPanelToMove(currentMove);
   }, [currentKey, movesKey]);
 
   const moveButton = ({ san, line, label }: ListedMove) => {
-    const isCurrent = lineKey(line) === currentKey;
+    const current = lineKey(line) === currentKey ? 'true' : undefined;
+    if (!onGoToMove)
+      return (
+        <span className="move-list-move" aria-current={current}>
+          {san}
+        </span>
+      );
     return (
       <button
         type="button"
-        ref={isCurrent ? currentMove : undefined}
         className="move-list-move"
         aria-label={label}
-        aria-current={isCurrent ? 'true' : undefined}
-        onClick={() => setState((current) => goToLine(current, line))}
+        aria-current={current}
+        onClick={() => onGoToMove(line)}
       >
         {san}
       </button>
@@ -137,6 +143,8 @@ export function MoveList({
   };
 
   return (
-    <div className="move-list">{moveListItems(tree, startFen).map(item)}</div>
+    <div ref={list} className="move-list">
+      {moveListItems(tree, startFen).map(item)}
+    </div>
   );
 }

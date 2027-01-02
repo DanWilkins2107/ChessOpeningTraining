@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BLACK_MOVE_4_FEN } from '../../../../../../../../../../tests-shared/startPosition';
+import { BLACK_MOVE_4_FEN } from '../../tests-shared/startPosition';
 import { firstPly } from './firstPly';
 
 it('counts from move 1 without a start FEN', () => {

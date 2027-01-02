@@ -1,7 +1,7 @@
-// Scrolls only the tab panel the moves are in. scrollIntoView would scroll the
+// Scrolls only the panel the moves are in. scrollIntoView would scroll the
 // page too, taking the board with it.
 export function scrollPanelToMove(move: Element) {
-  const panel = move.closest('[role="tabpanel"]');
+  const panel = move.closest('[role="tabpanel"], [role="region"]');
   if (!panel) return;
   const moveRect = move.getBoundingClientRect();
   const panelRect = panel.getBoundingClientRect();
