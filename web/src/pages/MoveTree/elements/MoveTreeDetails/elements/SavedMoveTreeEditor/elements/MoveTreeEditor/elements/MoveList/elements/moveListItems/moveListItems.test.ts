@@ -48,7 +48,6 @@ it('lists a line with no sidelines two moves a row', () => {
 });
 
 it("breaks the row for a sideline to white's move", () => {
-  // 1. e4 e5 (1... c5 2. Nf3) 2. Nf3
   const tree = [move('e4', move('e5', move('Nf3')), ...chain('c5', 'Nf3'))];
 
   expect(show(moveListItems(tree))).toEqual([
@@ -60,14 +59,12 @@ it("breaks the row for a sideline to white's move", () => {
 });
 
 it("breaks the row for a sideline to black's move", () => {
-  // 1. e4 (1. d4 d5) 1... e5
   const tree = [move('e4', move('e5')), ...chain('d4', 'd5')];
 
   expect(show(moveListItems(tree))).toEqual(['1. e4', '  1. d4 d5', '1. … e5']);
 });
 
 it('nests sidelines of sidelines a level deeper', () => {
-  // 1. e4 e5 (1... c5 2. Nf3 (2. c3)) 2. Nf3
   const tree = [
     move('e4', move('e5', move('Nf3')), move('c5', move('Nf3'), move('c3'))),
   ];
@@ -95,7 +92,6 @@ it('writes sidelines past three levels deep inline', () => {
 });
 
 it("numbers black's move after an inline sideline", () => {
-  // The deepest sideline is 3. Nc3 d5 4. Nf3 (4. d4) 4... e6
   const deepest = move('Nc3', move('d5', move('Nf3', move('e6')), move('d4')));
   const tree = [
     move(
@@ -115,7 +111,6 @@ it("numbers black's move after an inline sideline", () => {
 });
 
 it('breaks the row for a comment, which goes above the sidelines', () => {
-  // 1. e4 {Best} (1. d4) 1... e5 {Classical} 2. Nf3
   const tree = [
     {
       ...move('e4', { ...move('e5', move('Nf3')), comment: 'Classical' }),
@@ -150,7 +145,6 @@ it('lists nothing for an empty tree', () => {
 });
 
 it('numbers moves on from a start FEN with Black to move', () => {
-  // 4... Nf6 (4... d6 5. d4) 5. d4 exd4
   const tree = [...chain('Nf6', 'd4', 'exd4'), ...chain('d6', 'd4')];
 
   const items = moveListItems(tree, BLACK_MOVE_4_FEN);

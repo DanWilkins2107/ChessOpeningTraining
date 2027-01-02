@@ -3,8 +3,6 @@ import { expect, it } from 'vitest';
 import { menuPosition } from './menuPosition';
 
 function buttonAt(top: number, left = 300) {
-  // jsdom has no layout, so this gives it a 400 by 800 screen, scrolled 100
-  // down.
   Object.defineProperties(document.documentElement, {
     clientWidth: { configurable: true, value: 400 },
     clientHeight: { configurable: true, value: 800 },

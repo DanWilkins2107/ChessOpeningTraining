@@ -4,7 +4,6 @@ import { PIECES } from '../../../../shared/pieces/pieces.constants';
 import { Side } from '../../../../shared/Side/Side';
 import { MiniBoard } from './MiniBoard';
 
-// 1. a4 (1. a3) 1... Kf8, from a pawn on a2 and both kings at home.
 const drawnSquares = (side: Side, movesShown?: number) => {
   const { container } = render(
     <MiniBoard

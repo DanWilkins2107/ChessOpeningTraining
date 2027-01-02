@@ -84,7 +84,6 @@ it('cancels a drag on save failure and accepts a fresh drag after retry', () => 
   const e2 = { pointerId: 1, clientX: 450, clientY: 650 };
   const e4 = { ...e2, clientY: 450 };
   const dragPawn = () => {
-    // jsdom has no layout or pointer capture.
     board().getBoundingClientRect = () => new DOMRect(0, 0, 800, 800);
     board().setPointerCapture = vi.fn();
     fireEvent.pointerDown(board(), e2);

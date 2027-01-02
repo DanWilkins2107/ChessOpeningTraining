@@ -20,7 +20,6 @@ it('lists only the moves played while none is asked for', () => {
 });
 
 it('scrolls to the latest move', () => {
-  // jsdom has no layout, so every element is given a height to scroll through.
   const height = vi
     .spyOn(Element.prototype, 'scrollHeight', 'get')
     .mockReturnValue(500);

@@ -14,7 +14,6 @@ async function insertTraining(
   table: 'training_days' | 'training_events' | 'daily_tests',
   rows: object[],
 ) {
-  // Training is written only by the server.
   const { error } = await adminClient.from(table).insert(rows);
   if (error) throw error;
 }

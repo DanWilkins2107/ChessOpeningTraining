@@ -43,7 +43,6 @@ function renderSession(
   return onScore;
 }
 
-// Picks the first exercise first, then whichever wasn't just played.
 const makePicksAlternate = () =>
   // mock-reason: the pick is random, and the test needs a known order.
   vi.spyOn(Math, 'random').mockReturnValue(0.4);

@@ -5,8 +5,6 @@ import { trackedFiles } from '../shared/trackedFiles/trackedFiles';
 
 export type TestSources = Record<string, string>;
 
-// The gates in meta/ and web/meta/ are their own ecosystem, so they are left
-// out: a name shared with an app test says nothing about either.
 const SCANNED_FOLDERS = ['web/src', 'supabase'];
 const TYPESCRIPT = /\.tsx?$/;
 const TEST = /\.test\.tsx?$/;

@@ -15,7 +15,6 @@ const checkLoading = () =>
 
 const captchaScript = () => document.getElementById(DEFAULT_SCRIPT_ID);
 
-/** Holds the token as the auth forms do, dropping it on submit. */
 function Form() {
   const [token, setToken] = useState<string>();
   return (

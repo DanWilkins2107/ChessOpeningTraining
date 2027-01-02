@@ -23,7 +23,6 @@ it('leaves other queries loading', async () => {
   vi.spyOn(window, 'fetch').mockImplementation(neverSettles);
   const user = buildUser();
   const confidencesKey = [CONFIDENCES_QUERY_KEY, user.id];
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient();
   client.setQueryData(authUserQuery.queryKey, user);
   client.setQueryData(confidencesKey, []);

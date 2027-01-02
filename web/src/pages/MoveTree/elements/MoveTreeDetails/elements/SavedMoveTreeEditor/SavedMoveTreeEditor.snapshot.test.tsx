@@ -16,7 +16,6 @@ describe('SavedMoveTreeEditor', () => {
         refetch={() => Promise.resolve()}
       />,
     );
-    // Loading, not the editor: its hidden tabs render at no set time.
     expect(container).toMatchSnapshot();
   });
 });

@@ -37,7 +37,6 @@ const singleLine = (...nodes: MoveNode[]): MoveNode[] =>
     [],
   );
 
-// The first two of White's moves are learnt, so play starts at 3. Bc4.
 export const LINE = sessionOf(
   Side.White,
   START_FEN,
@@ -62,7 +61,6 @@ export const BLACK_LINE = sessionOf(
   [{ type: 'line', path: ['c5', 'Nf3', 'd6'] }],
 );
 
-// White's first two moves are learnt, so play starts at 3. e5.
 export const OTHER_COLOUR = sessionOf(
   Side.Black,
   START_FEN,

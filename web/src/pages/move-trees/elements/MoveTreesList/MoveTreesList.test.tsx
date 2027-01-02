@@ -26,7 +26,6 @@ const renderWith = (savedMoveTrees: {
   folders: MoveTreeFolder[];
   move_trees: MoveTreeSummary[];
 }) => {
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient({
     defaultOptions: QUERY_CLIENT_DEFAULT_OPTIONS,
   });
@@ -363,7 +362,6 @@ it('says in the modal when a folder cannot be created', async () => {
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
-// Leaves saving a move tree unfinished until finishSave, then lists it.
 function holdMoveTreeSave() {
   let finishSave = () => {};
   const saved = new Promise<Response>((resolve) => {

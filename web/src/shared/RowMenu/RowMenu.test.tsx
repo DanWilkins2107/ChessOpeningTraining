@@ -7,8 +7,6 @@ const rename = { label: 'Rename', icon: 'x', onClick: () => {} };
 const menuButton = () =>
   screen.getByRole('button', { name: 'More actions for London' });
 
-// jsdom never opens a popover, so nothing fires this for us, and its buttons
-// count as hidden, so they're found by text.
 const toggleTo = (newState: string) =>
   fireEvent(
     document.querySelector('[popover]')!,

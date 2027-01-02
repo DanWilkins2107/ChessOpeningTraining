@@ -16,8 +16,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// London, Caro-Kann and Slav, in that order, with every request held until the
-// test answers it.
 function renderHeldMoves() {
   const requests: { url: string; answer: (response: Response) => void }[] = [];
   // mock-reason: what shows between a save and its refetch depends on when each
@@ -26,7 +24,6 @@ function renderHeldMoves() {
     (input) =>
       new Promise((answer) => requests.push({ url: String(input), answer })),
   );
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient({
     defaultOptions: QUERY_CLIENT_DEFAULT_OPTIONS,
   });
@@ -67,8 +64,6 @@ function renderHeldMoves() {
   };
 }
 
-// Caro-Kann dropped before London, then Slav before Caro-Kann, with the first
-// save under way.
 async function renderTwoHeldMoves() {
   const held = renderHeldMoves();
   await held.dropBefore('Caro-Kann', 'London');

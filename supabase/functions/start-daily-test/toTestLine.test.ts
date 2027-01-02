@@ -5,7 +5,6 @@ import { move } from '../../../web/src/tests-shared/moveNode';
 import { START_FEN } from '../../../web/src/tests-shared/startPosition';
 import { toTestLine } from './toTestLine';
 
-// 1. e4 e5 (1... c5 2. Nf3) 2. Nf3 (2. Nc3) Nc6 3. Bb5
 const white = [
   move(
     'e4',
@@ -25,9 +24,7 @@ const exercise = (type: Exercise['type'], path: string[]): Exercise => ({
 const MAIN_LINE = ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5'];
 
 it.each([
-  // 2. Nf3 has an alternative, so it isn't asked.
   ['line', [0, 4]],
-  // 1... e5 has an alternative, so it isn't asked.
   ['otherColour', [3]],
 ] as const)(
   'stores which moves of a %s are asked',

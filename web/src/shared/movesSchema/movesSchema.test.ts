@@ -4,8 +4,6 @@ import { movesSchema } from './movesSchema';
 import type { MoveNode } from '../MoveNode/MoveNode';
 import { leaves, longLine, move } from '../../tests-shared/moveNode';
 
-// The empty tree is not first: zod reads the recursive children schema once, on
-// the first parse, and Stryker only credits that first test with covering it.
 it.each([
   ['a tree with sidelines', [move('e4', move('c6', move('d4'), move('Nc3')))]],
   ['a 600-ply line', longLine(600)],
@@ -22,7 +20,6 @@ it.each([
   ['a one-character comment', [{ ...move('e4'), comment: '!' }]],
   ['a 1000-character comment', [{ ...move('e4'), comment: 'a'.repeat(1000) }]],
   [
-    // Each emoji is one character but two UTF-16 units, as the database counts.
     'a 1000-character comment of emoji',
     [{ ...move('e4'), comment: '\u{1F600}'.repeat(1000) }],
   ],

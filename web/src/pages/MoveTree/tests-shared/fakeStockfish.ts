@@ -22,8 +22,6 @@ class FakeWorker {
   }
 }
 
-// Lists the engine workers started. Tests say the engine's lines themselves,
-// and undo it with vi.unstubAllGlobals.
 export function fakeStockfish(): FakeWorker[] {
   const workers: FakeWorker[] = [];
   // mock-reason: jsdom has no Worker to run the engine in. The CSP integration

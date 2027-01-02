@@ -10,7 +10,6 @@ import { createTestUser } from '../../../../../../../../../../../../tests-shared
 import { brokenCap } from './brokenCap';
 import { storedBytes } from './elements/storedBytes/storedBytes';
 
-// Starts with the text most likely to be measured differently.
 const treeOfBytes = (bytes: number): MoveNode[] => {
   const start = [
     { ...move('e4', move('e5'), move('c5')), comment: 'a, b: "c" \\ é😀\n' },

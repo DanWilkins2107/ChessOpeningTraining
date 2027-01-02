@@ -10,14 +10,11 @@ import {
 } from '../../../../../../../../tests-shared/editorState';
 import { MoveList } from './MoveList';
 
-// 1. e4 e5 (1... c5 2. Nf3) 2. Nf3
 const TREE = [move('e4', move('e5', move('Nf3')), move('c5', move('Nf3')))];
 
 const listedSans = () =>
   screen.getAllByRole('button').map((button) => button.textContent);
 
-// Puts one move 70 past the bottom of a
-// panel 100 tall, and the rest at its top. Each scroll to that move adds 70.
 const renderInPanel = (sanBelow: string, list: ReactNode) => {
   // mock-reason: jsdom doesn't lay pages out.
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
@@ -306,7 +303,6 @@ it('writes only the deep sidelines inline', () => {
   expect(variationOf('3. Nc3')).toHaveClass('move-list-inline');
 });
 
-// 1. e4 e5 (1... c5 2. Nf3 (2. c3 d5 (2... Nf6 3. e5, then the sidelines)))
 const withInlineSidelines = (...sidelines: MoveNode[]) => [
   move(
     'e4',
@@ -319,7 +315,6 @@ const withInlineSidelines = (...sidelines: MoveNode[]) => [
   ),
 ];
 
-// A button swapped for another loses the keyboard focus.
 it.each([
   {
     edit: 'the sideline before it is deleted',

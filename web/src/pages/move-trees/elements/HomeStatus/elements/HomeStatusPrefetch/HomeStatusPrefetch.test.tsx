@@ -15,7 +15,6 @@ function renderPrefetch() {
   const fetchSpy = vi
     .spyOn(window, 'fetch')
     .mockImplementation(() => new Promise(() => {}));
-  // Not createQueryClient, which signs the user out once it finds no session.
   const client = new QueryClient();
   const signInAs = (id: string) =>
     client.setQueryData(authUserQuery.queryKey, buildUser({ id }));

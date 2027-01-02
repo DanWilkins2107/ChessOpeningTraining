@@ -10,7 +10,6 @@ it.each([
   ['a capture en passant', '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', 'exd6'],
   ['a move naming its file', '4k3/8/8/8/8/8/K7/R6R w - - 0 1', 'Rhd1'],
   ['a move naming its rank', '4k3/8/R7/8/8/8/8/R3K3 w - - 0 1', 'R1a3'],
-  // The knight on c3 could also reach e2, but it is pinned.
   ['the unpinned piece', '4k3/8/8/8/1b6/2N5/8/4K1N1 w - - 0 1', 'Ne2'],
   ['a check', '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', 'Ra8+'],
   ['kingside castling', '4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1', 'O-O'],
@@ -37,7 +36,6 @@ it.each(['e5', 'Nd4', 'Bb5', 'O-O', 'exd3', 'junk'])(
 );
 
 it.each([
-  // The e-pawn is pinned to its king.
   [
     'a move that exposes the king',
     '4r1k1/8/8/3p4/4P3/8/8/4K3 w - - 0 1',

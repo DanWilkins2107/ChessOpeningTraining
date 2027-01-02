@@ -96,7 +96,6 @@ function expectTestComplete() {
 const giveUpButton = () => screen.getByRole('button', { name: 'Give up' });
 
 const giveUpLine = (line: TestLine) => {
-  // Looked up once, as finding it by role is slow beside a whole board.
   const button = giveUpButton();
   const questions =
     line.type === 'line' || line.type === 'otherColour'

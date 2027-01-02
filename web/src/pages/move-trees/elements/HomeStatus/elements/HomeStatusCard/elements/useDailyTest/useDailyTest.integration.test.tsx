@@ -25,7 +25,6 @@ afterEach(() => {
 const dailyTestLines = Array.from({ length: 10 }, (_, line) => ({ line }));
 
 async function startTest(ownerId: string, day = localDay(new Date())) {
-  // Tests are created only by the server.
   const { error } = await adminClient
     .from('daily_tests')
     .insert({ owner_id: ownerId, day, lines: dailyTestLines });

@@ -13,7 +13,6 @@ const exercises = (count: number, type: Exercise['type'] = 'line') =>
 
 const namesOf = (picked: Exercise[]) => picked.map(({ path }) => path[0]);
 
-// A fixed Lehmer sequence, so the odds below come out the same on every run.
 const seededRandom = () => {
   let seed = 1;
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647;

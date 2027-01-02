@@ -21,7 +21,6 @@ beforeEach(() => {
     },
   );
   setReducedMotion(false);
-  // jsdom has no Web Animations.
   Element.prototype.animate = vi.fn();
 });
 

@@ -18,14 +18,13 @@ const RESTRICTED_SYNTAX = [
   },
 ];
 
-// The exceptions are names HTML sets: attributes and autocomplete values.
-const DASHED_NAME =
+const DASHED_NON_HTML_NAME =
   '/^(?!(aria|data)-|(http-equiv|current-password|new-password|one-time-code)$)[a-z0-9]+(-[a-z0-9]+)+$/';
 
 const TS_RESTRICTED_SYNTAX = [
   ...RESTRICTED_SYNTAX,
   {
-    selector: `:matches(TSLiteralType > Literal, Property > Literal.key, TSPropertySignature > Literal.key)[value=${DASHED_NAME}]`,
+    selector: `:matches(TSLiteralType > Literal, Property > Literal.key, TSPropertySignature > Literal.key)[value=${DASHED_NON_HTML_NAME}]`,
     message: 'Use underscores, not dashes, in names we choose.',
   },
 ];
