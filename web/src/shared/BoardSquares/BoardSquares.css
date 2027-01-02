@@ -50,6 +50,10 @@
   }
 }
 
+.board-square-draggable {
+  touch-action: none;
+}
+
 .board-square-selected {
   background: var(--highlight);
 }
