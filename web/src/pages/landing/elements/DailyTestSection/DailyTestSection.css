@@ -27,7 +27,6 @@
   position: relative;
 }
 
-/* Unmarked boards wait, faded, for their turn. */
 .daily-test-picture,
 .daily-test-name {
   opacity: 0.45;
@@ -88,7 +87,6 @@
 }
 
 @media (width <= 760px) {
-  /* Still two rows of five, so the whole test fits on one screen. */
   .daily-test-boards {
     gap: var(--gap-lg) var(--gap-sm);
   }
