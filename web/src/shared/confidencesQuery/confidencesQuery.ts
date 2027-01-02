@@ -1,24 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
-import { supabase } from '../../supabase';
-import { z } from '../../z';
-import type { Confidence } from '../Confidence/Confidence';
-import { Side } from '../Side/Side';
 import { CONFIDENCES_QUERY_KEY } from './confidencesQuery.constants';
-
-const confidencesSchema = z.array(
-  z.object({
-    side: z.enum(Side),
-    position: z.string(),
-    san: z.string(),
-    confidence: z.int(),
-  }),
-);
-
-async function fetchConfidences(): Promise<Confidence[]> {
-  const { data, error } = await supabase.rpc('get_confidences');
-  if (error) throw error;
-  return confidencesSchema.parse(data);
-}
+import { fetchConfidences } from './elements/fetchConfidences/fetchConfidences';
 
 export const confidencesQuery = (userId: string) =>
   queryOptions({
