@@ -9,13 +9,12 @@ type BoardSquaresProps = {
   pieces: PlacedPiece[];
   selected?: string;
   targets?: string[];
-  showHints: boolean;
   // Keeps a touch that starts on a piece from scrolling the page instead.
   draggablePieces?: boolean;
   onSquareClick?: (square: string) => void;
 };
 
-function hintClass(
+function selectedOrTargetClass(
   square: string,
   occupied: boolean,
   selected?: string,
@@ -34,14 +33,16 @@ function squareClass(
   rank: number,
   occupied: boolean,
   draggablePieces: boolean,
-  hint?: string,
+  markClass?: string,
 ) {
   const shade =
     (FILES.indexOf(file) + rank) % 2 === 1
       ? 'board-square-dark'
       : 'board-square-light';
   const draggable = occupied && draggablePieces && 'board-square-draggable';
-  return ['board-square', shade, draggable, hint].filter(Boolean).join(' ');
+  return ['board-square', shade, draggable, markClass]
+    .filter(Boolean)
+    .join(' ');
 }
 
 export function BoardSquares({
@@ -50,13 +51,11 @@ export function BoardSquares({
   pieces,
   selected,
   targets,
-  showHints,
   draggablePieces = false,
   onSquareClick,
 }: BoardSquaresProps) {
   const placement = new Map(pieces.map(({ square, piece }) => [square, piece]));
   const { grid, focusProps } = useRovingFocus(`${files[0]}${ranks[0]}`);
-  const hints = showHints ? { selected, targets } : {};
 
   return (
     <div ref={grid} role="grid" aria-label="Chess board" className="board-grid">
@@ -78,11 +77,11 @@ export function BoardSquares({
                   rank,
                   piece !== undefined,
                   draggablePieces,
-                  hintClass(
+                  selectedOrTargetClass(
                     square,
                     piece !== undefined,
-                    hints.selected,
-                    hints.targets,
+                    selected,
+                    targets,
                   ),
                 )}
                 aria-selected={onSquareClick && square === selected}

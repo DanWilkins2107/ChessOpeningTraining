@@ -71,7 +71,6 @@ export function StartPositionEditor({
           pieces={pieces}
           selected={setup.selected}
           draggablePieces
-          showHints
           onSquareClick={setup.tapSquare}
         />
         <BoardPieces

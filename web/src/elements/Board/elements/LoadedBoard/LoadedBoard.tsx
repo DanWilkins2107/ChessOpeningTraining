@@ -62,8 +62,7 @@ export function LoadedBoard({
         ranks={ranks}
         pieces={pieces}
         selected={selected?.square}
-        targets={targetSquares(selected)}
-        showHints={showMoveHints}
+        targets={targetSquares(showMoveHints, selected)}
         onSquareClick={onMove && choose}
       />
       {children}
