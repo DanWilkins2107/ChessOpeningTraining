@@ -47,7 +47,6 @@
   fill: var(--surface-raised);
 }
 
-/* Moves off the line on the board step back. */
 .growing-tree [data-yours='true'][data-lit='false'] rect {
   fill: var(--accent-surface);
   stroke: var(--accent-surface);

@@ -42,7 +42,6 @@
     font-size: var(--text-xl);
   }
 
-  /* Small enough to see the board and the tree together. */
   .move-tree-section-board {
     width: 100%;
     max-width: 17rem;
