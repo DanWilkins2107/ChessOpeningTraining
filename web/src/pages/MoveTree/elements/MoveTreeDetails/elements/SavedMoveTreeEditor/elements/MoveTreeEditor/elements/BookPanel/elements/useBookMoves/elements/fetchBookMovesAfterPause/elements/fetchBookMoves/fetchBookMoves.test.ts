@@ -2,8 +2,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import {
   bookReply,
   stubLichessBook,
-} from '../../../../../../../../../../../../tests-shared/lichessBook';
-import { START_KEY } from '../../../../../../../../../../../../../../tests-shared/startPosition';
+} from '../../../../../../../../../../../../../../tests-shared/lichessBook';
+import { START_KEY } from '../../../../../../../../../../../../../../../../tests-shared/startPosition';
 import { fetchBookMoves } from './fetchBookMoves';
 
 afterEach(() => {

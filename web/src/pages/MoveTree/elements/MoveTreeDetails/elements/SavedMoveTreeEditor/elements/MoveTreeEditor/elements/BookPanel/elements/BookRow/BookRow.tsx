@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { BookMove } from '../../shared/BookMove/BookMove';
+import { compactNumber } from './elements/compactNumber/compactNumber';
 import { ResultBar } from './elements/ResultBar/ResultBar';
 import { gamesOf } from '../../shared/gamesOf/gamesOf';
 import { percentOf } from './shared/percentOf/percentOf';
@@ -10,11 +11,6 @@ type BookRowProps = {
   totalGames: number;
   onPlay: (san: string) => void;
 };
-
-const compactNumber = new Intl.NumberFormat('en-GB', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-});
 
 export function BookRow({ move, totalGames, onPlay }: BookRowProps) {
   const games = gamesOf(move);
