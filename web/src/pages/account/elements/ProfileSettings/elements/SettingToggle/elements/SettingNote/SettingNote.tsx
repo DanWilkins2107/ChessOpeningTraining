@@ -1,9 +1,12 @@
+import { SaveStatus } from '../../shared/SaveStatus/SaveStatus';
 import './SettingNote.css';
 
-type SettingNoteProps = { outcome: 'saved' | 'failed' };
+type SettingNoteProps = {
+  outcome: typeof SaveStatus.Saved | typeof SaveStatus.Failed;
+};
 
 export function SettingNote({ outcome }: SettingNoteProps) {
-  if (outcome === 'failed') {
+  if (outcome === SaveStatus.Failed) {
     return (
       <span role="alert" className="setting-note setting-note-failed">
         Not saved

@@ -1,5 +1,5 @@
 import { combineMoveTrees } from '../../../../../../../../elements/combineMoveTrees/combineMoveTrees';
-import { attachConfidences } from '../../../../../../../../shared/attachConfidences/attachConfidences';
+import { confidenceAttacher } from '../../../../../../../../shared/confidenceAttacher/confidenceAttacher';
 import type { ChosenMoveTree } from '../../../../../../../../shared/ChosenMoveTree/ChosenMoveTree';
 import type { Confidence } from '../../../../../../../../shared/Confidence/Confidence';
 import { confidencePercent } from '../../../../../../../../shared/confidencePercent/confidencePercent';
@@ -10,10 +10,9 @@ export function learnedPercents(
   confidences: Confidence[],
 ): LearnedPercents {
   // Each tree is combined on its own, so they stay apart and in order.
-  const treesWithConfidences = attachConfidences(
+  const treesWithConfidences = confidenceAttacher(
     moveTrees.flatMap((moveTree) => combineMoveTrees([moveTree])),
-    confidences,
-  );
+  )(confidences);
   return new Map(
     moveTrees.map(({ id, side }, index) => {
       const { startFen, [side]: moves } = treesWithConfidences[index];
