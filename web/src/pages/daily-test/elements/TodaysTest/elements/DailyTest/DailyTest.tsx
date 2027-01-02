@@ -15,10 +15,16 @@ import { useTestLines } from './elements/useTestLines/useTestLines';
 type DailyTestProps = {
   test: StartedTest;
   onProgress: (progress: SavedProgress) => void;
+  onViewResults: () => void;
   saveFailure?: { busy: boolean; onRetry: () => void };
 };
 
-export function DailyTest({ test, onProgress, saveFailure }: DailyTestProps) {
+export function DailyTest({
+  test,
+  onProgress,
+  onViewResults,
+  saveFailure,
+}: DailyTestProps) {
   const saveAnswer = useSaveAnswer(test, onProgress);
   const {
     linesDone,
@@ -73,7 +79,9 @@ export function DailyTest({ test, onProgress, saveFailure }: DailyTestProps) {
           />
         }
       />
-      {finished && !saveFailure && <TestComplete />}
+      {finished && !saveFailure && (
+        <TestComplete onViewResults={onViewResults} />
+      )}
     </>
   );
 }

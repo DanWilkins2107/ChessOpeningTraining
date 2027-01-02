@@ -10,7 +10,9 @@ import { Side } from '../../../../../../../../shared/Side/Side';
 import { MOVE_TREES_ROUTE_PATH } from '../../../../../../../move-trees/router.constants';
 import './TestComplete.css';
 
-export function TestComplete() {
+type TestCompleteProps = { onViewResults: () => void };
+
+export function TestComplete({ onViewResults }: TestCompleteProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
   const arrivedBy = useNavigationType();
@@ -44,8 +46,7 @@ export function TestComplete() {
         <Button disabled={false} onClick={() => void exit()}>
           Exit Daily Test
         </Button>
-        {/* TODO c9404aac 2027-02-25: enable once there is a results screen to open. */}
-        <Button variant="secondary" disabled>
+        <Button variant="secondary" disabled={false} onClick={onViewResults}>
           View Results
         </Button>
       </div>
